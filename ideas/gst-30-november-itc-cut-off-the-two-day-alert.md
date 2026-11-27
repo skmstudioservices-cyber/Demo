@@ -35,6 +35,14 @@ Compliance-consultant lead gen, good money.
 
 Park. Right audience, wrong portfolio, wrong timing.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a compliance checklist
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** gst itc last date fy 2025-26 · gstr-9 due date 2026 · itc reversal rule 37a · gst credit note last date — demand evidence: 30 Nov 2026 is the last date to claim FY 2025-26 input tax credit, issue credit notes and amend GSTR-1 (CAclubindia due-date guide, 19 Nov 2026). No keyword-volume tool run this session.

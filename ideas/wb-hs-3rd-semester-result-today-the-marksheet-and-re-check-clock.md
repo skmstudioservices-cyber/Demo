@@ -35,6 +35,14 @@ Exam-prep affiliate, thin. The alert signup is the real asset.
 
 Do not build a page. Add the exam to the examstatus alert list and let the alert capture the email — the page adds nothing the board does not publish.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an alert-list entry, no page needed
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** wb hs 3rd semester result 2026; uccha madhyamik result date and time; wbchse semester 3 result link; wb hs result marksheet download. Indian Express education live blog, 27 Nov 2026.

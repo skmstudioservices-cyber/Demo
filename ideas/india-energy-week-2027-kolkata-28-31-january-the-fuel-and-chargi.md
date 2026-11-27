@@ -34,6 +34,14 @@ Weak — event attendees are not buying chargers.
 
 Skip the event hook. If Kolkata city pages are worth building, build them on their own merit.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a city page built on its own merit, not on the event
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** cng pump near new town kolkata; ev charging station new town kolkata; petrol pump near science city kolkata. Volume: not sourced this session.

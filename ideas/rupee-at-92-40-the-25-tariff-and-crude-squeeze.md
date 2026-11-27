@@ -35,6 +35,14 @@ None in the portfolio.
 
 Kill. A macro explainer with no host site and a half-life of days. This is what the radar should stop proposing.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a rupee-vs-crude chart template
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** rupee vs dollar today; why is rupee falling november 2026; us tariff impact rupee; crude oil price rupee 92; usd inr forecast december 2026

@@ -35,6 +35,14 @@ None.
 
 Kill.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** afc asian cup 2027 schedule | asian cup 2027 tickets | asian cup 2027 venue riyadh - no volume figure this run: no third-party keyword tool was queried

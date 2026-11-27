@@ -35,6 +35,14 @@ Tax-filing affiliate and a paid CA-consult lead. The strongest monetisation on t
 
 Register the finance niche first. Until there is a domain with any authority, this page has nowhere to live. Revisit after niche N1 ships.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a slab calculator for the finance niche when it exists
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** Budget 2027 date | income tax changes budget 2027 | budget 2027 income tax slab | union budget 2027 expectations. Demand evidence: none collected - parked before keyword work. Would belong to new niche N1.

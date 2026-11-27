@@ -34,6 +34,14 @@ None in the portfolio.
 
 Kill. Correctly flagged.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** trai new rules january 2027; telecom complaint rules 2027; interconnection regulations 2027

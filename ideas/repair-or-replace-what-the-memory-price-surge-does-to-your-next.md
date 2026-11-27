@@ -35,6 +35,14 @@ Repair-shop lead gen, which the site already monetises. High intent.
 
 Build it as a repair-or-replace calculator with a stated sample and a visible data date. The data maintenance is the cost; assign it to Data Collector.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a repair-vs-replace calculator — a strong free tool with purchase intent
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** UNVERIFIED — 'phone repair cost vs new phone', 'is it cheaper to repair or replace phone', 'laptop price increase india 2027', 'mobile repair near me price', 'ssd price increase india'. Evidence: HN front page 27 Nov 2026 (394 points, 322 comments) on storage pricing; no observed query data.

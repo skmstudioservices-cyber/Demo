@@ -35,6 +35,14 @@ None. It protects existing revenue.
 
 Do it as an internal task now, and log only the counts and the repo names in the central log — never the values. This should not be a card at all.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a reusable repo secret-scanning script
+
+**Revisit after:** 2026-12-15 (build now if the window is open)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** Not a keyword play — internal security work with no public page.

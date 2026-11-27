@@ -34,6 +34,14 @@ None.
 
 Kill. Monthly data, no host, no audience.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a monthly series chart
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** wpi inflation october 2026; wholesale inflation india 12.29; wpi vs cpi india; wholesale price index by commodity; when will prices fall india. Demand evidence: none — no site in the portfolio has finance standing and no volume figure is available. Do not print one.

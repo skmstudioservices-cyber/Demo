@@ -35,6 +35,14 @@ Travel-insurance affiliate and flight-search referral. Good money if the site ex
 
 Park until a travel niche exists. This is a domain-level decision, not a page-level one.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a fee comparison table for a future travel site
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** airline cancellation charges rules 2027; flight cancellation charge refund rules india; bharatiya vayuyan niyam 2026 passenger rights; airline refund rules january 2027; how much cancellation charge can airline charge. Demand evidence: no portfolio site ranks for any of these and no GSC property covers aviation. No third-party volume figure sourced this run.

@@ -35,6 +35,14 @@ Broker affiliate — among the best-paying in India.
 
 The strongest monetisation of any markets idea. Park it as the launch asset for a markets niche, with GMP clearly labelled as an unofficial grey-market figure.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a GMP and lot-size calendar — the launch asset for a markets niche
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** upcoming IPO December 2026 (no GSC data - no portfolio site ranks) | Foodlink IPO GMP (unverified) | Matangi Rubber IPO lot size (unverified) | Monomark Engineering IPO price band (unverified) | mainboard IPO this week (unverified)

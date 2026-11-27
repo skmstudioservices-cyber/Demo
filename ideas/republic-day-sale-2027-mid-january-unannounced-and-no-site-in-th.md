@@ -35,6 +35,14 @@ Affiliate, with a deals site.
 
 Park for January 2027 with a deals site running. Same verdict as the Christmas tracker.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an annual sale-calendar template
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** republic day sale 2027 date | amazon great republic day sale 2027 | flipkart republic day sale date | is the republic day sale actually cheaper - no volume figure this run: no third-party keyword tool was queried

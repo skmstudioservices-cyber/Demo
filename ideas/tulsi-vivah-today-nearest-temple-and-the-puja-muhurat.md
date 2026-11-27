@@ -35,6 +35,14 @@ Ads only. Temple listings are not monetised.
 
 Build it as a one-line addition to the existing festival pages, not a page of its own.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a line inside the festival pages
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** tulsi vivah 2026 date; tulsi vivah muhurat today; tulsi vivah vidhi; temple near me (GSC: 1 imp); nearest temple near me (GSC: 1 imp)

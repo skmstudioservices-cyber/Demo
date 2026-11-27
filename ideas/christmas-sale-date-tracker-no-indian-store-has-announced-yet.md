@@ -35,6 +35,14 @@ Affiliate links, which need a deals site with traffic to convert.
 
 Park. Build it in the first week of December 2027 with a deals site already running.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an annual sale-calendar template
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** flipkart christmas sale 2026 date; amazon christmas sale 2026 india; myntra end of reason sale december 2026; year end sale 2026 india

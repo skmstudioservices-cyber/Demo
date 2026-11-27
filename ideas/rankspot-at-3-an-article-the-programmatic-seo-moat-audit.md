@@ -35,6 +35,14 @@ None directly. It informs the portfolio's own programmatic builds.
 
 Keep it internal as a Notion note, never a public page. This is research for the owner, not a linkable asset.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an internal research note, never publishable
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** "cheap seo articles" | "seo article writing price" | "programmatic seo tools 2026" | "ai seo agent mcp". Demand evidence: Product Hunt November 2026 monthly leaderboard, RankSpot at #5 with 471 points and 126 comments, $3 an article and $0.004 a prompt check (producthunt.com/leaderboard/monthly/2026/11, read 27 Nov 2026).

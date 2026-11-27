@@ -34,6 +34,14 @@ Affiliate, if the site existed.
 
 Kill. Indian retail does not have a Cyber Monday; the page would serve a US query set the portfolio cannot rank for.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — the Indian query set does not exist
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** cyber monday 2026 india date; amazon black friday sale dates india; was the black friday discount real; flipkart vs amazon price today. Demand evidence: no GSC rows; no portfolio site can host a price check. No third-party volume figure available.

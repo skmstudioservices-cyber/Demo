@@ -34,6 +34,14 @@ Ticket affiliate, which pays poorly in India.
 
 Kill. BookMyShow wins this outright; a static site cannot compete on showtimes.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — BookMyShow owns showtimes
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** king movie showtime near me; dune part three tickets india; avengers doomsday booking; movie ticket offers near me; pvr inox showtimes near me; cinema near me. Demand evidence: no first-party rows (no cinema property exists) and no third-party volume figure obtained this run - none printed. Demand signal is editorial only: the release collision is being covered widely (IndiaTimes, 24 Nov 2026).

@@ -35,6 +35,14 @@ None in the portfolio.
 
 Kill. Aggregating individuals' published addresses into one page is exactly the harm the rule creates. Do not build it.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — publishing it aggregates personal data
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** google play developer address public; play store developer contact details visible; remove phone number from play store listing; google play developer verification address. Hacker News front page, 97 points, 53 comments, 27 Nov 2026.

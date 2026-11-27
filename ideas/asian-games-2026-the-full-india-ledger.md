@@ -35,6 +35,14 @@ Ads during the Games; nothing after.
 
 Build the reusable template now and leave it dormant. That is the only durable value; the 2026 ledger is a historical record.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a reusable multi-sport Games template
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** Asian Games 2026 India medal tally | India medals Asian Games sport wise | Asian Games 2026 medal list. Demand evidence: 0 GSC query rows for asiangamesmedaltally2026.pages.dev, 28 days to 2026-11-24 - consistent with an event that ended 4 Oct 2026.

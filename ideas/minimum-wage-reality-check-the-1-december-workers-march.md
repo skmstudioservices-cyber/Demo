@@ -35,6 +35,14 @@ None credible.
 
 Kill. Politics plus no monetisation.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — political
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** minimum wage india 2026 | universal pension 21000 demand | citius march parliament december 1 | average salary india 2026

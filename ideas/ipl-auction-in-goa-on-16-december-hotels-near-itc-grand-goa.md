@@ -35,6 +35,14 @@ Hotel affiliate, which is real money when it converts.
 
 Build it only if the hotel dataset has the venue mapped. Otherwise it is a thin page competing with Booking.com.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a venue-radius hotel page, templated for any event
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** hotels near ITC Grand Goa | hotels near Goa airport for 16 december | IPL auction goa hotel booking — no measured demand; no GSC rows for hotelnearme (26 Oct–25 Nov 2026); no third-party volume figure this session

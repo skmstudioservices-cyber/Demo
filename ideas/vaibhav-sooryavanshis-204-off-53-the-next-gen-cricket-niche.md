@@ -35,6 +35,14 @@ Ads and cricket affiliate, thin.
 
 Kill the single-player site. If cricket is ever a niche, build a tournament stats site, not an athlete fan page.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a tournament stats template, not a fan page
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** vaibhav sooryavanshi 204; india a vs sri lanka a; acc emerging teams asia cup 2026. Demand evidence: 'india a vs sri lanka a' 2M+ Google Trends band with +1000% growth, 26 Nov 2026 (tallyrake.com aggregation - third-party estimate).

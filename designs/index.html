@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design library — SKM Studio</title>
+<style>
+:root{--bg:#f4f2ee;--surface:#fffefb;--ink:#191817;--dim:#6a6359;--rule:#e0d8cb;--accent:#7a3b8f;--accent-soft:#efe4f2}
+@media (prefers-color-scheme:dark){:root{--bg:#121110;--surface:#1a1917;--ink:#eee8de;--dim:#958c80;--rule:#2c2823;--accent:#b98cc9;--accent-soft:#2a1f2e}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 26px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
+.sub{color:var(--dim);max-width:62ch;margin:0}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:18px 20px;margin-bottom:14px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card h2{font-size:1.1rem;margin:0}
+.pill{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:2px;background:var(--accent-soft);color:var(--accent)}
+.src{color:var(--dim);font-size:.85rem;margin:8px 0 14px} code{font:12.5px/1.5 ui-monospace,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:2px}
+.links{margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:.84rem;text-decoration:none;color:var(--ink);border:1px solid var(--rule);padding:7px 12px;border-radius:2px}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{border-top:1px solid var(--rule);margin-top:26px;padding-top:16px;color:var(--dim);font-size:.85rem}
+footer a{color:var(--accent);text-decoration:none}
+</style></head><body><div class="wrap">
+<header><div class="kicker">SKM Studio · design library</div>
+<h1>Every design that shipped, kept</h1>
+<p class="sub">Frozen copies of the layouts and palettes produced by builds. When a build moves to its real site, its design stays here — so a later site can start from a look that already worked instead of inventing one under deadline.</p></header>
+    <article class="card">
+      <div class="card-head"><h2>Ledger table</h2><span class="pill">ledger-table</span></div>
+      <p class="src">Source build: <code>ideas/index.html</code></p>
+      <p class="links"><a class="primary" href="/designs/layouts/ledger-table/preview.html">Open preview</a>
+        <a href="/designs/layouts/ledger-table/theme.css">theme.css</a>
+        <a href="/designs/layouts/ledger-table/design.md">design.md</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Paper & ink calculator</h2><span class="pill">paper-ink-calculator</span></div>
+      <p class="src">Source build: <code>builds/tools/uppsc-pcs-2025-reset-index/index.html</code></p>
+      <p class="links"><a class="primary" href="/designs/layouts/paper-ink-calculator/preview.html">Open preview</a>
+        <a href="/designs/layouts/paper-ink-calculator/theme.css">theme.css</a>
+        <a href="/designs/layouts/paper-ink-calculator/design.md">design.md</a></p>
+    </article>
+<footer>Rules and folder convention: <a href="/designs/README.md">designs/README.md</a>. Builds: <a href="/builds/">/builds/</a> · Ideas: <a href="/ideas/">/ideas/</a> · Audits: <a href="/audits/">/audits/</a></footer>
+</div></body></html>

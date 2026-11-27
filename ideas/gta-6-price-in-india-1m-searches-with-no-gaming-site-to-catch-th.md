@@ -35,6 +35,14 @@ Retail affiliate on a 1M-search query is the single best monetisation on this li
 
 This is the strongest case on the list for a new niche. Register a gaming domain and build this as the launch page — but only as part of that decision, not alone.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a price-watch page — the launch asset for a gaming niche
+
+**Revisit after:** 2026-12-15 (build now if the window is open)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** gta 6 price in india - 1M+ Google Trends band IN, 17 Nov 2026 (PastCharts); gta 6 pc port - 1K+ band, 26 Nov 2026 (TrendArchive); gta 6 india release date; gta 6 ps5 price india

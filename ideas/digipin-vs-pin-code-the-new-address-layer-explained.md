@@ -35,6 +35,14 @@ The lookup drives repeat visits to 155,000 existing pages; monetisation is ads p
 
 Build the lookup, not the essay. The converter is the linkable asset; the explainer is what everyone else will write.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a two-way pincode-to-DigiPIN converter, a free utility worth links
+
+**Revisit after:** 2026-12-15 (build now if the window is open)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** DIGIPIN full form | DIGIPIN vs pincode | my DIGIPIN code | know your DIGIPIN | DIGIPIN kya hai. Demand evidence: digipincode.pages.dev shows 38 impressions / 1 click in 28 days to 2026-11-24, ranking position 1.9 for 'panchayat pin code' and 3.7 for 'pin code village list'; the Workers property shows 0 query rows. Small but real, and the only portfolio site with any pincode-intent signal.

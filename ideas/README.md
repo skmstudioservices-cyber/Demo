@@ -2,7 +2,7 @@
 
 Every concept the radar scored but did not build — the 60 `PARK` and `WEAK` cards in the Newsjack Pipeline as of 28 November 2026. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
 
-Live: <https://demo-vmv.pages.dev/ideas/>
+Live: <https://skm-lab.pages.dev/ideas/>
 
 ## Files
 
@@ -24,7 +24,19 @@ The two disagree on purpose. A concept can score well and still be unbuildable �
 | **Build at the window** | Good idea, wrong date | Karva Chauth 2027 (revival 9) — a generator run, in September |
 | **Build with a change** | The fix line is the real idea | DigiPIN vs PIN Code (8) — build the converter, not the essay |
 | **Park behind a niche** | Needs a site that does not exist yet | GTA 6 India price (8) — the strongest case for a gaming domain |
-| **Kill** | Do not build it again, whatever the numbers say | Delimitation tracker (0) — political controversy, no buying intent |
+| **Kill** | Do not build it again as a page, whatever the numbers say | Delimitation tracker (0) — political controversy, no buying intent |
+| **Ship as a tool** | Not worth a page, worth a free utility | Repair-or-replace calculator (7) — earns the visit, not the article |
+
+## Killed ideas are still assets
+
+A revival score of 0 means "do not build this as a page for a site". It does not mean delete. Every record carries two more fields:
+
+- **`reuse_as`** — what the idea becomes if it ships as a small free tool, a reference table or a checklist instead of a page. A repair-vs-replace calculator earns nothing as a blog post and earns visits as a tool.
+- **`revisit_after`** — the date to look again, or `never` with the reason. A kill with no reason gets re-proposed every quarter.
+
+The strategy behind it: a small free tool is a **lead magnet with a job**. Someone arrives for the one thing — a converter, a checker, a countdown — uses it, browses the rest of the library, and signs up for the alert or the update. That is a conversion path for ideas that have no money page of their own. Twenty small tools on one domain beat twenty thin pages spread across ten.
+
+Kills that stay dead are the ones that cannot become a tool and cannot become a page: political controversy, no audience, or data that aggregates private individuals.
 
 ## Rules
 

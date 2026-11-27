@@ -34,6 +34,14 @@ Ads only.
 
 Park. Add to a cricket niche if one is ever built.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a fixtures-and-results template
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** u19 women's t20 world cup 2027 schedule | india u19 women match time today | india vs west indies u19 women 2027 | u19 world cup 2027 live score - no volume figure this run: no third-party keyword tool was queried

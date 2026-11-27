@@ -34,6 +34,14 @@ None without a markets site.
 
 Kill. It is a news write-up with no host and no durable asset.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a sector-move explainer template
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** why are it stocks falling today; tcs infosys hcl share price fall; rupee appreciation it margins jefferies; nifty it index today. Google Trends IN 27 Nov 2026: 'tech mahindra share price' 200+, 'tata steel share' 500+, 'stock' 500+.

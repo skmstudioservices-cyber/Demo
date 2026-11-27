@@ -35,6 +35,14 @@ None — it is an internal diagnostic dressed as a post.
 
 Run the audit as an internal task and log the result. Publish only if the number is shocking — and then publish the method, not the diary.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an internal indexation audit method
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** google site operator not working; site search operator removed; check if my site is indexed without site operator; google indexed pages check; seo audit for large sites. Demand evidence: HN front page 27 Nov 2026, 9 points, 7 comments — small. No volume figure available; do not print one.

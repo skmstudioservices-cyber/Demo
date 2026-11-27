@@ -35,6 +35,14 @@ Compliance-consultant lead gen, which pays well.
 
 Park. The monetisation is real but the host site is missing. Revisit if a compliance niche is ever registered.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an employer checklist for a compliance niche
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** epfo 3.0 launch date; epfo 3.0 features; uan aadhaar seeding; pf withdrawal paperless 2027; aadhaar centre near me

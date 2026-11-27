@@ -35,6 +35,14 @@ Compliance-consultant lead gen.
 
 Park as a candidate launch asset for a compliance niche.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a readiness checklist for a compliance niche
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** e-invoice reverse charge 1 January 2027 (no GSC data - no portfolio site ranks) | RCMDOM e-invoice (unverified) | RCMIMP e-invoicing (unverified) | self invoice IRN reverse charge (unverified)

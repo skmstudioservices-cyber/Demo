@@ -35,6 +35,14 @@ Fuel-card affiliate, which is the natural next click.
 
 Kill unless the surcharge is confirmed and dated. The maths is trivial and the payoff is under Rs 100 a month, which no one searches for.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a fuel-spend calculator embedded in a fuel-card page
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** sbi credit card fuel charges 1%; sbi card transportation charges december; fuel surcharge credit card india; petrol pump near me card accepted; fastag recharge 1% charge sbi. Demand evidence: NO first-party data - petrolpumpsnearme has no Search Console row matching any of these for 26 Aug-24 Nov 2026. Unverified.

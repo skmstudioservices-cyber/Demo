@@ -35,6 +35,14 @@ Exam-prep affiliate and study-material sales. Real intent.
 
 Build the table for the ten subjects that matter and link the notification for the rest. Scored 27 because the audience is small, not because the idea is bad.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a syllabus-change table template for any board
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** nios syllabus change 2027-28; nios new curriculum 86 subjects; nios class 10 syllabus 2027; nios class 12 syllabus change. Demand evidence: unmeasured — no volume source this run.

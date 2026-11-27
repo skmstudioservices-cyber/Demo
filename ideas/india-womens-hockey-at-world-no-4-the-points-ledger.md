@@ -34,6 +34,14 @@ None.
 
 Kill.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a ranking-points chart template
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** india women hockey ranking · fih pro league final bhopal 2026 · india vs malaysia hockey semifinal · fih world rankings women 2026 — no keyword-volume tool was available this session; verify before spending.

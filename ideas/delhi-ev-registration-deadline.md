@@ -35,6 +35,14 @@ Charger-installation lead gen and EV-finance affiliate. The intent is genuinely 
 
 Build it as the EV capacity index first and treat the deadline as the hook. The index survives the deadline; the deadline page does not.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** the charger-per-EV ratio table, reusable as a standing index
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** Delhi EV registration rule 2027 | electric three wheeler Delhi | Delhi EV policy 2026 | e-N1 goods carrier registration. Demand evidence: none collected - parked before keyword work.

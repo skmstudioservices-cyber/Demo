@@ -35,6 +35,14 @@ Affiliate, if a deals site existed.
 
 This is the seed asset for a deals site. Start collecting price history now, publish the first post-mortem after the next Black Friday. Collection first, page second.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a price-history dataset that seeds a deals niche
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** black friday india 2026 date | amazon black friday sale india | flipkart black friday sale end date | cyber monday india 2026 | was black friday actually cheaper

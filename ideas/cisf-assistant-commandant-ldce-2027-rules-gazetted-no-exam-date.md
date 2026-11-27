@@ -35,6 +35,14 @@ Exam-prep affiliate, thin.
 
 Add it to the examstatus alert list rather than building a page. Small audience, no date, no page.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** an alert-list entry
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** cisf ac ldce 2027; cisf assistant commandant departmental exam rules; upsc cisf ldce eligibility 2027. Demand evidence: unmeasured — no volume source this run.

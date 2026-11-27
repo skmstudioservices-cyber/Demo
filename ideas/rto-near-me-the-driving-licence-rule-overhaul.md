@@ -35,6 +35,14 @@ Driving-school affiliate and RTO agent lead gen, which the RTO site can host.
 
 Re-score it against rtoofficenearme as a portfolio asset. The new-niche framing was wrong; the idea is fine.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a document checklist attached to the RTO finder
+
+**Revisit after:** 2027-01-15 (next window)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** rto near me; driving licence apply online; learner licence test 75 percent; driving licence address change free; rto office near me open today; dl services free aadhaar authentication. Demand evidence: NO first-party data - no RTO property exists in the portfolio, so no Search Console row exists. New-niche estimate only.

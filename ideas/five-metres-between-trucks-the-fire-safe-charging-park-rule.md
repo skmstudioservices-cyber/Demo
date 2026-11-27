@@ -35,6 +35,14 @@ Weak. Operators are few and the audience is tiny.
 
 Fold the rule into the existing EV charging guide as a section, not a page. No search demand justifies its own URL.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a section inside the EV charging guide
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** ev charging station fire safety; truck charging park india; ev charger fire risk; fleet charging depot design; 5 metre separation ev charger. Demand evidence: none obtained. No GSC rows, no third-party volume figure - nothing printed.

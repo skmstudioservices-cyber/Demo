@@ -35,6 +35,14 @@ Ads plus a paid CSV download for researchers and journalism students. Weak becau
 
 Kill. It was killed for brand safety and that call is right: the 50% rule is a political proposal, not a dated fact, and the page would take a side by modelling it.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a one-off reference table for a civics explainer
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** UNVERIFIED (no Search Console data for digipincode on this cluster; no paid keyword tool connected) — 'delimitation lok sabha seats by state', 'how many lok sabha seats will tamil nadu get', '850 lok sabha seats state wise list', 'delimitation 2026 state wise seats', '50% seat increase which states', 'new lok sabha seats calculator'. Evidence: news-spike intent only — HT, India Today, ET and NDTV all ran state-share explainers on 27 Nov 2026 with no interactive table.

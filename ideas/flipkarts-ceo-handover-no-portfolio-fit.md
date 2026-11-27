@@ -34,6 +34,14 @@ None.
 
 Kill. Correctly flagged as no fit.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** flipkart ceo change; who is the new flipkart ceo; flipkart news today. Demand evidence: none - no portfolio site has standing on corporate appointments.

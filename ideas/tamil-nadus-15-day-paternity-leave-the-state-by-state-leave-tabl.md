@@ -35,6 +35,14 @@ HR-consultant lead gen, real but niche.
 
 Park. A good table with no home.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a state-by-state leave table for an HR niche
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** tamil nadu paternity leave 15 days - announced 26 Nov 2026 (The Hindu, 26 Nov 2026); paternity leave in india rules; central government paternity leave; maternity benefit act 1961

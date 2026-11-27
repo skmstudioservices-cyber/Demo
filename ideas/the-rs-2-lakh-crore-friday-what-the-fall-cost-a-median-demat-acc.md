@@ -34,6 +34,14 @@ None without a markets site.
 
 Kill. Good line, no home, no life.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a per-account loss calculator
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** UNVERIFIED — 'sensex fall today', 'why did market fall today', 'investor wealth lost today', 'nifty 25600'. Evidence: pure news-spike, no purchase intent, and the phrases are owned by Moneycontrol, ET and Business Standard within minutes.

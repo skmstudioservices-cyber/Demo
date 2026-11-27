@@ -35,6 +35,14 @@ Ads and jewellery or gifting affiliates in the week before the festival. The 202
 
 Build it in September 2027, not now. Parked correctly: the window is a year away. Set the revisit date to 15 September 2027 and let it fire.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** the seasonal generator template for any moonrise festival
+
+**Revisit after:** 2026-12-15 (build now if the window is open)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** karwa chauth 2027 date · karwa chauth chand timing (own GSC: 44 impressions, position 10.9, 26 Oct–24 Nov 2026) · karwachauth chand timing (own GSC: 269 impressions, position 8.0) · karwa chauth moon timing kolkata (own GSC: 8 impressions, position 8.4) · aaj chand kitne baje niklega (own GSC: 1 impression, position 1.0) — all figures from own Search Console, not a third-party estimate.

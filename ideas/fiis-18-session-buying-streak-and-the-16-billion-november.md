@@ -35,6 +35,14 @@ Broker affiliate, which pays well but needs a compliant markets site.
 
 Park until a markets niche exists. The streak itself is worthless in three weeks; the historical table is the only durable asset.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a 'what happened after past streaks' table, a genuine data asset
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** "fii dii data today" | "fii buying november 2026" | "why is nifty rising" | "fpi inflow india 2026" | "nifty target december 2026". Demand evidence: NSE provisional data for 26 Nov 2026 (FII +₹5,843.33 cr, DII +₹5,630.72 cr); Reuters 27 Nov 2026 ($16 bn November inflows, half of the year's outflows erased).

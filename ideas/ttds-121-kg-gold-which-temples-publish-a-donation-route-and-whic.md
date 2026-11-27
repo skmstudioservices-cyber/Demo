@@ -35,6 +35,14 @@ None — and monetising temple donations would be wrong.
 
 Kill on brand safety. Auditing a temple's finances is exactly the kind of religious controversy the list forbids.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — brand safety
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** ttd gold donation; tirupati temple donation online; temple donation near me; how to donate gold to tirumala; temples near me. Demand evidence: Google Trends India 27 Nov 2026 via socialtrends.app — 'ఆభరణాలు' (ornaments) 200+ searches, new today. Third-party aggregation of Google's rounded band; treat as directional only.

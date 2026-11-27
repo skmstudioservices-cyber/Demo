@@ -35,6 +35,14 @@ None directly.
 
 Park. Without a finance site this is a chart nobody will find.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** a running ledger template
+
+**Revisit after:** 2027-05-28 (six months)
+
 ## Carried from the Notion card
 
 - **Compact keywords:** upi transactions october 2026 · upi daily transaction value · upi record month · npci upi statistics — demand evidence: NPCI October 2026 data — 25.47 billion transactions, Rs 31.53 lakh crore, average Rs 1,01,707 crore a day (NPCI, via Mint, 1 Nov 2026). No keyword-volume tool run this session.

@@ -34,6 +34,14 @@ None — the audience is a few dozen institutions.
 
 Kill. Uncovered because almost nobody needs it.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — an audience of dozens
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** securitisation minimum ticket size 1 crore; rbi securitisation directions 2026; dematerialisation of securitisation notes; ptc investment minimum

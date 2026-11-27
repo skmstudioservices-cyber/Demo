@@ -35,6 +35,14 @@ None credible. No buyer arrives on a delimitation query.
 
 Kill. Two disqualifiers: political controversy and zero buying intent. It was killed once; keep it killed.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — the date spine is political
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** UNVERIFIED (no keyword tool; news-spike intent from 30+ articles on the story on 27 Nov 2026 per Nazariya's cluster count) — 'delimitation bill 2026 status', 'delimitation vote date parliament', 'women reservation bill delimitation 2026', 'delimitation tracker state share', '131st amendment bill status'.

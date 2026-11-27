@@ -34,6 +34,14 @@ None.
 
 Kill. Real date, no audience, no money. The card was right to mark it weak.
 
+## As a reusable asset
+
+If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+
+**Reusable as:** nothing — no audience to serve
+
+**Revisit after:** never — do not revisit without a new reason
+
 ## Carried from the Notion card
 
 - **Compact keywords:** rimc entrance exam 2026 date; rimc admit card december 2026; rimc exam centre 2026; rashtriya indian military college entrance exam date. Demand evidence: none. No GSC rows on examstatus or examcentrenearme for any RIMC query this session, and the candidate pool is a few hundred a year. No third-party volume figure available.
