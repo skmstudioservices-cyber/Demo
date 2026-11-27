@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical Shops Near Me — Find Spectacles & Eye Test Shops Nearby</title>
+<meta name="description" content="Find optical shops near you on a free OpenStreetMap map with distance and directions. Get spectacles, lenses and eye tests. No signup, no API key.">
+<link rel="canonical" href="https://opticiansnearme.pages.dev/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2563eb">
+<meta name="google-site-verification" content="GlkDu5ZL-CyyKjwPSj9d9X3Y2qsHUj_qAwRwxiLr7nI">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://opticiansnearme.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "Optical Shops Near Me", "item": "https://opticiansnearme.pages.dev/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find an optical shop near me?", "acceptedAnswer": {"@type": "Answer", "text": "Use the live map on this page. Tap Find near me or type your city, and every optical shop inside the radius appears with distance and directions. Free, no signup."}}, {"@type": "Question", "name": "Can I get an eye test at these shops?", "acceptedAnswer": {"@type": "Answer", "text": "Many Indian optical shops offer a free or low-cost eye test with purchase. Call the shop first, because testing hours and charges differ from shop to shop."}}, {"@type": "Question", "name": "How much do spectacles cost?", "acceptedAnswer": {"@type": "Answer", "text": "Prices depend on the frame and lens you choose and vary by shop and city, so compare two or three shops nearby before ordering. Always confirm the final price at the counter."}}, {"@type": "Question", "name": "Is the map data accurate?", "acceptedAnswer": {"@type": "Answer", "text": "Place locations come from OpenStreetMap contributors, which is crowd-sourced and usually reliable but can lag behind. Confirm timings and stock by phone before travelling."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Optical Shops Near Me", "about": {"@type": "Thing", "name": "optical shops"}, "inLanguage": "en-IN", "isAccessibleForFree": true}</script>
+</head>
+<body>
+<header class="top"><a href="/">← SKM Near Me</a> <b>· Optical Shops Near Me</b></header>
+<div class="wrap">
+  <h1>Optical Shops Near Me</h1>
+<p class="answer-first" style="background:#fff7ed;color:#7c2d12;border-left:4px solid #ea580c;padding:.7rem .9rem;border-radius:8px;margin:1rem 0;font-size:1.02rem;font-weight:500"><b>Quick answer:</b> Use the live map below to find optical shops near you — free OpenStreetMap, no signup, no API key. Tap “Find near me” or type any city.
+  <p class="sub">optical shops near you. Free map, no API key — data © OpenStreetMap contributors.</p>
+  <div class="controls">
+    <input id="city" type="search" placeholder="Type a city, e.g. Delhi" aria-label="City">
+    <button class="btn gh" id="go">Search city</button>
+    <button class="btn" id="geo">📍 Find near me</button>
+  </div>
+  <label class="meta">Radius
+    <select id="radius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="25">25 km</option></select>
+  </label>
+  <div class="status" id="status">Tap “Find near me”, or type a city.</div>
+  <div id="map"></div>
+  <div class="grid" id="out"></div>
+  <div class="foot">Map data © OpenStreetMap contributors (ODbL). Nearby search via the free Overpass API. No account or API key required.</div>
+</div>
+<script>window.CAT={label:"Optical Shops Near Me",tags:[["shop","optician"]]};</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/analytics.js"></script>
+</body>
+</html>
