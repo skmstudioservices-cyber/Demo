@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- STAGING COPY - demo repo. Source of truth: newsjack-radar build 2026-11-28. Promote by copying this file to the target site. -->
+<meta name="robots" content="noindex, nofollow">
+<title>PCS 2025 Reset Exposure Index — UPPSC revised merit list calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f2;
+    --paper-2:#f3ede4;
+    --ink:#1c1a17;
+    --ink-2:#4a453d;
+    --ink-3:#7a7367;
+    --rule:#d9d0c2;
+    --rule-2:#c3b8a6;
+    --accent:#b4441f;
+    --accent-soft:#f0e0d6;
+    --good:#3f6b46;
+    --good-soft:#e2ebdf;
+    --warn:#a86a12;
+    --warn-soft:#f6e8d0;
+    --bad:#8c2418;
+    --bad-soft:#f4ddd8;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#161513;
+      --paper-2:#1e1c19;
+      --ink:#f2ece2;
+      --ink-2:#c9c0b2;
+      --ink-3:#8e867a;
+      --rule:#332f2a;
+      --rule-2:#443f38;
+      --accent:#e0703f;
+      --accent-soft:#3a2418;
+      --good:#8fbd93;
+      --good-soft:#1f2b1f;
+      --warn:#e0a95a;
+      --warn-soft:#332616;
+      --bad:#e08a7c;
+      --bad-soft:#3a1f1a;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:16.5px;line-height:1.62;
+    background-image:
+      linear-gradient(90deg,rgba(180,68,31,.035) 1px,transparent 1px),
+      linear-gradient(rgba(180,68,31,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  /* ---------- masthead ---------- */
+  .mast{border-bottom:1px solid var(--rule);padding:18px 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .brand{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+  .brand b{color:var(--accent);font-weight:600}
+  .stamp{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+  /* ---------- hero ---------- */
+  header.hero{padding:44px 0 26px;border-bottom:1px solid var(--rule)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.05rem,4.6vw,3.35rem);line-height:1.06;margin:0 0 18px;letter-spacing:-.015em;max-width:22ch}
+  .dek{font-size:1.075rem;color:var(--ink-2);max-width:62ch;margin:0}
+  .dek b{color:var(--ink);font-weight:600}
+  /* ---------- answer box ---------- */
+  .answer{margin:26px 0 0;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:20px 22px}
+  .answer h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;font-weight:600}
+  .answer ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .answer li{display:grid;grid-template-columns:16px 1fr;gap:10px;font-size:.96rem;color:var(--ink-2)}
+  .answer li b{color:var(--ink);font-weight:600}
+  .tick{color:var(--accent);font-family:var(--mono);font-size:.9rem;line-height:1.55}
+  /* ---------- sections ---------- */
+  section{padding:38px 0;border-bottom:1px solid var(--rule)}
+  .sec-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;display:flex;align-items:center;gap:9px}
+  .sec-label::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}
+  h2.sec{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.7vw,2rem);margin:0 0 8px;letter-spacing:-.01em;line-height:1.15}
+  .sec-sub{color:var(--ink-2);margin:0 0 24px;max-width:64ch;font-size:.97rem}
+  /* ---------- quote ---------- */
+  blockquote{margin:0;border-left:2px solid var(--accent);padding:4px 0 4px 22px}
+  blockquote p{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.32;margin:0 0 10px;color:var(--ink)}
+  blockquote cite{font-family:var(--mono);font-size:11.5px;font-style:normal;color:var(--ink-3);letter-spacing:.03em}
+  /* ---------- calculator ---------- */
+  .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0;border:1px solid var(--rule-2);background:var(--paper-2)}
+  .inputs{padding:24px 22px;border-right:1px solid var(--rule)}
+  .outputs{padding:24px 22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  .field > label,.field > .flabel{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+  select,input[type=number]{
+    width:100%;padding:10px 12px;font-family:var(--sans);font-size:.95rem;color:var(--ink);
+    background:var(--paper);border:1px solid var(--rule-2);border-radius:2px;appearance:none;
+  }
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{position:relative;flex:1 1 auto;min-width:0}
+  .chip input{position:absolute;opacity:0;width:0;height:0}
+  .chip span{
+    display:block;padding:8px 10px;font-size:.83rem;text-align:center;cursor:pointer;
+    border:1px solid var(--rule-2);background:var(--paper);color:var(--ink-2);
+    border-radius:2px;transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px}
+  .hint{font-size:.79rem;color:var(--ink-3);margin:7px 0 0;line-height:1.45}
+  /* score readout */
+  .score-box{border:1px solid var(--rule-2);background:var(--paper);padding:18px 18px 16px}
+  .score-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .score-num{font-family:var(--serif);font-size:4.1rem;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .score-of{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
+  .band{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:2px;white-space:nowrap}
+  .band.low{background:var(--good-soft);color:var(--good)}
+  .band.mod{background:var(--warn-soft);color:var(--warn)}
+  .band.high{background:var(--bad-soft);color:var(--bad)}
+  .band.reset{background:var(--bad);color:var(--paper)}
+  .verdict{margin:14px 0 0;font-size:.95rem;color:var(--ink-2);line-height:1.55}
+  .verdict b{color:var(--ink)}
+  /* breakdown */
+  .breakdown{display:grid;gap:9px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:.82rem}
+  .row .rname{color:var(--ink-2)}
+  .row .rval{font-family:var(--mono);font-size:.8rem;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bar{grid-column:1/-1;height:5px;background:var(--rule);border-radius:3px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .28s ease}
+  .readout{border-top:1px dashed var(--rule-2);padding-top:14px;font-size:.87rem;color:var(--ink-2);line-height:1.55}
+  .readout b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  button{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:9px 13px;border:1px solid var(--rule-2);background:transparent;color:var(--ink-2);
+    cursor:pointer;border-radius:2px;transition:background .15s,color .15s;
+  }
+  button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--ink);border-color:var(--ink)}
+  /* ---------- tables ---------- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--paper-2)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+  caption{text-align:left;padding:12px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--rule)}
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:var(--paper)}
+  tbody tr:nth-child(even){background:rgba(180,68,31,.028)}
+  tbody tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.85rem}
+  td small{color:var(--ink-3);font-size:.78rem}
+  .hl{color:var(--accent);font-weight:600}
+  /* ---------- method ---------- */
+  .method{background:var(--paper-2);border:1px solid var(--rule);padding:20px 22px}
+  .formula{font-family:var(--mono);font-size:.82rem;line-height:1.9;color:var(--ink);overflow-x:auto;white-space:pre;margin:0 0 14px}
+  .weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:16px 0}
+  .w{background:var(--paper);padding:12px 13px}
+  .w .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+  .w .wv{font-family:var(--serif);font-size:1.45rem;line-height:1}
+  .note{font-size:.83rem;color:var(--ink-3);line-height:1.55;margin:14px 0 0}
+  .disclaimer{border-left:2px solid var(--warn);padding-left:14px;margin-top:18px;font-size:.88rem;color:var(--ink-2)}
+  /* ---------- footer ---------- */
+  footer{padding:30px 0 54px;font-size:.83rem;color:var(--ink-3);line-height:1.6}
+  footer b{color:var(--ink-2)}
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .srcline{margin:6px 0 0;padding-left:0;list-style:none}
+  .srcline li{padding:3px 0}
+  @media (max-width:820px){
+    .tool{grid-template-columns:1fr}
+    .inputs{border-right:none;border-bottom:1px solid var(--rule)}
+    h1{max-width:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="mast">
+    <div class="brand"><b>ExamStatus</b> · PCS 2025 reset tool</div>
+    <div class="stamp">Order dated 27 Nov 2026 · tool v1.0 · 28 Nov 2026</div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Allahabad High Court · PCS-2025 prelims result quashed</div>
+    <h1>Where does your PCS&nbsp;2025 attempt stand now?</h1>
+    <p class="dek">On 27 November 2026 the High Court cancelled the PCS-2025 prelims result and ordered the Mains held again. <b>Your prelims attempt stands. Your Mains attempt does not.</b> This tool scores how exposed your position is, and applies the court's own test for moving to the open list.</p>
+
+    <div class="answer">
+      <h2>The 60-second answer</h2>
+      <ul>
+        <li><span class="tick">01</span><span><b>The prelims is not being re-held.</b> The result was quashed, not the exam.</span></li>
+        <li><span class="tick">02</span><span><b>A revised merit list is ordered</b> on the prelims already held.</span></li>
+        <li><span class="tick">03</span><span><b>Mains and interviews are void.</b> Both will be conducted again.</span></li>
+        <li><span class="tick">04</span><span><b>No new date announced</b> as of 28 November 2026.</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <section>
+    <p class="sec-label">The rule, in the court's words</p>
+    <blockquote>
+      <p>“Open category is open for all at every stage of the examination and cannot be treated as a category reserved for unreserved candidates.”</p>
+      <cite>Allahabad High Court, Justice Manish Kumar Nigam · 27 November 2026</cite>
+    </blockquote>
+  </section>
+
+  <section id="tool">
+    <p class="sec-label">The calculator</p>
+    <h2 class="sec">PCS 2025 Reset Exposure Index</h2>
+    <p class="sec-sub">Four inputs you already know. The score is out of 100 and says how much of your 2025 attempt the order disturbs — not whether you will be selected.</p>
+
+    <div class="tool">
+      <div class="inputs">
+        <div class="field">
+          <label for="cat">Your category</label>
+          <select id="cat">
+            <option value="OBC" selected>OBC</option>
+            <option value="EWS">EWS</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+            <option value="UR">General / Unreserved</option>
+          </select>
+          <p class="hint" id="catHint">OBC: 2,993 candidates above the last unreserved selectee at prelims.</p>
+        </div>
+
+        <div class="field">
+          <span class="flabel">Stage you reached</span>
+          <div class="chips" role="radiogroup" aria-label="Stage reached">
+            <label class="chip"><input type="radio" name="stage" value="interview" checked><span>Interview</span></label>
+            <label class="chip"><input type="radio" name="stage" value="mains"><span>Mains</span></label>
+            <label class="chip"><input type="radio" name="stage" value="qualified"><span>Prelims pass</span></label>
+            <label class="chip"><input type="radio" name="stage" value="prelims"><span>Prelims only</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">Were your prelims marks above the last selected unreserved candidate's?</span>
+          <div class="chips" role="radiogroup" aria-label="Above the unreserved cut-off">
+            <label class="chip"><input type="radio" name="above" value="yes" checked><span>Yes, above</span></label>
+            <label class="chip"><input type="radio" name="above" value="no"><span>No, below</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="margin">By how many marks? (enter 0 if below)</label>
+          <input type="number" id="margin" value="8" min="0" max="120" step="0.5" inputmode="decimal">
+          <p class="hint">Margin bands: 0 = 0 pts · under 5 = 5 · 5 to 9.99 = 9 · 10 to 14.99 = 12 · 15+ = 15.</p>
+        </div>
+
+        <div class="actions">
+          <button class="primary" type="button" id="calc">Compute</button>
+          <button type="button" id="sample">Load sample</button>
+        </div>
+      </div>
+
+      <div class="outputs">
+        <div class="score-box">
+          <div class="score-top">
+            <div>
+              <div class="score-num" id="score">94</div>
+              <div class="score-of">EXPOSURE INDEX / 100</div>
+            </div>
+            <div class="band reset" id="band">Reset</div>
+          </div>
+          <p class="verdict" id="verdict"><b>You fall inside the court's reclassification.</b> You claimed a reserved category and scored above the last unreserved selectee, so the order places you in the open category at every stage. Expect your Mains and interview to be held again.</p>
+        </div>
+
+        <div class="breakdown" id="breakdown">
+          <div class="row"><span class="rname">Stage reached</span><span class="rval" id="v-stage">30 / 30</span><div class="bar"><i id="b-stage" style="width:100%"></i></div></div>
+          <div class="row"><span class="rname">Above the unreserved cut-off</span><span class="rval" id="v-above">30 / 30</span><div class="bar"><i id="b-above" style="width:100%"></i></div></div>
+          <div class="row"><span class="rname">Category crowd reclassified</span><span class="rval" id="v-crowd">25.0 / 25</span><div class="bar"><i id="b-crowd" style="width:100%"></i></div></div>
+          <div class="row"><span class="rname">Marks margin</span><span class="rval" id="v-margin">9 / 15</span><div class="bar"><i id="b-margin" style="width:60%"></i></div></div>
+        </div>
+
+        <div class="readout" id="readout">
+          Your category has <b>2,993</b> candidates above the last unreserved selectee at prelims — <b>66.0%</b> of all 4,533 reclassified. Across both stages, 4,533 of the 11,727 Mains-qualified candidates (<b>38.7%</b>) sit above that line.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">The funnel</p>
+    <h2 class="sec">What the order sends back to the start</h2>
+    <p class="sec-sub">Every figure below is reported by the outlet named and dated 27 November 2026. The last three rows are the work now void.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>UPPSC PCS 2025 selection funnel · pre-order position</caption>
+        <thead>
+          <tr><th>Stage</th><th class="num">Candidates</th><th>When</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Posts advertised</td><td class="num">814</td><td>—</td><td><small>Indian Express, 27 Nov 2026</small></td></tr>
+          <tr><td>Applications received</td><td class="num">6,26,387</td><td>—</td><td><small>Indian Express, 27 Nov 2026</small></td></tr>
+          <tr><td>Appeared in prelims</td><td class="num">2,65,270</td><td>12 Oct 2025</td><td><small>Hindustan Times, 27 Nov 2026</small></td></tr>
+          <tr><td>Qualified for Mains <span class="hl">(quashed)</span></td><td class="num">11,727</td><td>declared 1 Dec 2025</td><td><small>Indian Express, 27 Nov 2026</small></td></tr>
+          <tr><td>Appeared in Mains <span class="hl">(void)</span></td><td class="num">10,284</td><td>29 Mar – 1 Apr 2026</td><td><small>Hindustan Times, 27 Nov 2026</small></td></tr>
+          <tr><td>Shortlisted for interview <span class="hl">(void)</span></td><td class="num">2,297</td><td>declared 17 Sep 2026</td><td><small>Indian Express, 27 Nov 2026</small></td></tr>
+          <tr><td>Interviews held <span class="hl">(void)</span></td><td class="num">2,297</td><td>28 Sep – 24 Oct 2026</td><td><small>Hindustan Times, 27 Nov 2026</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="sec-label">Who is affected</p>
+    <h2 class="sec">The commission's own numbers</h2>
+    <p class="sec-sub">From the supplementary affidavit UPPSC filed in the case. This is the table the calculator reads.</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Reserved-category candidates above the last selected unreserved candidate</caption>
+        <thead>
+          <tr><th>Category</th><th class="num">At prelims</th><th class="num">At Mains</th><th>Share of the 4,533</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OBC</td><td class="num">2,993</td><td class="num">579</td><td>66.03%</td></tr>
+          <tr><td>EWS</td><td class="num">921</td><td class="num">168</td><td>20.32%</td></tr>
+          <tr><td>SC</td><td class="num">464</td><td class="num">158</td><td>10.24%</td></tr>
+          <tr><td>ST</td><td class="num">155</td><td class="num">5</td><td>3.42%</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>4,533</b></td><td class="num"><b>910</b></td><td><b>100%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Prelims split: The Hindu and Hindustan Times, 27 November 2026. Mains split: Hindustan Times, 27 November 2026. Shares are this tool's own arithmetic on the reported counts.</p>
+  </section>
+
+  <section>
+    <p class="sec-label">How the score works</p>
+    <h2 class="sec">The formula, in full</h2>
+    <p class="sec-sub">No hidden weights. Four components, fixed maxima, added and rounded.</p>
+    <div class="method">
+      <pre class="formula">index = S(stage) + A(cut-off) + C(category) + M(margin)
+
+S  stage reached        0 – 30
+A  above the last UR    0 – 30
+C  category crowd       0 – 25   C = 25 × √(your category's count ÷ 2,993)
+M  marks margin         0 – 15</pre>
+      <div class="weights">
+        <div class="w"><div class="wl">Stage reached</div><div class="wv">30</div><div class="note" style="margin:6px 0 0">Interview 30 · Mains 20 · Prelims pass 12 · Prelims only 4</div></div>
+        <div class="w"><div class="wl">Above cut-off</div><div class="wv">30</div><div class="note" style="margin:6px 0 0">Above 30 · Below 5</div></div>
+        <div class="w"><div class="wl">Category crowd</div><div class="wv">25</div><div class="note" style="margin:6px 0 0">Square-root curve on the affidavit count</div></div>
+        <div class="w"><div class="wl">Marks margin</div><div class="wv">15</div><div class="note" style="margin:6px 0 0">15+ marks 15 · 10–14.99 12 · 5–9.99 9 · &lt;5 5 · ≤0 0</div></div>
+      </div>
+      <p class="note"><b>Bands.</b> 0–24 Low: your position likely holds. 25–49 Moderate: your list changes around you. 50–74 High: assume your stage result is replaced. 75–100 Reset: plan for a fresh Mains now.</p>
+      <p class="note"><b>Why these weights.</b> Stage carries the most because the order voids the Mains and interviews for anyone who reached them. The cut-off test is the court's actual legal test, so it carries the same weight. The category crowd is a data input, not a judgement — it scales with the square root so OBC's 2,993 does not flatten SC's 155 to zero. The margin is the finest signal and carries the least.</p>
+      <div class="disclaimer"><b>Not a prediction.</b> This is a planning index built on reported figures, not an estimate of your selection. Only UPPSC's revised list decides that. Figures are as published on 27 November 2026 and may change if the commission appeals.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Sources.</b> The Hindu, “Allahabad High Court scraps UPPSC PCS 2025 prelims result over reservation rules, orders fresh mains”, 27 Nov 2026 · Indian Express, “Allahabad HC scraps UPPSC PCS 2025 prelims result, orders fresh mains exam”, 27 Nov 2026 · Hindustan Times, “Allahabad HC quashes UP PCS 2025 prelims results, orders revised merit list”, 27 Nov 2026 · NDTV and India Today, 27 Nov 2026.</p>
+    <ul class="srcline">
+      <li><a href="https://www.thehindu.com/news/national/uttar-pradesh/allahabad-high-court-scraps-uppsc-pcs-2025-prelims-result-over-reservation-rules-orders-fresh-mains/article71751417.ece">thehindu.com — 27 Nov 2026</a></li>
+      <li><a href="https://indianexpress.com/article/education/allahabad-high-court-quashes-uppsc-pcs-2025-prelims-result-orders-fresh-mains-10981361/">indianexpress.com — 27 Nov 2026</a></li>
+      <li><a href="https://www.hindustantimes.com/cities/lucknow-news/allahabad-hc-quashes-up-pcs-2025-prelims-results-orders-revised-merit-list-101795800234241.html">hindustantimes.com — 27 Nov 2026</a></li>
+    </ul>
+    <p style="margin-top:16px">ExamStatus is not affiliated with UPPSC or the Allahabad High Court. Percentages marked as own arithmetic are calculated on the reported counts. If UPPSC appeals, this page is corrected within 24 hours.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Counts of reserved-category candidates above the last selected unreserved
+  // candidate at the prelims stage, from UPPSC's supplementary affidavit as
+  // reported by The Hindu and Hindustan Times, 27 November 2026.
+  var CROWD = { OBC:2993, EWS:921, SC:464, ST:155, UR:0 };
+  var TOTAL_RECLASSIFIED = 4533;
+  var MAINS_QUALIFIED = 11727;
+
+  var STAGE_PTS = { interview:30, mains:20, qualified:12, prelims:4 };
+  var STAGE_NAME = {
+    interview:"interview stage",
+    mains:"Mains appeared",
+    qualified:"prelims qualified",
+    prelims:"prelims appeared"
+  };
+  var CAT_NAME = { OBC:"OBC", EWS:"EWS", SC:"SC", ST:"ST", UR:"General / Unreserved" };
+
+  function marginPoints(above, margin){
+    if(!above) return 0;
+    if(margin >= 15) return 15;
+    if(margin >= 10) return 12;
+    if(margin >= 5)  return 9;
+    if(margin > 0)   return 5;
+    return 0;
+  }
+
+  function crowdPoints(cat){
+    if(!CROWD[cat]) return 0;
+    return 25 * Math.sqrt(CROWD[cat] / CROWD.OBC);
+  }
+
+  function bandFor(score){
+    if(score < 25) return {key:"low",   label:"Low"};
+    if(score < 50) return {key:"mod",   label:"Moderate"};
+    if(score < 75) return {key:"high",  label:"High"};
+    return {key:"reset", label:"Reset"};
+  }
+
+  function verdictFor(cat, above, stage, score){
+    var reserved = cat !== "UR";
+    if(reserved && above){
+      return "<b>You fall inside the court's reclassification.</b> You claimed a reserved category and scored above the last unreserved selectee, so the order places you in the open category at every stage. Expect your " + (stage === "interview" || stage === "mains" ? "Mains and interview" : "Mains") + " to be held again.";
+    }
+    if(!reserved && above){
+      return "<b>Nothing moves you — but your competition grows.</b> As a General/Unreserved candidate your marks stand, and up to 4,533 reclassified candidates may now appear in the open list you compete against. Plan for a higher effective cut-off.";
+    }
+    if(reserved && !above){
+      return "<b>The reclassification does not apply to you.</b> You are below the last unreserved selectee, so your position stays inside your own category list. Your list still changes, because the revised open list is redrawn from the same prelims marks.";
+    }
+    return "<b>Your position is largely untouched.</b> You are below the unreserved cut-off and in the open category, so the reclassification moves people around you rather than over you. Watch the revised list for cut-off movement, not for a category shift.";
+  }
+
+  function fmt(n, d){
+    return n.toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+
+  function compute(){
+    var cat    = document.getElementById("cat").value;
+    var stage  = (document.querySelector('input[name="stage"]:checked') || {}).value || "interview";
+    var above  = (document.querySelector('input[name="above"]:checked') || {}).value === "yes";
+    var margin = parseFloat(document.getElementById("margin").value);
+    if(isNaN(margin) || margin < 0) margin = 0;
+
+    var s = STAGE_PTS[stage];
+    var a = above ? 30 : 5;
+    var c = crowdPoints(cat);
+    var m = marginPoints(above, margin);
+    var score = Math.round(s + a + c + m);
+    if(score > 100) score = 100;
+
+    var band = bandFor(score);
+
+    document.getElementById("score").textContent = score;
+    var bandEl = document.getElementById("band");
+    bandEl.textContent = band.label;
+    bandEl.className = "band " + band.key;
+
+    document.getElementById("verdict").innerHTML = verdictFor(cat, above, stage, score);
+
+    document.getElementById("v-stage").textContent  = s + " / 30";
+    document.getElementById("v-above").textContent  = a + " / 30";
+    document.getElementById("v-crowd").textContent  = fmt(c,1) + " / 25";
+    document.getElementById("v-margin").textContent = m + " / 15";
+    document.getElementById("b-stage").style.width  = (s/30*100) + "%";
+    document.getElementById("b-above").style.width  = (a/30*100) + "%";
+    document.getElementById("b-crowd").style.width  = (c/25*100) + "%";
+    document.getElementById("b-margin").style.width = (m/15*100) + "%";
+
+    var count = CROWD[cat];
+    var shareOfReclass = count ? (count / TOTAL_RECLASSIFIED * 100) : 0;
+    var shareOfList = TOTAL_RECLASSIFIED / MAINS_QUALIFIED * 100;
+
+    var readout;
+    if(count){
+      readout = "Your category has <b>" + fmt(count,0) + "</b> candidates above the last unreserved selectee at prelims — <b>" +
+        fmt(shareOfReclass,1) + "%</b> of all 4,533 reclassified. Across both stages, 4,533 of the 11,727 Mains-qualified candidates (<b>" +
+        fmt(shareOfList,1) + "%</b>) sit above that line.";
+    } else {
+      readout = "The open category has <b>no reclassified candidates of its own</b>, but up to <b>4,533</b> reserved-category candidates may join it — <b>" +
+        fmt(shareOfList,1) + "%</b> of the 11,727 Mains-qualified list. That is the size of the crowd your marks now compete against.";
+    }
+    if(stage === "interview"){
+      readout += " You reached the interview stage: your Mains and interview are void and will be held again.";
+    }
+    document.getElementById("readout").innerHTML = readout;
+
+    document.getElementById("catHint").textContent = count
+      ? CAT_NAME[cat] + ": " + fmt(count,0) + " candidates above the last unreserved selectee at prelims."
+      : "General / Unreserved: the open list grows by up to 4,533 candidates.";
+  }
+
+  function loadSample(){
+    document.getElementById("cat").value = "OBC";
+    document.querySelector('input[name="stage"][value="interview"]').checked = true;
+    document.querySelector('input[name="above"][value="yes"]').checked = true;
+    document.getElementById("margin").value = 8;
+    compute();
+  }
+
+  document.getElementById("calc").addEventListener("click", compute);
+  document.getElementById("sample").addEventListener("click", loadSample);
+  ["cat","margin"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", compute);
+    document.getElementById(id).addEventListener("change", compute);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="stage"],input[name="above"]'), function(el){
+    el.addEventListener("change", compute);
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>
