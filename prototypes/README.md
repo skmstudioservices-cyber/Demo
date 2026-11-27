@@ -35,6 +35,14 @@ prototypes/
 4. Take the title, meta description and schema from `spec.md`.
 5. Set `status` to `promoted` in `meta.json` here and note the live URL, so the next build does not redo it.
 
+## Deployment
+
+Pushes to `main` deploy through `.github/workflows/deploy.yml` (Cloudflare Pages, project `demo-vmv`, live at <https://demo-vmv.pages.dev>). The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`. Override the project with a repository variable `CLOUDFLARE_PAGES_PROJECT` if the name ever changes.
+
+If the Deploy workflow fails on "CLOUDFLARE_API_TOKEN is empty", the push landed but the site did not update. The build is still on GitHub and can be pulled; the staging URL simply will not exist until the secret is added.
+
+To test a build without waiting for a deploy, open `prototypes/<slug>/index.html` from a local clone — every prototype is self-contained and works from the filesystem.
+
 ## Why folders and not branches
 
 A folder is the pull unit: copy one directory into the target repo and the whole build travels with its spec and draft. Branches would work too, but every promotion would need a merge and the staging site would still only serve one branch at a time. Folders keep every build testable on one URL at once. Each build is tagged (`build/<slug>-<date>`) so a frozen version can be pulled later.
