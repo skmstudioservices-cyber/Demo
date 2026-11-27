@@ -1899,5 +1899,166 @@
   "notion_url": "https://app.notion.com/425d732a925f8146ad25d7fadc4b327c",
   "reuse_as": "nothing",
   "revisit_after": "never — do not revisit without a new reason"
+ },
+ {
+  "slug": "karthigai-deepam-2026-which-temple-lights-the-lamp-tonight",
+  "title": "Karthigai Deepam 2026 - which temple lights the lamp tonight",
+  "verdict": "WEAK",
+  "notion_score": 21,
+  "revival": 3,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 1,
+  "site": "templesnearme - the only site in the portfolio with a temple-by-city index.",
+  "how_it_works": "A festival-night page: which temples in a city light the Karthigai Deepam, at what time, and how to get there.",
+  "build": "Pull panchang timing per city, list major temples from the OSM layer, add a lamp-lighting-time column and a map.",
+  "build_hours": 4,
+  "money": "Almost nothing. Temples are free to enter; the only route is ads on a one-night traffic spike.",
+  "pros": [
+   "The portfolio already has the temple inventory",
+   "A true annual repeat, so one build runs every November"
+  ],
+  "cons": [
+   "One-day window; by the time the page ranks the festival is over",
+   "The 2026 news is a Supreme Court contempt matter over a disputed ritual - the exact religious dispute the brand-safety list excludes"
+  ],
+  "fix": "Build it as a panchang-timing template, not a news page: a generator that takes any festival date and produces city-wise timings for templesnearme. The news hook stays out entirely.",
+  "keywords": "karthigai deepam 2026 date | karthigai deepam timing | deepam near me. Demand evidence: none collected - the Google Trends IN list on 27 Nov 2026 did not carry the query.",
+  "data_needed": "Supreme Court direction that the lamp be lit at the Deepathoon pillar on 28 Nov 2026 (The Hindu, 27 Nov 2026); per-city timings need a panchang source.",
+  "risk": "HIGH. 2026 story is a contempt matter over a disputed temple ritual. Religious dispute is on the brand-safety list. Risk 2/5.",
+  "source_trend": "https://www.thehindu.com/news/top-news-of-the-day-union-cabinet-clears-delimitation-bill-supreme-court-orders-karthigai-lamp-to-be-lit-on-deepathoon-at-thirupparankundram-on-november-28-and-more/article71750622.ece",
+  "notion_url": "https://app.notion.com/425d732a925f811ca77bf467b9d88c7d",
+  "reuse_as": "a festival-timing generator for templesnearme, one template serving every lamp festival",
+  "revisit_after": "2027-11-15 (next Karthigai Deepam)"
+ },
+ {
+  "slug": "school-winter-holidays-december-2026-state-wise-table",
+  "title": "School winter holidays December 2026 - state-wise table",
+  "verdict": "PARK",
+  "notion_score": 28,
+  "revival": 6,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "examstatus - the only education-calendar audience in the portfolio, and it returns no Search Console query rows, so this is a link play first.",
+  "how_it_works": "One table: every state's December school closure and reopening dates, each tied to the circular that set it.",
+  "build": "Collect 15-20 state education department circulars, one column per state, a source link per row, and a confirmed-by-circular flag.",
+  "build_hours": 6,
+  "money": "Very little. Parents search this in December and buy nothing from an exam site. Realistic value is links from local news and school groups.",
+  "pros": [
+   "Genuinely under-served: most coverage is one national article that warns the dates differ",
+   "Cheap to refresh every November"
+  ],
+  "cons": [
+   "No money page in the portfolio a parent would act on",
+   "A gazetted holiday is not a school holiday; the page can be wrong at district level even when the state is right"
+  ],
+  "fix": "Only worth it once a parenting or school-finder site exists. If the links are wanted, ship it as a free ICS calendar download - add your state's winter break to your phone - which is the reusable shape, not the article.",
+  "keywords": "school winter vacation 2026 delhi | winter holidays december 2026 up schools | school holidays kerala december 2026. Demand evidence: none collected - no named source with a volume found on 28 Nov 2026.",
+  "data_needed": "State-wise closure and reopening dates from each state education department circular (Times of India Education, 27 Nov 2026). The article warns a gazetted holiday is not a school holiday.",
+  "risk": "Low, but every date must be tied to a circular; schools differ within a state. Risk 4/5.",
+  "source_trend": "https://www.educationtimes.com/news-school-holidays-in-december-2026-state-wise-school-closure-dates-winter-vacation-schedule-and-reopening-dates-for-delhi-up-tamil-nadu-kerala-and-more/articleshow/136206845.cms",
+  "notion_url": "https://app.notion.com/425d732a925f812b901ae23bea271392",
+  "reuse_as": "an ICS calendar generator for state school breaks and exam dates",
+  "revisit_after": "2027-11-20 (next December cycle)"
+ },
+ {
+  "slug": "vaikuntha-ekadashi-20-december-the-south-india-temple-window",
+  "title": "Vaikuntha Ekadashi 20 December - the South India temple window",
+  "verdict": "PARK",
+  "notion_score": 28,
+  "revival": 5,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 22,
+  "site": "templesnearme - the only site that can answer which temple, which gate, what time.",
+  "how_it_works": "A page for the biggest Vaishnavite darshan day of the year: which temples open the Vaikuntha Dwaram, at what hour, and how the queue works.",
+  "build": "Per temple: opening time of the northern gate, queue entry point, previous year's crowd pattern. Srirangam, Tirupati, Kanchipuram, Melkote and Thiruvallikeni cover most demand.",
+  "build_hours": 5,
+  "money": "Thin. Darshan is free; the only commerce is travel and stay, which belongs on hotelnearme.",
+  "pros": [
+   "Very high local intent on one day, and templesnearme already has city pages",
+   "Repeats every Dhanurmasam, so the build amortises"
+  ],
+  "cons": [
+   "The calendar is contested: some listings put Gita Jayanti on 19 December, some on 20",
+   "No purchase intent of its own"
+  ],
+  "fix": "Wait until templesnearme has a darshan-timing dataset. Then this is one row in a big-darshan-days table and the calendar dispute is a footnote instead of the headline risk.",
+  "keywords": "vaikuntha ekadashi 2026 date | vaikuntha ekadashi srirangam | gita jayanti 2026. Demand evidence: none collected - no named source with a volume.",
+  "data_needed": "Vaikuntha Ekadashi 20 Dec 2026 (Drik Panchang, read 28 Nov 2026); per-temple gate timings need each temple's own notice.",
+  "risk": "Medium. Calendar disputes between panchangs must be named, not settled. Risk 3/5.",
+  "source_trend": "https://www.drikpanchang.com/festivals/month/festivals-december.html",
+  "notion_url": "https://app.notion.com/425d732a925f81249f8deb308b7c7e42",
+  "reuse_as": "an annual darshan-calendar reference table",
+  "revisit_after": "2027-12-05 (next Dhanurmasam)"
+ },
+ {
+  "slug": "ibps-po-mains-scorecard-day-page",
+  "title": "IBPS PO Mains scorecard day page",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 4,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "examstatus - the results tracker.",
+  "how_it_works": "A same-day page for the IBPS PO Mains scorecard release: what it shows, what the cut-off means, what happens next.",
+  "build": "A short how-to plus the previous year's cut-off table, sourced from the IBPS notice.",
+  "build_hours": 3,
+  "money": "Email capture for the interview call list. No purchase intent at this moment.",
+  "pros": [
+   "examstatus is built for exactly this shape",
+   "Cheap, and the page keeps working for the interview stage"
+  ],
+  "cons": [
+   "Three-day window and the scorecard is behind a login - the page can only explain, not deliver",
+   "Bank-exam portals are phishing magnets; any link error is a reputational risk"
+  ],
+  "fix": "Do not build one-off result pages. Fold every result into the standing weekly results board already in the pipeline and let this be a row on it.",
+  "keywords": "ibps po mains scorecard 2026 (Google Trends IN, 5K+ on 27 Nov 2026 - third-party estimate) | ibps po mains result.",
+  "data_needed": "Scorecard link and steps from the IBPS notice; last year's cut-offs for comparison.",
+  "risk": "Low, but never link a mirror - only ibps.in. Risk 4/5.",
+  "source_trend": "https://tallyrake.com/trending/",
+  "notion_url": "https://app.notion.com/425d732a925f81a7a2bbd0995e3323d0",
+  "reuse_as": "the standing weekly results board on examstatus",
+  "revisit_after": "2027-11-20 (next IBPS cycle)"
+ },
+ {
+  "slug": "up-psc-prelims-result-cancelled-what-the-high-court-order-changes",
+  "title": "UP PSC prelims result cancelled - what the High Court order changes",
+  "verdict": "WEAK",
+  "notion_score": 24,
+  "revival": 2,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 10,
+  "site": "examstatus - the results and job-status tracker.",
+  "how_it_works": "A plain explainer of the Allahabad High Court order cancelling the UP PCS 2025 prelims result: what it says, who it affects, what the commission says it will do.",
+  "build": "Read the order, extract the operative paragraphs, quote them. No interpretation beyond what the order states.",
+  "build_hours": 5,
+  "money": "Email capture only. Candidates in limbo do not buy anything from an exam tracker.",
+  "pros": [
+   "Large, anxious, well-defined audience",
+   "examstatus already tracks this kind of event"
+  ],
+  "cons": [
+   "A live court matter, on the brand-safety list for a site with no legal standing",
+   "The story moves daily; a day-stale page is worse than none",
+   "Only search evidence is a 200+ Google Trends bucket - thin"
+  ],
+  "fix": "Do not build it as a page. Build it as a status row on the standing results board linking to the order, and only if it can be updated within 24 hours of each hearing.",
+  "keywords": "up pcs prelims result cancelled | uppsc pcs 2025 result | allahabad high court pcs order. Demand evidence: 200+ searches, Google Trends IN bucket, 27 Nov 2026 (third-party estimate) - low confidence.",
+  "data_needed": "The order itself, before anything is published. The news item used to spot the trend (Top Charts, 27 Nov 2026) is not a sufficient source.",
+  "risk": "HIGH. Live court matter. Report only what the order says, attributed, never speculate on a re-exam. Risk 2/5.",
+  "source_trend": "https://topchartslive.com/en/what-india-is-googling-right-now/",
+  "notion_url": "https://app.notion.com/425d732a925f81899a18c2ca40d868b0",
+  "reuse_as": "a row convention on the results board - not a standalone asset",
+  "revisit_after": "2027-06-01 (only if the case settles and a re-exam date is published)"
  }
 ]

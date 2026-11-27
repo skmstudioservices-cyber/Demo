@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTET Dec 2026 Exam Day Planner — centre, departure time, stay-or-drive</title>
+<meta name="description" content="Work out when to leave for your CTET December 2026 centre on 12 or 13 December, whether you need a hotel the night before, and what to carry. Free, no login.">
+<style>
+:root{--ink:#111827;--mut:#5b6472;--line:#e5e7eb;--bg:#f7f8fa;--acc:#0b6b57;--acc2:#e8f5f1;--warn:#a1521b;--warnbg:#fdf3e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--mut);margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+h2{font-size:17px;margin:0 0 12px;letter-spacing:.01em}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 5px;text-transform:uppercase;letter-spacing:.04em}
+input,select{width:100%;padding:10px 12px;border:1px solid #cfd5dd;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:4px}
+.stat{background:var(--acc2);border-radius:10px;padding:14px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#2c6b5c;font-weight:700}
+.stat .v{font-size:22px;font-weight:700;margin-top:4px}
+.stat .n{font-size:12px;color:var(--mut);margin-top:2px}
+.verdict{border-left:4px solid var(--acc);background:#fff;padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0 0}
+.verdict.warn{border-left-color:var(--warn);background:var(--warnbg)}
+.verdict b{display:block;font-size:15px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:4px 0}
+.note{font-size:13px;color:var(--mut)}
+.src{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.src a{color:var(--acc)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#eef1f5;color:#3c4655;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+@media print{.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>CTET December 2026 — exam day planner</h1>
+  <p class="sub">Paper 1 and Paper 2 run on <b>12 and 13 December 2026</b> in pen-and-paper OMR mode. The city slip is out; the admit card comes two days before your date. This works out your departure time, whether to book a room, and what to carry.</p>
+</header>
+
+<section class="card">
+  <h2>1. Your exam</h2>
+  <div class="grid">
+    <div>
+      <label for="paper">Paper</label>
+      <select id="paper">
+        <option value="1">Paper 1 — Classes I–V</option>
+        <option value="2" selected>Paper 2 — Classes VI–VIII</option>
+      </select>
+    </div>
+    <div>
+      <label for="examdate">Exam date on your slip</label>
+      <select id="examdate">
+        <option value="2026-12-12">Saturday 12 December 2026</option>
+        <option value="2026-12-13">Sunday 13 December 2026</option>
+      </select>
+    </div>
+    <div>
+      <label for="shift">Shift reporting time (from admit card)</label>
+      <select id="shift">
+        <option value="09:30" selected>Morning — 09:30 reporting</option>
+        <option value="14:00">Afternoon — 14:00 reporting</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Your travel</h2>
+  <div class="grid">
+    <div>
+      <label for="km">Distance from home to centre city (km)</label>
+      <input id="km" type="number" min="0" max="2000" step="1" value="60">
+    </div>
+    <div>
+      <label for="mode">How you will travel</label>
+      <select id="mode">
+        <option value="40">City bus / shared auto (40 km/h)</option>
+        <option value="25">Own two-wheeler (25 km/h in traffic)</option>
+        <option value="45" selected>Cab or own car (45 km/h)</option>
+        <option value="65">Highway car (65 km/h)</option>
+        <option value="80">Train (80 km/h average, plus station time)</option>
+      </select>
+    </div>
+    <div>
+      <label for="buffer">Safety buffer you want (minutes)</label>
+      <input id="buffer" type="number" min="30" max="240" step="15" value="60">
+    </div>
+  </div>
+  <p class="note">Gates usually close well before the paper starts. Use the reporting time printed on your own admit card, not the one here, if the two differ.</p>
+</section>
+
+<section class="card">
+  <h2>3. The answer</h2>
+  <div class="out" id="stats"></div>
+  <div id="verdict"></div>
+  <table>
+    <thead><tr><th>Milestone</th><th>Date</th><th>Days from today</th></tr></thead>
+    <tbody id="milestones"></tbody>
+  </table>
+  <div id="checklist" style="margin-top:18px"></div>
+</section>
+
+<section class="card">
+  <h2>What the planner assumes</h2>
+  <ul>
+    <li>Travel time = distance ÷ the average speed for your mode. It is a planning estimate, not a route.</li>
+    <li>Leave-by time = reporting time − travel time − your buffer.</li>
+    <li>If travel time is over 90 minutes each way, or leave-by falls before 05:30, the planner recommends a room in the centre city the night before.</li>
+    <li>Admit card date follows CBSE's own rule: released two days before the exam (public notice, 14 September 2026).</li>
+    <li>Centre counts shown are <b>sample data</b> from the exam-centre pages, not the official allotment.</li>
+  </ul>
+</section>
+
+<p class="src">
+  Dates: CBSE public notice on the 22nd CTET, 14 September 2026 — 12 and 13 December 2026, city slip 15 days before, admit card 2 days before. City slip actually released 27 November 2026 (Times of India, 27 November 2026). This page is a planning aid; the admit card is the only document that decides your centre.
+</p>
+</div>
+
+<script>
+const MILESTONES = [
+  {name:"City intimation slip released", date:"2026-11-27"},
+  {name:"Admit card released (2 days before)", date:"2026-12-10"},
+  {name:"Exam day — Paper 1 and Paper 2", date:null}
+];
+const $ = id => document.getElementById(id);
+const fmt = d => d.toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+const midnight = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const days = (a,b) => Math.round((b-a)/86400000);
+function hhmm(mins){
+  let h=Math.floor(mins/60)%24, m=Math.round(mins%60);
+  const ap = h>=12?"pm":"am"; let h12=h%12; if(h12===0)h12=12;
+  return h12+":"+String(m).padStart(2,"0")+" "+ap;
+}
+function run(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const examStr = $("examdate").value;
+  const exam = midnight(examStr);
+  const shift = $("shift").value.split(":").map(Number);
+  const reportMins = shift[0]*60+shift[1];
+  const km = Math.max(0, Number($("km").value)||0);
+  const speed = Number($("mode").value);
+  const buffer = Math.max(30, Number($("buffer").value)||60);
+
+  const travel = km/speed*60;                       // minutes
+  const leaveAt = reportMins - travel - buffer;     // minutes from midnight
+  const dExam = days(today, exam);
+  const admit = new Date(exam); admit.setDate(admit.getDate()-2);
+  const dAdmit = days(today, admit);
+
+  $("stats").innerHTML = [
+    ["Days to admit card", dAdmit>0?dAdmit+" days":"Released", "on "+fmt(admit)],
+    ["Days to exam", dExam>0?dExam+" days":"Exam day", fmt(exam)],
+    ["Travel time", Math.round(travel)+" min", km+" km at "+speed+" km/h"],
+    ["Leave home by", hhmm(leaveAt), (leaveAt<0?"previous day — see below":"to be at the gate by "+hhmm(reportMins))]
+  ].map(([k,v,n])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+
+  const overnight = travel > 90 || leaveAt < 330;
+  const v = $("verdict");
+  if(overnight){
+    v.className="verdict warn";
+    v.innerHTML = "<b>Book a room in the centre city for the night before.</b>"+
+      (travel>90 ? "Your one-way travel is about "+Math.round(travel)+" minutes, which leaves no margin for a delayed bus or a wrong gate. " : "")+
+      (leaveAt<330 ? "Leaving on the day means starting before 5:30 am. " : "")+
+      "Search the centre city on the hotel pages, then confirm the distance to the centre from your admit card.";
+  } else {
+    v.className="verdict";
+    v.innerHTML = "<b>You can travel on the day.</b> Leave by <b>"+hhmm(leaveAt)+"</b>, which gives you "+
+      Math.round(travel)+" minutes of travel plus a "+buffer+"-minute buffer before reporting at "+hhmm(reportMins)+".";
+  }
+
+  const rows = MILESTONES.map(m=>{
+    const dt = m.date? midnight(m.date) : exam;
+    const label = m.date? fmt(dt) : fmt(dt);
+    const dd = days(today, dt);
+    return `<tr><td>${m.name}</td><td>${label}</td><td>${dd>0?dd+" days":(dd===0?"today":"past")}</td></tr>`;
+  }).join("");
+  $("milestones").innerHTML = rows;
+
+  $("checklist").innerHTML = "<h2>Carry this</h2><ul>"+
+    ["Printed admit card for your date — a phone screenshot is not accepted",
+     "Original photo ID matching the admit card (Aadhaar, voter ID or passport)",
+     "Two passport photographs, same as the application",
+     "Transparent water bottle and a simple pen — no smart watch, no phone inside the hall",
+     "The centre address from the admit card, opened offline before you leave"].map(x=>"<li>"+x+"</li>").join("")+
+    "</ul><p class='note'>Sample data. Confirm every detail on ctet.nic.in before you travel.</p>";
+}
+["paper","examdate","shift","km","mode","buffer"].forEach(id=>{
+  const el=$(id); el.addEventListener("input",run); el.addEventListener("change",run);
+});
+run();
+</script>
+</body>
+</html>
