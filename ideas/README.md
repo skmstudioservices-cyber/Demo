@@ -1,0 +1,35 @@
+# Parked idea library
+
+Every concept the radar scored but did not build — the 60 `PARK` and `WEAK` cards in the Newsjack Pipeline as of 28 November 2026. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
+
+Live: <https://demo.pages.dev/ideas/>
+
+## Files
+
+- `index.html` — filterable, sortable library (search, verdict filter, sort by revival / original score / hours).
+- `<slug>.md` — one full brief per idea.
+- `ideas.json` — the same records, machine-readable, so a future run can re-score them without retyping.
+
+## The two scores
+
+- **Original score (0–45)** — the concept score from the Notion card, unchanged. It answers "how good did this look when it was proposed".
+- **Revival score (0–10)** — a later judgement, added 28 Nov 2026. It answers "how likely is this to become worth building with the fix applied". 0 means do not build it again; 10 means build it the moment its window opens.
+
+The two disagree on purpose. A concept can score well and still be unbuildable — no host site, no audience, no buyer. A concept can score badly and still be the right page in six months.
+
+## The four fates
+
+| Fate | Meaning | Example in this library |
+|---|---|---|
+| **Build at the window** | Good idea, wrong date | Karva Chauth 2027 (revival 9) — a generator run, in September |
+| **Build with a change** | The fix line is the real idea | DigiPIN vs PIN Code (8) — build the converter, not the essay |
+| **Park behind a niche** | Needs a site that does not exist yet | GTA 6 India price (8) — the strongest case for a gaming domain |
+| **Kill** | Do not build it again, whatever the numbers say | Delimitation tracker (0) — political controversy, no buying intent |
+
+## Rules
+
+1. **Never delete an idea.** Move it here instead. The library is the record.
+2. **Re-score, do not re-argue.** When a parked idea comes back, check the fix line first. If the fix is now possible, build it. If not, raise the revisit date.
+3. **Kill means kill.** A revival score of 0 is a decision, not a mood. It gets a one-line reason so nobody re-proposes it.
+4. **Brand safety beats every number.** Several ideas here are good businesses and still off-limits. That is the list working, not the scoring failing.
+5. **The library is not the pipeline.** A card in the Notion Pipeline is work in progress. This is the archive, with the reasoning attached.

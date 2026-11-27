@@ -1,0 +1,46 @@
+# GST refund form RFD-01 changes on 1 December - who has to refile
+
+**Verdict given:** WEAK · **Notion score:** 22/45 · **Revival score:** 2/10
+**Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 30 days
+
+## Where it would live
+
+NEW NICHE — compliance.
+
+## What it is
+
+Who has to refile and how.
+
+## How to build it
+
+Explain the change; add a step-by-step.
+
+**Effort:** about 4 hours.
+
+## How it makes money
+
+Consultant lead gen.
+
+## Pros
+
+- Businesses search this near a filing deadline
+
+## Cons
+
+- No host site
+- Very narrow
+
+## The fix — what would make it worth building
+
+Park.
+
+## Carried from the Notion card
+
+- **Compact keywords:** GST RFD-01 revised form December 2026 (no GSC data) | GST refund UDIN certificate (unverified) | GST refund application new format (unverified)
+- **Data needed:** CGST (Amendment) Rules 2026, amendment rule 58; Rule 89(2) changes; Rule 44 / Form GST REG-16 changes on cancellation; Notification 05/2026-Central Tax dated 26 Oct 2026
+- **Risk line:** Low, but tax-advice framing risk as with the e-invoice card. Cite the notification; do not advise.
+- **Source trend:** https://www.jagranjosh.com/general-knowledge/december-2026-to-mark-major-rule-changes-from-gst-banking-finance-vehicle-fuel-lpg-to-medicines-andtax-deadlines-dates-key-details-whos-affected-1820014038-1
+- **Notion card:** https://app.notion.com/424d732a925f81d6bd52ec6ccdbd61c4
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
