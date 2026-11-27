@@ -12,7 +12,10 @@ name: Deploy to Cloudflare Pages (direct)
 # agent runs as cannot dispatch workflows (403 actions:write), but it can push a
 # file, which is why the queue file exists.
 #
-# Live site: https://demo.pages.dev
+# Live site: https://demo-vmv.pages.dev
+# NOT demo.pages.dev — that host belongs to an unrelated Hexo blog. Cloudflare
+# assigns a suffix when a project name is taken globally, so project "demo"
+# serves on demo-vmv.pages.dev.
 on:
   workflow_dispatch:
 
@@ -48,5 +51,5 @@ jobs:
         run: |
           sleep 20
           for path in / /prototypes/ /ideas/; do
-            echo "$path -> $(curl -s -o /dev/null -w '%{http_code}' -m 30 "https://demo.pages.dev$path")"
+            echo "$path -> $(curl -s -o /dev/null -w '%{http_code}' -m 30 "https://demo-vmv.pages.dev$path")"
           done

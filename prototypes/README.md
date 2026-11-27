@@ -39,7 +39,7 @@ prototypes/
 
 Pushes to `main` deploy through `.github/workflows/deploy.yml` (Cloudflare Pages, project `demo-vmv`, live at <https://demo-vmv.pages.dev>). The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`. Override the project with a repository variable `CLOUDFLARE_PAGES_PROJECT` if the name ever changes.
 
-If the Deploy workflow fails on "CLOUDFLARE_API_TOKEN is empty", the push landed but the site did not update. The build is still on GitHub and can be pulled; the staging URL simply will not exist until the secret is added.
+This repo's own `deploy.yml` is manual-only and has no token, so it cannot deploy. Use the bridge. The build is still on GitHub and can be pulled; the staging URL simply will not exist until the secret is added.
 
 To test a build without waiting for a deploy, open `prototypes/<slug>/index.html` from a local clone — every prototype is self-contained and works from the filesystem.
 
