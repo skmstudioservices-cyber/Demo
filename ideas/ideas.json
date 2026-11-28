@@ -2157,5 +2157,171 @@
   "risk": "Financial compliance — needs a qualified reviewer. No host site. Do not publish filing advice without one.",
   "source_trend": "https://rnmohil.com/tax-resources/compliance-calendar",
   "notion": "https://app.notion.com/p/426d732a925f819f8c3edd26ffb3047a"
+ },
+ {
+  "slug": "fog-season-bus-alternatives-station-to-bus-board",
+  "title": "Fog season bus alternatives — the station-to-bus-board page",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 5,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "build_hours": 5,
+  "site": "busstationnearme stand pages, joined to railwaystationnearme station pages — the traveller is standing at a station whose train was just cancelled.",
+  "how_it_works": "For each of the 46 trains cut or trimmed for the fog season, name the nearest bus stand to the origin and destination station and the state transport operator that serves the corridor. One table, filterable by station.",
+  "build": "Parse the four zonal railway notices into a train table (number, name, origin, destination, dates, status); join origin and destination to the nearest bus stand within 5 km from OpenStreetMap; add the state transport operator name only, never a timetable.",
+  "money": "busstationnearme stand pages route to private operator listings and ticket affiliate. Thin, because a stranded rail passenger usually buys at the counter, not online.",
+  "pros": [
+   "Sits on a real, dated, documented disruption (46 trains, 1 Dec 2026 to 28 Feb 2027)",
+   "The join between station and bus stand is data the portfolio already holds in two repos"
+  ],
+  "cons": [
+   "It is the second half of the railway fog-timetable page, not a page of its own",
+   "State transport timetables change without notice and cannot be published safely",
+   "No buyer: a stranded passenger books at the counter"
+  ],
+  "fix": "Do not build it standalone. Ship it as a section inside railwaystationnearme's fog timetable page, and only spin it out if 'train cancelled bus alternative' queries actually appear in Search Console.",
+  "reuse_as": "a station-to-bus-stand lookup table, reusable for any rail disruption (fog, floods, engineering block) rather than one season",
+  "revisit_after": "2026-12-20",
+  "keywords": "bus station near me | bus stand near me | train cancelled bus alternative | state transport bus timetable — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "The 46 cancelled or trimmed trains (NDTV India, 27 Nov 2026; Amar Ujala, 28 Nov 2026); nearest bus stand per station from OpenStreetMap; state transport operator per corridor",
+  "risk": "Low. Publish operator names only, never timetables you cannot verify. Every row carries its notice date.",
+  "source_trend": "https://ndtv.in/utility-news/1-december-to-28-february-delhi-up-to-bihar-bengal-20-trains-cancelled-and-frequency-26-others-reduced-see-the-list-12386059",
+  "notion_url": "https://app.notion.com/426d732a925f81e689c1cf26f72cdbae"
+ },
+ {
+  "slug": "december-wedding-season-sweets-shop-order-lead-time-board",
+  "title": "December wedding season — the sweets shop order lead time board",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 4,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "build_hours": 3,
+  "site": "sweetsshopnearme shop pages, on the seven remaining 2026 muhurat dates.",
+  "how_it_works": "A board of mithai shops taking wedding orders near you, with the order lead time each shop needs before the seven remaining December dates.",
+  "build": "Pull sweet shops from OpenStreetMap; add phone numbers; the lead-time column would have to be phoned in shop by shop, which is the whole cost.",
+  "money": "sweetsshopnearme shop pages route to order enquiries. Thin: most mithai shops take orders by phone and pay nothing for the click.",
+  "pros": [
+   "The seven muhurat dates are real, dated and heavily searched in the first week of December",
+   "The shop list already exists in the repo template"
+  ],
+  "cons": [
+   "No shop publishes a lead time, so the board's main column would be empty",
+   "Phone-calling 50 shops for one 21-day window is not worth three hours of build plus ten of data collection",
+   "Order enquiries almost never convert to a paid click"
+  ],
+  "fix": "Drop the lead-time framing entirely. Ship a plain 'mithai shops taking wedding orders near you' list with phone numbers, on the seven muhurat dates only. That is a finder, which this network can actually do, and it needs no invented column.",
+  "reuse_as": "a festival-order phone list template, reusable for Diwali, Raksha Bandhan and Holi — the same shop set, four times a year",
+  "revisit_after": "2027-11-01",
+  "keywords": "sweets shop near me | mithai shop near me | wedding sweets order | bulk mithai order — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "Sweet shops and phone numbers from OpenStreetMap; the seven December 2026 muhurat dates (Drik Panchang, via Hello Biodata, 15 Oct 2026)",
+  "risk": "Low. Do not claim a shop will meet an order by a date.",
+  "source_trend": "https://hellobiodata.com/blog/wedding-muhurat/vivah-muhurat-december-2026",
+  "notion_url": "https://app.notion.com/426d732a925f81dfa221c386c72ab0da"
+ },
+ {
+  "slug": "cold-wave-near-me-the-district-alert-board",
+  "title": "Cold wave near me — the district alert board",
+  "verdict": "PARK",
+  "notion_score": 29,
+  "revival": 5,
+  "tier": "T3",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 90,
+  "build_hours": 10,
+  "site": "NEW NICHE. Candidate domains, all to be checked at a registrar, none assumed available: coldwavenearme.in (clearest match to the query), sheetlaharnearme.in (Hindi-first, broader seasonal reach), coldalert.in (short, tool-shaped).",
+  "how_it_works": "IMD district-wise cold wave warnings and minimum temperatures, mapped by district, with the colour-code meaning in plain words.",
+  "build": "Poll the IMD district warning feed; join district to the near-me map template; render the four colour codes with the definition text; one page per district.",
+  "money": "Ads plus heater and blanket affiliate. Weak: the query is a safety check, not a shopping moment.",
+  "pros": [
+   "The near-me map template makes a district hazard board a two-day build, not a new product",
+   "IMD data is official, dated and free"
+  ],
+  "cons": [
+   "The portfolio already runs airqualitynearme and floodsnearme as live hazard sites; a fourth before the first three have proved out splits attention",
+   "Health-adjacent: every cold wave story carries deaths you must not report",
+   "No purchase intent anywhere near the query"
+  ],
+  "fix": "Attach it to the railway and bus cancellation data instead of building a standalone weather site. 'Cold wave near me' alone is a weather-app query with no buyer; 'my train is cancelled because of fog' has a traveller who needs something today.",
+  "reuse_as": "a district colour-code alert widget, embeddable on any of the 45 near-me pages rather than a site of its own",
+  "revisit_after": "2027-11-15",
+  "keywords": "cold wave near me | cold wave alert today | minimum temperature today [city] | cold wave in delhi — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "IMD district-wise cold wave warnings; minimum temperature by station; IMD colour-code definitions",
+  "risk": "Health-adjacent. No medical advice, no reporting of deaths attributed to cold, no naming of individuals.",
+  "source_trend": "https://www.bhaskar.com/local/uttar-pradesh/ballia/sohaon/news/dense-fog-winter-delhi-transport-disruption-trains-buses-cancelled-139743439.html",
+  "notion_url": "https://app.notion.com/426d732a925f81da9bbefcdbcf8a5456"
+ },
+ {
+  "slug": "buy-nothing-day-and-cyber-monday-the-price-check-page",
+  "title": "Buy Nothing Day and Cyber Monday — the price-check page that says don't buy",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 2,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 3,
+  "build_hours": 4,
+  "site": "No site in the portfolio has standing. sweetsshopnearme exists to send someone to a shop; a page arguing against buying is a different publisher.",
+  "how_it_works": "A price-history check that tells a shopper whether a Black Friday or Cyber Monday deal is actually cheaper than the September price.",
+  "build": "Would need a retail price series. Nothing in the portfolio collects one, and no Indian source publishes a free historical series at product level.",
+  "money": "None that survives the premise. An anti-purchase page cannot carry purchase-intent affiliate without looking absurd.",
+  "pros": [
+   "The evidence is real: Groundwork Collaborative found many Amazon Black Friday and Cyber Monday deals offered no savings (Hacker News, 16 Nov 2026)",
+   "Buy Nothing Day itself trends every 27 November (Hacker News front page, 27 Nov 2026)"
+  ],
+  "cons": [
+   "Zero audience overlap with any site the owner runs",
+   "Three-day window, and the run that would build it lands after the day",
+   "A purchase-intent network publishing anti-purchase content damages the money pages it feeds"
+  ],
+  "fix": "Not fixable as a page. If a price-history dataset ever exists on mapsnearme, build 'is this deal actually cheaper' as a widget there — a tool earns the visit, a lecture does not.",
+  "reuse_as": "a deal-vs-history price widget for mapsnearme, if and only if a product price series is ever collected",
+  "revisit_after": "never — no site in the portfolio can host an anti-purchase page without undercutting the money pages it feeds",
+  "keywords": "black friday deals india | cyber monday india | is black friday cheaper | deal price check — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "A product-level Indian retail price series. Does not exist in the portfolio.",
+  "risk": "No legal risk. The problem is positioning, not safety.",
+  "source_trend": "https://news.ycombinator.com/front?day=2026-11-27",
+  "notion_url": "https://app.notion.com/426d732a925f8109a952f7d241a70d64"
+ },
+ {
+  "slug": "hard-drive-and-memory-prices-the-2027-gadget-price-board",
+  "title": "Hard-drive and memory prices — the 2027 gadget price board",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 3,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 120,
+  "build_hours": 12,
+  "site": "NEW NICHE, and the existing mobilerepairnearme card 'Repair or replace' is the better home. Candidate domains to check at a registrar, none assumed available: dramwatch.in (category-specific), ssdprice.in (product-specific), gadgetprices.in (broadest, hardest to own).",
+  "how_it_works": "A price board tracking Indian retail prices for SSDs, RAM and laptops, showing the 2025-to-2026 movement.",
+  "build": "Scrape or hand-collect monthly Indian retail prices for a fixed basket of 20 products; store the series; chart it. The scrape is the cost and the legal risk.",
+  "money": "Ads only. No affiliate programme in this portfolio pays for storage-component clicks at a rate that covers the collection cost.",
+  "pros": [
+   "The story is loud: 'Hard Drive pricing has gotten bad' took 550 points on Hacker News on 27 November 2026",
+   "A price series, once built, is a genuine link magnet that a newspaper would cite"
+  ],
+  "cons": [
+   "The Hacker News thread is anecdote, not a price series — there is no number to build on today",
+   "No Indian retail price history is available to this portfolio",
+   "Scraping retail prices is a legal and rate-limit problem, not just an engineering one",
+   "No buyer in the portfolio: the audience is a builder, not a near-me searcher"
+  ],
+  "fix": "Do not build a new site. Fold any concrete price evidence into the existing 'Repair or replace — what the memory-price surge does to your next phone or laptop' card on mobilerepairnearme, which already has the audience and the buyer.",
+  "reuse_as": "a repair-vs-replace calculator input, feeding the mobilerepairnearme card rather than standing alone",
+  "revisit_after": "never — no price series exists to build on, and the consumer-facing version already has a card on the right site",
+  "keywords": "ssd price india | ram price increase 2026 | laptop price hike | dram price — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "A monthly Indian retail price series for a fixed basket of storage and memory products. Does not exist; would have to be collected.",
+  "risk": "Low for the content; moderate for the collection method if it involves scraping retail sites.",
+  "source_trend": "https://news.ycombinator.com/front?day=2026-11-27",
+  "notion_url": "https://app.notion.com/426d732a925f81a58804f3ce2d94c4f9"
  }
 ]
