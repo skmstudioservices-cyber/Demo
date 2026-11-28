@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Fog Train Risk Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation-risk/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-01 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>risk = season (35 / 18 / 0) + IMD alert (30 / 15 / 0) + departure hour (20 / 14 / 7 / 3) + list status (15 / 7 / 0), out of 100; bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 very high; act-by = departure &minus; 24 h / 12 h / 3 h</dd></div>
+        <div><dt>Sample</dt><dd>1 Dec 2026, 06:30 from Delhi region, list unchecked = 35 + 30 + 20 + 7 = 92 &rarr; very high; decide by 30 Nov 2026, 06:30</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-train-risk-clock/">Open build</a>
+        <a href="/builds/tools/fog-train-risk-clock/spec.md">Spec</a>
+        <a href="/builds/tools/fog-train-risk-clock/draft.md">Draft</a>
+        <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The CNG Bike Math</h2><span class="pill">staging</span></div>
       <p class="concept">The CNG bike math — 61.9% fewer sold, and the ₹87 a kilo behind it</p>
       <dl>

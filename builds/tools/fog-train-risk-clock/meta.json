@@ -1,0 +1,29 @@
+{
+  "slug": "fog-train-risk-clock",
+  "title": "Fog Train Risk Clock",
+  "concept": "Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour",
+  "status": "staging",
+  "target_site": "railwaystationnearme",
+  "target_url_path": "/fog-train-cancellation-risk/",
+  "tier": "T2",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-29",
+  "publish_by": "2026-12-01",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://www.jagran.com/delhi/new-delhi-city-delhi-25-local-trains-cancelled-for-3-months-due-to-fog-40451422.html",
+  "source_date": "2026-11-28",
+  "formula": "risk = season(35 if date inside 1 Dec 2026-28 Feb 2027, 18 within 7 days either side, else 0) + alert(30 if the date is a dense-fog day for the sub-division, 15 the day either side, else 0) + hour(20 for 04:00-08:59, 14 for 21:00-03:59, 7 for 09:00-13:59, 3 after 14:00) + list(15 if on a published cancellation list, 7 if not checked, 0 if checked and not listed); bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 very high",
+  "sample_run": "1 December 2026, 06:30 departure, Haryana/Chandigarh/Delhi, list not checked = 35 + 30 + 20 + 7 = 92/100 (very high); decide by 30 Nov 2026 06:30, i.e. 24 h before departure",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift sections 2-6 into the railwaystationnearme Astro page as an inline island, keep the board tokens, refresh the IMD and cancellation tables every morning before 07:00 IST, add reciprocal links from the Delhi, Ghaziabad, Meerut, Shamli and Jind station pages, and strip noindex only on the production copy.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/fog-train-risk-clock/"
+}

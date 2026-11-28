@@ -3418,5 +3418,73 @@
   "notion_url": "https://app.notion.com/p/426d732a925f81488c4be2572dcacdb9",
   "reuse_as": "The Wednesday-pattern table on its own, as a free 'when is the next Galaxy Unpacked' reference that refreshes yearly.",
   "revisit_after": "2027-01-05 — when the Unpacked invitation normally lands, and only if a gadget site exists."
+ },
+ {
+  "slug": "mlff-toll-penalty-calculator-nine-plazas",
+  "title": "Six times the toll — the MLFF penalty calculator and the nine live plazas",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 8,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 12,
+  "site": "tollplazanearme — a page per plaza carrying the user fee and the evasion penalty, starting with the nine live MLFF plazas.",
+  "how_it_works": "Pick a plaza, see the user fee, and see what a masked or unreadable number plate costs there: five times the fee as a penalty on top of the fee itself, six times in total.",
+  "build": "One row per live plaza with name, state, highway and user fee per vehicle class, each fee dated; a calculator that shows the penalty line and the total exposure separately; a block on the MoRTH decision; the PIB revenue figure as context.",
+  "build_hours": 6,
+  "money": "Plaza page -> what this plaza charges and what evasion now costs -> nearest fuel and rest listing on mapsnearme; rest-stop sponsorship while the story is hot.",
+  "pros": [
+   "A formal MoRTH decision of 27 Nov 2026, not a proposal, with published revenue evidence (PIB, 23 Nov 2026)",
+   "tollplazanearme is the exact site for the query — no clause of justification needed",
+   "The arithmetic is trivially checkable, which is what makes a calculator quotable"
+  ],
+  "cons": [
+   "The user fee per plaza per vehicle class is the whole product and NHAI publishes it plaza by plaza, not as a table",
+   "The penalty applies only where intent is established, so the page must not read as a blanket fine",
+   "It lost a tie this run to the fog card on window length (12 days each, fog ranked first)"
+  ],
+  "fix": "Build it after the fog build ships, with the fee table collected and dated per row. Publish only the plazas whose fee is verified and say which are missing.",
+  "keywords": "mlff toll plaza list · toll plaza near me · fastag penalty 5 times · toll evasion penalty india · barrier less toll plaza · toll plaza on [highway]. No GSC rows on tollplazanearme; no third-party volume figure sourced.",
+  "data_needed": "MoRTH decision 27 Nov 2026 (The Hindu, Indian Express); the nine live plazas (Indian Express, 27 Nov 2026); net revenue +19.84% to 31 Oct 2026 and ~60% of e-notice value realised (PIB, 23 Nov 2026); user fee per plaza per vehicle class (NHAI fee notifications).",
+  "risk": "Attribute the penalty to MoRTH and the revenue figure to PIB. Never call a driver an evader — the ministry's wording is 'established intent'. No plate-level or personal data.",
+  "reuse_as": "A per-plaza 'what this toll costs and what evasion costs' reference table that survives the news cycle with one annual fee update.",
+  "revisit_after": "2026-12-02",
+  "source_trend": "https://www.thehindu.com/news/national/penalty-of-five-times-user-fee-for-deliberately-masking-vehicle-number-plates-at-free-flow-toll-plazas/article71751743.ece",
+  "notion_url": "https://app.notion.com/p/426d732a925f8115ad3de63e9ade33ad"
+ },
+ {
+  "slug": "wedding-tailoring-deadline-calculator",
+  "title": "The 7 December dates are the last ones — wedding tailoring deadline calculator",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 8,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 13,
+  "site": "tailorshopnearme — a city page that takes a wedding date and returns the last date a tailor can take the order and still deliver.",
+  "how_it_works": "Enter the wedding date and the number of fittings; get the last booking date, worked back through the muhurat list and a tailor turnaround. December 2026 has seven muhurats and Kharmas closes the month on 16 December.",
+  "build": "Muhurat table with a regional caveat; last booking date = wedding date - (fittings x fitting gap) - lead time, with both variables editable; city selector swapping in a verified lead time where one exists and labelling the default where it does not; three nearest tailors that take rush orders.",
+  "build_hours": 5,
+  "money": "City tailor pages (/delhi/tailors, /lucknow/tailors) -> featured listing sold for the December fortnight -> per-enquiry lead gen.",
+  "pros": [
+   "52 lakh weddings and Rs 7.50 lakh crore of spend in 21 Nov - 15 Dec 2026 (CAIT, 24 Nov 2026)",
+   "The date logic is public and checkable, so the page can be specific without guessing",
+   "The tailor map already exists, so the asset is a calculator above it"
+  ],
+  "cons": [
+   "Panchang dates differ by region and by family custom, so every number needs a caveat",
+   "The peak is 2-12 December; a page published on 1 December gets a week of it",
+   "Per-city tailoring lead times are published nowhere, so half the model is a labelled default"
+  ],
+  "fix": "Build it in the last week of November 2027 with twelve months of collected lead times. If it ships this year, ship the last-booking-date calculator with the default lead time labelled.",
+  "keywords": "tailor near me for wedding lehenga · urgent blouse stitching near me · alteration tailor near me open now · lehenga stitching near me price · wedding dress alteration near me · darzi near me for wedding. No GSC rows yet for tailorshopnearme; demand evidenced by CAIT, 24 Nov 2026.",
+  "data_needed": "December 2026 muhurats 2, 3, 4, 5, 6, 11, 12 (The Wedding Company, 10 Nov 2026; Times Now Navbharat, 26 Nov 2026); Kharmas 16 Dec 2026 - 14 Jan 2027; 52 lakh weddings, Rs 7.50 lakh crore (CAIT, 24 Nov 2026); tailor lead times by city, to be collected.",
+  "risk": "Low, but print 'confirm with your family pandit' and 'confirm with the shop' on every page. Never promise a delivery date, and say which region's panchang a muhurat comes from.",
+  "reuse_as": "A standing 'will it be ready in time' calculator for any deadline-driven local service, with the wedding version as the first vertical.",
+  "revisit_after": "2027-11-15",
+  "source_trend": "https://cait.in/%E2%82%B97-5-lakh-crore-wedding-economy-india-gears-up-for-its-biggest-wedding-business-boom-52-lakh-weddings-in-25-days-indias-consumption-engine-set-for-an-unprecedented-surge/",
+  "notion_url": "https://app.notion.com/p/424d732a925f81afb139d45ebeed27fd"
  }
 ]
