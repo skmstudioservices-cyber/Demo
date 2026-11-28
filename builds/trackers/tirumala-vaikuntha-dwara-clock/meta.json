@@ -1,0 +1,29 @@
+{
+  "slug": "tirumala-vaikuntha-dwara-clock",
+  "title": "Vaikuntha Dwara Darshan Ticket Clock",
+  "concept": "TTD Vaikuntha Dwara Darshan — the six ticket-release dates on one countdown page (templesnearme)",
+  "status": "staging",
+  "target_site": "templesnearme",
+  "target_url_path": "/tirumala/vaikuntha-dwara-darshan-2026/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-28",
+  "publish_by": "2026-11-29",
+  "hard_stop": "2026-12-29",
+  "source_trend": "https://www.thehindu.com/news/national/andhra-pradesh/ttd-releases-10-day-vaikunta-dwara-darshan-ticket-schedule/article71750528.ece",
+  "source_date": "2026-11-27",
+  "formula": "status(window) = open if now < openTime (instant) or openTime <= now <= closeTime (range); next = first window not yet passed, ordered by time; remaining = openTime - now for upcoming, closeTime - now for an open range; progress = (now - first release 28 Nov 10:00) / (festival end 29 Dec 23:59 - first release); darshan-day routes = e-DIP only on 20-21 Dec, paid + donor on 22-29 Dec",
+  "sample_run": "At 28 Nov 2026 18:37 IST: SRIVANI (opened 28 Nov 10:00) reads released 8h37m ago; the next window is Rs 300 Special Entry Darshan on 30 Nov 10:00, 39h 23m = 2,363 minutes away; calendar progress = 517 min elapsed / 45,479 min total = 1.14%; 21 days to Vaikunta Ekadasi; e-DIP close (5 Dec 17:00) to allotment (7 Dec 15:00) = 46 hours",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Build the page in the templesnearme Astro stack using designs/layouts/tirumala-vaikuntha-dwara-clock/theme.css, strip noindex on the production copy, add the Event and FAQPage JSON-LD from spec.md section 5, add the three internal links plus reciprocal links from the Tirumala temple page and the Tirupati hotel page, and add the URL to sitemap.xml.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tracker",
+  "hub_url": "https://skm-lab.pages.dev/builds/trackers/tirumala-vaikuntha-dwara-clock/"
+}
