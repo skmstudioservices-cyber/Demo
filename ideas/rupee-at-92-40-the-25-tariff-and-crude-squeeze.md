@@ -43,6 +43,12 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 **Revisit after:** never — do not revisit without a new reason
 
+## Refresh — 28 November 2026, 09:00 IST
+
+The card's premise has moved again and the record must not go stale. The rupee closed at **92.99** to the dollar on 27 November, against 92.4450 on 26 November (Reuters via The Hindu BusinessLine, 27 Nov 2026). Sensex closed 83,339.26 (−989.33, −1.17%) and Nifty 25,607.20 (−277.30, −1.07%), snapping a four-week rally, with Brent at $97–98 after attacks on Saudi energy infrastructure and incidents near the Strait of Hormuz. FPIs were still net buyers: ₹1,634 crore on 27 November, a 19th straight session, and about ₹1.28 lakh crore across November (CNBC-TV18, 27 Nov 2026). India's Q2 GDP prints on Monday 30 November.
+
+The conclusion does not change. This is a four-day story with no host site, and the portfolio has now been offered a markets explainer on three consecutive days without action. It stays PARK with a revival score of 1.
+
 ## Carried from the Notion card
 
 - **Compact keywords:** rupee vs dollar today; why is rupee falling november 2026; us tariff impact rupee; crude oil price rupee 92; usd inr forecast december 2026

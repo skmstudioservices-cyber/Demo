@@ -1203,7 +1203,7 @@
   ],
   "fix": "Kill. A macro explainer with no host site and a half-life of days. This is what the radar should stop proposing.",
   "keywords": "rupee vs dollar today; why is rupee falling november 2026; us tariff impact rupee; crude oil price rupee 92; usd inr forecast december 2026",
-  "data_needed": "REFRESHED 27 Nov 2026, 21:00 IST. 1) Today: rupee opened 92.44, touched 93.01, closed 92.98, down 60 paise (The Hindu, 27 Nov 2026); intraday 92.52 to 92.9925, closing 0.6% lower and 0.3% down for the week (ET, 27 Nov 2026). 2) Recovery: best closing level this fiscal year on 26 Nov at 92.24, about 5% above the record low of 96.88-96.96 in May and again on 8 October (India Today and The Hindu, 27 Nov 2026). 3) Flows: record $16 billion of foreign inflows into Indian equities in November; RBI dollar sales fell to $2.56 billion to 13 November from $22.14 billion in October (Business Standard and ET, 25-27 Nov 2026). 4) Policy stance: RBI is letting the rupee appreciate rather than rebuilding reserves, to break one-way depreciation bets and restore exporter hedging; ANZ sees resistance at 90-91 (Business Standard, 27 Nov 2026). 5) Reserves fell about $80 billion from the $785.7 billion peak. 6) Drift today: crude at $97-98 and a 989-point Sensex fall.",
+  "data_needed": "REFRESHED 27 Nov 2026, 21:00 IST. 1) Today: rupee opened 92.44, touched 93.01, closed 92.98, down 60 paise (The Hindu, 27 Nov 2026); intraday 92.52 to 92.9925, closing 0.6% lower and 0.3% down for the week (ET, 27 Nov 2026). 2) Recovery: best closing level this fiscal year on 26 Nov at 92.24, about 5% above the record low of 96.88-96.96 in May and again on 8 October (India Today and The Hindu, 27 Nov 2026). 3) Flows: record $16 billion of foreign inflows into Indian equities in November; RBI dollar sales fell to $2.56 billion to 13 November from $22.14 billion in October (Business Standard and ET, 25-27 Nov 2026). 4) Policy stance: RBI is letting the rupee appreciate rather than rebuilding reserves, to break one-way depreciation bets and restore exporter hedging; ANZ sees resistance at 90-91 (Business Standard, 27 Nov 2026). 5) Reserves fell about $80 billion from the $785.7 billion peak. 6) Drift today: crude at $97-98 and a 989-point Sensex fall. | CORRECTED 28 Nov 2026 09:00 IST: rupee closed 92.99 on 27 Nov (not 92.40); Sensex 83,339.26 (-989.33), Nifty 25,607.20 (-277.30); Brent $97-98; FPI net +Rs 1,634 crore on 27 Nov, 19th straight session, ~Rs 1.28 lakh crore in November; Q2 GDP due 30 Nov 2026.",
   "risk": "Low. All figures are market closes with a date and a named source. No investment advice, no target prices.",
   "source_trend": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-highlights-26-november-2026/article71742218.ece",
   "notion_url": "https://app.notion.com/424d732a925f8111baa3d05c2a3ee8fc",
@@ -2323,5 +2323,108 @@
   "risk": "Low for the content; moderate for the collection method if it involves scraping retail sites.",
   "source_trend": "https://news.ycombinator.com/front?day=2026-11-27",
   "notion_url": "https://app.notion.com/426d732a925f81a58804f3ce2d94c4f9"
+ },
+ {
+  "slug": "checkout-skimmer-check-did-your-store-leak-card-data",
+  "title": "Checkout skimmer check — did your online store leak card data this Black Friday?",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 4,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 14,
+  "build_hours": 10,
+  "site": "skmtools — the only property in the portfolio that already asks a business owner to type a URL and get a verdict.",
+  "how_it_works": "Lists every third-party script loading on a store's checkout page, flags the ones that can read form fields, and tells the owner which are needed by the payment provider and which are marketing. Reports what is present, never that a site is compromised.",
+  "build": "Fetch the checkout URL server-side, parse the HTML, group scripts by origin, match against a short vendor list, and print the remainder as 'unknown third party — ask your developer'. Ship a list, not a score.",
+  "money": "Free check; paid ₹1,499 one-off store trust report with screenshots and a removal checklist; then a monthly re-scan subscription.",
+  "pros": [
+   "Loud dated trigger: five stores found running card-skimming scripts in the week before Black Friday 2026 (InfoHawk, 27 Nov 2026)",
+   "The reader has an urgent, specific reason to act today",
+   "Reuses the skmtools front door that already exists"
+  ],
+  "cons": [
+   "skmtools sells visibility, not security; a security verdict is a liability the portfolio has no cover for",
+   "Only one of the five stores was verified with test-card data — the rest were flagged, not proven",
+   "Indian checkouts run on Razorpay, PayU or Cashfree, so the residual risk is marketing tags — a developer conversation",
+   "No search demand evidence: GSC has no rows for skmtools"
+  ],
+  "fix": "Drop the word security. Ship it as a third-party tag inventory: these 14 scripts load on your checkout, 9 are needed by your payment provider, 5 are marketing. The owner draws the conclusion, and it is a visibility tool again.",
+  "reuse_as": "a third-party tag inventory checklist for Indian checkout stacks",
+  "revisit_after": "2027-11-01 — next Black Friday, when the story repeats and any tag list is a year out of date",
+  "keywords": "checkout page security check India | is my website leaking card data | third-party scripts on payment page | woocommerce card skimmer check — no volume figure this run: no third-party keyword tool was queried and GSC has no rows for skmtools",
+  "data_needed": "InfoHawk report 27 Nov 2026 (five named stores, only Lascana verified); Indian checkout stacks and their normal third-party tags; a public HTML scan of script origins only",
+  "risk": "Named companies appear only as reported by InfoHawk. Never state a site is compromised. No card data handled or stored.",
+  "source_trend": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+  "notion_url": "https://app.notion.com/426d732a925f81a0b9cbe07310a0486a"
+ },
+ {
+  "slug": "the-winter-kitchen-bill-rice-up-12-5-and-eggs-next",
+  "title": "The winter kitchen bill — rice up 12.5% and eggs next",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 3,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 90,
+  "build_hours": 40,
+  "site": "NEW NICHE — grocery and mandi prices. sweetsshopnearme and bakerynearme are finders; a mithai shop's input cost is not a consumer price index.",
+  "how_it_works": "A weekly price table by commodity and city with a year-on-year column and a 'what this basket costs near me' calculator.",
+  "build": "Pull Agmarknet or eNAM mandi prices daily, join to a city table, chart a 12-month series per commodity, and put a fixed-basket multiplier on top.",
+  "money": "Quick-commerce and grocery affiliate, plus a weekly price newsletter.",
+  "pros": [
+   "Repeats every winter, so the asset renews itself",
+   "Mandi data is public and daily — the page can be fresher than a newspaper",
+   "A price series is the shape this portfolio can own: count, compare, measure"
+  ],
+  "cons": [
+   "A new site, not a page: domain, brand and a data pipeline",
+   "Mandi data is messy and full of unit mismatches — quintal vs kg, wholesale vs retail",
+   "Huge audience, thin commercial intent: people check a price, they do not buy from the checker"
+  ],
+  "fix": "Do not build the tracker. Build one commodity page first — 'why rice costs 12.5% more this winter' — with a chart, and let traffic prove the niche before a domain is bought.",
+  "reuse_as": "a basket-cost calculator widget that could sit on any near-me site as a sidebar tool",
+  "revisit_after": "2027-11-15 — next winter's cycle, with a year of comparable data available",
+  "keywords": "rice rate today | tomato price today India | chicken price per kg today | egg rate today namakkal | mandi rate today — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "Agmarknet/eNAM daily mandi prices by commodity and state; retail panel or supermarket API; Amar Ujala 28 Nov 2026 rice +12.5% YoY as the hook",
+  "risk": "No hoarding or profiteering claim, no naming traders as overcharging. Prices only, each with source and date.",
+  "source_trend": "https://www.amarujala.com/india-news/top-headline-today-important-and-big-news-stories-of-28-november-2026-updates-on-amar-ujala-2026-11-28",
+  "notion_url": "https://app.notion.com/426d732a925f815694bcf2b71ea5d987"
+ },
+ {
+  "slug": "airport-near-me-the-silchar-greenfield-airport-hook",
+  "title": "Airport near me — the Silchar greenfield airport hook",
+  "verdict": "PARK",
+  "notion_score": 26,
+  "revival": 5,
+  "tier": "T2",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 730,
+  "build_hours": 25,
+  "site": "NEW NICHE — an airport finder. The network has 45 near-me finders and not one covers airports.",
+  "how_it_works": "Every civil airport with IATA code, coordinates and ground transport, plus an approval tracker that adds a page for each greenfield airport years before it exists.",
+  "build": "One table of about 150 civil airports, one map, one page per airport, then a tracker page for greenfield approvals with cost, district and status.",
+  "money": "Airport transfer and cab lead gen, airport hotel affiliate, city-page sponsorship.",
+  "pros": [
+   "Concrete trigger: the Centre approved a ₹2,014 crore greenfield airport in Cachar, Assam on 27 Nov 2026",
+   "Airports are the one facility type the network is missing and the naming grammar already fits",
+   "Approval-stage pages have almost no competition and years of runway"
+  ],
+  "cons": [
+   "An approved airport is not a place yet — no site, no name, no date, no demand",
+   "Duplicates what Google Maps does unless the ground-transport layer earns the click",
+   "Defence airfields are a data-sensitivity problem best avoided"
+  ],
+  "fix": "Split it. Build the approval tracker now as one page on an existing site — every greenfield airport approved since 2020 with cost, district and status — and build the finder only when there is a second airport asset to link to.",
+  "reuse_as": "the approval-tracker table as a standalone reference page on digipincode or mapsnearme",
+  "revisit_after": "2028-06-01 — when the Silchar project should have a site, a name and a construction timeline",
+  "keywords": "airport near me | airports in assam | silchar airport new | greenfield airport india list — no volume figure this run: no third-party keyword tool was queried",
+  "data_needed": "AAI and MoCA airport list with coordinates; greenfield approvals with cost, district and status; ground transport per airport",
+  "risk": "Civil airports only. No security infrastructure detail, no defence airfield operational data.",
+  "source_trend": "https://www.educationtimes.com/news/school-assembly-news-headlines-for-november-28-2026-top-india-international-sports-and-business-news/articleshow/136218688.cms",
+  "notion_url": "https://app.notion.com/424d732a925f8167b4bff1ac1168f3c4"
  }
 ]
