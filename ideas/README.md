@@ -1,6 +1,6 @@
 # Parked idea library
 
-Every concept the radar scored but did not build — the 91 `PARK` and `WEAK` records in this library as of 28 November 2026. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
+Every concept the radar scored but did not build — the 92 `PARK` and `WEAK` records in this library as of 28 November 2026. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
 
 Live: <https://skm-lab.pages.dev/ideas/>
 
