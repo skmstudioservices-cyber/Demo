@@ -1,0 +1,29 @@
+{
+  "slug": "delhi-outdoor-window",
+  "title": "Delhi Outdoor Window",
+  "concept": "Delhi's outdoor window — the hour-by-hour go/no-go for a run, a walk or a school drop",
+  "status": "staging",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/delhi/outdoor-window/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-28",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.hindustantimes.com/india-news/ht-morning-news-brief-november-27-parliament-special-session-delimitation-trump-jensen-huang-chess-championship-ramayana-movie-delhi-aqi-101795750073142.html",
+  "source_date": "2026-11-27",
+  "formula": "PM2.5 = piecewise-linear from CPCB AQI breakpoints; dose_ug = PM2.5 * ventilation_m3_per_min * minutes; cigarettes = dose_ug / 528; window_min = 360 / (PM2.5 * ventilation_m3_per_min); all three inputs carry exponent 1.0",
+  "sample_run": "AQI 252, running at 0.055 m3/min, 45 min: PM2.5 = 90 + (252-200)*0.3 = 105.6 ug/m3; dose = 105.6*0.055*45 = 261.36 ug; cigarettes = 261.36/528 = 0.50; share of WHO day = 261.36/360 = 72.6%; window = 360/(105.6*0.055) = 62 min",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an inline island on airqualitynearme /delhi/outdoor-window/, keep the design tokens from designs/layouts/delhi-outdoor-window/, feed the reading from the site's existing CPCB ingest and stamp the hour it was read, take title/meta/schema from spec.md, strip noindex on the production copy only, add the reciprocal link from /delhi/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/delhi-outdoor-window/"
+}

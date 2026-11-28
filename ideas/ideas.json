@@ -2562,5 +2562,73 @@
   "notion_url": "https://app.notion.com/p/426d732a925f81a7b928d21e9127fc35",
   "reuse_as": "a capability table for Google Workspace MCP servers, refreshed when the terms change",
   "revisit_after": "2027-01-15"
+ },
+ {
+  "slug": "fog-timetable-46-trains-cut-from-1-december",
+  "title": "The fog timetable — 46 trains cut from 1 December and the ones only trimmed",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 8,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 92,
+  "site": "railwaystationnearme — the station pages, with the cancellation board above the hotels and bus-stand blocks.",
+  "how_it_works": "A two-column winter fog cancellation board for 1 December 2026 to 28 February 2027: trains fully cancelled, and trains only trimmed (short-terminated or rescheduled). The two must never be merged — a cancelled train means rebook, a trimmed train means a different arrival station.",
+  "build": "Pull each zone's own cancellation notice with its own date; two tables with two schemas (TrainCancelled, TrainTrimmed) carrying train number, name, origin, destination, from/to date and notice URL; station pages join on station code; every row carries 'confirm on NTES or 139' and the notice date.",
+  "build_hours": 6,
+  "money": "railwaystationnearme station pages to hotels near the station, autostand and busstand alternatives. 'Train cancelled tomorrow' to the table to nearest station to a stay or a road alternative.",
+  "pros": [
+   "Scores 39 and the window runs to 28 February, so a one-week delay costs almost nothing",
+   "Seasonal demand that repeats every winter — a T3 asset in T2 clothing",
+   "A traveller with a cancelled train is minutes from booking a room or a bus"
+  ],
+  "cons": [
+   "The blocker is data, not build: the 46-train national list and the Delhi division's 25 are not on the card in full",
+   "Notices change mid-season; a stale board is worse than no board",
+   "Can only state what a notice says, never that a train will run"
+  ],
+  "fix": "Do not build from news copy. Send to Data Collector for one pass over the Northern, Eastern, East Central, North Eastern and Northeast Frontier zone notices with each notice's URL and date, then it is a two-table build in a day. This is why it lost the tie-break to the AQI calculator, which needed no new data.",
+  "keywords": "train cancelled tomorrow · fog train cancellation list · railway station near me · train running status · winter train cancellation december 2026. No third-party volume figure sourced.",
+  "data_needed": "Two columns that must not be merged. Delhi division alone: 25 cancellations running 1 Dec 2026 to 28 Feb 2027 (Webdunia, 28 Nov 2026). National count: 46 from 1 Dec (zone notices, 26 Nov 2026). Source each zone notice with its own date.",
+  "risk": "Low but perishable. Every page must say 'confirm on NTES or 139 before travel' and carry the notice date. Never state a train will run.",
+  "source_trend": "https://ndtv.in/utility-news/1-december-to-28-february-delhi-up-to-bihar-bengal-20-trains-cancelled-and-frequency-26-others-reduced-see-the-list-12386059",
+  "notion_url": "https://app.notion.com/p/426d732a925f818fb99ff6f59227d491",
+  "reuse_as": "a permanent winter fog timetable reference table, refreshed every November with the dates moved",
+  "revisit_after": "2026-12-03 — once Data Collector has the zone-notice rows; the window stays open to 28 Feb 2027"
+ },
+ {
+  "slug": "karnataka-ration-card-ekyc-closes-30-november",
+  "title": "Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 2,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 2,
+  "site": "rationcardofficernearme — the state-wise e-KYC deadline board above the district fair-price-shop map.",
+  "how_it_works": "A deadline board: per state, the date by which ration-card holders must finish Aadhaar-based e-KYC, with the official order URL and source date, joined to the district fair-price-shop map and a 'what to carry' block.",
+  "build": "One row per state with deadline, official order URL, source date and extension history; join to the existing district fair-price-shop map on district code; a status-check link; no countdown clock on a date that has moved four times.",
+  "build_hours": 5,
+  "money": "Deadline board to district ration office page to nearest fair-price shop with map and hours. Secondary: aadhaarcenternearme for the Aadhaar-mobile-link step.",
+  "pros": [
+   "39/45 with a high-intent query set and a real government deadline behind it",
+   "2.67 crore beneficiaries statewide, about 39 lakh pending (Daijiworld, 11 Nov 2026)",
+   "The fair-price-shop map already exists, so the asset is a board above it"
+  ],
+  "cons": [
+   "The window is two days: the deadline is 30 November 2026 and a page published 28 November cannot index and rank in 48 hours",
+   "Karnataka has moved the date four times — any countdown is a liability",
+   "Value is a three-day burst and then nothing"
+  ],
+  "fix": "Do not build for 30 November 2026. Build the state-wise e-KYC deadline board as a standing reference in the last week of October 2027, before the next cycle's deadline is set. The board is the asset; the countdown was never the point.",
+  "keywords": "ration card e kyc last date · ration card ekyc near me · fair price shop near me e kyc · ration shop near me anna seve · karnataka ration card ekyc 30 november · ration card ekyc status check. No GSC rows on rationcardofficernearme yet; no third-party volume figure sourced.",
+  "data_needed": "State-by-state deadline, each with its own official source. Karnataka 30 Nov 2026, extended three times (Daijiworld, 11 Nov 2026; Vartha Bharati, 22 Nov 2026). Bihar 31 Dec 2026 (GoForDigitalIndia, 6 Nov 2026 — secondary, verify against epds.bihar.gov.in). UP special drive to 30 Dec 2026. Never invent a district pending count.",
+  "risk": "Medium-low. Do not say ration will be cut off — the central advisory states no genuine beneficiary shall be deleted for Aadhaar or biometric failure, and UP's supply commissioner says no ration will be stopped. Attribute each state deadline with its source date.",
+  "source_trend": "https://www.daijiworld.com/news/newsDisplay?newsID=1334970",
+  "notion_url": "https://app.notion.com/p/425d732a925f81f6b971fb9e7188031b",
+  "reuse_as": "a permanent state-wise e-KYC deadline reference table for ration cards, updated once a year",
+  "revisit_after": "2027-10-20 — before the next cycle's deadline is announced, not after"
  }
 ]
