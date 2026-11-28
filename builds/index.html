@@ -55,5 +55,20 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/draft.md">Draft</a>
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/meta.json">meta.json</a></p>
     </article>
+    <article class="card">
+      <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">Three Aadhaar waivers end on three dates - which update is still free, and until when</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>aadhaarcenternearme</code> &rarr; <code>/aadhaar-update-fees-free-till-when/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>total = sum of fee(line) over six lines; a line is zero only inside a dated UIDAI waiver, or when a demographic line rides with a paid biometric update</dd></div>
+        <div><dt>Sample</dt><dd>Adult, email via app + address + document via myAadhaar + biometric at centre, 28 Nov 2026 = 0 + 0 + 0 + 125 = Rs 125 (standard Rs 350, saved Rs 225)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aadhaar-fee-clock/">Open build</a>
+        <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
+        <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
+        <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
+    </article>
 <footer>Convention: <a href="/builds/README.md">builds/README.md</a> · new build template: <a href="/builds/_template/">_template/</a>. The old <code>/prototypes/</code> URL redirects here.</footer>
 </div></body></html>

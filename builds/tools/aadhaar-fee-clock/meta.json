@@ -1,0 +1,29 @@
+{
+  "slug": "aadhaar-fee-clock",
+  "title": "Aadhaar Fee Clock",
+  "concept": "Aadhaar Fee Clock - which update is still free, and until when",
+  "status": "staging",
+  "target_site": "aadhaarcenternearme",
+  "target_url_path": "/aadhaar-update-fees-free-till-when/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-28",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.livemint.com/money/personal-finance/what-changes-for-your-money-in-december-2026-sbi-card-fees-aadhaar-updates-and-other-rules-consumers-should-know-11795619346153.html",
+  "source_date": "2026-11-25",
+  "formula": "total = sum of fee(line) over six lines (email, demographic, mobile, document, biometric, PVC); each line's standard fee is 0 only when a dated UIDAI waiver covers the channel and visit date, or when a demographic line rides with a paid biometric update",
+  "sample_run": "Adult, email via Aadhaar app + address change + document via myAadhaar + biometric at a centre, visit 2026-11-28 = 0 + 0 + 0 + 125 = Rs 125 (standard Rs 350, waiver value Rs 225); the same set on 2027-10-01 = 275, so waiting costs Rs 150",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy sections 2-6 into the aadhaarcenternearme Astro page as an inline island, keep the design tokens, add the reciprocal link from the centre finder, strip noindex only on the production copy.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/aadhaar-fee-clock/"
+}
