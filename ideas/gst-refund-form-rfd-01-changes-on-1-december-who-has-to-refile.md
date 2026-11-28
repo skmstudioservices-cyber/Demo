@@ -45,9 +45,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 ## Carried from the Notion card
 
 - **Compact keywords:** GST RFD-01 revised form December 2026 (no GSC data) | GST refund UDIN certificate (unverified) | GST refund application new format (unverified)
-- **Data needed:** CGST (Amendment) Rules 2026, amendment rule 58; Rule 89(2) changes; Rule 44 / Form GST REG-16 changes on cancellation; Notification 05/2026-Central Tax dated 26 Oct 2026
+- **Data needed:** CGST (Amendment) Rules 2026, amendment rule 58; Rule 89(2) changes; Rule 44 / Form GST REG-16 changes on cancellation; Notification 05/2026-Central Tax dated 26 Oct 2026. Added 28 November 2026: CBIC Notification 08/2026-Central Tax dated 25 November 2026 substitutes rule 20(5)-(6) - cancellation on request becomes automatic on the portal in FORM GST REG-38 from 1 December 2026 where returns are filed and all dues paid.
 - **Risk line:** Low, but tax-advice framing risk as with the e-invoice card. Cite the notification; do not advise.
-- **Source trend:** https://www.jagranjosh.com/general-knowledge/december-2026-to-mark-major-rule-changes-from-gst-banking-finance-vehicle-fuel-lpg-to-medicines-andtax-deadlines-dates-key-details-whos-affected-1820014038-1
+- **Source trend:** https://www.corplawupdates.in/updates/cbic-notification-08-2026-central-tax-rule-20-gst-cancellation
 - **Notion card:** https://app.notion.com/424d732a925f81d6bd52ec6ccdbd61c4
 
 ---
