@@ -1,0 +1,29 @@
+{
+  "slug": "cng-bike-math",
+  "title": "The CNG Bike Math",
+  "concept": "The CNG bike math — 61.9% fewer sold, and the ₹87 a kilo behind it",
+  "status": "staging",
+  "target_site": "cngpumpsnearme",
+  "target_url_path": "/cng-bike-cost-per-km/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-28",
+  "publish_by": "2026-12-02",
+  "hard_stop": "2026-12-19",
+  "source_trend": "https://www.businesstoday.in/auto/story/bt-big-story-why-there-are-few-takers-for-game-changing-cng-motorcycles-569785-2026-11-27",
+  "source_date": "2026-11-27",
+  "formula": "cost_per_km = fuel_price / km_per_unit; saving_per_km = petrol_cpm - cng_cpm; payback_months = (cng_bike_price - petrol_bike_price) / (saving_per_km * km_per_month); break_even_cng_price = (petrol_cpm - price_gap / (36 * km_per_month)) * cng_km_per_kg; every input carries exponent 1.0",
+  "sample_run": "CNG ₹87/kg at 102 km/kg = ₹0.853/km; petrol ₹102.12/l at 60 km/l = ₹1.702/km; saving ₹0.849/km; price gap ₹29,000 at 800 km/month = ₹679/month = 42.7 months; break-even CNG price for a 36-month payback = (1.702 - 29000/(36*800)) * 102 = ₹70.9/kg",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an inline island on cngpumpsnearme /cng-bike-cost-per-km/, server-render the default-state numbers so the answer exists without JavaScript, keep the calculator's seven inputs, take title/meta/schema from spec.md, strip noindex on the production copy only, add the reciprocal link from /city/ pump pages and from petrolpumpsnearme.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/cng-bike-math/"
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CNG bike math: cost per km, payback and the price at which CNG stops making sense</title>
+<meta name="description" content="Enter today's CNG and petrol prices and your monthly running. Get cost per km for a CNG motorcycle against a petrol one, the payback on the price premium, and the CNG price at which the case dies.">
+<style>
+  :root{--ink:#111;--mut:#5b6470;--line:#e3e6ea;--bg:#fbfbfc;--cng:#0b7a4b;--pet:#b23b00;--warn:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  h1{font-size:clamp(24px,4vw,36px);line-height:1.2;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--mut);font-size:17px;margin:0 0 22px;max-width:60ch}
+  .kick{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:0 0 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+  label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+  input{width:100%;padding:10px 11px;border:1px solid #cfd4da;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid #9ec8b4;outline-offset:1px}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi b{display:block;font-size:26px;letter-spacing:-.02em;margin:2px 0}
+  .kpi span{font-size:13px;color:var(--mut)}
+  .cng b{color:var(--cng)} .pet b{color:var(--pet)} .warn b{color:var(--warn)}
+  .verdict{border-left:4px solid var(--cng);background:#f2f8f4;padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .verdict strong{display:block;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin:14px 0 4px}
+  .bar{flex:1;border-radius:6px 6px 0 0;position:relative}
+  .bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+  .legend{display:flex;gap:18px;font-size:13px;color:var(--mut);margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+  .src{font-size:13px;color:var(--mut);margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .src a{color:#0b5c8a}
+  details{margin-top:14px;font-size:14px}
+  summary{cursor:pointer;color:var(--mut)}
+  .foot{margin-top:26px;font-size:14px}
+  .foot a{color:#0b5c8a}
+  .assume{font-size:12px;color:var(--mut);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kick">CNG motorcycle maths · updated 28 November 2026</p>
+  <h1>Bajaj sold 61.9% fewer CNG bikes this year. Here is the arithmetic that explains it.</h1>
+  <p class="sub">Enter today's prices and your monthly running. The page gives cost per km for a CNG motorcycle against a petrol one, the months it takes to repay the price premium, and the CNG price at which the whole case collapses.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="cngRate">CNG price (₹ per kg)</label><input id="cngRate" type="number" value="87" step="0.5" min="10"></div>
+      <div><label for="petRate">Petrol price (₹ per litre)</label><input id="petRate" type="number" value="102.12" step="0.01" min="10"></div>
+      <div><label for="km">Your running (km per month)</label><input id="km" type="number" value="800" step="50" min="50"></div>
+      <div><label for="cngPrice">CNG bike on-road-ish price (₹)</label><input id="cngPrice" type="number" value="104000" step="1000" min="10000"></div>
+      <div><label for="petPrice">Petrol bike price (₹)</label><input id="petPrice" type="number" value="75000" step="1000" min="10000"></div>
+      <div><label for="cngKmkg">CNG mileage (km per kg)</label><input id="cngKmkg" type="number" value="102" step="1" min="10"></div>
+      <div><label for="petKmL">Petrol mileage (km per litre)</label><input id="petKmL" type="number" value="60" step="1" min="10"></div>
+    </div>
+    <p class="assume">Defaults: Delhi CNG ₹87/kg and petrol ₹102.12/litre (Business Today, 27 Nov 2026); CNG bike ₹1.04 lakh ex-showroom Delhi and 102 km/kg (Business Today, 27 Nov 2026; Moneycontrol, 5 Jul 2024). The petrol bike at ₹75,000 and 60 km/l is a placeholder for a 100–125cc commuter — change both to your own model.</p>
+  </div>
+
+  <div class="out">
+    <div class="kpi cng"><span>CNG bike, fuel cost per km</span><b id="kCng">₹0.85</b></div>
+    <div class="kpi pet"><span>Petrol bike, fuel cost per km</span><b id="kPet">₹1.70</b></div>
+    <div class="kpi"><span>You save per km</span><b id="kSave">₹0.85</b></div>
+  </div>
+  <div class="out">
+    <div class="kpi"><span>Saving per month</span><b id="kMonth">₹679</b></div>
+    <div class="kpi" id="payCard"><span>Months to repay the price gap</span><b id="kPay">42.7</b></div>
+    <div class="kpi warn"><span>CNG price that makes it a 36-month payback</span><b id="kBreak">₹70.9/kg</b></div>
+  </div>
+
+  <div class="verdict" id="verdict"><strong>Verdict</strong><span id="verdictText"></span></div>
+
+  <div class="card">
+    <p class="kick" style="margin-bottom:0">Cumulative fuel cost over five years</p>
+    <div class="bars">
+      <div class="bar" id="barCng" style="background:var(--cng)"><span id="lblCng"></span></div>
+      <div class="bar" id="barPet" style="background:var(--pet)"><span id="lblPet"></span></div>
+    </div>
+    <div class="legend"><span><i class="dot" style="background:var(--cng)"></i>CNG bike</span><span><i class="dot" style="background:var(--pet)"></i>Petrol bike</span></div>
+    <table>
+      <thead><tr><th>Year</th><th>CNG fuel cost</th><th>Petrol fuel cost</th><th>CNG advantage after the price gap</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>How this is calculated</summary>
+    <p>Fuel cost per km = price per unit ÷ km per unit. Saving per km = petrol cost per km − CNG cost per km. Months to repay = (CNG bike price − petrol bike price) ÷ (saving per km × km per month). The break-even CNG price solves the same equation for a 36-month payback: CNG price = (petrol cost per km − price gap ÷ (36 × km per month)) × CNG km per kg. No depreciation, insurance, servicing or resale is included — CNG bikes carry a gas cylinder, and resale on the only CNG two-wheeler in the market is unproven, which cuts against the CNG case.</p>
+  </details>
+
+  <p class="src">Sources: sales fall of 61.9% to 14,435 units in January–October 2026, CNG ₹87/kg against petrol ₹102.12/litre in Delhi, and the ₹1.04 lakh base price — Business Today, 27 November 2026. 102 km/kg claimed mileage — Moneycontrol, 5 July 2024. This page is a calculator, not advice.</p>
+
+  <p class="foot">Find a filling station: <a href="https://cngpumpsnearme.pages.dev/">CNG pumps near me</a> · <a href="https://petrolpumpsnearme.pages.dev/">petrol pumps near me</a></p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const inr = n => '₹' + n.toLocaleString('en-IN', {maximumFractionDigits: 2});
+const inr0 = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+function calc(){
+  const cngRate = +$('cngRate').value || 0;
+  const petRate = +$('petRate').value || 0;
+  const km = +$('km').value || 1;
+  const cngPrice = +$('cngPrice').value || 0;
+  const petPrice = +$('petPrice').value || 0;
+  const cngKmkg = +$('cngKmkg').value || 1;
+  const petKmL = +$('petKmL').value || 1;
+
+  const cpmCng = cngRate / cngKmkg;
+  const cpmPet = petRate / petKmL;
+  const saveKm = cpmPet - cpmCng;
+  const monthSave = saveKm * km;
+  const gap = cngPrice - petPrice;
+  const pay = monthSave > 0 ? gap / monthSave : Infinity;
+  const breakEven = (cpmPet - gap / (36 * km)) * cngKmkg;
+
+  $('kCng').textContent = inr(cpmCng);
+  $('kPet').textContent = inr(cpmPet);
+  $('kSave').textContent = inr(Math.abs(saveKm));
+  $('kMonth').textContent = (monthSave < 0 ? '−' : '') + inr0(Math.abs(monthSave));
+  $('kPay').textContent = monthSave > 0 ? pay.toFixed(1) : 'never';
+  $('kBreak').textContent = inr(breakEven) + '/kg';
+
+  let v;
+  if (monthSave <= 0){
+    v = 'At these prices the CNG bike costs more to run per km than the petrol bike. The premium never repays.';
+    $('payCard').className = 'kpi warn';
+  } else if (pay <= 36){
+    v = 'At ₹' + cngRate + '/kg CNG is cheap enough: the ' + inr0(gap) + ' price gap repays in ' + pay.toFixed(1) + ' months at ' + km + ' km a month.';
+    $('payCard').className = 'kpi cng';
+  } else {
+    v = 'At ₹' + cngRate + '/kg the ' + inr0(gap) + ' price gap takes ' + pay.toFixed(1) + ' months to repay at ' + km + ' km a month. CNG has to fall to about ' + inr(breakEven) + '/kg to bring that under three years.';
+    $('payCard').className = 'kpi warn';
+  }
+  $('verdictText').textContent = v;
+
+  const rows = [];
+  let cC = cngPrice, pP = petPrice;
+  for (let y = 1; y <= 5; y++){
+    cC += cpmCng * km * 12;
+    pP += cpmPet * km * 12;
+    rows.push('<tr><td>Year ' + y + '</td><td>' + inr0(cpmCng*km*12) + '</td><td>' + inr0(cpmPet*km*12) + '</td><td>' + (pP - cC < 0 ? '−' : '') + inr0(Math.abs(pP - cC)) + '</td></tr>');
+  }
+  $('tbody').innerHTML = rows.join('');
+
+  const five = cpmCng * km * 60, fiveP = cpmPet * km * 60;
+  const max = Math.max(five, fiveP) || 1;
+  $('barCng').style.height = Math.max(4, five / max * 130) + 'px';
+  $('barPet').style.height = Math.max(4, fiveP / max * 130) + 'px';
+  $('lblCng').textContent = inr0(five);
+  $('lblPet').textContent = inr0(fiveP);
+}
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
