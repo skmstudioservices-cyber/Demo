@@ -1,7 +1,7 @@
 # The week three expert-review pipelines stopped accepting submissions
 
 **Verdict given:** WEAK · **Original score:** 27/45 · **Revival:** 2/10
-**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81578a32c645736d6707
+**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81b7ae44f96153c12765
 
 ## Where it would live
 

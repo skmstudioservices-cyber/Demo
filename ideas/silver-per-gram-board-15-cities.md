@@ -1,7 +1,7 @@
 # The silver per-gram board for 15 cities — the rate page no aggregator keeps current
 
 **Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 4/10
-**Tier:** T1 · **Window:** 10 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81088a3bf9a9578675e2
+**Tier:** T1 · **Window:** 10 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f8148a1a9eccf6734e9ff
 
 ## Where it would live
 

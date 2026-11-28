@@ -1,7 +1,7 @@
 # Nifty's November in five numbers — the best month of 2026 and the ₹1.5 lakh crore behind it
 
 **Verdict given:** WEAK · **Original score:** 24/45 · **Revival:** 2/10
-**Tier:** T1 · **Window:** 5 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81c6941ed3efcd7714ef
+**Tier:** T1 · **Window:** 5 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81df9664c47c5b5c1493
 
 ## Where it would live
 

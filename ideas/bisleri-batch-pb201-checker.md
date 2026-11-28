@@ -1,7 +1,7 @@
 # Bisleri batch PB201 — the packaged-water batch checker that cannot exist
 
 **Verdict given:** WEAK · **Original score:** 22/45 · **Revival:** 1/10
-**Tier:** T0 · **Window:** 5 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81548091ee6020311179
+**Tier:** T0 · **Window:** 5 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f818cbc15f805183ea3a7
 
 ## Where it would live
 

@@ -1,7 +1,7 @@
 # Q2FY27 GDP lands Monday — the five numbers that move before the print
 
 **Verdict given:** WEAK · **Original score:** 25/45 · **Revival:** 2/10
-**Tier:** T2 · **Window:** 2 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81d2a33efa6f52e688de
+**Tier:** T2 · **Window:** 2 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81f58650caee13a2b2ae
 
 ## Where it would live
 
