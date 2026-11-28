@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diesel Gap Calculator | Retail vs Bulk Diesel Savings</title>
+<meta name="description" content="Work out whether a detour to a retail diesel pump beats your bulk supply rate. Enter litres, the bulk-retail gap and your vehicle's mileage. Prices dated 28 November 2026.">
+<style>
+:root{--ink:#12181f;--mut:#5c6b7a;--line:#dfe5ec;--bg:#f6f8fa;--card:#fff;--acc:#0b6b52;--warn:#8a4b00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.15rem;margin:32px 0 10px}
+p{margin:0 0 12px}
+.sub{color:var(--mut);margin:0}
+.badge{display:inline-block;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;background:#e8f3ef;color:var(--acc);padding:3px 8px;border-radius:4px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-size:.85rem;font-weight:600;margin:0 0 4px}
+.hint{font-size:.78rem;color:var(--mut);margin:0 0 10px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;font-size:1rem;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #b7d9cd;outline-offset:1px}
+.field{margin-bottom:14px}
+.out{background:#0f1720;color:#eaf1f6;border-radius:10px;padding:18px;margin-top:4px}
+.out .big{font-size:2rem;font-weight:700;color:#7ee2b8;line-height:1.1}
+.out .lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:#9fb3c4}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #22303c;font-size:.95rem}
+.row:last-child{border-bottom:0}
+.row b{font-variant-numeric:tabular-nums}
+.neg{color:#ff9d9d}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:.82rem;color:var(--mut)}
+.warn{border-left:3px solid var(--warn);background:#fff8ee;padding:10px 12px;border-radius:0 6px 6px 0;font-size:.88rem}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--mut)}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">Worked calculator</span>
+  <h1>Does the detour pay? Retail vs bulk diesel, in litres and rupees</h1>
+  <p class="sub">Retail diesel at the pump has been cheaper than bulk supply by roughly ₹38 a litre. This page tells you whether driving to a retail pump still saves money after the extra kilometres.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <h2 style="margin-top:0">Your fill</h2>
+
+    <div class="field">
+      <label for="city">City you are filling in</label>
+      <p class="hint">Retail diesel, 28 November 2026 (Goodreturns via Livemint).</p>
+      <select id="city"></select>
+    </div>
+
+    <div class="field">
+      <label for="litres">Litres you will buy at the pump</label>
+      <input id="litres" type="number" min="1" step="10" value="500" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label for="gap">Bulk-to-retail gap (₹ per litre)</label>
+      <p class="hint">Default ₹38 — the gap reported on 24 November 2026. It has reached ₹55 since February 2026.</p>
+      <input id="gap" type="number" min="0" step="0.5" value="38">
+    </div>
+
+    <div class="field">
+      <label for="extra">Extra kilometres for the detour (one way × 2)</label>
+      <input id="extra" type="number" min="0" step="1" value="12">
+    </div>
+
+    <div class="field">
+      <label for="kmpl">Your vehicle's mileage (km per litre of diesel)</label>
+      <input id="kmpl" type="number" min="1" step="0.5" value="4">
+    </div>
+  </div>
+
+  <div>
+    <div class="out">
+      <div class="lbl">Net saving on this fill</div>
+      <div class="big" id="net">—</div>
+      <div class="lbl" id="netNote" style="margin-top:6px">—</div>
+      <div style="margin-top:14px">
+        <div class="row"><span>Retail cost of the fill</span><b id="retail">—</b></div>
+        <div class="row"><span>Bulk cost of the same litres</span><b id="bulk">—</b></div>
+        <div class="row"><span>Detour fuel burnt</span><b id="detour">—</b></div>
+        <div class="row"><span>Effective retail rate after detour</span><b id="eff">—</b></div>
+        <div class="row"><span>Break-even detour distance</span><b id="be">—</b></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">Break-even distance is how far you can drive before the detour eats the whole saving. Past that number, stay on your bulk rate.</p>
+    <div class="warn" id="verdict" style="margin-top:12px">—</div>
+  </div>
+</div>
+
+<h2>The arithmetic, stated plainly</h2>
+<p>For a fill of <code>L</code> litres, a retail rate <code>P</code> and a bulk-to-retail gap <code>G</code>:</p>
+<p style="font-family:ui-monospace,monospace;background:#fff;border:1px solid var(--line);padding:12px;border-radius:8px">
+saving = L × G<br>
+detour cost = (extra km ÷ mileage) × P<br>
+net = saving − detour cost
+</p>
+<p><b>Worked sample.</b> 500 litres, gap ₹38, retail ₹95.20 (Delhi), 12 extra km, 4 km/l: saving = 500 × 38 = ₹19,000. Detour = (12 ÷ 4) × 95.20 = 3 × 95.20 = ₹285.60. Net = <b>₹18,714.40</b>. Effective rate after the detour = (500 × 95.20 + 285.60) ÷ 500 = <b>₹95.77 a litre</b>, still ₹37.43 under the bulk rate.</p>
+
+<h2>Retail diesel, 28 November 2026</h2>
+<table>
+  <thead><tr><th>City</th><th class="num">Diesel ₹/l</th><th class="num">Petrol ₹/l</th></tr></thead>
+  <tbody id="priceTable"></tbody>
+</table>
+<p class="note">Source: Goodreturns price table published by Livemint, 28 November 2026. Retail pump prices have been unchanged since May 2026; bulk rates are revised every fortnight by the oil marketing companies.</p>
+
+<h2>What this calculator does not know</h2>
+<ul class="note">
+  <li>Per-transaction and per-day limits some retail pumps place on high-volume buyers.</li>
+  <li>Whether your bulk contract carries a delivery charge that the gap figure already includes.</li>
+  <li>Time cost of the detour, and whether the pump has stock on the day.</li>
+</ul>
+
+<footer>
+  Prices dated 28 November 2026. Gap figure from The Economic Times, 24 November 2026. Built by SKM Studio Network as a worked prototype — check your own bulk invoice before you plan a route around it.
+</footer>
+</div>
+
+<script>
+var CITIES = [
+  ["Delhi", 95.20, 102.12], ["Mumbai", 97.83, 111.21], ["Kolkata", 99.82, 113.51],
+  ["Chennai", 99.55, 107.76], ["Bengaluru", 99.56, 111.68], ["Hyderabad", 104.23, 116.15],
+  ["Gurgaon", 95.44, 102.77], ["Noida", 95.44, 101.96], ["Jaipur", 98.25, 113.19],
+  ["Lucknow", 95.71, 102.23], ["Patna", 99.36, 113.37], ["Chandigarh", 89.47, 101.54],
+  ["Bhubaneswar", 100.68, 108.97], ["Thiruvananthapuram", 104.41, 115.49]
+];
+
+var citySel = document.getElementById('city');
+var tbody = document.getElementById('priceTable');
+CITIES.forEach(function (c, i) {
+  var o = document.createElement('option');
+  o.value = i; o.textContent = c[0];
+  citySel.appendChild(o);
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + c[0] + '</td><td class="num">' + c[1].toFixed(2) +
+                 '</td><td class="num">' + c[2].toFixed(2) + '</td>';
+  tbody.appendChild(tr);
+});
+
+function money(n) {
+  var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (n < 0 ? '−₹' : '₹') + s;
+}
+
+function calc() {
+  var price = CITIES[+citySel.value][1];
+  var L = Math.max(0, parseFloat(document.getElementById('litres').value) || 0);
+  var G = Math.max(0, parseFloat(document.getElementById('gap').value) || 0);
+  var extra = Math.max(0, parseFloat(document.getElementById('extra').value) || 0);
+  var kmpl = Math.max(0.1, parseFloat(document.getElementById('kmpl').value) || 1);
+
+  var retail = L * price;
+  var bulk = L * (price + G);
+  var detour = (extra / kmpl) * price;
+  var saving = L * G;
+  var net = saving - detour;
+  var eff = L > 0 ? (retail + detour) / L : price;
+  var be = G > 0 ? (L * G * kmpl) / price : 0;
+
+  document.getElementById('retail').textContent = money(retail);
+  document.getElementById('bulk').textContent = money(bulk);
+  document.getElementById('detour').textContent = money(detour);
+  document.getElementById('eff').textContent = '₹' + eff.toFixed(2);
+  document.getElementById('be').textContent = be.toFixed(1) + ' km';
+  document.getElementById('net').textContent = money(net);
+  document.getElementById('net').className = 'big' + (net < 0 ? ' neg' : '');
+  document.getElementById('netNote').textContent = net >= 0
+    ? 'per fill, after the detour'
+    : 'the detour costs more than the gap saves';
+
+  var v = document.getElementById('verdict');
+  if (net >= 0) {
+    v.innerHTML = '<b>Worth the detour.</b> You can drive up to ' + be.toFixed(1) +
+      ' km extra before this fill stops paying. At ' + L + ' litres the gap is worth ' +
+      money(saving) + '.';
+  } else {
+    v.innerHTML = '<b>Not worth it at this fill size.</b> You need roughly ' +
+      Math.ceil((detour / G) || 0) + ' litres at this gap to cover ' + extra +
+      ' extra km. Fill larger or find a pump closer to your route.';
+  }
+}
+
+['city', 'litres', 'gap', 'extra', 'kmpl'].forEach(function (id) {
+  document.getElementById(id).addEventListener('input', calc);
+  document.getElementById(id).addEventListener('change', calc);
+});
+calc();
+</script>
+</body>
+</html>
