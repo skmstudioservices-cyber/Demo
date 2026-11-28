@@ -2568,7 +2568,7 @@
   "title": "The fog timetable — 46 trains cut from 1 December and the ones only trimmed",
   "verdict": "PARK",
   "notion_score": 39,
-  "revival": 8,
+  "revival": 9,
   "tier": "T2",
   "type": "Portfolio asset",
   "status": "Draft",
@@ -2588,14 +2588,14 @@
    "Notices change mid-season; a stale board is worse than no board",
    "Can only state what a notice says, never that a train will run"
   ],
-  "fix": "Do not build from news copy. Send to Data Collector for one pass over the Northern, Eastern, East Central, North Eastern and Northeast Frontier zone notices with each notice's URL and date, then it is a two-table build in a day. This is why it lost the tie-break to the AQI calculator, which needed no new data.",
+  "fix": "Build it now, before 30 November. The blocker was data, not the idea, and the data landed: the Delhi division's 25 cancellations for 1 Dec 2026-28 Feb 2027 (Amar Ujala and Udaipur Kiran, 28 Nov 2026), NDTV's 20 cancelled plus 26 frequency-reduced services (27 Nov 2026), and a 48-train table (27 Nov 2026). Consolidate the notices, keep cancelled and trimmed in separate columns, and publish three days before the first cancellation.",
   "keywords": "train cancelled tomorrow · fog train cancellation list · railway station near me · train running status · winter train cancellation december 2026. No third-party volume figure sourced.",
   "data_needed": "Two columns that must not be merged. Delhi division alone: 25 cancellations running 1 Dec 2026 to 28 Feb 2027 (Webdunia, 28 Nov 2026). National count: 46 from 1 Dec (zone notices, 26 Nov 2026). Source each zone notice with its own date.",
   "risk": "Low but perishable. Every page must say 'confirm on NTES or 139 before travel' and carry the notice date. Never state a train will run.",
   "source_trend": "https://ndtv.in/utility-news/1-december-to-28-february-delhi-up-to-bihar-bengal-20-trains-cancelled-and-frequency-26-others-reduced-see-the-list-12386059",
   "notion_url": "https://app.notion.com/p/426d732a925f818fb99ff6f59227d491",
   "reuse_as": "a permanent winter fog timetable reference table, refreshed every November with the dates moved",
-  "revisit_after": "2026-12-03 — once Data Collector has the zone-notice rows; the window stays open to 28 Feb 2027"
+  "revisit_after": "2026-11-30"
  },
  {
   "slug": "karnataka-ration-card-ekyc-closes-30-november",
@@ -2630,5 +2630,72 @@
   "notion_url": "https://app.notion.com/p/425d732a925f81f6b971fb9e7188031b",
   "reuse_as": "a permanent state-wise e-KYC deadline reference table for ration cards, updated once a year",
   "revisit_after": "2027-10-20 — before the next cycle's deadline is announced, not after"
+ },
+ {
+  "slug": "digital-citizenship-certificates-checklist",
+  "title": "Digital citizenship and naturalisation certificates - the checklist page",
+  "verdict": "WEAK",
+  "notion_score": 25,
+  "revival": 5,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "digipincode-india - the government-documents hub, as a district-level checklist page.",
+  "how_it_works": "One table: the document, the fee, the issuing office and what changes when the certificate goes digital. Indian Express reported on 28 November 2026 that citizenship registration and naturalisation certificates are moving to digital issuance.",
+  "build": "Confirm the MHA/CAA notification and its date, then pull the fee schedule, the documents list and the issuing-office mapping from MHA and district collectorate pages. Three columns, one page per document type, no eligibility interpretation.",
+  "build_hours": 3,
+  "money": "Ads on the government-documents hub; a checklist download with email capture. No affiliate path exists, which caps the ceiling.",
+  "pros": [
+   "Extremely high intent: someone who needs this document needs it completely, once",
+   "Nobody in the portfolio covers citizenship or naturalisation at all",
+   "Three hours to build if the MHA notification is public"
+  ],
+  "cons": [
+   "The story is one Indian Express item, not a trending search - demand is unproven",
+   "digipincode has no standing in citizenship law, only in district offices and documents",
+   "No published rollout date for the digital route, so the page may describe something that has not happened"
+  ],
+  "fix": "Wait for the MHA notification with a date, then build the checklist in a day. Do not write an eligibility explainer - that is legal advice and it will be wrong.",
+  "keywords": "citizenship certificate online india | naturalisation certificate apply online | citizenship registration documents required | renunciation of indian citizenship certificate. Demand evidence: no third-party volume obtained this run; treat demand as unproven until a GSC or keyword-tool pull says otherwise.",
+  "data_needed": "MHA/CAA notification text and date; fee schedule; documents list; issuing-office mapping. MISSING: any published date for the digital rollout (as of 28 Nov 2026).",
+  "risk": "Citizenship is a sensitive legal area. Report only what the MHA notification says, never interpret eligibility, route every case to a licensed immigration lawyer. Risk 4/5.",
+  "source_trend": "https://indianexpress.com/archive/2026/11/28/",
+  "notion_url": "https://app.notion.com/p/426d732a925f81c9900ed615e87ec7a3",
+  "reuse_as": "a printable one-page document checklist per certificate type - the kind of thing an immigration lawyer links to and an applicant prints",
+  "revisit_after": "2027-01-15"
+ },
+ {
+  "slug": "dart-two-years-on-the-asteroid-that-moved",
+  "title": "DART, two years on - the asteroid that moved",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 3,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 5,
+  "site": "isrotracker - only as a space-missions sidebar, not as a first-party tracker.",
+  "how_it_works": "A one-page explainer on the first images of the DART impact site, published 27 November 2026, with the before/after frame and the published deflection number.",
+  "build": "Two image frames cropped to the same scale, the Dimorphos orbital-period change from the DART team's papers, and one paragraph on why a kinetic impactor is the only planetary-defence method that has been tested. Four hours, most of it image rights.",
+  "build_hours": 4,
+  "money": "isrotracker's ad inventory only. No purchase-intent path, which is half the reason this is weak.",
+  "pros": [
+   "The images are new and genuinely striking",
+   "Planetary defence is a recurring story with no expiry - it would earn links for years"
+  ],
+  "cons": [
+   "DART is NASA; isrotracker is ISRO. The site has no first-party standing",
+   "No money page and no purchase intent",
+   "Every large outlet will run the same images within a day"
+  ],
+  "fix": "Give isrotracker a planetary-defence section built on ISRO's own near-Earth-object observations, then this page has a home. Without that, it is a link magnet for somebody else's audience.",
+  "keywords": "dart mission asteroid images | dimorphos impact photos | dart asteroid deflection result | nasa dart mission explained. Demand evidence: no third-party volume obtained this run - 211 HN points on 27 Nov 2026 is a proxy for a technical audience, not for search demand.",
+  "data_needed": "Ars Technica image set and caption dates (27 Nov 2026); the published deflection figures and the Dimorphos orbital-period change. MISSING: an ISRO angle.",
+  "risk": "Clean topic. Attribute every image to NASA/Johns Hopkins APL and every number to the published paper. Risk 5/5.",
+  "source_trend": "https://news.ycombinator.com/front?day=2026-11-27",
+  "notion_url": "https://app.notion.com/p/426d732a925f8106a8c3efb25c50b3fb",
+  "reuse_as": "a planetary-defence timeline table - every NEO mission, its date and what it proved - which is a reference asset rather than a news page",
+  "revisit_after": "2027-04-01"
  }
 ]
