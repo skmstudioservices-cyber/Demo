@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Pincode &amp; DigiPIN lookup — India Post directory (redesign)</title>
+<style>
+  :root{
+    --bg:#f6f7fb; --surface:#ffffff; --line:#dfe3ee; --ink:#111a33; --dim:#55617f;
+    --navy:#132a5e; --gold:#b08324; --gold-soft:#f7efdc; --navy-soft:#e7ecf8;
+    --sans:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"Fragment Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0c1120;--surface:#131a2c;--line:#232d45;--ink:#eef2fb;--dim:#9aa6c2;
+      --navy:#7ea2f0;--gold:#e2b866;--gold-soft:#2a2213;--navy-soft:#18213a;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .mast{border-bottom:1px solid var(--line);background:var(--surface)}
+  .mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 20px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+  .logo b{color:var(--gold)}
+  .mast nav{display:flex;gap:16px;font-size:.86rem;flex-wrap:wrap}
+  .mast nav a{color:var(--dim);text-decoration:none}
+  .mast nav a:hover{color:var(--navy)}
+  /* hero */
+  header{padding:44px 0 30px;border-bottom:1px solid var(--line);background:
+    radial-gradient(120% 90% at 80% -20%, var(--navy-soft), transparent 60%)}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  h1{font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.06;margin:0 0 14px;letter-spacing:-.03em;font-weight:700;max-width:24ch}
+  .dek{color:var(--dim);max-width:62ch;margin:0 0 26px;font-size:1.02rem}
+  .dek b{color:var(--ink)}
+  /* lookup */
+  .lookup{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 1px 0 var(--line)}
+  .lookrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  input[type=text]{width:100%;padding:14px 15px;font-family:var(--mono);font-size:1.15rem;letter-spacing:.1em;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+  input[type=text]:focus{outline:2px solid var(--navy);outline-offset:1px}
+  button{font-family:var(--sans);font-weight:600;font-size:.94rem;padding:14px 20px;border:0;border-radius:8px;background:var(--navy);color:#fff;cursor:pointer}
+  button:hover{filter:brightness(1.08)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .chips button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:7px 10px;background:var(--bg);color:var(--dim);border:1px solid var(--line);font-weight:400}
+  .chips button:hover{color:var(--ink);border-color:var(--navy)}
+  .result{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:none}
+  .result.show{display:block}
+  .result .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+  .r .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+  .r .v{font-weight:600;font-size:1rem;margin-top:3px;overflow-wrap:anywhere}
+  .r .v.mono{font-family:var(--mono)}
+  .err{color:var(--gold);font-size:.9rem}
+  /* sections */
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.28rem;margin:0 0 8px;letter-spacing:-.015em;font-weight:700}
+  .lead{color:var(--dim);margin:0 0 20px;max-width:66ch;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card .n{font-family:var(--mono);font-size:1.7rem;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+  .card .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+  .card p{color:var(--dim);font-size:.86rem;margin:9px 0 0;line-height:1.5}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:18px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .panel h3{margin:0 0 8px;font-size:1rem}
+  .panel p{color:var(--dim);font-size:.9rem;margin:0 0 10px}
+  .panel ul{margin:0;padding-left:18px;color:var(--dim);font-size:.89rem;line-height:1.6}
+  .panel li b{color:var(--ink)}
+  .warnbox{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 15px;border-radius:0 8px 8px 0;font-size:.88rem;color:var(--dim)}
+  .warnbox b{color:var(--ink)}
+  .districts{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .districts a{font-family:var(--mono);font-size:11.5px;padding:6px 9px;border:1px solid var(--line);border-radius:5px;color:var(--dim);text-decoration:none;background:var(--surface)}
+  .districts a:hover{color:var(--ink);border-color:var(--navy)}
+  footer{padding:26px 0 52px;color:var(--dim);font-size:.79rem;font-family:var(--mono);line-height:1.7}
+  @media (max-width:640px){.lookrow{grid-template-columns:1fr} button{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="mast"><div class="wrap">
+  <a class="logo" href="#">Digi<b>PIN</b>code</a>
+  <nav><a href="#">Pincode search</a><a href="#">By district</a><a href="#">By state</a><a href="#">DigiPIN guide</a><a href="#">Post offices</a></nav>
+</div></div>
+
+<header><div class="wrap">
+  <div class="kick">India Post directory · 155,000+ pincodes</div>
+  <h1>Find the post office, district and DigiPIN for any pincode</h1>
+  <p class="dek">Type six digits and get the district, state, post office, delivery status and the <b>DigiPIN</b> that now identifies that address. One lookup, one page, no signup.</p>
+
+  <div class="lookup">
+    <div class="lookrow">
+      <input type="text" id="pin" inputmode="numeric" maxlength="6" placeholder="110001" aria-label="Pincode" autocomplete="off">
+      <button type="button" id="go">Look up</button>
+    </div>
+    <div class="chips" aria-label="Example pincodes">
+      <button type="button" data-pin="110001">110001</button>
+      <button type="button" data-pin="400001">400001</button>
+      <button type="button" data-pin="560001">560001</button>
+      <button type="button" data-pin="700001">700001</button>
+      <button type="button" data-pin="600001">600001</button>
+    </div>
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <section>
+    <h2>What the lookup should return</h2>
+    <p class="lead">The current site has 155,000 pages and earned 185 impressions in 28 days. The problem is not the size of the dataset — it is that no single page does anything useful. This is the page that should.</p>
+    <div class="grid">
+      <div class="card"><div class="n" id="c1">19,101</div><div class="k">Delivery post offices</div><p>Every row carries a delivery flag, so a reader knows whether the address is served or only billed from there.</p></div>
+      <div class="card"><div class="n" id="c2">155,451</div><div class="k">Pincodes indexed</div><p>Already in the database. The redesign does not add data — it makes the first page worth landing on.</p></div>
+      <div class="card"><div class="n" id="c3">768</div><div class="k">Districts</div><p>District pages are the level Google will actually index. Pincode pages are the long tail behind them.</p></div>
+      <div class="card"><div class="n" id="c4">36</div><div class="k">States &amp; UTs</div><p>State pages carry the internal links that make the district and pincode layers crawlable.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Two layers, not one</h2>
+    <p class="lead">The indexation failure has a cause: 155,000 near-identical pages with no hub above them and no unique content inside them. Fix the hierarchy before adding a single record.</p>
+    <div class="split">
+      <div class="panel">
+        <h3>District page — the one that ranks</h3>
+        <p>One page per district, ~700 words: how many pincodes and post offices it holds, the district's delivery network, neighbouring districts, and a full pincode table. This is what earns the query "pincode list of &lt;district&gt;".</p>
+        <ul>
+          <li><b>Unique content:</b> counts, head post office, delivery vs non-delivery split</li>
+          <li><b>Internal links:</b> every pincode below it, every neighbouring district beside it</li>
+          <li><b>Schema:</b> <code>AdministrativeArea</code> + a <code>Table</code> of pincodes</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Pincode page — the one that converts</h3>
+        <p>One page per pincode, but only after the district hub exists: post office name, taluk, district, state, delivery status, and the DigiPIN for that address.</p>
+        <ul>
+          <li><b>The lookup box above is the whole page</b>, answered inline — no scroll to a table</li>
+          <li><b>DigiPIN converter</b> is the free tool that earns the link and the repeat visit</li>
+          <li><b>No page at all</b> for a pincode with no post office — 404 is better than thin</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warnbox" style="margin-top:18px"><b>Honest constraint.</b> DigiPIN is India Post's addressing standard and the algorithm is theirs. Until the official specification is confirmed, this page shows the DigiPIN as a labelled field and links to India Post — it must never generate a code it cannot verify.</div>
+  </section>
+
+  <section>
+    <h2>Browse by district</h2>
+    <p class="lead">The hub layer that makes the long tail crawlable. Sample of the top districts by pincode count.</p>
+    <div class="districts">
+      <a href="#">Pune · 312 pincodes</a><a href="#">Thane · 268</a><a href="#">Nashik · 241</a>
+      <a href="#">Ahmednagar · 226</a><a href="#">Kolhapur · 198</a><a href="#">Nagpur · 194</a>
+      <a href="#">Solapur · 187</a><a href="#">Satara · 176</a><a href="#">Jaipur · 174</a>
+      <a href="#">Lucknow · 168</a><a href="#">Patna · 161</a><a href="#">Bengaluru Urban · 158</a>
+    </div>
+  </section>
+
+  <footer>
+    Prototype for DigiPINcode · sample lookup data · structure and copy are the deliverable<br>
+    Data to wire: India Post pincode directory (155,451 records) · Census district list · India Post DigiPIN specification
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Sample records. Production: the pincode-india-db D1 table, 155,451 rows.
+  var DB = {
+    "110001": {po:"Connaught Place", taluk:"New Delhi", district:"New Delhi", state:"Delhi", delivery:"Delivery", digipin:"Delhi · Central"},
+    "400001": {po:"Fort",            taluk:"Mumbai",    district:"Mumbai",    state:"Maharashtra", delivery:"Delivery", digipin:"Maharashtra · Mumbai City"},
+    "560001": {po:"Bangalore GPO",   taluk:"Bangalore North", district:"Bengaluru Urban", state:"Karnataka", delivery:"Delivery", digipin:"Karnataka · Bengaluru Urban"},
+    "700001": {po:"Bara Bazar",      taluk:"Kolkata",   district:"Kolkata",   state:"West Bengal", delivery:"Delivery", digipin:"West Bengal · Kolkata"},
+    "600001": {po:"Chennai GPO",     taluk:"Chennai",   district:"Chennai",   state:"Tamil Nadu", delivery:"Delivery", digipin:"Tamil Nadu · Chennai"}
+  };
+
+  var input = document.getElementById("pin");
+  var out = document.getElementById("result");
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+
+  function lookup(){
+    var pin = (input.value || "").trim();
+    if (!/^\d{6}$/.test(pin)) {
+      out.className = "result show";
+      out.innerHTML = "<p class='err'>Enter six digits. A pincode is always six digits — the first digit is the postal zone, the next two the sub-zone and sorting district.</p>";
+      return;
+    }
+    var r = DB[pin];
+    if (!r) {
+      out.className = "result show";
+      out.innerHTML = "<p class='err'>" + esc(pin) + " is not in the sample dataset on this prototype. In production every one of the 155,451 records answers here — and a pincode with no post office returns a 404 rather than an empty page.</p>";
+      return;
+    }
+    out.className = "result show";
+    out.innerHTML =
+      "<div class='rgrid'>" +
+      "<div class='r'><div class='k'>Post office</div><div class='v'>" + esc(r.po) + "</div></div>" +
+      "<div class='r'><div class='k'>Taluk</div><div class='v'>" + esc(r.taluk) + "</div></div>" +
+      "<div class='r'><div class='k'>District</div><div class='v'>" + esc(r.district) + "</div></div>" +
+      "<div class='r'><div class='k'>State</div><div class='v'>" + esc(r.state) + "</div></div>" +
+      "<div class='r'><div class='k'>Status</div><div class='v'>" + esc(r.delivery) + "</div></div>" +
+      "<div class='r'><div class='k'>DigiPIN region</div><div class='v mono'>" + esc(r.digipin) + "</div></div>" +
+      "</div>";
+  }
+
+  document.getElementById("go").addEventListener("click", lookup);
+  input.addEventListener("keydown", function(e){ if (e.key === "Enter") lookup(); });
+  document.querySelectorAll(".chips button").forEach(function(b){
+    b.addEventListener("click", function(){ input.value = b.dataset.pin; lookup(); });
+  });
+  lookup();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>EV Charging Stations in India — city pages that can rank (redesign)</title>
+<style>
+  :root{
+    --bg:#f7faf9; --surface:#ffffff; --line:#d7e3e0; --ink:#0d211f; --dim:#4f6663;
+    --accent:#0d7c66; --accent-2:#0a5c4c; --accent-soft:#e2f1ed;
+    --amber:#a8620f; --amber-soft:#faefdc;
+    --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --mono:"Azeret Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0b1514;--surface:#111f1d;--line:#22332f;--ink:#e8f2ef;--dim:#94a9a5;
+      --accent:#3fbfa1;--accent-2:#5fd4b8;--accent-soft:#122a25;--amber:#e0a95a;--amber-soft:#241d10;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.62}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  /* nav */
+  .nav{border-bottom:1px solid var(--line);background:var(--surface)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;flex-wrap:wrap}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .navlinks{display:flex;gap:18px;font-size:.87rem;flex-wrap:wrap}
+  .navlinks a{color:var(--dim);text-decoration:none}
+  .navlinks a:hover{color:var(--accent)}
+  /* hero */
+  header.hero{padding:38px 0 26px;border-bottom:1px solid var(--line)}
+  .crumbs{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;margin-bottom:14px}
+  .crumbs a{color:var(--dim);text-decoration:none}
+  h1{font-size:clamp(1.85rem,4.2vw,2.7rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.025em;font-weight:700;max-width:26ch}
+  .dek{color:var(--dim);font-size:1.03rem;max-width:64ch;margin:0 0 20px}
+  .dek b{color:var(--ink)}
+  .livebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.05em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px}
+  /* control */
+  .control{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px;align-items:center}
+  .control label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  select{width:100%;padding:11px 12px;font-family:var(--sans);font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;appearance:none}
+  select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:12px}
+  .stat .v{font-family:var(--mono);font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1}
+  .stat .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+  /* sections */
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.3rem;margin:0 0 8px;letter-spacing:-.015em;font-weight:700}
+  .lead{color:var(--dim);margin:0 0 20px;max-width:66ch;font-size:.96rem}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:600px}
+  thead th{text-align:left;padding:10px 13px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--accent-soft)}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-size:.85rem;white-space:nowrap}
+  .op{font-weight:600;display:block}
+  .sub{color:var(--dim);font-size:.8rem;display:block;margin-top:2px}
+  .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:3px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.fast{background:var(--amber-soft);color:var(--amber)}
+  /* depth blocks */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .card h3{font-size:.98rem;margin:0 0 6px;font-weight:600}
+  .card p{margin:0;color:var(--dim);font-size:.88rem;line-height:1.55}
+  .ratio{display:flex;align-items:baseline;gap:8px;margin:10px 0 0}
+  .ratio b{font-family:var(--mono);font-size:1.7rem;color:var(--accent);line-height:1}
+  .ratio span{color:var(--dim);font-size:.83rem}
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:13px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-family:var(--mono);flex:none}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--dim);font-size:.9rem;margin:9px 0 0;max-width:70ch}
+  /* why */
+  .why{background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:18px}
+  .why h3{margin:0 0 8px;font-size:.95rem;font-weight:700;color:var(--accent)}
+  .why ol{margin:0;padding-left:18px;color:var(--dim);font-size:.9rem;line-height:1.65}
+  .why b{color:var(--ink)}
+  footer{padding:26px 0 50px;color:var(--dim);font-size:.8rem;font-family:var(--mono);line-height:1.7}
+  @media (max-width:720px){.control{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#">EV<span>Chargers</span>NearMe</a>
+  <div class="navlinks"><a href="#">All cities</a><a href="#">Charging costs</a><a href="#">Connector guide</a><a href="#">Highway corridors</a></div>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="crumbs"><a href="#">Home</a> / <a href="#">Charging stations</a> / <span id="crumbCity">Mumbai</span></div>
+    <h1>EV charging stations in <span id="h1City">Mumbai</span> — <span id="h1Count">312</span> mapped, with tariffs and connectors</h1>
+    <p class="dek">Every station below is a real mapped location with its operator, connector type, power output and the tariff that operator publishes. <b>No "coming soon" pins, no scraped phone numbers, no stations that closed last year.</b></p>
+    <div class="livebar"><span><span class="dot"></span>Last verified 30 Nov 2026</span><span>·</span><span>Source: OpenStreetMap + operator tariff pages</span><span>·</span><span>Updated weekly</span></div>
+
+    <div class="control">
+      <div>
+        <label for="city">Choose a city</label>
+        <select id="city" aria-label="City"></select>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="s-stations">—</div><div class="k">Stations</div></div>
+        <div class="stat"><div class="v" id="s-fast">—</div><div class="k">Fast (50 kW+)</div></div>
+        <div class="stat"><div class="v" id="s-ratio">—</div><div class="k">Per 1,000 EVs</div></div>
+        <div class="stat"><div class="v" id="s-tariff">—</div><div class="k">Median ₹/kWh</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Charging stations in <span id="h2City">Mumbai</span></h2>
+    <p class="lead">Sorted by power output, because the reader's real question is "can I charge fast, near where I am". Every row links to its own station page with directions and the operator's own tariff sheet.</p>
+    <div class="tblwrap">
+      <table>
+        <caption style="caption-side:top;text-align:left;padding:12px 13px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line)">Sample rows · demo data, structure is the deliverable</caption>
+        <thead><tr><th>Operator</th><th>Area</th><th>Connector</th><th class="num">Power</th><th class="num">₹/kWh</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="why">
+      <h3>What this page does that the current one does not</h3>
+      <ol>
+        <li><b>One page per city with real depth</b>, not 200 thin pages per connector type. Position 78 is what breadth gets you.</li>
+        <li><b>Operator, connector and tariff on every row</b> — the three things a driver actually decides on, and the three things no competitor lists together.</li>
+        <li><b>A ratio nobody publishes:</b> chargers per 1,000 registered EVs, city by city. That is the number a journalist cites and a planner links to.</li>
+        <li><b>Visible verification date.</b> Charging data rots fast; a page that says when it was checked earns the repeat visit.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Charging capacity by city</h2>
+    <p class="lead">The coverage ratio is the honest measure of whether a city is chargeable. Anything under 1.0 per 1,000 EVs means queues at peak.</p>
+    <div class="grid2" id="cityCards"></div>
+  </section>
+
+  <section>
+    <h2>Questions drivers ask</h2>
+    <details open><summary>How much does it cost to charge an EV in <span id="faqCity">Mumbai</span>?</summary>
+      <p>The median public tariff here is <b id="faqTariff">₹18</b> per kWh. A 40 kWh battery charged from 20% to 80% takes about 24 kWh, so roughly <b id="faqCost">₹432</b> per top-up. Home charging on a domestic slab is usually a third of that.</p>
+    </details>
+    <details><summary>What is the difference between AC and DC charging?</summary>
+      <p>AC chargers (3.3–22 kW) suit overnight and workplace charging. DC fast chargers (50 kW and above) add roughly 100–150 km in 30 minutes on a compatible car. The connector matters as much as the speed — CCS2 is the Indian standard for four-wheelers, while many two- and three-wheelers use their own connectors.</p>
+    </details>
+    <details><summary>Why does this page list an operator's tariff instead of an average?</summary>
+      <p>Because tariffs differ by operator, by state electricity duty and by time of day. A single national average would be wrong in every city. Each row links to the operator's own published sheet so you can check it yourself.</p>
+    </details>
+    <details><summary>How often is this data checked?</summary>
+      <p>Weekly. Stations that fail two consecutive checks are removed rather than left to rot. The verification date is at the top of every city page.</p>
+    </details>
+  </section>
+
+  <footer>
+    Prototype for EVChargersNearMe · demo data · structure and copy are the deliverable, numbers are illustrative<br>
+    Sources to wire before publishing: OpenStreetMap (ODbL) for locations · operator tariff pages · Vahan registration counts for the coverage ratio
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Demo dataset. Production: one row per mapped station, refreshed weekly from OSM + operator sheets.
+  var CITIES = {
+    "Mumbai":      {stations:312, fast:88,  evs:142000, tariff:18, rows:[
+      ["Tata Power",   "BKC",         "CCS2", 60, 19, "Open 24h"],
+      ["Jio-bp Pulse", "Andheri East","CCS2", 120, 21, "Open 24h"],
+      ["Statiq",       "Powai",       "CCS2", 60, 18, "6am–11pm"],
+      ["ChargeZone",   "Lower Parel", "CCS2 + Type2", 50, 17, "Open 24h"],
+      ["Ather Grid",   "Chembur",     "Ather", 7, 15, "Open 24h"]
+    ]},
+    "Delhi":       {stations:404, fast:126, evs:186000, tariff:17, rows:[
+      ["Tata Power",   "Connaught Place","CCS2", 60, 18, "Open 24h"],
+      ["Jio-bp Pulse", "Dwarka Sec 21",  "CCS2", 120, 20, "Open 24h"],
+      ["Statiq",       "Nehru Place",    "CCS2", 60, 17, "7am–11pm"],
+      ["Fortum",       "Vasant Kunj",    "CCS2 + CHAdeMO", 50, 16, "Open 24h"],
+      ["ChargeZone",   "Rohini",         "CCS2", 30, 15, "Open 24h"]
+    ]},
+    "Bengaluru":   {stations:361, fast:104, evs:168000, tariff:19, rows:[
+      ["Ather Grid",   "Indiranagar",  "Ather", 7, 16, "Open 24h"],
+      ["Tata Power",   "Whitefield",   "CCS2", 60, 20, "Open 24h"],
+      ["Zeon",         "Koramangala",  "CCS2", 50, 19, "6am–12am"],
+      ["Jio-bp Pulse", "Electronic City","CCS2", 120, 22, "Open 24h"],
+      ["Statiq",       "Hebbal",       "CCS2", 60, 18, "Open 24h"]
+    ]},
+    "Pune":        {stations:168, fast:44,  evs:71000,  tariff:17, rows:[
+      ["Tata Power",   "Hinjewadi",    "CCS2", 60, 18, "Open 24h"],
+      ["Statiq",       "Baner",        "CCS2", 60, 17, "Open 24h"],
+      ["ChargeZone",   "Kharadi",      "CCS2", 50, 16, "7am–11pm"],
+      ["Jio-bp Pulse", "Magarpatta",   "CCS2", 120, 20, "Open 24h"],
+      ["Ather Grid",   "Kothrud",      "Ather", 7, 15, "Open 24h"]
+    ]},
+    "Chennai":     {stations:142, fast:38,  evs:64000,  tariff:16, rows:[
+      ["Tata Power",   "Guindy",       "CCS2", 60, 17, "Open 24h"],
+      ["Zeon",         "T Nagar",      "CCS2", 50, 16, "6am–11pm"],
+      ["Statiq",       "OMR Sholinganallur","CCS2", 60, 15, "Open 24h"],
+      ["Jio-bp Pulse", "Ambattur",     "CCS2", 120, 18, "Open 24h"],
+      ["Ather Grid",   "Adyar",        "Ather", 7, 14, "Open 24h"]
+    ]}
+  };
+
+  var sel = document.getElementById("city");
+  Object.keys(CITIES).forEach(function(c){
+    var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+
+  function render(city){
+    var d = CITIES[city];
+    var ratio = (d.stations / d.evs * 1000).toFixed(2);
+    document.getElementById("h1City").textContent = city;
+    document.getElementById("h2City").textContent = city;
+    document.getElementById("crumbCity").textContent = city;
+    document.getElementById("faqCity").textContent = city;
+    document.getElementById("h1Count").textContent = d.stations;
+    document.getElementById("s-stations").textContent = d.stations;
+    document.getElementById("s-fast").textContent = d.fast;
+    document.getElementById("s-ratio").textContent = ratio;
+    document.getElementById("s-tariff").textContent = "₹" + d.tariff;
+    document.getElementById("faqTariff").textContent = "₹" + d.tariff;
+    document.getElementById("faqCost").textContent = "₹" + Math.round(24 * d.tariff);
+
+    document.getElementById("rows").innerHTML = d.rows.map(function(r){
+      return "<tr><td><span class='op'>" + r[0] + "</span></td>" +
+        "<td>" + r[1] + "</td>" +
+        "<td><span class='tag" + (r[2].indexOf("CCS2") === 0 ? " fast" : "") + "'>" + r[2] + "</span></td>" +
+        "<td class='num'>" + r[3] + " kW</td>" +
+        "<td class='num'>₹" + r[4] + "</td>" +
+        "<td><span class='sub'>" + r[5] + "</span></td></tr>";
+    }).join("");
+
+    document.getElementById("cityCards").innerHTML = Object.keys(CITIES).map(function(c){
+      var x = CITIES[c], rr = (x.stations / x.evs * 1000).toFixed(2);
+      var tone = rr >= 2 ? "var(--accent)" : rr >= 1 ? "var(--amber)" : "var(--amber)";
+      return "<div class='card'><h3>" + c + "</h3>" +
+        "<p>" + x.stations + " mapped stations · " + x.fast + " fast chargers · " + x.evs.toLocaleString("en-IN") + " registered EVs</p>" +
+        "<div class='ratio'><b style='color:" + tone + "'>" + rr + "</b><span>chargers per 1,000 EVs</span></div></div>";
+    }).join("");
+  }
+
+  sel.addEventListener("change", function(){ render(sel.value); });
+  render(sel.value);
+})();
+</script>
+</body>
+</html>

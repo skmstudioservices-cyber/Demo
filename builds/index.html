@@ -37,48 +37,33 @@ footer a{color:var(--accent);text-decoration:none}
 <header><div class="kicker">SKM Studio · pre-deploy hub</div>
 <h1>Builds, waiting for their site</h1>
 <p class="sub">Everything is built and tested here first, organised by what it is — a tool, a tracker, a guide — then promoted into its real site with that site's own design and stack. Nothing here is indexed.</p>
-<div class="nav"><a href="/ideas/">Idea library</a><a href="/designs/">Designs</a><a href="/audits/">Weekly audits</a><a href="/">Near-me demo</a></div>
+<div class="nav"><a href="/ideas/">Idea library</a><a href="/designs/">Designs</a><a href="/audits/">Weekly audits</a><a href="/docs/data-collection-plan.md">Data plan</a><a href="/">Near-me demo</a></div>
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
-      <div class="card-head"><h2>The &#8377;325 Gap &mdash; LPG Cylinder Cost Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">A domestic cylinder costs &#8377;1,267.24 to supply in Delhi and sells for &#8377;942. Eleven cities, both cylinder sizes, and what that gap costs a household over a year</p>
+      <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">Aadhaar Fee Clock - which update is still free, and until when</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T3 &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd>NEW NICHE &mdash; gas-agency near-me property &rarr; <code>/lpg-cylinder-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>A = 12 &times; n &times; P; &#8377;/kg = P &divide; 14.2 domestic, P<sub>c</sub> &divide; 19 commercial; multiple = (P<sub>c</sub> &divide; 19) &divide; (P &divide; 14.2); gap G = 1,267.24 &minus; P (Delhi); support S = 12 &times; n &times; G; PMUY price = P &minus; 300</dd></div>
-        <div><dt>Sample</dt><dd>Delhi, n = 1, general &rarr; bill 12 &times; 942 = <b>&#8377;11,304</b>; gap &#8377;325.24; support 12 &times; 325.24 = &#8377;3,902.88; check 11,304 + 3,902.88 = &#8377;15,206.88 = 12 &times; 1,267.24 &#10003;. Per kg: &#8377;66.34 domestic vs &#8377;148.42 commercial = 2.24&times;</dd></div>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>aadhaarcenternearme</code> &rarr; <code>/aadhaar-update-fees-free-till-when/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>total = sum of fee(line) over six lines (email, demographic, mobile, document, biometric, PVC); each line's standard fee is 0 only when a dated UIDAI waiver covers the channel and visit date, or when a demographic line rides with a paid biometric update</dd></div>
+        <div><dt>Sample</dt><dd>Adult, email via Aadhaar app + address change + document via myAadhaar + biometric at a centre, visit 2026-11-28 = 0 + 0 + 0 + 125 = Rs 125 (standard Rs 350, waiver value Rs 225); the same set on 2027-10-01 = 275, so waiting costs Rs 150</dd></div>
       </dl>
-      <p class="links"><a class="primary" href="/builds/tools/lpg-cylinder-cost-calculator/">Open build</a>
-        <a href="/builds/tools/lpg-cylinder-cost-calculator/spec.md">Spec</a>
-        <a href="/builds/tools/lpg-cylinder-cost-calculator/draft.md">Draft</a>
-        <a href="/builds/tools/lpg-cylinder-cost-calculator/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Six Times the Toll &mdash; MLFF Penalty Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">A masked number plate at a barrier-less toll plaza now costs five times the user fee, on top of the fee &mdash; six times the toll, at nine live plazas, in rupees</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/mlff-toll-penalty/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-11</dd></div>
-        <div><dt>Computes</dt><dd>F = user fee, n = crossings; penalty = 5 &times; n &times; F; fee = 1 &times; n &times; F; total = 6 &times; n &times; F when intent to evade is established; e-notice path = 1 &times; n &times; F inside 72 hours, 2 &times; n &times; F after</dd></div>
-        <div><dt>Sample</dt><dd>Choryasi, car, F = &#8377;125, n = 1, intent established &rarr; penalty 5 &times; 125 = &#8377;625 + fee &#8377;125 = <b>&#8377;750</b>; same crossing as an e-notice in 72 h = &#8377;125, paid late = &#8377;250. Two crossings at Mundka, F = &#8377;230 &rarr; &#8377;2,300 + &#8377;460 = &#8377;2,760</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/mlff-penalty-calculator/">Open build</a>
-        <a href="/builds/tools/mlff-penalty-calculator/spec.md">Spec</a>
-        <a href="/builds/tools/mlff-penalty-calculator/draft.md">Draft</a>
-        <a href="/builds/tools/mlff-penalty-calculator/meta.json">meta.json</a></p>
+      <p class="links"><a class="primary" href="/builds/tools/aadhaar-fee-clock/">Open build</a>
+        <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
+        <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
+        <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>CAT 2026 Score to Percentile Band</h2><span class="pill">staging</span></div>
-      <p class="concept">Three section scores in, an estimated overall percentile out &mdash; printed as a band with its own error bar, because the real percentile is a rank IIM Indore has not published yet</p>
+      <p class="concept">CAT 2026 score to percentile — the calculator that prints its own error bar (examstatus)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 38/45</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/cat-2026-score-to-percentile/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-24</dd></div>
-        <div><dt>Computes</dt><dd>total = VARC + DILR + QA; u = (total &minus; m0) &divide; (m1 &minus; m0) between the two bracketing anchors; percentile = p0 + u &times; (p1 &minus; p0); band = percentile &plusmn; (p1 &minus; p0) &divide; 2</dd></div>
-        <div><dt>Sample</dt><dd>34 + 24 + 26 = 84 marks &rarr; between 78 (99.0) and 90 (99.5); u = 0.5 &rarr; 99.25, gap 0.5, band 99.00&ndash;99.50. 58 marks lands exactly on an anchor &rarr; 95.0. 25 marks is below the table and returns no estimate</dd></div>
+        <div><dt>Computes</dt><dd>anchors A = [(26,60),(31,70),(33,75),(36,80),(42,85),(48,90),(58,95),(78,99),(90,99.5),(100,99.9),(110,99.95)]; for total t between anchors (m0,p0) and (m1,p1): u = (t - m0)/(m1 - m0); p = p0 + u*(p1 - p0); band = p +/- (p1 - p0)/2</dd></div>
+        <div><dt>Sample</dt><dd>VARC 34 + DILR 24 + QA 26 = 84 marks. 84 falls between the anchors 78 -&gt; 99 and 90 -&gt; 99.5. u = (84-78)/(90-78) = 0.5. p = 99 + 0.5 x (99.5-99) = 99.25. Gap = 0.5, so half-gap = 0.25 and the band is 99.00 to 99.50. A total of 58 sits exactly on an anchor: p = 95. A total of 25 is below the lowest anchor and returns no estimate. A total of 115 is at or above 110 and returns 99.95+.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/cat-2026-percentile/">Open build</a>
         <a href="/builds/tools/cat-2026-percentile/spec.md">Spec</a>
@@ -86,74 +71,14 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/cat-2026-percentile/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">USTR proposed up to 25% on Indian goods, 17% with a trade deal — one shipment's landed cost at all three rates, plus the FOB cut that holds your US buyer's cost flat</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/us-tariff-landed-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02</dd></div>
-        <div><dt>Computes</dt><dd>duty = rate &times; FOB; landed = FOB + freight + insurance + duty; per unit = landed &divide; units; vs today = (rate &minus; 10%) &times; FOB; cut to hold the buyer flat = 1 &minus; 1.10 &divide; (1 + rate)</dd></div>
-        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units &rarr; 25%: duty $25,000, landed $129,800, $129.80 a unit (+$15,000); 17%: $121,800; 10%: $114,800. Cut to hold the buyer flat at 25% = 12.00% &rarr; FOB $88,000, landed $114,800 exactly</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/us-tariff-landed-cost/">Open build</a>
-        <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
-        <a href="/builds/tools/us-tariff-landed-cost/draft.md">Draft</a>
-        <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>One Day Trip Near Me</h2><span class="pill">staging</span></div>
-      <p class="concept">Every one-day trip within your tank, priced — round-trip fuel, tolls and cost per head, with a verdict on whether the day is mostly driving</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; 37/45</dd></div>
-        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/one-day-trip-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2027-03-31</dd></div>
-        <div><dt>Computes</dt><dd>round-trip km = one-way &times; 2; fuel = round-trip &divide; mileage &times; fuel price; total = fuel + toll + entry &times; travellers; per head = total &divide; travellers; time in place = 900 min &minus; round-trip drive &minus; 90 min stops; verdict = worth the drive at &ge; 2&times; drive time, balanced at &ge; 1&times;</dd></div>
-        <div><dt>Sample</dt><dd>Mumbai &rarr; Lonavala, 83 km each way, 16 km/l, ₹105/l, 4 travellers = ₹1,089 fuel + ₹340 toll = ₹1,429 total, ₹357 a head; 220 min driving, 590 min in place, ratio 2.68 &rarr; worth the drive</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/one-day-trip-near-me/">Open build</a>
-        <a href="/builds/tools/one-day-trip-near-me/spec.md">Spec</a>
-        <a href="/builds/tools/one-day-trip-near-me/draft.md">Draft</a>
-        <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
-      <p class="concept">Karnataka ration card e-KYC closes 30 November — can your district's fair price shops clear the queue?</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 41/45</dd></div>
-        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/karnataka-ration-card-ekyc-deadline-30-november/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-02</dd></div>
-        <div><dt>Computes</dt><dd>R = P &divide; (S &times; D) verifications per shop per day; C = (60 &divide; t) &times; H per counter per day; load = R &divide; C; days needed = P &divide; (S &times; C); app share = max(0, 1 &minus; C &divide; R)</dd></div>
-        <div><dt>Sample</dt><dd>Udupi, P 2,90,176, S 296, D 2, t 2 min, H 10 h = 490 per shop per day against 300 capacity = 163% load; 3.3 days needed vs 2 available; 39% must verify off-counter</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ration-ekyc-throughput/">Open build</a>
-        <a href="/builds/tools/ration-ekyc-throughput/spec.md">Spec</a>
-        <a href="/builds/tools/ration-ekyc-throughput/draft.md">Draft</a>
-        <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Fog Train Risk Clock</h2><span class="pill">staging</span></div>
-      <p class="concept">Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 41/45</dd></div>
-        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation-risk/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-01 &middot; hard stop 2027-02-28</dd></div>
-        <div><dt>Computes</dt><dd>risk = season (35 / 18 / 0) + IMD alert (30 / 15 / 0) + departure hour (20 / 14 / 7 / 3) + list status (15 / 7 / 0), out of 100; bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 very high; act-by = departure &minus; 24 h / 12 h / 3 h</dd></div>
-        <div><dt>Sample</dt><dd>1 Dec 2026, 06:30 from Delhi region, list unchecked = 35 + 30 + 20 + 7 = 92 &rarr; very high; decide by 30 Nov 2026, 06:30</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/fog-train-risk-clock/">Open build</a>
-        <a href="/builds/tools/fog-train-risk-clock/spec.md">Spec</a>
-        <a href="/builds/tools/fog-train-risk-clock/draft.md">Draft</a>
-        <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>The CNG Bike Math</h2><span class="pill">staging</span></div>
       <p class="concept">The CNG bike math — 61.9% fewer sold, and the ₹87 a kilo behind it</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; 38/45</dd></div>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>cngpumpsnearme</code> &rarr; <code>/cng-bike-cost-per-km/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-19</dd></div>
-        <div><dt>Computes</dt><dd>cost/km = price &divide; km per unit; payback = price gap &divide; (saving/km &times; km a month); break-even CNG price for a 36-month payback</dd></div>
-        <div><dt>Sample</dt><dd>CNG ₹87/kg at 102 km/kg = ₹0.853/km; petrol ₹102.12/l at 60 km/l = ₹1.702/km &rarr; ₹29,000 gap repays in 42.7 months at 800 km/month; case dies above ₹70.9/kg</dd></div>
+        <div><dt>Computes</dt><dd>cost_per_km = fuel_price / km_per_unit; saving_per_km = petrol_cpm - cng_cpm; payback_months = (cng_bike_price - petrol_bike_price) / (saving_per_km * km_per_month); break_even_cng_price = (petrol_cpm - price_gap / (36 * km_per_month)) * cng_km_per_kg; every input carries exponent 1.0</dd></div>
+        <div><dt>Sample</dt><dd>CNG ₹87/kg at 102 km/kg = ₹0.853/km; petrol ₹102.12/l at 60 km/l = ₹1.702/km; saving ₹0.849/km; price gap ₹29,000 at 800 km/month = ₹679/month = 42.7 months; break-even CNG price for a 36-month payback = (1.702 - 29000/(36*800)) * 102 = ₹70.9/kg</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/cng-bike-math/">Open build</a>
         <a href="/builds/tools/cng-bike-math/spec.md">Spec</a>
@@ -164,11 +89,11 @@ footer a{color:var(--accent);text-decoration:none}
       <div class="card-head"><h2>Delhi Outdoor Window</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's outdoor window — the hour-by-hour go/no-go for a run, a walk or a school drop</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 39/45</dd></div>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi/outdoor-window/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>dose = PM2.5 &times; ventilation &times; minutes; window = 360 / (PM2.5 &times; ventilation)</dd></div>
-        <div><dt>Sample</dt><dd>AQI 252, running, 45 min = 105.6 &micro;g/m&sup3; &rarr; 261.36 &micro;g inhaled, 0.50 cig, 72.6% of the WHO day, 62-min window</dd></div>
+        <div><dt>Computes</dt><dd>PM2.5 = piecewise-linear from CPCB AQI breakpoints; dose_ug = PM2.5 * ventilation_m3_per_min * minutes; cigarettes = dose_ug / 528; window_min = 360 / (PM2.5 * ventilation_m3_per_min); all three inputs carry exponent 1.0</dd></div>
+        <div><dt>Sample</dt><dd>AQI 252, running at 0.055 m3/min, 45 min: PM2.5 = 90 + (252-200)*0.3 = 105.6 ug/m3; dose = 105.6*0.055*45 = 261.36 ug; cigarettes = 261.36/528 = 0.50; share of WHO day = 261.36/360 = 72.6%; window = 360/(105.6*0.055) = 62 min</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/delhi-outdoor-window/">Open build</a>
         <a href="/builds/tools/delhi-outdoor-window/spec.md">Spec</a>
@@ -176,14 +101,89 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-outdoor-window/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Fog Train Risk Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation-risk/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-01 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>risk = season(35 if date inside 1 Dec 2026-28 Feb 2027, 18 within 7 days either side, else 0) + alert(30 if the date is a dense-fog day for the sub-division, 15 the day either side, else 0) + hour(20 for 04:00-08:59, 14 for 21:00-03:59, 7 for 09:00-13:59, 3 after 14:00) + list(15 if on a published cancellation list, 7 if not checked, 0 if checked and not listed); bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 very high</dd></div>
+        <div><dt>Sample</dt><dd>1 December 2026, 06:30 departure, Haryana/Chandigarh/Delhi, list not checked = 35 + 30 + 20 + 7 = 92/100 (very high); decide by 30 Nov 2026 06:30, i.e. 24 h before departure</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-train-risk-clock/">Open build</a>
+        <a href="/builds/tools/fog-train-risk-clock/spec.md">Spec</a>
+        <a href="/builds/tools/fog-train-risk-clock/draft.md">Draft</a>
+        <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The ₹325 Gap — LPG Cylinder Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">LPG cylinder price board — the 1 December revision across 11 cities</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE — the gas-agency near-me property (not yet built)</code> &rarr; <code>/lpg-cylinder-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>Annual bill A = 12 x n x P; cost per kg = P / 14.2 domestic and Pc / 19 commercial; commercial multiple M = (Pc / 19) / (P / 14.2); Delhi gap G = C - P with C = 1267.24 (IOCL supply cost, 13 Nov 2026); annual support S = 12 x n x G; PMUY effective price = P - 300 and PMUY annual bill = 12 x n x (P - 300); days frozen D = 1 Dec 2026 - 7 Jun 2026 = 177. Weights: 12 = billing months, n = cylinders per month (user), P = city domestic rate (sourced), Pc = city commercial rate (sourced), C = 1267.24 (sourced), 300 = PMUY transfer (sourced), 14.2 and 19 = cylinder weights in kg.</dd></div>
+        <div><dt>Sample</dt><dd>Delhi, n = 1, general household: A = 12 x 1 x 942 = Rs 11,304.00; domestic per kg = 942 / 14.2 = Rs 66.34; commercial per kg = 2,820 / 19 = Rs 148.42; commercial multiple = 148.42 / 66.34 = 2.24x; gap G = 1,267.24 - 942 = Rs 325.24; support S = 12 x 1 x 325.24 = Rs 3,902.88. Check: 11,304.00 + 3,902.88 = Rs 15,206.88 = 12 x 1 x 1,267.24 (identity holds). PMUY variant: effective price 942 - 300 = Rs 642; annual bill 12 x 642 = Rs 7,704.00; support 12 x 625.24 = Rs 7,502.88; 7,704.00 + 7,502.88 = Rs 15,206.88, same total. Second sample, Patna n = 2: A = 12 x 2 x 1,031.50 = Rs 24,756.00; per kg = 1,031.50 / 14.2 = Rs 72.64; gap not computed (no published Patna supply cost).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/lpg-cylinder-cost-calculator/">Open build</a>
+        <a href="/builds/tools/lpg-cylinder-cost-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/lpg-cylinder-cost-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/lpg-cylinder-cost-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Six Times the Toll — MLFF Penalty Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">Six times the toll — the MLFF penalty calculator and the nine live plazas (tollplazanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/mlff-toll-penalty/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-11</dd></div>
+        <div><dt>Computes</dt><dd>F = user fee for one crossing, n = crossings in the notice; penalty = 5 x n x F; fee due = 1 x n x F; total = 6 x n x F when intent to evade is established; e-notice path: 1 x n x F if paid within 72 hours, 2 x n x F after</dd></div>
+        <div><dt>Sample</dt><dd>Choryasi (Gujarat), car single journey, F = Rs 125, n = 1, intent established: penalty = 5 x 1 x 125 = Rs 625; fee = 1 x 1 x 125 = Rs 125; total = Rs 750 (6 x 125). Same crossing as an e-notice paid in 72 hours = Rs 125; paid late = Rs 250. Two crossings at Mundka, F = Rs 230: 5 x 2 x 230 = Rs 2,300 penalty + Rs 460 fee = Rs 2,760.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/mlff-penalty-calculator/">Open build</a>
+        <a href="/builds/tools/mlff-penalty-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/mlff-penalty-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/mlff-penalty-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>One Day Trip Near Me</h2><span class="pill">staging</span></div>
+      <p class="concept">Every one-day trip within your tank, priced — fuel, tolls and cost per head for the nearest day trips</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/one-day-trip-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>round-trip km = one-way km x 2; fuel = round-trip km / mileage x fuel price; total = fuel + round-trip toll + entry per person x travellers; per head = total / travellers; time in place = 900 min - round-trip drive min - 90 min stops; verdict: worth the drive if time in place &gt;= 2x drive time, balanced if &gt;= 1x, else mostly driving</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai to Lonavala, 83 km one way, 16 km/l, Rs 105/l, 4 travellers, no entry: 166 km round trip = Rs 1,089 fuel + Rs 340 toll = Rs 1,429 total, Rs 357 per head; 220 min driving, 590 min in place, ratio 2.68 = worth the drive</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/one-day-trip-near-me/">Open build</a>
+        <a href="/builds/tools/one-day-trip-near-me/spec.md">Spec</a>
+        <a href="/builds/tools/one-day-trip-near-me/draft.md">Draft</a>
+        <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
+      <p class="concept">Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder (rationcardofficernearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/karnataka-ration-card-ekyc-deadline-30-november/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-02</dd></div>
+        <div><dt>Computes</dt><dd>R = P / (S x D) required verifications per shop per day; C = (60 / t) x H capacity per counter per day; load = R / C; days_needed = P / (S x C); app_share = max(0, 1 - C / R)</dd></div>
+        <div><dt>Sample</dt><dd>Udupi: P=290176 pending, S=296 shops, D=2 days, t=2 min, H=10 h -&gt; R = 290176/592 = 490.16 per shop per day; C = 30 x 10 = 300; load = 163%; days_needed = 290176/88800 = 3.27 vs 2 available (short 1.27 days); 39% must verify off-counter</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ration-ekyc-throughput/">Open build</a>
+        <a href="/builds/tools/ration-ekyc-throughput/spec.md">Spec</a>
+        <a href="/builds/tools/ration-ekyc-throughput/draft.md">Draft</a>
+        <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>PCS 2025 Reset Exposure Index</h2><span class="pill">staging</span></div>
       <p class="concept">UPPSC PCS 2025 prelims quashed - will your category move to the open list?</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 42/45</dd></div>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-2025-revised-merit-list/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-04</dd></div>
         <div><dt>Computes</dt><dd>index = S(stage) + A(cut-off) + C(category) + M(margin); maxima 30+30+25+15 = 100</dd></div>
-        <div><dt>Sample</dt><dd>OBC, interview stage, above cut-off, 8-mark margin = 30 + 30 + 25.00 + 9 = 94.00 -> index 94, band Reset</dd></div>
+        <div><dt>Sample</dt><dd>OBC, interview stage, above cut-off, 8-mark margin = 30 + 30 + 25.00 + 9 = 94.00 -&gt; index 94, band Reset</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/uppsc-pcs-2025-reset-index/">Open build</a>
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/spec.md">Spec</a>
@@ -191,35 +191,81 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
-      <p class="concept">Three Aadhaar waivers end on three dates - which update is still free, and until when</p>
+      <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">17 or 25? US tariff landed-cost calculator for Indian exporters (NEW NICHE)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>aadhaarcenternearme</code> &rarr; <code>/aadhaar-update-fees-free-till-when/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>total = sum of fee(line) over six lines; a line is zero only inside a dated UIDAI waiver, or when a demographic line rides with a paid biometric update</dd></div>
-        <div><dt>Sample</dt><dd>Adult, email via app + address + document via myAadhaar + biometric at centre, 28 Nov 2026 = 0 + 0 + 0 + 125 = Rs 125 (standard Rs 350, saved Rs 225)</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/us-tariff-landed-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02</dd></div>
+        <div><dt>Computes</dt><dd>duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate)</dd></div>
+        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly.</dd></div>
       </dl>
-      <p class="links"><a class="primary" href="/builds/tools/aadhaar-fee-clock/">Open build</a>
-        <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
-        <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
-        <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
+      <p class="links"><a class="primary" href="/builds/tools/us-tariff-landed-cost/">Open build</a>
+        <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
+        <a href="/builds/tools/us-tariff-landed-cost/draft.md">Draft</a>
+        <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
     </article>
-<div class="type">Trackers — pages holding a running number</div>
+<div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
       <div class="card-head"><h2>Vaikuntha Dwara Darshan Ticket Clock</h2><span class="pill">staging</span></div>
       <p class="concept">TTD Vaikuntha Dwara Darshan — the six ticket-release dates on one countdown page (templesnearme)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tracker</code> &middot; tier T2 &middot; 40/45</dd></div>
+        <div><dt>Type</dt><dd><code>tracker</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>templesnearme</code> &rarr; <code>/tirumala/vaikuntha-dwara-darshan-2026/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-11-29 &middot; hard stop 2026-12-29</dd></div>
-        <div><dt>Computes</dt><dd>next = first window not yet passed; remaining = open &minus; now (upcoming) or close &minus; now (open range); progress = (now &minus; 28 Nov 10:00) / (29 Dec 23:59 &minus; 28 Nov 10:00)</dd></div>
-        <div><dt>Sample</dt><dd>28 Nov 2026 18:37 IST &rarr; SRIVANI released 8h37m ago; next is Rs 300 SED on 30 Nov 10:00, 39h 23m = 2,363 min away; calendar 1.14% elapsed; e-DIP close to allotment = 46h</dd></div>
+        <div><dt>Computes</dt><dd>status(window) = open if now &lt; openTime (instant) or openTime &lt;= now &lt;= closeTime (range); next = first window not yet passed, ordered by time; remaining = openTime - now for upcoming, closeTime - now for an open range; progress = (now - first release 28 Nov 10:00) / (festival end 29 Dec 23:59 - first release); darshan-day routes = e-DIP only on 20-21 Dec, paid + donor on 22-29 Dec</dd></div>
+        <div><dt>Sample</dt><dd>At 28 Nov 2026 18:37 IST: SRIVANI (opened 28 Nov 10:00) reads released 8h37m ago; the next window is Rs 300 Special Entry Darshan on 30 Nov 10:00, 39h 23m = 2,363 minutes away; calendar progress = 517 min elapsed / 45,479 min total = 1.14%; 21 days to Vaikunta Ekadasi; e-DIP close (5 Dec 17:00) to allotment (7 Dec 15:00) = 46 hours</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/trackers/tirumala-vaikuntha-dwara-clock/">Open build</a>
         <a href="/builds/trackers/tirumala-vaikuntha-dwara-clock/spec.md">Spec</a>
         <a href="/builds/trackers/tirumala-vaikuntha-dwara-clock/draft.md">Draft</a>
         <a href="/builds/trackers/tirumala-vaikuntha-dwara-clock/meta.json">meta.json</a></p>
+    </article>
+<div class="type">Redesigns — new UI for an existing site</div>
+    <article class="card">
+      <div class="card-head"><h2>Nexus CMS — Control Center redesign</h2><span class="pill">staging</span></div>
+      <p class="concept">Rebuild the internal CMS dashboard on one honest state endpoint</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>redesigns</code> &middot; tier T4 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>my-CMS-dashboard</code> &rarr; <code>https://my-cms-dashboard.india-in.workers.dev/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>readiness = sum(weight of modules in state ok) / sum(all weights) x 100</dd></div>
+        <div><dt>Sample</dt><dd>15 modules, 100 total weight, 6 weight wired -&gt; 6/100 = 6% readiness</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/redesigns/cms-dashboard-redesign/">Open build</a>
+        <a href="/builds/redesigns/cms-dashboard-redesign/spec.md">Spec</a>
+        <a href="/builds/redesigns/cms-dashboard-redesign/draft.md">Draft</a>
+        <a href="/builds/redesigns/cms-dashboard-redesign/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>DigiPINcode — lookup-first redesign</h2><span class="pill">staging</span></div>
+      <p class="concept">Turn 155,451 pincode records into a lookup that answers, plus a district hub layer</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>redesigns</code> &middot; tier T4 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>https://digipincode.india-in.workers.dev/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>indexable pages = pincodes with a post office AND a district hub above them</dd></div>
+        <div><dt>Sample</dt><dd>155,451 pincodes - no-hub pages = publishable set; 768 district hubs unlock the tail</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/redesigns/digipincode-redesign/">Open build</a>
+        <a href="/builds/redesigns/digipincode-redesign/spec.md">Spec</a>
+        <a href="/builds/redesigns/digipincode-redesign/draft.md">Draft</a>
+        <a href="/builds/redesigns/digipincode-redesign/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>EVChargersNearMe — city page redesign</h2><span class="pill">staging</span></div>
+      <p class="concept">City-first EV charging pages with operator, connector and tariff depth</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>redesigns</code> &middot; tier T4 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>https://evchargersnearme.pages.dev/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-15</dd></div>
+        <div><dt>Computes</dt><dd>coverage = stations / registered EVs x 1000</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai: 312 stations / 142,000 EVs x 1000 = 2.20 chargers per 1,000 EVs</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/redesigns/evchargers-nearme-redesign/">Open build</a>
+        <a href="/builds/redesigns/evchargers-nearme-redesign/spec.md">Spec</a>
+        <a href="/builds/redesigns/evchargers-nearme-redesign/draft.md">Draft</a>
+        <a href="/builds/redesigns/evchargers-nearme-redesign/meta.json">meta.json</a></p>
     </article>
 <footer>Convention: <a href="/builds/README.md">builds/README.md</a> · new build template: <a href="/builds/_template/">_template/</a>. The old <code>/prototypes/</code> URL redirects here.</footer>
 </div></body></html>

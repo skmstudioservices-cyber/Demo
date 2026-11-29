@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Nexus CMS — Control Center (redesign)</title>
+<style>
+  :root{
+    --bg:#0e1116; --surface:#151a21; --surface-2:#1b212a; --line:#252d38;
+    --ink:#e7ecf3; --dim:#8b97a8; --dimmer:#5d6875;
+    --ok:#6fbf8b; --ok-bg:#152418; --warn:#d9a441; --warn-bg:#241d10;
+    --bad:#cf6f60; --bad-bg:#241512; --idle:#6f7d8f; --idle-bg:#1a2029;
+    --accent:#d9a441;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f4f5f7; --surface:#ffffff; --surface-2:#f8f9fb; --line:#dde2e9;
+      --ink:#151a21; --dim:#5b6674; --dimmer:#8b96a5;
+      --ok:#2f7a4d; --ok-bg:#e6f2ea; --warn:#8a5f0e; --warn-bg:#faf0d9;
+      --bad:#a33a2b; --bad-bg:#fbe7e3; --idle:#5b6674; --idle-bg:#eef1f5;
+      --accent:#8a5f0e;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+  .shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+  /* rail */
+  .rail{background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:22px}
+  .brand{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);padding:0 8px}
+  .brand b{color:var(--ink);font-weight:600}
+  .rgroup{display:grid;gap:2px}
+  .rgroup h4{margin:0 0 6px;padding:0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);font-weight:600}
+  .rgroup a{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:5px;color:var(--dim);text-decoration:none;font-size:13.5px}
+  .rgroup a:hover{background:var(--surface-2);color:var(--ink)}
+  .rgroup a.on{background:var(--surface-2);color:var(--ink);box-shadow:inset 2px 0 0 var(--accent)}
+  .rgroup a .dot{width:6px;height:6px;border-radius:50%;background:var(--dimmer);flex:none}
+  .rgroup a .dot.ok{background:var(--ok)} .rgroup a .dot.bad{background:var(--bad)} .rgroup a .dot.warn{background:var(--warn)}
+  /* main */
+  main{padding:22px 26px 60px;min-width:0}
+  .top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+  h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.02em;font-weight:600}
+  .sub{color:var(--dim);font-size:.9rem;margin:0;max-width:62ch}
+  .stamp{font-family:var(--mono);font-size:11px;color:var(--dimmer);text-align:right}
+  /* health */
+  .hero{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:18px;margin-bottom:20px}
+  .score{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .score .n{font-family:var(--mono);font-size:3.1rem;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .score .l{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);margin-top:8px}
+  .score .verdict{font-size:.85rem;color:var(--dim);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+  .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .c{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+  .c .v{font-family:var(--mono);font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums}
+  .c .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dimmer);margin-top:7px}
+  .c.ok .v{color:var(--ok)} .c.bad .v{color:var(--bad)} .c.warn .v{color:var(--warn)}
+  /* toolbar */
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+  .seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface)}
+  .seg button{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border:0;background:transparent;color:var(--dim);cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--accent);color:#12161c}
+  .chk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em;cursor:pointer;user-select:none}
+  .chk input{accent-color:var(--accent)}
+  .count{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dimmer);margin-left:auto}
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13.5px}
+  .tbl thead th{text-align:left;padding:10px 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dimmer);background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl tbody tr:hover{background:var(--surface-2)}
+  .tbl .name{font-weight:600}
+  .tbl .path{font-family:var(--mono);font-size:11.5px;color:var(--dim);display:block;margin-top:2px;overflow-wrap:anywhere}
+  .tbl .why{color:var(--dim);font-size:12.5px;line-height:1.45;max-width:46ch;display:block}
+  .pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .pill.idle{background:var(--idle-bg);color:var(--idle)}
+  .sev{font-family:var(--mono);font-size:10px;color:var(--dimmer)}
+  /* panels */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:22px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .panel h2{font-size:.95rem;margin:0 0 4px;font-weight:600}
+  .panel p.lead{color:var(--dim);font-size:.83rem;margin:0 0 14px}
+  .fix{border-left:2px solid var(--bad);padding:8px 0 8px 12px;margin-bottom:12px;font-size:.85rem;color:var(--dim)}
+  .fix b{color:var(--ink);display:block;margin-bottom:3px}
+  .fix code{font-family:var(--mono);font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:3px;color:var(--ink)}
+  .fix.ok{border-left-color:var(--ok)}
+  .fix.warn{border-left-color:var(--warn)}
+  .flow{display:grid;gap:8px;font-family:var(--mono);font-size:11.5px}
+  .flow div{background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:9px 11px;color:var(--dim);overflow-wrap:anywhere}
+  .flow div b{color:var(--ink);font-weight:600}
+  .flow .arrow{background:none;border:0;padding:0 0 0 11px;color:var(--dimmer)}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--dimmer);font-size:.78rem;font-family:var(--mono)}
+  @media (max-width:900px){
+    .shell{grid-template-columns:1fr}
+    .rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);gap:14px}
+    .rgroup h4{display:none} .rgroup{display:flex;gap:2px} .rgroup a{white-space:nowrap}
+    .hero{grid-template-columns:1fr}
+    main{padding:16px 14px 48px}
+    .stamp{text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><b>Nexus CMS</b> · control</div>
+    <div class="rgroup"><h4>Core</h4>
+      <a href="#" class="on"><span class="dot ok"></span>Overview</a>
+      <a href="#"><span class="dot warn"></span>Sites</a>
+    </div>
+    <div class="rgroup"><h4>Platforms</h4>
+      <a href="#"><span class="dot warn"></span>Cloudflare</a>
+      <a href="#"><span class="dot bad"></span>GitHub</a>
+      <a href="#"><span class="dot idle"></span>Notion</a>
+      <a href="#"><span class="dot idle"></span>Supabase</a>
+    </div>
+    <div class="rgroup"><h4>Data</h4>
+      <a href="#"><span class="dot bad"></span>Databases</a>
+      <a href="#"><span class="dot idle"></span>Crons</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h1>Control Center</h1>
+        <p class="sub">Every number below carries its own age and its own endpoint. Nothing renders a value it cannot source — the redesign's first rule is that a dashboard which lies is worse than a blank one.</p>
+      </div>
+      <div class="stamp">demo state · 30 Nov 2026<br>not connected to production</div>
+    </div>
+
+    <div class="hero">
+      <div class="score">
+        <div class="n" id="health">—</div>
+        <div class="l">Weighted readiness</div>
+        <p class="verdict" id="verdict">—</p>
+      </div>
+      <div class="counts">
+        <div class="c ok"><div class="v" id="c-ok">0</div><div class="k">Wired</div></div>
+        <div class="c warn"><div class="v" id="c-warn">0</div><div class="k">Degraded</div></div>
+        <div class="c bad"><div class="v" id="c-bad">0</div><div class="k">Blocked</div></div>
+        <div class="c"><div class="v" id="c-idle">0</div><div class="k">Not built</div></div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Filter by state">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="ok" aria-pressed="false">Wired</button>
+        <button data-f="warn" aria-pressed="false">Degraded</button>
+        <button data-f="bad" aria-pressed="false">Blocked</button>
+        <button data-f="idle" aria-pressed="false">Not built</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="blockersOnly"> Blockers only</label>
+      <span class="count" id="count"></span>
+    </div>
+
+    <table class="tbl">
+      <thead>
+        <tr><th>Module</th><th>State</th><th>Source of truth</th><th>Why it is in this state</th><th>Weight</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>The five things to change before redesigning</h2>
+        <p class="lead">Read in order. Each one blocks the next.</p>
+        <div class="fix"><b>1 · The API route runs on the wrong runtime</b>
+          <code>functions/api/cf.ts</code> is a Pages Function. The project deploys as a Worker (<code>main: dist/_worker.js/index.js</code>), where <code>functions/</code> is never executed. Every <code>fetch('/api/cf')</code> returns 404, which is why three pages sit on "Loading saved Cloudflare data…" forever. Move it to a Worker route or a Pages project — pick one runtime.</div>
+        <div class="fix"><b>2 · Nothing writes the snapshot</b>
+          <code>cf:snapshot</code> in KV <code>NEXUS_CACHE</code> is read and never written. Three cron triggers are declared in <code>wrangler.jsonc</code> but no <code>scheduled()</code> export exists anywhere, so they fire into nothing. Add the handler or delete the triggers.</div>
+        <div class="fix"><b>3 · Seven D1 databases, zero queries</b>
+          <code>CMS_DB</code>, <code>SEO_DB</code>, <code>MAPS_DB</code>, <code>PINCODE_DB</code>, <code>EXAM_DB</code>, <code>EXAM_APAC</code>, <code>SKMTOOLS_DB</code> are all bound and never referenced in any page or function. <code>schema.sql</code> defines <code>cms_sites</code> and friends; no code reads them. That is the real dashboard you already paid for.</div>
+        <div class="fix warn"><b>4 · The GitHub page asks Cloudflare for GitHub data</b>
+          <code>src/pages/github.astro</code> fetches <code>/api/cf</code> and reads <code>data.source.commit</code>. Right endpoint, wrong question — it can only ever show the commit Cloudflare happened to build, never repo state.</div>
+        <div class="fix warn"><b>5 · Three pages admit they are unfinished</b>
+          Content Planner says "persistent storage not implemented"; Settings saves to <code>localStorage</code> only; Phase 0 is a review stub. Either finish them or take them out of the sidebar — a dead nav item costs trust every time it is clicked.</div>
+        <div class="fix ok"><b>Then, and only then, the redesign</b>
+          Once one endpoint returns one honest state object, the UI below is a straight render of it. No invented numbers, no "—" that never resolves.</div>
+      </section>
+
+      <section class="panel">
+        <h2>The data contract to build against</h2>
+        <p class="lead">One endpoint, one shape. Every card reads a field from this.</p>
+        <div class="flow">
+          <div><b>GET /api/state</b> → one JSON object</div>
+          <div class="arrow">↓</div>
+          <div>{ <b>generatedAt</b>, <b>modules[]</b>, <b>totals</b>, <b>crons[]</b> }</div>
+          <div class="arrow">↓</div>
+          <div>modules[]: { <b>id</b>, <b>state</b>: ok|warn|bad|idle, <b>weight</b>, <b>source</b>, <b>reason</b>, <b>ageMinutes</b> }</div>
+          <div class="arrow">↓</div>
+          <div>Readiness = Σ(weight where state=ok) ÷ Σ(weight) × 100</div>
+        </div>
+        <div class="fix ok" style="margin-top:14px"><b>Why a weighted score and not a count</b>
+          A broken deploy pipeline should not weigh the same as an unbuilt content planner. Weight is set per module: anything that can silently produce a wrong number carries the most.</div>
+      </section>
+    </div>
+
+    <footer>Redesign prototype · SKM Studio hub · sample state, not live production data</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // Demo state. In production this array is the `modules[]` field of GET /api/state.
+  var MODULES = [
+    {id:"api-state",   name:"State API",        path:"GET /api/state",                  state:"bad",  weight:10, source:"Worker route", reason:"functions/api/cf.ts is a Pages Function; the Worker never runs it, so every fetch 404s."},
+    {id:"snapshot",    name:"CF snapshot writer", path:"cron → KV NEXUS_CACHE",         state:"bad",  weight:10, source:"scheduled()",  reason:"Three cron triggers declared, no scheduled handler in the code. cf:snapshot is never written."},
+    {id:"d1",          name:"D1 databases",      path:"7 bindings",                      state:"bad",  weight:9,  source:"D1",           reason:"Bound and never queried. schema.sql defines cms_sites and nothing reads it."},
+    {id:"sites",       name:"Sites registry",    path:"cms_sites",                       state:"idle", weight:8,  source:"D1 CMS_DB",    reason:"Table exists in schema.sql; no page loads it, so the site list is hand-typed."},
+    {id:"cloudflare",  name:"Cloudflare panel",  path:"/cloudflare",                     state:"warn", weight:7,  source:"KV snapshot",  reason:"Correct endpoint, but the endpoint is 404 and the snapshot is empty. UI is built, data is not."},
+    {id:"github",      name:"GitHub panel",      path:"/github",                         state:"warn", weight:7,  source:"/api/cf",      reason:"Asks Cloudflare for GitHub data — shows the build commit, never repo state."},
+    {id:"content",     name:"Content planner",   path:"/content",                        state:"idle", weight:6,  source:"not built",    reason:"Page states plainly that persistent storage is not implemented."},
+    {id:"settings",    name:"Settings",          path:"/settings",                       state:"warn", weight:5,  source:"localStorage", reason:"Preferences persist per browser only; they do not reach the account or the sites."},
+    {id:"integrations",name:"Integrations list", path:"/integrations",                   state:"ok",   weight:5,  source:"static config",reason:"Static catalogue with honest notes on what each provider needs. No false claims."},
+    {id:"supabase",    name:"Supabase panel",    path:"/supabase",                       state:"idle", weight:4,  source:"not wired",    reason:"Listed in the rail, no data path."},
+    {id:"notion",      name:"Notion panel",      path:"/notion",                         state:"idle", weight:4,  source:"not wired",    reason:"Listed in the rail, no data path."},
+    {id:"ai",          name:"AI / MCP",          path:"/ai",                             state:"warn", weight:4,  source:"AI binding",   reason:"Binding is declared in wrangler.jsonc; no prompt, no route, no guardrail."},
+    {id:"crons",       name:"Cron schedule",     path:"0 */3, 0 */6, 0 2",               state:"warn", weight:5,  source:"wrangler",     reason:"Declared but unhandled — they run, they do nothing, and they still bill as invocations."},
+    {id:"phase0",      name:"Phase 0 review",    path:"/phase-0",                        state:"warn", weight:3,  source:"static",       reason:"Review stub kept in the nav. Useful internally, misleading as a product screen."},
+    {id:"pwa",         name:"Offline shell",     path:"/sw.js, manifest",                state:"ok",   weight:3,  source:"static assets",reason:"Service worker and manifest present and referenced from the layout."}
+  ];
+
+  var filter = "all", blockersOnly = false;
+  var rowsEl = document.getElementById("rows");
+  var countEl = document.getElementById("count");
+
+  var TOTAL_W = MODULES.reduce(function(s,m){ return s + m.weight; }, 0);
+  var OK_W = MODULES.filter(function(m){ return m.state === "ok"; }).reduce(function(s,m){ return s + m.weight; }, 0);
+  var health = Math.round(OK_W / TOTAL_W * 100);
+
+  document.getElementById("health").textContent = health + "%";
+  document.getElementById("verdict").textContent = health < 40
+    ? "Do not redesign yet. Three modules are blocked at the runtime layer — a new UI would just render the same empty state more attractively."
+    : health < 70 ? "Close. Fix the blocked modules and the UI below is a straight render."
+    : "Ready to redesign.";
+
+  ["ok","warn","bad","idle"].forEach(function(k){
+    document.getElementById("c-" + k).textContent = MODULES.filter(function(m){ return m.state === k; }).length;
+  });
+
+  function render(){
+    var list = MODULES.filter(function(m){
+      if (blockersOnly && m.state !== "bad" && m.state !== "warn") return false;
+      if (filter !== "all" && m.state !== filter) return false;
+      return true;
+    });
+    rowsEl.innerHTML = list.map(function(m){
+      return '<tr>' +
+        '<td><span class="name">' + m.name + '</span><span class="path">' + m.path + '</span></td>' +
+        '<td><span class="pill ' + m.state + '">' + (m.state === "ok" ? "Wired" : m.state === "warn" ? "Degraded" : m.state === "bad" ? "Blocked" : "Not built") + '</span></td>' +
+        '<td><span class="path">' + m.source + '</span></td>' +
+        '<td><span class="why">' + m.reason + '</span></td>' +
+        '<td><span class="sev">' + m.weight + '</span></td>' +
+      '</tr>';
+    }).join("");
+    countEl.textContent = list.length + " of " + MODULES.length + " modules";
+  }
+
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      filter = b.dataset.f;
+      document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+  });
+  document.getElementById("blockersOnly").addEventListener("change", function(e){
+    blockersOnly = e.target.checked; render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
