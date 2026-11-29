@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>US Tariff Landed-Cost Calculator for Indian Exporters — 10%, 17% or 25%? | SKM Lab</title>
+<meta name="description" content="Enter one shipment's FOB value and see the landed cost to your US buyer at today's 10%, the proposed 17% deal rate and the proposed 25% no-deal rate — plus the FOB cut that holds your buyer's cost flat. USTR proposal of 25 November 2026; comments close 5 January 2027.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"US Tariff Landed-Cost Calculator for Indian Exporters","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"about":"Compares landed cost into the United States for Indian goods at the 10% Section 301 rate in force and the 25% and 17% rates proposed by USTR on 25 November 2026."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the 25% tariff in force?","acceptedAnswer":{"@type":"Answer","text":"No. It is proposed. USTR published a notice of determination and request for comments on 25 November 2026. Written comments close 5 January 2027 and public hearings begin 25 January 2027. Reported timelines put any final action no earlier than February 2027."}},
+{"@type":"Question","name":"What is the tariff on Indian goods right now?","acceptedAnswer":{"@type":"Answer","text":"A 10% Section 301 duty imposed in June 2026, on top of ordinary customs duties. The proposed 25% is calculated net of that existing Section 301 duty, so it is a replacement ceiling, not an add-on."}},
+{"@type":"Question","name":"Why does freight not increase the duty?","acceptedAnswer":{"@type":"Answer","text":"US customs value is the transaction value of the goods. International freight and insurance are not part of it, so duty is charged on the FOB value only. Freight and insurance still add to landed cost, at one dollar per dollar."}},
+{"@type":"Question","name":"How much must an exporter cut the FOB price to keep the buyer's landed cost unchanged?","acceptedAnswer":{"@type":"Answer","text":"The cut is 1 minus 1.10 divided by 1 plus the new rate. At 25% that is 12.00%. At 17% it is 5.98%."}}
+]}]}
+</script>
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#fffdf8; --surface-2:#faf7f0; --ink:#15171b; --dim:#6c6f76;
+  --rule:#ddd6c8; --rule-strong:#b9b1a0; --accent:#1f4e79; --accent-soft:#e4ecf4;
+  --warn:#a8412a; --warn-soft:#f7e6e0; --good:#2c6a4f; --good-soft:#e2efe8;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121316;--surface:#1a1c20;--surface-2:#20232a;--ink:#ece7dd;--dim:#9aa0aa;
+  --rule:#2e3239;--rule-strong:#464b54;--accent:#7fb0dc;--accent-soft:#1d2a36;
+  --warn:#e08a6d;--warn-soft:#33211b;--good:#79c9a2;--good-soft:#152a22;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* top bar */
+.formbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-strong);padding:14px 0 10px;margin-bottom:0}
+.formbar .code{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.formbar .stamp{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--warn);
+  border:2px solid var(--warn);padding:5px 9px;transform:rotate(-2.5deg);background:var(--warn-soft)}
+
+header{padding:30px 0 24px;border-bottom:1px solid var(--rule)}
+h1{font:400 clamp(1.6rem,4.2vw,2.5rem)/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:20ch}
+h1 b{font-weight:700}
+.sub{color:var(--dim);max-width:68ch;margin:0;font-size:1rem}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:22px 0 0}
+.status div{background:var(--surface);padding:12px 14px}
+.status dt{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.status dd{margin:0;font:600 .95rem/1.3 var(--sans)}
+.status dd small{display:block;font:400 .78rem/1.4 var(--sans);color:var(--dim);margin-top:3px}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:26px;margin-top:30px;align-items:start}
+@media (max-width:840px){.grid{grid-template-columns:1fr}.status{grid-template-columns:1fr}}
+
+.panel{background:var(--surface);border:1px solid var(--rule);padding:0}
+.panel > h2{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  margin:0;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.body{padding:18px}
+
+/* inputs */
+.field{display:grid;grid-template-columns:1fr 116px;align-items:center;gap:12px;
+  padding:11px 0;border-bottom:1px dotted var(--rule-strong)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.9rem;line-height:1.3}
+.field label small{display:block;color:var(--dim);font-size:.75rem;margin-top:2px}
+.field .unit{font:600 .78rem/1 var(--mono);color:var(--dim);text-align:right;position:relative}
+.field input{width:100%;font:600 1rem/1.2 var(--mono);text-align:right;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:2px;padding:8px 9px}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:14px 0 4px;font-size:.84rem;color:var(--dim)}
+.check input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.rates{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:16px}
+.rate{display:flex;gap:10px;align-items:center;background:var(--surface);padding:11px 12px;cursor:pointer;font-size:.86rem}
+.rate input{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.rate b{font-family:var(--mono);font-size:.95rem}
+.rate span{color:var(--dim);font-size:.78rem;margin-left:auto;text-align:right}
+
+/* results */
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:1px;background:var(--rule);border-bottom:1px solid var(--rule)}
+@media (max-width:620px){.hero{grid-template-columns:1fr}}
+.hero > div{background:var(--surface);padding:20px}
+.hero .lbl{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.big{font:600 clamp(1.9rem,5.5vw,2.7rem)/1 var(--mono);letter-spacing:-.02em}
+.big small{font-size:.45em;color:var(--dim);font-weight:400;letter-spacing:0}
+.note{font-size:.8rem;color:var(--dim);margin-top:8px}
+.delta{font:600 1.05rem/1.3 var(--mono);color:var(--warn)}
+.delta.ok{color:var(--good)}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:right;padding:11px 12px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody td:first-child{font-family:var(--sans)}
+tbody tr:last-child td{border-bottom:0}
+tr.sel td{background:var(--accent-soft)}
+tr.sel td:first-child{font-weight:700}
+.tag{font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border-radius:2px;
+  background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+
+.bars{padding:16px 18px;border-top:1px solid var(--rule)}
+.bar{display:grid;grid-template-columns:88px 1fr 96px;gap:10px;align-items:center;margin-bottom:9px;font-size:.78rem}
+.bar .name{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.bar .track{background:var(--surface-2);border:1px solid var(--rule);height:16px;position:relative;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);opacity:.75;transition:width .18s ease}
+.bar.hi .fill{background:var(--warn);opacity:.85}
+.bar .val{font:600 .78rem/1 var(--mono);text-align:right}
+
+.section{margin-top:38px}
+.section > h2{font:400 1.35rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.section > p.lead{color:var(--dim);margin:0 0 18px;font-size:.94rem;max-width:70ch}
+.formula{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:16px 18px;
+  font:13.5px/1.9 var(--mono);overflow-x:auto}
+.formula b{color:var(--accent)}
+.prose{max-width:70ch}
+.prose p{margin:0 0 14px}
+.prose h3{font:600 1rem/1.35 var(--sans);margin:26px 0 8px}
+.prose ul{margin:0 0 14px;padding-left:20px}
+.prose li{margin-bottom:7px}
+.src{font-size:.8rem;color:var(--dim)}
+a{color:var(--accent)}
+.cta{background:var(--surface);border:1px solid var(--rule-strong);padding:22px;margin-top:34px;display:grid;
+  grid-template-columns:1fr auto;gap:18px;align-items:center}
+@media (max-width:620px){.cta{grid-template-columns:1fr}}
+.cta h3{font:400 1.25rem/1.25 var(--serif);margin:0 0 6px}
+.cta p{margin:0;color:var(--dim);font-size:.88rem;max-width:52ch}
+.btn{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  background:var(--accent);color:#fff;padding:14px 20px;border-radius:2px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule-strong)}
+
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.94rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:var(--mono);color:var(--accent);font-weight:700}
+details[open] summary::before{content:"− "}
+details p{margin:10px 0 0;color:var(--dim);font-size:.9rem;max-width:70ch}
+
+footer{border-top:1px solid var(--rule-strong);margin-top:44px;padding-top:18px;color:var(--dim);font-size:.8rem}
+footer p{margin:0 0 8px}
+.warnbox{background:var(--warn-soft);border:1px solid var(--warn);color:var(--ink);padding:12px 14px;font-size:.85rem;margin-top:14px}
+@media print{.wrap{max-width:none}.cta,.btn{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="formbar">
+    <div class="code">SKM Lab · form 301 · landed cost</div>
+    <div class="stamp">Proposed — not in force</div>
+  </div>
+
+  <header>
+    <h1>10%, <b>17%</b> or <b>25%</b>: what the proposed US tariff does to one shipment's landed cost</h1>
+    <p class="sub">On 25 November 2026 USTR proposed duties of up to 25% on all goods of India, falling to 17% if India signs an Agreement on Reciprocal Trade. Enter one shipment and see all three outcomes side by side, plus the FOB cut that would hold your buyer's landed cost where it is today.</p>
+    <dl class="status">
+      <div><dt>Rate in force today</dt><dd>10% Section 301<small>Imposed June 2026, on top of ordinary customs duty</small></dd></div>
+      <div><dt>Comments close</dt><dd>5 January 2027<small>Hearings begin 25 January 2027 at the USITC</small></dd></div>
+      <div><dt>Earliest effect</dt><dd>February 2027<small>Reported, not confirmed by USTR</small></dd></div>
+    </dl>
+  </header>
+
+  <div class="grid">
+
+    <!-- INPUTS -->
+    <section class="panel" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">Your shipment</h2>
+      <div class="body">
+        <div class="field">
+          <label for="fob">FOB invoice value <small>The price you invoice the US buyer, before freight</small></label>
+          <input id="fob" type="number" min="0" step="100" value="100000" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="freight">Freight to the US port <small>Not dutiable — but you still pay it</small></label>
+          <input id="freight" type="number" min="0" step="10" value="4200" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="ins">Marine insurance <small>Also outside US customs value</small></label>
+          <input id="ins" type="number" min="0" step="10" value="600" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="units">Units in the shipment <small>For a per-piece cost</small></label>
+          <input id="units" type="number" min="1" step="1" value="1000" inputmode="numeric">
+        </div>
+
+        <label class="check" for="exempt">
+          <input id="exempt" type="checkbox">
+          <span>My product is in the proposed exemption list — Section 232 goods (steel, aluminium, copper, autos and parts, wood), patented pharmaceuticals, semiconductors, or an Annex item.</span>
+        </label>
+
+        <div class="rates" role="radiogroup" aria-label="Scenario to model">
+          <label class="rate"><input type="radio" name="rate" value="0.25" checked><b>25%</b> no deal <span>Proposed ceiling</span></label>
+          <label class="rate"><input type="radio" name="rate" value="0.17"><b>17%</b> deal signed <span>Reported deal rate</span></label>
+          <label class="rate"><input type="radio" name="rate" value="0.10"><b>10%</b> today <span>In force since June</span></label>
+        </div>
+
+        <div class="warnbox" id="exemptNote" hidden>
+          Exemptions apply to the <em>proposed</em> duty. Your product may already pay a Section 232 duty that this tool does not model. Ask your customs broker for the line-item rate.
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="panel" aria-labelledby="res-h">
+      <h2 id="res-h">Landed cost at the US port, all three scenarios</h2>
+
+      <div class="hero">
+        <div>
+          <div class="lbl">Landed cost, <span id="heroRate">25%</span> scenario</div>
+          <div class="big" id="heroLanded">$129,800<small> USD</small></div>
+          <div class="note" id="heroPerUnit">$129.80 per unit · duty is $25,000, or 19.3% of landed cost</div>
+        </div>
+        <div>
+          <div class="lbl">Change against today's 10%</div>
+          <div class="delta" id="heroDelta">+$15,000</div>
+          <div class="note" id="heroDeltaNote">+$15.00 per unit. Every $1 of FOB now costs your buyer $1.25 landed.</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th>Duty</th><th>Landed</th><th>Per unit</th><th>vs today</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="bars" aria-hidden="true">
+        <div class="bar" id="bar10"><div class="name">10% today</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>
+        <div class="bar" id="bar17"><div class="name">17% deal</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>
+        <div class="bar hi" id="bar25"><div class="name">25% no deal</div><div class="track"><div class="fill"></div></div><div class="val"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- THE PRICE CUT -->
+  <section class="section">
+    <h2>What it costs you to absorb it</h2>
+    <p class="lead">Most Indian exporters cannot pass 25% to a US buyer who can move the order to Bangladesh, Vietnam or Indonesia. The question then is how much of your own price has to go. This is the exact FOB cut that leaves your buyer's landed cost unchanged.</p>
+    <div class="formula" id="cutBox"></div>
+    <p class="src" style="margin-top:12px">The cut is <b>1 − 1.10 ÷ (1 + r)</b>: today's buyer pays FOB × 1.10, and after the change pays FOB′ × (1 + r). Setting them equal gives FOB′ = FOB × 1.10 ÷ (1 + r). Freight and insurance cancel out, so they do not change the answer.</p>
+  </section>
+
+  <!-- FORMULA -->
+  <section class="section">
+    <h2>How the number is built</h2>
+    <p class="lead">Four lines of arithmetic, no black box. Duty falls on the FOB value only, because US customs value is the transaction value of the goods and excludes international freight and insurance.</p>
+    <div class="formula">
+      <b>Duty</b>          = rate × FOB<br>
+      <b>Landed cost</b>   = FOB + freight + insurance + duty<br>
+      <b>Per unit</b>      = landed cost ÷ units<br>
+      <b>vs today</b>      = (rate − 10%) × FOB
+    </div>
+    <div class="prose" style="margin-top:16px">
+      <p>Read the weight of each input off the middle line: the FOB value enters at <b>1 + rate</b>, so at 25% every $1 of invoice value adds $1.25 of landed cost. Freight and insurance enter at exactly <b>1.00</b> — a dollar of freight adds a dollar, never a dollar and a quarter.</p>
+      <p><b>Not in this number:</b> merchandise processing fee, harbour maintenance fee, anti-dumping or countervailing duties, any Section 232 duty already on your product, US state sales tax, and the customs broker's fee. On a $100,000 entry those add roughly one to two thousand dollars, which is small beside a $15,000 swing.</p>
+    </div>
+  </section>
+
+  <!-- WHAT CHANGED -->
+  <section class="section">
+    <h2>Where the rates come from</h2>
+    <div class="prose">
+      <p>USTR published a notice of determination and request for comments on 25 November 2026 in its Section 301 investigation into structural excess capacity in Indian manufacturing. It proposes duties of up to 25% on all goods of India, calculated <em>net of existing Section 301 duties</em>, with exemptions for goods already covered by Section 232, for patented pharmaceutical articles and for semiconductors. A rate of 17% applies if India reaches an Agreement on Reciprocal Trade.</p>
+      <p>The 25% is therefore not 25% on top of the 10% in force since June 2026. It is a ceiling that replaces it. That single sentence is the difference between a 15-point cost increase and a 35-point one, and it is the mistake most shipment-level estimates are making this week.</p>
+      <p>Written comments close 5 January 2027. Hearings begin 25 January 2027 at the US International Trade Commission. Indian reporting puts any final action no earlier than February 2027.</p>
+    </div>
+
+    <table style="margin-top:22px">
+      <thead><tr><th>Economy</th><th>Proposed / deal rate</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Vietnam</td><td>35% / 20%</td><td>Highest proposed rate in the investigation</td></tr>
+        <tr class="sel"><td>India</td><td>25% / 17%</td><td>Second-highest proposed; lowest deal rate in the group</td></tr>
+        <tr><td>Indonesia, Malaysia, Cambodia, Thailand</td><td>18% deal rate</td><td>India's 17% would sit one point below</td></tr>
+        <tr><td>China</td><td>20% deal rate</td><td>—</td></tr>
+        <tr><td>Mexico, Norway</td><td>No proposal</td><td>USTR did not propose duties for now</td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:10px">Source: Business Standard, 25 November 2026; Indian Express, 25 November 2026, citing GTRI.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <h2>Questions exporters are asking this week</h2>
+
+    <details open>
+      <summary>Is the 25% tariff in force today?</summary>
+      <p>No. It is a proposal. USTR's notice of 25 November 2026 asks for comments and sets hearings; nothing is collected at 25% until a final determination is published. Every figure on this page is labelled proposed for that reason.</p>
+    </details>
+    <details>
+      <summary>Does the 25% stack on the 10% already being paid?</summary>
+      <p>Not according to the notice. USTR proposes to calculate the rate "net of existing Section 301 duties", and says it will consider adjusting for other Section 301 and Section 232 actions. Treat 25% as a replacement ceiling until a Federal Register notice says otherwise.</p>
+    </details>
+    <details>
+      <summary>My buyer says he will just pay it. Should I still model 25%?</summary>
+      <p>Model both. A buyer who absorbs the duty is still comparing your landed cost with a supplier in a country at 18% or 20%. The landed-cost table is the comparison he is running, whether or not he tells you.</p>
+    </details>
+    <details>
+      <summary>Do electronics and pharmaceuticals really escape?</summary>
+      <p>Semiconductors and patented pharmaceutical articles are named in the proposed exemption list. Jefferies has estimated electronics and pharmaceuticals together at about 43% of India's exports to the US. If your product is a finished electronic good rather than a semiconductor, do not assume the exemption reaches you — check the HTS line against the Annex.</p>
+    </details>
+    <details>
+      <summary>What is the deadline that actually matters?</summary>
+      <p>5 January 2027 for written comments, and the same date for a request to testify at the 25 January hearing. If your sector has a case to make, that is the date your association needs your shipment data by.</p>
+    </details>
+    <details>
+      <summary>How do I turn this into an FOB price for a quote?</summary>
+      <p>Work backwards: decide the landed cost your buyer will accept, subtract freight and insurance, divide by 1 + rate. At 25%, a $114,800 landed target on $4,800 of freight and insurance allows an FOB of $88,000 — 12% below today's $100,000.</p>
+    </details>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h3>Get the rate schedule the day it is published</h3>
+      <p>One email when USTR posts its final determination, with the duty lines that changed and the landed-cost delta on a $100,000 shipment. No newsletter, no drip sequence.</p>
+    </div>
+    <a class="btn" href="#top" id="alertBtn">Get the alert</a>
+  </div>
+
+  <footer>
+    <p><b>Sources.</b> USTR, Notice of Determination and Request for Comments, Section 301 investigation of India (structural excess capacity), 25 November 2026 — ustr.gov. Business Standard, "US proposes up to 25% tariff on India, offers 17% upon trade deal", 25 November 2026. The Indian Express, "US proposes 25% tariff on India, 17% after trade deal", 25 November 2026. Mint, 25 November 2026. The Hindu, "Experts say new US tariffs do not pose substantial threat", 26 November 2026. Akashvani News, 26 November 2026 (earliest effect February 2027, reported).</p>
+    <p>Built 29 November 2026 · SKM Lab staging · Noindex until promoted. This is a model, not customs advice. Your broker's entry summary is the only number that binds.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RATES = [
+    {key:"today",  label:"10% today",      rate:0.10, tag:"in force"},
+    {key:"deal",   label:"17% deal signed", rate:0.17, tag:"proposed"},
+    {key:"nodeal", label:"25% no deal",     rate:0.25, tag:"proposed"}
+  ];
+  var fmt = new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function money(n){ return "$" + fmt.format(Math.round(n)); }
+  function money2(n){ return "$" + fmt2.format(n); }
+  function num(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return (isFinite(v) && v >= 0) ? v : 0;
+  }
+  function landedFor(V,F,I,rate){ return V + F + I + rate*V; }
+
+  function run(){
+    var V = num("fob"), F = num("freight"), I = num("ins");
+    var N = Math.max(1, Math.round(num("units")) || 1);
+    var exempt = document.getElementById("exempt").checked;
+    document.getElementById("exemptNote").hidden = !exempt;
+
+    var sel = document.querySelector('input[name="rate"]:checked');
+    var selRate = sel ? parseFloat(sel.value) : 0.25;
+
+    var base = landedFor(V,F,I,0.10);
+
+    // table rows
+    var rows = "", maxLanded = 0, cache = [];
+    RATES.forEach(function(r){
+      var eff = exempt ? 0.10 : r.rate;           // exemption pulls the proposed duty back to today's rate
+      var duty = eff * V;
+      var landed = landedFor(V,F,I,eff);
+      maxLanded = Math.max(maxLanded, landed);
+      cache.push({r:r, eff:eff, duty:duty, landed:landed});
+    });
+
+    cache.forEach(function(c){
+      var delta = c.landed - base;
+      var isSel = exempt ? (c.r.key === "today") : (Math.abs(c.r.rate - selRate) < 1e-9);
+      var tagCls = c.r.rate === 0.10 ? "" : "warn";
+      var tagTxt = exempt ? "exempt → 10%" : c.r.tag;
+      rows += '<tr class="' + (isSel ? "sel" : "") + '">' +
+        '<td>' + c.r.label + '<span class="tag ' + tagCls + '">' + tagTxt + '</span></td>' +
+        '<td>' + money(c.duty) + '</td>' +
+        '<td>' + money(c.landed) + '</td>' +
+        '<td>' + money2(c.landed / N) + '</td>' +
+        '<td>' + (delta > 0.5 ? "+" : "") + money(delta) + '</td>' +
+        '</tr>';
+    });
+    document.getElementById("rows").innerHTML = rows;
+
+    // bars
+    cache.forEach(function(c){
+      var id = c.r.key === "today" ? "bar10" : (c.r.key === "deal" ? "bar17" : "bar25");
+      var el = document.getElementById(id);
+      var pct = maxLanded > 0 ? (c.landed / maxLanded) * 100 : 0;
+      el.querySelector(".fill").style.width = pct.toFixed(1) + "%";
+      el.querySelector(".val").textContent = money(c.landed);
+    });
+
+    // hero, on the selected scenario
+    var effSel = exempt ? 0.10 : selRate;
+    var dutySel = effSel * V, landedSel = landedFor(V,F,I,effSel);
+    var deltaSel = landedSel - base;
+    var pctOfLanded = landedSel > 0 ? (dutySel / landedSel) * 100 : 0;
+
+    document.getElementById("heroRate").textContent = (effSel*100).toFixed(0) + "%";
+    document.getElementById("heroLanded").innerHTML = money(landedSel) + "<small> USD</small>";
+    document.getElementById("heroPerUnit").textContent =
+      money2(landedSel/N) + " per unit · duty is " + money(dutySel) +
+      ", or " + pctOfLanded.toFixed(1) + "% of landed cost";
+
+    var dEl = document.getElementById("heroDelta");
+    dEl.textContent = (deltaSel > 0.5 ? "+" : (deltaSel < -0.5 ? "−" : "")) + money(Math.abs(deltaSel));
+    dEl.className = "delta" + (deltaSel <= 0.5 ? " ok" : "");
+    var perUnitDelta = deltaSel / N;
+    document.getElementById("heroDeltaNote").textContent =
+      (deltaSel > 0.5 ? "+" : (deltaSel < -0.5 ? "−" : "")) + money2(Math.abs(perUnitDelta)) +
+      " per unit. Every $1 of FOB now costs your buyer $" + (1 + effSel).toFixed(2) + " landed.";
+
+    // the price cut
+    var cut = 1 - (1.10 / (1 + effSel));
+    var newFob = V * (1.10 / (1 + effSel));
+    var newDuty = newFob * effSel;
+    var checkLanded = newFob + F + I + newDuty;
+    var cutHtml =
+      "<b>At " + (effSel*100).toFixed(0) + "%</b>  cut = 1 − 1.10 ÷ " + (1+effSel).toFixed(2) +
+      " = <b>" + (cut*100).toFixed(2) + "%</b><br>" +
+      "New FOB    = " + money(V) + " × 1.10 ÷ " + (1+effSel).toFixed(2) + " = " + money(newFob) + "<br>" +
+      "New duty   = " + (effSel*100).toFixed(0) + "% × " + money(newFob) + " = " + money(newDuty) + "<br>" +
+      "Buyer pays = " + money(newFob) + " + " + money(F) + " + " + money(I) + " + " + money(newDuty) +
+      " = <b>" + money(checkLanded) + "</b> — " +
+      (Math.abs(checkLanded - base) < 1 ? "exactly today's landed cost" : "check against " + money(base));
+    document.getElementById("cutBox").innerHTML = cutHtml;
+  }
+
+  ["fob","freight","ins","units"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", run);
+  });
+  document.getElementById("exempt").addEventListener("change", run);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="rate"]'), function(el){
+    el.addEventListener("change", run);
+  });
+
+  var alertBtn = document.getElementById("alertBtn");
+  alertBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    alertBtn.textContent = "Alert list opens at launch";
+  });
+
+  run();
+})();
+</script>
+</body>
+</html>

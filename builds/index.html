@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">USTR proposed up to 25% on Indian goods, 17% with a trade deal — one shipment's landed cost at all three rates, plus the FOB cut that holds your US buyer's cost flat</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/us-tariff-landed-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02</dd></div>
+        <div><dt>Computes</dt><dd>duty = rate &times; FOB; landed = FOB + freight + insurance + duty; per unit = landed &divide; units; vs today = (rate &minus; 10%) &times; FOB; cut to hold the buyer flat = 1 &minus; 1.10 &divide; (1 + rate)</dd></div>
+        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units &rarr; 25%: duty $25,000, landed $129,800, $129.80 a unit (+$15,000); 17%: $121,800; 10%: $114,800. Cut to hold the buyer flat at 25% = 12.00% &rarr; FOB $88,000, landed $114,800 exactly</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/us-tariff-landed-cost/">Open build</a>
+        <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
+        <a href="/builds/tools/us-tariff-landed-cost/draft.md">Draft</a>
+        <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>One Day Trip Near Me</h2><span class="pill">staging</span></div>
       <p class="concept">Every one-day trip within your tank, priced — round-trip fuel, tolls and cost per head, with a verdict on whether the day is mostly driving</p>
       <dl>
