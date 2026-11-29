@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>One Day Trip Near Me</h2><span class="pill">staging</span></div>
+      <p class="concept">Every one-day trip within your tank, priced — round-trip fuel, tolls and cost per head, with a verdict on whether the day is mostly driving</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/one-day-trip-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>round-trip km = one-way &times; 2; fuel = round-trip &divide; mileage &times; fuel price; total = fuel + toll + entry &times; travellers; per head = total &divide; travellers; time in place = 900 min &minus; round-trip drive &minus; 90 min stops; verdict = worth the drive at &ge; 2&times; drive time, balanced at &ge; 1&times;</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai &rarr; Lonavala, 83 km each way, 16 km/l, ₹105/l, 4 travellers = ₹1,089 fuel + ₹340 toll = ₹1,429 total, ₹357 a head; 220 min driving, 590 min in place, ratio 2.68 &rarr; worth the drive</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/one-day-trip-near-me/">Open build</a>
+        <a href="/builds/tools/one-day-trip-near-me/spec.md">Spec</a>
+        <a href="/builds/tools/one-day-trip-near-me/draft.md">Draft</a>
+        <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
       <p class="concept">Karnataka ration card e-KYC closes 30 November — can your district's fair price shops clear the queue?</p>
       <dl>

@@ -1,0 +1,29 @@
+{
+  "slug": "one-day-trip-near-me",
+  "title": "One Day Trip Near Me",
+  "concept": "Every one-day trip within your tank, priced — fuel, tolls and cost per head for the nearest day trips",
+  "status": "staging",
+  "target_site": "hotelnearme",
+  "target_url_path": "/one-day-trip-cost-calculator/",
+  "tier": "T1",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-29",
+  "publish_by": "2026-12-02",
+  "hard_stop": "2027-03-31",
+  "source_trend": "https://www.tribuneindia.com/news/business/wellness-travel-india-searches-surge-1600-in-2026-amid-rising-interest-in-slow-and-solo-trips-google-trends/",
+  "source_date": "2026-11-28",
+  "formula": "round-trip km = one-way km x 2; fuel = round-trip km / mileage x fuel price; total = fuel + round-trip toll + entry per person x travellers; per head = total / travellers; time in place = 900 min - round-trip drive min - 90 min stops; verdict: worth the drive if time in place >= 2x drive time, balanced if >= 1x, else mostly driving",
+  "sample_run": "Mumbai to Lonavala, 83 km one way, 16 km/l, Rs 105/l, 4 travellers, no entry: 166 km round trip = Rs 1,089 fuel + Rs 340 toll = Rs 1,429 total, Rs 357 per head; 220 min driving, 590 min in place, ratio 2.68 = worth the drive",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the page into hotelnearme's own design tokens, add the three internal links (hotelnearme city page, dhabanearme, restareanearme), add WebApplication + FAQPage schema, add the method paragraph to llms.txt, strip noindex on the production copy only. Replace the sample destination set with a per-city set checked against published route distances.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/one-day-trip-near-me/"
+}

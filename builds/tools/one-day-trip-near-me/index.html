@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One day trip near me — the day-trip cost board</title>
+<meta name="description" content="Pick your city, your car and your budget. Get every one-day trip within driving range, with round-trip fuel, tolls and cost per person worked out for you.">
+<style>
+:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--accent-soft:#f3e4dc;--good:#2f6b3f;--bad:#9c2c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--accent-soft:#33221a;--good:#79b98a;--bad:#e08a75}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+header{padding:44px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.8rem,4.4vw,2.6rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.025em;max-width:20ch}
+.sub{color:var(--dim);max-width:68ch;margin:0}
+.fact{margin:18px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:.9rem;border-radius:0 3px 3px 0}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+label{display:block;font:600 10px/1.6 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number],input[type=range]{width:100%;font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+input[type=range]{padding:0;height:34px;border:none;background:transparent}
+.row{display:flex;gap:14px;align-items:center}
+.row output{font:600 .9rem/1 ui-monospace,monospace;min-width:52px;text-align:right}
+.range-note{font:11px/1.4 ui-monospace,monospace;color:var(--dim);margin-top:2px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 16px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1;letter-spacing:-.02em}
+.stat span{font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h2{font-size:1.15rem;margin:0 0 14px;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--ink)}
+tbody tr:hover{background:var(--accent-soft)}
+.tag{display:inline-block;font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:2px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
+.verdict{font:600 .82rem/1 ui-monospace,monospace;letter-spacing:.04em}
+.verdict.good{color:var(--good)}.verdict.bad{color:var(--bad)}
+.empty{padding:20px;text-align:center;color:var(--dim)}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;color:var(--dim);font-size:.82rem}
+footer b{color:var(--ink)}
+.mono{font-family:ui-monospace,monospace;font-size:.85em}
+@media (max-width:720px){
+  table{font-size:.82rem}
+  th,td{padding:8px 5px}
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · day-trip board</div>
+  <h1>Every one-day trip within your tank, priced.</h1>
+  <p class="sub">Pick your city, your car and how far you will drive. The board works out the round-trip fuel, the tolls, the cost per head, and how much of the day you actually spend <em>there</em> rather than driving.</p>
+  <div class="fact"><b>Why this page exists:</b> Google's 2026 India travel report put searches for “1 day trip near me” up 130% year on year, with Maharashtra leading national interest. (Google Trends India travel report, published 23 Nov 2026, reported by ANI/The Tribune, 28 Nov 2026 — Google's own reported figure, a third-party estimate.)</div>
+</header>
+
+<section class="panel">
+  <div class="grid">
+    <div>
+      <label for="origin">Starting city</label>
+      <select id="origin"></select>
+    </div>
+    <div>
+      <label for="range">Max one-way distance</label>
+      <div class="row"><input type="range" id="range" min="25" max="300" step="5" value="120"><output id="rangeOut">120 km</output></div>
+      <div class="range-note">Anything further is a night stay, not a day trip.</div>
+    </div>
+    <div>
+      <label for="mileage">Your car's mileage (km/l)</label>
+      <input type="number" id="mileage" value="16" min="4" max="40" step="0.5">
+    </div>
+    <div>
+      <label for="fuel">Fuel price (₹ per litre)</label>
+      <input type="number" id="fuel" value="105" min="60" max="200" step="0.5">
+      <div class="range-note">Set this to your pump's price today.</div>
+    </div>
+    <div>
+      <label for="people">Travellers</label>
+      <input type="number" id="people" value="4" min="1" max="12" step="1">
+    </div>
+    <div>
+      <label for="entry">Entry / parking per person (₹)</label>
+      <input type="number" id="entry" value="0" min="0" max="2000" step="10">
+    </div>
+  </div>
+</section>
+
+<div class="summary" id="summary"></div>
+
+<section class="panel">
+  <h2>Trips inside your range</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>One way</th>
+        <th class="hide-sm">Drive time</th>
+        <th>Round trip</th>
+        <th>Fuel</th>
+        <th>Tolls</th>
+        <th>Total</th>
+        <th>Per head</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" style="display:none">Nothing inside that range. Push the slider out, or pick a bigger city.</div>
+</section>
+
+<footer>
+  <p><b>How the numbers are worked out.</b> Round-trip distance = one-way distance × 2. Fuel cost = round-trip km ÷ your car's mileage × your fuel price. Total = fuel + indicative tolls + entry per person × travellers. Cost per head = total ÷ travellers. <b>Drive time</b> is the one-way figure at typical highway pace, not a live traffic estimate.</p>
+  <p><b>What is sample data and what is not.</b> Distances and drive times are approximate road distances from published route figures and are rounded; tolls are indicative only and change by vehicle class and by year. The whole dataset is a working sample — check your own route before you budget a trip on it. Nothing here is a live map. The search-demand figure in the header is Google's own reported number, dated and attributed.</p>
+  <p>One-day trips only. Anything past the slider belongs on a hotel board, not a day trip.</p>
+</footer>
+
+</div>
+
+<script>
+/* Sample dataset. distance_km = approximate one-way road distance; minutes = one-way drive time
+   at typical highway pace; toll = indicative round-trip toll for a car; entry = indicative per-person
+   entry or parking. All sample values, labelled as such on the page. */
+const DATA = {
+  Mumbai: [
+    {n:"Lonavala", d:83, m:110, toll:340, entry:0, tag:"hill"},
+    {n:"Karnala bird sanctuary", d:60, m:85, toll:180, entry:75, tag:"nature"},
+    {n:"Alibaug", d:95, m:135, toll:0, entry:0, tag:"beach"},
+    {n:"Matheran (Dasturi car park)", d:80, m:125, toll:200, entry:50, tag:"hill"},
+    {n:"Igatpuri", d:120, m:150, toll:420, entry:0, tag:"hill"},
+    {n:"Vasai–Bassein fort", d:55, m:95, toll:0, entry:25, tag:"heritage"},
+    {n:"Kelve beach", d:105, m:155, toll:0, entry:0, tag:"beach"}
+  ],
+  Pune: [
+    {n:"Sinhagad fort", d:30, m:60, toll:0, entry:30, tag:"fort"},
+    {n:"Mulshi dam", d:40, m:70, toll:0, entry:0, tag:"lake"},
+    {n:"Lonavala", d:65, m:85, toll:340, entry:0, tag:"hill"},
+    {n:"Mahabaleshwar", d:120, m:180, toll:0, entry:0, tag:"hill"},
+    {n:"Alibaug", d:140, m:195, toll:120, entry:0, tag:"beach"},
+    {n:"Bhigwan (flamingo point, in season)", d:105, m:150, toll:0, entry:0, tag:"nature"}
+  ],
+  Delhi: [
+    {n:"Sultanpur bird sanctuary", d:40, m:65, toll:0, entry:100, tag:"nature"},
+    {n:"Murthal", d:50, m:70, toll:120, entry:0, tag:"food"},
+    {n:"Damdama lake", d:60, m:85, toll:80, entry:0, tag:"lake"},
+    {n:"Neemrana fort", d:122, m:150, toll:340, entry:600, tag:"heritage"},
+    {n:"Agra (Taj Mahal)", d:233, m:210, toll:640, entry:250, tag:"heritage"},
+    {n:"Kempty Falls, Mussoorie", d:270, m:330, toll:520, entry:0, tag:"hill"}
+  ],
+  Bengaluru: [
+    {n:"Nandi Hills", d:60, m:90, toll:120, entry:15, tag:"hill"},
+    {n:"Savandurga", d:60, m:100, toll:0, entry:0, tag:"fort"},
+    {n:"Chikballapur", d:55, m:80, toll:100, entry:0, tag:"town"},
+    {n:"Mysuru", d:145, m:180, toll:300, entry:70, tag:"heritage"},
+    {n:"Shivanasamudra falls", d:130, m:180, toll:150, entry:0, tag:"nature"},
+    {n:"Devarayanadurga", d:70, m:105, toll:0, entry:0, tag:"hill"}
+  ],
+  Hyderabad: [
+    {n:"Bhongir fort", d:50, m:75, toll:80, entry:0, tag:"fort"},
+    {n:"Ananthagiri hills", d:80, m:120, toll:100, entry:0, tag:"hill"},
+    {n:"Medak cathedral", d:95, m:125, toll:150, entry:0, tag:"heritage"},
+    {n:"Nagarjuna Sagar dam", d:165, m:195, toll:220, entry:0, tag:"lake"},
+    {n:"Keesaragutta temple", d:40, m:65, toll:0, entry:0, tag:"temple"}
+  ],
+  Chennai: [
+    {n:"Mahabalipuram", d:55, m:80, toll:120, entry:40, tag:"heritage"},
+    {n:"Pulicat lake", d:60, m:95, toll:0, entry:0, tag:"nature"},
+    {n:"Kanchipuram", d:75, m:100, toll:100, entry:0, tag:"temple"},
+    {n:"Vedanthangal bird sanctuary", d:85, m:120, toll:60, entry:20, tag:"nature"},
+    {n:"Alamparai fort", d:110, m:150, toll:0, entry:0, tag:"heritage"}
+  ],
+  Kolkata: [
+    {n:"Diamond Harbour", d:55, m:90, toll:0, entry:0, tag:"river"},
+    {n:"Bishnupur", d:150, m:195, toll:180, entry:0, tag:"heritage"},
+    {n:"Shantiniketan", d:165, m:200, toll:150, entry:0, tag:"town"},
+    {n:"Mandarmani", d:170, m:210, toll:220, entry:0, tag:"beach"},
+    {n:"Barrackpore", d:25, m:55, toll:0, entry:0, tag:"river"}
+  ],
+  Ahmedabad: [
+    {n:"Adalaj stepwell", d:18, m:35, toll:0, entry:25, tag:"heritage"},
+    {n:"Modhera sun temple", d:100, m:130, toll:80, entry:25, tag:"temple"},
+    {n:"Lothal", d:80, m:110, toll:60, entry:0, tag:"heritage"},
+    {n:"Polo Forest", d:150, m:195, toll:100, entry:150, tag:"nature"},
+    {n:"Nal Sarovar", d:65, m:95, toll:50, entry:20, tag:"nature"}
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const originEl=$("origin"), rangeEl=$("range"), rangeOut=$("rangeOut"),
+      mileageEl=$("mileage"), fuelEl=$("fuel"), peopleEl=$("people"), entryEl=$("entry"),
+      rowsEl=$("rows"), emptyEl=$("empty"), summaryEl=$("summary");
+
+Object.keys(DATA).forEach(c=>{
+  const o=document.createElement("option"); o.value=c; o.textContent=c; originEl.appendChild(o);
+});
+
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function fmtMins(m){
+  const h=Math.floor(m/60), r=m%60;
+  return h ? (h+"h"+(r?(" "+r+"m"):"")) : (r+"m");
+}
+
+function render(){
+  const city=originEl.value;
+  const maxKm=+rangeEl.value;
+  const kmpl=Math.max(1,+mileageEl.value||1);
+  const price=Math.max(1,+fuelEl.value||1);
+  const people=Math.max(1,Math.round(+peopleEl.value||1));
+  const entryPp=Math.max(0,+entryEl.value||0);
+
+  rangeOut.textContent=maxKm+" km";
+
+  const trips=(DATA[city]||[])
+    .filter(t=>t.d<=maxKm)
+    .map(t=>{
+      const rtKm=t.d*2;
+      const fuel=rtKm/kmpl*price;
+      const entry=entryPp*people;
+      const total=fuel+t.toll+entry;
+      const perHead=total/people;
+      const driveMins=t.m*2;
+      // Hours at the destination if you leave 6am and are home by 9pm.
+      const atDestMins=Math.max(0, 15*60 - driveMins - 90); // 90 min for food/stops
+      const ratio = driveMins>0 ? atDestMins/driveMins : 0;
+      return {...t, rtKm, fuel, entry, total, perHead, driveMins, atDestMins, ratio};
+    })
+    .sort((a,b)=>a.total-b.total);
+
+  rowsEl.innerHTML = trips.map(t=>{
+    let cls="bad", label="Mostly driving";
+    if(t.ratio>=2){cls="good";label="Worth the drive";}
+    else if(t.ratio>=1){cls="";label="Balanced";}
+    return `<tr>
+      <td>${t.n}<span class="tag">${t.tag}</span></td>
+      <td>${t.d} km</td>
+      <td class="hide-sm">${fmtMins(t.m)}</td>
+      <td>${t.rtKm} km</td>
+      <td>${inr(t.fuel)}</td>
+      <td>${t.toll?inr(t.toll):"—"}</td>
+      <td><b>${inr(t.total)}</b></td>
+      <td>${inr(t.perHead)}</td>
+      <td><span class="verdict ${cls}">${label}</span></td>
+    </tr>`;
+  }).join("");
+
+  emptyEl.style.display = trips.length ? "none" : "block";
+
+  if(trips.length){
+    const cheapest=trips[0], closest=[...trips].sort((a,b)=>a.d-b.d)[0];
+    const bestRatio=[...trips].sort((a,b)=>b.ratio-a.ratio)[0];
+    summaryEl.innerHTML = `
+      <div class="stat"><b>${trips.length}</b><span>trips inside ${maxKm} km</span></div>
+      <div class="stat"><b>${inr(cheapest.total)}</b><span>cheapest total — ${cheapest.n}</span></div>
+      <div class="stat"><b>${inr(cheapest.perHead)}</b><span>cheapest per head</span></div>
+      <div class="stat"><b>${closest.n}</b><span>closest — ${closest.d} km</span></div>
+      <div class="stat"><b>${bestRatio.n}</b><span>best time-in-place ratio</span></div>`;
+  } else {
+    summaryEl.innerHTML = "";
+  }
+}
+
+[originEl,rangeEl,mileageEl,fuelEl,peopleEl,entryEl].forEach(el=>{
+  el.addEventListener("input",render);
+  el.addEventListener("change",render);
+});
+
+render();
+</script>
+</body>
+</html>
