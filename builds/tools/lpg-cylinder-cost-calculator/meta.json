@@ -1,0 +1,29 @@
+{
+  "slug": "lpg-cylinder-cost-calculator",
+  "title": "The ₹325 Gap — LPG Cylinder Cost Calculator",
+  "concept": "LPG cylinder price board — the 1 December revision across 11 cities",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "NEW NICHE — the gas-agency near-me property (not yet built)",
+  "target_url_path": "/lpg-cylinder-cost-calculator/",
+  "tier": "T3",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-30",
+  "publish_by": "2026-12-02",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.jagranjosh.com/general-knowledge/lpg-cylinder-new-rules-from-december-2026-changes-citywise-rates-booking-delivery-refilling-revisions-1820014120-1",
+  "source_date": "2026-11-29",
+  "formula": "Annual bill A = 12 x n x P; cost per kg = P / 14.2 domestic and Pc / 19 commercial; commercial multiple M = (Pc / 19) / (P / 14.2); Delhi gap G = C - P with C = 1267.24 (IOCL supply cost, 13 Nov 2026); annual support S = 12 x n x G; PMUY effective price = P - 300 and PMUY annual bill = 12 x n x (P - 300); days frozen D = 1 Dec 2026 - 7 Jun 2026 = 177. Weights: 12 = billing months, n = cylinders per month (user), P = city domestic rate (sourced), Pc = city commercial rate (sourced), C = 1267.24 (sourced), 300 = PMUY transfer (sourced), 14.2 and 19 = cylinder weights in kg.",
+  "sample_run": "Delhi, n = 1, general household: A = 12 x 1 x 942 = Rs 11,304.00; domestic per kg = 942 / 14.2 = Rs 66.34; commercial per kg = 2,820 / 19 = Rs 148.42; commercial multiple = 148.42 / 66.34 = 2.24x; gap G = 1,267.24 - 942 = Rs 325.24; support S = 12 x 1 x 325.24 = Rs 3,902.88. Check: 11,304.00 + 3,902.88 = Rs 15,206.88 = 12 x 1 x 1,267.24 (identity holds). PMUY variant: effective price 942 - 300 = Rs 642; annual bill 12 x 642 = Rs 7,704.00; support 12 x 625.24 = Rs 7,502.88; 7,704.00 + 7,502.88 = Rs 15,206.88, same total. Second sample, Patna n = 2: A = 12 x 2 x 1,031.50 = Rs 24,756.00; per kg = 1,031.50 / 14.2 = Rs 72.64; gap not computed (no published Patna supply cost).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port sections 1-7 into the gas-agency property's Astro layout at /lpg-cylinder-cost-calculator/, keep the paper-and-gold editorial tokens, add the FAQPage + Dataset JSON-LD from spec section 6, link it from all 11 city pages with the city name in the anchor, add it to llms.txt and the sitemap, and strip noindex on the production copy only. Refresh all 22 rates on the 1st of every month and re-stamp the 'last checked' line — that monthly refresh is the whole ranking mechanism. Never print a December rate before the OMCs publish one.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/lpg-cylinder-cost-calculator/"
+}

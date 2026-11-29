@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LPG Cylinder Cost Calculator — what the ₹325 gap means for your annual gas bill</title>
+<meta name="description" content="Work out your annual LPG bill city by city, the ₹325.24 gap between Delhi's ₹1,267.24 supply cost and the ₹942 retail price, and what the 1 December 2026 revision could add.">
+<style>
+:root{
+  --bg:#f6f2ea; --bg2:#efe9dd; --surface:#fffdf8; --surface-2:#faf6ee;
+  --ink:#17222e; --ink-2:#3a4653; --dim:#66727e; --rule:#ddd3c4; --rule-2:#e9e1d4;
+  --navy:#1e3a5f; --navy-soft:#e6ecf3; --gold:#a8811f; --gold-soft:#f4ecd6;
+  --rust:#a83c1c; --rust-soft:#f6e4dc; --sage:#4f6b52; --sage-soft:#e5ece3;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(23,34,46,.05),0 8px 24px -16px rgba(23,34,46,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161b; --bg2:#171c22; --surface:#1a2028; --surface-2:#1e252e;
+    --ink:#efe9de; --ink-2:#c9c3b8; --dim:#98a1ab; --rule:#2b333d; --rule-2:#242b34;
+    --navy:#8fb3d9; --navy-soft:#1d2836; --gold:#d4a73a; --gold-soft:#2a2417;
+    --rust:#e0703f; --rust-soft:#2e1d15; --sage:#8fb093; --sage-soft:#1b2620;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -18px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--body);
+  font-size:17px; line-height:1.62;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(23,34,46,.028) 31px,rgba(23,34,46,.028) 32px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(255,255,255,.022) 31px,rgba(255,255,255,.022) 32px)}}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.015em;margin:0}
+a{color:var(--navy)}
+a:hover{color:var(--rust)}
+
+/* masthead */
+.mast{border-bottom:2px solid var(--ink);padding:30px 0 0;margin-bottom:34px}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.stamp{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);border-radius:2px;padding:5px 9px;background:var(--surface)}
+h1{font-size:clamp(2.3rem,6.2vw,4rem);line-height:1.02;margin:16px 0 0}
+h1 .gapnum{font-family:var(--mono);font-weight:700;letter-spacing:-.045em;color:var(--rust)}
+.dek{font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--ink-2);max-width:60ch;margin:14px 0 22px}
+.byline{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim);padding-bottom:14px}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 40px}
+.clock div{background:var(--surface);padding:16px 18px}
+.clock .n{font-family:var(--mono);font-size:clamp(1.5rem,3.6vw,2rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;display:block}
+.clock .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:7px;display:block;line-height:1.4}
+
+/* sections */
+section{margin:0 0 56px;scroll-margin-top:16px}
+.shead{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:20px}
+.snum{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+h2{font-size:clamp(1.4rem,3.2vw,1.95rem);line-height:1.15}
+h3{font-size:1.12rem;line-height:1.3;margin:0 0 6px}
+.lede{color:var(--ink-2);max-width:68ch;margin:0 0 20px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:840px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);box-shadow:var(--shadow);min-width:0}
+.panel-h{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--rule-2);background:var(--surface-2)}
+.field{padding:13px 16px;border-bottom:1px solid var(--rule-2)}
+.field:last-child{border-bottom:0}
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number]{
+  width:100%;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;
+  padding:9px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink);
+  -webkit-appearance:none;appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+select:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;padding:9px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink-2);border-radius:2px;cursor:pointer;transition:background .12s,color .12s}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:var(--navy);color:#12161b}}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.hint{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:6px;line-height:1.45}
+
+/* results */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:1px;background:var(--rule-2)}
+.cell{background:var(--surface);padding:15px 16px;min-width:0}
+.cell .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);line-height:1.4}
+.cell .v{font-family:var(--mono);font-size:clamp(1.28rem,2.7vw,1.62rem);font-weight:700;letter-spacing:-.03em;margin-top:5px;line-height:1.1;overflow-wrap:anywhere}
+.cell .s{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.4}
+.cell.hero{background:var(--gold-soft)}
+.cell.hero .v{color:var(--rust);font-size:clamp(1.5rem,3.4vw,2rem)}
+.cell.na .v{font-size:1rem;color:var(--dim);letter-spacing:0}
+.check{font-family:var(--mono);font-size:11.5px;line-height:1.6;color:var(--ink-2);padding:13px 16px;border-top:1px solid var(--rule-2);background:var(--sage-soft);overflow-wrap:anywhere}
+.check b{color:var(--sage)}
+.check .fail{color:var(--rust)}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:660px}
+caption{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--rule-2);background:var(--surface-2)}
+th,td{padding:9px 14px;text-align:right;border-bottom:1px solid var(--rule-2)}
+th:first-child,td:first-child{text-align:left;font-family:var(--body)}
+thead th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;border-bottom:1px solid var(--rule);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tbody tr:hover{background:var(--gold-soft)}
+tr.is-delhi td{font-weight:700}
+td .tag{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:2px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+tbody tr:last-child td{border-bottom:0}
+
+/* ladder */
+.ladder{display:grid;gap:9px;margin:0}
+.rung{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;gap:12px;align-items:center;font-family:var(--mono);font-size:12px}
+.rung .bar{height:22px;background:var(--navy);border-radius:1px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.3,1) both}
+.rung:nth-child(2) .bar{animation-delay:.06s}.rung:nth-child(3) .bar{animation-delay:.12s}
+.rung:nth-child(4) .bar{animation-delay:.18s}.rung:nth-child(5) .bar{animation-delay:.24s}
+.rung .val{text-align:right;font-weight:700}
+.rung.forecast .bar{background:repeating-linear-gradient(135deg,var(--rust) 0 6px,var(--rust-soft) 6px 12px);border:1px solid var(--rust)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.rung .bar{animation:none}}
+
+/* timeline */
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 20px 18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-27px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:2px solid var(--navy)}
+.tl li.now::before{background:var(--rust);border-color:var(--rust);box-shadow:0 0 0 3px var(--rust-soft)}
+.tl .d{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tl p{margin:3px 0 0;font-size:15.5px;color:var(--ink-2)}
+
+/* notes */
+.note{border-left:3px solid var(--rust);background:var(--rust-soft);padding:14px 16px;margin:20px 0 0;font-size:15.5px;color:var(--ink-2)}
+.note b{color:var(--rust)}
+.method{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;font-size:15px;color:var(--ink-2)}
+.method h3{margin-bottom:10px}
+.method ul{margin:0;padding-left:18px}
+.method li{margin-bottom:7px}
+.method code{font-family:var(--mono);font-size:12.5px;background:var(--bg2);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details[open]{padding-bottom:17px}
+summary{cursor:pointer;font-family:var(--display);font-size:1.06rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--gold);font-size:1.15rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:9px 0 0;color:var(--ink-2);font-size:15.5px}
+
+footer{border-top:2px solid var(--ink);margin-top:56px;padding-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--dim);line-height:1.8}
+footer a{color:var(--dim)}
+.fade{animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast fade">
+  <div class="mast-top">
+    <span class="kicker">LPG · Domestic &amp; commercial · 11 cities</span>
+    <span class="stamp">Rates last checked 29 Nov 2026 · 18:00 IST</span>
+  </div>
+  <h1>The <span class="gapnum">₹325</span> gap in your kitchen</h1>
+  <p class="dek">A 14.2 kg domestic cylinder costs ₹1,267.24 to supply in Delhi and sells for ₹942. The government absorbs the difference. Here is what that means for one household's year — and what the 1 December revision can change.</p>
+  <div class="byline">Source build · skm-lab staging · not indexed</div>
+</header>
+
+<div class="clock fade" id="clockStrip">
+  <div><span class="n" id="daysFrozen">176</span><span class="l">days since the last domestic revision<br>7 June 2026</span></div>
+  <div><span class="n" id="toNext">1</span><span class="l">day to the 1 December revision<br>the OMCs have announced nothing</span></div>
+  <div><span class="n">₹325.24</span><span class="l">supply cost minus retail price<br>Delhi, 13 November 2026</span></div>
+  <div><span class="n">₹370</span><span class="l">forecast under-recovery per cylinder<br>December 2026, IOCL</span></div>
+</div>
+
+<section id="calc" class="fade">
+  <div class="shead"><span class="snum">01</span><h2>Your year of cooking gas</h2></div>
+  <p class="lede">Change the city, the number of cylinders you buy a month, and whether the household is on the PMUY list. Every figure below is computed from the November 2026 published rate for that city — no projections are mixed in.</p>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="panel-h">Inputs</div>
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city"></select>
+        <div class="hint" id="cityHint"></div>
+      </div>
+      <div class="field">
+        <label for="ncyl">14.2 kg cylinders per month</label>
+        <input id="ncyl" type="number" min="0.5" max="12" step="0.5" value="1" inputmode="decimal">
+        <div class="hint">Most single households use 1; a family of four to five typically uses 1.5 to 2.</div>
+      </div>
+      <div class="field">
+        <label>Household</label>
+        <div class="seg" role="group" aria-label="Household type">
+          <button type="button" id="btnGeneral" aria-pressed="true">General</button>
+          <button type="button" id="btnPmuy" aria-pressed="false">PMUY eligible</button>
+        </div>
+        <div class="hint">PMUY beneficiaries get ₹300 per cylinder credited to the bank account.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h">Computed · <span id="outCity">Delhi</span> · November 2026 rates</div>
+      <div class="res" id="results"></div>
+      <div class="check" id="check"></div>
+    </div>
+  </div>
+
+  <p class="note"><b>Read this before you quote it.</b> The ₹300 is a PMUY subsidy, not a price cut — it does not apply to every household, and it arrives after the purchase, in the bank account. The ₹325.24 gap is IOCL's own figure for Delhi on 13 November 2026 and no city-wise gap is published.</p>
+</section>
+
+<section id="board" class="fade">
+  <div class="shead"><span class="snum">02</span><h2>The city board</h2></div>
+  <p class="lede">Eleven cities, both cylinder sizes, and the two columns that are computed rather than published: cost per kilogram, and how much more a kilogram costs in a commercial cylinder than a domestic one.</p>
+  <div class="tw">
+    <table>
+      <caption>November 2026 rates · source: Jagran Josh city table, first published 25 Nov 2026, updated 29 Nov 2026 · per-kg and multiple columns computed here</caption>
+      <thead>
+        <tr>
+          <th scope="col">City</th>
+          <th scope="col" class="num">Domestic 14.2 kg</th>
+          <th scope="col" class="num">Commercial 19 kg</th>
+          <th scope="col" class="num">₹ / kg domestic</th>
+          <th scope="col" class="num">₹ / kg commercial</th>
+          <th scope="col" class="num">Commercial multiple</th>
+          <th scope="col" class="num">vs cheapest</th>
+        </tr>
+      </thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </div>
+  <p class="lede" style="margin-top:14px;font-size:15px">The spread across cities is ₹92 a cylinder: Noida at ₹939.50 is the cheapest, Patna at ₹1,031.50 the dearest (Moneycontrol Hindi, 29 November 2026). The spread within a city is far wider — a kilogram of gas in a 19 kg commercial cylinder costs more than twice what it costs in a 14.2 kg domestic one, in every city on the board.</p>
+</section>
+
+<section id="frozen" class="fade">
+  <div class="shead"><span class="snum">03</span><h2>The price that stopped moving</h2></div>
+  <p class="lede">Domestic LPG is not repriced every month the way commercial LPG is. It last moved on 7 June 2026 and has held through November — <span id="frozenInline">176</span> days at ₹942 in Delhi.</p>
+  <ol class="tl">
+    <li><span class="d">7 June 2026</span><p>The last change to the 14.2 kg domestic price. Nothing has moved it since.</p></li>
+    <li><span class="d">31 October 2026</span><p>IOCL tells analysts under-recovery on LPG is ₹184 a cylinder in September, ₹229 in October, about ₹309 in November and ₹370 in December. Saudi CP is at $756 a tonne (The Hindu BusinessLine, 31 Oct 2026).</p></li>
+    <li><span class="d">1 November 2026</span><p>The 19 kg commercial cylinder goes up ₹10 to ₹2,820 in Delhi. The domestic cylinder does not move.</p></li>
+    <li><span class="d">13 November 2026</span><p>IOCL puts the supply cost of a Delhi domestic cylinder at ₹1,267.24 against a ₹942 retail price — a ₹325.24 gap the government bears (Financial Express, 18 Nov 2026).</p></li>
+    <li class="now"><span class="d">30 November 2026</span><p>The domestic price is still ₹942 in Delhi. The next review is tomorrow morning.</p></li>
+    <li><span class="d">1 December 2026</span><p>The OMCs publish December rates. As of 29 November no change had been announced (Moneycontrol Hindi, 29 Nov 2026).</p></li>
+  </ol>
+
+  <h3 style="margin:34px 0 14px">Under-recovery per 14.2 kg cylinder</h3>
+  <div class="ladder">
+    <div class="rung"><span>Sep 26</span><div class="bar" style="width:49.7%"></div><span class="val">₹184</span></div>
+    <div class="rung"><span>Oct 26</span><div class="bar" style="width:61.9%"></div><span class="val">₹229</span></div>
+    <div class="rung"><span>Nov 26</span><div class="bar" style="width:83.5%"></div><span class="val">₹309</span></div>
+    <div class="rung forecast"><span>Dec 26</span><div class="bar" style="width:100%"></div><span class="val">₹370*</span></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Bars scaled to the December forecast of ₹370. *Forecast by IOCL Director (Finance) Anuj Jain on the 31 October 2026 post-results call, reported by The Hindu BusinessLine the same day. September to November are the company's own estimates for those months, not audited figures.</p>
+</section>
+
+<section id="method" class="fade">
+  <div class="shead"><span class="snum">04</span><h2>Method, and what this page does not know</h2></div>
+  <div class="method">
+    <h3>Every figure on this page</h3>
+    <ul>
+      <li>Annual bill = <code>12 × n × P</code>, where <code>n</code> is cylinders a month and <code>P</code> is the published domestic price for the city. Weights: 12 months, the user's <code>n</code>, the sourced <code>P</code>.</li>
+      <li>Cost per kilogram = <code>P ÷ 14.2</code> domestic, <code>P_c ÷ 19</code> commercial.</li>
+      <li>Commercial multiple = <code>(P_c ÷ 19) ÷ (P ÷ 14.2)</code>.</li>
+      <li>Gap per cylinder = <code>C − P</code>, with <code>C</code> = ₹1,267.24, the Delhi supply cost IOCL published for 13 November 2026. Delhi only — no other city has a published supply cost.</li>
+      <li>Annual support = <code>12 × n × (C − P)</code>. This is what the government absorbs on the cylinders this household buys, at the Delhi rate.</li>
+      <li>PMUY effective price = <code>P − 300</code>; PMUY annual bill = <code>12 × n × (P − 300)</code>.</li>
+      <li>Days frozen = <code>1 December 2026 − 7 June 2026</code> = <b>177 days</b>. At 30 November 2026 that is <span id="frozenMethod">176</span> days elapsed.</li>
+    </ul>
+    <h3 style="margin-top:16px">Sources</h3>
+    <ul>
+      <li>City rates, 14.2 kg and 19 kg — Jagran Josh, <em>LPG Cylinder New Rules From December 2026</em>, first published 25 Nov 2026, updated 29 Nov 2026.</li>
+      <li>City rates cross-check — Moneycontrol Hindi, <em>LPG Price Today</em>, 29 Nov 2026; Goodreturns, 29 Nov 2026.</li>
+      <li>Delhi supply cost ₹1,267.24 and the ₹325.24 gap — Financial Express, 18 Nov 2026, citing an IOCL post; also Moneycontrol Hindi, 29 Nov 2026.</li>
+      <li>Under-recovery ₹184 / ₹229 / ₹309 / ₹370 — The Hindu BusinessLine, 31 Oct 2026, quoting IOCL Director (Finance) Anuj Jain.</li>
+      <li>PMUY ₹300 per cylinder, effective ₹642 in Delhi — Financial Express, 18 Nov 2026.</li>
+      <li>Last domestic revision 7 June 2026 — Moneycontrol Hindi, 29 Nov 2026.</li>
+      <li>19 kg up ₹10 to ₹2,820 in Delhi on 1 Nov 2026 — Emitrawala, 1 Nov 2026.</li>
+    </ul>
+    <h3 style="margin-top:16px">Limits</h3>
+    <ul>
+      <li>No December rate is printed anywhere on this page. When the OMCs publish on 1 December, every number here is stale.</li>
+      <li>The gap is applied at the Delhi rate to every city, because that is the only supply cost published. It is a reference, not a city figure.</li>
+      <li>Cylinder prices vary within a city by distributor and local charges. The published rate is a benchmark, not a receipt.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="fade">
+  <div class="shead"><span class="snum">05</span><h2>Questions people actually ask</h2></div>
+  <details open><summary>Will the domestic cylinder price change on 1 December 2026?</summary><p>Nobody has said. The OMCs review LPG on the first of every month, and as of 29 November 2026 no change had been announced (Moneycontrol Hindi, 29 Nov 2026). The domestic price has held at ₹942 in Delhi since 7 June 2026. The commercial 19 kg cylinder is the one that has been moving — up ₹10 to ₹2,820 in Delhi on 1 November.</p></details>
+  <details><summary>Why is a commercial cylinder so much more expensive per kilogram?</summary><p>Because it is priced as a pass-through. The 19 kg commercial rate tracks the international benchmark every month, so it rises when Aramco does. The 14.2 kg domestic rate is held down and the shortfall is booked as under-recovery. In Delhi that works out to ₹148.42 a kilogram for commercial against ₹66.34 for domestic — 2.24 times as much for the same gas.</p></details>
+  <details><summary>Is the ₹300 subsidy a price cut?</summary><p>No. It is a transfer to eligible PMUY beneficiaries, credited to the bank account after the purchase, and it does not apply to general-category households. In Delhi it takes the effective price from ₹942 to ₹642 for someone who is eligible.</p></details>
+  <details><summary>What is the ₹325.24 gap?</summary><p>It is the difference between what IOCL says a Delhi domestic cylinder costs to supply — ₹1,267.24 on 13 November 2026 — and the ₹942 it sells for. The government bears it. For a household buying one cylinder a month that is ₹3,902.88 over a year; for a PMUY household the total support is ₹625.24 a cylinder, or ₹7,502.88 a year.</p></details>
+  <details><summary>Does this calculator use December prices?</summary><p>No. Every rate here is the November 2026 published rate, stamped 29 November 2026. When December rates are published, this page is out of date until it is refreshed — which is the point of the date stamp at the top.</p></details>
+</section>
+
+<footer>
+  <div>Staging build · skm-lab · <span id="footDate">2026-11-30</span></div>
+  <div>Rates: Jagran Josh (29 Nov 2026) · Gap: IOCL via Financial Express (18 Nov 2026) · Under-recovery: The Hindu BusinessLine (31 Oct 2026)</div>
+  <div>Not indexed. Not a price guarantee — always check the rate your distributor charges.</div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CITIES = [
+    {name:"Delhi",     d:942.00,  c:2820.00},
+    {name:"Mumbai",    d:941.50,  c:2775.00},
+    {name:"Kolkata",   d:968.00,  c:2971.00},
+    {name:"Chennai",   d:957.50,  c:2994.50},
+    {name:"Jaipur",    d:945.50,  c:2847.00},
+    {name:"Gurgaon",   d:950.50,  c:2838.00},
+    {name:"Noida",     d:939.50,  c:2820.00},
+    {name:"Bengaluru", d:944.50,  c:2909.00},
+    {name:"Hyderabad", d:994.00,  c:3081.00},
+    {name:"Lucknow",   d:979.50,  c:2942.00},
+    {name:"Patna",     d:1031.50, c:3117.50}
+  ];
+  var DOM_KG = 14.2, COM_KG = 19;
+  var SUPPLY_COST_DELHI = 1267.24;
+  var PMUY = 300;
+  var LAST_REVISION = Date.UTC(2026,5,7);   // 7 June 2026
+  var NEXT_REVISION = Date.UTC(2026,11,1);  // 1 December 2026
+  var DAY = 86400000;
+
+  var cheapest = CITIES.reduce(function(a,b){ return b.d < a.d ? b : a; });
+
+  var state = { city: 0, n: 1, pmuy: false };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var inr = function(v){
+    return "₹" + v.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  };
+  var inr0 = function(v){
+    return "₹" + v.toLocaleString("en-IN", {maximumFractionDigits:0});
+  };
+
+  /* ---- the city board, computed not typed ---- */
+  function buildBoard(){
+    var body = $("boardBody"), html = "";
+    CITIES.forEach(function(c){
+      var dkg = c.d / DOM_KG;
+      var ckg = c.c / COM_KG;
+      var mult = ckg / dkg;
+      var vs = c.d - cheapest.d;
+      html += "<tr" + (c.name === "Delhi" ? ' class="is-delhi"' : "") + ">"
+        + "<td>" + c.name + (c.name === "Delhi" ? '<span class="tag">gap</span>' : "") + "</td>"
+        + '<td class="num">' + inr(c.d) + "</td>"
+        + '<td class="num">' + inr(c.c) + "</td>"
+        + '<td class="num">' + dkg.toFixed(2) + "</td>"
+        + '<td class="num">' + ckg.toFixed(2) + "</td>"
+        + '<td class="num">' + mult.toFixed(2) + "×</td>"
+        + '<td class="num">' + (vs === 0 ? "—" : "+" + inr(vs)) + "</td>"
+        + "</tr>";
+    });
+    body.innerHTML = html;
+  }
+
+  /* ---- the clock ---- */
+  function buildClock(){
+    var now = Date.now();
+    var frozen = Math.floor((now - LAST_REVISION) / DAY);
+    var toNext = Math.ceil((NEXT_REVISION - now) / DAY);
+    if (frozen < 0) frozen = 0;
+    $("daysFrozen").textContent = frozen;
+    $("frozenInline").textContent = frozen;
+    $("frozenMethod").textContent = frozen;
+    $("toNext").textContent = toNext > 0 ? toNext : 0;
+    var d = new Date(now);
+    var stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    $("footDate").textContent = stamp;
+  }
+
+  /* ---- the calculator ---- */
+  function compute(){
+    var c = CITIES[state.city];
+    var n = state.n;
+    var P = c.d;
+    var Pc = c.c;
+
+    var annual = 12 * n * P;
+    var dkg = P / DOM_KG;
+    var ckg = Pc / COM_KG;
+    var mult = ckg / dkg;
+    var isDelhi = (c.name === "Delhi");
+    var gap = isDelhi ? (SUPPLY_COST_DELHI - P) : null;
+    var support = isDelhi ? 12 * n * gap : null;
+    var effective = state.pmuy ? (P - PMUY) : P;
+    var annualEffective = 12 * n * effective;
+
+    return {
+      city:c.name, P:P, Pc:Pc, n:n, annual:annual,
+      dkg:dkg, ckg:ckg, mult:mult,
+      gap:gap, support:support,
+      effective:effective, annualEffective:annualEffective,
+      isDelhi:isDelhi
+    };
+  }
+
+  function render(){
+    var r = compute();
+    $("outCity").textContent = r.city;
+
+    var cells = "";
+    cells += '<div class="cell hero"><div class="k">Annual gas bill</div><div class="v">' + inr0(r.annual) + '</div><div class="s">12 × ' + r.n + " × " + inr(r.P) + "</div></div>";
+    cells += '<div class="cell"><div class="k">Cost per kg</div><div class="v">₹' + r.dkg.toFixed(2) + '</div><div class="s">' + inr(r.P) + " ÷ 14.2 kg</div></div>";
+    cells += '<div class="cell"><div class="k">Commercial per kg</div><div class="v">₹' + r.ckg.toFixed(2) + '</div><div class="s">' + inr(r.Pc) + " ÷ 19 kg</div></div>";
+    cells += '<div class="cell"><div class="k">Commercial multiple</div><div class="v">' + r.mult.toFixed(2) + '×</div><div class="s">what a restaurant pays per kg</div></div>';
+
+    if (r.isDelhi){
+      cells += '<div class="cell"><div class="k">Gap per cylinder</div><div class="v">' + inr(r.gap) + '</div><div class="s">₹1,267.24 − ' + inr(r.P) + "</div></div>";
+      cells += '<div class="cell"><div class="k">Government support / yr</div><div class="v">' + inr0(r.support) + '</div><div class="s">12 × ' + r.n + " × " + inr(r.gap) + "</div></div>";
+    } else {
+      cells += '<div class="cell na"><div class="k">Gap per cylinder</div><div class="v">not published</div><div class="s">IOCL publishes the supply cost for Delhi only</div></div>';
+      cells += '<div class="cell na"><div class="k">Government support / yr</div><div class="v">not published</div><div class="s">reference figure: Delhi ₹325.24</div></div>';
+    }
+
+    if (state.pmuy){
+      cells += '<div class="cell"><div class="k">PMUY effective price</div><div class="v">' + inr(r.effective) + '</div><div class="s">' + inr(r.P) + " − ₹300</div></div>";
+      cells += '<div class="cell"><div class="k">PMUY annual bill</div><div class="v">' + inr0(r.annualEffective) + '</div><div class="s">12 × ' + r.n + " × " + inr(r.effective) + "</div></div>";
+    } else {
+      cells += '<div class="cell na"><div class="k">PMUY effective price</div><div class="v">—</div><div class="s">switch the household to PMUY eligible</div></div>';
+      cells += '<div class="cell na"><div class="k">PMUY annual bill</div><div class="v">—</div><div class="s">₹300 per cylinder, eligible households only</div></div>';
+    }
+
+    $("results").innerHTML = cells;
+
+    /* the check line proves the arithmetic on screen */
+    var check = "";
+    if (r.isDelhi){
+      var bill = r.annual;
+      var supp = r.support;
+      var total = bill + supp;
+      var direct = 12 * r.n * SUPPLY_COST_DELHI;
+      var ok = Math.abs(total - direct) < 0.005;
+      check = "Check &nbsp; bill " + inr(bill) + " + support " + inr(supp) + " = <b>" + inr(total) + "</b>"
+        + " &nbsp;=&nbsp; 12 × " + r.n + " × ₹1,267.24 = " + inr(direct)
+        + " &nbsp;" + (ok ? '<b>✓ identity holds</b>' : '<span class="fail">✗ does not balance</span>');
+      if (state.pmuy){
+        var pe = r.annualEffective;
+        var ps = 12 * r.n * (r.gap + PMUY);
+        check += "<br>PMUY &nbsp; " + inr(pe) + " + " + inr(ps) + " = <b>" + inr(pe + ps) + "</b>"
+          + " &nbsp;" + (Math.abs((pe + ps) - direct) < 0.005 ? '<b>✓ same total</b>' : '<span class="fail">✗ does not balance</span>');
+      }
+    } else {
+      check = "Check &nbsp; " + r.city + " annual bill = 12 × " + r.n + " × " + inr(r.P) + " = <b>" + inr(r.annual) + "</b>"
+        + ". &nbsp;The gap is not computed for " + r.city + ": IOCL has published a supply cost only for Delhi.";
+    }
+    $("check").innerHTML = check;
+  }
+
+  /* ---- wire it up ---- */
+  function init(){
+    var sel = $("city"), html = "";
+    CITIES.forEach(function(c,i){ html += '<option value="' + i + '">' + c.name + " — " + inr(c.d) + "</option>"; });
+    sel.innerHTML = html;
+    sel.value = "0";
+
+    sel.addEventListener("change", function(){
+      state.city = parseInt(sel.value,10);
+      var c = CITIES[state.city];
+      $("cityHint").textContent = "Domestic " + inr(c.d) + " · commercial " + inr(c.c) + " · " + (c.d === cheapest.d ? "cheapest on the board" : "+" + inr(c.d - cheapest.d) + " vs Noida");
+      render();
+    });
+    sel.dispatchEvent(new Event("change"));
+
+    var ncyl = $("ncyl");
+    ncyl.addEventListener("input", function(){
+      var v = parseFloat(ncyl.value);
+      if (isNaN(v) || v < 0) v = 0;
+      if (v > 12) v = 12;
+      state.n = v;
+      render();
+    });
+
+    $("btnGeneral").addEventListener("click", function(){
+      state.pmuy = false;
+      $("btnGeneral").setAttribute("aria-pressed","true");
+      $("btnPmuy").setAttribute("aria-pressed","false");
+      render();
+    });
+    $("btnPmuy").addEventListener("click", function(){
+      state.pmuy = true;
+      $("btnGeneral").setAttribute("aria-pressed","false");
+      $("btnPmuy").setAttribute("aria-pressed","true");
+      render();
+    });
+
+    buildBoard();
+    buildClock();
+    render();
+  }
+
+  if (document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
