@@ -3813,5 +3813,39 @@
   "notion_url": "https://app.notion.com/p/427d732a925f817a915edd818094da31",
   "reuse_as": "A single row in a regulatory-deadline table, if such a table ever exists.",
   "revisit_after": "never - do not revisit without a new reason"
+ },
+ {
+  "slug": "ration-ekyc-state-deadline-board",
+  "title": "Ration e-KYC state deadline board — every state's date, with the source and the day it was checked",
+  "verdict": "PARK",
+  "notion_score": 0,
+  "revival": 7,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 90,
+  "site": "rationcardofficernearme — as /ration-card-ekyc-deadline-by-state/, the national parent of the Karnataka tool built on 29 Nov 2026",
+  "how_it_works": "One table, one row per state: e-KYC deadline, what happens after it, the app, the portal, the source URL and the date the row was last checked. No all-India deadline exists, so the row-level 'checked on' date is the product.",
+  "build": "Pull each state's food department notification or press release for 36 state/UT rows; label news-only dates as reported; add a Dataset schema block and a CSV download. About 10 hours for the first pass, then 1 hour a week.",
+  "build_hours": 10,
+  "money": "National top of funnel for rationcardofficernearme; every state row links to that state's district office finder and fair-price-shop map, which is where the traffic monetises.",
+  "pros": [
+   "Every state's date in one place with provenance",
+   "Reusable every year, refresh is mechanical",
+   "The only honest answer to a query that has no single answer"
+  ],
+  "cons": [
+   "36 rows of primary-source verification is real work",
+   "The data decays weekly",
+   "Several states publish no date, so the table will have holes"
+  ],
+  "fix": "Build it as a dated, provenance-first table, not a news article. Ship only rows whose source carries a date, print 'no deadline published' where that is the truth, and start with the six states carrying the most ration-card beneficiaries.",
+  "keywords": "ration card e kyc last date · ration card ekyc state wise · ration card ekyc deadline [state] · ration card ekyc not done what happens · anna seve app ekyc. Demand evidence: none measured for the board itself; the Karnataka page it parents rests on statewide coverage across five outlets, 11-22 Nov 2026.",
+  "data_needed": "Each state's food department notification or press release; the app name per state; district office lists. Sourced today: Karnataka 30 Nov 2026 (Daijiworld, 11 Nov 2026); UP campaign to 30 Dec 2026 with the Additional Commissioner (Supply) saying no ration will be stopped (ETV Bharat, 14 Oct 2026); Bihar 31 Dec 2026 reported by a secondary blog only (gofordigitalindia, 6 Nov 2026), therefore unconfirmed.",
+  "risk": "Medium. A wrong deadline is the only real harm and it is serious. Every row carries its source and the date checked; reported dates stay labelled as reported; no row says a ration card will be cancelled.",
+  "reuse_as": "A Dataset-marked reference table any state post can cite, plus a CSV other sites will copy with a link back",
+  "revisit_after": "2026-12-15",
+  "source_trend": "https://www.daijiworld.com/news/newsDisplay?newsID=1334970",
+  "notion": "none — spawned by the 29 Nov 2026 build run, not scored as a separate concept"
  }
 ]

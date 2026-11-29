@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ration e-KYC shop throughput check — can your district finish by 30 November?</title>
+<meta name="description" content="Karnataka's ration card e-KYC deadline is 30 November 2026. Enter your district's pending beneficiaries and shop count to see how many verifications each fair price shop must do per day — and whether that is possible.">
+<style>
+:root{
+  --paper:#f2ecdd; --paper-2:#e8e0cc; --card:#fbf7ec;
+  --ink:#17231b; --dim:#5f6455; --rule:#cdc3ab; --rule-2:#b3a88e;
+  --green:#1d4b36; --green-soft:#d9e3d4;
+  --rust:#a8431c; --rust-soft:#f0d9cd;
+  --amber:#8a6512; --amber-soft:#efe2c2;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141a16; --paper-2:#1b231d; --card:#1e2620;
+    --ink:#eee8da; --dim:#a0a394; --rule:#2f3830; --rule-2:#414c42;
+    --green:#8fc39c; --green-soft:#243027;
+    --rust:#e08a63; --rust-soft:#33221a;
+    --amber:#dcb45f; --amber-soft:#332b18;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 var(--serif);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(0,0,0,.028) 27px 28px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.028) 27px 28px)}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--green);text-underline-offset:2px}
+code,.mono{font-family:var(--mono)}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:3px double var(--rule-2);padding:34px 0 18px;margin-bottom:26px}
+.stamp{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--rust);border:1.5px solid var(--rust);padding:5px 9px;transform:rotate(-1.2deg);margin-bottom:16px;
+}
+h1{
+  font-family:var(--mono);font-weight:700;letter-spacing:-.035em;line-height:1.06;
+  font-size:clamp(1.55rem,4.6vw,2.75rem);margin:0 0 14px;text-transform:uppercase;
+}
+h1 em{font-style:normal;color:var(--rust)}
+.dek{font-size:clamp(1rem,2.2vw,1.12rem);color:var(--dim);max-width:62ch;margin:0}
+.dek b{color:var(--ink);font-weight:400;font-style:italic}
+
+/* ---------- clock band ---------- */
+.clock{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;
+  border:2px solid var(--ink);background:var(--card);margin:26px 0 30px;
+}
+@media (max-width:720px){.clock{grid-template-columns:1fr}}
+.clock-a{padding:20px 22px;border-right:2px solid var(--ink);background:var(--green-soft)}
+@media (max-width:720px){.clock-a{border-right:0;border-bottom:2px solid var(--ink)}}
+.clock-b{padding:20px 22px}
+.lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.big{font-family:var(--mono);font-size:clamp(2.6rem,9vw,4rem);line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--green);display:block}
+.big small{font-size:.3em;letter-spacing:0;display:block;margin-top:8px;color:var(--dim);font-weight:400}
+.clock-b p{margin:0 0 10px;font-size:.95rem}
+.clock-b p:last-child{margin:0}
+.clock-b .fine{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em}
+
+/* ---------- panels ---------- */
+.panel{border:1px solid var(--rule-2);background:var(--card);margin:0 0 30px}
+.panel-h{
+  display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding:12px 18px;border-bottom:1px solid var(--rule-2);background:var(--paper-2);
+}
+.panel-h h2{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  margin:0;font-weight:700;color:var(--ink);
+}
+.panel-h .n{font-family:var(--mono);font-size:10px;color:var(--rust);border:1px solid var(--rust);padding:1px 5px}
+.panel-h .hint{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.05em;margin-left:auto}
+.panel-b{padding:20px 18px}
+
+/* ---------- form ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 18px}
+.field{min-width:0}
+.field label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.field input,.field select{
+  width:100%;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;
+  padding:9px 10px;background:var(--paper);color:var(--ink);
+  border:1px solid var(--rule-2);border-radius:0;
+}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:-1px}
+.field .note{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:4px;letter-spacing:.02em}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.presets button{
+  font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;
+  background:transparent;color:var(--ink);border:1px solid var(--rule-2);
+  padding:6px 10px;cursor:pointer;
+}
+.presets button:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- results ---------- */
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:0;border-top:1px solid var(--rule-2);margin-top:22px}
+.res{padding:16px 14px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.res:last-child{border-right:0}
+.res .k{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:7px}
+.res .v{font-family:var(--mono);font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:block}
+.res .u{font-family:var(--mono);font-size:9.5px;color:var(--dim);display:block;margin-top:5px;letter-spacing:.03em}
+.v.ok{color:var(--green)} .v.tight{color:var(--amber)} .v.over{color:var(--rust)}
+
+/* ---------- bar ---------- */
+.bar-wrap{margin:22px 0 6px}
+.bar-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.bar{position:relative;height:34px;background:var(--paper-2);border:1px solid var(--rule-2);overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.bar .cap{position:absolute;inset:0 auto 0 0;border-right:2px dashed var(--ink);}
+.bar .txt{position:absolute;inset:0;display:flex;align-items:center;padding-left:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--paper);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){.bar .txt{color:#0d120e;text-shadow:none}}
+.bar-note{font-family:var(--mono);font-size:10px;color:var(--dim);margin:8px 0 0;letter-spacing:.02em}
+
+/* ---------- verdict ---------- */
+.verdict{border-left:5px solid var(--rule-2);padding:14px 16px;margin:22px 0 0;background:var(--paper-2)}
+.verdict.ok{border-left-color:var(--green)} .verdict.tight{border-left-color:var(--amber)} .verdict.over{border-left-color:var(--rust)}
+.verdict h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px}
+.verdict p{margin:0;font-size:.97rem}
+
+/* ---------- counter strip ---------- */
+.strip{margin:20px 0 4px;display:flex;flex-wrap:wrap;gap:3px}
+.strip i{width:7px;height:16px;background:var(--rule);display:block}
+.strip i.hit{background:var(--rust)}
+.strip-cap{font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.04em;margin-top:8px}
+
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule-2)}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+thead th{
+  position:sticky;top:0;background:var(--paper-2);text-align:left;padding:9px 10px;
+  font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--rule-2);white-space:nowrap;
+}
+tbody td{padding:7px 10px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:rgba(0,0,0,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.03)}}
+tbody tr:hover{background:var(--green-soft)}
+td.num{text-align:right}
+tfoot td{padding:9px 10px;font-weight:700;border-top:2px solid var(--rule-2);font-size:12px}
+.flag{color:var(--rust);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- steps / sources ---------- */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:0 0 14px 40px;position:relative;min-width:0}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--rust);
+  border:1px solid var(--rust);padding:2px 5px;
+}
+.steps b{font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+.steps p{margin:3px 0 0;font-size:.95rem;color:var(--dim)}
+.sources{font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--dim);letter-spacing:.01em}
+.sources li{margin-bottom:5px}
+.sources b{color:var(--ink);font-weight:700}
+.callout{border:1px solid var(--rust);background:var(--rust-soft);padding:14px 16px;margin:0 0 26px}
+.callout h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px;color:var(--rust)}
+.callout p{margin:0;font-size:.95rem}
+footer{border-top:3px double var(--rule-2);margin-top:44px;padding-top:16px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim)}
+details{margin-top:12px}
+summary{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--green)}
+.formula{font-family:var(--mono);font-size:12px;line-height:1.9;background:var(--paper-2);padding:12px 14px;border-left:3px solid var(--rule-2);margin:12px 0 0}
+.formula span{color:var(--rust)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="stamp">Karnataka &middot; PDS e-KYC &middot; deadline 30 Nov 2026</div>
+  <h1>Two days. 20,532 shops.<br>Can your district <em>finish</em>?</h1>
+  <p class="dek">Karnataka's Food and Civil Supplies Department moved the ration-card e-KYC deadline to <b>30 November 2026</b> and said there will be no further extension. This page turns that deadline into arithmetic: enter your district's pending beneficiaries and it tells you how many people each fair price shop has to verify per working day &mdash; and whether the counter can absorb them at all.</p>
+</header>
+
+<section class="clock" aria-label="Time remaining">
+  <div class="clock-a">
+    <span class="lbl">Calendar days left, including today</span>
+    <span class="big" id="daysBig">2<small id="daysSub">29 and 30 November 2026</small></span>
+  </div>
+  <div class="clock-b">
+    <p><span class="lbl">The department's stated position</span>
+    &ldquo;There will be no further extension under any circumstances after November 30.&rdquo; &mdash; Food and Civil Supplies Department, as reported by Daijiworld, 11 November 2026.</p>
+    <p class="fine" id="clockFine">This clock reads your device date. If it says the window is closed, the arithmetic below still shows what the queue looked like.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><span class="n">01</span><h2>Your district's counter load</h2><span class="hint">shop counts are live from ahara.karnataka.gov.in</span></div>
+  <div class="panel-b">
+
+    <div class="presets">
+      <button type="button" data-preset="udupi">Udupi &mdash; known pending (22 Nov)</button>
+      <button type="button" data-preset="state">Whole state &mdash; 39 lakh pending (11 Nov)</button>
+      <button type="button" data-preset="reset">Clear</button>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="district">District</label>
+        <select id="district"></select>
+        <div class="note" id="shopNote">shops: &mdash;</div>
+      </div>
+      <div class="field">
+        <label for="pending">Beneficiaries still pending</label>
+        <input id="pending" type="number" min="0" step="1" value="290176" inputmode="numeric">
+        <div class="note">Your district office publishes this, not the state portal.</div>
+      </div>
+      <div class="field">
+        <label for="shops">Fair price shops</label>
+        <input id="shops" type="number" min="1" step="1" value="296" inputmode="numeric">
+        <div class="note">Pre-filled from the state's live shop report.</div>
+      </div>
+      <div class="field">
+        <label for="days">Working days left</label>
+        <input id="days" type="number" min="1" step="1" value="2" inputmode="numeric">
+        <div class="note">Counters run 6 a.m. to 10 p.m. (The Hindu, 24 Jul 2026).</div>
+      </div>
+      <div class="field">
+        <label for="mins">Minutes per person at the counter</label>
+        <input id="mins" type="number" min="0.5" step="0.5" value="2" inputmode="decimal">
+        <div class="note">Fingerprint or iris, one member at a time.</div>
+      </div>
+      <div class="field">
+        <label for="hours">Open hours per day</label>
+        <input id="hours" type="number" min="1" max="16" step="0.5" value="10" inputmode="decimal">
+        <div class="note">Cut this if your shop shuts for the afternoon.</div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res"><span class="k">Each shop must verify</span><span class="v" id="rOut">&mdash;</span><span class="u">people per working day</span></div>
+      <div class="res"><span class="k">One counter can take</span><span class="v" id="cOut">&mdash;</span><span class="u">people per working day</span></div>
+      <div class="res"><span class="k">Load on the counter</span><span class="v" id="uOut">&mdash;</span><span class="u">of its daily capacity</span></div>
+      <div class="res"><span class="k">Days needed at capacity</span><span class="v" id="nOut">&mdash;</span><span class="u" id="nSub">against days available</span></div>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="bar-top"><span>Required load vs one counter's capacity</span><span id="barLbl">&mdash;</span></div>
+      <div class="bar"><div class="fill" id="barFill" style="width:0%"></div><div class="cap" id="barCap" style="left:100%"></div><div class="txt" id="barTxt">&nbsp;</div></div>
+      <p class="bar-note" id="barNote">The dashed line is one counter's full day. Anything past it has to happen somewhere else &mdash; the Anna Seve app, a Grama One centre, or not at all.</p>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <h3 id="vTitle">Reading</h3>
+      <p id="vBody">&mdash;</p>
+    </div>
+
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <p class="strip-cap" id="stripCap">&mdash;</p>
+
+    <details>
+      <summary>The arithmetic, in full</summary>
+      <div class="formula">
+        R = P &divide; (S &times; D)  &nbsp;&rarr; people each shop must verify per working day<br>
+        C = (60 &divide; t) &times; H &nbsp;&rarr; people one counter can take per day<br>
+        load = R &divide; C &nbsp;&middot;&nbsp; days needed = P &divide; (S &times; C) &nbsp;&middot;&nbsp; app share = max(0, 1 &minus; C &divide; R)<br><br>
+        P = pending beneficiaries &nbsp;<span>weight 1 (divides)</span><br>
+        S = fair price shops &nbsp;<span>weight 1 (divides)</span><br>
+        D = working days left &nbsp;<span>weight 1 (divides)</span><br>
+        t = minutes per person &nbsp;<span>weight &minus;1 (doubling t halves C)</span><br>
+        H = open hours per day &nbsp;<span>weight 1 (linear in C)</span>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><span class="n">02</span><h2>The national picture the state sits inside</h2></div>
+  <div class="panel-b">
+    <div class="bar-wrap" style="margin-top:0">
+      <div class="bar-top"><span>e-KYC done, all India</span><span>71.52 crore of 78.65 crore &middot; 91%</span></div>
+      <div class="bar" style="height:26px"><div class="fill" id="natFill" style="width:91%"></div><div class="txt" id="natTxt" style="color:#f2ecdd">91.0% complete &middot; 7.13 crore left</div></div>
+      <p class="bar-note">As on 30 September 2026, PIB, 12 November 2026. The 91% is measured against the 78.65 crore digitised beneficiary base; against the 76.97 crore Aadhaar-seeded figure the same completion reads 92.9%. Both are the government's own numbers, quoted with their denominators.</p>
+    </div>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--dim);margin:14px 0 0;letter-spacing:.02em">Karnataka's share of that gap is not published as a single number. The state's own district offices publish it piecemeal &mdash; Udupi alone reported 2,90,176 pending on 22 November.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><span class="n">03</span><h2>Shops per district, and where the queue is known</h2><span class="hint">source: ahara.karnataka.gov.in live shop report</span></div>
+  <div class="panel-b" style="padding:0">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>District</th><th style="text-align:right">Fair price shops</th><th style="text-align:right">Shops with e-PoS</th><th>Pending beneficiaries (sourced)</th></tr></thead>
+        <tbody id="tblBody"></tbody>
+        <tfoot><tr><td>Karnataka</td><td class="num" id="tShop">20,532</td><td class="num" id="tPos">20,493</td><td>&mdash;</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="callout">
+  <h3>What this page will not say</h3>
+  <p>It will not say your ration is cancelled. The central advisory and the state department both say no genuine beneficiary is deleted for an Aadhaar or biometric failure, and Uttar Pradesh's Additional Commissioner (Supply) told ETV Bharat on 14 October 2026 that no one's ration would be stopped for missing e-KYC. What is documented is disruption at the counter and a stated risk to the card. Treat the deadline as real and the threat as administrative, not immediate.</p>
+</div>
+
+<section class="panel">
+  <div class="panel-h"><span class="n">04</span><h2>If the arithmetic says you will not make it</h2></div>
+  <div class="panel-b">
+    <ol class="steps">
+      <li><b>Do it on the phone tonight.</b><p>Anna Seve app &rarr; Self Citizen &rarr; ration card number &rarr; OTP to the Aadhaar-linked mobile &rarr; face scan. The department extended the app to all 31 districts (Asianet Newsable, 11 Nov 2026). Every member on the card scans separately.</p></li>
+      <li><b>Carry the right papers if you go in person.</b><p>Ration card plus the Aadhaar of every member listed on it. The Aadhaar must be linked to a mobile number (Udupi Deputy Director's press release, via Vartha Bharati, 22 Nov 2026).</p></li>
+      <li><b>Try a Karnataka One, Bengaluru One or Grama One centre.</b><p>News reports say these centres are doing e-KYC when a shop's machine is down (dishalu.in, updated 13 Nov 2026).</p></li>
+      <li><b>Call 1967.</b><p>The department's Anna Helpline, announced by Minister K. H. Muniyappa (The Hindu, 24 July 2026).</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><span class="n">05</span><h2>Every number on this page, with its date</h2></div>
+  <div class="panel-b">
+    <ul class="sources">
+      <li><b>Deadline 30 November 2026, no further extension</b> &mdash; Daijiworld, 11 November 2026. <span style="word-break:break-all">daijiworld.com/news/newsDisplay?newsID=1334970</span></li>
+      <li><b>Earlier deadline was 10 November; third extension</b> &mdash; dishalu.in, updated 13 November 2026. <span style="word-break:break-all">dishalu.in/ration-card-ekyc-last-date-karnataka-telangana</span></li>
+      <li><b>Anna Seve app in all 31 districts; e-KYC once every five years</b> &mdash; Asianet Newsable, 11 November 2026.</li>
+      <li><b>Udupi: 2,42,496 pending at one year + 47,680 pending at five years = 2,90,176</b> &mdash; Vartha Bharati, 22 November 2026. The two cohorts are summed here; the department publishes them separately.</li>
+      <li><b>20,532 shops, 20,493 with e-PoS</b> &mdash; ahara.karnataka.gov.in shop attendance report, read 29 November 2026.</li>
+      <li><b>Shops open 6 a.m. to 10 p.m.; helpline 1967</b> &mdash; The Hindu, 24 July 2026.</li>
+      <li><b>71.52 crore of 78.65 crore beneficiaries e-KYC'd, 91%, as on 30 September 2026</b> &mdash; PIB, 12 November 2026.</li>
+      <li><b>No all-India deadline; each state sets its own</b> &mdash; no central notification found; state orders differ in every case cited above.</li>
+      <li><b>2 minutes per person</b> is this page's working assumption, not a published figure. Change it in the form &mdash; the answer moves with it.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Staging build &middot; not indexed &middot; prototype for rationcardofficernearme &middot; arithmetic runs in your browser, nothing is sent anywhere.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // District shop counts: ahara.karnataka.gov.in, "stat_fps_attendance_rpt", read 29 Nov 2026.
+  // [district, shops, shops with e-PoS, known pending beneficiaries or null, pending source note]
+  var DISTRICTS = [
+    ["Bagalkote",750,750,null,""],
+    ["Ballari",363,363,null,""],
+    ["Belagavi",1900,1893,null,""],
+    ["Bengaluru",597,597,null,""],
+    ["Bengaluru Rural",378,378,null,""],
+    ["Bengaluru East",116,116,null,""],
+    ["Bengaluru North",174,174,null,""],
+    ["Bengaluru South",179,179,null,""],
+    ["Bengaluru West",293,293,null,""],
+    ["Bidar",751,751,null,""],
+    ["Chamarajanagara",474,463,null,""],
+    ["Chikkaballapura",534,534,null,""],
+    ["Chikkamagaluru",530,521,null,""],
+    ["Chitradurga",627,627,null,""],
+    ["Dakshina Kannada",461,461,null,"1.24 lakh pending across DK and Udupi together, Udayavani, 17 Nov 2026"],
+    ["Davanagere",729,729,null,""],
+    ["Dharwad",480,480,null,""],
+    ["Gadag",367,367,null,""],
+    ["Hassan",882,881,null,""],
+    ["Haveri",466,466,null,""],
+    ["Kalaburagi",992,992,null,""],
+    ["Kodagu",274,272,null,""],
+    ["Kolar",618,618,null,""],
+    ["Koppal",460,460,null,""],
+    ["Mandya",718,718,null,""],
+    ["Mysuru",1019,1019,null,""],
+    ["Raichur",751,751,null,""],
+    ["Ramanagara",563,563,null,""],
+    ["Shivamogga",598,597,null,""],
+    ["Tumakuru",1132,1132,null,""],
+    ["Udupi",296,296,290176,"2,42,496 + 47,680 pending, Vartha Bharati, 22 Nov 2026"],
+    ["Uttara Kannada",409,401,null,""],
+    ["Vijayanagara",353,353,null,""],
+    ["Vijayapura",894,894,null,""],
+    ["Yadgir",404,404,null,""],
+    ["Karnataka (whole state)",20532,20493,null,"39 lakh pending, Daijiworld, 11 Nov 2026"]
+  ];
+
+  var DEADLINE = new Date(2026,10,30,23,59,0); // 30 Nov 2026, 23:59 local
+  var el = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-IN");
+  var nf1 = new Intl.NumberFormat("en-IN",{minimumFractionDigits:1,maximumFractionDigits:1});
+  var nf2 = new Intl.NumberFormat("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function daysLeftInclusive(){
+    var now = new Date();
+    var a = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var b = new Date(DEADLINE.getFullYear(),DEADLINE.getMonth(),DEADLINE.getDate());
+    var diff = Math.round((b-a)/86400000);
+    return diff + 1; // today counts as a working day
+  }
+
+  function initSelect(){
+    var sel = el("district");
+    DISTRICTS.forEach(function(d,i){
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = d[0];
+      sel.appendChild(o);
+    });
+    sel.value = "30"; // Udupi
+  }
+
+  function renderTable(){
+    var tb = el("tblBody");
+    var html = "";
+    DISTRICTS.forEach(function(d){
+      var pend = d[3] === null ? (d[4] ? '<span class="flag">' + d[4] + '</span>' : '<span style="color:var(--dim)">&mdash;</span>') : nf.format(d[3]);
+      html += "<tr><td>" + d[0] + "</td><td class='num'>" + nf.format(d[1]) + "</td><td class='num'>" + nf.format(d[2]) + "</td><td>" + pend + "</td></tr>";
+    });
+    tb.innerHTML = html;
+  }
+
+  function renderStrip(required, capacity, shops){
+    var strip = el("strip");
+    var n = Math.min(shops, 320);
+    strip.innerHTML = "";
+    // Each tick is one shop (or one bucket of shops). A shop is "hit" when its
+    // own share of the queue exceeds what one counter can do in the days left.
+    var perShop = required;
+    for (var i=0;i<n;i++){
+      var t = document.createElement("i");
+      if (perShop > capacity) t.className = "hit";
+      strip.appendChild(t);
+    }
+    var shown = n === shops ? nf.format(shops) + " shops, one tick each" : nf.format(shops) + " shops, " + nf.format(Math.round(shops/n)) + " shops per tick";
+    el("stripCap").textContent = shown + (perShop > capacity ? " — every tick is over capacity." : " — every tick is inside capacity.");
+  }
+
+  function band(load){
+    if (!isFinite(load)) return "tight";
+    if (load <= 0.6) return "ok";
+    if (load <= 1) return "tight";
+    return "over";
+  }
+
+  function calc(){
+    var P = Math.max(0, Number(el("pending").value) || 0);
+    var S = Math.max(1, Number(el("shops").value) || 1);
+    var D = Math.max(1, Number(el("days").value) || 1);
+    var t = Math.max(0.5, Number(el("mins").value) || 2);
+    var H = Math.max(1, Number(el("hours").value) || 10);
+
+    var R = P / (S * D);              // required per shop per working day
+    var C = (60 / t) * H;             // capacity per counter per day
+    var load = C > 0 ? R / C : Infinity;
+    var daysNeeded = (S * C) > 0 ? P / (S * C) : Infinity;
+    var appShare = R > 0 ? Math.max(0, 1 - (C / R)) : 0;
+    var cls = band(load);
+
+    el("rOut").textContent = (R > 0 && R < 1) ? "<1" : nf.format(Math.round(R));
+    el("cOut").textContent = nf.format(Math.round(C));
+    el("uOut").textContent = isFinite(load) ? nf.format(Math.round(load*100)) + "%" : "—";
+    el("nOut").textContent = isFinite(daysNeeded) ? nf1.format(daysNeeded) : "—";
+    el("nSub").textContent = "against " + nf.format(D) + " available";
+
+    el("uOut").className = "v " + cls;
+    el("nOut").className = "v " + (daysNeeded <= D ? "ok" : "over");
+
+    // bar: 0-100% = capacity; anything above shown capped at 100 with label
+    var pct = Math.min(load, 1) * 100;
+    el("barFill").style.width = pct + "%";
+    el("barFill").style.background = (cls === "ok" ? "var(--green)" : cls === "tight" ? "var(--amber)" : "var(--rust)");
+    el("barLbl").textContent = isFinite(load) ? nf.format(Math.round(load*100)) + "% of capacity" : "—";
+    el("barTxt").textContent = isFinite(load) ? nf.format(Math.round(load*100)) + "%" : "";
+    el("barTxt").style.color = (load > 0.55 ? "var(--paper)" : "var(--ink)");
+
+    var v = el("verdict"), vt = el("vTitle"), vb = el("vBody");
+    v.className = "verdict " + cls;
+
+    var body;
+    if (P === 0){
+      vt.textContent = "Nothing pending";
+      body = "With zero beneficiaries pending, the district is done. Check the same figure with your taluk office before you rely on it.";
+      cls = "ok"; v.className = "verdict ok";
+    } else if (cls === "ok"){
+      vt.textContent = "Feasible at the counter";
+      body = "Each shop needs " + nf.format(Math.round(R)) + " verifications a day against a capacity of " + nf.format(Math.round(C)) + ". At full capacity the queue clears in " + nf1.format(daysNeeded) + " days, and you have " + D + ". Go early in the day and expect a short wait.";
+    } else if (cls === "tight"){
+      vt.textContent = "Feasible only if nothing goes wrong";
+      body = "Each shop needs " + nf.format(Math.round(R)) + " verifications a day against " + nf.format(Math.round(C)) + " at full capacity — " + nf.format(Math.round(load*100)) + "% loaded, with no slack for a failed fingerprint, a dead machine or a shut counter. Use the Anna Seve app for at least part of the queue rather than queueing on the last afternoon.";
+    } else {
+      vt.textContent = "The counters cannot absorb this queue";
+      body = "Each shop would need " + nf.format(Math.round(R)) + " verifications a day. One counter at " + t + " minutes a person, " + H + " hours open, tops out at " + nf.format(Math.round(C)) + ". Clearing the queue at full capacity takes " + nf1.format(daysNeeded) + " days and you have " + D + " — short by " + nf1.format(Math.max(0, daysNeeded - D)) + " days. At least " + nf.format(Math.round(appShare*100)) + "% of the pending beneficiaries have to verify somewhere other than a counter: the Anna Seve app, a Karnataka One or Grama One centre, or a shop working past its hours.";
+    }
+    vb.textContent = body;
+
+    renderStrip(R, C, S);
+  }
+
+  function applyPreset(name){
+    var idx = "30", pend = 290176;
+    if (name === "state"){ idx = "35"; pend = 3900000; }
+    if (name === "reset"){ pend = null; }
+    el("district").value = idx;
+    onDistrict();                       // pulls the district's shop count first
+    if (pend === null){ el("pending").value = ""; }
+    else { el("pending").value = pend; }
+    calc();
+  }
+
+  function onDistrict(){
+    var d = DISTRICTS[Number(el("district").value)] || DISTRICTS[0];
+    el("shops").value = d[1];
+    el("shopNote").textContent = "shops: " + nf.format(d[1]) + " (" + nf.format(d[2]) + " with e-PoS)";
+    if (d[3] !== null){ el("pending").value = d[3]; }
+    else { el("pending").value = ""; el("pending").placeholder = "enter your district's figure"; }
+  }
+
+  function clock(){
+    var d = daysLeftInclusive();
+    var big = el("daysBig"), sub = el("daysSub"), fine = el("clockFine");
+    if (d > 0){
+      big.innerHTML = d + "<small>" + (d === 1 ? "30 November 2026 is the last day" : "29 and 30 November 2026") + "</small>";
+      fine.textContent = "This clock reads your device date. The department has said it will not extend again; it has already moved this deadline three times (30 September, 20 October, 10 November).";
+    } else {
+      big.innerHTML = "0<small>the window closed on 30 November 2026</small>";
+      big.style.color = "var(--rust)";
+      fine.textContent = "The deadline has passed. The arithmetic below still shows the queue as it stood, which is what makes it useful for the next state that sets a deadline.";
+      el("days").value = 1;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function(){
+    initSelect();
+    onDistrict();   // pull the default district's shop count and note
+    renderTable();
+    clock();
+    var dl = daysLeftInclusive();
+    if (dl > 0) el("days").value = dl; // the real number of working days left
+    el("district").addEventListener("change", function(){ onDistrict(); calc(); });
+    ["pending","shops","days","mins","hours"].forEach(function(id){
+      el(id).addEventListener("input", calc);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+      b.addEventListener("click", function(){ applyPreset(b.getAttribute("data-preset")); });
+    });
+    calc();
+  });
+})();
+</script>
+</body>
+</html>

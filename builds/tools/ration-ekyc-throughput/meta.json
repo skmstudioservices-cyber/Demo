@@ -1,0 +1,28 @@
+{
+  "slug": "ration-ekyc-throughput",
+  "title": "Ration e-KYC Shop Throughput Check",
+  "concept": "Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder (rationcardofficernearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "rationcardofficernearme",
+  "target_url_path": "/karnataka-ration-card-ekyc-deadline-30-november/",
+  "tier": "T2",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-29",
+  "publish_by": "2026-11-30",
+  "hard_stop": "2026-12-02",
+  "source_trend": "https://www.daijiworld.com/news/newsDisplay?newsID=1334970",
+  "source_date": "2026-11-11",
+  "formula": "R = P / (S x D) required verifications per shop per day; C = (60 / t) x H capacity per counter per day; load = R / C; days_needed = P / (S x C); app_share = max(0, 1 - C / R)",
+  "sample_run": "Udupi: P=290176 pending, S=296 shops, D=2 days, t=2 min, H=10 h -> R = 290176/592 = 490.16 per shop per day; C = 30 x 10 = 300; load = 163%; days_needed = 290176/88800 = 3.27 vs 2 available (short 1.27 days); 39% must verify off-counter",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the calculator into rationcardofficernearme's district pages; each district row links to its fair-price-shop map, and the page keeps the district shop table refreshed from ahara.karnataka.gov.in",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

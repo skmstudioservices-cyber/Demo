@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
+      <p class="concept">Karnataka ration card e-KYC closes 30 November — can your district's fair price shops clear the queue?</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/karnataka-ration-card-ekyc-deadline-30-november/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-02</dd></div>
+        <div><dt>Computes</dt><dd>R = P &divide; (S &times; D) verifications per shop per day; C = (60 &divide; t) &times; H per counter per day; load = R &divide; C; days needed = P &divide; (S &times; C); app share = max(0, 1 &minus; C &divide; R)</dd></div>
+        <div><dt>Sample</dt><dd>Udupi, P 2,90,176, S 296, D 2, t 2 min, H 10 h = 490 per shop per day against 300 capacity = 163% load; 3.3 days needed vs 2 available; 39% must verify off-counter</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ration-ekyc-throughput/">Open build</a>
+        <a href="/builds/tools/ration-ekyc-throughput/spec.md">Spec</a>
+        <a href="/builds/tools/ration-ekyc-throughput/draft.md">Draft</a>
+        <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Fog Train Risk Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour</p>
       <dl>
