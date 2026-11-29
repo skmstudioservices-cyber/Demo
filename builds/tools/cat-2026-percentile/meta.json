@@ -1,0 +1,28 @@
+{
+  "slug": "cat-2026-percentile",
+  "title": "CAT 2026 Score to Percentile Band",
+  "concept": "CAT 2026 score to percentile — the calculator that prints its own error bar (examstatus)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "examstatus",
+  "target_url_path": "/cat-2026-score-to-percentile/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-29",
+  "publish_by": "2026-12-02",
+  "hard_stop": "2026-12-24",
+  "source_trend": "https://www.moneycontrol.com/education/cat-result-2026-date-check-expected-dates-for-answer-key-response-sheet-and-results-iimcat-ac-in-direct-link-here-article-14091131.html",
+  "source_date": "2026-11-29",
+  "formula": "anchors A = [(26,60),(31,70),(33,75),(36,80),(42,85),(48,90),(58,95),(78,99),(90,99.5),(100,99.9),(110,99.95)]; for total t between anchors (m0,p0) and (m1,p1): u = (t - m0)/(m1 - m0); p = p0 + u*(p1 - p0); band = p +/- (p1 - p0)/2",
+  "sample_run": "VARC 34 + DILR 24 + QA 26 = 84 marks. 84 falls between the anchors 78 -> 99 and 90 -> 99.5. u = (84-78)/(90-78) = 0.5. p = 99 + 0.5 x (99.5-99) = 99.25. Gap = 0.5, so half-gap = 0.25 and the band is 99.00 to 99.50. A total of 58 sits exactly on an anchor: p = 95. A total of 25 is below the lowest anchor and returns no estimate. A total of 115 is at or above 110 and returns 99.95+.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port into examstatus's Astro layout as /cat-2026-score-to-percentile/. Replace the Slot 1 anchor set with the current-year table the moment IIM Indore's provisional key lands, and add a slot selector (Slot 1 / 2 / 3) once three tables exist. Add WebApplication + FAQPage + Dataset schema, strip noindex on the production copy only, and add the page to llms.txt. Build /cat-2026-answer-key/ on 1 December and link it from the dates panel.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

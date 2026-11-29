@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>CAT 2026 Score to Percentile Band</h2><span class="pill">staging</span></div>
+      <p class="concept">Three section scores in, an estimated overall percentile out &mdash; printed as a band with its own error bar, because the real percentile is a rank IIM Indore has not published yet</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/cat-2026-score-to-percentile/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-24</dd></div>
+        <div><dt>Computes</dt><dd>total = VARC + DILR + QA; u = (total &minus; m0) &divide; (m1 &minus; m0) between the two bracketing anchors; percentile = p0 + u &times; (p1 &minus; p0); band = percentile &plusmn; (p1 &minus; p0) &divide; 2</dd></div>
+        <div><dt>Sample</dt><dd>34 + 24 + 26 = 84 marks &rarr; between 78 (99.0) and 90 (99.5); u = 0.5 &rarr; 99.25, gap 0.5, band 99.00&ndash;99.50. 58 marks lands exactly on an anchor &rarr; 95.0. 25 marks is below the table and returns no estimate</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/cat-2026-percentile/">Open build</a>
+        <a href="/builds/tools/cat-2026-percentile/spec.md">Spec</a>
+        <a href="/builds/tools/cat-2026-percentile/draft.md">Draft</a>
+        <a href="/builds/tools/cat-2026-percentile/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
       <p class="concept">USTR proposed up to 25% on Indian goods, 17% with a trade deal — one shipment's landed cost at all three rates, plus the FOB cut that holds your US buyer's cost flat</p>
       <dl>

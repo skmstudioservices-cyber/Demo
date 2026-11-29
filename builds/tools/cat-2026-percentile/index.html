@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CAT 2026 score to percentile — the band calculator</title>
+<meta name="description" content="Put your three CAT 2026 section scores in and get an estimated percentile band, with the marking arithmetic and the source of every anchor shown.">
+<style>
+:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--accent-soft:#f3e4dc;--ok:#2f6b4f;--warn:#8a5a12;--warn-soft:#fbf0d9}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--accent-soft:#33221a;--ok:#7ec49b;--warn:#e0b264;--warn-soft:#2c2416}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+header{padding:44px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.75rem,4.4vw,2.5rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+.sub{color:var(--dim);max-width:62ch;margin:0}
+h2{font-size:1.05rem;letter-spacing:-.01em;margin:0 0 10px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px;margin-bottom:18px}
+.warn{background:var(--warn-soft);border:1px solid var(--rule);border-left:3px solid var(--warn);border-radius:3px;padding:14px 16px;margin:0 0 18px;font-size:.9rem;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label{display:block;font:600 10px/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number]{width:100%;font:600 1.25rem/1 ui-monospace,monospace;padding:12px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;border-radius:3px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+button:hover{opacity:.9}
+.out{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+.big{font:700 clamp(2rem,6vw,2.9rem)/1 ui-monospace,monospace;letter-spacing:-.02em;color:var(--accent)}
+.big small{font-size:.42em;color:var(--dim);font-weight:600;letter-spacing:0}
+.rowline{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:.9rem}
+.rowline span:last-child{font:600 .88rem/1.5 ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:6px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule)}
+th{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.n{font-family:ui-monospace,monospace;text-align:right}
+tr.hit td{background:var(--accent-soft);font-weight:600}
+code{font:12.5px/1.6 ui-monospace,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:2px}
+.eq{font:13px/1.7 ui-monospace,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:12px;overflow-x:auto;margin:10px 0}
+ol,ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.faq p{margin:4px 0 12px}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;color:var(--dim);font-size:.82rem}
+footer a{color:var(--accent)}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">CAT 2026 · 29 November · three shifts</div>
+  <h1>Your score, turned into a percentile band</h1>
+  <p class="sub">Put your three section scores in. You get an estimated overall percentile, the band around it, and the arithmetic written out — because the exact number cannot exist until IIM Indore ranks the whole cohort.</p>
+</header>
+
+<div class="warn">
+  <strong>What this is not.</strong> This is not IIM Indore's percentile. IIM Indore publishes the <em>method</em>, not the score distribution. The anchors below come from a third-party expected table (Careers360, Slot 1, published 28 November 2026) and are an estimate. Treat the answer as a band, not a rank.
+</div>
+
+<section class="panel">
+  <h2>1 · Your three section scores</h2>
+  <p style="margin:0 0 16px;color:var(--dim);font-size:.88rem">Raw marks per section. Marking: +3 for a correct answer, &minus;1 for a wrong one, 0 for unattempted and TITA questions (source: Careers360, 28 Nov 2026).</p>
+  <div class="grid">
+    <div><label for="varc">VARC</label><input id="varc" type="number" inputmode="numeric" value="34" min="0" max="300" step="1"></div>
+    <div><label for="dilr">DILR</label><input id="dilr" type="number" inputmode="numeric" value="24" min="0" max="300" step="1"></div>
+    <div><label for="qa">QA</label><input id="qa" type="number" inputmode="numeric" value="26" min="0" max="300" step="1"></div>
+  </div>
+  <div class="btns">
+    <button class="go" id="calc">Calculate</button>
+    <button id="reset">Reset to sample</button>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>2 · The anchors this estimate is built on</h2>
+  <p style="margin:0 0 8px;color:var(--dim);font-size:.88rem">Overall score against expected overall percentile, Slot 1. Third-party estimate, Careers360, 28 November 2026. Between two anchors the page interpolates in a straight line; outside them it refuses to guess.</p>
+  <table id="anchors">
+    <thead><tr><th>Overall score</th><th class="n">Expected percentile</th><th class="n">Gap to next anchor</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>3 · Why the answer is a band</h2>
+  <p>IIM Indore's published method computes a percentile from your <em>rank</em> among everyone who sat the paper, not from your marks:</p>
+  <div class="eq">percentile = 100 &times; (N &minus; r) / N
+where N = total candidates who appeared, r = your rank on scaled score</div>
+  <p>Ties share a rank, then scores are normalised across the three shifts and again across the three sections before ranks are assigned. So the same raw total in Slot 1 and Slot 3 can land on different percentiles. Nobody outside IIM Indore knows N or the spread of scaled scores until results are declared — which is why every score-to-percentile table in the market, this one included, is an estimate from a previous year's shape.</p>
+  <p style="color:var(--dim);font-size:.86rem">Source for the method: IIM Indore, <em>Normalisation of CAT scores in 2026</em>, PDF dated 26 November 2026.</p>
+</section>
+
+<section class="panel">
+  <h2>4 · The dates that decide what happens next</h2>
+  <div class="rowline"><span>Provisional answer key and response sheet</span><span id="d1">&mdash;</span></div>
+  <div class="rowline"><span>Objection window, &#8377;1,200 per question</span><span id="d2">&mdash;</span></div>
+  <div class="rowline"><span>Final answer key</span><span id="d3">&mdash;</span></div>
+  <div class="rowline"><span>Result</span><span id="d4">&mdash;</span></div>
+  <p style="margin:14px 0 0;color:var(--dim);font-size:.85rem">Dates as reported on 28&ndash;29 November 2026 by Moneycontrol and NDTV Profit, attributed to IIM Indore and to education portals. IIM Indore has not confirmed an exact date for the answer key.</p>
+</section>
+
+<section class="panel faq">
+  <h2>5 · Questions people actually ask</h2>
+  <p><strong>Is this my percentile?</strong><br>No. It is an estimate from a published expected table, shown as a band. Your real percentile is computed from your rank once IIM Indore declares the result.</p>
+  <p><strong>Why does my score of 84 not give one number?</strong><br>Because 84 sits halfway between two anchors 12 marks apart. Half the gap is 0.25 percentile, so the band is 99.00&ndash;99.50 rather than a single figure that pretends to precision.</p>
+  <p><strong>Does the shift I wrote change this?</strong><br>Yes, in reality — scores are normalised across shifts before ranking. This calculator has one Slot 1 table and does not adjust for shift. If you wrote Slot 3, read the band as optimistic by roughly the difficulty gap between shifts.</p>
+  <p><strong>What do I do with a band?</strong><br>Use the lower edge for shortlists and the upper edge for morale. A college predictor that quotes you a single percentile from an estimate is quoting precision it does not have.</p>
+</section>
+
+<footer>
+  <p><strong>Sources.</strong> Marking scheme and expected score-to-percentile anchors: Careers360, 28 November 2026. Exam day, three shifts and expected answer-key dates: Moneycontrol, 29 November 2026. Normalisation and percentile method: IIM Indore PDF, 26 November 2026. Result timing: NDTV Profit, 28 November 2026.</p>
+  <p>Built 29 November 2026 for examstatus. Staged on the SKM lab hub, not indexed. Numbers are estimates and labelled as such.</p>
+</footer>
+</div>
+
+<script>
+var ANCHORS = [[26,60],[31,70],[33,75],[36,80],[42,85],[48,90],[58,95],[78,99],[90,99.5],[100,99.9],[110,99.95]];
+
+function estimate(total){
+  if (total < 0) return {kind:'bad'};
+  if (total < ANCHORS[0][0]) return {kind:'low'};
+  if (total >= ANCHORS[ANCHORS.length-1][0]) return {kind:'top', p:99.95};
+  for (var i=0;i<ANCHORS.length-1;i++){
+    var m0=ANCHORS[i][0], p0=ANCHORS[i][1], m1=ANCHORS[i+1][0], p1=ANCHORS[i+1][1];
+    if (total >= m0 && total <= m1){
+      var t = (total - m0) / (m1 - m0);
+      var p = p0 + t * (p1 - p0);
+      var gap = p1 - p0;
+      return {kind:'mid', p:p, lo:Math.max(0,p-gap/2), hi:Math.min(100,p+gap/2),
+              m0:m0,p0:p0,m1:m1,p1:p1,t:t,gap:gap};
+    }
+  }
+  return {kind:'low'};
+}
+
+function fmt(n,d){ return n.toFixed(d===undefined?2:d); }
+
+function run(){
+  var v = Math.max(0, Number(document.getElementById('varc').value) || 0);
+  var d = Math.max(0, Number(document.getElementById('dilr').value) || 0);
+  var q = Math.max(0, Number(document.getElementById('qa').value) || 0);
+  var total = v + d + q;
+  var r = estimate(total);
+  var out = document.getElementById('out');
+  var html = '';
+
+  html += '<div class="big">' + total + '<small> / 300 raw marks</small></div>';
+
+  if (r.kind === 'low'){
+    html += '<p style="margin:12px 0 0">A total of ' + total + ' sits below the lowest published anchor (' +
+      ANCHORS[0][0] + ' marks = 60th percentile). No estimate is offered below it &mdash; the table does not reach that far, and inventing a floor would be worse than saying nothing.</p>';
+  } else if (r.kind === 'top'){
+    html += '<p style="margin:12px 0 0">At ' + total + ' marks you are at or above the top anchor (110 marks = 99.95th percentile). Everything from here up is the last 0.05 of the distribution; the table cannot separate it further.</p>';
+  } else {
+    html += '<div class="big" style="margin-top:10px">' + fmt(r.p,2) + '<small> th percentile, estimated</small></div>';
+    html += '<div class="rowline"><span>Band</span><span>' + fmt(r.lo,2) + ' &ndash; ' + fmt(r.hi,2) + '</span></div>';
+    html += '<div class="rowline"><span>Section sum</span><span>' + v + ' + ' + d + ' + ' + q + ' = ' + total + '</span></div>';
+    html += '<div class="rowline"><span>Bracketing anchors</span><span>' + r.m0 + ' &rarr; ' + r.p0 + ' &nbsp;|&nbsp; ' + r.m1 + ' &rarr; ' + r.p1 + '</span></div>';
+    html += '<div class="rowline"><span>Position between them</span><span>' + fmt(r.t,3) + '</span></div>';
+    html += '<div class="rowline"><span>Interpolation</span><span>' + r.p0 + ' + ' + fmt(r.t,3) + ' &times; (' + r.p1 + ' &minus; ' + r.p0 + ') = ' + fmt(r.p,2) + '</span></div>';
+    html += '<div class="rowline"><span>Half the anchor gap</span><span>&plusmn;' + fmt(r.gap/2,2) + '</span></div>';
+  }
+
+  // highlight the row in the anchor table
+  var rows = document.querySelectorAll('#anchors tbody tr');
+  for (var i=0;i<rows.length;i++){
+    rows[i].classList.remove('hit');
+    if (r.kind === 'mid' && Number(rows[i].getAttribute('data-m')) === r.m0) rows[i].classList.add('hit');
+  }
+
+  out.innerHTML = html;
+}
+
+function buildTable(){
+  var tb = document.querySelector('#anchors tbody');
+  var h = '';
+  for (var i=0;i<ANCHORS.length;i++){
+    var gap = (i < ANCHORS.length-1) ? (ANCHORS[i+1][0] - ANCHORS[i][0]) + ' marks' : '&mdash;';
+    h += '<tr data-m="' + ANCHORS[i][0] + '"><td class="n">' + ANCHORS[i][0] + '</td><td class="n">' + ANCHORS[i][1] + '</td><td class="n">' + gap + '</td></tr>';
+  }
+  tb.innerHTML = h;
+}
+
+function days(to){
+  var now = new Date();
+  var d = Math.ceil((to - now) / 86400000);
+  if (d < 0) return 'passed';
+  if (d === 0) return 'today';
+  return 'in ' + d + ' days';
+}
+
+function dates(){
+  var sets = [
+    ['d1', new Date('2026-12-01T10:00:00+05:30'), '1&ndash;3 Dec 2026 (expected)'],
+    ['d2', new Date('2026-12-04T10:00:00+05:30'), 'from 4 Dec, roughly 3 days'],
+    ['d3', new Date('2026-12-18T10:00:00+05:30'), 'third week of Dec'],
+    ['d4', new Date('2026-12-21T10:00:00+05:30'), 'third week of Dec, or Jan 2027']
+  ];
+  for (var i=0;i<sets.length;i++){
+    var el = document.getElementById(sets[i][0]);
+    el.innerHTML = sets[i][2] + ' &middot; ' + days(sets[i][1]);
+  }
+}
+
+document.getElementById('calc').addEventListener('click', run);
+document.getElementById('reset').addEventListener('click', function(){
+  document.getElementById('varc').value = 34;
+  document.getElementById('dilr').value = 24;
+  document.getElementById('qa').value = 26;
+  run();
+});
+['varc','dilr','qa'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', run);
+});
+
+buildTable();
+dates();
+run();
+</script>
+</body>
+</html>

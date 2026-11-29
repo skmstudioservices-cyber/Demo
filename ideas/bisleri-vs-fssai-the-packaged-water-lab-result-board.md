@@ -1,7 +1,7 @@
 # Bisleri vs FSSAI — the packaged-water lab-result board
 
-**Verdict given:** WEAK · **Notion score:** 22/45 · **Revival score:** 1/10  
-**Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 10 days
+**Verdict given:** WEAK · **Notion score:** 28/45 · **Revival score:** 2/10  
+**Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 3 days
 
 ## Where it would live
 
@@ -9,7 +9,7 @@ NEW NICHE — a consumer-safety or product-testing site. Nothing in the portfoli
 
 ## What it is
 
-A table of every lab finding on packaged drinking water: brand, sample location, test, result, who tested, what the company said in response.
+A table of every lab finding on packaged drinking water: brand, batch, sample location, test, result, who tested, and what the company said in response. Updated 29 Nov 2026: FSSAI sanctioned a second prosecution in one week (batch PB 201, Telipara, Jalpaiguri, coliform) and ANI reported that samples of all water brands are being checked nationwide, which turns a brand story into an industry table.
 
 ## How to build it
 
@@ -31,26 +31,36 @@ None. medicalshopnearme sells medicine locations, not water testing.
 - This is a named company disputing a regulator — precisely what the brand-safety list rules out
 - Only two labs' findings are public, so the table would have two rows and a lawsuit
 - Publishing which lab is right is a legal position, not an editorial one
+- The nationwide sweep is reported second-hand through an ANI post, not a published regulator list
 
 ## The fix — what would make it worth building
 
-Do not build it. The honest version — 'how to read a packaged water label' — has no news hook and no data, and the newsy version carries defamation risk against a named company.
+Still do not build it. The sweep makes the table bigger, not safer: an industry-wide list of unproven lab disputes is a bigger legal surface than a single brand's. If a food-safety site ever exists, publish only the regulator's own prohibition notices, never a verdict on who is right.
 
 ## As a reusable asset
 
-If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+nothing usable. If consumer testing ever matters, the tool is a barcode-to-ingredient checker, not a dispute board
 
-**Reusable as:** nothing usable. If consumer testing ever matters, the tool is a barcode-to-ingredient checker, not a dispute board
+## Keywords
 
-**Revisit after:** never — a named company in a live regulatory dispute. Brand safety, not timing
+bisleri fssai coliform west bengal · packaged drinking water test report · is bottled water safe india — all unverified, no keyword tool is connected
 
-## Carried from the Notion card
+## Data needed
 
-- **Compact keywords:** bisleri fssai coliform west bengal · packaged drinking water test report · is bottled water safe india — all unverified, no keyword tool is connected
-- **Data needed:** The two lab reports Bisleri says clear it, the West Bengal sample that failed, and FSSAI's review outcome — all from PTI and FSSAI only. Nothing further is public as of 28 Nov 2026.
-- **Risk line:** High. Named company disputing a regulator. Both sides attributed, no conclusion drawn. Better not published at all.
-- **Source trend:** https://www.thesamaja.com/en/national-news/pti-highlights-top-stories-at-1-pm-28-nov
-- **Notion card:** https://app.notion.com/p/426d732a925f81faaad6dcb26880e0ec
+FSSAI prohibition notices batch by batch; primary and referral lab results; the company's statement and its independent lab reports; the nationwide brand sweep list
 
----
-*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+## Risk
+
+High. Named company disputing a regulator. Both sides attributed, no conclusion drawn. Better not published at all.
+
+## Source trend
+
+https://www.thesamaja.com/en/national-news/pti-highlights-top-stories-at-1-pm-28-nov · logged 29 November 2026
+
+## Revisit after
+
+2027-01-19 — the PB 201 use-by date, after which the batch question is moot
+
+## Notion
+
+https://app.notion.com/p/426d732a925f81faaad6dcb26880e0ec

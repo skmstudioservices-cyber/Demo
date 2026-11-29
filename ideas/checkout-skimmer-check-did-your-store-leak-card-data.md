@@ -1,58 +1,67 @@
 # Checkout skimmer check — did your online store leak card data this Black Friday?
 
-**Verdict given:** WEAK · **Notion score:** 26/45 · **Revival score:** 4/10
-**Tier:** T0 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 14 days
+**Verdict given:** WEAK · **Notion score:** 27/45 · **Revival score:** 5/10  
+**Tier:** T0 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 7 days
 
 ## Where it would live
 
-skmtools — the business-visibility audit tool. It is the only property in the portfolio that already asks a business owner to type their URL and get a verdict.
+skmtools — the only property in the portfolio that already asks a business owner to type a URL and get a verdict.
 
 ## What it is
 
-A free check that lists every third-party script loading on a store's checkout page, flags any that can read form fields, and tells the owner which to remove. It reports what is present, never that a site has been compromised.
+Lists every third-party script loading on a store's checkout page, flags the ones that can read form fields, and tells the owner which are needed by the payment provider and which are marketing. Reports what is present, never that a site is compromised.
 
 ## How to build it
 
-Fetch the checkout URL server-side, parse the HTML, group scripts by origin, and match against a short list of known payment and analytics vendors. Everything else is "unknown third party — ask your developer". Ship the list, not a score.
+Fetch the checkout URL server-side, parse the HTML, group scripts by origin, match against a short vendor list, and print the remainder as 'unknown third party — ask your developer'. Ship a list, not a score.
 
 **Effort:** about 10 hours.
 
 ## How it makes money
 
-The audit is free; the paid step is a ₹1,499 one-off "store trust report" with screenshots and a removal checklist, then a monthly re-scan subscription.
+Free check; paid ₹1,499 one-off store trust report with screenshots and a removal checklist; then a monthly re-scan subscription.
 
 ## Pros
 
-- The trigger is loud and dated: five stores found running card-skimming scripts in the week before Black Friday 2026
-- A store owner who reads this has an urgent, specific reason to act today
-- It reuses the skmtools front door that already exists
+- Loud dated trigger: five stores found running card-skimming scripts in the week before Black Friday 2026 (InfoHawk, 27 Nov 2026)
+- The reader has an urgent, specific reason to act today
+- Reuses the skmtools front door that already exists
 
 ## Cons
 
 - skmtools sells visibility, not security; a security verdict is a liability the portfolio has no cover for
 - Only one of the five stores was verified with test-card data — the rest were flagged, not proven
-- Every Indian checkout runs on Razorpay, PayU or Cashfree, which do the hard part; the remaining risk is marketing tags, which is a developer conversation
+- Indian checkouts run on Razorpay, PayU or Cashfree, so the residual risk is marketing tags — a developer conversation
 - No search demand evidence: GSC has no rows for skmtools
 
 ## The fix — what would make it worth building
 
-Drop the word "security" entirely. Ship it as a *third-party tag inventory* — a page that says "these 14 scripts load on your checkout, here are the 9 your payment provider needs and the 5 that are marketing" — and let the owner draw the conclusion. Then it is a visibility tool again, which is what the site is.
+Drop the word security. Ship it as a third-party tag inventory: these 14 scripts load on your checkout, 9 are needed by your payment provider, 5 are marketing. The owner draws the conclusion, and it is a visibility tool again.
 
 ## As a reusable asset
 
-If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from.
+a third-party tag inventory checklist for Indian checkout stacks
 
-**Reusable as:** a third-party tag inventory checklist for Indian checkout stacks
+## Keywords
 
-**Revisit after:** 2027-11-01 (next Black Friday, when the same story repeats and the tag list is a year out of date)
+checkout page security check India | is my website leaking card data | third-party scripts on payment page | woocommerce card skimmer check — no volume figure this run: no third-party keyword tool was queried and GSC has no rows for skmtools
 
-## Carried from the Notion card
+## Data needed
 
-- **Compact keywords:** checkout page security check India · is my website leaking card data · third-party scripts on payment page · woocommerce card skimmer check · PCI compliance small business India (no third-party volume figure available this run)
-- **Data needed:** InfoHawk report 27 Nov 2026 (five named stores; only Lascana verified); Indian checkout stacks and their normal third-party tags; a public HTML scan of script origins only
-- **Risk line:** Named companies appear only as "reported by InfoHawk". Never state a site is compromised. No card data handled or stored.
-- **Source trend:** https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer
-- **Notion card:** https://app.notion.com/426d732a925f81a0b9cbe07310a0486a
+Script inventory on the checkout page, third-party tags, CSP headers, whether WebRTC is enabled and blocked, whether card fields ever touch the store's own page, and which PSP hosts the checkout. Add 29 Nov 2026: WebRTC-based skimming scripts found on popular shopping sites (Hacker News front page, 28 Nov 2026, 615 points).
 
----
-*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+## Risk
+
+Named companies appear only as reported by InfoHawk. Never state a site is compromised. No card data handled or stored.
+
+## Source trend
+
+https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer · logged 29 November 2026
+
+## Revisit after
+
+2026-12-20 — after the Black Friday card-data stories settle
+
+## Notion
+
+https://app.notion.com/p/426d732a925f81a0b9cbe07310a0486a
