@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Six Times the Toll &mdash; MLFF Penalty Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">A masked number plate at a barrier-less toll plaza now costs five times the user fee, on top of the fee &mdash; six times the toll, at nine live plazas, in rupees</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/mlff-toll-penalty/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-11</dd></div>
+        <div><dt>Computes</dt><dd>F = user fee, n = crossings; penalty = 5 &times; n &times; F; fee = 1 &times; n &times; F; total = 6 &times; n &times; F when intent to evade is established; e-notice path = 1 &times; n &times; F inside 72 hours, 2 &times; n &times; F after</dd></div>
+        <div><dt>Sample</dt><dd>Choryasi, car, F = &#8377;125, n = 1, intent established &rarr; penalty 5 &times; 125 = &#8377;625 + fee &#8377;125 = <b>&#8377;750</b>; same crossing as an e-notice in 72 h = &#8377;125, paid late = &#8377;250. Two crossings at Mundka, F = &#8377;230 &rarr; &#8377;2,300 + &#8377;460 = &#8377;2,760</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/mlff-penalty-calculator/">Open build</a>
+        <a href="/builds/tools/mlff-penalty-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/mlff-penalty-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/mlff-penalty-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>CAT 2026 Score to Percentile Band</h2><span class="pill">staging</span></div>
       <p class="concept">Three section scores in, an estimated overall percentile out &mdash; printed as a band with its own error bar, because the real percentile is a rank IIM Indore has not published yet</p>
       <dl>

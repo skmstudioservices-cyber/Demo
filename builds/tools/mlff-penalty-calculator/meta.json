@@ -1,0 +1,29 @@
+{
+  "slug": "mlff-penalty-calculator",
+  "title": "Six Times the Toll — MLFF Penalty Calculator",
+  "concept": "Six times the toll — the MLFF penalty calculator and the nine live plazas (tollplazanearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "tollplazanearme",
+  "target_url_path": "/mlff-toll-penalty/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-29",
+  "publish_by": "2026-12-04",
+  "hard_stop": "2026-12-11",
+  "source_trend": "https://www.thehindu.com/news/national/penalty-of-five-times-user-fee-for-deliberately-masking-vehicle-number-plates-at-free-flow-toll-plazas/article71751743.ece",
+  "source_date": "2026-11-27",
+  "formula": "F = user fee for one crossing, n = crossings in the notice; penalty = 5 x n x F; fee due = 1 x n x F; total = 6 x n x F when intent to evade is established; e-notice path: 1 x n x F if paid within 72 hours, 2 x n x F after",
+  "sample_run": "Choryasi (Gujarat), car single journey, F = Rs 125, n = 1, intent established: penalty = 5 x 1 x 125 = Rs 625; fee = 1 x 1 x 125 = Rs 125; total = Rs 750 (6 x 125). Same crossing as an e-notice paid in 72 hours = Rs 125; paid late = Rs 250. Two crossings at Mundka, F = Rs 230: 5 x 2 x 230 = Rs 2,300 penalty + Rs 460 fee = Rs 2,760.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port sections 2-6 into tollplazanearme's Astro layout as /mlff-toll-penalty/, keep the hazard-stripe tokens, add the JSON-LD from spec section 6, add reciprocal links from the nine plaza pages, add the page to llms.txt and the sitemap, and strip noindex on the production copy only. Re-verify every fee each April and after any mid-year revision notice; keep the Gharaunda conflict and the stale Manoharpura rate flagged rather than resolving them silently.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/mlff-penalty-calculator/"
+}

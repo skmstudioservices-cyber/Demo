@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Six times the toll — MLFF penalty calculator | tollplazanearme</title>
+<meta name="description" content="What a masked or unreadable number plate costs at India's nine barrier-less (MLFF) toll plazas: five times the user fee as a penalty, plus the fee itself. Calculator, plaza table and the ministry's rule, dated.">
+<style>
+:root{
+  --bg:#14161a; --surface:#1b1e24; --surface-2:#20242b; --rule:#2e333c; --rule-strong:#3d434e;
+  --ink:#f1eee7; --dim:#9aa0aa; --hazard:#f2c200; --hazard-soft:#332c07; --penalty:#e3523f;
+  --penalty-soft:#3a1c17; --ok:#5aa87f; --ok-soft:#152a20;
+  --sans:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f3f0e8; --surface:#fffdf7; --surface-2:#f8f5ec; --rule:#ded6c5; --rule-strong:#c9bfa9;
+    --ink:#17181a; --dim:#6c665a; --hazard:#9a6f00; --hazard-soft:#f6ecc4; --penalty:#b3311f;
+    --penalty-soft:#f7e2dd; --ok:#2f6b4c; --ok-soft:#e2efe7;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:8px;z-index:5;
+  background:repeating-linear-gradient(-45deg,var(--hazard) 0 14px,transparent 14px 28px);opacity:.85}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--hazard);text-decoration:none;border-bottom:1px solid currentColor}
+a:hover{opacity:.8}
+
+/* hero */
+header{padding:56px 0 30px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--hazard);margin-bottom:14px}
+h1{font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:.98;margin:0 0 16px;letter-spacing:-.035em;font-weight:800;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--hazard)}
+.sub{color:var(--dim);max-width:62ch;margin:0 0 24px;font-size:1.03rem}
+.sub b{color:var(--ink);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);background:var(--surface)}
+.strip div{padding:13px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip dt{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.strip dd{margin:0;font:700 1.28rem/1.1 var(--mono);letter-spacing:-.02em}
+
+/* sections */
+section{margin-top:52px}
+.sec-label{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+.sec-label::before{content:"";width:7px;height:7px;background:var(--hazard);flex:none}
+h2{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;font-weight:750}
+h3{font-size:1rem;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lead{color:var(--dim);max-width:66ch}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.08fr;gap:0;border:1px solid var(--rule-strong);background:var(--surface);border-radius:3px;overflow:hidden}
+.form{padding:24px 22px;border-right:1px solid var(--rule);min-width:0}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label.lbl{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+select,input[type=number]{width:100%;padding:11px 12px;background:var(--surface-2);color:var(--ink);
+  border:1px solid var(--rule-strong);border-radius:2px;font:600 1rem/1.2 var(--mono)}
+select:focus,input:focus{outline:2px solid var(--hazard);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--dim);margin:6px 0 0}
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle label{position:relative;display:block;cursor:pointer}
+.toggle input{position:absolute;opacity:0;pointer-events:none}
+.toggle span{display:block;text-align:center;padding:10px 8px;border:1px solid var(--rule-strong);border-radius:2px;
+  font:600 11.5px/1.25 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+.toggle input:checked + span{border-color:var(--hazard);background:var(--hazard-soft);color:var(--hazard)}
+.toggle input:focus-visible + span{outline:2px solid var(--hazard);outline-offset:1px}
+.toggle.dim{opacity:.45}
+
+.receipt{padding:24px 22px;min-width:0;background:
+  repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--rule) 55%,transparent) 27px 28px)}
+.rtitle{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.big{font:800 clamp(2.6rem,7vw,3.7rem)/1 var(--mono);letter-spacing:-.04em;color:var(--penalty);margin:0 0 4px;word-break:break-word}
+.bignote{font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 20px}
+.rows{display:grid;gap:9px;margin:0 0 18px;font:500 .92rem/1.4 var(--mono)}
+.row{display:flex;justify-content:space-between;gap:14px;padding-bottom:8px;border-bottom:1px dashed var(--rule-strong)}
+.row span:first-child{color:var(--dim)}
+.row b{font-weight:700;white-space:nowrap}
+.row.total{border-bottom:0;padding-top:4px;font-size:1.05rem}
+.row.total span:first-child{color:var(--ink)}
+.verdict{background:var(--surface-2);border-left:3px solid var(--hazard);padding:11px 13px;font-size:.88rem;color:var(--dim)}
+.verdict b{color:var(--ink)}
+
+/* bars */
+.bars{margin-top:22px;display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:118px 1fr 76px;align-items:center;gap:12px;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.track{height:16px;background:var(--surface-2);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:0;transition:width .35s ease}
+.fill.ok{background:var(--ok)} .fill.mid{background:var(--hazard)} .fill.bad{background:var(--penalty)}
+.bar b{text-align:right;color:var(--ink);font-size:.82rem}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:600 9.5px/1.3 var(--mono);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:11px 13px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
+tbody tr:hover{background:var(--hazard-soft)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--dim);font-size:.74rem;margin-top:3px}
+.flag{display:inline-block;font:600 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 5px;border-radius:2px;background:var(--penalty-soft);color:var(--penalty);vertical-align:1px}
+.flag.ok{background:var(--ok-soft);color:var(--ok)}
+
+/* method + faq */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px 20px 16px;min-width:0}
+.card .formula{font:600 .92rem/1.8 var(--mono);background:var(--surface-2);border:1px dashed var(--rule-strong);
+  border-radius:2px;padding:12px 13px;margin:0 0 14px;overflow-x:auto;white-space:nowrap}
+.card ul{margin:0 0 10px;padding-left:18px;color:var(--dim);font-size:.9rem}
+.card ul li{margin-bottom:7px}
+.card ul b{color:var(--ink)}
+details{border-top:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:650;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--mono);color:var(--hazard);font-size:1.1rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--dim);font-size:.92rem}
+footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:20px;color:var(--dim);font-size:.84rem}
+footer ol{padding-left:20px;margin:10px 0 16px}
+footer li{margin-bottom:7px}
+.foot-note{font:600 9.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:820px){
+  .calc{grid-template-columns:1fr}
+  .form{border-right:0;border-bottom:1px solid var(--rule)}
+  .grid2{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .strip div{border-right:0;border-bottom:1px solid var(--rule)}
+  .strip div:last-child{border-bottom:0}
+  .bar{grid-template-columns:96px 1fr 68px}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">tollplazanearme · MLFF penalty · staging build</div>
+  <h1>Six times<br>the toll<em>.</em></h1>
+  <p class="sub">On 27 November 2026 the Ministry of Road Transport and Highways decided that a vehicle whose number plate is deliberately masked, tampered with or hidden at a barrier-less toll plaza pays <b>five times the user fee as a penalty, on top of the fee itself</b>. That is six times the toll. Put your plaza's fee in below and see the number.</p>
+  <dl class="strip">
+    <div><dt>Ministry decision</dt><dd>27 Nov 2026</dd></div>
+    <div><dt>Plazas where MLFF is live</dt><dd>9</dd></div>
+    <div><dt>Trend window closes</dt><dd>11 Dec 2026</dd></div>
+  </dl>
+</header>
+
+<section id="calculator">
+  <div class="sec-label">01 · The calculator</div>
+  <h2>What it costs at your plaza</h2>
+  <p class="lead">The user fee is the only number you need. It is printed on the rate board at the plaza, sent in your FASTag transaction message, and listed on NHAI's Toll Information System.</p>
+
+  <div class="calc">
+    <form class="form" id="f" onsubmit="return false">
+      <div class="field">
+        <label class="lbl" for="plaza">Plaza (fills the car fee where published)</label>
+        <select id="plaza">
+          <option value="125">Choryasi, Gujarat — NH-48 · car ₹125</option>
+          <option value="230">Mundka, Delhi — NH-344M · car ₹230</option>
+          <option value="200">Gharaunda, Haryana — NH-44 · car ₹200</option>
+          <option value="80">Daulatpura, Rajasthan — NH-48 · car ₹80</option>
+          <option value="205">Shahjahanpur, Rajasthan — NH-48 · car ₹205</option>
+          <option value="75">Paranur, Tamil Nadu — NH-32 · car ₹75</option>
+          <option value="95">Manoharpura, Rajasthan — NH-48 · car ₹95*</option>
+          <option value="open">Nemili / Sri Perumbudur, Tamil Nadu — fee not published here</option>
+          <option value="open">Chenasamudram, Tamil Nadu — fee not published here</option>
+          <option value="custom">Another plaza — type the fee</option>
+        </select>
+        <p class="hint">*Manoharpura's figure is the July 2025 rate. Check the board before you rely on it.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="fee">User fee at the plaza, one crossing (₹)</label>
+        <input id="fee" type="number" min="0" max="100000" step="1" value="125" inputmode="numeric">
+        <p class="hint">Car / jeep / van single journey by default. Change it for your vehicle class.</p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="cross">Crossings in the notice (n)</label>
+        <input id="cross" type="number" min="1" max="200" step="1" value="1" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label class="lbl">Has intent to evade been established?</label>
+        <div class="toggle" id="tIntent">
+          <label><input type="radio" name="intent" value="yes"><span>Yes — plate hidden</span></label>
+          <label><input type="radio" name="intent" value="no" checked><span>No — plate unreadable</span></label>
+        </div>
+        <p class="hint">The 5× penalty applies only where the ministry's test is met: a plate deliberately masked, tampered with or concealed, or no FASTag affixed.</p>
+      </div>
+
+      <div class="field" id="lateField">
+        <label class="lbl">Was the e-notice paid within 72 hours?</label>
+        <div class="toggle" id="tLate">
+          <label><input type="radio" name="late" value="ontime" checked><span>Within 72 h</span></label>
+          <label><input type="radio" name="late" value="late"><span>After 72 h</span></label>
+        </div>
+        <p class="hint">Only used when intent is not established. Within 72 hours you pay the normal fee; after that, twice the rate.</p>
+      </div>
+    </form>
+
+    <div class="receipt" aria-live="polite">
+      <div class="rtitle">Exposure at this plaza</div>
+      <p class="big" id="big">₹750</p>
+      <p class="bignote" id="bigNote">Six times the toll — 1 × ₹125 fee + 5 × ₹125 penalty</p>
+      <div class="rows">
+        <div class="row"><span>User fee due (1 × n × F)</span><b id="rFee">₹125</b></div>
+        <div class="row"><span id="lPen">Penalty (5 × n × F)</span><b id="rPen">₹625</b></div>
+        <div class="row total"><span>Total payable</span><b id="rTot">₹750</b></div>
+        <div class="row"><span>Extra over paying honestly</span><b id="rExtra">₹625</b></div>
+      </div>
+      <div class="verdict" id="verdict"><b>Read this first:</b> the penalty is a ministry decision, not a rumour — but it applies only where intent is established. An unreadable plate with no such finding is an e-notice, not a 5× penalty.</div>
+
+      <div class="bars" aria-hidden="true">
+        <div class="bar"><span>Honest, in 72 h</span><div class="track"><div class="fill ok" id="b1"></div></div><b id="v1">₹125</b></div>
+        <div class="bar"><span>E-notice, late</span><div class="track"><div class="fill mid" id="b2"></div></div><b id="v2">₹250</b></div>
+        <div class="bar"><span>Intent established</span><div class="track"><div class="fill bad" id="b6"></div></div><b id="v6">₹750</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plazas">
+  <div class="sec-label">02 · The nine live plazas</div>
+  <h2>Where barrier-less tolling is running</h2>
+  <p class="lead">Nine fee plazas had MLFF live as of 27 November 2026. The revenue column is the ministry's own comparison of net revenue since each plaza went live against the period immediately before — published by PIB on 23 November 2026, to 31 October 2026.</p>
+
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>Plaza</th><th>State</th><th>Highway</th><th>MLFF live</th><th class="num">Car fee, 1 crossing</th><th class="num">6 × for a car</th><th class="num">Net revenue vs pre-MLFF</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Choryasi</b><small>India's first MLFF plaza</small></td><td>Gujarat</td><td>NH-48</td><td>1 May 2026</td><td class="num">₹125</td><td class="num">₹750</td><td class="num">+23.06%</td></tr>
+      <tr><td><b>Mundka</b><small>Mundka–Bakkarwala, UER-II</small></td><td>Delhi</td><td>NH-344M</td><td>11 May 2026</td><td class="num">₹230</td><td class="num">₹1,380</td><td class="num">+23.55%</td></tr>
+      <tr><td><b>Daulatpura</b><small>Jaipur district</small></td><td>Rajasthan</td><td>NH-48</td><td>19 Jun 2026</td><td class="num">₹80</td><td class="num">₹480</td><td class="num">+15.66%</td></tr>
+      <tr><td><b>Gharaunda</b><small>Karnal, police check post on site</small></td><td>Haryana</td><td>NH-44</td><td>25 Jun 2026</td><td class="num">₹200 <span class="flag">conflict</span><small>₹185 also published</small></td><td class="num">₹1,200</td><td class="num">+17.39%</td></tr>
+      <tr><td><b>Manoharpura</b><small>Jaipur district</small></td><td>Rajasthan</td><td>NH-48</td><td>1 Jul 2026</td><td class="num">₹95 <span class="flag">stale</span><small>Jul 2025 rate</small></td><td class="num">₹570</td><td class="num">+24.51%</td></tr>
+      <tr><td><b>Shahjahanpur</b><small>Alwar district</small></td><td>Rajasthan</td><td>NH-48</td><td>1 Aug 2026</td><td class="num">₹205</td><td class="num">₹1,230</td><td class="num">+16.57%</td></tr>
+      <tr><td><b>Paranur</b><small>Chengalpattu, Tambaram–Tindivanam</small></td><td>Tamil Nadu</td><td>NH-32</td><td>1 Oct 2026</td><td class="num">₹75</td><td class="num">₹450</td><td class="num">+26.95%</td></tr>
+      <tr><td><b>Nemili</b><small>Sri Perumbudur</small></td><td>Tamil Nadu</td><td>—</td><td>12 Nov 2026</td><td class="num">— <span class="flag">open</span></td><td class="num">—</td><td class="num">not in the base</td></tr>
+      <tr><td><b>Chenasamudram</b></td><td>Tamil Nadu</td><td>—</td><td>21 Nov 2026</td><td class="num">— <span class="flag">open</span></td><td class="num">—</td><td class="num">not in the base</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="hint" style="margin-top:10px">Across the seven plazas live before November, net revenue rose 19.84% — ₹538.95 crore against a ₹449.72 crore baseline, or about ₹89.23 crore more. About 60% of the value of e-notices issued has been realised. (PIB, 23 November 2026.)</p>
+</section>
+
+<section id="method">
+  <div class="sec-label">03 · Method</div>
+  <h2>The arithmetic, in the open</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Formula</h3>
+      <p class="formula">F = user fee for one crossing, n = crossings<br>penalty = 5 × n × F<br>fee due = 1 × n × F<br>total = 6 × n × F  <i>(intent established)</i></p>
+      <ul>
+        <li><b>5</b> — the multiplier in the ministry's 27 November 2026 decision: five times the user fee, charged in addition to the fee itself.</li>
+        <li><b>1</b> — the user fee recovered separately. The ministry says the penalty amount is passed on to the Authority.</li>
+        <li><b>2</b> — the fallback when intent is not established: pay the e-notice within 72 hours at the normal rate, or twice the rate after.</li>
+        <li><b>n</b> — crossings in the notice. Each crossing carries its own fee.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What the decision does and does not say</h3>
+      <ul>
+        <li>It applies <b>wherever MLFF is in use</b>, and at every new plaza where it is introduced.</li>
+        <li>It applies <b>only where the act is established to have been done with intent</b> to evade the user fee.</li>
+        <li>It covers plates on the <b>front, the rear, or both</b>, and cases where the FASTag also could not be detected.</li>
+        <li>Identification is by ANPR, vehicle fingerprinting and VAHAN integration; e-notices already restrict VAHAN services where unpaid.</li>
+        <li>It is <b>not</b> a fine on every failed FASTag transaction. A low balance or a dead tag is an e-notice, not this penalty.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="sec-label">04 · Questions</div>
+  <h2>What drivers are actually asking</h2>
+  <details><summary>Is the penalty five times the toll, or six times?</summary><p>Both, depending on how you count. The penalty is five times the user fee. The fee itself is still recovered, so the total paid is six times the fee. On a ₹125 car crossing at Choryasi, that is ₹625 penalty plus ₹125 fee = ₹750.</p></details>
+  <details><summary>Does this apply if my FASTag just failed to read?</summary><p>Not on the ministry's wording. The penalty applies only where intent to evade is established. A failed transaction, a low balance or a tag that did not read produces an e-notice: pay the normal fee within 72 hours, or twice the rate after that. If both the plate and the FASTag could not be detected, the case moves into the evasion test.</p></details>
+  <details><summary>Which plazas does it apply to today?</summary><p>All nine where MLFF is live: Choryasi, Mundka, Daulatpura, Gharaunda, Manoharpura, Shahjahanpur, Paranur, Nemili and Chenasamudram — and every plaza where MLFF is introduced later.</p></details>
+  <details><summary>What if I have already crossed without paying?</summary><p>Pay the e-notice inside 72 hours and you owe the normal fee. After 72 hours the fee is charged at twice the rate. E-notices are issued against the vehicle and unpaid amounts can restrict VAHAN services, so check the Rajmargyatra app or your issuer bank's app rather than waiting for a letter.</p></details>
+  <details><summary>Why does this page use a sample fee?</summary><p>Because the fee belongs to the plaza, not to the rule, and it changes every April. The calculator takes the fee you actually pay. The table carries the published 2026–27 car rate where we could verify it and says so where we could not.</p></details>
+</section>
+
+<footer>
+  <p class="foot-note">Sources, with dates</p>
+  <ol>
+    <li>Ministry of Road Transport and Highways decision, 27 November 2026 — five times the user fee as penalty, in addition to the fee, only where intent to evade is established. Reported by The Hindu (27 Nov 2026), The Indian Express (27 Nov 2026) and Outlook India (27 Nov 2026).</li>
+    <li>Nine live MLFF plazas and go-live dates — PIB release, 23 November 2026; Nemili 12 Nov 2026 and Chenasamudram 21 Nov 2026 per the same release.</li>
+    <li>Net revenue +19.84% (₹538.95 crore vs ₹449.72 crore) and ~60% of e-notice value realised — PIB, 23 November 2026.</li>
+    <li>72-hour e-notice rule and the doubling after it — National Highways Fee (Determination of Rates and Collection) amendment rules, reported by The Indian Express (1 May 2026) and PIB Chandigarh (25 Jun 2026).</li>
+    <li>Car single-journey fees, FY 2026–27: Choryasi ₹125 (DeshGujarat, 1 Apr 2026; NHTIS); Mundka ₹230 (Goodreturns, effective 1 Apr 2026); Gharaunda ₹200 (Goodreturns, effective 14 Jul 2026; Bajaj Finserv published ₹185 on 20 Jul 2026 — unresolved); Daulatpura ₹80 (Goodreturns, effective 20 Jul 2026); Shahjahanpur ₹205 (IndiaTolls, from 20 Jul 2026); Paranur ₹75 (DT Next, 1 Apr 2026; Business Toll Plaza, effective 22 Jul 2026); Manoharpura ₹95 (IndiaTolls, Jul 2025 figure).</li>
+  </ol>
+  <p class="foot-note">Staging build · skm-lab · not indexed · figures are as published on the dates above, not a live feed</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var feeEl=document.getElementById('fee'), crossEl=document.getElementById('cross'), plazaEl=document.getElementById('plaza');
+  var big=document.getElementById('big'), bigNote=document.getElementById('bigNote');
+  var rFee=document.getElementById('rFee'), rPen=document.getElementById('rPen'), rTot=document.getElementById('rTot'), rExtra=document.getElementById('rExtra');
+  var lPen=document.getElementById('lPen'), verdict=document.getElementById('verdict');
+  var lateField=document.getElementById('lateField');
+  var b1=document.getElementById('b1'), b2=document.getElementById('b2'), b6=document.getElementById('b6');
+  var v1=document.getElementById('v1'), v2=document.getElementById('v2'), v6=document.getElementById('v6');
+  var inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+
+  function intent(){ return document.querySelector('input[name=intent]:checked').value==='yes'; }
+  function late(){ return document.querySelector('input[name=late]:checked').value==='late'; }
+  function num(el,min,max,def){ var v=parseFloat(el.value); if(isNaN(v)) v=def; return Math.min(max,Math.max(min,v)); }
+
+  function calc(){
+    var F=num(feeEl,0,100000,0), n=Math.round(num(crossEl,1,200,1));
+    var fee=F*n, pen=0, total=0, note='';
+
+    if(intent()){
+      pen=5*F*n; total=fee+pen;
+      note='Six times the toll — '+n+' × '+inr.format(F)+' fee + 5 × '+n+' × '+inr.format(F)+' penalty';
+      lPen.textContent='Penalty (5 × n × F)';
+      verdict.innerHTML='<b>Intent established.</b> The penalty is five times the user fee, charged in addition to the fee itself — six times the toll in total. It applies at every plaza where MLFF is live, and every future one.';
+    } else if(late()){
+      pen=F*n; total=fee+pen;
+      note='Twice the toll — the e-notice was paid after 72 hours, so the fee is charged at twice the rate';
+      lPen.textContent='Late-payment charge (1 × n × F)';
+      verdict.innerHTML='<b>E-notice, paid late.</b> The fee is charged at twice the normal rate. No 5× penalty: that applies only where intent to evade is established.';
+    } else {
+      pen=0; total=fee;
+      note='One time the toll — the e-notice was paid inside 72 hours, at the normal rate';
+      lPen.textContent='Penalty (none on this path)';
+      verdict.innerHTML='<b>Paid inside 72 hours.</b> This is the normal user fee. Paying the e-notice on time is the whole difference between one times and six times the toll.';
+    }
+
+    big.textContent=inr.format(total);
+    bigNote.textContent=note;
+    rFee.textContent=inr.format(fee);
+    rPen.textContent=inr.format(pen);
+    rTot.textContent=inr.format(total);
+    rExtra.textContent=inr.format(total-fee);
+
+    var honest=fee||1;
+    v1.textContent=inr.format(honest);
+    v2.textContent=inr.format(honest*2);
+    v6.textContent=inr.format(honest*6);
+    b1.style.width='16.7%'; b2.style.width='33.3%'; b6.style.width='100%';
+
+    lateField.classList.toggle('dim', intent());
+  }
+
+  plazaEl.addEventListener('change',function(){
+    if(plazaEl.value!=='custom' && plazaEl.value!=='open'){ feeEl.value=plazaEl.value; }
+    calc();
+  });
+  ['input','change'].forEach(function(ev){
+    document.getElementById('f').addEventListener(ev,calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

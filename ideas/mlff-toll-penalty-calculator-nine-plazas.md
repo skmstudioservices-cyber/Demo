@@ -61,3 +61,7 @@ A per-plaza "what this toll costs and what evasion costs" reference table — th
 ## Revisit after
 
 2026-12-02 — build it once the fog build is live. If the fee table cannot be verified by then, revisit on 2027-04-01 with the next annual fee revision.
+
+## Update — 29 November 2026
+
+Built. The top-scored Draft card this run, so it shipped as `builds/tools/mlff-penalty-calculator/` — calculator, spec, draft and the nine-plaza table with dated fees. Hub: https://skm-lab.pages.dev/builds/tools/mlff-penalty-calculator/. Design kept at `designs/layouts/mlff-penalty-calculator/`. Status in the Notion Pipeline: In build, awaiting the owner.

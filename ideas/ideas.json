@@ -4419,5 +4419,73 @@
   "notion_url": "https://app.notion.com/p/427d732a925f8114943ff4ea83f3fd7d",
   "reuse_as": "A row in a multi-board 'exam form open today' table — the only shape in which this is worth anything.",
   "revisit_after": "never — unless a state-board index ships, in which case add it as one row."
+ },
+ {
+  "slug": "fastag-e-notice-72-hour-explainer",
+  "title": "The 72-hour e-notice — what happens when your FASTag fails at a barrier-less plaza",
+  "verdict": "BUILD NEXT",
+  "notion_score": 36,
+  "revival": 7,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "tollplazanearme — the same site as the penalty calculator, and the natural second page of the cluster.",
+  "how_it_works": "An explainer with one small decision aid: given what went wrong at the plaza (low balance, dead tag, unreadable plate, both unreadable), it returns which route you are on and what you owe inside and after 72 hours.",
+  "build": "Reuse the hazard-gate design and the MLFF data table from builds/tools/mlff-penalty-calculator. The new part is a four-option selector and a timeline: notice issued, 72 hours, double rate, VAHAN restriction after 15 days. Link the penalty calculator as the escalation.",
+  "build_hours": 4,
+  "money": "tollplazanearme plaza pages -> FASTag issuer affiliate or recharge link. Secondary: mapsnearme fuel listings.",
+  "pros": [
+   "The penalty calculator already exists, so this is a four-hour sibling, not a new build",
+   "It answers the question the calculator raises: am I on the 1x path or the 6x path",
+   "The 72-hour rule is dated and published (fee rules amendment, in force 17 March 2026)"
+  ],
+  "cons": [
+   "It is a guide, not a tool, so it earns links more slowly than a calculator",
+   "The rules are administrative and can change without a press release",
+   "It must avoid becoming payment advice — no third-party payment links"
+  ],
+  "fix": "Build it as a decision aid, not an essay: four inputs, one answer, then the explanation. Point only to Rajmargyatra, the issuer bank app and NHAI.",
+  "keywords": "fastag insufficient balance penalty · fastag not detected toll · e notice fastag 72 hours · how to pay pending toll · fastag blacklisted",
+  "data_needed": "The 72-hour e-notice rule and the doubling after it (PIB Chandigarh, 25 June 2026; Indian Express, 1 May 2026); the distinction MoRTH draws between a failed transaction and established evasion (Indian Express, 27 November 2026); the 5x penalty (MoRTH release, 27 November 2026).",
+  "risk": "Point only to official channels. No third-party payment links, no 'pay your toll here'. Never call a driver an evader.",
+  "source_trend": "https://www.ndtv.com/india-news/hiding-number-plates-to-skip-toll-a-rs-100-toll-could-cost-you-rs-600-12387192",
+  "notion_url": "https://app.notion.com/p/426d732a925f81a39361dcdac511117d",
+  "reuse_as": "a four-input decision aid inside the toll plaza pages, or a free checker for 'which route am I on'",
+  "revisit_after": "2026-12-06 (build once the penalty calculator is live and can feed it traffic)"
+ },
+ {
+  "slug": "nine-mlff-corridors-nine-rest-stops",
+  "title": "Nine MLFF corridors, nine rest stops — the barrier-less highway planner",
+  "verdict": "BUILD NEXT",
+  "notion_score": 32,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "restareanearme — NHAI wayside amenities and highway rest stops, which is exactly what this planner needs.",
+  "how_it_works": "Pick an MLFF plaza, get the rest areas, food courts and fuel within a set distance on that corridor, with the drive time between them.",
+  "build": "Join the nine plaza coordinates (NHAI TIS) to the OpenStreetMap rest-area extract already in global-spatial-vault; compute distances; render as a corridor page per plaza with a map. Reuse the existing Leaflet pattern from restareanearme.",
+  "build_hours": 8,
+  "money": "restareanearme wayside amenity pages -> food and hotel listings, fuel-card affiliate. Sponsorship of a corridor page is the better sale.",
+  "pros": [
+   "The spatial data already exists in the portfolio",
+   "Barrier-less plazas are where drivers are least likely to stop, so the rest stop has to be planned, not discovered",
+   "A corridor page is a standing asset long after the news dies"
+  ],
+  "cons": [
+   "OSM rest-area coverage is patchy on the Tamil Nadu corridors",
+   "The link between a toll rule and a rest stop is real but not what the searcher typed",
+   "Needs a data pass to be better than a map search"
+  ],
+  "fix": "Drop the penalty hook from the page itself and sell it as 'rest stops on NH-48 between Delhi and Jaipur, with the barrier-less plazas marked'. The plaza data is context, not the pitch.",
+  "keywords": "rest area near me · highway rest stop india · nhai wayside amenities · food court on expressway · rest area on [highway]",
+  "data_needed": "NHAI wayside amenity list; the nine MLFF plaza locations and go-live dates (PIB, 23 November 2026); plaza-to-amenity distance computed from OpenStreetMap.",
+  "risk": "Low. Do not rate food or safety at named outlets.",
+  "source_trend": "https://indianexpress.com/article/business/number-plate-tampering-five-times-toll-penalty-10981291/",
+  "notion_url": "https://app.notion.com/p/426d732a925f817cbbc5f6d4a158ed48",
+  "reuse_as": "a corridor rest-stop guide with the barrier-less plazas marked — a standing spatial asset",
+  "revisit_after": "2026-12-20 (build after the toll cluster ships)"
  }
 ]
