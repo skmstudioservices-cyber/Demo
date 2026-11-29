@@ -1,6 +1,6 @@
 # December 2026 IPO calendar - GMP, lot size and the Rs 14,625 minimum
 
-**Verdict given:** WEAK · **Notion score:** 26/45 · **Revival score:** 5/10
+**Verdict given:** WEAK · **Notion score:** 26/45 · **Revival score:** 3/10
 **Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 14 days
 
 ## Where it would live
@@ -33,21 +33,19 @@ Broker affiliate — among the best-paying in India.
 
 ## The fix — what would make it worth building
 
-The strongest monetisation of any markets idea. Park it as the launch asset for a markets niche, with GMP clearly labelled as an unofficial grey-market figure.
+SEBI's advisory of 23 November 2026 warns against unregulated pre-listing premium (grey market premium) and SEBI has told market players to stop publishing it. So the GMP spine is gone: rebuild this as a subscription-and-allotment calendar — NSE/BSE subscription by day, lot size, allotment date, listing date. That version still earns the broker affiliate, without the compliance risk.
 
 ## As a reusable asset
 
-If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
-
 **Reusable as:** a GMP and lot-size calendar — the launch asset for a markets niche
 
-**Revisit after:** 2027-05-28 (six months)
+**Revisit after:** 2027-01-15 (only if rebuilt without GMP, as a subscription calendar)
 
 ## Carried from the Notion card
 
 - **Compact keywords:** upcoming IPO December 2026 (no GSC data - no portfolio site ranks) | Foodlink IPO GMP (unverified) | Matangi Rubber IPO lot size (unverified) | Monomark Engineering IPO price band (unverified) | mainboard IPO this week (unverified)
-- **Data needed:** NSE/BSE issue announcements; RHP price bands; GMP is unofficial grey-market data with no authoritative source - must be labelled as such or omitted
-- **Risk line:** Moderate. GMP is unregulated grey-market pricing with no official source; publishing it invites a securities-advice read. SEBI-adjacent financial content is a sensitive niche. Must carry 'not investment advice' and cite NSE/BSE for every date.
+- **Data needed:** NSE/BSE issue announcements; RHP price bands; SEBI advisory on GMP dated 23 November 2026 (sebi.gov.in). GMP must now be omitted, not labelled: the regulator has asked publishers to stop. Use subscription figures by investor category as the demand proxy instead.
+- **Risk line:** Moderate, raised on 23 Nov 2026. Publishing grey-market premium is now the thing SEBI's advisory is aimed at — drop it entirely rather than label it. Cite NSE/BSE for every date, carry 'not investment advice', and treat SEBI-adjacent finance as a sensitive niche.
 - **Source trend:** https://www.moneycontrol.com/ipo/upcoming-ipos/mainline/
 - **Notion card:** https://app.notion.com/424d732a925f81548d1de161aba8eaf7
 

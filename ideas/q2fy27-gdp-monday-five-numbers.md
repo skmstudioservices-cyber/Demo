@@ -1,7 +1,7 @@
 # Q2FY27 GDP lands Monday — the five numbers that move before the print
 
-**Verdict given:** WEAK · **Original score:** 25/45 · **Revival:** 2/10
-**Tier:** T2 · **Window:** 2 days · **Type:** New niche · **Notion:** https://app.notion.com/p/426d732a925f81f58650caee13a2b2ae
+**Verdict given:** WEAK · **Notion score:** 25/45 · **Revival score:** 2/10
+**Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 2 days
 
 ## Where it would live
 
@@ -15,11 +15,9 @@ A pre-print note: the five series to watch before the GDP number, updated the mo
 
 MoSPI calendar, five series, one page. Four hours.
 
-## Effort
+**Effort:** about 4 hours.
 
-4 hours.
-
-## How it earns
+## How it makes money
 
 None without a markets site.
 
@@ -33,34 +31,23 @@ None without a markets site.
 - Two-day window
 - No host site, no monetisation, and the number is published by MoSPI anyway
 
-## The fix
+## The fix — what would make it worth building
 
 Do not build. This belongs to a markets niche that does not exist. If one is registered, the release-day note is a good recurring habit page.
 
-## Reuse
+## As a reusable asset
 
-As a small free tool or reference: a release-day note template for a future markets site
+**Reusable as:** a release-day note template for a future markets site
 
-## Keywords
+**Revisit after:** 2027-02-20 (ahead of the Q3 print)
 
-gdp q2 fy27 india · india gdp growth rate · gdp data release date · q2 gdp numbers today. Demand evidence: none from a named source. The date is sourced — Q2FY27 GDP is due Monday 30 November 2026 (Economic Times, 28 Nov 2026).
+## Carried from the Notion card
 
-## Data needed
+- **Compact keywords:** gdp q2 fy27 india · india gdp growth rate · gdp data release date · q2 gdp numbers today. Demand evidence: none from a named source. The date is sourced — Q2FY27 GDP is due Monday 30 November 2026 (Economic Times, 28 Nov 2026).
+- **Data needed:** MoSPI releases Q2 FY27 GDP on Monday 30 November 2026 (advance release calendar), with IIP for October moved to the same working day. Forecast range 7.2% (RBI) to 8.1%; median 7.7% of 11 agencies (Business Standard, 22 Nov 2026); ET poll 7.7% (16 Nov); India Ratings 7.6% (26 Nov); Finance Ministry nowcast 7.35% (29 Oct); ICRA 7.5% (17 Nov). Q1 FY27 actual 7.8%. Past GDP press notes were embargoed to 4:00 PM.
+- **Risk line:** Low. A forecast is not the print — every estimate carries its publisher and date, and the page must be re-checked against the release before publish. Still no host site, which is why the verdict stands.
+- **Source trend:** https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-weakens-to-92-99-on-oil-price-rise-dollar-demand/articleshow/136238104.cms
+- **Notion card:** https://app.notion.com/p/426d732a925f81f58650caee13a2b2ae
 
-MoSPI release calendar; RBI's FY27 forecasts of 7.1% GDP growth and 5.2% inflation (Nomura note reported 28 Nov 2026); Q1FY27 base. All public, all dated.
-
-## Risk
-
-Low. No forecast stated as fact; cite MoSPI for every number and label the RBI figures as forecasts.
-
-## Source trend
-
-https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-weakens-to-92-99-on-oil-price-rise-dollar-demand/articleshow/136238104.cms
-
-## Revisit
-
-2027-02-20 (ahead of the Q3 print)
-
-## Why revival is 2/10
-
-A dated event, but MoSPI publishes the number itself and no portfolio site covers the economy.
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

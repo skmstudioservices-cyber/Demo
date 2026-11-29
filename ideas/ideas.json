@@ -1,5 +1,39 @@
 [
  {
+  "slug": "free-atm-transactions-left-checker",
+  "title": "Free ATM transactions left this month — the RBI 27 November slip checker",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 5,
+  "tier": "T4",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "NEW NICHE — a personal-finance site. atmsnearme finds the machine; it has no standing on your account's free-withdrawal count.",
+  "how_it_works": "Three fields — bank, account type, withdrawals already made this month — and the tool returns how many free ATM withdrawals are left and what the next one costs. The rule table is the product; the counter is the hook.",
+  "build": "Build the bank x account-type table from each bank's published schedule of charges, with the circular date on every row. Then a counter that subtracts from the free count. Static page plus a JSON table; no login, no account access.",
+  "build_hours": 8,
+  "money": "Ads only on a near-me property. On a finance site it becomes a bank-account or salary-account affiliate comparison, which is where the money actually is.",
+  "pros": [
+   "The RBI Master Direction took effect 27 November 2026, so the question is in people's heads right now",
+   "A rule table plus a counter is a small, honest free tool with almost no maintenance",
+   "Every figure is published by the banks themselves, so the data is defensible"
+  ],
+  "cons": [
+   "No portfolio site has personal-banking standing — the concept fails the forced-connection test today",
+   "Banks change their free-transaction counts quietly, so the table rots",
+   "Thin monetisation without a finance niche"
+  ],
+  "fix": "Do not build it on a near-me site. Park it as the first free tool of a personal-finance niche: 'how many free ATM withdrawals do I have left' is a question with a one-screen answer and a bank-affiliate exit.",
+  "keywords": "how many free atm transactions per month · atm charges after free limit · sbi free atm transactions 2026 · rbi atm rules 27 november 2026. Demand evidence: none from a named source this run — no Search Console property covers banking queries and no keyword tool was queried.",
+  "data_needed": "RBI Master Direction on ATM and PoS cash withdrawal, effective 27 November 2026 (rbi.org.in), which requires banks to alert customers on free-transaction usage. Per bank: free count by account type, metro vs non-metro, charge per extra transaction, and the circular date — from the bank's own schedule of charges. MISSING: the per-bank table has not been collected; that is the blocker.",
+  "risk": "Money advice. Publish the rule and the bank's own published charge, never a recommendation to switch banks or a claim that a charge is unlawful. Every figure carries the bank circular date.",
+  "source_trend": "https://catalystfinedge.com/news/",
+  "notion_url": "https://app.notion.com/p/427d732a925f8166ac44f8dc8a1edfac",
+  "reuse_as": "a free 'free withdrawals left' counter — the lead magnet for a personal-finance niche",
+  "revisit_after": "2027-04-01 (only if a personal-finance niche is registered; the rule is structural, so the idea does not expire)"
+ },
+ {
   "slug": "silver-per-gram-board-15-cities",
   "title": "The silver per-gram board for 15 cities — the rate page no aggregator keeps current",
   "verdict": "PARK",
@@ -88,8 +122,8 @@
   ],
   "fix": "Do not build. This belongs to a markets niche that does not exist. If one is registered, the release-day note is a good recurring habit page.",
   "keywords": "gdp q2 fy27 india · india gdp growth rate · gdp data release date · q2 gdp numbers today. Demand evidence: none from a named source. The date is sourced — Q2FY27 GDP is due Monday 30 November 2026 (Economic Times, 28 Nov 2026).",
-  "data_needed": "MoSPI release calendar; RBI's FY27 forecasts of 7.1% GDP growth and 5.2% inflation (Nomura note reported 28 Nov 2026); Q1FY27 base. All public, all dated.",
-  "risk": "Low. No forecast stated as fact; cite MoSPI for every number and label the RBI figures as forecasts.",
+  "data_needed": "MoSPI releases Q2 FY27 GDP on Monday 30 November 2026 (advance release calendar), with IIP for October moved to the same working day. Forecast range 7.2% (RBI) to 8.1%; median 7.7% of 11 agencies (Business Standard, 22 Nov 2026); ET poll 7.7% (16 Nov); India Ratings 7.6% (26 Nov); Finance Ministry nowcast 7.35% (29 Oct); ICRA 7.5% (17 Nov). Q1 FY27 actual 7.8%. Past GDP press notes were embargoed to 4:00 PM.",
+  "risk": "Low. A forecast is not the print — every estimate carries its publisher and date, and the page must be re-checked against the release before publish. Still no host site, which is why the verdict stands.",
   "source_trend": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-weakens-to-92-99-on-oil-price-rise-dollar-demand/articleshow/136238104.cms",
   "notion_url": "https://app.notion.com/p/426d732a925f81f58650caee13a2b2ae",
   "reuse_as": "a release-day note template for a future markets site",
@@ -579,7 +613,7 @@
   "title": "December 2026 IPO calendar - GMP, lot size and the Rs 14,625 minimum",
   "verdict": "WEAK",
   "notion_score": 26,
-  "revival": 5,
+  "revival": 3,
   "tier": "T2",
   "type": "New niche",
   "status": "Draft",
@@ -597,14 +631,14 @@
    "GMP data comes from grey-market sites of dubious reliability",
    "Needs a markets site and compliance care"
   ],
-  "fix": "The strongest monetisation of any markets idea. Park it as the launch asset for a markets niche, with GMP clearly labelled as an unofficial grey-market figure.",
+  "fix": "SEBI's advisory of 23 November 2026 warns against unregulated pre-listing premium (grey market premium) and SEBI has told market players to stop publishing it. So the GMP spine is gone: rebuild this as a subscription-and-allotment calendar — NSE/BSE subscription by day, lot size, allotment date, listing date. That version still earns the broker affiliate, without the compliance risk.",
   "keywords": "upcoming IPO December 2026 (no GSC data - no portfolio site ranks) | Foodlink IPO GMP (unverified) | Matangi Rubber IPO lot size (unverified) | Monomark Engineering IPO price band (unverified) | mainboard IPO this week (unverified)",
-  "data_needed": "NSE/BSE issue announcements; RHP price bands; GMP is unofficial grey-market data with no authoritative source - must be labelled as such or omitted",
-  "risk": "Moderate. GMP is unregulated grey-market pricing with no official source; publishing it invites a securities-advice read. SEBI-adjacent financial content is a sensitive niche. Must carry 'not investment advice' and cite NSE/BSE for every date.",
+  "data_needed": "NSE/BSE issue announcements; RHP price bands; SEBI advisory on GMP dated 23 November 2026 (sebi.gov.in). GMP must now be omitted, not labelled: the regulator has asked publishers to stop. Use subscription figures by investor category as the demand proxy instead.",
+  "risk": "Moderate, raised on 23 Nov 2026. Publishing grey-market premium is now the thing SEBI's advisory is aimed at — drop it entirely rather than label it. Cite NSE/BSE for every date, carry 'not investment advice', and treat SEBI-adjacent finance as a sensitive niche.",
   "source_trend": "https://www.moneycontrol.com/ipo/upcoming-ipos/mainline/",
   "notion_url": "https://app.notion.com/424d732a925f81548d1de161aba8eaf7",
   "reuse_as": "a GMP and lot-size calendar — the launch asset for a markets niche",
-  "revisit_after": "2027-05-28 (six months)"
+  "revisit_after": "2027-01-15 (only if rebuilt without GMP, as a subscription calendar)"
  },
  {
   "slug": "wb-hs-3rd-semester-result-today-the-marksheet-and-re-check-clock",
