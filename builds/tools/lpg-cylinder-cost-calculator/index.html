@@ -209,6 +209,7 @@ footer a{color:var(--dim)}
       <div class="panel-h">Computed · <span id="outCity">Delhi</span> · November 2026 rates</div>
       <div class="res" id="results"></div>
       <div class="check" id="check"></div>
+      <noscript><div class="check" style="background:var(--gold-soft)"><b>JavaScript is off.</b> The default answer for a Delhi household buying one cylinder a month: annual bill 12 × 1 × ₹942 = <b>₹11,304.00</b>; gap per cylinder ₹1,267.24 − ₹942 = <b>₹325.24</b>; annual support 12 × 1 × ₹325.24 = <b>₹3,902.88</b>; total ₹15,206.88 = 12 × ₹1,267.24. PMUY: ₹642 effective, ₹7,704.00 a year, support ₹7,502.88.</div></noscript>
     </div>
   </div>
 
@@ -232,7 +233,19 @@ footer a{color:var(--dim)}
           <th scope="col" class="num">vs cheapest</th>
         </tr>
       </thead>
-      <tbody id="boardBody"></tbody>
+      <tbody id="boardBody">
+        <tr class="is-delhi"><td>Delhi<span class="tag">gap</span></td><td class="num">₹942.00</td><td class="num">₹2,820.00</td><td class="num">66.34</td><td class="num">148.42</td><td class="num">2.24×</td><td class="num">+₹2.50</td></tr>
+        <tr><td>Mumbai</td><td class="num">₹941.50</td><td class="num">₹2,775.00</td><td class="num">66.30</td><td class="num">146.05</td><td class="num">2.20×</td><td class="num">+₹2.00</td></tr>
+        <tr><td>Kolkata</td><td class="num">₹968.00</td><td class="num">₹2,971.00</td><td class="num">68.17</td><td class="num">156.37</td><td class="num">2.29×</td><td class="num">+₹28.50</td></tr>
+        <tr><td>Chennai</td><td class="num">₹957.50</td><td class="num">₹2,994.50</td><td class="num">67.43</td><td class="num">157.61</td><td class="num">2.34×</td><td class="num">+₹18.00</td></tr>
+        <tr><td>Jaipur</td><td class="num">₹945.50</td><td class="num">₹2,847.00</td><td class="num">66.58</td><td class="num">149.84</td><td class="num">2.25×</td><td class="num">+₹6.00</td></tr>
+        <tr><td>Gurgaon</td><td class="num">₹950.50</td><td class="num">₹2,838.00</td><td class="num">66.94</td><td class="num">149.37</td><td class="num">2.23×</td><td class="num">+₹11.00</td></tr>
+        <tr><td>Noida</td><td class="num">₹939.50</td><td class="num">₹2,820.00</td><td class="num">66.16</td><td class="num">148.42</td><td class="num">2.24×</td><td class="num">—</td></tr>
+        <tr><td>Bengaluru</td><td class="num">₹944.50</td><td class="num">₹2,909.00</td><td class="num">66.51</td><td class="num">153.11</td><td class="num">2.30×</td><td class="num">+₹5.00</td></tr>
+        <tr><td>Hyderabad</td><td class="num">₹994.00</td><td class="num">₹3,081.00</td><td class="num">70.00</td><td class="num">162.16</td><td class="num">2.32×</td><td class="num">+₹54.50</td></tr>
+        <tr><td>Lucknow</td><td class="num">₹979.50</td><td class="num">₹2,942.00</td><td class="num">68.98</td><td class="num">154.84</td><td class="num">2.24×</td><td class="num">+₹40.00</td></tr>
+        <tr><td>Patna</td><td class="num">₹1,031.50</td><td class="num">₹3,117.50</td><td class="num">72.64</td><td class="num">164.08</td><td class="num">2.26×</td><td class="num">+₹92.00</td></tr>
+      </tbody>
     </table>
   </div>
   <p class="lede" style="margin-top:14px;font-size:15px">The spread across cities is ₹92 a cylinder: Noida at ₹939.50 is the cheapest, Patna at ₹1,031.50 the dearest (Moneycontrol Hindi, 29 November 2026). The spread within a city is far wider — a kilogram of gas in a 19 kg commercial cylinder costs more than twice what it costs in a 14.2 kg domestic one, in every city on the board.</p>
@@ -343,27 +356,6 @@ footer a{color:var(--dim)}
   var inr0 = function(v){
     return "₹" + v.toLocaleString("en-IN", {maximumFractionDigits:0});
   };
-
-  /* ---- the city board, computed not typed ---- */
-  function buildBoard(){
-    var body = $("boardBody"), html = "";
-    CITIES.forEach(function(c){
-      var dkg = c.d / DOM_KG;
-      var ckg = c.c / COM_KG;
-      var mult = ckg / dkg;
-      var vs = c.d - cheapest.d;
-      html += "<tr" + (c.name === "Delhi" ? ' class="is-delhi"' : "") + ">"
-        + "<td>" + c.name + (c.name === "Delhi" ? '<span class="tag">gap</span>' : "") + "</td>"
-        + '<td class="num">' + inr(c.d) + "</td>"
-        + '<td class="num">' + inr(c.c) + "</td>"
-        + '<td class="num">' + dkg.toFixed(2) + "</td>"
-        + '<td class="num">' + ckg.toFixed(2) + "</td>"
-        + '<td class="num">' + mult.toFixed(2) + "×</td>"
-        + '<td class="num">' + (vs === 0 ? "—" : "+" + inr(vs)) + "</td>"
-        + "</tr>";
-    });
-    body.innerHTML = html;
-  }
 
   /* ---- the clock ---- */
   function buildClock(){
@@ -495,7 +487,6 @@ footer a{color:var(--dim)}
       render();
     });
 
-    buildBoard();
     buildClock();
     render();
   }
