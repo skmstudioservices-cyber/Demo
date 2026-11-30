@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>AI Search Visibility Check</h2><span class="pill">staging</span></div>
+      <p class="concept">AI Mode took 40% of the clicks &mdash; the free GEO check for an Indian local business (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-check/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; structural, so no expiry &mdash; refresh 2027-06-01</dd></div>
+        <div><dt>Computes</dt><dd>score = &Sigma; (weight &times; pass) over six checks, pass &isin; {0,1}: AI search crawlers allowed 25, copy in the HTML without JavaScript 20, LocalBusiness schema with NAP 15, plain-text Q&amp;A block 15, sitemap with a lastmod inside 90 days 15, <code>/llms.txt</code> 10 &mdash; total 100. Bands: 0&ndash;39 Invisible, 40&ndash;59 Thin, 60&ndash;79 Discoverable, 80&ndash;100 AI-ready. Second output: clicks_after = clicks &times; (1 &minus; share &times; 0.398), the 0.398 being the click loss where an AI Overview appears (Agarwal &amp; Sen, SSRN, 3 Apr 2026)</dd></div>
+        <div><dt>Sample</dt><dd>Lajpat Nagar dental clinic: 0 + 0 + 15 + 0 + 15 + 0 = <b>30 / 100</b> (Invisible). At 4,200 clicks a month and a 42% AI-answer share: 0.42 &times; 0.398 = 0.16716, so 4,200 &times; 0.83284 = <b>3,498 clicks left</b> and <b>702 lost</b> a month (16.7%)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-check/">Open build</a>
+        <a href="/builds/tools/ai-visibility-check/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-check/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-check/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Two Delhies &mdash; the AQI scale converter</h2><span class="pill">staging</span></div>
       <p class="concept">Why your phone says 464 and CPCB says 285 &mdash; the two-scale AQI converter (airqualitynearme)</p>
       <dl>

@@ -6166,5 +6166,107 @@
   "notion_url": "https://app.notion.com/p/428d732a925f81fbb4cad848c3be31f9",
   "reuse_as": "a single invoice-delta table inside the existing Nifty November card — one column of dollars, one of rupees at two dates",
   "revisit_after": "never — until a markets or import-costing property is registered; the idea has no host, and the two existing rupee cards already cover the story"
+ },
+ {
+  "slug": "pucc-at-the-pump-delhi-fuel-check",
+  "title": "PUCC at the pump — the Delhi fuel-check checker (petrolpumpsnearme)",
+  "verdict": "PARK",
+  "notion_score": 38,
+  "revival": 7,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 180,
+  "site": "petrolpumpsnearme — /delhi/ city page, with the checker as a second path to a PUCC centre list",
+  "how_it_works": "Delhi sells fuel only to vehicles with a valid PUCC, checked at about 500 ANPR-equipped pumps from 1 Oct 2026 (Indian Express, 28 Sep 2026). The page takes a certificate issue date and vehicle class and returns the validity window, days remaining and the nearest PUCC centre.",
+  "build": "Validity clock first: issue date plus vehicle class in, expiry and days left out, Delhi Transport fee band beside the result. The live status lookup is blocked on a captcha-free path to the PUCC e-portal or VAHAN public search.",
+  "build_hours": 6,
+  "money": "petrolpumpsnearme /delhi/ → 'is my PUCC valid' → validity clock → nearest PUCC centre → pump lead capture plus display",
+  "pros": [
+   "The rule is dated and enforced, so demand is not speculative",
+   "Pump coordinates already exist in the repo from the OSM extract",
+   "A countdown needs no third-party API and cannot break"
+  ],
+  "cons": [
+   "The status lookup is the valuable half and it is blocked",
+   "A countdown without a live lookup may read as half a tool",
+   "Vehicle-class validity rules must be read from the Transport Department, not recalled"
+  ],
+  "fix": "Ship the validity clock with the rule and its date printed above the result, and drop the lookup rather than promise it.",
+  "keywords": "pucc check online by vehicle number · pucc status check delhi · pollution certificate validity check · pucc near me · petrol pump pucc check · pucc charges delhi. Demand evidence: no Search Console pull and no third-party volume figure obtained this run — no number printed.",
+  "data_needed": "Rule and dates (Indian Express, 28 Sep 2026: year-round PUCC at pumps, ANPR enforcement from 1 Oct, ~500 pumps); validity by vehicle class (Delhi Transport fee schedule, to be read); pump coordinates (OSM extract in repo). MISSING: a confirmed no-captcha path to the status lookup.",
+  "risk": "Never state that a named pump refused fuel, and never publish an enforcement rate. No claim that a vehicle is illegal — only the certificate's stated validity.",
+  "source_trend": "https://indianexpress.com/article/cities/delhi/delhi-winter-pollution-plan-construction-ban-wfh-parking-fee-10897500/",
+  "notion_url": "https://app.notion.com/p/428d732a925f81069c21cbffdc41cd70",
+  "reuse_as": "a generic certificate-expiry clock for any document with a fixed validity — fitness certificate, insurance, fire NOC",
+  "revisit_after": "2027-01-15 — re-check whether a captcha-free PUCC status path exists before the winter enforcement push"
+ },
+ {
+  "slug": "census-2027-phase-ii-doorstep-board",
+  "title": "Census 2027 Phase II reaches doorsteps — the state-wise calendar (digipincode)",
+  "verdict": "PARK",
+  "notion_score": 36,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 34,
+  "site": "digipincode — district pages, as a dated calendar block; the address-validation API on the same domain is the second path",
+  "how_it_works": "Per PIB PRID 2337054 (16 Nov 2026): four early states ran self-enumeration 16–30 Nov 2026 and house-to-house 1 Dec 2026–4 Jan 2027; everywhere else self-enumerates 10–24 Jan 2027 and is enumerated 25 Jan–28 Feb 2027. One row per state with the round dates, a countdown and a 'what to have ready' line.",
+  "build": "One dated table from the single PIB release, a countdown per state, and a short 'what the enumerator will ask' block. Most of the effort is transcription and checking, not code.",
+  "build_hours": 5,
+  "money": "digipincode district pages (display) → pincode and address lookup → the address-validation API",
+  "pros": [
+   "One authoritative source, one table, no aggregation guesswork",
+   "The two-wave structure is genuinely useful and hard to find in one place",
+   "Sits naturally on digipincode, which already owns address strings"
+  ],
+  "cons": [
+   "The four-state wave has begun, so the live window is the January wave",
+   "No purchase intent in the query set — traffic, not revenue",
+   "Census is politically loaded and needs strict discipline"
+  ],
+  "fix": "Do not publish a December page. Re-cut the same table for the 10–24 January self-enumeration window and publish by 5 January 2027 with reference dates beside each row.",
+  "keywords": "census 2027 date · census enumerator visit date · census 2027 self enumeration · census 2027 phase 2 schedule · census 2027 my district. Demand evidence: no named keyword source was queried for this card — no number printed.",
+  "data_needed": "PIB PRID 2337054, 16 Nov 2026 — both waves, the revision rounds and both reference dates; Phase I house-listing complete in 35 states and UTs except Manipur (same release).",
+  "risk": "Census is politically loaded. Publish the notified schedule only, attributed to PIB and the Registrar General of India. No commentary on delimitation, NPR or NRC framing, citizenship, or what the questionnaire should ask. No population projections before release.",
+  "source_trend": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2337054&lang=1&reg=1",
+  "notion_url": "https://app.notion.com/p/427d732a925f81498682f816dcbe1f23",
+  "reuse_as": "a reusable 'government doorstep visit' calendar — the same table serves Aadhaar updation drives, ration card eKYC camps and voter-roll revision rounds",
+  "revisit_after": "2027-01-05 — publish the January-wave cut, not the December one"
+ },
+ {
+  "slug": "cng-price-ladder-december-hike",
+  "title": "The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 5,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "cngpumpsnearme — /price-history/, linked from the Mumbai, Delhi, Pune, Hyderabad and Lucknow city pages",
+  "how_it_works": "A table of the 2026 CNG ladder — eight hikes across the year as of 30 Nov 2026 — with a per-city sparkline and a 'what a hike costs a 40 km/day driver' line. The hook is the ladder, not the number.",
+  "build": "Transcribe the revision notices into a dated CSV, render a table with a sparkline per city, add the one-line calculator monthly_cost = (km_per_day / km_per_kg) x price x 30. The whole job is the series.",
+  "build_hours": 4,
+  "money": "cngpumpsnearme city pages → price ladder → nearest pump map → pump lead capture",
+  "pros": [
+   "Highest-scoring of the three cards parked this run, and the site already owns the pump data",
+   "A revision ladder is a reference asset that motoring blogs link to",
+   "The calculator is trivial, so the cost is all data"
+  ],
+  "cons": [
+   "Written for a 1 December revision that has passed",
+   "The full revision series is not in the repo and must be assembled from notices and archives",
+   "Price pages age fast and need a monthly touch"
+  ],
+  "fix": "Do not rebuild it for December. Build /price-history/ as a permanent ladder that appends each revision, and let the city pages carry today's price.",
+  "keywords": "cng price from 1 december 2026 · cng price in mumbai today · cng price hike december 2026 · cng rate delhi vs mumbai · cng pump near me price · lpg cylinder price december 2026 · cng vs petrol running cost per km. Demand evidence: no keyword tool connected and no Search Console pull — every phrase is unverified and should be validated before promotion.",
+  "data_needed": "The 2026 ladder as of 30 Nov 2026: eight hikes, including Delhi +Rs 3.89 on 29 Aug to Rs 86.98, Mumbai +Rs 1.50 on 15 Nov to Rs 91.50, and Hyderabad at Rs 115 on 22 Nov. Livemint city table of 30 Nov 2026 is the daily series; cross-check each step against IGL and MGL revision notices. MISSING: the complete Jan–Nov series with a dated notice per city.",
+  "risk": "Low. Every price is a published city rate with a date and a named distributor. Label the page a record, not a forecast — do not predict the next revision, and never attribute a hike to a named company's motive.",
+  "source_trend": "https://www.livemint.com/news/india/petrol-and-diesel-prices-today-november-30-how-much-does-fuel-cost-in-delhi-mumbai-bengaluru-11796004598366.html",
+  "notion_url": "https://app.notion.com/p/426d732a925f81bfa2a7cdae604f515a",
+  "reuse_as": "a monthly-revision tracker template for any administered price — LPG, milk, bus fare, water tariff",
+  "revisit_after": "2027-01-01 — build the ladder as a permanent page ahead of the January revision"
  }
 ]
