@@ -37,7 +37,7 @@ footer a{color:var(--accent);text-decoration:none}
 <header><div class="kicker">SKM Studio · pre-deploy hub</div>
 <h1>Builds, waiting for their site</h1>
 <p class="sub">Everything is built and tested here first, organised by what it is — a tool, a tracker, a guide — then promoted into its real site with that site's own design and stack. Nothing here is indexed.</p>
-<div class="nav"><a href="/ideas/">Idea library</a><a href="/designs/">Designs</a><a href="/audits/">Weekly audits</a><a href="/docs/data-collection-plan.md">Data plan</a><a href="/analytics/">Live analytics</a><a href="/">Near-me demo</a></div>
+<div class="nav"><a href="/ideas/">Idea library</a><a href="/designs/">Designs</a><a href="/audits/">Weekly audits</a><a href="/">Near-me demo</a></div>
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
@@ -86,34 +86,19 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/cng-bike-math/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Delhi AQI Station Board</h2><span class="pill">staging</span></div>
-      <p class="concept">Delhi's 59-station AQI board and the CPCB sub-index calculator that names the pollutant setting the number</p>
+      <div class="card-head"><h2>Delhi AQI Station Board — 59 monitors, and the CPCB arithmetic behind the number</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi's 59-station AQI map — 311 on Sunday, up from 293, and the 19.3% that is vehicles (airqualitynearme)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-02</dd></div>
-        <div><dt>Computes</dt><dd>Ip = [(IHi &minus; ILo) / (BPHi &minus; BPLo)] &times; (Cp &minus; BPLo) + ILo on the eight CPCB breakpoint bands; AQI = max(Ip) and the argmax names the dominant pollutant. Secondary panel: CADR = area &times; height &times; ACH, t&frac12; = ln(2) / ACH</dd></div>
-        <div><dt>Sample</dt><dd>PM2.5 180, PM10 320, NO2 95, O3 120, CO 3.2, SO2 30, NH3 60, Pb 0.3: PM2.5 slope (400&minus;301)/(250&minus;121) = 0.7674 so Ip = 301 + 0.7674 &times; 59 = 346.3 &rarr; 346; PM10 270, NO2 115, O3 129, CO 115, SO2 38, NH3 15, Pb 30. AQI = 346, Very Poor, dominant PM2.5. 11 m&sup2; &times; 2.7 m at ACH 4 &rarr; CADR 117 m&sup3;/h, halving time 10.4 min</dd></div>
+        <div><dt>Computes</dt><dd>AQI = max(Ip) over the eight CPCB pollutants, where Ip = [(IHi - ILo) / (BPHi - BPLo)] x (Cp - BPLo) + ILo on the published breakpoints; the pollutant holding the maximum is the dominant pollutant. Secondary panel: CADR (m3/h) = area x height x ACH, and t-half (min) = ln(2) / ACH x 60.</dd></div>
+        <div><dt>Sample</dt><dd>Inputs PM2.5 180, PM10 320, NO2 95, O3 120, CO 3.2, SO2 30, NH3 60, Pb 0.3 ug/m3. PM2.5 falls in the 121-250 band (AQI 301-400), slope (400-301)/(250-121) = 0.7674, so Ip = 301 + 0.7674 x (180-121) = 346.3 -&gt; 346. PM10 -&gt; 270, NO2 -&gt; 115, O3 -&gt; 129, CO -&gt; 115, SO2 -&gt; 38, NH3 -&gt; 15, Pb -&gt; 30. AQI = max = 346, band Very Poor (301-400), dominant pollutant PM2.5. Cross-check against CPCB's own worked example: PM2.5 31 ug/m3 -&gt; 51, 45 -&gt; 74.7, 60 -&gt; 100. Purifier panel: 11 m2 x 2.7 m = 29.16 m3, ACH 4 -&gt; CADR 116.6 m3/h -&gt; 117; t-half = ln(2)/4 x 60 = 10.4 min.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/delhi-aqi-station-board/">Open build</a>
         <a href="/builds/tools/delhi-aqi-station-board/spec.md">Spec</a>
         <a href="/builds/tools/delhi-aqi-station-board/draft.md">Draft</a>
         <a href="/builds/tools/delhi-aqi-station-board/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Winter EV Range</h2><span class="pill">staging</span></div>
-      <p class="concept">Winter EV range — what a Delhi December morning actually leaves of your range</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/winter-range/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-02-28</dd></div>
-        <div><dt>Computes</dt><dd>retained = piecewise-linear interpolation of the published Gravton temperature model over (-10,65) (0,79) (5,85) (10,91) (25,100) (40,94) (45,90); winter_km = claimed_km * retained / 100; km_lost = claimed_km - winter_km; trips_per_charge = floor(winter_km / one_way_km)</dd></div>
-        <div><dt>Sample</dt><dd>Delhi at 9C, claimed 300 km, one-way 40 km: retained = 85 + (9-5)*(91-85)/(10-5) = 89.8%; winter_km = 300*0.898 = 269.4 km; km_lost = 30.6 km; trips = floor(269.4/40) = 6 against 7 in mild weather</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/winter-ev-range/">Open build</a>
-        <a href="/builds/tools/winter-ev-range/spec.md">Spec</a>
-        <a href="/builds/tools/winter-ev-range/draft.md">Draft</a>
-        <a href="/builds/tools/winter-ev-range/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Delhi Outdoor Window</h2><span class="pill">staging</span></div>
@@ -234,6 +219,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
         <a href="/builds/tools/us-tariff-landed-cost/draft.md">Draft</a>
         <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Winter EV Range</h2><span class="pill">staging</span></div>
+      <p class="concept">Winter EV range — what a Delhi December morning actually leaves of your range (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/winter-range/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>retained = piecewise-linear interpolation of the published Gravton temperature model (14 Nov 2026) over (-10,65) (0,79) (5,85) (10,91) (25,100) (40,94) (45,90); winter_km = claimed_km * retained / 100; km_lost = claimed_km - winter_km; trips_per_charge = floor(winter_km / one_way_km); summer_trips = floor(claimed_km / one_way_km)</dd></div>
+        <div><dt>Sample</dt><dd>Delhi at 9C, claimed 300 km, one-way 40 km: retained = 85 + (9-5)*(91-85)/(10-5) = 85 + 4*1.2 = 89.8%; winter_km = 300*0.898 = 269.4 km; km_lost = 30.6 km; trips_per_charge = floor(269.4/40) = 6; summer_trips = floor(300/40) = 7; so one trip in seven disappears</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/winter-ev-range/">Open build</a>
+        <a href="/builds/tools/winter-ev-range/spec.md">Spec</a>
+        <a href="/builds/tools/winter-ev-range/draft.md">Draft</a>
+        <a href="/builds/tools/winter-ev-range/meta.json">meta.json</a></p>
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
