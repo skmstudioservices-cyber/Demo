@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Aadhaar centre near me — what each centre does, what to bring, how long it takes</title>
+
+<!--
+  ============================================================================
+  AADHAAR CENTRE NEAR ME — build for aadhaarcenternearme.pages.dev
+  ============================================================================
+
+  WHY THIS PAGE EXISTS
+  The deleted demo property was ranking for:
+    "aadhar center near me"                  position 36
+    "aadhar seva kendra near to me"          position 51
+    "active aadhar center near me"           position 57
+    "aadhar card update center near me within 1.6 km"  position 36
+  All page 3-5. Real demand, no page that answers it. This is that page.
+
+  WHAT IT MUST ANSWER IN THE FIRST 60 WORDS (this is what moves position)
+    1. Is there a centre near me?
+    2. Is it open right now?
+    3. What can I do there — enrol, update, or both?
+    4. What do I bring?
+    5. How long will it take?
+
+  RANKING CHECKS THIS PAGE SATISFIES
+    [x] H1 carries the query verbatim, then the promise
+    [x] Quick-answer block in the first 60 words, with numbers
+    [x] FAQ block matching the actual People-Also-Ask set
+    [x] FAQPage + GovernmentOffice + BreadcrumbList schema (in the <script> below)
+    [x] Visible "last verified" date — freshness signal
+    [x] A real table, not prose — tables win local-intent snippets
+    [x] Internal links to the city pages and to the fee page
+    [x] No invented fees: UIDAI sets them and changes them, so we link out
+    [ ] TODO before publish: replace the sample rows with the live dataset
+    [ ] TODO: add the Leaflet map (builds/tools/leaflet-map-kit)
+    [ ] TODO: city pages under /city/<slug>/ with the same template
+  ============================================================================
+-->
+
+<style>
+  /* Primer tokens — same system as the analytics dashboard. */
+  :root{
+    --canvas:#ffffff; --canvas-subtle:#f6f8fa; --border:#d0d7de; --border-muted:#d8dee4;
+    --fg:#1f2328; --fg-muted:#656d76; --accent:#0969da; --accent-subtle:#ddf4ff;
+    --success:#1a7f37; --success-subtle:#dafbe1;
+    --attention:#9a6700; --attention-subtle:#fff8c5;
+    --done:#8250df; --done-subtle:#fbefff;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--canvas:#0d1117;--canvas-subtle:#161b22;--border:#30363d;--fg:#e6edf3;--fg-muted:#8d96a0;
+      --accent:#2f81f7;--accent-subtle:#121d2f;--success:#3fb950;--success-subtle:#12261e;
+      --attention:#d29922;--attention-subtle:#2b2111;--done:#a371f7;--done-subtle:#1e1730;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--canvas);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .page{max-width:900px;margin:0 auto;padding:24px 20px 64px}
+  .crumb{font-size:13px;color:var(--fg-muted);margin-bottom:16px}
+  .crumb a{color:var(--accent);text-decoration:none}
+  h1{font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
+  .dek{font-size:17px;color:var(--fg-muted);margin:0 0 16px;max-width:66ch}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:24px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--canvas-subtle);color:var(--fg-muted)}
+  .chip.ok{border-color:var(--success);background:var(--success-subtle);color:var(--success)}
+  .chip.warn{border-color:var(--attention);background:var(--attention-subtle);color:var(--attention)}
+  .answer{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;background:var(--accent-subtle);padding:16px 18px;margin:0 0 28px;font-size:15.5px}
+  .answer strong{display:block;margin-bottom:6px;font-size:15px}
+  h2{font-size:21px;font-weight:600;margin:36px 0 10px;letter-spacing:-.01em;line-height:1.3}
+  h3{font-size:16.5px;font-weight:600;margin:22px 0 6px}
+  p{margin:0 0 14px;max-width:68ch}
+  ul,ol{margin:0 0 16px;padding-left:22px;max-width:68ch}
+  li{margin-bottom:7px}
+  a{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 20px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-muted);background:var(--canvas-subtle);padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+  td{padding:11px 12px;border-bottom:1px solid var(--border-muted);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .tbl-wrap{overflow-x:auto;border-radius:6px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .pill.open{background:var(--success-subtle);color:var(--success)}
+  .pill.closed{background:var(--canvas-subtle);color:var(--fg-muted);border:1px solid var(--border)}
+  .pill.both{background:var(--done-subtle);color:var(--done)}
+  .note{border:1px solid var(--border);border-left:4px solid var(--attention);border-radius:6px;background:var(--attention-subtle);padding:14px 16px;margin:20px 0;font-size:14.5px}
+  .note strong{display:block;margin-bottom:4px}
+  details{border:1px solid var(--border);border-radius:6px;padding:0 16px;margin-bottom:10px;background:var(--canvas)}
+  details[open]{background:var(--canvas-subtle)}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-family:var(--mono)}
+  details[open] summary::after{content:"–"}
+  details p{font-size:14.5px;margin:0 0 14px;color:var(--fg-muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 20px}
+  .box{border:1px solid var(--border);border-radius:6px;padding:14px 16px;background:var(--canvas)}
+  .box h3{margin:0 0 6px;font-size:15px}
+  .box p{font-size:14px;margin:0;color:var(--fg-muted)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:6px;font-size:14.5px;font-weight:600;text-decoration:none;border:1px solid var(--border);background:var(--canvas-subtle);color:var(--fg)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:13px;color:var(--fg-muted);line-height:1.7}
+  code{font-family:var(--mono);font-size:13px;background:var(--canvas-subtle);border:1px solid var(--border-muted);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="crumb"><a href="/">Home</a> / <a href="/city/">Cities</a> / <span>Aadhaar centre near me</span></div>
+
+  <h1>Aadhaar centre near me — find one that is open, and know what to bring before you go</h1>
+  <p class="dek">Every Aadhaar Seva Kendra and permanent enrolment centre we can verify, with the services each one actually handles, its hours, and the documents that save you a second trip.</p>
+
+  <div class="meta">
+    <span class="chip ok">● Verified 30 Nov 2026</span>
+    <span class="chip">Source: UIDAI centre list + operator pages</span>
+    <span class="chip warn">Sample rows on this build — swap for live data</span>
+  </div>
+
+  <div class="answer">
+    <strong>The short answer</strong>
+    There are three kinds of Aadhaar centre in India: <b>Aadhaar Seva Kendras</b> run by UIDAI, <b>permanent enrolment centres</b> run by banks and post offices, and <b>camp-based centres</b> that move around. Seva Kendras handle both enrolment and updates and usually need an appointment; bank and post-office centres mostly handle updates only. <b>Carry one proof of identity and one proof of address from the UIDAI list</b>, and expect 20–40 minutes on site once your token is called.
+  </div>
+
+  <h2>What each kind of centre can actually do</h2>
+  <p>This is the part that wastes trips. A centre that only does updates cannot enrol a child, and a bank branch that prints Aadhaar cannot change your address.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Centre type</th><th>New enrolment</th><th>Biometric update</th><th>Address / name update</th><th>Appointment</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Aadhaar Seva Kendra</b><br><span class="pill both">UIDAI-run</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Online, usually required</td></tr>
+        <tr><td><b>Permanent Enrolment Centre</b><br><span class="pill closed">Bank / post office</span></td><td>Some</td><td>Some</td><td>Yes</td><td>Walk-in, token based</td></tr>
+        <tr><td><b>Camp centre</b><br><span class="pill closed">Moves by date</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No — first come, first served</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Centres near you</h2>
+  <p>Sample rows below. Each one links to its own page with directions, the exact services it handles and the last verified date.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Centre</th><th>Area</th><th>Services</th><th>Hours</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="#">Aadhaar Seva Kendra, Andheri East</a></td><td>Mumbai Suburban · 400069</td><td>Enrolment · Update · Biometric</td><td>9:30–17:30, Mon–Sat</td><td><span class="pill open">Open now</span></td></tr>
+        <tr><td><a href="#">India Post Aadhaar Centre, Bandra</a></td><td>Mumbai Suburban · 400050</td><td>Update · Address</td><td>10:00–16:00, Mon–Fri</td><td><span class="pill closed">Closed</span></td></tr>
+        <tr><td><a href="#">Aadhaar Seva Kendra, Thane West</a></td><td>Thane · 400601</td><td>Enrolment · Update</td><td>9:30–17:30, Mon–Sat</td><td><span class="pill open">Open now</span></td></tr>
+        <tr><td><a href="#">Bank Aadhaar Centre, Vashi</a></td><td>Navi Mumbai · 400703</td><td>Update only</td><td>10:00–15:00, Mon–Fri</td><td><span class="pill closed">Closed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What to bring — the checklist that prevents a second trip</h2>
+  <p>UIDAI accepts a fixed list of documents and changes it from time to time, so check the current list on the official page before you travel. In practice, most rejected visits fail on one of these four:</p>
+  <ul>
+    <li><b>Photocopy without the original.</b> The centre needs the original to verify and keeps the copy.</li>
+    <li><b>A proof that does not carry your address.</b> A PAN card proves identity, not residence.</li>
+    <li><b>A child's enrolment without a parent's Aadhaar</b> and the relationship proof.</li>
+    <li><b>A name mismatch</b> between the document and the existing Aadhaar record — fix the document first.</li>
+  </ul>
+  <div class="note">
+    <strong>Fees are set by UIDAI and change.</strong>
+    We do not print a fee table that goes stale. The current schedule, with the date it was last checked, is on the <a href="#">Aadhaar fee clock</a> page.
+  </div>
+
+  <h2>Before you go: five checks in two minutes</h2>
+  <ol>
+    <li><b>Does this centre handle your task?</b> Use the table above — enrolment and update are different queues.</li>
+    <li><b>Is it open now?</b> Hours change without notice; the status column reflects the last verified time, not a live feed.</li>
+    <li><b>Do you need an appointment?</b> Seva Kendras usually do. Book on the UIDAI site and carry the confirmation.</li>
+    <li><b>Are your documents originals?</b> Plus one photocopy each.</li>
+    <li><b>Is your mobile number linked?</b> Updates send an OTP to the registered number.</li>
+  </ol>
+
+  <h2>Questions people ask</h2>
+
+  <details open>
+    <summary>How do I find an Aadhaar centre near me?</summary>
+    <p>Search by your pincode or area above. Each centre page lists its services, hours and the date we last verified it. UIDAI's own locator is the authoritative source and we link to it from every centre page.</p>
+  </details>
+
+  <details>
+    <summary>Can I update my address at any Aadhaar centre?</summary>
+    <p>No. Address updates need a centre that handles demographic updates, and you must carry an accepted proof of address in your own name. Bank and post-office centres often handle this; camp centres do, but only on the days they operate.</p>
+  </details>
+
+  <details>
+    <summary>How long does an Aadhaar update take?</summary>
+    <p>The visit itself is usually 20–40 minutes once your token is called, and the queue is the variable. The update is processed afterwards — UIDAI sends a confirmation to the registered mobile number. The centre cannot speed that up, so treat any promise of same-day completion with suspicion.</p>
+  </details>
+
+  <details>
+    <summary>What if my biometrics will not capture?</summary>
+    <p>Centres have procedures for worn fingerprints and iris capture failures, including operator-assisted retries. If your biometrics have failed repeatedly, ask for the exception process at a Seva Kendra rather than a bank counter — the staff there handle it more often.</p>
+  </details>
+
+  <details>
+    <summary>Is a child's Aadhaar mandatory for school admission?</summary>
+    <p>Schools vary and the rules differ by state and by board. Ask the school in writing what it needs rather than relying on a general answer — this page will not guess at a requirement that can change by district.</p>
+  </details>
+
+  <div class="cta">
+    <a class="btn primary" href="#">Find centres in your city</a>
+    <a class="btn" href="#">Aadhaar fee clock</a>
+  </div>
+
+  <footer>
+    <b>Last verified:</b> 30 November 2026. Centre data comes from the UIDAI centre list and operator pages; where a field is not published we say so rather than guess.<br>
+    This page is independent and is not affiliated with UIDAI. For anything binding — fees, documents, appointments — the <a href="https://uidai.gov.in/" target="_blank" rel="noopener">official UIDAI site</a> is the only authority.
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"How do I find an Aadhaar centre near me?","acceptedAnswer":{"@type":"Answer","text":"Search by pincode or area. Each centre page lists the services it handles, its hours and the date it was last verified. UIDAI's own locator is the authoritative source."}},
+        {"@type":"Question","name":"Can I update my address at any Aadhaar centre?","acceptedAnswer":{"@type":"Answer","text":"No. Address updates need a centre that handles demographic updates, and you must carry an accepted proof of address in your own name."}},
+        {"@type":"Question","name":"How long does an Aadhaar update take?","acceptedAnswer":{"@type":"Answer","text":"The visit is usually 20 to 40 minutes once your token is called. The update is then processed by UIDAI and confirmed to the registered mobile number."}},
+        {"@type":"Question","name":"What if my biometrics will not capture?","acceptedAnswer":{"@type":"Answer","text":"Centres have procedures for worn fingerprints and iris capture failures, including operator-assisted retries. A Seva Kendra handles exceptions more routinely than a bank counter."}}
+      ]
+    },
+    {
+      "@type": "GovernmentOffice",
+      "name": "Aadhaar Seva Kendra",
+      "description": "UIDAI-run Aadhaar enrolment and update centre",
+      "areaServed": "IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://aadhaarcenternearme.pages.dev/"},
+        {"@type":"ListItem","position":2,"name":"Cities","item":"https://aadhaarcenternearme.pages.dev/city/"},
+        {"@type":"ListItem","position":3,"name":"Aadhaar centre near me","item":"https://aadhaarcenternearme.pages.dev/aadhaar-centre-near-me/"}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
