@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AFCAT 01/2027 Submission Clock — will your form make the 11 December 23:30 deadline?</title>
+<meta name="description" content="A deadline clock for AFCAT 01/2027. Enter your pending steps and fee status, get a 0–100 submission-risk score and the exact IST time you must start the form. Plus a date-of-birth eligibility gate and an exam-day leave-by planner.">
+<style>
+:root{
+  --bg:#f6f2ea;
+  --bg-deep:#efe9dd;
+  --surface:#fffdf8;
+  --ink:#14202e;
+  --ink-2:#3a4757;
+  --dim:#6d7684;
+  --rule:#ddd4c4;
+  --rule-hard:#c3b8a4;
+  --navy:#1e3a5f;
+  --navy-soft:#e3e9f1;
+  --gold:#a97d16;
+  --gold-soft:#f6ecd4;
+  --red:#9c2f1c;
+  --red-soft:#f7e3de;
+  --green:#2c6444;
+  --green-soft:#e2efe6;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(20,32,46,.06),0 8px 24px -12px rgba(20,32,46,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111519;
+    --bg-deep:#0c0f12;
+    --surface:#181d23;
+    --ink:#eae4d8;
+    --ink-2:#c2bcb0;
+    --dim:#8d9299;
+    --rule:#2a3138;
+    --rule-hard:#3a434c;
+    --navy:#8fb0d4;
+    --navy-soft:#1b2733;
+    --gold:#d9b45a;
+    --gold-soft:#2b2416;
+    --red:#e08063;
+    --red-soft:#2e1d18;
+    --green:#7dbb95;
+    --green-soft:#17251c;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 var(--font-body);
+  background-image:
+    linear-gradient(180deg,rgba(30,58,95,.045),transparent 420px),
+    repeating-linear-gradient(90deg,rgba(20,32,46,.022) 0 1px,transparent 1px 96px);
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 80px}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* ---------- masthead ---------- */
+.masthead{padding:34px 0 0}
+.kicker{font:600 10.5px/1 var(--font-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+h1{font:400 clamp(2rem,5.2vw,3.05rem)/1.06 var(--font-display);letter-spacing:-.015em;margin:16px 0 0}
+h1 em{font-style:italic;color:var(--navy)}
+.standfirst{font-size:1.06rem;color:var(--ink-2);max-width:60ch;margin:14px 0 0}
+.stamp{display:flex;gap:0;flex-wrap:wrap;margin:26px 0 0;border:1px solid var(--rule-hard);border-radius:3px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.stamp > div{padding:12px 18px;border-right:1px solid var(--rule);flex:1 1 150px;min-width:0}
+.stamp > div:last-child{border-right:0}
+.stamp dt{font:600 9.5px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 4px}
+.stamp dd{margin:0;font:600 1rem/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ---------- countdown ---------- */
+.clock{margin:30px 0 0;background:var(--navy);color:#f4efe4;border-radius:4px;padding:26px 24px;position:relative;overflow:hidden}
+.clock::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 72px);pointer-events:none}
+.clock .lab{font:600 10px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;opacity:.78;margin:0 0 14px}
+.units{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-end}
+.unit{min-width:0}
+.unit b{display:block;font:400 clamp(2.1rem,6vw,3.2rem)/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.unit span{font:600 9.5px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.clock .foot{margin:18px 0 0;font-size:.86rem;opacity:.85;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.clock.closed{background:var(--red)}
+
+/* ---------- sections ---------- */
+section{margin:44px 0 0}
+h2{font:400 1.6rem/1.2 var(--font-display);letter-spacing:-.01em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .num{font:600 10px/1 var(--font-mono);letter-spacing:.16em;color:var(--gold);border:1px solid var(--gold);padding:4px 6px;border-radius:2px;transform:translateY(-4px)}
+h3{font:600 1.02rem/1.3 var(--font-body);margin:24px 0 8px}
+.lede{color:var(--ink-2);margin:0 0 18px;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px;box-shadow:var(--shadow)}
+
+/* ---------- form controls ---------- */
+label.field{display:block;margin:0 0 16px}
+label.field > span{display:block;font:600 10px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number],input[type=date],select{width:100%;font:15px/1.4 var(--font-mono);padding:10px 11px;border:1px solid var(--rule-hard);border-radius:3px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--navy);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.grid2 > *{min-width:0}
+.checks{display:grid;gap:9px;margin:0 0 6px;padding:0;list-style:none}
+.checks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:.95rem}
+.checks input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--navy)}
+.hint{font-size:.84rem;color:var(--dim);margin:6px 0 0}
+
+/* ---------- results ---------- */
+.result{margin:22px 0 0;border-top:1px solid var(--rule);padding-top:20px}
+.score-row{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.score{font:400 3.4rem/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score small{font:600 11px/1 var(--font-mono);letter-spacing:.14em;color:var(--dim);display:block;margin-top:6px}
+.band{font:700 11px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:2px;white-space:nowrap}
+.band.low{background:var(--green-soft);color:var(--green)}
+.band.watch{background:var(--gold-soft);color:var(--gold)}
+.band.act{background:var(--gold-soft);color:var(--red)}
+.band.crit{background:var(--red-soft);color:var(--red)}
+.bar{margin:16px 0 0;height:9px;border-radius:5px;background:var(--bg-deep);border:1px solid var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease,background .35s ease}
+.math{margin:18px 0 0;font:13px/1.85 var(--font-mono);background:var(--bg-deep);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;overflow-x:auto}
+.math b{color:var(--navy)}
+.verdict-line{margin:16px 0 0;font-size:1.02rem;padding:14px 16px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 3px 3px 0}
+.verdict-line strong{font-family:var(--font-mono);font-size:.95rem}
+.verdict-line.bad{border-left-color:var(--red);background:var(--red-soft)}
+
+/* ---------- eligibility ---------- */
+.entry-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.entry-list li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--surface);font-size:.95rem}
+.entry-list .tick{font-family:var(--font-mono);font-weight:700}
+.entry-list .yes .tick{color:var(--green)}
+.entry-list .no{opacity:.62}
+.entry-list .no .tick{color:var(--red)}
+.entry-list em{font:600 10px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-style:normal}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin:16px 0 0;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:var(--bg-deep);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(30,58,95,.028)}
+td code{font:12.5px/1.5 var(--font-mono);background:var(--navy-soft);padding:1px 5px;border-radius:2px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-mono)}
+
+/* ---------- cities ---------- */
+details{margin:16px 0 0;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+summary{cursor:pointer;padding:13px 16px;font:600 10.5px/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--navy)}
+summary::marker{color:var(--gold)}
+.citygrid{padding:4px 16px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px 14px;font:13px/1.7 var(--font-mono);color:var(--ink-2)}
+
+/* ---------- faq ---------- */
+.faq{margin:16px 0 0;border-top:1px solid var(--rule)}
+.faq details{border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;margin:0}
+.faq summary{padding:15px 2px;font:600 1rem/1.45 var(--font-body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.faq .ans{padding:0 2px 16px;color:var(--ink-2);font-size:.96rem;max-width:70ch}
+
+/* ---------- sources ---------- */
+.sources{font-size:.87rem;color:var(--ink-2)}
+.sources ol{padding-left:20px;margin:10px 0 0}
+.sources li{margin-bottom:8px}
+.sources .d{font-family:var(--font-mono);font-size:.8rem;color:var(--dim);white-space:nowrap}
+
+footer{margin:52px 0 0;padding-top:20px;border-top:1px solid var(--rule-hard);font-size:.85rem;color:var(--dim)}
+footer strong{color:var(--ink-2)}
+
+@media (max-width:640px){
+  .grid2{grid-template-columns:1fr}
+  .units{gap:18px}
+  .stamp > div{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--rule)}
+  .stamp > div:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker"><span class="dot"></span>Indian Air Force · AFCAT 01/2027 · staging build</p>
+  <h1>The submission clock for AFCAT 01/2027 — <em>and the hour you must start the form</em></h1>
+  <p class="standfirst">Applications close at <strong>23:30 IST on Friday, 11 December 2026</strong>. The notification says edits are not possible after payment and withdrawal is not allowed. So the only question that matters is whether your form is finished in time. This page computes that, then checks your age band and plans your exam morning.</p>
+
+  <dl class="stamp">
+    <div><dt>Applications open</dt><dd>12 Nov 2026, 11:00</dd></div>
+    <div><dt>Applications close</dt><dd>11 Dec 2026, 23:30</dd></div>
+    <div><dt>Exam</dt><dd>31 Jan 2027, 10:00</dd></div>
+    <div><dt>Admit card</dt><dd>27 Jan 2027, 11:00</dd></div>
+    <div><dt>Posts</dt><dd>284 tentative</dd></div>
+  </dl>
+
+  <div class="clock" id="clock">
+    <p class="lab">Time left to submit</p>
+    <div class="units">
+      <div class="unit"><b id="cd-days">—</b><span>Days</span></div>
+      <div class="unit"><b id="cd-hours">—</b><span>Hours</span></div>
+      <div class="unit"><b id="cd-mins">—</b><span>Minutes</span></div>
+    </div>
+    <p class="foot" id="cd-foot">Counting down to 11 December 2026, 23:30 IST.</p>
+  </div>
+</header>
+
+<!-- ============ TOOL 1 ============ -->
+<section>
+  <h2><span class="num">01</span>Submission-risk clock</h2>
+  <p class="lede">Three inputs, one 0–100 score, and the clock time you must begin filling the form. The score is a weighted sum — the arithmetic is printed under the result so you can check it.</p>
+
+  <div class="panel">
+    <div class="grid2">
+      <label class="field">
+        <span>How many of the 5 steps are still pending?</span>
+        <select id="pending">
+          <option value="5">5 — nothing started</option>
+          <option value="4">4</option>
+          <option value="3" selected>3</option>
+          <option value="2">2</option>
+          <option value="1">1</option>
+          <option value="0">0 — form complete, only submitting left</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Fee status (₹550 + 18% GST = ₹649)</span>
+        <select id="fee">
+          <option value="1">Not paid yet</option>
+          <option value="0.7" selected>Attempted, not confirmed</option>
+          <option value="0">Paid and confirmed</option>
+        </select>
+      </label>
+    </div>
+
+    <ul class="checks">
+      <li><input type="checkbox" id="s1"><label for="s1">Photograph and signature uploaded in the specified format</label></li>
+      <li><input type="checkbox" id="s2"><label for="s2">Class 10 date of birth entered exactly as on the certificate</label></li>
+      <li><input type="checkbox" id="s3"><label for="s3">Graduation / degree details and percentage entered</label></li>
+      <li><input type="checkbox" id="s4"><label for="s4">Five exam cities chosen in order of preference</label></li>
+      <li><input type="checkbox" id="s5"><label for="s5">Final preview read and submitted (not just saved)</label></li>
+    </ul>
+    <p class="hint">Tick a box when that step is done. The checklist is a guide to the five things the notification treats as submission steps — it does not change the score directly; the count above does.</p>
+
+    <div class="result">
+      <div class="score-row">
+        <div class="score" id="risk-score">—<small>Risk out of 100</small></div>
+        <div class="band low" id="risk-band">—</div>
+      </div>
+      <div class="bar"><i id="risk-bar"></i></div>
+      <div class="math" id="risk-math">Enter your details above.</div>
+      <p class="verdict-line" id="risk-verdict">—</p>
+    </div>
+  </div>
+
+  <h3>How the score is built</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Input</th><th>Weight</th><th>How it is measured</th></tr></thead>
+      <tbody>
+        <tr><td><strong>T</strong> — time left</td><td class="num">45</td><td>$$T = 1 - h/168$$ where $$h$$ is hours from now to 11 Dec 2026 23:30 IST, clamped to 0–1. Seven days out scores 0; at the deadline it scores 1.</td></tr>
+        <tr><td><strong>D</strong> — steps pending</td><td class="num">30</td><td>$$D = \text{pending}/5$$. Nothing started scores 1; everything done scores 0.</td></tr>
+        <tr><td><strong>P</strong> — fee status</td><td class="num">25</td><td>Not paid = 1.0 · attempted, not confirmed = 0.7 · paid and confirmed = 0.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Risk = 45·T + 30·D + 25·P, out of 100. Bands: 0–24 low, 25–49 watch, 50–74 act now, 75–100 critical. The start-by time is the deadline minus (10 minutes per pending step + 20 minutes for payment + 30 minutes buffer).</p>
+</section>
+
+<!-- ============ TOOL 2 ============ -->
+<section>
+  <h2><span class="num">02</span>Age-band gate</h2>
+  <p class="lede">The IAF counts age on 1 January 2028 for this cycle and publishes the exact date-of-birth windows. Enter your date of birth as printed on your Class 10 certificate.</p>
+
+  <div class="panel">
+    <div class="grid2">
+      <label class="field">
+        <span>Date of birth (Class 10 certificate)</span>
+        <input type="date" id="dob" min="1995-01-01" max="2012-12-31">
+      </label>
+      <label class="field">
+        <span>Do you hold a valid DGCA Commercial Pilot Licence?</span>
+        <select id="cpl">
+          <option value="no" selected>No</option>
+          <option value="yes">Yes</option>
+        </select>
+      </label>
+    </div>
+    <ul class="entry-list" id="entries">
+      <li class="no"><span class="tick">·</span><span>Flying branch — AFCAT and NCC Special Entry</span><em>born 2 Jan 2004 – 1 Jan 2008</em></li>
+      <li class="no"><span class="tick">·</span><span>Flying branch — DGCA CPL holders</span><em>born 2 Jan 2002 – 1 Jan 2008</em></li>
+      <li class="no"><span class="tick">·</span><span>Ground Duty (Technical and Non-Technical)</span><em>born 2 Jan 2002 – 1 Jan 2008</em></li>
+    </ul>
+    <p class="verdict-line" id="elig-verdict">Enter your date of birth to check the three windows.</p>
+    <p class="hint">Age band only. Educational qualification, marital status, height, vision and medical standards are separate conditions in the notification and are not modelled here.</p>
+  </div>
+</section>
+
+<!-- ============ TOOL 3 ============ -->
+<section>
+  <h2><span class="num">03</span>Exam-morning leave-by planner</h2>
+  <p class="lede">The paper is 10:00–12:00 on Sunday 31 January 2027. Reporting time is 08:00 and last entry is 09:00 — verification begins at 09:00 and nobody is admitted after it. Put in your travel time and get the clock time to leave.</p>
+
+  <div class="panel">
+    <div class="grid2">
+      <label class="field">
+        <span>Door-to-centre travel time (minutes)</span>
+        <input type="number" id="travel" value="75" min="0" max="600" step="5">
+      </label>
+      <label class="field">
+        <span>Buffer for queues, ID check and finding the hall</span>
+        <select id="buffer">
+          <option value="15">15 minutes — centre in your own city</option>
+          <option value="30" selected>30 minutes — normal</option>
+          <option value="60">60 minutes — first visit, big centre</option>
+          <option value="120">120 minutes — travelled from another city</option>
+        </select>
+      </label>
+    </div>
+    <div class="result">
+      <div class="score-row">
+        <div class="score" id="leave-at" style="font-size:2.5rem">—<small>Leave at (IST)</small></div>
+        <div class="band low" id="leave-band">—</div>
+      </div>
+      <div class="math" id="leave-math">Enter your travel time.</div>
+      <p class="verdict-line" id="leave-verdict">—</p>
+    </div>
+    <p class="hint">Leave-by = 08:00 IST − travel time − buffer. The planner also flags the hard stop: any departure that puts you at the gate after 09:00 is too late, whatever the reporting time says.</p>
+  </div>
+</section>
+
+<!-- ============ REFERENCE ============ -->
+<section>
+  <h2><span class="num">04</span>The dated reference</h2>
+  <p class="lede">Every date below is from the AFCAT 01/2027 notification as reported on the dates shown. Nothing here is inferred.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Event</th><th>Date and time (IST)</th><th>Source, dated</th></tr></thead>
+      <tbody>
+        <tr><td>Notification in Employment News</td><td>2 Nov 2026</td><td>NCA Academy, 27 Nov 2026</td></tr>
+        <tr><td>Applications open</td><td>12 Nov 2026, 11:00</td><td>Jagran Josh, 12 Nov 2026</td></tr>
+        <tr><td>Applications close</td><td>11 Dec 2026, 23:30</td><td>SSBCrack Exams, 17 Nov 2026</td></tr>
+        <tr><td>Admit card released</td><td>27 Jan 2027, 11:00</td><td>SSBCrack Exams, 17 Nov 2026</td></tr>
+        <tr><td>Online exam</td><td>31 Jan 2027, 10:00–12:00</td><td>APDSC, 12 Nov 2026</td></tr>
+        <tr><td>Reporting time / last entry</td><td>08:00 / 09:00</td><td>APDSC, 12 Nov 2026</td></tr>
+        <tr><td>Answer key and objection window</td><td>3 Feb 2027 10:00 – 5 Feb 2027 10:00</td><td>CollegeChalo, 12 Nov 2026</td></tr>
+        <tr><td>Course begins (Air Force Academy, Dundigal)</td><td>January 2028</td><td>Jagran Josh, 12 Nov 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The fee, in arithmetic</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Line</th><th class="num">Amount</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>AFCAT entry fee</td><td class="num">₹550.00</td><td>Non-refundable, paid online</td></tr>
+        <tr><td>GST at 18%</td><td class="num">₹99.00</td><td>$$550 \times 0.18 = 99.00$$</td></tr>
+        <tr><td><strong>Total payable</strong></td><td class="num"><strong>₹649.00</strong></td><td>$$550 \times 1.18 = 649.00$$</td></tr>
+        <tr><td>NCC Special Entry and GATE Score Entry</td><td class="num">₹0</td><td>Fee not applicable</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Fee figures: SSBCrack Exams, 17 November 2026; CollegeChalo, 12 November 2026. The 18% GST line is arithmetic on those two sourced figures, not a separately published number.</p>
+
+  <h3>Exam pattern</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Paper</th><th class="num">Questions</th><th class="num">Marks</th><th class="num">Duration</th><th>Marking</th></tr></thead>
+      <tbody>
+        <tr><td>AFCAT — General Awareness, Verbal Ability, Numerical Ability, Reasoning and Military Aptitude</td><td class="num">100</td><td class="num">300</td><td class="num">2 hours</td><td>−1 for a wrong answer, 0 for unattempted</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Pattern: FormSarthi, 20 November 2026; negative marking: SSBPsych, 12 November 2026.</p>
+
+  <details>
+    <summary>The 2026 cycle ran at 104 centres — last year's city list, for planning only</summary>
+    <p class="hint" style="padding:0 16px">This is the AFCAT 01/2026 list (Jagran Josh, 13 January 2026), not the 2027 list. The 2027 city intimation is issued separately and the allotted centre appears only on the admit card. Candidates pick five cities in order of preference at the application stage, and the IAF can allot a different city if the chosen ones are full.</p>
+    <div class="citygrid" id="citygrid"></div>
+  </details>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <h2><span class="num">05</span>Questions the form raises</h2>
+  <div class="faq">
+    <details open><summary>What is the exact last date and time to apply for AFCAT 01/2027?</summary>
+      <div class="ans">11 December 2026 at 23:30 IST. The notification gives the window as 12 Nov 2026 (11:00) to 11 Dec 2026 (23:30). The word the notification uses is <em>submitted</em>: a form that is saved but unpaid, or stuck at the payment gateway when the clock passes 23:30, is not a submitted application. (SSBCrack Exams, 17 Nov 2026.)</div>
+    </details>
+    <details><summary>Can I edit my application after paying the fee?</summary>
+      <div class="ans">No. The notification states that edits after payment are not possible and withdrawal after submission is not allowed. That is why the risk score above weights a failed payment attempt at 0.7 — you cannot recover the form afterwards. (SSBCrack Exams, 17 Nov 2026.)</div>
+    </details>
+    <details><summary>How many exam cities can I choose, and can I change the centre later?</summary>
+      <div class="ans">Five, in order of preference. Once a centre is allotted, requests to change the centre, date or slot are not accepted. If your chosen cities are full the IAF can allot the nearest available city, so pick five you would actually travel to. (Jagran Josh, 13 Jan 2026.)</div>
+    </details>
+    <details><summary>I will turn 25 next year — am I eligible?</summary>
+      <div class="ans">Age is counted on 1 January 2028, not on the day you apply. Ground Duty and CPL-holder Flying entries accept candidates born between 2 January 2002 and 1 January 2008; plain Flying entry accepts 2 January 2004 to 1 January 2008. Use the age-band gate above with your Class 10 date of birth — that is the only date the IAF accepts. (SSBPsych, 12 Nov 2026.)</div>
+    </details>
+    <details><summary>What happens after the written exam?</summary>
+      <div class="ans">Shortlisted candidates go to the Air Force Selection Board (AFSB) for a two-stage assessment, then a medical examination. The notification does not give a result date; it will be announced on the official portal. This page does not predict cut-offs. (Jagran Josh, 12 Nov 2026.)</div>
+    </details>
+    <details><summary>Is the exam online, and in which language?</summary>
+      <div class="ans">Online, computer-based, 100 questions for 300 marks in two hours, and in English only. Reporting is 08:00 with last entry at 09:00 on 31 January 2027. (FormSarthi, 20 Nov 2026; APDSC, 12 Nov 2026.)</div>
+    </details>
+    <details><summary>Where do I apply?</summary>
+      <div class="ans">Only on the official portal, afcat.edcil.co.in. This page is an independent planner and is not affiliated with the Indian Air Force; it takes no applications and no fee.</div>
+    </details>
+  </div>
+</section>
+
+<section class="sources">
+  <h2><span class="num">06</span>Sources</h2>
+  <ol>
+    <li>Jagran Josh, “AFCAT 01/2027 Notification OUT: Apply Online Begins for 284 Vacancies” — <span class="d">12 Nov 2026</span></li>
+    <li>The Times of India, “AFCAT 01/2027 registration: IAF opens application window today” — <span class="d">12 Nov 2026</span></li>
+    <li>SSBCrack Exams, “AFCAT 1 Last Date to Apply 2027: Deadline, Fees and Final Submission Checklist” — <span class="d">17 Nov 2026</span></li>
+    <li>CollegeChalo, “AFCAT 01/2027 Registration Opens: Apply by 11 Dec, Exam 31 Jan” — <span class="d">12 Nov 2026</span></li>
+    <li>APDSC, “AFCAT 01/2027 Notification Out” — <span class="d">12 Nov 2026</span></li>
+    <li>SSBPsych, “AFCAT 1 2027 Notification Out: Vacancies, Eligibility, Dates” — <span class="d">12 Nov 2026</span></li>
+    <li>NCA Academy, “AFCAT 1 2027 Notification: Exam 31 Jan, Apply by 11 Dec” — <span class="d">27 Nov 2026</span></li>
+    <li>FormSarthi, “AFCAT 1 2027 Notification – 284 Vacancies” — <span class="d">20 Nov 2026</span></li>
+    <li>Jagran Josh, “AFCAT Exam Centres 2026: Full List of Test Cities in India” — <span class="d">13 Jan 2026</span></li>
+  </ol>
+  <p class="hint" style="margin-top:14px">Staging build. Before promotion, every date must be re-checked against the notification PDF on afcat.edcil.co.in. No search-volume figure is printed on this page, because none was pulled from a named source.</p>
+</section>
+
+<footer>
+  <p><strong>AFCAT 01/2027 Submission Clock</strong> — an independent planning tool. Not affiliated with the Indian Air Force, the Ministry of Defence or the AFCAT portal. Dates and rules are as reported in the sources above; the notification on afcat.edcil.co.in is the only authoritative version. Never apply through any site that charges a fee.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DEADLINE = new Date("2026-12-11T23:30:00+05:30");
+  var REPORT   = new Date("2027-01-31T08:00:00+05:30");
+  var LASTENTRY= new Date("2027-01-31T09:00:00+05:30");
+  var WEEK_MS  = 7*24*3600*1000;
+
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+  function istTime(d){
+    // fixed IST offset +05:30
+    var t = new Date(d.getTime() + 5.5*3600*1000);
+    return pad(t.getUTCHours())+":"+pad(t.getUTCMinutes());
+  }
+  function istDateTime(d){
+    var t = new Date(d.getTime() + 5.5*3600*1000);
+    var mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getUTCMonth()];
+    return t.getUTCDate()+" "+mon+" "+t.getUTCFullYear()+", "+pad(t.getUTCHours())+":"+pad(t.getUTCMinutes())+" IST";
+  }
+
+  /* ---------- countdown ---------- */
+  function tick(){
+    var now = new Date();
+    var diff = DEADLINE - now;
+    var box = document.getElementById("clock");
+    if(diff <= 0){
+      document.getElementById("cd-days").textContent = "0";
+      document.getElementById("cd-hours").textContent = "00";
+      document.getElementById("cd-mins").textContent = "00";
+      document.getElementById("cd-foot").textContent = "The window closed at 11 December 2026, 23:30 IST. No extension was announced in the notification.";
+      box.classList.add("closed");
+      return;
+    }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor((diff%86400000)/3600000);
+    var m = Math.floor((diff%3600000)/60000);
+    document.getElementById("cd-days").textContent = d;
+    document.getElementById("cd-hours").textContent = pad(h);
+    document.getElementById("cd-mins").textContent = pad(m);
+    document.getElementById("cd-foot").textContent = "Counting down to 11 December 2026, 23:30 IST. Fee ₹649. Edits after payment are not possible.";
+  }
+
+  /* ---------- tool 1: risk ---------- */
+  var STEPS = 5, W_T = 45, W_D = 30, W_P = 25;
+
+  function clamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }
+
+  function computeRisk(){
+    var now = new Date();
+    var hoursLeft = (DEADLINE - now) / 3600000;
+    if(hoursLeft < 0) hoursLeft = 0;
+
+    var pending = parseInt(document.getElementById("pending").value, 10);
+    var pRaw = parseFloat(document.getElementById("fee").value);
+
+    var T = clamp01(1 - hoursLeft/168);
+    var D = pending / STEPS;
+
+    var tPts = W_T * T;
+    var dPts = W_D * D;
+    var pPts = W_P * pRaw;
+    var risk = tPts + dPts + pPts;
+
+    var band, cls;
+    if(risk < 25){ band = "Low risk"; cls = "low"; }
+    else if(risk < 50){ band = "Watch"; cls = "watch"; }
+    else if(risk < 75){ band = "Act now"; cls = "act"; }
+    else { band = "Critical"; cls = "crit"; }
+
+    document.getElementById("risk-score").innerHTML = Math.round(risk) + "<small>Risk out of 100</small>";
+    var b = document.getElementById("risk-band");
+    b.textContent = band; b.className = "band " + cls;
+
+    var bar = document.getElementById("risk-bar");
+    bar.style.width = Math.round(risk) + "%";
+    bar.style.background = risk < 25 ? "var(--green)" : (risk < 50 ? "var(--gold)" : "var(--red)");
+
+    document.getElementById("risk-math").innerHTML =
+      "h = " + hoursLeft.toFixed(2) + " h left &nbsp;→&nbsp; T = 1 − " + hoursLeft.toFixed(2) + "/168 = <b>" + T.toFixed(4) + "</b><br>" +
+      "D = " + pending + "/5 = <b>" + D.toFixed(2) + "</b> &nbsp;·&nbsp; P = <b>" + pRaw.toFixed(2) + "</b><br>" +
+      "risk = 45×" + T.toFixed(4) + " + 30×" + D.toFixed(2) + " + 25×" + pRaw.toFixed(2) +
+      " = " + tPts.toFixed(2) + " + " + dPts.toFixed(2) + " + " + pPts.toFixed(2) +
+      " = <b>" + risk.toFixed(2) + "</b> → " + Math.round(risk) + "/100";
+
+    var needMin = pending*10 + 20 + 30;
+    var startBy = new Date(DEADLINE.getTime() - needMin*60000);
+    var v = document.getElementById("risk-verdict");
+    var closed = (DEADLINE - now) <= 0;
+
+    if(closed){
+      v.className = "verdict-line bad";
+      v.innerHTML = "<strong>Window closed.</strong> 11 Dec 2026, 23:30 IST has passed. The notification announced no extension.";
+    } else if(startBy - now <= 0){
+      v.className = "verdict-line bad";
+      v.innerHTML = "<strong>Start by " + istDateTime(startBy) + " — that time has passed.</strong> " +
+        "With " + pending + " step" + (pending===1?"":"s") + " pending you need about " + needMin +
+        " minutes. Submit now and skip anything optional.";
+    } else {
+      v.className = "verdict-line";
+      v.innerHTML = "<strong>Start the form by " + istDateTime(startBy) + ".</strong> " +
+        pending + " step" + (pending===1?"":"s") + " pending × 10 min + 20 min payment + 30 min buffer = " +
+        needMin + " minutes before the 23:30 close.";
+    }
+  }
+
+  /* ---------- tool 2: eligibility ---------- */
+  function computeElig(){
+    var raw = document.getElementById("dob").value;
+    var out = document.getElementById("elig-verdict");
+    var rows = document.querySelectorAll("#entries li");
+    var cpl = document.getElementById("cpl").value === "yes";
+
+    if(!raw){
+      out.className = "verdict-line";
+      out.textContent = "Enter your date of birth to check the three windows.";
+      for(var k=0;k<rows.length;k++){ rows[k].className = "no"; rows[k].querySelector(".tick").textContent = "·"; }
+      return;
+    }
+
+    var dob = new Date(raw + "T00:00:00+05:30");
+    var w1s = new Date("2004-01-02T00:00:00+05:30"), w1e = new Date("2008-01-01T23:59:59+05:30");
+    var w2s = new Date("2002-01-02T00:00:00+05:30"), w2e = new Date("2008-01-01T23:59:59+05:30");
+
+    var fly = dob >= w1s && dob <= w1e;
+    var flyCpl = dob >= w2s && dob <= w2e;
+    var gd = dob >= w2s && dob <= w2e;
+
+    var res = [fly, flyCpl, gd];
+    var names = ["Flying branch (AFCAT and NCC Special Entry)", "Flying branch (DGCA CPL holders)", "Ground Duty (Technical and Non-Technical)"];
+    var hit = [];
+    for(var i=0;i<rows.length;i++){
+      var ok = res[i];
+      if(i===1 && !cpl) ok = false;
+      rows[i].className = ok ? "yes" : "no";
+      rows[i].querySelector(".tick").textContent = ok ? "✓" : "✕";
+      if(ok) hit.push(names[i]);
+    }
+
+    // age on 1 Jan 2028, for the plain-language line
+    var ref = new Date("2028-01-01T00:00:00+05:30");
+    var yrs = (ref - dob) / (365.25*86400000);
+    var ageTxt = yrs.toFixed(1);
+
+    if(hit.length === 0){
+      out.className = "verdict-line bad";
+      out.innerHTML = "<strong>Outside all three windows.</strong> Age on 1 January 2028 is about " + ageTxt +
+        " years. Every AFCAT 01/2027 window closes on 1 January 2008 for date of birth, so a later date of birth fails the age condition. Check the notification before giving up — a lower age is not the only reason a form is rejected, and this gate tests age only.";
+    } else {
+      out.className = "verdict-line";
+      out.innerHTML = "<strong>Inside " + hit.length + " window" + (hit.length===1?"":"s") + ".</strong> Age on 1 January 2028 is about " +
+        ageTxt + " years. Eligible by age for: " + hit.join("; ") + ". Qualification and medical standards are separate checks.";
+      if(!cpl){
+        out.innerHTML += " The CPL window is shown as closed because you said you do not hold a DGCA CPL.";
+      }
+    }
+  }
+
+  /* ---------- tool 3: leave-by ---------- */
+  function computeLeave(){
+    var travel = parseInt(document.getElementById("travel").value, 10);
+    if(isNaN(travel) || travel < 0) travel = 0;
+    var buffer = parseInt(document.getElementById("buffer").value, 10);
+
+    var leaveAt = new Date(REPORT.getTime() - (travel + buffer)*60000);
+    var arriveAt = new Date(leaveAt.getTime() + travel*60000);
+
+    document.getElementById("leave-at").innerHTML = istTime(leaveAt) + "<small>Leave at (IST)</small>";
+    document.getElementById("leave-math").innerHTML =
+      "leave-by = 08:00 − " + travel + " min travel − " + buffer + " min buffer<br>" +
+      "= " + istTime(leaveAt) + " IST &nbsp;·&nbsp; you reach the gate at " + istTime(arriveAt) + " IST";
+
+    var band = document.getElementById("leave-band");
+    var v = document.getElementById("leave-verdict");
+
+    if(arriveAt > LASTENTRY){
+      band.textContent = "Too late"; band.className = "band crit";
+      v.className = "verdict-line bad";
+      v.innerHTML = "<strong>This plan misses the gate.</strong> Arrival is " + istTime(arriveAt) +
+        ", after the 09:00 last-entry cut-off. You need to leave by " +
+        istTime(new Date(LASTENTRY.getTime() - travel*60000)) + " IST at the latest — and that leaves no buffer at all.";
+    } else if(arriveAt.getTime() > REPORT.getTime() + 30*60000){
+      band.textContent = "Tight"; band.className = "band act";
+      v.className = "verdict-line";
+      v.innerHTML = "<strong>Workable, but tight.</strong> You reach the gate at " + istTime(arriveAt) +
+        " with under 30 minutes to spare before the 09:00 cut-off. Travel from another city on the morning of the exam is the usual way this plan fails.";
+    } else {
+      band.textContent = "Comfortable"; band.className = "band low";
+      v.className = "verdict-line";
+      v.innerHTML = "<strong>Comfortable.</strong> Leave at " + istTime(leaveAt) + " IST and you are at the gate by " +
+        istTime(arriveAt) + ", ahead of the 08:00 reporting time.";
+    }
+  }
+
+  /* ---------- city grid ---------- */
+  var CITIES = ["Agartala","Aizawl","Ajmer","Alwar","Ambala","Aurangabad","Ahmedabad","Allahabad (Prayagraj)","Bareilly","Behrampur (Odisha)","Bathinda","Belagavi","Bengaluru","Bhagalpur","Bhilai","Bhopal","Bhubaneswar","Bhuj","Bikaner","Chandigarh","Chandrapur","Chennai","Chhapra","Coimbatore","Warangal","Delhi & NCR","Dhanbad","Diu","Dibrugarh","Durgapur","Faridabad","Ganganagar","Gaya","Ghaziabad","Gorakhpur","Guntur","Gurugram","Guwahati","Gwalior","Haldwani","Hisar","Hyderabad","Imphal","Indore","Itanagar","Jabalpur","Jaipur","Jalandhar","Jalpaiguri","Jammu","Jamshedpur","Jhansi","Jodhpur","Jorhat","Kannur","Kanpur","Kakinada","Kochi","Kohima","Kolhapur","Kolkata","Kota","Kurukshetra","Leh","Lucknow","Ludhiana","Mangalore","Meerut","Mumbai","Muzaffarpur","Mysore","Nagpur","Nashik","Nizamabad","Noida","Panaji","Patiala","Patna","Port Blair","Puducherry","Pune","Rajkot","Ranchi","Roorkee","Rourkela","Sambalpur","Shillong","Shimla","Silchar","Srinagar","Solapur","Sonipat","Thane","Thrissur","Thiruvananthapuram","Tirunelveli","Tirupati","Udaipur","Vadodara","Varanasi","Vellore","Vijayawada","Visakhapatnam"];
+  (function(){
+    var g = document.getElementById("citygrid");
+    if(!g) return;
+    var html = "";
+    for(var i=0;i<CITIES.length;i++){ html += "<span>" + CITIES[i] + "</span>"; }
+    g.innerHTML = html;
+  })();
+
+  /* ---------- wire up ---------- */
+  var ids = ["pending","fee","dob","cpl","travel","buffer"];
+  for(var n=0;n<ids.length;n++){
+    var el = document.getElementById(ids[n]);
+    if(!el) continue;
+    el.addEventListener("input", all);
+    el.addEventListener("change", all);
+  }
+  function all(){ computeRisk(); computeElig(); computeLeave(); }
+
+  tick(); setInterval(tick, 30000);
+  all();
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>AFCAT 01/2027 Submission Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">AFCAT 01/2027 &mdash; applications shut 11 December, exam 31 January: the centre-city board before the window closes (examcentrenearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/afcat-2027-submission-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-03 &middot; hard stop 2026-12-11</dd></div>
+        <div><dt>Computes</dt><dd>risk = 45&middot;T + 30&middot;D + 25&middot;P, where T = 1 &minus; hours_left/168 clamped to 0&ndash;1, D = pending steps / 5, P = fee status (unpaid 1.0, attempted 0.7, paid 0). Then start-by = 23:30 IST &minus; (pending&times;10 + 20 + 30) min. Plus a DOB age-band gate and a leave-by planner against the 09:00 gate close</dd></div>
+        <div><dt>Sample</dt><dd>11 Dec 2026 21:00 IST, 3 of 5 steps pending, fee attempted = 45&times;0.9851 (44.33) + 30&times;0.6 (18.00) + 25&times;0.7 (17.50) = 79.83 &rarr; 80/100 critical; start by 22:10 IST</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/afcat-2027-submission-clock/">Open build</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/spec.md">Spec</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/draft.md">Draft</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Wedding Tailoring Deadline Calculator</h2><span class="pill">staging</span></div>
       <p class="concept">The 7 December dates are the last ones — wedding tailoring deadline calculator (tailorshopnearme)</p>
       <dl>
