@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Winter EV Range — what a cold morning actually leaves of your range</title>
+<meta name="description" content="Enter this morning's temperature, your EV's claimed range and your one-way trip. Get the real winter range in kilometres, the kilometres the cold took, and how many trips a full charge still covers.">
+<style>
+:root{
+  --bg:#0b1216; --surface:#111d24; --surface-2:#16262f; --ink:#e8f0f4; --dim:#8ba3b0;
+  --rule:rgba(150,190,210,.16); --accent:#3fb8a6; --accent-2:#f0b429; --bad:#e2684f;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Space Grotesk","Segoe UI",Candara,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f2f5f7;--surface:#fff;--surface-2:#eaf0f3;--ink:#0d2029;--dim:#546a77;
+        --rule:rgba(13,32,41,.14);--accent:#0b7a6a;--accent-2:#8f6209;--bad:#b23b00;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:34px 20px 80px}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:26px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px}
+label{display:block;font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:2px 0 6px}
+input[type=number]{width:100%;background:var(--surface-2);border:1px solid var(--rule);color:var(--ink);
+  border-radius:9px;padding:11px 12px;font:600 17px/1 var(--mono)}
+.val{font:700 26px/1 var(--mono);color:var(--accent)}
+.hint{font-size:13px;color:var(--dim);margin:6px 0 0}
+.out{margin-top:22px;background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.out-head{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.out-head span{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.big{font:800 clamp(34px,7vw,54px)/1 var(--mono);color:var(--accent);letter-spacing:-.03em}
+.big small{font:600 15px/1 var(--sans);color:var(--dim);letter-spacing:0}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:600px){.rows{grid-template-columns:1fr}}
+.row{padding:14px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row:nth-child(odd){border-right:1px solid var(--rule)}
+@media(max-width:600px){.row:nth-child(odd){border-right:0}}
+.row b{font:700 20px/1 var(--mono)}
+.row em{font-style:normal;color:var(--dim);font-size:14px}
+.row.loss b{color:var(--bad)}
+.verdict{padding:16px 20px;background:var(--surface-2);font-size:15px}
+.verdict strong{color:var(--accent-2)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.n{font-family:var(--mono);text-align:right}
+h2{font-size:17px;margin:34px 0 10px;letter-spacing:-.01em}
+.note{font-size:13.5px;color:var(--dim)}
+.src{font-size:12.5px;color:var(--dim);border-top:1px solid var(--rule);margin-top:30px;padding-top:14px}
+.src li{margin:5px 0}
+code{font-family:var(--mono);font-size:13px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">EVchargersnearme · winter range check</p>
+  <h1>A 300&nbsp;km EV is not a 300&nbsp;km EV in January</h1>
+  <p class="sub">Cold batteries give up energy less efficiently, and part of every charge goes into warming the cabin instead of turning the wheels. Set this morning's temperature and your car's claimed range to see what is actually left.</p>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <label for="temp">This morning's temperature</label>
+    <div class="val" id="tempVal">9&nbsp;°C</div>
+    <input type="range" id="temp" min="-10" max="45" step="1" value="9" aria-describedby="tempHint">
+    <p class="hint" id="tempHint">Drag it. Below 15&nbsp;°C the battery is outside its happy window.</p>
+  </div>
+  <div class="card">
+    <label for="claimed">Your car's claimed range (km)</label>
+    <input type="number" id="claimed" value="300" min="40" max="900" step="5" inputmode="numeric">
+    <p class="hint">Use the brochure or MIDC figure, not last week's best day.</p>
+  </div>
+  <div class="card">
+    <label for="trip">Your one-way trip (km)</label>
+    <input type="number" id="trip" value="40" min="1" max="600" step="1" inputmode="numeric">
+    <p class="hint">Office, school run, or the next hill station.</p>
+  </div>
+  <div class="card">
+    <label>What the cold costs you</label>
+    <div class="val" id="retained">89.8%</div>
+    <p class="hint">of the claimed range survives at this temperature.</p>
+  </div>
+</div>
+
+<div class="out">
+  <div class="out-head">
+    <span>Real range this morning</span>
+    <div class="big"><span id="winter">269</span> <small>km</small></div>
+  </div>
+  <div class="rows">
+    <div class="row loss"><em>Kilometres the cold took</em><b id="lost">−31 km</b></div>
+    <div class="row"><em>Share of range lost</em><b id="pct">10.2%</b></div>
+    <div class="row"><em>One-way trips per full charge</em><b id="trips">6</b></div>
+    <div class="row"><em>Same trips in mild weather</em><b id="summerTrips">7</b></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<h2>The model, and where its numbers come from</h2>
+<p class="note">Range retained is a piecewise-linear interpolation of the published Gravton temperature model (14 November 2026). That model is explicitly labelled illustrative engineering work, not measured test data — so treat this page as a planning tool, not a guarantee. It uses seven published points:</p>
+<table>
+  <thead><tr><th>Ambient</th><th class="n">Range retained</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>−10&nbsp;°C</td><td class="n">65%</td><td>A third of the pack is gone</td></tr>
+    <tr><td>0&nbsp;°C</td><td class="n">79%</td><td>Below-zero mornings</td></tr>
+    <tr><td>5&nbsp;°C</td><td class="n">85%</td><td>A north Indian cold wave</td></tr>
+    <tr><td>10&nbsp;°C</td><td class="n">91%</td><td>A normal Delhi December morning</td></tr>
+    <tr><td>25&nbsp;°C</td><td class="n">100%</td><td>The reference point</td></tr>
+    <tr><td>40&nbsp;°C</td><td class="n">94%</td><td>Peak summer, cooling load</td></tr>
+    <tr><td>45&nbsp;°C</td><td class="n">90%</td><td>Heatwave, thermal derating</td></tr>
+  </tbody>
+</table>
+
+<h2>City reference figures, as published</h2>
+<p class="note">These are the five city figures Gravton published on 14 November 2026 for a winter morning. They are indicative, not test data. If your city is not here, use the slider above.</p>
+<table>
+  <thead><tr><th>City</th><th class="n">Range retained</th><th>Out of 300&nbsp;km</th></tr></thead>
+  <tbody>
+    <tr><td>Delhi</td><td class="n">89%</td><td class="n">267 km</td></tr>
+    <tr><td>Hyderabad</td><td class="n">96%</td><td class="n">288 km</td></tr>
+    <tr><td>Chennai</td><td class="n">100%</td><td class="n">300 km</td></tr>
+    <tr><td>Srinagar</td><td class="n">76%</td><td class="n">228 km</td></tr>
+    <tr><td>Leh</td><td class="n">59%</td><td class="n">177 km</td></tr>
+  </tbody>
+</table>
+
+<h2>Why the plains are not the hills</h2>
+<p class="note">Independent reporting puts the plain-city loss at 10–20% on an 8–15&nbsp;°C morning and 20–30% in a cold wave (EVCheck, 19 November 2026). The Himalayan belt is a different problem: 15–30% on a hill route for a car without a heat pump, rising to 35–40% on short stop-start trips near freezing (EV Auto India, updated 1 November 2026). A heat pump is worth roughly 8 percentage points of range at freezing point in Recurrent's 59,000-vehicle study (25 November 2026).</p>
+
+<div class="src">
+  <strong>Sources</strong>
+  <ul>
+    <li>Gravton, “Effect of Temperature on Electric Vehicles in India”, 14 November 2026 — the seven-point range curve and the five city figures. Author labels the curve an illustrative model, not test data.</li>
+    <li>EVCheck.in, “Electric Scooter Range in Winter”, 19 November 2026 — 10–20% loss in Delhi, Lucknow and Jaipur at 8–15&nbsp;°C; 20–30% in a cold wave.</li>
+    <li>EV Auto India, “Does Electric Car Range Drop in Winter in India?”, updated 1 November 2026 — 15–30% on hill routes, 35–40% on short cold trips.</li>
+    <li>Recurrent, “Best EV for Winter &amp; Cold Weather Range”, 25 November 2026 — 59,000 vehicles; 78% average range at 32&nbsp;°F; heat pump worth up to 8%.</li>
+  </ul>
+  <p class="note" style="margin-top:12px">Nothing on this page is a promise about a specific model. Battery chemistry, heater use, load, tyre pressure and speed all move the answer more than one temperature reading does.</p>
+</div>
+
+</div>
+<script>
+(function(){
+  // Published model points: [temperature C, range retained %]
+  var PTS = [[-10,65],[0,79],[5,85],[10,91],[25,100],[40,94],[45,90]];
+
+  function retained(t){
+    if (t <= PTS[0][0]) return PTS[0][1];
+    var last = PTS[PTS.length-1];
+    if (t >= last[0]) return last[1];
+    for (var i=0;i<PTS.length-1;i++){
+      var a = PTS[i], b = PTS[i+1];
+      if (t >= a[0] && t <= b[0]){
+        return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]);
+      }
+    }
+    return 100;
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var temp = $('temp'), claimed = $('claimed'), trip = $('trip');
+
+  function fmt(n, d){ return n.toLocaleString('en-IN', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+
+  function render(){
+    var t = parseFloat(temp.value);
+    var c = Math.max(40, Math.min(900, parseFloat(claimed.value) || 300));
+    var oneWay = Math.max(1, Math.min(600, parseFloat(trip.value) || 40));
+    var r = retained(t);
+    var winter = c * r / 100;
+    var lost = c - winter;
+    var pct = 100 - r;
+    var trips = Math.floor(winter / oneWay);
+    var summerTrips = Math.floor(c / oneWay);
+
+    $('tempVal').innerHTML = t + '&nbsp;°C';
+    $('retained').textContent = fmt(r,1) + '%';
+    $('winter').textContent = fmt(winter,0);
+    $('lost').textContent = '−' + fmt(lost,0) + ' km';
+    $('pct').textContent = fmt(pct,1) + '%';
+    $('trips').textContent = trips;
+    $('summerTrips').textContent = summerTrips;
+
+    var v = '';
+    if (pct < 1){
+      v = '<strong>Almost no penalty.</strong> At ' + t + ' °C the pack is inside its operating window. This is the one morning your brochure number is honest.';
+    } else if (pct < 12){
+      v = '<strong>Plan for ' + fmt(pct,0) + '% less.</strong> At ' + t + ' °C a ' + fmt(c,0) + ' km car is a ' + fmt(winter,0) + ' km car. On a ' + oneWay + ' km each-way run that is still ' + trips + ' round trips a charge.';
+    } else if (pct < 22){
+      v = '<strong>The cold is now a routing problem.</strong> ' + fmt(lost,0) + ' km vanish at ' + t + ' °C. If your day needs more than ' + fmt(winter,0) + ' km, charge at the destination, not on the way home.';
+    } else {
+      v = '<strong>Charge before you leave, not after.</strong> At ' + t + ' °C you keep only ' + fmt(r,0) + '% of range — ' + fmt(lost,0) + ' km gone. A charger on the far side of the trip is worth more than a full battery at home.';
+    }
+    if (trips === 0){
+      v += ' At this temperature a single ' + oneWay + ' km leg already exceeds the range on one charge.';
+    } else if (summerTrips > trips && trips > 0){
+      v += ' You lose ' + (summerTrips - trips) + ' of the ' + summerTrips + ' legs a charge used to cover.';
+    }
+    $('verdict').innerHTML = v;
+  }
+
+  temp.addEventListener('input', render);
+  claimed.addEventListener('input', render);
+  trip.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

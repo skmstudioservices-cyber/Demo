@@ -101,6 +101,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-aqi-station-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Winter EV Range</h2><span class="pill">staging</span></div>
+      <p class="concept">Winter EV range — what a Delhi December morning actually leaves of your range</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/winter-range/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>retained = piecewise-linear interpolation of the published Gravton temperature model over (-10,65) (0,79) (5,85) (10,91) (25,100) (40,94) (45,90); winter_km = claimed_km * retained / 100; km_lost = claimed_km - winter_km; trips_per_charge = floor(winter_km / one_way_km)</dd></div>
+        <div><dt>Sample</dt><dd>Delhi at 9C, claimed 300 km, one-way 40 km: retained = 85 + (9-5)*(91-85)/(10-5) = 89.8%; winter_km = 300*0.898 = 269.4 km; km_lost = 30.6 km; trips = floor(269.4/40) = 6 against 7 in mild weather</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/winter-ev-range/">Open build</a>
+        <a href="/builds/tools/winter-ev-range/spec.md">Spec</a>
+        <a href="/builds/tools/winter-ev-range/draft.md">Draft</a>
+        <a href="/builds/tools/winter-ev-range/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi Outdoor Window</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's outdoor window — the hour-by-hour go/no-go for a run, a walk or a school drop</p>
       <dl>

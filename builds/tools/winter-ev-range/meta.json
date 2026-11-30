@@ -1,0 +1,29 @@
+{
+  "slug": "winter-ev-range",
+  "title": "Winter EV Range",
+  "concept": "Winter EV range — what a Delhi December morning actually leaves of your range (EVchargersnearme)",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/winter-range/",
+  "tier": "T3",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-30",
+  "publish_by": "2026-12-04",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://evcheck.in/sardiyo-mein-electric-scooter-range-kam/",
+  "source_date": "2026-11-19",
+  "formula": "retained = piecewise-linear interpolation of the published Gravton temperature model (14 Nov 2026) over (-10,65) (0,79) (5,85) (10,91) (25,100) (40,94) (45,90); winter_km = claimed_km * retained / 100; km_lost = claimed_km - winter_km; trips_per_charge = floor(winter_km / one_way_km); summer_trips = floor(claimed_km / one_way_km)",
+  "sample_run": "Delhi at 9C, claimed 300 km, one-way 40 km: retained = 85 + (9-5)*(91-85)/(10-5) = 85 + 4*1.2 = 89.8%; winter_km = 300*0.898 = 269.4 km; km_lost = 30.6 km; trips_per_charge = floor(269.4/40) = 6; summer_trips = floor(300/40) = 7; so one trip in seven disappears",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an inline island on EVchargersnearme /winter-range/, keep the design tokens, read the morning temperature from the site's existing city weather call and stamp the hour it was read, take title/meta/schema from spec.md, strip noindex on the production copy only, add the reciprocal link from every /city/ charger page between 1 December and 28 February.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/winter-ev-range/"
+}
