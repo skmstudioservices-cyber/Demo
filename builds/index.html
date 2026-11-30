@@ -86,6 +86,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/cng-bike-math/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Delhi AQI Station Board</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi's 59-station AQI board and the CPCB sub-index calculator that names the pollutant setting the number</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-11-30 &middot; hard stop 2026-12-02</dd></div>
+        <div><dt>Computes</dt><dd>Ip = [(IHi &minus; ILo) / (BPHi &minus; BPLo)] &times; (Cp &minus; BPLo) + ILo on the eight CPCB breakpoint bands; AQI = max(Ip) and the argmax names the dominant pollutant. Secondary panel: CADR = area &times; height &times; ACH, t&frac12; = ln(2) / ACH</dd></div>
+        <div><dt>Sample</dt><dd>PM2.5 180, PM10 320, NO2 95, O3 120, CO 3.2, SO2 30, NH3 60, Pb 0.3: PM2.5 slope (400&minus;301)/(250&minus;121) = 0.7674 so Ip = 301 + 0.7674 &times; 59 = 346.3 &rarr; 346; PM10 270, NO2 115, O3 129, CO 115, SO2 38, NH3 15, Pb 30. AQI = 346, Very Poor, dominant PM2.5. 11 m&sup2; &times; 2.7 m at ACH 4 &rarr; CADR 117 m&sup3;/h, halving time 10.4 min</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-aqi-station-board/">Open build</a>
+        <a href="/builds/tools/delhi-aqi-station-board/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-aqi-station-board/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-aqi-station-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi Outdoor Window</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's outdoor window — the hour-by-hour go/no-go for a run, a walk or a school drop</p>
       <dl>

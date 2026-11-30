@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delhi AQI Station Board | Turn 8 pollutant readings into the CPCB index</title>
+<meta name="description" content="Delhi's 59 pollution monitors in one ranked board, plus the CPCB sub-index calculator that shows which pollutant is setting today's AQI. Works offline.">
+<style>
+:root{
+  --bg:#f5f2ea; --surface:#fffdf7; --surface-2:#f0ece1; --ink:#181509; --dim:#6c6555;
+  --rule:#ded6c4; --rule-strong:#c9bfa8; --accent:#9c3412; --accent-soft:#f2e2d8;
+  --shadow:0 1px 0 rgba(24,21,9,.05), 0 10px 24px -18px rgba(24,21,9,.5);
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:"Avenir Next","Segoe UI",Candara,Optima,"Trebuchet MS",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --good:#00a651; --satis:#79c143; --mod:#f5c400; --poor:#f27c00; --vp:#d91f11; --sev:#8d0d0d;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12110d; --surface:#1a1915; --surface-2:#211f19; --ink:#f0eade; --dim:#a09a8b;
+    --rule:#2e2b23; --rule-strong:#403c31; --accent:#e8895c; --accent-soft:#2a1d15;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 10px 30px -20px #000;
+    --good:#1fbf68; --satis:#8fd15a; --mod:#f7cf2a; --poor:#ff8f24; --vp:#ff4433; --sev:#c62828;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(1100px 420px at 82% -12%, rgba(156,52,18,.09), transparent 65%),
+  repeating-linear-gradient(90deg, transparent 0 119px, rgba(108,101,85,.055) 119px 120px),
+  var(--bg);
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:54px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{font:600 11px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.tnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tnav a{font:500 11px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);
+  text-decoration:none;padding:7px 9px;border-radius:3px}
+.tnav a:hover,.tnav a:focus-visible{background:var(--surface-2);color:var(--ink)}
+
+/* hero */
+.hero{padding:52px 0 10px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:44px;align-items:end}
+@media(max-width:880px){.hero{grid-template-columns:1fr;gap:26px;padding-top:34px}}
+.kicker{font:600 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.04;
+  letter-spacing:-.022em;margin:0 0 18px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.06rem;color:var(--dim);max-width:56ch;margin:0}
+.stamp{margin-top:18px;font:500 11.5px/1.5 var(--font-mono);color:var(--dim);border-left:2px solid var(--rule-strong);padding-left:12px}
+.stamp b{color:var(--ink);font-weight:600}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;box-shadow:var(--shadow)}
+.kpi{background:var(--surface);padding:16px 16px 14px}
+.kpi .n{font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{font:600 9.5px/1.35 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:9px}
+.kpi .d{font-size:.78rem;color:var(--dim);margin-top:6px}
+.kpi--hero{grid-column:1 / -1;background:var(--surface-2)}
+.kpi--hero .n{font-size:clamp(2.4rem,5vw,3.2rem)}
+
+/* sections */
+section{padding:56px 0 0}
+.slabel{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--font-mono);
+  letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.slabel::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.slabel span{color:var(--accent)}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.5rem,2.7vw,2.05rem);line-height:1.12;
+  letter-spacing:-.015em;margin:0 0 10px}
+.sintro{color:var(--dim);max-width:68ch;margin:0 0 26px}
+
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:5px;box-shadow:var(--shadow)}
+.card--pad{padding:22px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;border:1px solid var(--rule);border-radius:5px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.calc__in{padding:22px;border-right:1px solid var(--rule)}
+@media(max-width:900px){.calc__in{border-right:0;border-bottom:1px solid var(--rule)}}
+.calc__out{padding:22px;background:var(--surface-2)}
+.grid8{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:520px){.grid8{grid-template-columns:1fr}}
+.field{min-width:0}
+.field label{display:block;font:600 10px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.field .unit{color:var(--rule-strong)}
+.field input{width:100%;min-width:0;font:500 15px/1 var(--font-mono);padding:10px 11px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule-strong);border-radius:3px;font-variant-numeric:tabular-nums}
+.field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.aqibig{font-family:var(--font-display);font-size:clamp(3.4rem,8vw,5rem);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bandpill{display:inline-block;font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;
+  padding:8px 11px;border-radius:2px;color:#12110d;background:var(--mod)}
+.bandpill[data-b="Good"]{background:var(--good);color:#fff}
+.bandpill[data-b="Satisfactory"]{background:var(--satis);color:#12110d}
+.bandpill[data-b="Moderate"]{background:var(--mod);color:#12110d}
+.bandpill[data-b="Poor"]{background:var(--poor);color:#12110d}
+.bandpill[data-b="Very Poor"]{background:var(--vp);color:#fff}
+.bandpill[data-b="Severe"]{background:var(--sev);color:#fff}
+.dom{margin:14px 0 0;font-size:.95rem}
+.dom b{font-weight:600}
+.advice{margin:14px 0 0;padding:12px 14px;border-left:2px solid var(--accent);background:var(--surface);
+  font-size:.92rem;color:var(--dim);border-radius:0 3px 3px 0}
+.advice strong{color:var(--ink);font-weight:600}
+.sformula{font:500 11.5px/1.7 var(--font-mono);color:var(--dim);margin:16px 0 0;padding:12px;
+  background:var(--bg);border:1px dashed var(--rule-strong);border-radius:3px;overflow-x:auto;white-space:nowrap}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--rule-strong);white-space:nowrap;background:var(--surface)}
+td.num,th.num{text-align:right}
+tbody tr:hover{background:var(--surface-2)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:4px}
+.subix td:nth-child(2){font-family:var(--font-mono);font-size:.86rem}
+.dimtxt{color:var(--dim);font-size:.84rem}
+.tag{display:inline-block;font:600 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 7px;border-radius:2px;background:var(--surface-2);color:var(--dim);border:1px solid var(--rule)}
+.tag--win{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+tr.is-max td{background:var(--accent-soft)}
+
+/* board controls */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.controls input[type=search]{flex:1 1 220px;min-width:0;font:500 14px/1 var(--font-mono);padding:10px 12px;
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 10.5px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--dim);border-radius:3px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.boardnote{font:500 11.5px/1.6 var(--font-mono);color:var(--dim);background:var(--accent-soft);
+  border:1px solid var(--rule);border-radius:3px;padding:10px 12px;margin:0 0 16px}
+.boardnote b{color:var(--accent)}
+.barcell{position:relative;min-width:120px}
+.bar{height:6px;border-radius:1px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%}
+
+/* legend */
+.legend td:first-child{white-space:nowrap;font-weight:600}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+
+/* purifier */
+.pur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--rule);border-radius:5px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+@media(max-width:820px){.pur{grid-template-columns:1fr}}
+.pur__in{padding:22px;border-right:1px solid var(--rule)}
+@media(max-width:820px){.pur__in{border-right:0;border-bottom:1px solid var(--rule)}}
+.pur__out{padding:22px;background:var(--surface-2)}
+.bigout{font-family:var(--font-display);font-size:clamp(2rem,4.4vw,2.8rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bigout small{font-family:var(--font-mono);font-size:.9rem;letter-spacing:0;color:var(--dim)}
+.rows{list-style:none;margin:16px 0 0;padding:0;font-size:.92rem}
+.rows li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dotted var(--rule-strong)}
+.rows li:last-child{border-bottom:0}
+.rows b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* method */
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.method h3{font:600 10.5px/1.3 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.method p,.method ul{font-size:.9rem;color:var(--dim);margin:0 0 8px}
+.method ul{padding-left:18px}
+.method li{margin-bottom:6px}
+.method code{font-family:var(--font-mono);font-size:.84rem;background:var(--surface-2);padding:1px 4px;border-radius:2px;color:var(--ink)}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding:24px 0 60px;font-size:.82rem;color:var(--dim)}
+footer p{margin:0 0 8px;max-width:80ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.fade{animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span class="brand">SKM · Air Ledger</span>
+  <nav class="tnav" aria-label="Sections">
+    <a href="#calc">Calculator</a>
+    <a href="#board">Station board</a>
+    <a href="#bands">Bands</a>
+    <a href="#purifier">Purifier</a>
+    <a href="#method">Method</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="fade">
+    <p class="kicker">Delhi-NCR · CPCB station board · 30 November 2026</p>
+    <h1 id="h1">Delhi has 59 pollution monitors. <em>29 of them</em> were in the same band on Saturday.</h1>
+    <p class="lede">A station-by-station board, and the arithmetic behind it: type in eight pollutant readings and see which one is actually setting the AQI number you read in the news.</p>
+    <p class="stamp">City 24-hour AQI <b>311</b> on Sunday 29 Nov 2026, up from <b>293</b> on Saturday — CPCB, reported by The Hindu, 30 Nov 2026. Forecast: very poor through Monday, easing to poor on Tuesday — Ministry of Earth Sciences, same report.</p>
+  </div>
+  <div class="kpis fade" role="list">
+    <div class="kpi kpi--hero" role="listitem">
+      <div class="n">311</div>
+      <div class="l">Delhi 24-hour AQI · Sun 29 Nov</div>
+      <div class="d">Up 18 from 293 on Saturday. CPCB, 30 Nov 2026.</div>
+    </div>
+    <div class="kpi" role="listitem">
+      <div class="n">29<span style="font-size:.45em;color:var(--dim)"> / 59</span></div>
+      <div class="l">Stations in “very poor”</div>
+      <div class="d">Saturday bulletin, CPCB, 29 Nov 2026.</div>
+    </div>
+    <div class="kpi" role="listitem">
+      <div class="n">19.3%</div>
+      <div class="l">Of the PM2.5 load that was vehicles</div>
+      <div class="d">Ministry of Earth Sciences, 29 Nov 2026.</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc" aria-labelledby="h2calc">
+  <p class="slabel"><span>01</span> The calculator</p>
+  <h2 id="h2calc">Eight readings in, one index out — and the name of the pollutant that set it</h2>
+  <p class="sintro">CPCB's AQI is not an average. Each pollutant gets its own sub-index on the same 0–500 scale, and the worst sub-index becomes the AQI. That is why a “PM2.5” label on the news can be driven by dust instead. Change any field and the readout recomputes.</p>
+
+  <div class="calc">
+    <div class="calc__in">
+      <div class="grid8">
+        <div class="field"><label for="pm25">PM2.5 <span class="unit">µg/m³ · 24h</span></label><input id="pm25" type="number" min="0" step="1" value="180" inputmode="decimal"></div>
+        <div class="field"><label for="pm10">PM10 <span class="unit">µg/m³ · 24h</span></label><input id="pm10" type="number" min="0" step="1" value="320" inputmode="decimal"></div>
+        <div class="field"><label for="no2">NO₂ <span class="unit">µg/m³ · 24h</span></label><input id="no2" type="number" min="0" step="1" value="95" inputmode="decimal"></div>
+        <div class="field"><label for="o3">O₃ <span class="unit">µg/m³ · 8h</span></label><input id="o3" type="number" min="0" step="1" value="120" inputmode="decimal"></div>
+        <div class="field"><label for="co">CO <span class="unit">mg/m³ · 8h</span></label><input id="co" type="number" min="0" step="0.1" value="3.2" inputmode="decimal"></div>
+        <div class="field"><label for="so2">SO₂ <span class="unit">µg/m³ · 24h</span></label><input id="so2" type="number" min="0" step="1" value="30" inputmode="decimal"></div>
+        <div class="field"><label for="nh3">NH₃ <span class="unit">µg/m³ · 24h</span></label><input id="nh3" type="number" min="0" step="1" value="60" inputmode="decimal"></div>
+        <div class="field"><label for="pb">Pb <span class="unit">µg/m³ · 24h</span></label><input id="pb" type="number" min="0" step="0.1" value="0.3" inputmode="decimal"></div>
+      </div>
+      <p class="sformula" aria-label="Formula">I&#8203;p = [ (IHi − ILo) / (BPHi − BPLo) ] × (Cp − BPLo) + ILo &nbsp;·&nbsp; AQI = max(Ip)</p>
+      <p class="dimtxt" style="margin-top:10px">Leave a pollutant blank if it is not monitored. CPCB needs at least three pollutants, one of them PM2.5 or PM10, to publish an AQI.</p>
+    </div>
+    <div class="calc__out" aria-live="polite">
+      <div class="readout">
+        <span class="aqibig" id="aqiOut">346</span>
+        <span class="bandpill" id="bandOut" data-b="Very Poor">Very Poor</span>
+      </div>
+      <p class="dom" id="domOut">Set by <b>PM2.5</b> at 180 µg/m³ — sub-index 346.</p>
+      <p class="advice" id="adviceOut"><strong>CPCB band advisory:</strong> respiratory illness on prolonged exposure. Avoid outdoor exertion, keep windows shut, and run a purifier if you have one.</p>
+      <div class="tw" style="margin-top:18px">
+        <table class="subix">
+          <caption class="sr">Sub-index by pollutant</caption>
+          <thead><tr><th scope="col">Pollutant</th><th scope="col">Reading</th><th scope="col" class="num">Sub-index</th><th scope="col">Band used</th></tr></thead>
+          <tbody id="subixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="board" aria-labelledby="h2board">
+  <p class="slabel"><span>02</span> The station board</p>
+  <h2 id="h2board">Worst first: the 59 monitors, and what each band changes for your day</h2>
+  <p class="sintro">Sorted worst-first by default. Filter by band, or search a station. The Saturday bulletin counted 29 stations in “very poor”, 29 in “poor” and one in “moderate”, with Chandni Chowk the highest at 388.</p>
+  <p class="boardnote"><b>Sample readings.</b> The station names follow CPCB's Delhi-NCR network and the counts match the 29 Nov 2026 bulletin (29 / 29 / 1, Chandni Chowk 388). Every number in the table is a sample value generated for this prototype — the live build pulls CPCB's continuous feed and stamps the pull time here.</p>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search a station — try Anand Vihar" aria-label="Search stations">
+    <div class="chips" role="group" aria-label="Filter by band">
+      <button class="chip" data-f="all" aria-pressed="true">All 59</button>
+      <button class="chip" data-f="Very Poor" aria-pressed="false">Very poor</button>
+      <button class="chip" data-f="Poor" aria-pressed="false">Poor</button>
+      <button class="chip" data-f="Moderate" aria-pressed="false">Moderate</button>
+    </div>
+  </div>
+  <div class="tw">
+    <table id="boardTable">
+      <caption class="sr">Delhi-NCR station AQI board, sample data</caption>
+      <thead><tr>
+        <th scope="col" class="num" style="width:56px">#</th>
+        <th scope="col">Station</th>
+        <th scope="col">Region</th>
+        <th scope="col" class="num" style="width:74px">AQI</th>
+        <th scope="col" style="width:150px">Band</th>
+        <th scope="col">Dominant</th>
+        <th scope="col" style="width:130px">Share of 400</th>
+      </tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </div>
+  <p class="dimtxt" id="boardCount" style="margin-top:10px"></p>
+</section>
+
+<section id="bands" aria-labelledby="h2bands">
+  <p class="slabel"><span>03</span> The six bands</p>
+  <h2 id="h2bands">What “very poor” is actually saying</h2>
+  <p class="sintro">CPCB's six categories are fixed ranges on a 0–500 scale. The wording below follows CPCB's published category descriptions, not a health claim of our own.</p>
+  <div class="tw">
+    <table class="legend">
+      <caption class="sr">CPCB AQI categories</caption>
+      <thead><tr><th scope="col">Band</th><th scope="col" class="num">AQI</th><th scope="col">What it says</th></tr></thead>
+      <tbody>
+        <tr><td><span class="swatch" style="background:var(--good)"></span>Good</td><td class="num">0–50</td><td>Minimal impact. Ordinary outdoor activity for everyone.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--satis)"></span>Satisfactory</td><td class="num">51–100</td><td>Minor breathing discomfort for sensitive people.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--mod)"></span>Moderate</td><td class="num">101–200</td><td>Breathing discomfort for people with asthma, lung or heart conditions. Cut prolonged outdoor exertion if you are sensitive.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--poor)"></span>Poor</td><td class="num">201–300</td><td>Breathing discomfort on prolonged exposure for most people. Sensitive groups should limit outdoor activity.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--vp)"></span>Very Poor</td><td class="num">301–400</td><td>Respiratory illness on prolonged exposure. Avoid outdoor exertion, keep windows shut, run a purifier if you have one.</td></tr>
+        <tr><td><span class="swatch" style="background:var(--sev)"></span>Severe</td><td class="num">401–500</td><td>Affects healthy people and seriously affects those with existing disease. Stay indoors; avoid outdoor physical activity.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="purifier" aria-labelledby="h2pur">
+  <p class="slabel"><span>04</span> The indoor follow-on</p>
+  <h2 id="h2pur">What size purifier a sealed room actually needs</h2>
+  <p class="sintro">A purifier's clean-air delivery rate is quoted in m³/h. The room needs that rate multiplied by how many air changes an hour you want. Pick your room and an air-change rate; the halving time falls out of the same two numbers.</p>
+  <div class="pur">
+    <div class="pur__in">
+      <div class="grid8">
+        <div class="field"><label for="area">Room area <span class="unit">m²</span></label><input id="area" type="number" min="1" step="1" value="11" inputmode="decimal"></div>
+        <div class="field"><label for="ht">Ceiling height <span class="unit">m</span></label><input id="ht" type="number" min="1.8" max="4" step="0.1" value="2.7" inputmode="decimal"></div>
+        <div class="field"><label for="ach">Air changes / hour <span class="unit">ACH</span></label><input id="ach" type="number" min="1" max="12" step="0.5" value="4" inputmode="decimal"></div>
+        <div class="field"><label for="c0">Indoor PM2.5 now <span class="unit">µg/m³</span></label><input id="c0" type="number" min="1" step="1" value="120" inputmode="decimal"></div>
+      </div>
+      <p class="sformula" aria-label="Formulas">CADR = area × height × ACH &nbsp;·&nbsp; t½ = ln(2) / ACH</p>
+    </div>
+    <div class="pur__out" aria-live="polite">
+      <div class="bigout" id="cadrOut">117 <small>m³/h CADR</small></div>
+      <ul class="rows">
+        <li><span>Room volume</span><b id="volOut">29.2 m³</b></li>
+        <li><span>Time to halve indoor PM2.5</span><b id="halfOut">10.4 min</b></li>
+        <li><span>Indoor PM2.5 after 30 min</span><b id="afterOut">17 µg/m³</b></li>
+        <li><span>Filter-hours a day at full speed</span><b id="hrsOut">24 h</b></li>
+      </ul>
+      <p class="dimtxt" style="margin-top:14px">A first-order decay model with the room sealed. Open a door and the number is wrong — that is the honest limit of it, and why the page calls it an estimate, not a measurement.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method" aria-labelledby="h2method">
+  <p class="slabel"><span>05</span> Method</p>
+  <h2 id="h2method">Where every number comes from</h2>
+  <div class="method">
+    <div>
+      <h3>The AQI arithmetic</h3>
+      <p>Sub-index <code>Ip = [(IHi − ILo)/(BPHi − BPLo)] × (Cp − BPLo) + ILo</code>, using CPCB's published breakpoints for all eight pollutants. AQI is the maximum sub-index and the pollutant holding it is the dominant pollutant.</p>
+      <p>Source: CPCB, “How is AQI Calculated?”, National Air Quality Index, <span class="dimtxt">cpcbccr.com</span>, read 30 Nov 2026.</p>
+    </div>
+    <div>
+      <h3>The dated facts</h3>
+      <ul>
+        <li>Delhi 24-hour AQI 311 on 29 Nov 2026, up from 293 — CPCB via The Hindu, 30 Nov 2026.</li>
+        <li>29 of 59 stations very poor, 29 poor, 1 moderate; Chandni Chowk 388; PM10 dominant — CPCB daily bulletin, 29 Nov 2026.</li>
+        <li>Vehicles 19.3% of the PM2.5 load on Sunday — Ministry of Earth Sciences, 29 Nov 2026.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What this page is not</h3>
+      <p>Not medical advice. Not a live feed. It does not say a colony is unsafe to live in, and it does not estimate anyone's risk. It reports what a monitor reads and what the band means in CPCB's own words.</p>
+      <p class="dimtxt">Prototype built 30 Nov 2026 for the SKM staging hub. Sample readings are labelled as sample.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>SKM Studio Network · staging prototype · not indexed. Live station data would come from CPCB's continuous monitoring feed, pulled at build time with the timestamp printed above the table.</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var STATIONS = [{"s":"Anand Vihar","r":"Delhi","aqi":273,"b":"Poor","d":"PM2.5"},{"s":"Ashok Vihar","r":"Delhi","aqi":240,"b":"Poor","d":"PM2.5"},{"s":"Aya Nagar","r":"Delhi","aqi":309,"b":"Very Poor","d":"PM10"},{"s":"Bawana","r":"Delhi","aqi":376,"b":"Very Poor","d":"PM10"},{"s":"Burari Crossing","r":"Delhi","aqi":295,"b":"Poor","d":"PM2.5"},{"s":"Chandni Chowk","r":"Delhi","aqi":388,"b":"Very Poor","d":"PM2.5"},{"s":"DTU","r":"Delhi","aqi":249,"b":"Poor","d":"PM10"},{"s":"Dr. Karni Singh Shooting Range","r":"Delhi","aqi":344,"b":"Very Poor","d":"PM10"},{"s":"Dwarka Sector 8","r":"Delhi","aqi":241,"b":"Poor","d":"PM2.5"},{"s":"IGI Airport T3","r":"Delhi","aqi":284,"b":"Poor","d":"PM10"},{"s":"IHBAS Dilshad Garden","r":"Delhi","aqi":327,"b":"Very Poor","d":"PM10"},{"s":"ITO","r":"Delhi","aqi":211,"b":"Poor","d":"PM10"},{"s":"Jahangirpuri","r":"Delhi","aqi":275,"b":"Poor","d":"PM10"},{"s":"Lodhi Road","r":"Delhi","aqi":305,"b":"Very Poor","d":"PM10"},{"s":"Major Dhyan Chand National Stadium","r":"Delhi","aqi":328,"b":"Very Poor","d":"PM10"},{"s":"Mandir Marg","r":"Delhi","aqi":264,"b":"Poor","d":"PM10"},{"s":"Mundka","r":"Delhi","aqi":335,"b":"Very Poor","d":"PM2.5"},{"s":"Narela","r":"Delhi","aqi":352,"b":"Very Poor","d":"PM10"},{"s":"Nehru Nagar","r":"Delhi","aqi":375,"b":"Very Poor","d":"PM10"},{"s":"NSIT Dwarka","r":"Delhi","aqi":244,"b":"Poor","d":"PM2.5"},{"s":"North Campus DU","r":"Delhi","aqi":341,"b":"Very Poor","d":"PM10"},{"s":"Okhla Phase 2","r":"Delhi","aqi":240,"b":"Poor","d":"PM10"},{"s":"Patparganj","r":"Delhi","aqi":210,"b":"Poor","d":"PM10"},{"s":"Punjabi Bagh","r":"Delhi","aqi":310,"b":"Very Poor","d":"PM2.5"},{"s":"Pusa","r":"Delhi","aqi":314,"b":"Very Poor","d":"PM2.5"},{"s":"R K Puram","r":"Delhi","aqi":280,"b":"Poor","d":"PM10"},{"s":"Rohini","r":"Delhi","aqi":323,"b":"Very Poor","d":"PM10"},{"s":"Shadipur","r":"Delhi","aqi":343,"b":"Very Poor","d":"PM2.5"},{"s":"Sirifort","r":"Delhi","aqi":275,"b":"Poor","d":"PM2.5"},{"s":"Sonia Vihar","r":"Delhi","aqi":376,"b":"Very Poor","d":"PM10"},{"s":"Sri Aurobindo Marg","r":"Delhi","aqi":340,"b":"Very Poor","d":"PM10"},{"s":"Vivek Vihar","r":"Delhi","aqi":295,"b":"Poor","d":"PM10"},{"s":"Wazirpur","r":"Delhi","aqi":367,"b":"Very Poor","d":"PM10"},{"s":"Alipur","r":"Delhi","aqi":238,"b":"Poor","d":"PM10"},{"s":"CRRI Mathura Road","r":"Delhi","aqi":221,"b":"Poor","d":"PM10"},{"s":"Najafgarh","r":"Delhi","aqi":332,"b":"Very Poor","d":"PM10"},{"s":"Nangloi","r":"Delhi","aqi":311,"b":"Very Poor","d":"PM2.5"},{"s":"Talkatora Garden","r":"Delhi","aqi":232,"b":"Poor","d":"PM10"},{"s":"Vasant Kunj","r":"Delhi","aqi":277,"b":"Poor","d":"PM10"},{"s":"Jawaharlal Nehru Stadium","r":"Delhi","aqi":345,"b":"Very Poor","d":"PM2.5"},{"s":"Gurugram Sector 51","r":"NCR","aqi":311,"b":"Very Poor","d":"PM2.5"},{"s":"Gurugram NISE Gwal Pahari","r":"NCR","aqi":143,"b":"Moderate","d":"PM2.5"},{"s":"Faridabad Sector 16","r":"NCR","aqi":213,"b":"Poor","d":"PM10"},{"s":"Faridabad New Industrial Town","r":"NCR","aqi":221,"b":"Poor","d":"PM2.5"},{"s":"Noida Sector 1","r":"NCR","aqi":230,"b":"Poor","d":"PM2.5"},{"s":"Noida Sector 62","r":"NCR","aqi":327,"b":"Very Poor","d":"PM10"},{"s":"Noida Sector 116","r":"NCR","aqi":230,"b":"Poor","d":"PM2.5"},{"s":"Greater Noida Knowledge Park III","r":"NCR","aqi":251,"b":"Poor","d":"PM2.5"},{"s":"Greater Noida Knowledge Park V","r":"NCR","aqi":262,"b":"Poor","d":"PM2.5"},{"s":"Ghaziabad Loni","r":"NCR","aqi":319,"b":"Very Poor","d":"PM10"},{"s":"Ghaziabad Vasundhara","r":"NCR","aqi":346,"b":"Very Poor","d":"PM10"},{"s":"Ghaziabad Sanjay Nagar","r":"NCR","aqi":350,"b":"Very Poor","d":"PM2.5"},{"s":"Indirapuram","r":"NCR","aqi":325,"b":"Very Poor","d":"PM2.5"},{"s":"Bahadurgarh","r":"NCR","aqi":313,"b":"Very Poor","d":"PM2.5"},{"s":"Manesar","r":"NCR","aqi":290,"b":"Poor","d":"PM10"},{"s":"Sonipat","r":"NCR","aqi":246,"b":"Poor","d":"PM10"},{"s":"Rohtak","r":"NCR","aqi":302,"b":"Very Poor","d":"PM10"},{"s":"Panipat","r":"NCR","aqi":216,"b":"Poor","d":"PM10"},{"s":"Bhiwadi","r":"NCR","aqi":258,"b":"Poor","d":"PM2.5"}];
+
+  /* CPCB breakpoints: [concentration low, concentration high, AQI low, AQI high] */
+  var BP = {
+    "PM2.5": [[0,30,0,50],[31,60,51,100],[61,90,101,200],[91,120,201,300],[121,250,301,400],[251,1e9,401,500]],
+    "PM10":  [[0,50,0,50],[51,100,51,100],[101,250,101,200],[251,350,201,300],[351,430,301,400],[431,1e9,401,500]],
+    "NO2":   [[0,40,0,50],[41,80,51,100],[81,180,101,200],[181,280,201,300],[281,400,301,400],[401,1e9,401,500]],
+    "O3":    [[0,50,0,50],[51,100,51,100],[101,168,101,200],[169,208,201,300],[209,748,301,400],[749,1e9,401,500]],
+    "CO":    [[0,1.0,0,50],[1.1,2.0,51,100],[2.1,10,101,200],[10.1,17,201,300],[17.1,34,301,400],[34.1,1e9,401,500]],
+    "SO2":   [[0,40,0,50],[41,80,51,100],[81,380,101,200],[381,800,201,300],[801,1600,301,400],[1601,1e9,401,500]],
+    "NH3":   [[0,200,0,50],[201,400,51,100],[401,800,101,200],[801,1200,201,300],[1201,1800,301,400],[1801,1e9,401,500]],
+    "Pb":    [[0,0.5,0,50],[0.6,1.0,51,100],[1.1,2.0,101,200],[2.1,3.0,201,300],[3.1,3.5,301,400],[3.6,1e9,401,500]]
+  };
+  var BANDS = ["Good","Satisfactory","Moderate","Poor","Very Poor","Severe"];
+  var ADVICE = {
+    "Good":"minimal impact; ordinary outdoor activity is fine for everyone.",
+    "Satisfactory":"minor breathing discomfort for sensitive people.",
+    "Moderate":"breathing discomfort for people with asthma, lung or heart conditions — cut prolonged outdoor exertion if you are sensitive.",
+    "Poor":"breathing discomfort on prolonged exposure for most people — sensitive groups should limit outdoor activity.",
+    "Very Poor":"respiratory illness on prolonged exposure — avoid outdoor exertion, keep windows shut, run a purifier if you have one.",
+    "Severe":"affects healthy people and seriously affects those with existing disease — stay indoors and avoid outdoor physical activity."
+  };
+  var COLOUR = {"Good":"var(--good)","Satisfactory":"var(--satis)","Moderate":"var(--mod)","Poor":"var(--poor)","Very Poor":"var(--vp)","Severe":"var(--sev)"};
+
+  function bandOf(aqi){
+    if (aqi <= 50) return "Good";
+    if (aqi <= 100) return "Satisfactory";
+    if (aqi <= 200) return "Moderate";
+    if (aqi <= 300) return "Poor";
+    if (aqi <= 400) return "Very Poor";
+    return "Severe";
+  }
+
+  /* linear interpolation inside the breakpoint band that contains Cp */
+  function subIndex(p, c){
+    var t = BP[p];
+    if (!t) return null;
+    for (var i=0;i<t.length;i++){
+      var b = t[i];
+      if (c <= b[1] || i === t.length-1){
+        var lo = b[0], hi = Math.min(b[1], (i===t.length-1? b[0]+1 : b[1]));
+        if (hi <= lo) return b[3];
+        var v = b[2] + (b[3]-b[2]) * (c - lo) / (hi - lo);
+        return {v: v, band: BANDS[i], lo: lo, hi: hi, ilo: b[2], ihi: b[3]};
+      }
+    }
+    return null;
+  }
+
+  var FIELDS = ["PM2.5","PM10","NO2","O3","CO","SO2","NH3","Pb"];
+  var IDS = {"PM2.5":"pm25","PM10":"pm10","NO2":"no2","O3":"o3","CO":"co","SO2":"so2","NH3":"nh3","Pb":"pb"};
+
+  function readAll(){
+    var out = [];
+    FIELDS.forEach(function(p){
+      var el = document.getElementById(IDS[p]);
+      if (!el) return;
+      var raw = el.value.trim();
+      if (raw === "") return;
+      var c = parseFloat(raw);
+      if (isNaN(c) || c < 0) return;
+      var s = subIndex(p, c);
+      if (s) out.push({p:p, c:c, s:s});
+    });
+    return out;
+  }
+
+  function renderCalc(){
+    var rows = readAll();
+    var tbody = document.getElementById("subixBody");
+    tbody.innerHTML = "";
+    if (!rows.length){
+      document.getElementById("aqiOut").textContent = "—";
+      document.getElementById("domOut").textContent = "Enter at least one reading.";
+      return;
+    }
+    var worst = rows[0];
+    rows.forEach(function(r){ if (r.s.v > worst.s.v) worst = r; });
+    var aqi = Math.round(worst.s.v);
+    var band = bandOf(aqi);
+
+    document.getElementById("aqiOut").textContent = aqi;
+    var pill = document.getElementById("bandOut");
+    pill.textContent = band;
+    pill.setAttribute("data-b", band);
+    document.getElementById("domOut").innerHTML = "Set by <b>" + worst.p + "</b> at " + worst.c + " µg/m³ — sub-index " + Math.round(worst.s.v) + ".";
+    document.getElementById("adviceOut").innerHTML = "<strong>CPCB band advisory:</strong> " + ADVICE[band];
+
+    rows.forEach(function(r){
+      var tr = document.createElement("tr");
+      if (r === worst) tr.className = "is-max";
+      var used = r.s.band;
+      tr.innerHTML =
+        "<td>" + r.p + "</td>" +
+        "<td>" + r.c + "</td>" +
+        "<td class='num'>" + Math.round(r.s.v) + "</td>" +
+        "<td class='dimtxt'>" + used + " · " + (Math.round(r.s.ilo) + "–" + Math.round(r.s.ihi)) + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ---------- station board ---------- */
+  var boardState = {q:"", band:"all"};
+  var boardBody = document.getElementById("boardBody");
+
+  function renderBoard(){
+    var list = STATIONS.slice().sort(function(a,b){ return b.aqi - a.aqi; });
+    var q = boardState.q.toLowerCase();
+    list = list.filter(function(s){
+      if (boardState.band !== "all" && s.b !== boardState.band) return false;
+      if (q && s.s.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    boardBody.innerHTML = "";
+    list.forEach(function(s, i){
+      var tr = document.createElement("tr");
+      var pct = Math.min(100, s.aqi/400*100);
+      tr.innerHTML =
+        "<td class='num dimtxt'>" + (i+1) + "</td>" +
+        "<td>" + s.s + "</td>" +
+        "<td class='dimtxt'>" + s.r + "</td>" +
+        "<td class='num'><strong>" + s.aqi + "</strong></td>" +
+        "<td><span class='bandpill' data-b='" + s.b + "' style='font-size:9.5px;padding:5px 7px'>" + s.b + "</span></td>" +
+        "<td class='dimtxt'>" + s.d + "</td>" +
+        "<td class='barcell'><div class='bar'><i style='width:" + pct.toFixed(1) + "%;background:" + COLOUR[s.b] + "'></i></div></td>";
+      boardBody.appendChild(tr);
+    });
+    document.getElementById("boardCount").textContent =
+      list.length + " of " + STATIONS.length + " stations shown · sample values · sorted worst first";
+  }
+
+  document.getElementById("q").addEventListener("input", function(e){
+    boardState.q = e.target.value; renderBoard();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(btn){
+    btn.addEventListener("click", function(){
+      boardState.band = btn.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      renderBoard();
+    });
+  });
+
+  /* ---------- purifier ---------- */
+  function renderPur(){
+    var a = parseFloat(document.getElementById("area").value) || 0;
+    var h = parseFloat(document.getElementById("ht").value) || 0;
+    var ach = parseFloat(document.getElementById("ach").value) || 0;
+    var c0 = parseFloat(document.getElementById("c0").value) || 0;
+    var vol = a*h;
+    var cadr = vol*ach;                      /* m3/h */
+    var half = ach>0 ? (Math.log(2)/ach)*60 : 0;  /* minutes */
+    var after = c0 * Math.exp(-(cadr/vol)*0.5);   /* 30 min, first-order decay */
+    document.getElementById("cadrOut").innerHTML = Math.round(cadr) + " <small>m³/h CADR</small>";
+    document.getElementById("volOut").textContent = vol.toFixed(1) + " m³";
+    document.getElementById("halfOut").textContent = half.toFixed(1) + " min";
+    document.getElementById("afterOut").textContent = Math.round(after) + " µg/m³";
+    document.getElementById("hrsOut").textContent = "24 h";
+  }
+
+  ["pm25","pm10","no2","o3","co","so2","nh3","pb"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", renderCalc);
+  });
+  ["area","ht","ach","c0"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", renderPur);
+  });
+
+  renderCalc();
+  renderBoard();
+  renderPur();
+})();
+</script>
+</body>
+</html>

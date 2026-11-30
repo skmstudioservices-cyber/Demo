@@ -1,0 +1,28 @@
+{
+  "slug": "delhi-aqi-station-board",
+  "title": "Delhi AQI Station Board — 59 monitors, and the CPCB arithmetic behind the number",
+  "concept": "Delhi's 59-station AQI map — 311 on Sunday, up from 293, and the 19.3% that is vehicles (airqualitynearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/delhi/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-30",
+  "publish_by": "2026-11-30",
+  "hard_stop": "2026-12-02",
+  "source_trend": "https://economictimes.indiatimes.com/news/new-updates/delhi-aqi-today-air-quality-deteriorates-to-very-poor-category-with-two-stations-recording-above-400-check-area-wise-readings-delhi-ncr-city-aqi-and-weather-forecast/articleshow/136258285.cms",
+  "source_date": "2026-11-30",
+  "formula": "AQI = max(Ip) over the eight CPCB pollutants, where Ip = [(IHi - ILo) / (BPHi - BPLo)] x (Cp - BPLo) + ILo on the published breakpoints; the pollutant holding the maximum is the dominant pollutant. Secondary panel: CADR (m3/h) = area x height x ACH, and t-half (min) = ln(2) / ACH x 60.",
+  "sample_run": "Inputs PM2.5 180, PM10 320, NO2 95, O3 120, CO 3.2, SO2 30, NH3 60, Pb 0.3 ug/m3. PM2.5 falls in the 121-250 band (AQI 301-400), slope (400-301)/(250-121) = 0.7674, so Ip = 301 + 0.7674 x (180-121) = 346.3 -> 346. PM10 -> 270, NO2 -> 115, O3 -> 129, CO -> 115, SO2 -> 38, NH3 -> 15, Pb -> 30. AQI = max = 346, band Very Poor (301-400), dominant pollutant PM2.5. Cross-check against CPCB's own worked example: PM2.5 31 ug/m3 -> 51, 45 -> 74.7, 60 -> 100. Purifier panel: 11 m2 x 2.7 m = 29.16 m3, ACH 4 -> CADR 116.6 m3/h -> 117; t-half = ln(2)/4 x 60 = 10.4 min.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Data Collector pulls the current CPCB station split as timestamped JSON; Dev swaps the STATIONS array, removes the sample banner and stamps the pull time, then ships to /delhi/ on airqualitynearme and repeats the template for the other 14 cities. The calculator also gets its own URL at /aqi-calculator/ so it can be linked without a city.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
