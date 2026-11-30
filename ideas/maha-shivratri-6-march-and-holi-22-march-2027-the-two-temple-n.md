@@ -57,7 +57,7 @@ If it never becomes a page, it becomes the **annual temple-timing generator** �
 - **Data needed:** Maha Shivratri 2027 — Saturday 6 March; Chaturdashi tithi begins 12:03 PM on 6 Mar and ends 1:46 PM on 7 Mar; Nishita Kaal puja 12:07 AM to 12:57 AM on 7 Mar; Parana 6:40 AM to 1:46 PM on 7 Mar (Drik Panchang, New Delhi). Holi 2027 — Holika Dahan Sunday 21 March (Purnima begins 6:22 PM), Holi Monday 22 March (Tithi Vidya, updated 28 Nov 2026). MISSING: the per-city Nishita Kaal table and temple open-hours for the night, which is the build blocker.
 - **Risk line:** Religious festival content. Keep it observational and practical — timings, temple hours, queue notes. Do not comment on the practice itself, and do not present a panchang computation as overriding a temple's own announcement. Note that timings differ by a minute or two between panchangs and say so.
 - **Source trend:** https://www.drikpanchang.com/festivals/maha-shivaratri/maha-shivaratri-date-time.html
-- **Notion card:** see the Maha Shivratri and Holi 2027 card in the Newsjack Pipeline
+- **Notion card:** https://app.notion.com/p/428d732a925f81c786ffe09c9aafb852
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
