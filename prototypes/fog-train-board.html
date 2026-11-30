@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fog Train Board — is your train cancelled today? | Railway Station Near Me</title>
+<meta name="description" content="Which trains are cancelled or curtailed this fog season, the date each one runs again, and a checker for your own train and travel date. Updated 30 November 2026.">
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6673; --line:#e2e6ec; --bg:#f7f8fa; --card:#fff;
+    --amber:#b45309; --amberbg:#fef3c7; --red:#b91c1c; --redbg:#fee2e2;
+    --green:#15803d; --greenbg:#dcfce7; --blue:#1d4ed8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 64px}
+  header{background:var(--ink);color:#fff;padding:26px 0 22px;margin-bottom:22px}
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa7b8;margin:0 0 8px}
+  h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 10px;font-weight:700}
+  .sub{margin:0;color:#c3cbd6;font-size:15px;max-width:66ch}
+  .stamp{margin-top:14px;font-size:13px;color:#8b98a9}
+  .alert{background:var(--amberbg);border-left:4px solid var(--amber);padding:12px 14px;border-radius:0 6px 6px 0;margin:0 0 22px;font-size:14.5px}
+  .alert b{color:var(--amber)}
+  .bigrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 24px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .stat .n{font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stat .s{font-size:11.5px;color:#8b98a9;margin-top:6px}
+  h2{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+  input,select{width:100%;padding:10px 12px;font-size:15px;border:1px solid #cfd6df;border-radius:8px;background:#fff;color:var(--ink);font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  .btn{margin-top:14px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#243040}
+  #result{margin-top:16px}
+  .verdict{border-radius:10px;padding:14px 16px;font-size:14.5px}
+  .v-red{background:var(--redbg);border:1px solid #fecaca}
+  .v-amber{background:var(--amberbg);border:1px solid #fde68a}
+  .v-green{background:var(--greenbg);border:1px solid #bbf7d0}
+  .v-grey{background:#eef1f5;border:1px solid #dbe1e9}
+  .verdict h3{margin:0 0 6px;font-size:16px}
+  .verdict p{margin:6px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f5;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fbfcfd}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.03em}
+  .t-cancel{background:var(--redbg);color:var(--red)}
+  .t-change{background:var(--amberbg);color:var(--amber)}
+  .note{font-size:13px;color:var(--muted);margin-top:10px}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin:5px 0;font-size:14.5px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600;font-size:14.5px}
+  details p{margin:8px 0 0;font-size:14px;color:#333a44}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  footer a{color:var(--blue);word-break:break-all}
+  .src{font-size:12.5px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Railway Station Near Me · Fog season board</p>
+    <h1>Is your train cancelled in the fog?</h1>
+    <p class="sub">Every confirmed cancellation we can source, the date each train runs again, and a checker for your own train number and travel date.</p>
+    <p class="stamp">Last checked 30 November 2026, 15:00 IST · Sources listed at the foot of the page</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="alert">
+    <b>IMD dense-fog alert in force.</b> Dense fog over Haryana, Chandigarh and Delhi until the morning of <b>2 December</b>, over Himachal Pradesh until <b>3 December</b>, and dense-to-very-dense fog over Punjab until <b>2 December</b>. Visibility affects road, rail and air movement.
+  </div>
+
+  <div class="bigrow">
+    <div class="stat"><div class="n">45</div><div class="l">trains cancelled so far</div><div class="s">25 North Western Railway passenger trains + 20 East Central Railway trains</div></div>
+    <div class="stat"><div class="n">28 Feb</div><div class="l">the outer edge of the block</div><div class="s">Several cancellations run to 28 February 2027</div></div>
+    <div class="stat"><div class="n" id="countdown">—</div><div class="l">days until 28 February 2027</div><div class="s">Counted from today</div></div>
+  </div>
+
+  <h2>Check your train</h2>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label for="q">Train number or name</label>
+        <input id="q" list="trainlist" placeholder="e.g. 14542 or Chandigarh" autocomplete="off">
+        <datalist id="trainlist"></datalist>
+      </div>
+      <div>
+        <label for="d">Your travel date</label>
+        <input id="d" type="date" value="2026-12-10">
+      </div>
+    </div>
+    <button class="btn" id="go">Check this train and date</button>
+    <div id="result"></div>
+  </div>
+
+  <h2>Confirmed cancellations and changes</h2>
+  <table>
+    <thead>
+      <tr><th>Train</th><th>Number</th><th>Status</th><th>Runs again / window</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">Eight confirmed entries below. The 45-train total is the railway's own figure; individual numbers for every one of the 45 are not published in a single list, so this table shows only what we could source train by train. Always confirm on NTES or the station board before you travel.</p>
+
+  <h2>Why this winter is worse than the alert suggests</h2>
+  <ul>
+    <li>Fog does not only delay trains — it cancels them weeks ahead. East Central Railway has cut 20 trains until 28 February 2027, and North Western Railway has cut 25 passenger trains, because a train that starts four hours late in Punjab stays late for its whole round trip.</li>
+    <li>The Railway Board told zonal railways on 29 November to intensify track patrolling, improve signal visibility and equip loco pilots with fog safety devices — the operating response to the same forecast.</li>
+    <li>Long-distance trains from Delhi towards Punjab, Jammu, Chandigarh and Uttar Pradesh are the ones to check first: they leave in the fog window, between roughly 4 am and 10 am.</li>
+  </ul>
+
+  <h2>Questions people ask on a fog morning</h2>
+  <details><summary>My train is not on the list. Is it running?</summary><p>Probably, but possibly late. This board lists confirmed cancellations, not delays. A train can run four to six hours late without ever being cancelled, so check the live running status on NTES for your number before you leave for the station.</p></details>
+  <details><summary>Can I get a refund if the railway cancels my train?</summary><p>Yes — a cancelled train is a full refund, and it is automatic for e-tickets: the money returns to the account you paid from, usually within three to seven working days. You do not need to file a TDR for a railway-cancelled train. For a train that merely runs late, the refund rules are different and depend on how late it is.</p></details>
+  <details><summary>Why is a train cancelled in December for a date in February?</summary><p>Because the cancellation is a timetable decision, not a weather decision. Railways publish a fog-season block in advance so that rakes and crews can be re-planned. The block is reviewed as the season progresses, and trains are sometimes restored early.</p></details>
+  <details><summary>Which stations are worst affected?</summary><p>The ones inside the fog belt: Delhi, Ambala, Chandigarh, Amritsar, Jalandhar, Ludhiana, Bathinda, Patiala, Panchkula and the Punjab belt, plus the eastern end at Lucknow, Varanasi, Prayagraj and Gorakhpur. Find your nearest station on the map before you plan a night departure.</p></details>
+
+  <h2>Sources</h2>
+  <p class="src">
+    45-train cancellation count and the 25 + 20 split: Haribhoomi, 30 November 2026 — <a href="https://www.haribhoomi.com/national/news/north-india-severe-cold-dense-fog-45-trains-cancelled-south-india-rain-forecast-123988">haribhoomi.com</a>.<br>
+    Train-by-train cancellation and change list, including the 28 February 2027 outer date: Prabhat Khabar, 20 November 2026 — <a href="https://www.prabhatkhabar.com/national/fog-disrupts-train-services-passengers-face-delays">prabhatkhabar.com</a>.<br>
+    IMD dense-fog alert dates by state: UNI, 29 November 2026 — <a href="https://www.uniindia.com/north-india/imd-warns-of-dense-fog-over-haryana-punjab-delhi-and-chandigarh-road-rail-and-air-transport-may-be-a/260642">uniindia.com</a>; CNBC TV18, 30 November 2026 — <a href="https://www.cnbctv18.com/india/imd-weather-update-rain-thunderstorms-andaman-dense-fog-up-punjab-november-30-20043891.htm">cnbctv18.com</a>.<br>
+    Railway Board winter measures: The Indian Express, 29 November 2026 — <a href="https://indianexpress.com/article/india/indian-railways-fog-preparations-winter-train-disruptions-10983709/">indianexpress.com</a>.
+  </p>
+
+  <footer>
+    Prototype built by Newsjack Radar for the SKM Studio Network portfolio. Cancellations are the railway's decisions and change without notice; this page is a reading aid, not an official timetable. Verify on NTES before travelling.
+  </footer>
+</div>
+
+<script>
+var TRAINS = [
+  {no:"14542", name:"Amritsar – Chandigarh Express", route:"Amritsar Jn → Chandigarh", status:"cancelled",
+   from:"2026-12-02", to:"2027-03-01", note:"Cancelled for the whole fog block"},
+  {no:"14541", name:"Chandigarh – Amritsar Express", route:"Chandigarh → Amritsar Jn", status:"cancelled",
+   from:"2026-12-01", to:"2027-02-28", note:"Cancelled for the whole fog block"},
+  {no:"14630", name:"Firozpur – Chandigarh Express", route:"Firozpur Cantt → Chandigarh", status:"cancelled",
+   from:"2026-12-01", to:"2027-02-28", note:"Daily cancellation through the block"},
+  {no:"14629", name:"Chandigarh – Firozpur Express", route:"Chandigarh → Firozpur Cantt", status:"cancelled",
+   from:"2026-12-01", to:"2027-02-28", note:"Daily cancellation through the block"},
+  {no:"15903", name:"Dibrugarh – Chandigarh Express", route:"Dibrugarh → Chandigarh", status:"changed",
+   from:"2026-12-01", to:"2027-02-28", note:"Running dates revised — confirm your date"},
+  {no:"12207", name:"Kathgodam – Jammu Tawi Express", route:"Kathgodam → Jammu Tawi", status:"changed",
+   from:"2026-12-01", to:"2027-02-28", note:"Running dates revised — confirm your date"},
+  {no:"14605", name:"Rishikesh – Jammu Tawi Express", route:"Yog Nagari Rishikesh → Jammu Tawi", status:"changed",
+   from:"2026-12-01", to:"2027-02-28", note:"Running dates revised — confirm your date"},
+  {no:"14504", name:"Katra – Kalka Express", route:"Shri Mata Vaishno Devi Katra → Kalka", status:"changed",
+   from:"2026-12-01", to:"2027-02-28", note:"Running dates revised — confirm your date"}
+];
+
+var DAY = 86400000;
+function iso(d){ return d.toISOString().slice(0,10); }
+function parse(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+function fmt(ms){ return new Date(ms).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}); }
+function daysBetween(a,b){ return Math.round((b-a)/DAY); }
+
+/* countdown to the outer edge of the block */
+(function(){
+  var today = Date.UTC(2026,10,30);
+  var end = Date.UTC(2027,1,28);
+  var n = daysBetween(today,end);
+  document.getElementById("countdown").textContent = n;
+})();
+
+/* populate the datalist */
+(function(){
+  var dl = document.getElementById("trainlist");
+  TRAINS.forEach(function(t){
+    var o1 = document.createElement("option"); o1.value = t.no; o1.label = t.name; dl.appendChild(o1);
+    var o2 = document.createElement("option"); o2.value = t.name; dl.appendChild(o2);
+  });
+})();
+
+/* render the table */
+(function(){
+  var tb = document.getElementById("rows");
+  TRAINS.forEach(function(t){
+    var tr = document.createElement("tr");
+    var cls = t.status === "cancelled" ? "t-cancel" : "t-change";
+    var word = t.status === "cancelled" ? "Cancelled" : "Dates changed";
+    tr.innerHTML = "<td><b>"+t.name+"</b><div style='color:#5b6673;font-size:12.5px'>"+t.route+"</div></td>"+
+                   "<td>"+t.no+"</td>"+
+                   "<td><span class='tag "+cls+"'>"+word+"</span></td>"+
+                   "<td>"+fmt(parse(t.from))+" – "+fmt(parse(t.to))+"<div style='color:#5b6673;font-size:12.5px'>"+t.note+"</div></td>";
+    tb.appendChild(tr);
+  });
+})();
+
+/* the checker */
+document.getElementById("go").addEventListener("click", function(){
+  var q = document.getElementById("q").value.trim().toLowerCase();
+  var dval = document.getElementById("d").value;
+  var out = document.getElementById("result");
+
+  if(!q){ out.innerHTML = "<div class='verdict v-grey'><h3>Enter a train number or name</h3><p>Try 14542, or type “Chandigarh”.</p></div>"; return; }
+  if(!dval){ out.innerHTML = "<div class='verdict v-grey'><h3>Pick a travel date</h3><p>The answer depends on the date, not just the train.</p></div>"; return; }
+
+  var hit = TRAINS.filter(function(t){
+    return t.no === q || t.no.indexOf(q) === 0 || t.name.toLowerCase().indexOf(q) > -1 || t.route.toLowerCase().indexOf(q) > -1;
+  });
+
+  var travel = parse(dval);
+
+  if(hit.length === 0){
+    out.innerHTML = "<div class='verdict v-grey'><h3>Not on the confirmed list</h3>"+
+      "<p>We have no sourced cancellation for “"+q.replace(/</g,"&lt;")+"”. That does not mean it is on time — fog delays trains that still run. Check live running status on NTES for "+fmt(travel)+" before you leave.</p></div>";
+    return;
+  }
+
+  var html = "";
+  hit.slice(0,4).forEach(function(t){
+    var a = parse(t.from), b = parse(t.to);
+    if(t.status === "cancelled"){
+      if(travel >= a && travel <= b){
+        var left = daysBetween(travel, b);
+        html += "<div class='verdict v-red'><h3>Cancelled on "+fmt(travel)+"</h3>"+
+          "<p><b>"+t.no+" "+t.name+"</b> is cancelled from "+fmt(a)+" to "+fmt(b)+". Your date falls inside that window.</p>"+
+          "<p>The block lifts on <b>"+fmt(b+DAY)+"</b> — "+left+" days after your travel date. A railway cancellation is a full automatic refund for e-tickets; you do not need to file a TDR.</p></div>";
+      } else if(travel < a){
+        html += "<div class='verdict v-amber'><h3>Runs before "+fmt(a)+", cancelled after</h3>"+
+          "<p><b>"+t.no+" "+t.name+"</b> is cancelled from "+fmt(a)+" to "+fmt(b)+". On "+fmt(travel)+" the cancellation has not started — but it is "+daysBetween(travel,a)+" days away, so book the return leg with care.</p></div>";
+      } else {
+        html += "<div class='verdict v-green'><h3>Outside the block</h3>"+
+          "<p><b>"+t.no+" "+t.name+"</b> was cancelled only from "+fmt(a)+" to "+fmt(b)+". Your date of "+fmt(travel)+" is after the block, which lifted on "+fmt(b+DAY)+". Confirm the restoration on NTES — blocks are sometimes extended.</p></div>";
+      }
+    } else {
+      var inside = travel >= a && travel <= b;
+      html += "<div class='verdict "+(inside?"v-amber":"v-green")+"'><h3>"+(inside?"Dates revised — check your date":"Outside the revised window")+"</h3>"+
+        "<p><b>"+t.no+" "+t.name+"</b> has revised running dates between "+fmt(a)+" and "+fmt(b)+". "+
+        (inside ? "Your date of "+fmt(travel)+" sits inside that window, so confirm the train actually runs that day before booking." :
+                   "Your date of "+fmt(travel)+" sits outside that window.")+"</p></div>";
+    }
+  });
+  out.innerHTML = html;
+});
+</script>
+</body>
+</html>
