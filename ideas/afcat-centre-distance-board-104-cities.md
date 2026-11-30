@@ -2,7 +2,7 @@
 
 **PARK** · notion score 34/45 · revival **7/10** · T2 · Portfolio asset · 62-day window · revisit 2027-01-20 — a week before the city intimation slip, so the dataset swap is ready the day the data lands
 
-Notion card: <https://app.notion.com/p/428d732a925f814fbb36dc3609a14add>
+Notion card: <https://app.notion.com/p/428d732a925f81dd8ac1c323a0c85a75>
 
 ## Where it would live
 

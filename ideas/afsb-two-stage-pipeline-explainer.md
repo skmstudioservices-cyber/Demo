@@ -2,7 +2,7 @@
 
 **PARK** · notion score 31/45 · revival **6/10** · T4 · Portfolio asset · 365-day window · revisit 2027-02-01 — the day results are expected, so the page goes live with the spike rather than before it
 
-Notion card: <https://app.notion.com/p/428d732a925f81d984bfc25fa4962648>
+Notion card: <https://app.notion.com/p/428d732a925f81b5a59de20d77b44ab0>
 
 ## Where it would live
 

@@ -2,7 +2,7 @@
 
 **PARK** · notion score 36/45 · revival **8/10** · T4 · Portfolio asset · 365-day window · revisit 2027-01-05 — once the UPSC 2027 calendar and the AFCAT 02/2027 notification date are both published
 
-Notion card: <https://app.notion.com/p/428d732a925f81239f93cecf793dfc51>
+Notion card: <https://app.notion.com/p/428d732a925f81a2ae56ebb9f2e0b438>
 
 ## Where it would live
 
