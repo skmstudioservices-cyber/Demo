@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Live beacon analytics — SKM Studio</title>
+<style>
+  :root{
+    --bg:#f5f3f0; --surface:#fffdfb; --line:#e2dcd4; --ink:#191715; --dim:#6d665e;
+    --copper:#a3541f; --copper-soft:#f2e3d8; --ok:#3f6b46; --bad:#a33a2b; --bad-soft:#f6e2de;
+    --mono:"Fragment Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#121110;--surface:#1a1817;--line:#2e2a26;--ink:#efe9e2;--dim:#9a9188;
+      --copper:#e08b52;--copper-soft:#33241a;--ok:#8fbd93;--bad:#e08a7c;--bad-soft:#33201c;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 60px}
+  header{padding:34px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .kick{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:10px}
+  h1{font-size:clamp(1.6rem,3.6vw,2.15rem);margin:0 0 10px;letter-spacing:-.02em;line-height:1.1}
+  .sub{color:var(--dim);margin:0;max-width:66ch;font-size:.95rem}
+  .state{display:flex;align-items:center;gap:9px;margin-top:16px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex:none}
+  .dot.live{background:var(--ok)} .dot.dead{background:var(--bad)}
+  /* kpis */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .kpi .v{font-family:var(--mono);font-size:1.75rem;line-height:1;font-variant-numeric:tabular-nums}
+  .kpi .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:7px}
+  /* sections */
+  section{margin-bottom:26px}
+  h2{font-size:1.02rem;margin:0 0 4px;letter-spacing:-.01em}
+  .lead{color:var(--dim);font-size:.85rem;margin:0 0 12px}
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:460px}
+  th{text-align:left;padding:9px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--copper-soft)}
+  td.num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.path{font-family:var(--mono);font-size:11.5px;overflow-wrap:anywhere;color:var(--dim)}
+  .empty{padding:22px 16px;text-align:center;color:var(--dim);font-size:.88rem}
+  .empty b{display:block;color:var(--ink);margin-bottom:4px;font-size:.95rem}
+  /* chart */
+  .chart{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .bars{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:10px}
+  .bars div{flex:1;background:var(--copper);border-radius:2px 2px 0 0;min-height:2px;opacity:.85}
+  .axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:6px}
+  .note{background:var(--bad-soft);border-left:3px solid var(--bad);padding:11px 14px;border-radius:0 6px 6px 0;font-size:.85rem;color:var(--dim);margin-top:14px}
+  .note b{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding-top:14px;margin-top:26px;color:var(--dim);font-size:.8rem;font-family:var(--mono);line-height:1.7}
+  footer a{color:var(--copper);text-decoration:none}
+  code{font-family:var(--mono);font-size:11.5px;background:var(--copper-soft);padding:1px 5px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">Live · first-party beacon</div>
+    <h1>What the beacon is actually collecting</h1>
+    <p class="sub">Read straight from the <code>events</code> table on every page load. No login, no cached report, no invented numbers — if a figure is zero, the table is empty and it says so.</p>
+    <div class="state"><span class="dot" id="dot"></span><span id="status">Connecting to the collector…</span></div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v" id="k-events">—</div><div class="k">Total events</div></div>
+    <div class="kpi"><div class="v" id="k-24h">—</div><div class="k">Last 24 h</div></div>
+    <div class="kpi"><div class="v" id="k-7d">—</div><div class="k">Last 7 days</div></div>
+    <div class="kpi"><div class="v" id="k-hosts">—</div><div class="k">Sites reporting</div></div>
+    <div class="kpi"><div class="v" id="k-dwell">—</div><div class="k">Avg dwell (s)</div></div>
+    <div class="kpi"><div class="v" id="k-scroll">—</div><div class="k">Avg scroll %</div></div>
+  </div>
+
+  <section>
+    <h2>Last 30 days</h2>
+    <p class="lead">Events per day, newest on the right.</p>
+    <div class="chart">
+      <div class="bars" id="bars"></div>
+      <div class="axis"><span id="axis-from">—</span><span id="axis-to">—</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Which sites are reporting</h2>
+    <p class="lead">Host taken from the beacon path. Dwell and scroll are per-event averages.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Host</th><th class="num">Events</th><th class="num">Paths</th><th class="num">Dwell</th><th class="num">Scroll</th></tr></thead>
+        <tbody id="hosts"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Top paths, last 7 days</h2>
+    <p class="lead">What people actually opened.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Path</th><th class="num">Events</th><th class="num">Dwell</th></tr></thead>
+        <tbody id="paths"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What people searched for</h2>
+    <p class="lead">The <code>kw</code> field — the term typed into a site's search box. This is the part Search Console cannot give you.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Keyword</th><th class="num">Times</th></tr></thead>
+        <tbody id="kws"></tbody>
+      </table>
+    </div>
+    <div class="note" id="kw-note" style="display:none"><b>No keywords yet.</b> The beacon only records a keyword when someone uses the city or search box on a site — and only on the sites that carry the beacon file.</div>
+  </section>
+
+  <footer>
+    Source: <code>GET https://digipincode.india-in.workers.dev/api/events-summary</code> · read-only aggregates · no cookies, no IP, no session IDs<br>
+    Storage: D1 <code>pincode-india-db</code> → table <code>events</code> · the analytics-db pipeline is separate and still empty · <a href="/builds/">back to builds</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var API = "https://digipincode.india-in.workers.dev/api/events-summary";
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function n(v){ return (v == null) ? "—" : Number(v).toLocaleString("en-IN"); }
+  function emptyRow(cols, title, msg){
+    return '<tr><td colspan="' + cols + '"><div class="empty"><b>' + esc(title) + '</b>' + esc(msg) + '</div></td></tr>';
+  }
+
+  function render(d){
+    var t = d.totals || {};
+    document.getElementById("dot").className = "dot " + (Number(t.events) > 0 ? "live" : "dead");
+    document.getElementById("status").textContent = Number(t.events) > 0
+      ? "Live · " + n(t.events) + " events · last write " + (t.last_event || "unknown")
+      : "Connected, but the events table is empty";
+
+    document.getElementById("k-events").textContent = n(t.events);
+    document.getElementById("k-24h").textContent = n(t.last_24h);
+    document.getElementById("k-7d").textContent = n(t.last_7d);
+    document.getElementById("k-hosts").textContent = n((d.byHost || []).length);
+    document.getElementById("k-dwell").textContent = t.avg_dwell_s == null ? "—" : t.avg_dwell_s;
+    document.getElementById("k-scroll").textContent = t.avg_scroll_pct == null ? "—" : t.avg_scroll_pct;
+
+    var days = (d.byDay || []).slice().reverse();
+    var bars = document.getElementById("bars");
+    if (days.length) {
+      var max = Math.max.apply(null, days.map(function(x){ return x.events; })) || 1;
+      bars.innerHTML = days.map(function(x){
+        return '<div style="height:' + Math.max(2, Math.round(x.events / max * 90)) + 'px" title="' + esc(x.day) + ': ' + n(x.events) + '"></div>';
+      }).join("");
+      document.getElementById("axis-from").textContent = days[0].day;
+      document.getElementById("axis-to").textContent = days[days.length - 1].day;
+    } else {
+      bars.innerHTML = "";
+      document.getElementById("axis-from").textContent = "no data";
+      document.getElementById("axis-to").textContent = "—";
+    }
+
+    document.getElementById("hosts").innerHTML = (d.byHost || []).length
+      ? d.byHost.map(function(h){
+          return "<tr><td>" + esc(h.host) + "</td><td class='num'>" + n(h.events) + "</td><td class='num'>" + n(h.paths) +
+                 "</td><td class='num'>" + (h.avg_dwell_s == null ? "—" : h.avg_dwell_s) + "</td><td class='num'>" +
+                 (h.avg_scroll_pct == null ? "—" : h.avg_scroll_pct) + "</td></tr>";
+        }).join("")
+      : emptyRow(5, "No sites reporting yet", "The beacon posts to the collector, but the table has no rows in this window.");
+
+    document.getElementById("paths").innerHTML = (d.topPaths || []).length
+      ? d.topPaths.map(function(p){
+          return "<tr><td class='path'>" + esc(p.path) + "</td><td class='num'>" + n(p.events) + "</td><td class='num'>" +
+                 (p.avg_dwell_s == null ? "—" : p.avg_dwell_s) + "</td></tr>";
+        }).join("")
+      : emptyRow(3, "No paths in the last 7 days", "Nothing opened, or the beacon is not firing on the sites you expect.");
+
+    var kw = d.keywords || [];
+    document.getElementById("kws").innerHTML = kw.length
+      ? kw.map(function(k){ return "<tr><td>" + esc(k.kw) + "</td><td class='num'>" + n(k.n) + "</td></tr>"; }).join("")
+      : emptyRow(2, "No keywords recorded", "Only fires when someone types in a site's search box.");
+    document.getElementById("kw-note").style.display = kw.length ? "none" : "block";
+  }
+
+  function fail(msg){
+    document.getElementById("dot").className = "dot dead";
+    document.getElementById("status").textContent = "Collector unreachable: " + msg;
+    ["k-events","k-24h","k-7d","k-hosts","k-dwell","k-scroll"].forEach(function(id){ document.getElementById(id).textContent = "—"; });
+    document.getElementById("hosts").innerHTML = emptyRow(5, "Endpoint unreachable", msg);
+    document.getElementById("paths").innerHTML = emptyRow(3, "Endpoint unreachable", msg);
+    document.getElementById("kws").innerHTML = emptyRow(2, "Endpoint unreachable", msg);
+  }
+
+  fetch(API, { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){ fail(e.message || "network error"); });
+})();
+</script>
+</body>
+</html>
