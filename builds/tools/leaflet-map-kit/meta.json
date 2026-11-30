@@ -1,0 +1,29 @@
+{
+  "slug": "leaflet-map-kit",
+  "title": "Leaflet map kit",
+  "concept": "The map every near-me site should ship: clustering, geolocation, search, custom pins and a synced list on free OpenStreetMap tiles",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "all 60 near-me sites",
+  "target_url_path": "/ (shared map component)",
+  "tier": "T4",
+  "score": 0,
+  "verdict": "BUILD NEXT",
+  "built": "2026-11-30",
+  "publish_by": "2026-12-15",
+  "hard_stop": "2027-03-31",
+  "source_trend": "https://github.com/skmstudioservices-cyber/toiletsnearme",
+  "source_date": "2026-11-30",
+  "formula": "distance = haversine(mapCentre, pin); the list shows the 12 nearest pins, re-sorted on every moveend",
+  "sample_run": "Mumbai centre 19.076,72.877 to Powai 19.1197,72.9051 = 3.4 km, so Powai ranks above Thane at 21 km",
+  "self_contained": false,
+  "external_requests": [
+    "unpkg.com (Leaflet 1.9.4 + markercluster 1.5.3) - self-host before promoting",
+    "tile.openstreetmap.org (ODbL - attribution required)"
+  ],
+  "artefacts": {
+    "prototype": "index.html"
+  },
+  "promote": "Self-host leaflet.js and leaflet.css inside the site repo, swap the DATA array for the site's real feed, keep the OSM attribution, and render pins by viewport rather than all at once.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

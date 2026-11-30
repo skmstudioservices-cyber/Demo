@@ -131,6 +131,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Leaflet map kit</h2><span class="pill">staging</span></div>
+      <p class="concept">The map every near-me site should ship: clustering, geolocation, search, custom pins and a synced list on free OpenStreetMap tiles</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>all 60 near-me sites</code> &rarr; <code>/ (shared map component)</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>distance = haversine(mapCentre, pin); the list shows the 12 nearest pins, re-sorted on every moveend</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai centre 19.076,72.877 to Powai 19.1197,72.9051 = 3.4 km, so Powai ranks above Thane at 21 km</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/leaflet-map-kit/">Open build</a>
+        <a href="/builds/tools/leaflet-map-kit/spec.md">Spec</a>
+        <a href="/builds/tools/leaflet-map-kit/draft.md">Draft</a>
+        <a href="/builds/tools/leaflet-map-kit/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The ₹325 Gap — LPG Cylinder Cost Calculator</h2><span class="pill">staging</span></div>
       <p class="concept">LPG cylinder price board — the 1 December revision across 11 cities</p>
       <dl>
