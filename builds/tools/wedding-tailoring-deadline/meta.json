@@ -1,0 +1,28 @@
+{
+  "slug": "wedding-tailoring-deadline",
+  "title": "Wedding Tailoring Deadline Calculator",
+  "concept": "The 7 December dates are the last ones — wedding tailoring deadline calculator",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "tailorshopnearme",
+  "target_url_path": "/wedding-tailoring-deadline/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-11-30",
+  "publish_by": "2026-12-02",
+  "hard_stop": "2026-12-12",
+  "source_trend": "https://cait.in/%E2%82%B97-5-lakh-crore-wedding-economy-india-gears-up-for-its-biggest-wedding-business-boom-52-lakh-weddings-in-25-days-indias-consumption-engine-set-for-an-unprecedented-surge/",
+  "source_date": "2026-11-24",
+  "formula": "lead_days = stitch_days + 5 x (fittings - 1) + buffer; hand_over = wedding_date - lead_days; slack = hand_over - today; verdict from slack (>=7 comfortable, 1-6 tight, 0 today is the last day, <0 missed)",
+  "sample_run": "Plain blouse (stitch_days 12, buffer 5), 2 fittings, wedding 2026-12-12, today 2026-11-30: lead = 12 + 5 x (2-1) + 5 = 22 days; hand over by 2026-12-12 - 22 = 2026-11-20; slack = 2026-11-20 - 2026-11-30 = -10 days, missed by 10. Fallback computed on the same model: alteration (2 + 0 + 2 = 4 days) -> hand over by 2026-12-08, +8 days, works. Cross-check on the same run: semi-stitched lehenga (30, 3 fittings, buffer 5 = 45 days) for the 2027-01-15 season opener lands on 2026-12-01, slack +1, tight; heavy bridal (45, 4 fittings, buffer 5 = 65 days) landed on 2026-11-11, missed by 19.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html into tailorshopnearme at /wedding-tailoring-deadline/, drop the noindex meta, add the WebApplication and FAQPage JSON-LD from spec.md, create the city tailor pages (/delhi/tailors, /mumbai/tailors, /lucknow/tailors, /bengaluru/tailors) the result card hands off to, and wire the featured-listing upsell sold to shops in the peak fortnight. Refresh the file on 2027-01-15 with the next season's muhurat list, titled 'the season reopens: book by 1 December for a January lehenga'.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

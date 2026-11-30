@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Is there still time to get it stitched? — Wedding tailoring deadline calculator</title>
+<meta name="description" content="Seven wedding dates are left in 2026. Enter your date and outfit: the calculator returns the last day the cloth can reach the tailor, and which of the seven dates your outfit can still make.">
+<style>
+:root{
+  --paper:#faf6ef; --paper-2:#f3ece0; --card:#fffdf8; --ink:#201a17; --ink-soft:#4a4038;
+  --dim:#7a6d61; --rule:#e2d7c6; --rule-hard:#cdbfa8;
+  --maroon:#7b1e2b; --maroon-deep:#5a1420; --maroon-soft:#f0dde0;
+  --gold:#a8792c; --gold-soft:#f5e9cf;
+  --green:#2f6b4f; --green-soft:#dcebe2;
+  --amber:#9a6410; --amber-soft:#f7e8c9;
+  --red:#9b2020; --red-soft:#f6dcdc;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:"Charter",Georgia,"Times New Roman",serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 0 rgba(32,26,23,.04),0 8px 24px -18px rgba(32,26,23,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#151210; --paper-2:#1c1815; --card:#1f1a17; --ink:#f4ece0; --ink-soft:#d8cbbd;
+    --dim:#9c8e80; --rule:#332b25; --rule-hard:#463b32;
+    --maroon:#e08a95; --maroon-deep:#f0b3bb; --maroon-soft:#3a1f24;
+    --gold:#dcb264; --gold-soft:#3a2d18;
+    --green:#7fc39f; --green-soft:#1d2f26;
+    --amber:#e0b063; --amber-soft:#332611;
+    --red:#e58a8a; --red-soft:#33191a;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 24px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 17px/1.62 var(--font-body);
+  background-image:radial-gradient(1200px 500px at 50% -180px,var(--maroon-soft),transparent 70%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--maroon);text-underline-offset:2px}
+.kicker{font:600 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--maroon);margin:0 0 14px}
+.top{padding:44px 0 8px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,5.2vw,3.15rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--maroon)}
+.lede{font-size:1.09rem;color:var(--ink-soft);max-width:64ch;margin:0 0 18px}
+.lede b{color:var(--ink);font-weight:600}
+.stamp{display:flex;gap:10px;flex-wrap:wrap;font:600 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 30px}
+.stamp span{border:1px solid var(--rule-hard);border-radius:2px;padding:6px 9px}
+
+/* hero verdict */
+.hero{
+  background:linear-gradient(180deg,var(--card),var(--paper-2));
+  border:1px solid var(--rule-hard);border-radius:3px;padding:26px 26px 22px;margin:0 0 34px;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start;
+}
+.hero-label{font:600 10px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.big{font-family:var(--font-display);font-size:clamp(3.1rem,10vw,4.6rem);line-height:.92;letter-spacing:-.03em;margin:0;color:var(--maroon)}
+.big small{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:12px;line-height:1.5}
+.hero p{margin:0 0 10px;color:var(--ink-soft)}
+.hero p:last-child{margin-bottom:0}
+.hero .rule-top{border-top:1px solid var(--rule);padding-top:14px;margin-top:14px;font-size:.95rem}
+
+/* sections */
+section{margin:0 0 42px}
+.section-label{font:600 10px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.section-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--maroon);flex:none}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.16;letter-spacing:-.01em;margin:0 0 10px}
+h3{font-family:var(--font-display);font-weight:400;font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 14px}
+.sub{color:var(--dim);font-size:.95rem}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--rule-hard);border-radius:3px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.field{margin:0 0 16px}
+.field:last-of-type{margin-bottom:6px}
+label{display:block;font:600 10px/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+input[type=date],input[type=number],select{
+  width:100%;font:400 16px/1.4 var(--font-body);color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule-hard);border-radius:2px;padding:10px 11px;min-width:0;
+}
+input:focus,select:focus{outline:2px solid var(--maroon);outline-offset:1px}
+.check{display:flex;gap:10px;align-items:flex-start;font:400 .95rem/1.45 var(--font-body);color:var(--ink-soft);margin:2px 0 0}
+.check input{margin:4px 0 0;accent-color:var(--maroon)}
+.hint{font:400 11.5px/1.5 var(--font-mono);color:var(--dim);margin:6px 0 0}
+
+.result{border-left:2px solid var(--maroon);padding-left:18px}
+.result .date{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.1;margin:2px 0 4px;letter-spacing:-.01em}
+.verdict{display:inline-block;font:600 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:2px;margin:10px 0 14px}
+.v-ok{background:var(--green-soft);color:var(--green)}
+.v-tight{background:var(--amber-soft);color:var(--amber)}
+.v-today{background:var(--maroon-soft);color:var(--maroon)}
+.v-miss{background:var(--red-soft);color:var(--red)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem;margin:0 0 12px}
+.kv dt{font:600 10px/1.7 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kv dd{margin:0;min-width:0;overflow-wrap:break-word}
+.eq{font:400 12.5px/1.7 var(--font-mono);background:var(--gold-soft);border:1px solid var(--rule);border-radius:2px;padding:11px 13px;margin:12px 0 0;overflow-wrap:break-word;color:var(--ink-soft)}
+.eq b{color:var(--ink)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule-hard);border-radius:3px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--paper-2);font:600 9.5px/1.3 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-hard);z-index:1}
+tbody tr:nth-child(even){background:rgba(122,109,97,.045)}
+tbody tr:hover{background:var(--gold-soft)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--font-mono);font-size:.84rem}
+td.date{font-family:var(--font-mono);font-size:.82rem;white-space:nowrap}
+.mark{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.m-ok{background:var(--green)}
+.m-no{background:var(--red)}
+.cell-no{color:var(--dim)}
+.today{outline:2px solid var(--gold);outline-offset:-2px}
+
+/* sources + faq */
+.srcs{list-style:none;padding:0;margin:0;font-size:.9rem}
+.srcs li{padding:11px 0;border-bottom:1px solid var(--rule);min-width:0;overflow-wrap:break-word}
+.srcs li:last-child{border-bottom:0}
+.srcs b{font-weight:600;color:var(--ink)}
+.srcs span{display:block;font:400 11px/1.5 var(--font-mono);color:var(--dim);margin-top:3px}
+details{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:0;margin:0 0 10px}
+details[open]{border-color:var(--rule-hard)}
+summary{cursor:pointer;padding:14px 18px;font-family:var(--font-display);font-size:1.03rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--font-mono);color:var(--maroon);margin-right:10px;display:inline-block;width:10px}
+details[open] summary::before{content:"–"}
+details .body{padding:0 18px 16px;color:var(--ink-soft);font-size:.96rem}
+details .body p:last-child{margin-bottom:0}
+.note{background:var(--gold-soft);border:1px solid var(--rule);border-left:2px solid var(--gold);border-radius:2px;padding:14px 16px;font-size:.93rem;color:var(--ink-soft)}
+footer{border-top:1px solid var(--rule-hard);margin-top:20px;padding-top:18px;font:400 12px/1.7 var(--font-mono);color:var(--dim)}
+footer a{color:var(--maroon)}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .calc{grid-template-columns:1fr}
+  .result{border-left:0;border-top:2px solid var(--maroon);padding:18px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">tailorshopnearme · staging build</p>
+  <h1>Seven wedding dates are left. <em>Is there still time to get it stitched?</em></h1>
+  <p class="lede">India is holding about <b>52 lakh weddings between 21 November and 15 December 2026</b>. The last vivah muhurat of the year is <b>12 December</b>; the next is 15 January 2027. This calculator takes your date and your outfit and returns the last day the cloth can reach a tailor — then shows which of the seven dates your outfit can still make.</p>
+  <div class="stamp">
+    <span>Built 30 Nov 2026</span>
+    <span>No login</span>
+    <span>Works offline</span>
+    <span>7 muhurats · 2 to 12 Dec</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <p class="hero-label">Today</p>
+    <p class="big" id="todayBig">—<small id="todaySub">reading your clock</small></p>
+  </div>
+  <div>
+    <p class="hero-label">What is actually still possible</p>
+    <p id="heroLine">—</p>
+    <p class="rule-top" id="heroTail">Every number below is computed from the same formula, printed in full under the tables. Change the date and the answer changes.</p>
+  </div>
+</div>
+
+<section>
+  <p class="section-label">Step one</p>
+  <h2>Your date and your outfit</h2>
+  <p class="sub">Lead times are peak-season, taken from Indian tailoring and boutique guidance published in 2026. Every figure is sourced under the methodology.</p>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="field">
+        <label for="wedding">Wedding date</label>
+        <input type="date" id="wedding" value="2026-12-12" min="2026-11-30" max="2027-12-31">
+        <p class="hint">The seven 2026 dates: 2, 3, 4, 5, 6, 11, 12 December.</p>
+      </div>
+      <div class="field">
+        <label for="tier">What has to be made</label>
+        <select id="tier">
+          <option value="alteration">Alteration only — buy ready-made, fit it</option>
+          <option value="express">Express plain blouse — 3-day doorstep service</option>
+          <option value="blouse" selected>Plain blouse or suit, made to order</option>
+          <option value="aari">Occasion blouse with aari / maggam work</option>
+          <option value="semi">Semi-stitched lehenga plus alterations</option>
+          <option value="bridal">Heavy bridal lehenga — zardozi or full aari</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fittings">Fittings you want</label>
+        <input type="number" id="fittings" value="2" min="1" max="6" step="1">
+        <p class="hint">Each fitting beyond the first adds 5 days between trials.</p>
+      </div>
+      <div class="field">
+        <label>Distance</label>
+        <div class="check"><input type="checkbox" id="transit"><span>Fabric goes by courier, or the tailor is in another city (+5 days)</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="result">
+        <p class="hero-label">Hand the cloth over by</p>
+        <p class="date" id="handover">—</p>
+        <p class="sub" id="handoverSub">—</p>
+        <div class="verdict" id="verdict">—</div>
+        <dl class="kv">
+          <dt>Lead time</dt><dd id="leadOut">—</dd>
+          <dt>Slack</dt><dd id="slackOut">—</dd>
+          <dt>Muhurat</dt><dd id="muhuratOut">—</dd>
+          <dt>Fallback</dt><dd id="fallbackOut">—</dd>
+        </dl>
+        <p class="eq" id="eqOut">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Step two</p>
+  <h2>Which of the seven dates each outfit can still make</h2>
+  <p class="sub">Computed from today's date. A green dot means the cloth can still reach a tailor in time; the date under it is the last hand-over day. A red dot means that door is shut and the only route is the one in the next row up.</p>
+  <div class="tablewrap">
+    <table id="grid">
+      <thead>
+        <tr>
+          <th scope="col">Muhurat date</th>
+          <th scope="col">Nakshatra</th>
+          <th scope="col" class="num">Alteration<br><small>4 days</small></th>
+          <th scope="col" class="num">Express blouse<br><small>5 days</small></th>
+          <th scope="col" class="num">Plain blouse<br><small>22 days</small></th>
+          <th scope="col" class="num">Aari blouse<br><small>31 days</small></th>
+          <th scope="col" class="num">Semi lehenga<br><small>45 days</small></th>
+          <th scope="col" class="num">Bridal lehenga<br><small>65 days</small></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="hint" id="gridNote"></p>
+</section>
+
+<section>
+  <p class="section-label">Step three</p>
+  <h2>The 2027 season opener: 15 January</h2>
+  <p class="sub">Kharmas runs from 16 December 2026 to 14 January 2027, so there is no vivah muhurat in between. The first date after the pause is Friday 15 January 2027. For a January wedding the picture is completely different — and for one outfit, the booking window is closing now.</p>
+  <div class="tablewrap">
+    <table id="next">
+      <thead>
+        <tr><th scope="col">Outfit</th><th scope="col">Lead time</th><th scope="col">Hand over by</th><th scope="col" class="num">Slack from today</th><th scope="col">Verdict</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">The formula</p>
+  <h2>How every date on this page is computed</h2>
+  <p>One formula, five inputs, no hidden steps:</p>
+  <p class="eq" style="font-size:13.5px;line-height:1.9">
+    <b>lead_days = stitch_days + 5 × (fittings − 1) + buffer</b><br>
+    <b>hand_over = wedding_date − lead_days</b><br>
+    <b>slack = hand_over − today</b>
+  </p>
+  <div class="tablewrap" style="margin-top:14px">
+    <table id="params">
+      <thead><tr><th scope="col">Outfit</th><th scope="col" class="num">stitch_days</th><th scope="col" class="num">fittings (default)</th><th scope="col" class="num">buffer</th><th scope="col" class="num">lead at default</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="hint">Weights: stitch_days carries the model and ranges from 2 to 45 days. Each fitting beyond the first adds a flat 5 days (the gap between trials). The buffer is 2 days for alteration and express work, 5 days for made-to-order — the time to collect, try it on with the actual shoes and jewellery, and get one correction done. Verdict bands: slack 7 or more comfortable, 1–6 tight, 0 means today is the last day, below zero means missed.</p>
+</section>
+
+<section>
+  <p class="section-label">Where the numbers come from</p>
+  <h2>Sources, each with its date</h2>
+  <ul class="srcs">
+    <li><b>52 lakh weddings, ₹7.50 lakh crore, 21 November – 15 December 2026.</b> CAIT report, published 24 November 2026; carried by India Today (19 Nov 2026), Hindustan Times (20 Nov 2026) and The Economic Times (19 Nov 2026). Apparel, sarees and garments are put at ₹90,000 crore of it. These are CAIT projections, not audited figures.<span>cait.in · 24 Nov 2026</span></li>
+    <li><b>The seven December muhurats: 2, 3, 4, 5, 6, 11 and 12 December 2026.</b> Drik Panchang list for New Delhi, reproduced by four independent panchang sites. Regional lists differ; several panchangs also list dates in late November and early December that this table does not.<span>KismatAstro, updated 5 Nov 2026 · SanatanBodh, updated 20 Oct 2026 · MyKundli · Gulabi Card, checked 24 Nov 2026</span></li>
+    <li><b>Kharmas: 16 December 2026 to 14 January 2027. Next vivah muhurat: 15 January 2027.</b> Dhanu Sankranti opens the pause and Makar Sankranti closes it. Two sources put the end at 15 January rather than 14; the next wedding date is 15 January either way.<span>Jagran, 10 Nov 2026 · MyKundli · SanatanBodh</span></li>
+    <li><b>Plain blouse: 10–12 days at a doorstep service, give it 3–4 weeks before the function.</b> Bangalore stitching services' own published timelines, read 22 October 2026, page updated 27 October 2026.<span>mytribe.in guide · updated 27 Oct 2026</span></li>
+    <li><b>Aari or maggam blouse: 2–4 weeks of stitching; book 4–6 weeks ahead in a wedding.</b> Boutique and bridal-wear guidance.<span>Saroj Jain, 8 Oct 2026 · Akira Fashion Studio, 10 Apr 2026</span></li>
+    <li><b>Semi-stitched lehenga: 3–6 weeks including fittings, 8–10 weeks in a busy season.</b><span>Varnavi, 21 Oct 2026</span></li>
+    <li><b>Heavy bridal lehenga: 6–8 weeks ideal, 3–4 months in peak season, minimum 4 weeks; custom embroidery alone 8–12 weeks.</b><span>Dune Aura Boutique, 8 Jul 2026 · Saroj Jain, 11 Aug 2026</span></li>
+    <li><b>Final fitting 7–10 days before the event; collect 5–7 days before.</b> This is the 5-day buffer for made-to-order work, rounded down to the shop's side.<span>Varnavi, 21 Oct 2026 · Saroj Jain, 11 Aug 2026</span></li>
+    <li><b>Express surcharge: ₹199–₹299 an outfit for a 48–72 hour turnaround.</b> Two doorstep services' published rates; heavy hand work is turned down two weeks out.<span>mytribe.in guide · updated 27 Oct 2026</span></li>
+    <li><b>Alterations: one to two days at a boutique.</b> Fixes are done in a day or two once the garment is stitched.<span>mytribe.in guide · updated 27 Oct 2026</span></li>
+  </ul>
+</section>
+
+<section>
+  <p class="section-label">Questions</p>
+  <h2>What people ask in this fortnight</h2>
+
+  <details><summary>Is 12 December 2026 really the last wedding date of the year?</summary>
+    <div class="body"><p>On the Drik Panchang list for New Delhi, yes: 12 December is the last vivah muhurat, and the window runs into the early hours of 13 December. Kharmas — the solar month when the Sun is in Dhanu — then runs from 16 December 2026 to 14 January 2027, and the next date is Friday 15 January 2027.</p>
+    <p>A court marriage, a church wedding, or a family that does not follow the solar month can pick any date. This table is a panchang, not a law.</p></div>
+  </details>
+
+  <details><summary>Can a lehenga still be stitched for a 12 December wedding?</summary>
+    <div class="body"><p>Not from scratch. A heavy bridal lehenga needs 65 days on this model and a semi-stitched one 45 — both doors closed weeks ago. What is still open is alteration: buy the lehenga ready-made, or take a semi-stitched piece you already own, and have it fitted. That is a 4-day job on this model.</p>
+    <p>If the outfit is a plain blouse, a 3-day express service still works for 4 December onwards, at a published surcharge of ₹199–₹299 an outfit.</p></div>
+  </details>
+
+  <details><summary>Why does the tool say my date is missed when my tailor says it is fine?</summary>
+    <div class="body"><p>Because a tailor with a quiet workshop and a tailor in the peak fortnight are different businesses. Every lead time here is the peak-season figure published by Indian boutiques and stitching services in 2026, not the best case. If your tailor has given you a date in writing, that beats this model — take the slip, and keep the collection two days before the function.</p></div>
+  </details>
+
+  <details><summary>How many fittings does a bridal outfit need?</summary>
+    <div class="body"><p>Three to four: an initial trial, a blouse fitting, a final drape check, and pick-up. Bridal guidance published in 2026 puts the first trial at 8–10 weeks before, the blouse fitting at 5–6 weeks, the final drape at 2–3 weeks and pick-up 5–7 days before. The calculator adds 5 days for every fitting past the first.</p></div>
+  </details>
+
+  <details><summary>Does the date of the muhurat change the tailoring deadline?</summary>
+    <div class="body"><p>No — the deadline depends on the wedding date, not on why that date was chosen. What the muhurat list does is compress the demand: seven dates in eleven days, with 52 lakh weddings in the country in the same fortnight. That is why the peak-season lead times, not the quiet-season ones, are the right input.</p></div>
+  </details>
+
+  <details><summary>What if my wedding is on a date that is not on the list?</summary>
+    <div class="body"><p>The calculator still returns a tailoring deadline — it only warns that the date is not a Drik Panchang vivah muhurat for New Delhi. Between 16 December 2026 and 14 January 2027 the warning is stronger: that is Kharmas, and no date in it is listed for weddings.</p></div>
+  </details>
+</section>
+
+<section>
+  <p class="note"><b>Confirm two things before you act.</b> Panchang dates differ by region and by family custom — confirm the date and lagna with your family purohit. And each shop's turnaround differs — confirm the delivery date with the shop and get it on a slip. This page does not promise that any tailor has capacity.</p>
+</section>
+
+<footer>
+  Staging build for tailorshopnearme · computed in your browser, nothing sent anywhere · no external requests, no fonts, no analytics.<br>
+  Map data and city tailor pages: <a href="https://tailorshopnearme.pages.dev/">tailorshopnearme</a>. Built by SKM Studio Network, 30 November 2026.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- model -------------------------------------------------------------
+  var TIERS = {
+    alteration:{label:"Alteration only", stitch:2,  fittings:1, buffer:2},
+    express:   {label:"Express plain blouse", stitch:3,  fittings:1, buffer:2},
+    blouse:    {label:"Plain blouse or suit", stitch:12, fittings:2, buffer:5},
+    aari:      {label:"Aari / maggam blouse", stitch:21, fittings:2, buffer:5},
+    semi:      {label:"Semi-stitched lehenga", stitch:30, fittings:3, buffer:5},
+    bridal:    {label:"Heavy bridal lehenga", stitch:45, fittings:4, buffer:5}
+  };
+  var ORDER = ["alteration","express","blouse","aari","semi","bridal"];
+  var SHORT = {alteration:"alterations", express:"an express plain blouse", blouse:"a plain blouse",
+               aari:"an aari blouse", semi:"a semi-stitched lehenga", bridal:"a bridal lehenga"};
+  var NAME = {alteration:"alterations", express:"express plain blouse", blouse:"plain blouse",
+              aari:"aari blouse", semi:"semi-stitched lehenga", bridal:"bridal lehenga"};
+  var FIT_GAP = 5, TRANSIT = 5;
+
+  // Drik Panchang, New Delhi — seven December dates, sourced.
+  var MUHURAT = [
+    {d:"2026-12-02", nak:"Uttara Phalguni", win:"10:32 am – 6:58 am (3 Dec)"},
+    {d:"2026-12-03", nak:"Uttara Phalguni, Hasta", win:"6:58 am – 10:53 am; 11:03 pm – 6:59 am (4 Dec)"},
+    {d:"2026-12-04", nak:"Hasta", win:"6:59 am – 10:22 am"},
+    {d:"2026-12-05", nak:"Swati", win:"11:48 am – 7:00 am (6 Dec)"},
+    {d:"2026-12-06", nak:"Swati", win:"7:00 am – 7:42 am"},
+    {d:"2026-12-11", nak:"Uttara Ashadha", win:"3:04 am – 7:04 am (12 Dec)"},
+    {d:"2026-12-12", nak:"Uttara Ashadha", win:"7:04 am – 3:27 am (13 Dec)"}
+  ];
+  var NEXT_SEASON = "2027-01-15";
+
+  // ---- helpers -----------------------------------------------------------
+  var DAY = 86400000;
+  function ymd(s){ var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1]-1, +p[2])); }
+  function fmt(dt){
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var w = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    return w[dt.getUTCDay()] + " " + dt.getUTCDate() + " " + m[dt.getUTCMonth()] + " " + dt.getUTCFullYear();
+  }
+  function shift(dt, days){ return new Date(dt.getTime() + days*DAY); }
+  function lead(tierKey, fittings, transit){
+    var t = TIERS[tierKey];
+    var f = Math.max(1, Math.min(6, fittings || t.fittings));
+    return t.stitch + FIT_GAP*(f-1) + t.buffer + (transit ? TRANSIT : 0);
+  }
+  function verdict(slack){
+    if (slack >= 7) return {cls:"v-ok",   txt:"Comfortable"};
+    if (slack >= 1) return {cls:"v-tight",txt:"Tight — book today"};
+    if (slack === 0) return {cls:"v-today",txt:"Today is the last day"};
+    return {cls:"v-miss", txt:"Missed by " + Math.abs(slack) + (Math.abs(slack)===1?" day":" days")};
+  }
+  function todayLocal(){
+    var n = new Date();
+    return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+  }
+
+  var today = todayLocal();
+
+  // ---- main calculator ---------------------------------------------------
+  var elW = document.getElementById("wedding"),
+      elT = document.getElementById("tier"),
+      elF = document.getElementById("fittings"),
+      elX = document.getElementById("transit");
+
+  function render(){
+    var w = ymd(elW.value || "2026-12-12");
+    var key = elT.value;
+    var f = parseInt(elF.value, 10) || TIERS[key].fittings;
+    var x = elX.checked;
+    var L = lead(key, f, x);
+    var hand = shift(w, -L);
+    var slack = Math.round((hand - today)/DAY);
+    var v = verdict(slack);
+
+    document.getElementById("handover").textContent = fmt(hand);
+    document.getElementById("handoverSub").textContent =
+      "for " + SHORT[key] + " on " + fmt(w) + " · " + L + " days of lead time";
+    var vd = document.getElementById("verdict");
+    vd.className = "verdict " + v.cls;
+    vd.textContent = v.txt;
+
+    document.getElementById("leadOut").textContent =
+      L + " days = " + TIERS[key].stitch + " stitch + " + (FIT_GAP*(Math.max(1,Math.min(6,f))-1)) +
+      " fittings + " + TIERS[key].buffer + " buffer" + (x ? " + " + TRANSIT + " courier" : "");
+    document.getElementById("slackOut").textContent =
+      (slack >= 0 ? "+" + slack : String(slack)) + " day" + (Math.abs(slack)===1?"":"s") + " from today";
+
+    var onList = null;
+    for (var i=0;i<MUHURAT.length;i++) if (MUHURAT[i].d === elW.value) onList = MUHURAT[i];
+    var mOut;
+    if (onList){ mOut = "Yes — Drik Panchang list, " + onList.win; }
+    else if (elW.value > "2026-12-12" && elW.value < NEXT_SEASON){ mOut = "No — Kharmas (16 Dec 2026 – 14 Jan 2027). Next date 15 Jan 2027."; }
+    else if (elW.value === NEXT_SEASON){ mOut = "Yes — first date after Kharmas"; }
+    else if (elW.value < "2026-12-02"){ mOut = "Not in the seven December dates. Check the panchang for your region."; }
+    else { mOut = "Not on the December list. Confirm with your family purohit."; }
+    document.getElementById("muhuratOut").textContent = mOut;
+
+    // fallback line
+    var fb = "";
+    if (slack < 0){
+      var expLead = lead("express", 1, x), altLead = lead("alteration", 1, x);
+      var expHand = shift(w, -expLead), altHand = shift(w, -altLead);
+      var expSlack = Math.round((expHand - today)/DAY), altSlack = Math.round((altHand - today)/DAY);
+      if (altSlack >= 0) fb = "Alteration only: hand over by " + fmt(altHand) + " (works).";
+      else if (expSlack >= 0) fb = "Express plain blouse: hand over by " + fmt(expHand) + " (₹199–₹299 surcharge).";
+      else fb = "Nothing new can be made. Buy ready-made and get it fitted, or move the outfit to 15 January 2027.";
+    } else {
+      fb = "Book now and put the hand-over date on the slip.";
+    }
+    document.getElementById("fallbackOut").textContent = fb;
+
+    document.getElementById("eqOut").innerHTML =
+      "<b>lead</b> = " + TIERS[key].stitch + " + 5×(" + Math.max(1,Math.min(6,f)) + "−1) + " + TIERS[key].buffer +
+      (x ? " + " + TRANSIT : "") + " = " + L + " days<br>" +
+      "<b>hand over</b> = " + elW.value + " − " + L + " days = " + fmt(hand) + "<br>" +
+      "<b>slack</b> = " + fmt(hand) + " − " + fmt(today) + " = " + (slack>=0?"+":"") + slack + (Math.abs(slack)===1?" day":" days");
+
+    renderHero();
+    renderGrid();
+    renderNext();
+  }
+
+  // ---- hero --------------------------------------------------------------
+  function renderHero(){
+    var d = today;
+    document.getElementById("todayBig").innerHTML = fmt(d).replace(/^\w+ /,"") +
+      "<small>" + ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getUTCDay()] +
+      " · " + d.getUTCFullYear() + "</small>";
+    var open = [], closed = [];
+    ORDER.forEach(function(k){
+      var L = lead(k, TIERS[k].fittings, false);
+      var s = Math.round((shift(ymd("2026-12-12"), -L) - today)/DAY);
+      if (s >= 0) open.push(SHORT[k]); else closed.push(NAME[k]);
+    });
+    var line;
+    if (open.length === 0){
+      line = "For 12 December, no outfit on this model can still be made. The seven dates have run out for new work — only alterations bought ready-made are left.";
+    } else if (open.length < ORDER.length){
+      line = "For 12 December, only " + open.join(" and ") + " still fit the calendar. A made-to-order " +
+             closed[closed.length-1] + " had to be booked weeks ago.";
+    } else {
+      line = "For 12 December, every outfit on this model still fits the calendar.";
+    }
+    document.getElementById("heroLine").textContent = line;
+  }
+
+  // ---- seven-date grid ---------------------------------------------------
+  function renderGrid(){
+    var tb = document.querySelector("#grid tbody");
+    tb.innerHTML = "";
+    MUHURAT.forEach(function(m){
+      var tr = document.createElement("tr");
+      if (m.d === "2026-12-12") tr.className = "today";
+      var td = document.createElement("td");
+      td.className = "date";
+      td.innerHTML = fmt(ymd(m.d)).replace(/ (\d{4})$/,"") + "<br><span class='sub'>" + m.win + "</span>";
+      tr.appendChild(td);
+      var tdN = document.createElement("td");
+      tdN.textContent = m.nak;
+      tr.appendChild(tdN);
+      ORDER.forEach(function(k){
+        var L = lead(k, TIERS[k].fittings, false);
+        var hand = shift(ymd(m.d), -L);
+        var s = Math.round((hand - today)/DAY);
+        var c = document.createElement("td");
+        c.className = "num" + (s < 0 ? " cell-no" : "");
+        c.innerHTML = "<span class='mark " + (s<0?"m-no":"m-ok") + "'></span>" +
+          fmt(hand).replace(/^\w+ /,"").replace(/ (\d{4})$/,"") +
+          "<br><small>" + (s<0 ? "shut " + Math.abs(s) + "d ago" : "+" + s + "d") + "</small>";
+        tr.appendChild(c);
+      });
+      tb.appendChild(tr);
+    });
+    document.getElementById("gridNote").textContent =
+      "Computed for " + fmt(today) + ". A date in the past is shown with how long ago that door shut.";
+  }
+
+  // ---- next season -------------------------------------------------------
+  function renderNext(){
+    var tb = document.querySelector("#next tbody");
+    tb.innerHTML = "";
+    ORDER.forEach(function(k){
+      var L = lead(k, TIERS[k].fittings, false);
+      var hand = shift(ymd(NEXT_SEASON), -L);
+      var s = Math.round((hand - today)/DAY);
+      var v = verdict(s);
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + TIERS[k].label + "</td>" +
+        "<td class='num'>" + L + " days</td>" +
+        "<td class='date'>" + fmt(hand) + "</td>" +
+        "<td class='num'>" + (s>=0?"+":"") + s + "</td>" +
+        "<td><span class='verdict " + v.cls + "' style='margin:0'>" + v.txt + "</span></td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  // ---- parameter table ---------------------------------------------------
+  function renderParams(){
+    var tb = document.querySelector("#params tbody");
+    tb.innerHTML = "";
+    ORDER.forEach(function(k){
+      var t = TIERS[k];
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + t.label + "</td>" +
+        "<td class='num'>" + t.stitch + "</td>" +
+        "<td class='num'>" + t.fittings + "</td>" +
+        "<td class='num'>" + t.buffer + "</td>" +
+        "<td class='num'>" + lead(k, t.fittings, false) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  ["change","input"].forEach(function(ev){
+    elW.addEventListener(ev, render);
+    elF.addEventListener(ev, render);
+    elX.addEventListener(ev, render);
+  });
+  elT.addEventListener("change", function(){
+    elF.value = TIERS[elT.value].fittings;
+    render();
+  });
+
+  renderParams();
+  render();
+})();
+</script>
+</body>
+</html>
