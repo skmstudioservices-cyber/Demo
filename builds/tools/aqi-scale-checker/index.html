@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Two Delhies — the CPCB vs US AQI scale converter</title>
+<style>
+:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--accent-soft:#f3e4dc;--ok:#2f6b3a;--warn:#8a5a00;--bad:#9c2a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--accent-soft:#33221a;--ok:#7fb98a;--warn:#d6a640;--bad:#e0705f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 64px}
+header{padding:40px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px;margin-bottom:20px}
+label{display:block;font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+input[type=number]{width:100%;font:inherit;font-size:1.4rem;padding:12px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;margin-top:14px}
+.hint{font-size:.82rem;color:var(--dim);margin-top:8px}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+@media(max-width:560px){.out{grid-template-columns:1fr}}
+.box{border:1px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--bg)}
+.box h3{margin:0 0 2px;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.big{font-size:2.5rem;line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.band{font-size:.86rem;margin-top:4px;font-weight:600}
+.gap{margin-top:22px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 4px 4px 0}
+.gap b{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.grap{margin-top:16px;font-size:.88rem;padding:12px 14px;border:1px dashed var(--rule);border-radius:4px}
+.grap b{font-weight:700}
+h2{font-size:1.05rem;margin:34px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 12px}
+code{font:12.5px/1.5 ui-monospace,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:2px}
+.formula{font:12.5px/1.7 ui-monospace,monospace;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px;overflow-x:auto;white-space:pre}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;color:var(--dim);font-size:.82rem}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+</style></head><body><div class="wrap">
+<header>
+<div class="kicker">airqualitynearme &middot; free tool &middot; no login</div>
+<h1>Why your phone says 464 and CPCB says 285</h1>
+<p class="sub">Two official scales read the same air. Enter a PM2.5 concentration and see both indices, both bands and the GRAP stage the CPCB number triggers. Nothing is stored, nothing is sent.</p>
+</header>
+
+<div class="panel">
+<label for="pm">PM2.5, 24-hour average &mdash; &micro;g/m&sup3;</label>
+<input id="pm" type="number" min="0" max="500" step="1" value="120" inputmode="numeric">
+<input id="rng" type="range" min="0" max="500" step="1" value="120">
+<p class="hint">CPCB publishes this as &ldquo;PM2.5&rdquo; on every station card. Anything from 0 to 500 works; above 500 both scales are clamped at their top breakpoint.</p>
+
+<div class="out">
+  <div class="box"><h3>India &mdash; CPCB NAQI sub-index</h3><div class="big" id="cpcb">&mdash;</div><div class="band" id="cpcbband">&mdash;</div></div>
+  <div class="box"><h3>US EPA AQI (what most apps show)</h3><div class="big" id="us">&mdash;</div><div class="band" id="usband">&mdash;</div></div>
+</div>
+
+<div class="gap" id="gapbox">&nbsp;</div>
+<div class="grap" id="grapbox">&nbsp;</div>
+</div>
+
+<h2>Today&rsquo;s published readings, side by side</h2>
+<p>These are the numbers as each publisher printed them on 30 November 2026. They are not the same measurement, which is the whole point.</p>
+<table>
+<thead><tr><th>Source &amp; time</th><th>Number</th><th>Scale</th><th>Band as published</th></tr></thead>
+<tbody>
+<tr><td>CPCB via Swechha, 19:00 IST, 30 Nov 2026</td><td class="n">285</td><td>CPCB city mean</td><td>Very Poor</td></tr>
+<tr><td>CPCB via Swechha, 19:00 IST, 30 Nov 2026</td><td class="n">389</td><td>CPCB worst monitor</td><td>Very Poor</td></tr>
+<tr><td>AQI.in via Livemint, 08:01 IST, 30 Nov 2026</td><td class="n">464</td><td>US AQI</td><td>Hazardous</td></tr>
+<tr><td>Times Now, 06:00 IST, 30 Nov 2026</td><td class="n">287</td><td>CPCB</td><td>Poor</td></tr>
+<tr><td>CPCB 24-h average, 29 Nov 2026 (HT)</td><td class="n">299</td><td>CPCB</td><td>Poor</td></tr>
+</tbody>
+</table>
+<p class="hint">A 179-point gap between 285 and 464 is not a mistake by either publisher. It is a different scale, a different averaging window and, often, a different monitor.</p>
+
+<h2>What the tool actually computes</h2>
+<p>Both indices are piecewise-linear interpolations of the same concentration. Only the breakpoints differ, and India&rsquo;s are far more permissive at the low end.</p>
+<div class="formula" id="formula"></div>
+
+<h2>Three things this page will not do</h2>
+<p><b>It will not convert a CPCB index back into a concentration.</b> A sub-index is a band, not a measurement; several concentrations share one index value. Enter the PM2.5 figure instead.</p>
+<p><b>It will not tell you the air is safe.</b> The CPCB &ldquo;Poor&rdquo; band starts at 201, which on the US scale is already &ldquo;Very Unhealthy&rdquo;. If a page says 285 is merely Poor, the page is using the Indian scale and saying so matters.</p>
+<p><b>It will not average your city.</b> A city mean hides a monitor reading 389. Where a station board exists, read the worst monitor, not the average.</p>
+
+<footer>
+<p>Breakpoints: CPCB National Air Quality Index technical document (PM2.5, 24-hour); US EPA AQI technical assistance document (PM2.5, 24-hour). GRAP stage thresholds from CAQM&rsquo;s Graded Response Action Plan, revision 21.11.2025. Readings as published on 30 November 2026, each attributed above.</p>
+<p>Built as a staging page for airqualitynearme. Not indexed. No tracking, no cookies, no network calls.</p>
+</footer>
+</div>
+<script>
+var CPCB=[[0,30,0,50],[30,60,51,100],[60,90,101,200],[90,120,201,300],[120,250,301,400],[250,500,401,500]];
+var US=[[0,12.0,0,50],[12.1,35.4,51,100],[35.5,55.4,101,150],[55.5,150.4,151,200],[150.5,250.4,201,300],[250.5,350.4,301,400],[350.5,500.4,401,500]];
+function sub(tbl,c){
+  if(c<=tbl[0][0])return tbl[0][2];
+  for(var i=0;i<tbl.length;i++){
+    var lo=tbl[i][0],hi=tbl[i][1],ilo=tbl[i][2],ihi=tbl[i][3];
+    if(c>=lo&&c<=hi){return Math.round(ilo+(c-lo)/(hi-lo)*(ihi-ilo));}
+  }
+  return tbl[tbl.length-1][3];
+}
+function bandCPCB(v){
+  if(v<=50)return["Good","ok"];if(v<=100)return["Satisfactory","ok"];
+  if(v<=200)return["Moderate","warn"];if(v<=300)return["Poor","warn"];
+  if(v<=400)return["Very Poor","bad"];return["Severe","bad"];
+}
+function bandUS(v){
+  if(v<=50)return["Good","ok"];if(v<=100)return["Moderate","ok"];
+  if(v<=150)return["Unhealthy for Sensitive Groups","warn"];if(v<=200)return["Unhealthy","warn"];
+  if(v<=300)return["Very Unhealthy","bad"];return["Hazardous","bad"];
+}
+function grap(v){
+  if(v<=200)return"No GRAP stage (Stage I applies from 201)";
+  if(v<=300)return"<b>GRAP Stage I</b> &mdash; Poor. Dust control, mechanised sweeping, water sprinkling.";
+  if(v<=400)return"<b>GRAP Stage II</b> &mdash; Very Poor. Coal, firewood and generator restrictions, parking charges up.";
+  if(v<=450)return"<b>GRAP Stage III</b> &mdash; Severe. Construction and demolition stop, BS-III petrol and BS-IV diesel cars barred.";
+  return"<b>GRAP Stage IV</b> &mdash; Severe plus. Trucks barred, schools move online, odd-even considered.";
+}
+function render(){
+  var c=parseFloat(document.getElementById('pm').value);
+  if(isNaN(c)||c<0)c=0;if(c>500)c=500;
+  var a=sub(CPCB,c),b=sub(US,c);
+  var ba=bandCPCB(a),bb=bandUS(b);
+  document.getElementById('cpcb').textContent=a;
+  document.getElementById('us').textContent=b;
+  document.getElementById('cpcbband').innerHTML='<span class="'+ba[1]+'">'+ba[0]+'</span>';
+  document.getElementById('usband').innerHTML='<span class="'+bb[1]+'">'+bb[0]+'</span>';
+  var d=b-a;
+  document.getElementById('gapbox').innerHTML='At <b>'+c+' &micro;g/m&sup3;</b> of PM2.5 the US number is <b>'+Math.abs(d)+' points '+(d>=0?'higher':'lower')+'</b> than the Indian one. '+
+    (d>0?'The same air, read stricter. This is why a phone screenshot and a CPCB bulletin disagree.':(d===0?'The two scales agree here, which happens only in a narrow band.':'The Indian scale reads higher at this concentration.'));
+  document.getElementById('grapbox').innerHTML='At CPCB '+a+': '+grap(a);
+  document.getElementById('rng').value=c;
+}
+document.getElementById('pm').addEventListener('input',render);
+document.getElementById('rng').addEventListener('input',function(){document.getElementById('pm').value=this.value;render();});
+document.getElementById('formula').textContent=
+"Index = Ilo + ((C - Clo) / (Chi - Clo)) x (Ihi - Ilo)\n\n"+
+"CPCB PM2.5 breakpoints  (C ug/m3 -> index)\n"+
+"   0-30 -> 0-50      30-60 -> 51-100     60-90 -> 101-200\n"+
+"  90-120 -> 201-300 120-250 -> 301-400 250-500 -> 401-500\n\n"+
+"US EPA PM2.5 breakpoints\n"+
+"  0-12.0 -> 0-50     12.1-35.4 -> 51-100   35.5-55.4 -> 101-150\n"+
+"  55.5-150.4 -> 151-200  150.5-250.4 -> 201-300\n"+
+"  250.5-350.4 -> 301-400 350.5-500.4 -> 401-500\n\n"+
+"Worked sample, C = 120 ug/m3\n"+
+"  CPCB: band 90-120 -> 201-300\n"+
+"        201 + ((120-90)/(120-90)) x (300-201) = 201 + 99 = 300\n"+
+"  US  : band 55.5-150.4 -> 151-200\n"+
+"        151 + ((120-55.5)/(150.4-55.5)) x (200-151)\n"+
+"      = 151 + (64.5/94.9) x 49 = 151 + 33.31 = 184\n"+
+"  Same 120 ug/m3: India says 300 (Very Poor), the US says 184 (Unhealthy).";
+render();
+</script>
+</body></html>

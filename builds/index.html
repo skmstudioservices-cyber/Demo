@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Two Delhies &mdash; the AQI scale converter</h2><span class="pill">staging</span></div>
+      <p class="concept">Why your phone says 464 and CPCB says 285 &mdash; the two-scale AQI converter (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/aqi-scale-converter/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; evergreen through the winter AQI season</dd></div>
+        <div><dt>Computes</dt><dd>Index = Ilo + ((C &minus; Clo)/(Chi &minus; Clo)) &times; (Ihi &minus; Ilo), run twice &mdash; once over India&rsquo;s CPCB PM2.5 breakpoints (0&ndash;30&rarr;0&ndash;50, 30&ndash;60&rarr;51&ndash;100, 60&ndash;90&rarr;101&ndash;200, 90&ndash;120&rarr;201&ndash;300, 120&ndash;250&rarr;301&ndash;400, 250&ndash;500&rarr;401&ndash;500) and once over the US EPA PM2.5 breakpoints. GRAP stage is read off the CPCB value only: 201&ndash;300 Stage I, 301&ndash;400 Stage II, 401&ndash;450 Stage III, above 450 Stage IV</dd></div>
+        <div><dt>Sample</dt><dd>C = 120 &micro;g/m&sup3;. CPCB: band 90&ndash;120 &rarr; 201&ndash;300, so 201 + (30/30)&times;99 = <b>300</b> (Very Poor). US: band 55.5&ndash;150.4 &rarr; 151&ndash;200, so 151 + (64.5/94.9)&times;49 = 151 + 33.31 = <b>184</b> (Unhealthy). Gap 116 points, same air</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aqi-scale-checker/">Open build</a>
+        <a href="/builds/tools/aqi-scale-checker/spec.md">Spec</a>
+        <a href="/builds/tools/aqi-scale-checker/draft.md">Draft</a>
+        <a href="/builds/tools/aqi-scale-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AFCAT 01/2027 Submission Clock</h2><span class="pill">staging</span></div>
       <p class="concept">AFCAT 01/2027 &mdash; applications shut 11 December, exam 31 January: the centre-city board before the window closes (examcentrenearme)</p>
       <dl>
