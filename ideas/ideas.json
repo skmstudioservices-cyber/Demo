@@ -1,5 +1,76 @@
 [
  {
+  "slug": "nbse-nagaland-hslc-hsslc-2027-routine",
+  "title": "NBSE Nagaland HSLC and HSSLC 2027 — the routine landed 30 November and no site covers a north-eastern board",
+  "verdict": "WEAK",
+  "notion_score": 29,
+  "revival": 4,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 70,
+  "site": "examcentrenearme — it already carries the Assam HSLC and HS 2027 centre board, so a second north-eastern board is the same template. Secondary: examstatus for the routine-only page.",
+  "how_it_works": "The Nagaland Board of School Education published the 2027 HSLC (Class 10) and HSSLC (Class 12) main routine PDFs on 30 November 2026 on nbsenl.edu.in; the exams run 8 February to 3 March 2027 (Careers360, 30 Nov 2026). The asset is a two-table page: class, subject, date and reporting time from each PDF, plus a district column naming the town where that paper is usually held, so a candidate in Mon or Tuensang can see how far the nearest centre is.",
+  "build": "Half a day. Parse the two official PDFs into a table, reuse the Assam HSLC layout that already exists in builds/, and add a district-to-centre-town column. The centre list is not published yet, so the district column has to be inferred from the previous year's list and labelled as such — that is the honest limit of this page today.",
+  "build_hours": 4,
+  "money": "Ads only. examcentrenearme district pages would take the traffic if the site ever builds Nagaland districts, and hotelnearme could take out-of-district candidates, but the cohort is too small for either to matter.",
+  "pros": [
+   "The routine is official, dated and published — no guessing",
+   "The template already exists for Assam, so this is a data job, not a design job",
+   "It is the only north-eastern board with a 2027 routine out inside the 90-day window"
+  ],
+  "cons": [
+   "Nagaland's Class 10 and 12 cohort is small; the search demand is a fraction of any mainland board",
+   "No link magnet at all — no journalist cites a Nagaland routine table",
+   "No purchase intent beyond exam-day travel, and no site in the portfolio has Nagaland district pages",
+   "The centre list, which is the only genuinely useful half, is not published yet"
+  ],
+  "fix": "Do not build it as a standalone page. Fold it into the national board-routine index that examstatus already runs — one row, one template, no new design. It becomes worth building alone only if the NBSE centre list shows real clustering outside Kohima and Dimapur, which would make the distance column useful.",
+  "keywords": "nbse hslc routine 2027 | nbse hsslc routine 2027 pdf | nagaland board exam 2027 time table | nbse exam centre 2027 | nagaland board 2027 date sheet download — no Search Console impressions measured for this set and no third-party volume figure available this run, so none is printed.",
+  "data_needed": "NBSE HSLC and HSSLC main routine PDFs dated 30 November 2026 on nbsenl.edu.in (Routines page); exam window 8 February to 3 March 2027 (Careers360, 30 Nov 2026). Columns: class | subject | date | reporting time | centre district. MISSING: centre list, candidate counts, and last year's centre distribution.",
+  "risk": "Low. Use only the official NBSE PDF; never republish a forwarded timetable. Small state and small audience — do not overstate demand in the copy.",
+  "source_trend": "https://news.careers360.com/nbse-hsslc-hslc-routine-2027-pdf-out-board-time-table-class-10th-12th-exams-february-8-march-3-nbsenl-edu-in",
+  "notion_url": "https://app.notion.com/p/429d732a925f815ba7eece49bc6bfb49",
+  "reuse_as": "a row in the national board-routine index, not a page of its own — the routine table format works for every state board and costs nothing per addition",
+  "revisit_after": "2027-01-05 — when the NBSE centre list is expected and the district column can carry real data"
+ },
+ {
+  "slug": "telangana-ssc-2027-date-sheet",
+  "title": "Telangana SSC 2027 — the date sheet landed 30 November, exams 18 March to 13 April, and nobody has the page",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 8,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 107,
+  "site": "examcentrenearme — it already runs TG TET January 2027 and the Khelo India Telangana venue pages, so the state is covered. Secondary: examstatus for the timetable-only slice.",
+  "how_it_works": "The Board of Secondary Education, Telangana released the SSC 2027 date sheet on 30 November 2026. Papers run 18 March to 13 April 2027, most from 09:30 to 12:30, with both science papers ending at 11:00 and the composite first-language paper at 12:50 (NDTV Education, 30 Nov 2026; Deccan Chronicle, 1 Dec 2026). The asset is the timetable plus the centre question: subject, date, start and end time, the Part-B objective rule for each paper, and a district board showing where the nearest exam centre town is.",
+  "build": "One day. The timetable table is two hours from the official PDF. The rest is the district-to-centre-town mapping, which needs last year's centre list because this year's is not out. Ship the timetable slice now — search volume peaks in the week a date sheet is released, not in March.",
+  "build_hours": 8,
+  "money": "examcentrenearme Telangana district pages for the centre lookup, then hotelnearme for candidates travelling out of district. Two hops, both already monetisable. Ads on the timetable slice.",
+  "pros": [
+   "Eleven lakh candidates and a date sheet published today — the demand is live this week, not in March",
+   "The exam is 107 days out, so there is time to build it calmly and rank before the spike",
+   "examcentrenearme already has Telangana depth from TG TET, so no new domain or design work",
+   "The Part-B objective-paper rule differs by subject, which is exactly the kind of detail students search for and general news sites get wrong"
+  ],
+  "cons": [
+   "The exam start, 18 March 2027, is 107 days out — past the 90-day line this run works to, so it does not auto-queue",
+   "The centre list, the half of the page with real utility, is not published until much closer to the exam",
+   "State-board timetable SERPs are crowded on release day with low-quality aggregator sites, so ranking takes the full week",
+   "No link magnet: education journalists cite the board, not a third-party table"
+  ],
+  "fix": "Split the build. Ship the timetable slice in the first week of December, while the release-day demand is live, and add the centre board in February when BSE Telangana publishes the list. Parking the whole thing until March throws away the only cheap week of demand.",
+  "keywords": "ts ssc time table 2027 | telangana ssc exam date 2027 | bse telangana ssc 2027 schedule pdf | ts ssc 2027 exam centre | 10th class exam date 2027 telangana — no Search Console impressions measured and no third-party volume figure available this run, so none is printed.",
+  "data_needed": "BSE Telangana SSC 2027 date sheet published 30 November 2026 on bse.telangana.gov.in: 18 March to 13 April 2027, papers 09:30-12:30, science papers to 11:00, composite first language to 12:50 (NDTV Education, 30 Nov 2026; Deccan Chronicle, 1 Dec 2026). Columns: subject | date | start | end | Part-B rule. MISSING: centre list, candidate count, district distribution.",
+  "risk": "Low. Cite only the board PDF. Do not publish rumoured centre changes, and stay off question-paper and leak topics entirely.",
+  "source_trend": "https://www.ndtv.com/education/ts-ssc-2027-date-sheet-out-class-10-board-exam-to-begin-from-march-18-12397505",
+  "notion_url": "https://app.notion.com/p/429d732a925f816f9a45f08020e0aee3",
+  "reuse_as": "the same timetable-plus-centre template runs for every state board that publishes a date sheet — Telangana is the test case, and the shape repeats about twenty times a year",
+  "revisit_after": "2027-02-10 — when the centre list is expected, and again on 2027-12-01 for the 2028 date sheet"
+ },
+ {
   "slug": "december-dealer-stock-discount-window",
   "title": "The 2.9 lakh cars on dealer lots — the December discount window",
   "verdict": "PARK",
