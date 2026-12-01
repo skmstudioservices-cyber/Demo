@@ -1,0 +1,28 @@
+{
+  "slug": "ap-police-2027-application-clock",
+  "title": "AP Police 2027 application clock — days left and hours per advertised post",
+  "concept": "AP Police 2027 — 1,534 posts and the 19-day application clock (examstatus)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "examstatus",
+  "target_url_path": "/ap-police-2027-application-clock/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-01",
+  "publish_by": "2026-12-08",
+  "hard_stop": "2026-12-16",
+  "source_trend": "https://slprb.ap.gov.in/2026_PDFS/PressNote_dated_26112026.pdf",
+  "source_date": "2026-11-26",
+  "formula": "prep_days = (prelims - max(apply_by, now)) / 86400000; study_hours = prep_days x hours_per_day; per_post = study_hours / posts_in_pool; share = posts_in_pool / 1534; used = (now - open) / (close - open). Weights: stream 1, post 1, hours/day 1; apply_by buffer fixed at 2 days before close.",
+  "sample_run": "Constable, SCT PC (Civil) 542 posts, 4 h/day, read 2026-12-01 18:39 IST: prep days 47.71 -> study hours 47.71 x 4 = 190.83 -> per post 190.83 / 542 = 0.352 hours; share 542/1534 = 35.3%; days to close 14.93; window used 21.4%. Same 4 h against 21 women-warder posts = 9.087 h/post; against SI civil 253 posts over 75.71 prep days = 1.197 h/post.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into examstatus as /ap-police-2027-application-clock/, strip the staging bar and the noindex meta, add the site header/footer, wire the result panel to the site's alert-capture form, and link it from the examstatus /andhra-pradesh/ hub and from every AP police page. Rebuild the same URL for the 2027 cycle instead of creating a new one.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
