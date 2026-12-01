@@ -41,6 +41,8 @@ C_ss   = (P·kv·C_out) ÷ (k0 + kv + CADR/V)     steady-state indoor PM2.5
 
 **Weights.** Area, height and the air-change target each carry weight 1 — the requirement is a single multiplication of the three. P = 0.8, kv = 0.8 h⁻¹, k0 = 0.2 h⁻¹ are constants from GB/T 18801 Annex E and are not user-editable. AQI is converted to PM2.5 by linear interpolation inside CPCB's six PM2.5 breakpoints, so AQI 285 → 115.5 µg/m³.
 
+**No-JavaScript fallback.** The ten model rows are pre-rendered into the HTML in the same order and with the same figures the script produces for the default inputs, so the table is crawlable and readable with scripting off. The script only re-sorts and re-renders when an input changes.
+
 **Worked sample.** 300 sq ft (27.871 m²) × 2.75 m = 76.6 m³. Outdoor AQI 285 → PM2.5 115.5 → Poor band → 4.8 ACH. Q_req = 76.6 × 4.8 = **367.9 m³/h (216.5 CFM)**. Xiaomi 4 Lite at 360 m³/h gives eACH 4.70, margin **−2.1%**, steady state 13.0 µg/m³, τ 10.5 min.
 
 ## 4. Data table and where every number comes from
