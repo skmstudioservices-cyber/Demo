@@ -53,3 +53,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revisit after
+
+2027-11-01 — Black Friday 2026 has passed. This is a T3 page and its next window is November 2027.
+
+_Re-scored 1 December 2026: revival 7 → 3. Black Friday 2026 has passed. This is a T3 page and its next window is November 2027._

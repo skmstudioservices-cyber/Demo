@@ -56,3 +56,9 @@ Low. No brand is criticised; recommend on published CADR and room volume only, n
 ## Source trend
 
 https://www.thehindu.com/news/cities/Delhi/delhis-air-quality-deteriorates-to-very-poor-as-aqi-rises-to-311/article71758183.ece
+
+## Revisit after
+
+2026-12-06 — Build is in the hub (built 1 Dec, publish_by 6 Dec) and the winter AQI season is live now. Promote.
+
+_Re-scored 1 December 2026: revival 9 → 9. Build is in the hub (built 1 Dec, publish_by 6 Dec) and the winter AQI season is live now. Promote._

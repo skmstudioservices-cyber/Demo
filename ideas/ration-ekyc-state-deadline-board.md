@@ -59,3 +59,9 @@ Build it as a **dated, provenance-first table**, not as a news article. The fail
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build - it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revisit after
+
+2027-02-01 — Only Karnataka carried a live date and that date has passed. Re-score once a second state publishes one.
+
+_Re-scored 1 December 2026: revival 7 → 4. Only Karnataka carried a live date and that date has passed. Re-score once a second state publishes one._

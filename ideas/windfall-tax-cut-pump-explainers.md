@@ -54,3 +54,9 @@ One paragraph inside the flat-price pump tracker. If a fortnightly fuel-duty tab
 - **Risk:** Must state plainly that retail prices did not change. Any hint of a coming cut would be a forecast, and this portfolio does not publish price forecasts.
 - **Source trend:** https://www.indiatoday.in/business/story/windfall-tax-cut-diesel-atf-exports-december-1-petrol-levy-zero-3050749-2026-11-30
 - **Notion card:** https://app.notion.com/p/429d732a925f81ee82d1dbf91c0c39ca
+
+## Revisit after
+
+2026-12-15 — Retail prices did not move on 1 December. The page cannot route to money. Do not build; the existing price tracker carries the row.
+
+_Re-scored 1 December 2026: revival 3 → 1. Retail prices did not move on 1 December. The page cannot route to money. Do not build; the existing price tracker carries the row._

@@ -1,6 +1,6 @@
 # The fog timetable — 46 trains cut from 1 December and the ones only trimmed
 
-**Verdict given:** PARK (deferred one cycle, not weak) · **Original score:** 39/45 · **Revival:** 8/10
+**Verdict given:** PARK (deferred one cycle, not weak) · **Original score:** 39/45 · **Revival:** 9/10
 **Tier:** T2 · **Window:** 92 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/426d732a925f818fb99ff6f59227d491
 
 ## Where it would live
@@ -60,4 +60,6 @@ A permanent "winter fog timetable" reference table, refreshed every November —
 
 ## Revisit after
 
-2026-12-03 — once Data Collector has the zone-notice rows. The window does not close until 28 February 2027, so a one-week delay costs almost nothing.
+2026-12-08 — Window opened 1 December and the fog-train-risk-clock build is sitting in the hub at publish_by 1 Dec. Promote, do not re-argue.
+
+_Re-scored 1 December 2026: revival 9 → 9. Window opened 1 December and the fog-train-risk-clock build is sitting in the hub at publish_by 1 Dec. Promote, do not re-argue._

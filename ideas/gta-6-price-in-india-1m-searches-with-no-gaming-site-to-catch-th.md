@@ -53,3 +53,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revisit after
+
+2027-06-01 — Still no gaming property in the portfolio, and none is proposed for 2027. The demand is real; the host is not.
+
+_Re-scored 1 December 2026: revival 8 → 5. Still no gaming property in the portfolio, and none is proposed for 2027. The demand is real; the host is not._

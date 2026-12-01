@@ -53,3 +53,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revisit after
+
+2026-12-15 — The 2026 run worked and the 2027 date is fixed. Keep it queued for September 2027, unchanged.
+
+_Re-scored 1 December 2026: revival 9 → 9. The 2026 run worked and the 2027 date is fixed. Keep it queued for September 2027, unchanged._

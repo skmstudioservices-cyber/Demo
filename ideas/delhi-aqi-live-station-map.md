@@ -1,6 +1,6 @@
 # The live AQI map — 59 pins that redraw every hour
 
-**Verdict given:** PARK · **Original score:** 34/45 · **Revival:** 8/10
+**Verdict given:** PARK · **Original score:** 34/45 · **Revival:** 9/10
 **Tier:** T0 · **Window:** 120 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/427d732a925f81bdaab2c6997ffd41d2
 
 ## Where it would live
@@ -56,8 +56,10 @@ the map panel pattern for every near-me property in the portfolio — pins colou
 
 ## Revisit after
 
-2027-10-15 — build it for the next winter smog season, once the table page has a season of impressions behind it
+2026-12-05 — Delhi AQI season is live and the delhi-aqi-station-board build already proves the data is collectable. This is now a build, not a park.
 
 ## Source trend
 
 https://economictimes.indiatimes.com/news/new-updates/delhi-aqi-today-air-quality-deteriorates-to-very-poor-category-with-two-stations-recording-above-400-check-area-wise-readings-delhi-ncr-city-aqi-and-weather-forecast/articleshow/136258285.cms
+
+_Re-scored 1 December 2026: revival 8 → 9. Delhi AQI season is live and the delhi-aqi-station-board build already proves the data is collectable. This is now a build, not a park._
