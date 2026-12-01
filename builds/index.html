@@ -71,14 +71,14 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/iit-6000-seat-ladder/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Cashless at 70 &mdash; Tamil Nadu 70+ hospital checker</h2><span class="pill">staging</span></div>
-      <p class="concept">Cashless at 70 &mdash; is your parent covered by Tamil Nadu's 70+ scheme, and which desk do you go to? (hospitalsnearme)</p>
+      <div class="card-head"><h2>Cashless at 70 &mdash; Tamil Nadu's 70+ hospital bill splitter</h2><span class="pill">staging</span></div>
+      <p class="concept">Cashless at 70 &mdash; Tamil Nadu's 70+ hospital board: who pays what out of a hospital bill (hospitalsnearme)</p>
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>hospitalsnearme</code> &rarr; <code>/tamil-nadu/70-plus-cashless/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>eligible = age &ge; 70; mode = assurance if an existing CMCHIS/AB-PMJAY card is held, else insurance for new beneficiaries; then empanelment and package checks</dd></div>
-        <div><dt>Sample</dt><dd>age 72, Madurai, no card, private hospital &rarr; <b>eligible</b>, <b>insurance mode</b>, enrol at the nearest e-Sevai centre, confirm package at the hospital insurance desk, helpline 1800 425 3993</dd></div>
+        <div><dt>Computes</dt><dd>eligible = age &ge; 70 &and; resident &and; procedure listed; ceiling = 5,00,000 + (23,00,000 if high-end else 20,00,000); insurer = min(bill, 5,00,000); corpus = min(bill &minus; insurer, ceiling &minus; 5,00,000); you = bill &minus; insurer &minus; corpus</dd></div>
+        <div><dt>Sample</dt><dd>age 74, resident, no card, standard package, &#8377;12,00,000 bill &rarr; insurer <b>&#8377;5,00,000</b> + corpus <b>&#8377;7,00,000</b> &rarr; <b>you pay &#8377;0</b> against a &#8377;25,00,000 ceiling (20% / 80% split)</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/tn-70plus-cashless-hospital/">Open build</a>
         <a href="/builds/tools/tn-70plus-cashless-hospital/spec.md">Spec</a>

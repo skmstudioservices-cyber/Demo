@@ -1,26 +1,54 @@
 {
   "slug": "tn-70plus-cashless-hospital",
   "build_type": "tools",
-  "title": "Cashless at 70 — Tamil Nadu's 70+ hospital scheme checker",
-  "target_site": "hospitalsnearme",
-  "built": "2026-12-01",
+  "title": "Cashless at 70 — Tamil Nadu's 70+ hospital bill splitter",
+  "concept": "Cashless at 70 — Tamil Nadu's 70+ hospital board (hospitalsnearme)",
   "status": "staging",
+  "target_site": "hospitalsnearme",
+  "target_url_path": "/tamil-nadu/70-plus-cashless/",
   "tier": "T0",
-  "score": 38,
+  "score": 40,
+  "verdict": "SHIP NOW",
   "window_days": 14,
-  "formula": "eligible = (age >= 70); mode = assurance if an existing CMCHIS/AB-PMJAY card is held, else insurance for new beneficiaries",
+  "built": "2026-12-02",
+  "publish_by": "2026-12-04",
+  "hard_stop": "2026-12-15",
+  "source_trend": "https://www.thehindu.com/news/national/tamil-nadu/tamil-nadu-cm-vijay-launches-health-insurance-scheme-for-the-elderly/article71764419.ece",
+  "source_date": "2026-12-01",
+  "formula": "eligible = (age >= 70) AND resident AND procedure in the 2,054-package list; ceiling = 500000 + (2300000 if high-end else 2000000); insurer = min(bill, 500000); corpus = min(bill - insurer, ceiling - 500000); you = bill - insurer - corpus",
   "sample_run": {
     "input": {
-      "age": 72,
-      "district": "Madurai",
-      "existing_card": "no",
-      "hospital": "private"
+      "age": 74,
+      "resident": true,
+      "existing_cover": "none",
+      "procedure": "standard package",
+      "bill_inr": 1200000
     },
     "output": {
       "eligible": true,
-      "mode": "insurance",
-      "next_step": "enrol at the nearest e-Sevai centre, then confirm package empanelment at the hospital insurance desk"
-    }
+      "ceiling_inr": 2500000,
+      "insurer_inr": 500000,
+      "corpus_inr": 700000,
+      "you_inr": 0
+    },
+    "arithmetic": "insurer = min(12,00,000, 5,00,000) = 5,00,000; corpus = min(12,00,000 - 5,00,000, 25,00,000 - 5,00,000) = 7,00,000; you = 12,00,000 - 5,00,000 - 7,00,000 = 0. Weights: insurer 20% of the ceiling, corpus 80%.",
+    "second_run": "age 74, high-end procedure, bill 30,00,000 -> insurer 5,00,000, corpus 23,00,000 (capped), you 2,00,000, against a 28,00,000 ceiling"
   },
-  "promote_step": "Copy the checker to hospitalsnearme as /tamil-nadu/70-plus-cashless/ and link it from the Chennai, Coimbatore, Madurai and Tiruchirappalli city pages; add the empanelled-hospital list to the city pages once Data Collector has the cmchistn.com extract."
+  "weights": {
+    "insurer_share_of_standard_ceiling": "20% (₹5,00,000 of ₹25,00,000)",
+    "corpus_share_of_standard_ceiling": "80% (₹20,00,000 of ₹25,00,000)",
+    "high_end_ceiling": "₹28,00,000 = ₹5,00,000 insurer liability + ₹23,00,000 high-end corpus"
+  },
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/tn-70plus-cashless-hospital/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/tn-70plus-cashless-hospital/",
+  "promote": "Copy the calculator into hospitalsnearme as /tamil-nadu/70-plus-cashless/ in the site's Astro layout, keep the JS verbatim, swap the palette for the site tokens, add the three schema blocks, and link from the Chennai, Coimbatore, Madurai and Tiruchirappalli city pages. Data Collector supplies the cmchistn.com empanelled-hospital extract so city pages can filter to empanelled facilities.",
+  "caveat": "The 16 November 2026 order fixes no separate sum insured; the calculator assumes CMCHIS limits apply, as officials said on 26 Nov 2026. Re-issue within 24 hours if the state publishes its own figure.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
 }

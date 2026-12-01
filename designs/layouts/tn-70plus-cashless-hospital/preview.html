@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TN 70+ cashless cover calculator — what a ₹12 lakh bill costs at 70 | hospitalsnearme</title>
+<meta name="description" content="Tamil Nadu's 70+ health scheme pays cashless at 2,168 hospitals. Enter an age, a residency and a bill, and see the insurer share, the state corpus share and what you pay.">
+<style>
+:root{
+  --paper:#f5efe2; --sheet:#fffdf6; --sheet-2:#faf4e6; --rule:#ddd0b6; --rule-2:#c9b998;
+  --ink:#1c2b27; --dim:#6a6555; --teal:#0f4c46; --teal-soft:#e3ece8;
+  --ochre:#9a6a12; --ochre-soft:#f6e8c6; --brick:#8f3b2b; --brick-soft:#f7e3dc;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141815; --sheet:#1b211d; --sheet-2:#202722; --rule:#2e372f; --rule-2:#3d4a40;
+    --ink:#eee9dc; --dim:#9b9a8b; --teal:#6fb3a4; --teal-soft:#1b2f2a;
+    --ochre:#d3a24a; --ochre-soft:#332a12; --brick:#e08570; --brick-soft:#38211c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(0,0,0,.028) 27px 28px);
+  font:16px/1.62 var(--serif);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.03) 27px 28px)}}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--teal)}
+header{padding:36px 0 24px;border-bottom:2px solid var(--ink)}
+.kicker{font:700 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);margin-bottom:14px}
+h1{font-size:clamp(1.75rem,4.6vw,2.75rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+h1 em{font-style:italic;color:var(--teal)}
+.dek{margin:0;color:var(--dim);max-width:62ch;font-size:1.03rem}
+.stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.stamp b{color:var(--ink)}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);border-top:0;background:var(--sheet)}
+.strip div{padding:14px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:600 1.5rem/1.1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.strip span{display:block;margin-top:6px;font:600 9.5px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(2){border-right:0}.strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--rule)}}
+
+section{margin-top:40px}
+.sec-label{font:700 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ochre);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-label:after{content:"";flex:1;height:1px;background:var(--rule-2)}
+h2{font-size:1.35rem;letter-spacing:-.01em;margin:0 0 8px;font-weight:600}
+h3{font-size:1.02rem;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px}
+
+.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule-2);background:var(--sheet)}
+@media(max-width:720px){.calc{grid-template-columns:1fr}}
+.form{padding:22px 22px 24px;border-right:1px solid var(--rule-2)}
+@media(max-width:720px){.form{border-right:0;border-bottom:1px solid var(--rule-2)}}
+label{display:block;font:700 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+label:first-of-type{margin-top:0}
+input,select{width:100%;padding:9px 10px;font:15px/1.3 var(--mono);color:var(--ink);background:var(--sheet-2);border:1px solid var(--rule-2);border-radius:2px}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font:11px/1.5 var(--mono);color:var(--dim);margin-top:6px}
+
+.receipt{padding:22px;background:var(--sheet-2);position:relative}
+.receipt:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--ochre) 0 10px,transparent 10px 20px);opacity:.55}
+.rhead{font:700 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:8px 0 14px}
+.verdict{border-left:3px solid var(--teal);padding:2px 0 2px 12px;margin-bottom:16px}
+.verdict.no{border-color:var(--brick)}
+.verdict b{display:block;font-size:1.12rem;letter-spacing:-.01em}
+.verdict span{font:11.5px/1.5 var(--mono);color:var(--dim)}
+.ledger{list-style:none;padding:0;margin:0 0 14px}
+.ledger li{display:flex;align-items:baseline;gap:6px;padding:7px 0;border-bottom:1px dotted var(--rule-2);font-size:14.5px}
+.ledger li span:first-child{white-space:nowrap}
+.ledger li .dots{flex:1;border-bottom:1px dotted var(--rule-2);transform:translateY(-3px)}
+.ledger li .amt{font:600 14.5px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger li.total{border-bottom:2px solid var(--ink);padding-top:12px}
+.ledger li.total span:first-child{font-weight:600}
+.ledger li.total .amt{font-size:1.05rem}
+.big{font:600 2.6rem/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--teal);margin:4px 0 2px}
+.big.owes{color:var(--brick)}
+.caption{font:10.5px/1.5 var(--mono);color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.bars{margin-top:18px}
+.bar{margin-bottom:9px}
+.bar .lab{display:flex;justify-content:space-between;font:10.5px/1.4 var(--mono);color:var(--dim);margin-bottom:4px;letter-spacing:.05em}
+.track{height:9px;background:var(--rule);position:relative;overflow:hidden}
+.fill{height:100%;width:0;transition:width .35s ease}
+.fill.ins{background:var(--teal)}
+.fill.cor{background:var(--ochre)}
+.fill.you{background:var(--brick)}
+.note{font:11.5px/1.55 var(--mono);color:var(--dim);margin-top:12px;border-top:1px dashed var(--rule-2);padding-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--sheet);border:1px solid var(--rule-2)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2)}
+tr:last-child td{border-bottom:0}
+td.n{font:13.5px/1.5 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.src{font:11px/1.45 var(--mono);color:var(--dim)}
+
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px;border-left:1px solid var(--rule-2);margin-left:13px}
+ol.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+ol.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:-14px;top:0;width:27px;height:27px;background:var(--sheet);border:1px solid var(--rule-2);border-radius:50%;font:700 10px/26px var(--mono);text-align:center;color:var(--ochre)}
+ol.steps b{display:block;font-size:15px}
+
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 16px/1 var(--mono);color:var(--ochre)}
+details[open] summary:after{content:"–"}
+details p{margin:10px 0 0;color:var(--dim);font-size:14.5px}
+
+.foot{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;font:11.5px/1.65 var(--mono);color:var(--dim)}
+.foot strong{color:var(--ink);letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+.foot ul{padding-left:16px;margin:8px 0 0}
+.warn{background:var(--brick-soft);border:1px solid var(--brick);padding:12px 14px;font-size:14px;margin:16px 0}
+.warn b{color:var(--brick)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Tamil Nadu · CMEHIS · launched 1 December 2026</div>
+  <h1>At 70, a ₹12 lakh bill costs you <em id="heroPay">₹0</em> — here is the arithmetic</h1>
+  <p class="dek">The Chief Minister's Elderly Health Insurance Scheme pays cashless treatment at 2,168 government and private hospitals, for every Tamil Nadu resident aged 70 or above, with no income test. This page splits any bill into the insurer's share, the state corpus share and yours.</p>
+  <div class="stamp">
+    <div>Scheme live <b>1 Dec 2026</b></div>
+    <div>Procedures covered <b>2,054</b></div>
+    <div>Hospital network <b>2,168</b></div>
+    <div>Premium to you <b>₹0</b></div>
+  </div>
+</header>
+
+<div class="strip">
+  <div><b>38 lakh</b><span>residents aged 70+ expected to benefit</span></div>
+  <div><b>₹849</b><span>annual premium per family, paid by the state</span></div>
+  <div><b>₹25 lakh</b><span>per-family yearly ceiling the scheme follows</span></div>
+  <div><b>₹23 lakh</b><span>separate corpus for transplants and implants</span></div>
+</div>
+
+<section>
+  <div class="sec-label">The calculator</div>
+  <h2>One patient, one bill, three payers</h2>
+  <p>Change any field. The split recalculates as you type — nothing is sent anywhere, and the page works with no connection.</p>
+
+  <div class="calc">
+    <div class="form">
+      <label for="age">Age of the patient (years)</label>
+      <input id="age" type="number" min="0" max="120" step="1" value="74" inputmode="numeric">
+
+      <label for="resident">Resident of Tamil Nadu?</label>
+      <select id="resident">
+        <option value="yes" selected>Yes — lives in the state</option>
+        <option value="no">No — visiting or living elsewhere</option>
+      </select>
+
+      <label for="cover">Cover the family already holds</label>
+      <select id="cover">
+        <option value="none" selected>None</option>
+        <option value="cmchis">CMCHIS card</option>
+        <option value="pmjay">AB-PMJAY card</option>
+        <option value="nhis">State government pensioner (NHIS)</option>
+      </select>
+      <p class="hint">An existing CMCHIS or PM-JAY card moves you to assurance mode. State pensioners under NHIS move across from FY 2027-28.</p>
+
+      <label for="proc">The procedure</label>
+      <select id="proc">
+        <option value="standard" selected>On the 2,054-package list</option>
+        <option value="highend">Transplant, cochlear implant — high-end</option>
+        <option value="outside">Not on the package list</option>
+      </select>
+
+      <label for="bill">Estimated package cost at the hospital (₹)</label>
+      <input id="bill" type="number" min="0" max="100000000" step="1000" value="1200000" inputmode="numeric">
+      <p class="hint">Ask the hospital insurance desk for the package rate before admission. This is the number the scheme pays against.</p>
+    </div>
+
+    <div class="receipt" aria-live="polite">
+      <div class="rhead">Claim estimate · not an authorisation</div>
+      <div class="verdict" id="verdict">
+        <b id="vTitle">Eligible</b>
+        <span id="vSub">insurance mode</span>
+      </div>
+
+      <ul class="ledger">
+        <li><span>Package cost</span><span class="dots"></span><span class="amt" id="lBill">₹12,00,000</span></li>
+        <li><span>Insurer pays (capped)</span><span class="dots"></span><span class="amt" id="lIns">₹5,00,000</span></li>
+        <li><span>State corpus pays</span><span class="dots"></span><span class="amt" id="lCor">₹7,00,000</span></li>
+        <li class="total"><span>You pay</span><span class="dots"></span><span class="amt" id="lYou">₹0</span></li>
+      </ul>
+
+      <div class="big" id="bigNum">₹0</div>
+      <div class="caption" id="bigCap">out of pocket, at an empanelled hospital</div>
+
+      <div class="bars">
+        <div class="bar">
+          <div class="lab"><span>Insurer</span><span id="pIns">42%</span></div>
+          <div class="track"><div class="fill ins" id="bIns"></div></div>
+        </div>
+        <div class="bar">
+          <div class="lab"><span>State corpus</span><span id="pCor">58%</span></div>
+          <div class="track"><div class="fill cor" id="bCor"></div></div>
+        </div>
+        <div class="bar">
+          <div class="lab"><span>You</span><span id="pYou">0%</span></div>
+          <div class="track"><div class="fill you" id="bYou"></div></div>
+        </div>
+      </div>
+
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">The formula</div>
+  <h2>How the split is computed</h2>
+  <p>Three steps, in order. The ceiling depends on the procedure class, because the high-end corpus is funded separately from the ₹5 lakh family limit.</p>
+
+  <table>
+    <thead><tr><th>Step</th><th>Arithmetic</th><th>Where the number comes from</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>1 · Gate</b></td>
+        <td class="n">eligible = age ≥ 70 ∧ resident ∧ package listed</td>
+        <td class="src">Eligibility rules, The Hindu 1 Dec 2026; package list, The Hindu 1 Dec 2026</td>
+      </tr>
+      <tr>
+        <td><b>2 · Ceiling</b></td>
+        <td class="n">ceiling = ₹5,00,000 + (₹23,00,000 if high-end else ₹20,00,000)</td>
+        <td class="src">₹5 lakh insurer liability and ₹25 lakh family ceiling, DT Next 31 Oct 2026; ₹23 lakh high-end corpus, TOI 26 Nov 2026</td>
+      </tr>
+      <tr>
+        <td><b>3 · Split</b></td>
+        <td class="n">insurer = min(bill, 5,00,000)<br>corpus = min(bill − insurer, ceiling − 5,00,000)<br>you = bill − insurer − corpus</td>
+        <td class="src">Same as above; the order sets no separate sum insured, so the CMCHIS limits are used (TOI 26 Nov 2026)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:14px;font-size:14.5px;color:var(--dim)">The weights that fall out of it: the insurer carries the first <b>₹5,00,000</b> — 20% of the standard ₹25 lakh ceiling — and the state corpus carries the remaining <b>80%</b>. For a high-end procedure the corpus carries 82% of a ₹28 lakh ceiling. Those two shares are fixed; the bill only decides how much of each pot is used.</p>
+</section>
+
+<section>
+  <div class="sec-label">The ladder</div>
+  <h2>What the scheme actually pays, in four numbers</h2>
+  <table>
+    <thead><tr><th>Figure</th><th>Amount</th><th>What it means at the counter</th><th>Source and date</th></tr></thead>
+    <tbody>
+      <tr><td>Insurer liability</td><td class="n">₹5,00,000</td><td>The insurance company settles claims up to this per family per year</td><td class="src">DT Next, 31 Oct 2026</td></tr>
+      <tr><td>Family ceiling</td><td class="n">₹25,00,000</td><td>Total cashless cover per family per year; the state corpus pays above ₹5 lakh</td><td class="src">DT Next, 31 Oct 2026</td></tr>
+      <tr><td>High-end corpus</td><td class="n">₹23,00,000</td><td>Transplants and cochlear implants are funded from a separate corpus</td><td class="src">TOI, 26 Nov 2026</td></tr>
+      <tr><td>Premium</td><td class="n">₹849</td><td>Paid by the state per family per year — not by the beneficiary</td><td class="src">The Hindu, 28 Nov 2026</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>Read this before you plan a procedure.</b> The 16 November 2026 government order fixes no separate sum insured for the elderly scheme. Officials say it follows CMCHIS limits. Confirm the package rate and the ceiling with the hospital insurance desk or on cmchistn.com before admission — not after the bill.</div>
+</section>
+
+<section>
+  <div class="sec-label">Enrolment</div>
+  <h2>What to carry, in order</h2>
+  <ol class="steps">
+    <li><b>Proof of age</b>Aadhaar, or another document the registration operator accepts as proof of the 70+ threshold.</li>
+    <li><b>Proof of Tamil Nadu residence</b>The scheme is for residents of the state, not visitors or people whose family is elsewhere.</li>
+    <li><b>Any existing health card</b>CMCHIS or PM-JAY changes your mode from insurance to assurance. Carry it, or the duplicate check may enrol you twice.</li>
+    <li><b>Register once</b>Online at cmchistn.com, at the registration centre in the District Collectorate, or at an e-Sevai centre. A digital beneficiary card follows verification.</li>
+    <li><b>Check empanelment before admission</b>Ask the insurance desk or the Arogya Mitra whether your hospital is on the 2,168 list and whether the package you need is one of the 2,054.</li>
+    <li><b>Keep the helpline</b>1800 425 3993, the CMCHIS line, for empanelment questions and complaints if a hospital refuses cashless treatment.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-label">Questions</div>
+  <h2>What families ask first</h2>
+
+  <details open>
+    <summary>My father is 72 and the family earns well above ₹1.2 lakh a year. Does he qualify?</summary>
+    <p>Yes. The scheme has no income ceiling. The old CMCHIS cut-off of ₹1.20 lakh a year no longer applies to the 70+ scheme, and no income certificate is asked for at enrolment (The Hindu, 1 Dec 2026; TOI, 1 Dec 2026).</p>
+  </details>
+
+  <details>
+    <summary>He already has a CMCHIS card. Does he need a new one?</summary>
+    <p>No new premium is paid for him, but enrolment still matters. Existing CMCHIS and PM-JAY beneficiaries are covered in assurance mode, where the state health agency settles approved claims; new beneficiaries go into insurance mode through United India Insurance (TOI, 26 Nov 2026). Take the existing card to the registration point so the duplicate check records it.</p>
+  </details>
+
+  <details>
+    <summary>Is the cover ₹5 lakh or ₹25 lakh?</summary>
+    <p>Both figures are real and they are different pots. The insurer's liability is capped at ₹5 lakh per family per year; the state corpus meets expenditure above that, up to ₹25 lakh under the CMCHIS guidelines that take effect for 2027 (DT Next, 31 Oct 2026). Officials say the elderly scheme follows CMCHIS limits, but the 16 November order fixes no separate figure (TOI, 26 Nov 2026).</p>
+  </details>
+
+  <details>
+    <summary>What if the bill is larger than the ceiling?</summary>
+    <p>You pay the difference. That is what the calculator's bottom line shows. High-end procedures such as transplants and cochlear implants draw on a separate ₹23 lakh corpus, which is why the ceiling for that class is higher (TOI, 26 Nov 2026).</p>
+  </details>
+
+  <details>
+    <summary>Does cashless actually mean no payment at all?</summary>
+    <p>At an empanelled hospital, for a listed package, the scheme settles the package rate. It does not cover what sits outside the package — some consumables, upgraded rooms and non-listed investigations can still be billed. A 2025 National Sample Survey analysis found insured patients in Tamil Nadu's private hospitals paying ₹78,883 out of pocket on average, against ₹68,096 for the uninsured (TOI, 22 Nov 2026). Ask for the package inclusions in writing.</p>
+  </details>
+
+  <details>
+    <summary>My mother is a state government pensioner. When can she join?</summary>
+    <p>Beneficiaries under the government employees' health insurance move to the new scheme from FY 2027-28, according to officials quoted on 26 November 2026 (TOI). Until then, her existing NHIS cover applies.</p>
+  </details>
+</section>
+
+<p class="foot">
+  <strong>Sources</strong>
+  <ul>
+    <li>The Hindu, 1 December 2026 — launch at MGMGH Tiruchi, 2,168 hospitals, 2,054 procedures, no income limit, registration points.</li>
+    <li>The Hindu, 28 November 2026 — implementation order, hybrid assurance/insurance mode, ₹849 premium, TNHSP as implementing agency.</li>
+    <li>Times of India, 1 December 2026 — 38 lakh beneficiaries, cashless treatment, the ₹1.2 lakh threshold that no longer applies.</li>
+    <li>Times of India, 26 November 2026 — order of 16 November, no sum insured fixed, ₹5 lakh and ₹23 lakh corpus alignment, 10.71 lakh expected new enrolments, pensioners from FY 2027-28.</li>
+    <li>DT Next, 31 October 2026 — ₹25 lakh family ceiling in the 2027 tender, insurer liability capped at ₹5 lakh, corpus pays the rest.</li>
+    <li>Times of India, 22 November 2026 — out-of-pocket spending in insured versus uninsured patients, NSS 80th round.</li>
+    <li>cmchistn.com — official CMCHIS portal, helpline 1800 425 3993.</li>
+  </ul>
+  <p style="margin-top:12px">This is an estimate, not an authorisation and not an official source. The enrolling authority is the Tamil Nadu Health Systems Project. Package rates, ceilings and empanelment change; confirm at the hospital insurance desk or on cmchistn.com before treatment.</p>
+</p>
+
+</div>
+
+<script>
+(function(){
+  var CAP = 500000;        // insurer liability per family per year
+  var STD = 2500000;       // standard family ceiling
+  var HEC = 2300000;       // high-end corpus (transplants, cochlear implants)
+  var HE_CEIL = CAP + HEC; // high-end ceiling = 2,800,000
+
+  var el = {
+    age:document.getElementById('age'), resident:document.getElementById('resident'),
+    cover:document.getElementById('cover'), proc:document.getElementById('proc'),
+    bill:document.getElementById('bill')
+  };
+  var out = {
+    vTitle:document.getElementById('vTitle'), vSub:document.getElementById('vSub'),
+    verdict:document.getElementById('verdict'), note:document.getElementById('note'),
+    lBill:document.getElementById('lBill'), lIns:document.getElementById('lIns'),
+    lCor:document.getElementById('lCor'), lYou:document.getElementById('lYou'),
+    bigNum:document.getElementById('bigNum'), bigCap:document.getElementById('bigCap'),
+    pIns:document.getElementById('pIns'), pCor:document.getElementById('pCor'), pYou:document.getElementById('pYou'),
+    bIns:document.getElementById('bIns'), bCor:document.getElementById('bCor'), bYou:document.getElementById('bYou'),
+    hero:document.getElementById('heroPay')
+  };
+
+  function rupees(n){
+    n = Math.round(n);
+    var s = String(n), last3 = s.slice(-3), rest = s.slice(0, -3);
+    if (rest) { last3 = ',' + last3; rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ','); }
+    return '₹' + rest + last3;
+  }
+  function pct(a,b){ return b > 0 ? Math.round(a / b * 100) : 0; }
+
+  function calc(){
+    var age = parseInt(el.age.value, 10);
+    if (isNaN(age)) age = 0;
+    var resident = el.resident.value === 'yes';
+    var proc = el.proc.value;
+    var bill = Math.max(0, parseInt(el.bill.value, 10) || 0);
+
+    var ageOk = age >= 70;
+    var listed = proc !== 'outside';
+    var eligible = ageOk && resident && listed;
+
+    var ceiling = proc === 'highend' ? HE_CEIL : STD;
+    var insurer = 0, corpus = 0, you = bill;
+
+    if (eligible) {
+      insurer = Math.min(bill, CAP);
+      corpus = Math.min(Math.max(bill - insurer, 0), ceiling - CAP);
+      you = bill - insurer - corpus;
+    }
+
+    // verdict
+    var title, sub;
+    if (!ageOk) { title = 'Not this scheme — age ' + age; sub = 'the 70+ threshold is not met; the household route is CMCHIS on its own income rules'; }
+    else if (!resident) { title = 'Not this scheme — not a Tamil Nadu resident'; sub = 'residency in the state is required, not just a visit'; }
+    else if (!listed) { title = 'Covered patient, uncovered procedure'; sub = 'the package is outside the 2,054 list, so the scheme pays nothing for it'; }
+    else {
+      title = 'Eligible — age ' + age + ' clears the threshold';
+      var mode = (el.cover.value === 'cmchis' || el.cover.value === 'pmjay') ? 'assurance mode, existing card' :
+                 (el.cover.value === 'nhis' ? 'NHIS until FY 2027-28, then this scheme' : 'insurance mode, new enrolment');
+      sub = mode + ' · ' + (proc === 'highend' ? 'high-end ceiling ' + rupees(HE_CEIL) : 'standard ceiling ' + rupees(STD));
+    }
+    out.vTitle.textContent = title;
+    out.vSub.textContent = sub;
+    out.verdict.className = 'verdict' + (eligible ? '' : ' no');
+
+    out.lBill.textContent = rupees(bill);
+    out.lIns.textContent = rupees(insurer);
+    out.lCor.textContent = rupees(corpus);
+    out.lYou.textContent = rupees(you);
+    out.bigNum.textContent = rupees(you);
+    out.bigNum.className = 'big' + (you > 0 ? ' owes' : '');
+    out.bigCap.textContent = eligible
+      ? 'out of pocket of ' + rupees(bill) + ' · ceiling used ' + pct(insurer + corpus, ceiling) + '%'
+      : 'out of pocket — no scheme cover applies to this case';
+
+    out.pIns.textContent = pct(insurer, bill) + '%';
+    out.pCor.textContent = pct(corpus, bill) + '%';
+    out.pYou.textContent = pct(you, bill) + '%';
+    out.bIns.style.width = pct(insurer, bill) + '%';
+    out.bCor.style.width = pct(corpus, bill) + '%';
+    out.bYou.style.width = pct(you, bill) + '%';
+
+    var note;
+    if (!eligible) {
+      note = 'No scheme arithmetic applies. If the patient is under 70, CMCHIS still tests family income at ₹1.2 lakh a year; if the procedure is outside the list, ask whether an approved alternative package exists.';
+    } else if (proc === 'highend') {
+      note = 'High-end class: the ₹23,00,000 corpus is funded separately from the ₹5,00,000 family limit, so the ceiling here is ₹28,00,000. The 16 November order fixes no separate sum insured — confirm the package with the hospital insurance desk.';
+    } else if (you > 0) {
+      note = 'The bill exceeds the ' + rupees(ceiling) + ' ceiling, so the balance is yours. Ask the insurance desk to split the bill by package before admission.';
+    } else {
+      note = 'Fully inside the ceiling. Cashless at an empanelled hospital still excludes items outside the package — consumables, room upgrades and unlisted investigations.';
+    }
+    out.note.textContent = note;
+
+    out.hero.textContent = rupees(you);
+  }
+
+  ['age','resident','cover','proc','bill'].forEach(function(k){
+    el[k].addEventListener('input', calc);
+    el[k].addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,67 +1,59 @@
-# Tamil Nadu just made every 70-year-old cashless. The question left open is which hospital, and which desk.
+# Cashless at 70: what Tamil Nadu's new health scheme actually pays, and what is left for you
 
-*Published 1 December 2026 · Hospitals Near Me · Every figure carries its source and date*
+On 1 December 2026, Tamil Nadu's Chief Minister C. Joseph Vijay launched the Chief Minister's Elderly Health Insurance Scheme — Muthalamaicharin Muthiyor Kaappittu Thittam, or CMEHIS — at the Mahatma Gandhi Memorial Government Hospital in Tiruchi. It is open to every resident aged 70 and above, with no income ceiling, and the state pays the entire premium (The Hindu, 1 December 2026).
 
-Tamil Nadu opened the **Chief Minister's Elderly Health Insurance Scheme** — *Muthalamaicharin Muthiyor Kaappittu Thittam* — on 1 December 2026, at the Mahatma Gandhi Memorial Government Hospital in Tiruchirappalli (PTI via ThePrint, 30 Nov 2026).
+That last detail is the one that changes family budgets. Until now, the state's main scheme, CMCHIS, tested family income at ₹1.20 lakh a year. A household earning above that had no government cover at all for an elderly parent (Times of India, 1 December 2026). The new scheme removes the test entirely.
 
-Three numbers make it the largest single expansion of health cover in the state in years. **38 lakh** residents aged 70 and above are expected to benefit. Treatment is free and cashless at **2,168** empanelled government and private hospitals. The package base is **2,054** procedures drawn from the integrated CMCHIS–PMJAY list (Livemint, 30 Nov 2026; PTI, 30 Nov 2026; TN8 citing ETV Bharat, 1 Dec 2026).
+The scheme covers 2,054 inpatient procedures at 2,168 empanelled government and private hospitals, and the state expects about 38 lakh people to benefit (The Hindu, 1 December 2026; Times of India, 1 December 2026). The procedures are built on the existing integrated CMCHIS–PMJAY package list, so the treatments that were already approved are the treatments that carry over.
 
-And one number that changes who qualifies: **no income ceiling** at all. Under CMCHIS, a family earning above ₹1.20 lakh a year was outside the scheme. At 70, that test is gone (TN8, 1 Dec 2026).
+The hard question starts after that. How much does it actually pay?
 
-## What the launch coverage did not answer
+## The ceiling is two numbers, not one
 
-Nearly every report carried the same four facts — the date, the age, the hospital count, the package count. None of them answered the question a family actually types at 9 pm before an admission: *is my parent covered at this hospital, and what do I do first?*
+The 16 November government order that created the scheme does not fix a separate sum insured. Officials say it will follow CMCHIS limits (Times of India, 26 November 2026). Those limits have two parts, and confusing them is the most common mistake families make at the hospital counter.
 
-That is not a policy question. It is a facility question. And it splits into three smaller ones.
+The insurance company's liability is capped at ₹5 lakh per family per year. Above that, the state's own corpus fund meets the expenditure, up to a family ceiling of ₹25 lakh a year under the CMCHIS guidelines built into the 2027 tender (DT Next, 31 October 2026). High-end procedures — organ transplants and cochlear implants — draw on a separate ₹23 lakh corpus (Times of India, 26 November 2026).
 
-**Is the patient eligible?** Age 70 or above, and a Tamil Nadu resident. Nothing else.
+So the split is fixed in advance. The insurer carries the first ₹5 lakh, which is 20% of the ₹25 lakh ceiling. The state corpus carries the remaining 80%. A bill only decides how much of each pot gets used.
 
-**Which of the two modes applies?** The scheme runs in hybrid mode. Existing CMCHIS and AB-PMJAY beneficiaries are covered in **assurance mode** — no new premium is paid for them. New beneficiaries, with no existing card, come in under **insurance mode** (The Hindu, 28 Nov 2026).
+Take a ₹12 lakh package at an empanelled hospital. The insurer pays ₹5 lakh, the corpus pays ₹7 lakh, and the family pays nothing. Take a ₹30 lakh standard package instead: the insurer pays ₹5 lakh, the corpus pays ₹20 lakh, and the family is left with ₹5 lakh because the bill has passed the ceiling. Switch that bill to a transplant and the ₹23 lakh high-end corpus applies, cutting the family's share to ₹2 lakh.
 
-**Is this particular hospital in the network?** That is per hospital, not per district, and it is the one thing you can settle with a phone call before you travel.
+## What the page does
 
-## The one check worth making before you leave home
+The calculator on this page runs that arithmetic on any case. Enter the patient's age, whether they live in Tamil Nadu, what cover the family already holds, whether the procedure is on the package list, and the package cost the hospital has quoted. It returns the insurer share, the corpus share, and the out-of-pocket figure, with the share bars drawn to scale.
 
-Ask the hospital's insurance desk, or the Arogya Mitra on duty, whether the procedure you need sits on the CMCHIS–PMJAY package list. The scheme uses those packages as its base, so a procedure outside them is outside the scheme.
+It also answers the question that decides which counter you queue at. A family that already holds a CMCHIS or PM-JAY card is covered in assurance mode, where the state health agency settles approved claims. A family with no card goes into insurance mode, where the state pays a premium of ₹849 per family to United India Insurance (The Hindu, 28 November 2026). State government pensioners under the NHIS move across from the financial year 2027-28 (Times of India, 26 November 2026).
 
-If you cannot reach the desk, the CMCHIS helpline **1800 425 3993** answers the empanelment question, and the empanelled list is published on cmchistn.com.
+Enrolment is at cmchistn.com, at the registration centre in the District Collectorate, or at an e-Sevai centre. The helpline is 1800 425 3993.
 
-One caution worth stating plainly. The government order of 16 November 2026 does **not** fix a separate sum insured for the new scheme — CNBC TV18 checked the order and said so on 30 November 2026. That means cover is expressed through packages, not through a single rupee ceiling. For a planned procedure, ask which package it falls under and what is excluded, before the admission, not after.
+## The part the scheme does not fix
 
-## Where the enrolment happens
+A higher ceiling is not the same as a smaller bill. A 2025 National Sample Survey analysis, reported on 22 November 2026, found insured patients in Tamil Nadu's private hospitals paying ₹78,883 out of pocket on average — against ₹68,096 for uninsured patients in the same hospitals (Times of India, 22 November 2026). The scheme settles the package rate. It does not settle what sits outside the package: consumables, room upgrades, investigations that are not on the list.
 
-New beneficiaries enrol through **e-Sevai centres**, or through whatever mechanism the Tamil Nadu Health Systems Project — which implements the scheme — names. Records are verified before enrolment so that nobody is covered twice under CMCHIS, PMJAY and this scheme at once (The Hindu, 28 Nov 2026).
+The same analysis noted that almost no CMCHIS claim reaches the old ₹5 lakh limit, which is the uncomfortable question behind the ₹25 lakh headline. A ceiling only helps the families whose bills approach it.
 
-Take the family's existing health cards to that visit even if you believe there are none. The duplicate check runs on what the records say, not on what the family remembers.
-
-The money behind it: the state is implementing the scheme at the **existing premium of ₹849 per family**, on the current contract with United India Insurance Company, which also runs CMCHIS. That rate holds only until Tamil Nadu goes out to a fresh CMCHIS–PMJAY tender in 2027 (The Hindu, 28 Nov 2026).
-
-## What this means in practice
-
-For a 74-year-old in Madurai with no card in the family, the sequence is: enrol at the nearest e-Sevai centre in insurance mode, confirm the hospital is on the empanelled list, then confirm the package at the insurance desk. Three steps, in that order, and the first one cannot be skipped.
-
-For a 78-year-old in Chennai who already holds an AB-PMJAY card, nothing needs enrolling. The card carries over in assurance mode, and the only check is empanelment and package.
-
-For a 66-year-old, none of this applies yet. CMCHIS on its income rules is the route — and at 70, the door opens without an income test.
-
-## Check your own case
-
-The checker on this page takes four inputs — age, district, whether a card already exists, and the type of hospital — and returns the mode you fall under and the next step, using only the published rules above. It does not guess at package limits, because the order does not publish them.
+Two practical habits follow. Ask the hospital insurance desk for the package rate and its inclusions in writing before admission. And confirm that the hospital is on the 2,168-hospital empanelled list before you travel, because empanelment is per hospital, not per chain.
 
 ## FAQ
 
-**Is the scheme only for poor families?** No. There is no income ceiling at 70 (Livemint, 30 Nov 2026).
+**Does my father qualify if the family earns well above ₹1.20 lakh a year?**
+Yes. The scheme has no income ceiling and no income certificate is required at enrolment (The Hindu, 1 December 2026).
 
-**Do I need a new card?** If the family already holds CMCHIS or AB-PMJAY, no — you stay in assurance mode. New beneficiaries enrol in insurance mode (The Hindu, 28 Nov 2026).
+**He already has a CMCHIS card. Does he need a new one?**
+No new premium is paid for him, but he should still be enrolled so the duplicate check records the existing card. Existing CMCHIS and PM-JAY beneficiaries sit in assurance mode (Times of India, 26 November 2026).
 
-**Where do I enrol?** At an e-Sevai centre, or the mechanism named by the Tamil Nadu Health Systems Project (The Hindu, 28 Nov 2026).
+**Is the cover ₹5 lakh or ₹25 lakh?**
+Both, as different pots. The insurer's liability stops at ₹5 lakh; the state corpus pays above that up to ₹25 lakh per family per year (DT Next, 31 October 2026).
 
-**How much is covered?** The order fixes no separate sum insured. Cover runs through the 2,054 CMCHIS–PMJAY packages (CNBC TV18, 30 Nov 2026; TN8, 1 Dec 2026).
+**What happens if the bill is bigger than the ceiling?**
+The family pays the difference. That is the out-of-pocket line in the calculator.
 
-**What if a hospital refuses cashless treatment?** Call 1800 425 3993 and report it.
+**Does cashless mean nothing is charged at all?**
+At an empanelled hospital, for a listed package, the scheme settles the package rate. Items outside the package can still be billed, which is why the ₹78,883 average out-of-pocket figure matters.
 
-**Does it cover cancer and cardiac surgery?** The health minister told the Assembly the scheme covers cancer care packages, advanced cardiac surgeries, organ transplants and high-end diagnostics (The Hindu, 28 Nov 2026).
+**My mother is a state government pensioner. When can she join?**
+From the financial year 2027-28, according to officials quoted on 26 November 2026. Until then her existing NHIS cover applies.
 
 ---
 
-*Sources: The Hindu, 28 Nov 2026 (order, hybrid mode, ₹849 premium, TNHSP, e-Sevai); PTI via ThePrint, 30 Nov 2026 (launch, 2,168 hospitals, 38 lakh); Livemint, 30 Nov 2026 (eligibility, no income ceiling); TN8 citing ETV Bharat, 1 Dec 2026 (2,054 packages, ₹1.20 lakh CMCHIS cut-off); CNBC TV18, 30 Nov 2026 (no separate sum insured). This page is not an official source; enrolment is through TNHSP and e-Sevai centres.*
+*Every figure above carries its source and date. The scheme's package rates, ceilings and empanelment list change; confirm at the hospital insurance desk or on cmchistn.com before treatment. This is an estimate, not an authorisation, and not an official source.*
