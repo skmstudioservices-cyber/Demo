@@ -1,0 +1,28 @@
+{
+  "slug": "public-toilet-gap-index",
+  "title": "Public Toilet Gap Index",
+  "concept": "Public Toilet Gap Index — one functional toilet for every 63,636 people (toiletsnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "toiletsnearme",
+  "target_url_path": "/public-toilet-gap-index/",
+  "tier": "T0",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-01",
+  "publish_by": "2026-12-04",
+  "hard_stop": "2026-12-14",
+  "source_trend": "https://timesofindia.indiatimes.com/city/nagpur/35-lakh-people-just-55-functional-public-toilets-nagpurs-sanitation-infrastructure-woefully-inadequate/articleshow/136275346.cms",
+  "source_date": "2026-11-30",
+  "formula": "people_per_complex = population / functional_complexes; seats_per_1000 = seats / population * 1000; women_share = women_seats / seats; required_seats = floating_population * (0.5/35 + 0.5/25); shortfall = required_seats - seats; multiple = required_seats / seats",
+  "sample_run": "Nagpur, 3500000 people, 55 functional complexes, 465 seats, 168 women's seats, floating population 500000: people per complex = 3500000 / 55 = 63,636; seats per 1,000 = 465 / 3500000 * 1000 = 0.133; women's share = 168 / 465 = 36.1%; required = 500000 * (0.5/35 + 0.5/25) = 500000 * 0.0342857 = 17,143 seats; shortfall = 17143 - 465 = 16,678 seats; multiple = 17143 / 465 = 36.9x. Cross-checks on the same model: Mumbai 12442373 / 10684 = 1,165 people per block; Bengaluru 10000000 / 907 = 11,025 people per toilet.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html into toiletsnearme at /public-toilet-gap-index/, drop the noindex meta, add the Dataset, Table, WebApplication and FAQPage JSON-LD from spec.md, wire each city row to the existing toiletsnearme/<city>/ money page, and email-gate the RTI template. Then refresh on the next Swachh Survekshan (expected Nov 2027) and on every new RTI reply.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

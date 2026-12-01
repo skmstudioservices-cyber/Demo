@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Public Toilet Gap Index — toilets per lakh people, city by city</title>
+<meta name="description" content="How many people share one functional public toilet complex in your city, and what share of the seats are for women. Built on RTI replies and official assembly answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4;
+  --grid:rgba(23,42,64,0.055);
+  --surface:#fbfcfd;
+  --surface-2:#f2f5f8;
+  --ink:#12263a;
+  --ink-2:#33506b;
+  --dim:#6b829a;
+  --rule:rgba(18,38,58,0.16);
+  --rule-soft:rgba(18,38,58,0.08);
+  --accent:#b4441f;
+  --accent-soft:rgba(180,68,31,0.09);
+  --good:#1f6b4a;
+  --warn:#a8620c;
+  --bad:#a1231b;
+  --font-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1720;
+    --grid:rgba(150,190,225,0.05);
+    --surface:#131f2a;
+    --surface-2:#17242f;
+    --ink:#e6eef5;
+    --ink-2:#b6c8d8;
+    --dim:#7e95a9;
+    --rule:rgba(160,200,230,0.18);
+    --rule-soft:rgba(160,200,230,0.09);
+    --accent:#e0703f;
+    --accent-soft:rgba(224,112,63,0.14);
+    --good:#4fbf8b;
+    --warn:#d9a23f;
+    --bad:#e2705f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.62;
+  font-weight:400;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--accent)}
+code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+header.hero{padding:52px 0 34px;border-bottom:1px solid var(--rule);margin-bottom:34px;position:relative}
+.kicker{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;font-weight:600;max-width:22ch}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:1.06rem;color:var(--ink-2);max-width:66ch;margin:0 0 22px}
+.sourceline{font-family:var(--font-mono);font-size:11.5px;line-height:1.7;color:var(--dim);max-width:78ch;border-left:2px solid var(--accent);padding-left:12px}
+
+h2{font-size:1.18rem;letter-spacing:-.01em;margin:0 0 6px;font-weight:600}
+.section{margin:0 0 44px}
+.section-label{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:"";width:7px;height:7px;background:var(--accent);display:inline-block}
+.section p.note{color:var(--ink-2);margin:8px 0 18px;max-width:72ch}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 40px}
+.stat{background:var(--surface);padding:18px 20px}
+.stat .n{font-family:var(--font-mono);font-size:1.85rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;display:block}
+.stat .l{font-size:12.5px;color:var(--dim);display:block;margin-top:6px;line-height:1.4}
+.stat.hero-stat{background:var(--accent-soft)}
+.stat.hero-stat .n{color:var(--accent)}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:760px}
+thead th{background:var(--surface-2);text-align:left;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:11px 14px;border-bottom:1px solid var(--rule);position:sticky;top:0;white-space:nowrap}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tbody tr:hover{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.city{font-weight:600}
+td small{display:block;color:var(--dim);font-size:11.5px;line-height:1.45;margin-top:3px;font-family:var(--font-body)}
+.sev{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border:1px solid currentColor;display:inline-block;white-space:nowrap}
+.sev.bad{color:var(--bad)}
+.sev.warn{color:var(--warn)}
+.sev.good{color:var(--good)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.calc-in{background:var(--surface);padding:22px}
+.calc-out{background:var(--surface);padding:22px}
+.field{margin-bottom:15px}
+.field label{display:block;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.field input,.field select{width:100%;padding:9px 11px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);font-family:var(--font-mono);font-size:14px;font-variant-numeric:tabular-nums;border-radius:0}
+.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.field .hint{font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.4}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.presets button{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;padding:5px 9px;border:1px solid var(--rule);background:transparent;color:var(--ink-2);cursor:pointer}
+.presets button:hover{border-color:var(--accent);color:var(--accent)}
+.presets button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.result{border-bottom:1px solid var(--rule-soft);padding:0 0 14px;margin-bottom:14px}
+.result:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.result .rk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+.result .rv{font-family:var(--font-mono);font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.15;display:block;margin-top:3px}
+.result .rc{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.big{font-size:2.5rem !important;color:var(--accent)}
+.bar{height:9px;background:var(--surface-2);border:1px solid var(--rule-soft);margin-top:9px;position:relative;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar.alt i{background:var(--ink-2)}
+.verdictline{font-family:var(--font-mono);font-size:12px;font-weight:600;padding:8px 10px;margin-top:12px;border-left:3px solid currentColor;line-height:1.5}
+.verdictline.bad{color:var(--bad);background:rgba(161,35,27,.06)}
+.verdictline.warn{color:var(--warn);background:rgba(168,98,12,.07)}
+.verdictline.good{color:var(--good);background:rgba(31,107,74,.06)}
+
+/* method */
+.method{border:1px solid var(--rule);background:var(--surface);padding:24px 26px}
+.method ol{margin:0;padding-left:20px}
+.method li{margin-bottom:11px;color:var(--ink-2)}
+.method li b{color:var(--ink)}
+.formula{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-2);border-left:2px solid var(--accent);padding:11px 13px;margin:12px 0;overflow-x:auto;white-space:nowrap;color:var(--ink)}
+.srclist{list-style:none;padding:0;margin:0;font-size:13px}
+.srclist li{padding:9px 0;border-bottom:1px solid var(--rule-soft);color:var(--ink-2)}
+.srclist li:last-child{border-bottom:none}
+.srclist .d{font-family:var(--font-mono);font-size:11px;color:var(--dim);letter-spacing:.04em}
+footer{border-top:1px solid var(--rule);padding-top:22px;margin-top:48px;font-size:12.5px;color:var(--dim);line-height:1.7}
+footer code{font-size:11.5px}
+.warnbox{border:1px solid var(--warn);background:rgba(168,98,12,.07);padding:13px 15px;font-size:13px;color:var(--ink-2);margin-top:18px}
+.warnbox b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Public infrastructure index · built 1 December 2026</div>
+  <h1>One functional public toilet for every <em>63,636</em> people</h1>
+  <p class="lede">Nagpur's municipal corporation answered an RTI with 58 pay-and-use toilet complexes, three of them shut, 465 seats in total — and 168 of those seats for women. This page turns that answer into a city-by-city index, and lets you run the same arithmetic on your own city.</p>
+  <p class="sourceline">Nagpur figures: RTI reply from Nagpur Municipal Corporation to activist Abhay Kolarkar, reported by The Times of India on 30 November 2026. Mumbai figures: written reply by Maharashtra Deputy Chief Minister Eknath Shinde in the Assembly, reported by The Indian Express on 14 July 2025. Bengaluru figures: BBMP data reported by The Times of India on 24 February 2024. Norm: Swachh Bharat Mission public toilet guidelines as cited in the Indian Express report of 14 July 2025.</p>
+</header>
+
+<div class="stats">
+  <div class="stat hero-stat"><span class="n">63,636</span><span class="l">people per functional public toilet complex, Nagpur</span></div>
+  <div class="stat"><span class="n">36.1%</span><span class="l">of Nagpur's public toilet seats are for women</span></div>
+  <div class="stat"><span class="n">55 / 58</span><span class="l">complexes running, of those listed, as on March 2026</span></div>
+  <div class="stat"><span class="n">4,751</span><span class="l">urban local bodies in the 2025-26 Swachh Survekshan</span></div>
+</div>
+
+<section class="section">
+  <div class="section-label">01 · The index</div>
+  <h2>Three cities that published the numbers</h2>
+  <p class="note">Only cities whose corporation or state government has put a facility count and a seat count on the record are listed. A city with no published count is not a zero — it is unknown, and it stays out of the table until someone files the RTI.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>City</th>
+          <th class="num">Population</th>
+          <th class="num">Functional complexes</th>
+          <th class="num">Seats</th>
+          <th class="num">Women's seats</th>
+          <th class="num">People per complex</th>
+          <th class="num">Women's share</th>
+          <th>Source &amp; date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="city">Nagpur<small>Maharashtra</small></td>
+          <td class="num">35,00,000<small>incl. floating</small></td>
+          <td class="num">55<small>of 58 listed</small></td>
+          <td class="num">465</td>
+          <td class="num">168</td>
+          <td class="num"><span class="sev bad">63,636</span></td>
+          <td class="num">36.1%</td>
+          <td>RTI reply, NMC<small>TOI · 30 Nov 2026</small></td>
+        </tr>
+        <tr>
+          <td class="city">Mumbai<small>Maharashtra</small></td>
+          <td class="num">—<small>not stated</small></td>
+          <td class="num">10,684<small>blocks</small></td>
+          <td class="num">1,59,000</td>
+          <td class="num">—<small>not stated</small></td>
+          <td class="num"><span class="sev warn">not stated</span></td>
+          <td class="num">1 seat / 38 women<small>norm: 25</small></td>
+          <td>Assembly reply<small>IE · 14 Jul 2025</small></td>
+        </tr>
+        <tr>
+          <td class="city">Bengaluru<small>Karnataka</small></td>
+          <td class="num">1,00,00,000+<small>“slightly over 1 crore”</small></td>
+          <td class="num">907<small>public toilets</small></td>
+          <td class="num">—<small>not stated</small></td>
+          <td class="num">—<small>not stated</small></td>
+          <td class="num"><span class="sev bad">11,025</span></td>
+          <td class="num">—</td>
+          <td>BBMP data<small>TOI · 24 Feb 2024</small></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warnbox"><b>Read the last column before the number.</b> Nagpur counts complexes and seats; Mumbai counts blocks and seats; Bengaluru counts toilets only. A "complex" is a pay-and-use block with several seats, so Nagpur's 55 and Bengaluru's 907 are not the same unit. The comparison is between published answers, not between identical measurements.</div>
+</section>
+
+<section class="section">
+  <div class="section-label">02 · Run your own city</div>
+  <h2>The gap calculator</h2>
+  <p class="note">Enter what your corporation has published, or what an RTI reply gave you. Every output is arithmetic on your four inputs and nothing else.</p>
+  <div class="calc">
+    <div class="calc-in">
+      <div class="presets">
+        <button data-preset="nagpur" class="on">Nagpur (RTI)</button>
+        <button data-preset="mumbai">Mumbai (Assembly)</button>
+        <button data-preset="bengaluru">Bengaluru (BBMP)</button>
+      </div>
+      <div class="field">
+        <label for="pop">Population</label>
+        <input id="pop" type="number" value="3500000" min="1000" step="1000">
+        <div class="hint">Use the population including floating population where your corporation states it.</div>
+      </div>
+      <div class="field">
+        <label for="cx">Functional complexes / toilets</label>
+        <input id="cx" type="number" value="55" min="1" step="1">
+        <div class="hint">Running ones only. Shut complexes do not serve anybody.</div>
+      </div>
+      <div class="field">
+        <label for="seats">Total seats</label>
+        <input id="seats" type="number" value="465" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="wseats">Seats reserved for women</label>
+        <input id="wseats" type="number" value="168" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="float">Floating population for the norm check</label>
+        <input id="float" type="number" value="500000" min="0" step="10000">
+        <div class="hint">The Swachh Bharat norm is written for the floating population, not the resident population. Default 5,00,000 is the unit the guideline itself is stated against.</div>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div class="result">
+        <div class="rk">People per functional complex</div>
+        <span class="rv big" id="r1">63,636</span>
+        <div class="rc" id="r1c">3,500,000 ÷ 55</div>
+      </div>
+      <div class="result">
+        <div class="rk">Seats per 1,000 people</div>
+        <span class="rv" id="r2">0.133</span>
+        <div class="rc" id="r2c">465 ÷ 3,500,000 × 1,000</div>
+      </div>
+      <div class="result">
+        <div class="rk">Women's share of seats</div>
+        <span class="rv" id="r3">36.1%</span>
+        <div class="bar"><i id="r3bar" style="width:36.1%"></i></div>
+        <div class="rc" id="r3c">168 of 465 seats. A two-to-one norm would put it at 66.7%.</div>
+      </div>
+      <div class="result">
+        <div class="rk">Seats required at the published norm</div>
+        <span class="rv" id="r4">17,143</span>
+        <div class="rc" id="r4c">Floating population 5,00,000 × (½ ÷ 35 + ½ ÷ 25)</div>
+      </div>
+      <div class="result">
+        <div class="rk">Shortfall</div>
+        <span class="rv" id="r5">16,678 seats</span>
+        <div class="rc" id="r5c">17,143 required − 465 built</div>
+        <div class="verdictline bad" id="verdict">36.9× short of the norm at the stated floating population</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">03 · Method</div>
+  <h2>How the numbers are produced</h2>
+  <div class="method">
+    <ol>
+      <li><b>People per functional complex</b> — population divided by the number of complexes reported as running. Shut complexes are excluded, because a locked toilet serves nobody.</li>
+      <li><b>Seats per 1,000 people</b> — total seats divided by population, multiplied by 1,000. This is the only ratio that survives a difference in what a city calls a "complex".</li>
+      <li><b>Women's share</b> — women's seats divided by total seats. The two-to-one benchmark comes from the Swachh Bharat Mission's national guidelines for public toilets serving a floating population, which prescribe one seat per 100 men and two per 100 women.</li>
+      <li><b>Seats required</b> — the norm applied to the floating population you enter, halved between men and women.</li>
+      <li><b>Shortfall</b> — seats required minus seats built. The multiple is the shortfall expressed against what exists.</li>
+    </ol>
+    <div class="formula">required_seats = floating × (0.5 ÷ 35 + 0.5 ÷ 25) &nbsp;·&nbsp; women_share = women_seats ÷ seats &nbsp;·&nbsp; people_per_complex = population ÷ complexes</div>
+    <p style="margin:14px 0 0;color:var(--ink-2);font-size:13.5px">Worked example, the default on load: Nagpur, 3,500,000 people, 55 functional complexes, 465 seats, 168 women's seats, floating population 5,00,000. People per complex 63,636. Seats per 1,000 people 0.133. Women's share 36.1%. Required at the norm 17,143 seats. Shortfall 16,678 seats, 36.9 times what exists.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">04 · Sources</div>
+  <h2>Every figure, with its date</h2>
+  <ul class="srclist">
+    <li><b>Nagpur</b> — 58 pay-and-use complexes, 3 non-operational as of March 2026, 465 seats, 168 women's seats, 300 urinals, 97 bathing units; zone split from 13 in Dharampeth to 1 each in Laxmi Nagar and Lakadganj. <span class="d">RTI reply from Nagpur Municipal Corporation, reported by The Times of India, 30 Nov 2026</span></li>
+    <li><b>Mumbai</b> — 10,684 public toilet blocks, 1.59 lakh seats, one seat per 46 men and 38 women; the norm cited is one seat per 35 men and 25 women. <span class="d">Written reply in the Maharashtra Assembly, reported by The Indian Express, 14 Jul 2025</span></li>
+    <li><b>Bengaluru</b> — 907 public toilets for a population slightly over 1 crore. <span class="d">BBMP data, reported by The Times of India, 24 Feb 2024</span></li>
+    <li><b>Norm</b> — one seat per 100 men and two per 100 women of floating population; and one seat per 35 men and 25 women. <span class="d">Swachh Bharat Mission national guidelines for public toilets, as cited by Janaagraha (Dec 2023) and The Indian Express (14 Jul 2025)</span></li>
+    <li><b>Scale</b> — 4,751 urban local bodies assessed across 43 indicators in the 10th Swachh Survekshan. <span class="d">Press Information Bureau, 11 Nov 2026</span></li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>This is an arithmetic page, not an accusation.</b> No city is described as dirty and no official is named as at fault. Where a corporation has published a number, it is quoted with its date; where it has not, the cell says "not stated" and no estimate is substituted.</p>
+  <p>The norm check is the only modelled figure on the page, and it depends entirely on the floating population you type in. Change that input and the shortfall changes with it — which is the point.</p>
+  <p class="mono" style="font-size:11px;letter-spacing:.06em;color:var(--dim)">Prototype · staging · not indexed · built 1 Dec 2026 for toiletsnearme</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var F = {pop:'pop',cx:'cx',seats:'seats',wseats:'wseats',float:'float'};
+  var presets = {
+    nagpur:    {pop:3500000, cx:55,    seats:465,    wseats:168, float:500000},
+    mumbai:    {pop:12442373,cx:10684, seats:159000, wseats:0,     float:2000000},
+    bengaluru: {pop:10000000,cx:907,   seats:0,      wseats:0,   float:2000000}
+  };
+  function nf(n){ return n.toLocaleString('en-IN'); }
+  function num(el){ var v = parseFloat(document.getElementById(el).value); return isFinite(v) ? v : 0; }
+
+  function calc(){
+    var pop=num('pop'), cx=num('cx'), seats=num('seats'), wseats=num('wseats'), fl=num('float');
+
+    var ppc = cx>0 ? pop/cx : 0;
+    document.getElementById('r1').textContent = ppc>0 ? nf(Math.round(ppc)) : '—';
+    document.getElementById('r1c').textContent = nf(pop)+' ÷ '+nf(cx);
+
+    var per1k = pop>0 ? (seats/pop)*1000 : 0;
+    document.getElementById('r2').textContent = per1k>0 ? per1k.toFixed(3) : '—';
+    document.getElementById('r2c').textContent = nf(seats)+' ÷ '+nf(pop)+' × 1,000';
+
+    var share = seats>0 ? (wseats/seats)*100 : 0;
+    document.getElementById('r3').textContent = seats>0 ? share.toFixed(1)+'%' : '—';
+    document.getElementById('r3bar').style.width = Math.min(100, share).toFixed(1)+'%';
+    document.getElementById('r3c').textContent = seats>0
+      ? nf(wseats)+' of '+nf(seats)+' seats. A two-to-one norm would put it at 66.7%.'
+      : 'No gender split is published for this city, so the share cannot be computed.';
+
+    var required = fl * (0.5/35 + 0.5/25);
+    document.getElementById('r4').textContent = required>0 ? nf(Math.round(required)) : '—';
+    document.getElementById('r4c').textContent = 'Floating population '+nf(fl)+' × (½ ÷ 35 + ½ ÷ 25)';
+
+    var gap = required - seats;
+    var v = document.getElementById('verdict');
+    v.className = 'verdictline';
+    if(gap > 0){
+      document.getElementById('r5').textContent = nf(Math.round(gap))+' seats';
+      document.getElementById('r5c').textContent = nf(Math.round(required))+' required − '+nf(seats)+' built';
+      var mult = seats>0 ? (required/seats) : 0;
+      if(mult >= 10){ v.classList.add('bad'); v.textContent = mult.toFixed(1)+'× short of the norm at the stated floating population'; }
+      else if(mult >= 2){ v.classList.add('warn'); v.textContent = mult.toFixed(1)+'× short of the norm at the stated floating population'; }
+      else { v.classList.add('warn'); v.textContent = 'Short of the norm, but inside a factor of two'; }
+      if(seats === 0){ v.classList.add('bad'); v.textContent = 'No seat count published, so the shortfall cannot be expressed as a multiple'; }
+    } else {
+      document.getElementById('r5').textContent = 'none';
+      document.getElementById('r5c').textContent = nf(Math.round(required))+' required − '+nf(seats)+' built';
+      v.classList.add('good');
+      v.textContent = 'Meets the norm at the stated floating population';
+    }
+  }
+
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.presets button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var p = presets[b.getAttribute('data-preset')];
+      for(var k in p){ document.getElementById(F[k]).value = p[k]; }
+      calc();
+    });
+  });
+
+  Object.keys(F).forEach(function(k){
+    document.getElementById(F[k]).addEventListener('input', function(){
+      document.querySelectorAll('.presets button').forEach(function(x){x.classList.remove('on');});
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
