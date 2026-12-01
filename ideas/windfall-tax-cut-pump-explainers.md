@@ -60,3 +60,5 @@ One paragraph inside the flat-price pump tracker. If a fortnightly fuel-duty tab
 2026-12-15 — Retail prices did not move on 1 December. The page cannot route to money. Do not build; the existing price tracker carries the row.
 
 _Re-scored 1 December 2026: revival 3 → 1. Retail prices did not move on 1 December. The page cannot route to money. Do not build; the existing price tracker carries the row._
+
+_Re-scored 2 December 2026: revival stays 1. Added today: the under-recovery figures that give the existing flat-price tracker its missing number — OMC losses narrowed to Rs 12/litre on petrol and Rs 27/litre on diesel, from Rs 22 and Rs 28 in October, with the Indian crude basket at $97/bbl against $120 in October (Jefferies, reported by Goodreturns, 1 Dec 2026). The page still has no money path; the tracker row now has a better number. Notion score 24 to 27._
