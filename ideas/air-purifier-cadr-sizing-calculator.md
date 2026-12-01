@@ -3,6 +3,7 @@
 **Verdict given:** PARK · **Original score:** 38/45 · **Revival:** 9/10
 **Tier:** T1 · **Window:** 90 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/427d732a925f8168955fd8f99e22a3c1
 **Parked on:** 2026-11-30, in the run that built the wedding tailoring deadline calculator.
+**Promoted:** 2026-12-01 — built as `builds/tools/air-purifier-cadr/` (index.html, spec.md, draft.md, meta.json), staged on skm-lab, publish by 6 December 2026. This record stays as the reasoning trail.
 
 ## Where it would live
 

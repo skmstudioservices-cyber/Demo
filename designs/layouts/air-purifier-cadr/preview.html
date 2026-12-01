@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Air purifier CADR sizing calculator — how much purifier your room and today's air actually need</title>
+<meta name="description" content="Enter your room and today's outdoor PM2.5. Get the clean air delivery rate (CADR) your room needs in m³/h, and see which purifiers sold in India meet it.">
+<style>
+:root{
+  --bg:#eceff3; --surface:#ffffff; --surface-2:#f6f8fa; --ink:#11202b; --dim:#5a6b78;
+  --rule:#d3dce3; --accent:#14536b; --accent-soft:#dfeaf0; --warn:#9c4318; --warn-soft:#f6e6dd;
+  --ok:#1b6a49; --ok-soft:#dfeee7; --grid:rgba(20,83,107,.055);
+  --mono:"IBM Plex Mono","SFMono-Regular",ui-monospace,"Cascadia Mono",Menlo,monospace;
+  --sans:"IBM Plex Sans","Aptos","Segoe UI",-apple-system,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e161b;--surface:#16212a;--surface-2:#1b2731;--ink:#e7eef2;--dim:#93a4ae;
+  --rule:#27343e;--accent:#6cbcd6;--accent-soft:#1d3038;--warn:#e2905f;--warn-soft:#33231a;
+  --ok:#74c69c;--ok-soft:#182c24;--grid:rgba(108,188,214,.05);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+header{padding:46px 0 30px;border-bottom:1px solid var(--rule)}
+h1{font:400 clamp(1.85rem,4.4vw,2.9rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 16px;max-width:22ch}
+.lede{max-width:62ch;color:var(--dim);margin:0;font-size:1.02rem}
+.lede b{color:var(--ink);font-weight:600}
+.stamp{font:600 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+h2{font:400 1.35rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.sec{padding:34px 0 6px}
+.sec > .sub{color:var(--dim);font-size:.92rem;margin:0 0 18px;max-width:68ch}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;background:var(--surface);
+  border:1px solid var(--rule);border-radius:6px;overflow:hidden;box-shadow:0 1px 2px rgba(17,32,43,.05),0 12px 28px -20px rgba(17,32,43,.5)}
+.inputs{padding:26px 24px;border-right:1px solid var(--rule);background:var(--surface-2)}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.lab span{font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.lab em{font:400 10.5px/1 var(--mono);color:var(--dim);font-style:normal}
+.inrow{display:flex;gap:0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);overflow:hidden}
+.inrow:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.inrow input{flex:1;min-width:0;border:0;background:transparent;padding:11px 12px;font:600 17px/1 var(--mono);
+  color:var(--ink);outline:none;-moz-appearance:textfield}
+.inrow input::-webkit-outer-spin-button,.inrow input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{border-left:1px solid var(--rule);padding:0 12px;display:flex;align-items:center;font:600 11px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
+.seg{display:flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:8px}
+.seg button{flex:1;border:0;background:var(--surface);color:var(--dim);font:600 10.5px/1 var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;padding:8px 6px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button:hover:not([aria-pressed="true"]){background:var(--accent-soft);color:var(--accent)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.presets button{border:1px dashed var(--rule);background:transparent;color:var(--dim);border-radius:2px;
+  font:600 10.5px/1 var(--mono);letter-spacing:.06em;padding:6px 8px;cursor:pointer}
+.presets button:hover{border-style:solid;color:var(--accent);border-color:var(--accent)}
+
+.result{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}
+.rlabel{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.big{font:600 clamp(2.6rem,7vw,3.9rem)/0.95 var(--mono);letter-spacing:-.035em;color:var(--accent);
+  font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big small{font:600 .28em/1 var(--mono);letter-spacing:.06em;color:var(--dim)}
+.alt{color:var(--dim);font-size:.92rem;margin:10px 0 0}
+.alt b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.verdict{margin-top:20px;padding:13px 15px;border-radius:4px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);font-size:.92rem;line-height:1.5}
+.verdict b{font-weight:600}
+.verdict.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:720px}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;padding:11px 12px;
+  font:600 10px/1.3 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface-2)}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.num{font-weight:600}
+.name{font-weight:600;min-width:190px}
+.name small{display:block;font-weight:400;color:var(--dim);font-size:.76rem;line-height:1.45;margin-top:3px}
+.tag{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 6px;border-radius:2px;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.no{background:var(--warn-soft);color:var(--warn)}
+.tag.nd{background:var(--accent-soft);color:var(--dim)}
+tr.meets td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+tr.short td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+
+/* ladder + method */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:5px;padding:20px 22px}
+.card h3{font:600 12px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.formula{font:600 13px/1.9 var(--mono);background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;
+  padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink)}
+.wt{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:6px}
+.wt td{padding:7px 8px;border-bottom:1px solid var(--rule)}
+.wt td:first-child{font-family:var(--mono);font-weight:600;width:70px}
+.wt td:last-child{color:var(--dim);text-align:right;font-family:var(--mono);font-size:.8rem}
+ul.tight{margin:0;padding-left:18px;font-size:.9rem;color:var(--dim)}
+ul.tight li{margin-bottom:7px}
+ul.tight b{color:var(--ink);font-weight:600}
+details{border:1px solid var(--rule);border-radius:5px;background:var(--surface);padding:0;margin-top:12px}
+summary{cursor:pointer;padding:15px 20px;font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+details .body{padding:0 20px 18px;font-size:.9rem;color:var(--dim)}
+details .body b{color:var(--ink)}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:20px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--accent)}
+.srcs{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--dim)}
+.srcs li{padding:7px 0;border-bottom:1px dotted var(--rule);overflow-wrap:anywhere}
+.srcs li:last-child{border:0}
+@media (max-width:760px){
+  .calc{grid-template-columns:1fr}
+  .inputs{border-right:0;border-bottom:1px solid var(--rule)}
+  .big{font-size:2.6rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Staging build · airqualitynearme · not indexed</p>
+  <h1>How much purifier your room actually needs, in m³/h</h1>
+  <p class="lede">Purifier listings sell you square feet. The standard that governs them measures <b>CADR</b> — cubic metres of clean air per hour. Enter your room and today's outdoor PM2.5 and this page computes the CADR your room needs, then checks the purifiers on sale in India against it.</p>
+  <div class="stamp">
+    <span>Delhi AQI 285 · 24-h average · 30 Nov 2026, 4 pm · CPCB</span>
+    <span>Method: AHAM AC-1 · GB/T 18801 Annex E</span>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="calc">
+    <div class="inputs">
+      <div class="field">
+        <div class="lab"><span>Room floor area</span><em id="areaEcho">300 sq ft</em></div>
+        <div class="inrow"><input id="area" type="number" value="300" min="20" max="4000" step="1" inputmode="decimal" aria-label="Room floor area"><span class="unit" id="areaUnit">SQ FT</span></div>
+        <div class="seg" role="group" aria-label="Area unit">
+          <button id="u-sqft" aria-pressed="true">Square feet</button>
+          <button id="u-sqm" aria-pressed="false">Square metres</button>
+        </div>
+        <div class="presets">
+          <button data-area="120" data-unit="sqft">Bedroom 120</button>
+          <button data-area="200" data-unit="sqft">Bedroom 200</button>
+          <button data-area="300" data-unit="sqft">Living 300</button>
+          <button data-area="500" data-unit="sqft">Hall 500</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="lab"><span>Ceiling height</span><em>metres</em></div>
+        <div class="inrow"><input id="height" type="number" value="2.75" min="2" max="6" step="0.05" inputmode="decimal" aria-label="Ceiling height in metres"><span class="unit">M</span></div>
+      </div>
+
+      <div class="field">
+        <div class="lab"><span>Outdoor air today</span><em id="airEcho">PM2.5 115.5 µg/m³ · Poor</em></div>
+        <div class="inrow"><input id="air" type="number" value="285" min="1" max="500" step="1" inputmode="decimal" aria-label="Outdoor air quality"><span class="unit" id="airUnit">CPCB AQI</span></div>
+        <div class="seg" role="group" aria-label="Air input mode">
+          <button id="a-aqi" aria-pressed="true">CPCB AQI</button>
+          <button id="a-pm" aria-pressed="false">PM2.5 µg/m³</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="rlabel">Clean air delivery rate your room needs</div>
+      <div class="big"><span id="outCadr">368</span><small>m³/h</small></div>
+      <p class="alt">= <b id="outCfm">216</b> CFM · room volume <b id="outVol">76.7</b> m³ · target <b id="outAch">4.8</b> air changes an hour</p>
+      <div class="verdict" id="outVerdict"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>What is on sale, measured against that number</h2>
+  <p class="sub">CADR and price are the figures on each listing, read on the date shown. A model that publishes no CADR cannot be sized at all — that is a buying signal, not a gap in this table.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>Model</th><th class="num">CADR m³/h</th><th class="num">Price ₹</th>
+        <th class="num">eACH it gives you</th><th class="num">vs the target</th>
+        <th>Verdict</th><th class="num">Steady-state indoor PM2.5</th><th class="num">Time to 63% of it</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>The method, and the weight of every input</h2>
+  <p class="sub">One multiplication sets the requirement. Everything else is a check against it. No coefficient here is invented: the air-change ladder is AHAM's own table, and the steady-state formula is GB/T 18801 Annex E.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>1 · Required CADR</h3>
+      <div class="formula">V      = A × h
+Q_req  = V × ACH
+eACH   = CADR ÷ V
+margin = CADR ÷ Q_req − 1</div>
+      <table class="wt">
+        <tr><td>A</td><td>floor area, m² — weight 1</td><td>your input</td></tr>
+        <tr><td>h</td><td>ceiling height, m — weight 1</td><td>your input</td></tr>
+        <tr><td>ACH</td><td>air changes per hour — weight 1</td><td>set by PM2.5</td></tr>
+        <tr><td>V</td><td>room volume, m³</td><td>A × h</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>2 · Indoor concentration</h3>
+      <div class="formula">C_ss = (P · kv · C_out) ÷ (k0 + kv + CADR/V)
+τ    = 1 ÷ (k0 + kv + CADR/V)</div>
+      <table class="wt">
+        <tr><td>P</td><td>particle penetration, fixed</td><td>0.8</td></tr>
+        <tr><td>kv</td><td>infiltration, fixed</td><td>0.8 h⁻¹</td></tr>
+        <tr><td>k0</td><td>natural deposition, fixed</td><td>0.2 h⁻¹</td></tr>
+        <tr><td>C_out</td><td>outdoor PM2.5</td><td>your input</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>3 · The air-change ladder — where the ACH number comes from</h3>
+    <table class="wt">
+      <tr><td>2.2</td><td>PM2.5 ≤ 30 · Good — ASHRAE 62.2 tight home, no smoke event</td><td>80%→ less</td></tr>
+      <tr><td>3.6</td><td>PM2.5 31–60 · Satisfactory — ASHRAE 241 at 30 CFM/person</td><td>75%</td></tr>
+      <tr><td>4.8</td><td>PM2.5 61–120 · Moderate and Poor — AHAM AC-1 suggested room size</td><td>80%</td></tr>
+      <tr><td>6.0</td><td>PM2.5 121–250 · Very Poor — ASHRAE 241 at 50 CFM/person</td><td>83%</td></tr>
+      <tr><td>7.5</td><td>PM2.5 250+ · Severe — AHAM's wildfire / high-intrusion row</td><td>86%</td></tr>
+    </table>
+    <p style="font-size:.85rem;color:var(--dim);margin:12px 0 0">The last column is the share of particles the room's air is being cleared of, as AHAM states it for each row. Higher ACH means more cleaning, and a bigger machine.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>How to read the answer</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>What this page does</h3>
+      <ul class="tight">
+        <li><b>Sizes one room.</b> Add rooms one at a time; a purifier does not clean through a doorway.</li>
+        <li><b>Uses the published CADR</b>, not the listing's square-foot claim. The two disagree: the Xiaomi 4 Lite is sold as covering 462 sq ft on its specs and 640 sq ft in its search title.</li>
+        <li><b>Converts AQI to PM2.5</b> on CPCB's own breakpoints, so an AQI of 285 is read as 115.5 µg/m³.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What it does not do</h3>
+      <ul class="tight">
+        <li><b>It is not a health verdict.</b> It compares a room to an air-change target. It does not say any air is safe.</li>
+        <li><b>It assumes the door is shut</b> and the machine runs on high. On low fan speed the real CADR is a fraction of the badge.</li>
+        <li><b>It ignores gas.</b> CADR is a particle figure. Formaldehyde and VOCs need carbon mass, which no listing quantifies.</li>
+        <li><b>It does not test products.</b> Every CADR is the manufacturer's published number.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Questions this page gets</h2>
+  <details open><summary>Why does my 300 sq ft room need 368 m³/h when the box says 462 sq ft?</summary>
+    <div class="body">The box converts CADR to area with a generous multiplier. AHAM's own suggested room size is CADR × 1.55 at an 8-foot ceiling, which at 4.8 air changes an hour works out to the same thing — but only when the ceiling is 8 ft (2.44 m) and the room is sealed. Raise the ceiling to 2.75 m and the volume rises by 13%; the area figure on the box does not move. That is why this page asks for height.</div>
+  </details>
+  <details><summary>Why does the target air-change rate change with the AQI?</summary>
+    <div class="body">Because the machine is fighting a higher outdoor load. AHAM keeps one number for normal conditions (4.8 eACH) and a second, higher one for wildfire smoke (7.5 eACH), where the same cleaner is asked to remove 86% rather than 80% of particles. Delhi's winter is closer to the smoke case than to a clean-air case, so the ladder walks up with PM2.5 instead of staying at 4.8.</div>
+  </details>
+  <details><summary>Is a bigger CADR always better?</summary>
+    <div class="body">For particles, a higher CADR at the same noise level is strictly better. In practice the bigger machine is louder and its filters cost more, so the useful question is the smallest CADR that clears your room at the fan speed you will actually leave it on. This page answers the first half; the noise figure is on the listing.</div>
+  </details>
+  <details><summary>What if a purifier does not publish a CADR?</summary>
+    <div class="body">Then nobody — not this page, not the shop — can tell you what room it suits. Several models sold in India, including the Coway Airmega 150 and the Levoit Core Mini, publish no CADR figure on their Indian listings. A number you can check is worth paying for.</div>
+  </details>
+</section>
+
+<section class="sec">
+  <h2>Sources</h2>
+  <ul class="srcs">
+    <li>AHAM, <em>Consumer Room Air Cleaners and Equivalent Air Changes per Hour</em>, January 2026 — the 4.8 / 6.0 / 7.5 eACH rows and the CADR × 1.55 room-size equation. ahamverifide.org</li>
+    <li>AHAM AC-1 (2013) Annex E — room size = smoke CADR × 1.55 at an 8-foot ceiling.</li>
+    <li>GB/T 18801 Annex E — P = 0.8, kv = 0.6–1.0 h⁻¹, k0 = 0.2 h⁻¹, the steady-state equation used here.</li>
+    <li>US EPA, <em>Guide to Air Cleaners in the Home</em>, and <em>Preparing for Smoke and Heat</em> — CADR at least two-thirds of room area in sq ft for smoke.</li>
+    <li>CPCB, <em>How is AQI Calculated?</em> — PM2.5 24-hour breakpoints used for the AQI ↔ µg/m³ conversion.</li>
+    <li>Delhi AQI 285 (24-hour average, 4 pm, 30 Nov 2026; 311 the day before) — CPCB via The Times of India, 1 Dec 2026. Siri Fort 388 the same evening.</li>
+    <li>Model prices and CADR: Amazon.in listings and thenextgadgets (11 Nov 2026), shoppers.town (3 Nov 2026), Cashify (12 Nov 2026), Smartprix (28 Nov 2026), Business Today (9 Nov 2026).</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Staging prototype. No affiliate links, no tracking, no network calls — open it offline and it still computes. Built 1 December 2026 for the Newsjack Radar pipeline; the live page belongs on airqualitynearme.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SQFT = 0.09290304;
+  var MODELS = [
+    {n:"Mijia Air Purifier 4 Compact", cadr:230, price:6990,  src:"Amazon.in listing via thenextgadgets, 11 Nov 2026"},
+    {n:"Xiaomi Smart Air Purifier 4 Lite", cadr:360, price:10990, src:"Amazon.in, 11 Nov 2026 (specs: 462 sq ft)"},
+    {n:"Qubo Q400", cadr:330, price:9990,  src:"shoppers.town, 3 Nov 2026"},
+    {n:"Cuckoo Respure", cadr:408, price:12990, src:"shoppers.town, 3 Nov 2026"},
+    {n:"Philips AC1215/20", cadr:270, price:8999, src:"Cashify, 12 Nov 2026"},
+    {n:"Mijia Smart Air Purifier 6", cadr:443, price:17999, src:"thenextgadgets, 11 Nov 2026"},
+    {n:"Philips AC3220/60", cadr:520, price:21300, src:"Smartprix, 28 Nov 2026"},
+    {n:"Coway Airmega 200 (AP-1018F)", cadr:309, price:20900, src:"Cashify, 12 Nov 2026"},
+    {n:"Coway Airmega 150", cadr:null, price:14999, src:"shoppers.town, 3 Nov 2026 — no CADR published"},
+    {n:"Levoit Core Mini", cadr:null, price:4799, src:"shoppers.town, 3 Nov 2026 — no CADR published"}
+  ];
+  // CPCB 24-hour PM2.5 breakpoints: [concLo, concHi, aqiLo, aqiHi]
+  var BP = [[0,30,0,50],[30,60,50,100],[60,90,100,200],[90,120,200,300],[120,250,300,400],[250,380,400,500]];
+  // ACH ladder: [pmHi, ach, bandName, source]
+  var LADDER = [
+    [30, 2.2, "Good", "ASHRAE 62.2 tight home, no smoke event"],
+    [60, 3.6, "Satisfactory", "ASHRAE 241 at 30 CFM/person"],
+    [90, 4.8, "Moderate", "AHAM AC-1 suggested room size"],
+    [120, 4.8, "Poor", "AHAM AC-1 suggested room size"],
+    [250, 6.0, "Very Poor", "ASHRAE 241 at 50 CFM/person"],
+    [380, 7.5, "Severe", "AHAM wildfire / high-intrusion row"]
+  ];
+  var P = 0.8, KV = 0.8, K0 = 0.2;
+
+  var el = function(id){ return document.getElementById(id); };
+  var state = { unit:"sqft", airMode:"aqi" };
+
+  function aqiToPm(aqi){
+    aqi = Math.max(0, Math.min(500, aqi));
+    for (var i=0;i<BP.length;i++){
+      var b = BP[i];
+      if (aqi <= b[3] || i === BP.length-1){
+        if (aqi >= b[2]) return (aqi-b[2])/(b[3]-b[2])*(b[1]-b[0]) + b[0];
+      }
+    }
+    return BP[0][0];
+  }
+  function pmToAqi(pm){
+    pm = Math.max(0, Math.min(380, pm));
+    for (var i=0;i<BP.length;i++){
+      var b = BP[i];
+      if (pm <= b[1] || i === BP.length-1){
+        if (pm >= b[0]) return (pm-b[0])/(b[1]-b[0])*(b[3]-b[2]) + b[2];
+      }
+    }
+    return 0;
+  }
+  function ladderFor(pm){
+    for (var i=0;i<LADDER.length;i++){ if (pm <= LADDER[i][0]) return LADDER[i]; }
+    return LADDER[LADDER.length-1];
+  }
+  function rupees(n){ return "₹" + n.toLocaleString("en-IN"); }
+  function f1(n){ return n.toFixed(1); }
+  function f0(n){ return Math.round(n).toLocaleString("en-IN"); }
+
+  function compute(){
+    var areaRaw = parseFloat(el("area").value);
+    if (!isFinite(areaRaw) || areaRaw <= 0) areaRaw = 300;
+    var hRaw = parseFloat(el("height").value);
+    if (!isFinite(hRaw) || hRaw <= 0) hRaw = 2.75;
+    var airRaw = parseFloat(el("air").value);
+    if (!isFinite(airRaw) || airRaw <= 0) airRaw = 285;
+
+    var A = state.unit === "sqft" ? areaRaw * SQFT : areaRaw;
+    var V = A * hRaw;
+    var pmOut = state.airMode === "aqi" ? aqiToPm(airRaw) : airRaw;
+    var row = ladderFor(pmOut);
+    var ach = row[1], band = row[2], why = row[3];
+    var Q = V * ach;
+
+    // headline
+    el("outCadr").textContent = f0(Q);
+    el("outCfm").textContent = f0(Q / 1.699);
+    el("outVol").textContent = f1(V);
+    el("outAch").textContent = ach.toFixed(1);
+
+    var aqiEcho = state.airMode === "aqi" ? airRaw : pmToAqi(pmOut);
+    el("areaEcho").textContent = state.unit === "sqft"
+      ? f0(areaRaw) + " sq ft = " + f1(A) + " m²"
+      : f0(areaRaw) + " m² = " + f0(areaRaw / SQFT) + " sq ft";
+    el("airEcho").textContent = "PM2.5 " + f1(pmOut) + " µg/m³ · " + band + " · AQI " + f0(aqiEcho);
+    el("areaUnit").textContent = state.unit === "sqft" ? "SQ FT" : "M²";
+    el("airUnit").textContent = state.airMode === "aqi" ? "CPCB AQI" : "µg/m³";
+
+    // verdict
+    var v = el("outVerdict");
+    v.className = "verdict";
+    if (pmOut > 250){
+      v.className = "verdict warn";
+      v.innerHTML = "<b>Severe band.</b> At PM2.5 above 250 µg/m³ the target is AHAM's wildfire row — 7.5 air changes an hour, " + f0(Q) + " m³/h for this room. Few consumer units in India reach it in one machine.";
+    } else if (ach >= 6){
+      v.className = "verdict warn";
+      v.innerHTML = "<b>Very Poor band.</b> The target steps up to " + ach.toFixed(1) + " air changes an hour (" + why + "). A single unit usually has to be a large one.";
+    } else {
+      v.innerHTML = "<b>" + band + " band.</b> Target is " + ach.toFixed(1) + " air changes an hour — " + why + ". Run the machine on high with the door shut, or the delivered CADR drops below the badge.";
+    }
+
+    // table
+    var rows = MODELS.map(function(m){
+      if (m.cadr === null) return { m:m, each:null, margin:null, css:0, cssPm:null, tau:null };
+      var each = m.cadr / V;
+      var c = (P*KV*pmOut) / (K0 + KV + m.cadr/V);
+      var tau = 60 / (K0 + KV + m.cadr/V);
+      return { m:m, each:each, margin:(m.cadr/Q - 1)*100, cssPm:c, tau:tau };
+    });
+    rows.sort(function(a,b){
+      if (a.each === null) return 1;
+      if (b.each === null) return -1;
+      return b.each - a.each;
+    });
+
+    var html = "";
+    for (var i=0;i<rows.length;i++){
+      var r = rows[i], m = r.m;
+      if (r.each === null){
+        html += '<tr><td class="name">' + m.n + '<small>' + m.src + '</small></td>' +
+          '<td class="num">—</td><td class="num">' + rupees(m.price) + '</td>' +
+          '<td class="num">—</td><td class="num">—</td>' +
+          '<td><span class="tag nd">cannot be sized</span></td><td class="num">—</td><td class="num">—</td></tr>';
+        continue;
+      }
+      var meets = r.each >= ach;
+      html += '<tr class="' + (meets ? "meets" : "short") + '">' +
+        '<td class="name">' + m.n + '<small>' + m.src + '</small></td>' +
+        '<td class="num">' + f0(m.cadr) + '</td>' +
+        '<td class="num">' + rupees(m.price) + '</td>' +
+        '<td class="num">' + r.each.toFixed(2) + '</td>' +
+        '<td class="num">' + (r.margin >= 0 ? "+" : "−") + Math.abs(r.margin).toFixed(1) + "%</td>" +
+        '<td><span class="tag ' + (meets ? "ok" : "no") + '">' + (meets ? "meets" : "short") + '</span></td>' +
+        '<td class="num">' + f1(r.cssPm) + ' µg/m³</td>' +
+        '<td class="num">' + Math.round(r.tau) + ' min</td></tr>';
+    }
+    el("rows").innerHTML = html;
+  }
+
+  function setSeg(ids, active){
+    for (var i=0;i<ids.length;i++){
+      el(ids[i]).setAttribute("aria-pressed", ids[i] === active ? "true" : "false");
+    }
+  }
+
+  el("u-sqft").addEventListener("click", function(){
+    if (state.unit === "sqft") return;
+    var v = parseFloat(el("area").value) || 0;
+    state.unit = "sqft";
+    el("area").value = Math.round(v / SQFT);
+    setSeg(["u-sqft","u-sqm"], "u-sqft");
+    compute();
+  });
+  el("u-sqm").addEventListener("click", function(){
+    if (state.unit === "sqm") return;
+    var v = parseFloat(el("area").value) || 0;
+    state.unit = "sqm";
+    el("area").value = Math.round(v * SQFT * 10) / 10;
+    setSeg(["u-sqft","u-sqm"], "u-sqm");
+    compute();
+  });
+  el("a-aqi").addEventListener("click", function(){
+    if (state.airMode === "aqi") return;
+    var v = parseFloat(el("air").value) || 0;
+    state.airMode = "aqi";
+    el("air").value = Math.round(pmToAqi(v));
+    setSeg(["a-aqi","a-pm"], "a-aqi");
+    compute();
+  });
+  el("a-pm").addEventListener("click", function(){
+    if (state.airMode === "pm") return;
+    var v = parseFloat(el("air").value) || 0;
+    state.airMode = "pm";
+    el("air").value = Math.round(aqiToPm(v));
+    setSeg(["a-aqi","a-pm"], "a-pm");
+    compute();
+  });
+
+  var presets = document.querySelectorAll(".presets button");
+  for (var i=0;i<presets.length;i++){
+    presets[i].addEventListener("click", function(){
+      state.unit = "sqft";
+      setSeg(["u-sqft","u-sqm"], "u-sqft");
+      el("area").value = this.getAttribute("data-area");
+      compute();
+    });
+  }
+
+  ["area","height","air"].forEach(function(id){
+    el(id).addEventListener("input", compute);
+    el(id).addEventListener("change", compute);
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>

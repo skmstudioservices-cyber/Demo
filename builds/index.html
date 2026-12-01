@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Air purifier CADR sizing calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">Air purifier CADR sizing calculator &mdash; how much purifier your room and today's AQI actually need (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/air-purifier-cadr-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>V = area &times; ceiling; Q_req = V &times; ACH(pm2.5); eACH = CADR / V; margin = CADR/Q_req &minus; 1; C_ss = (P&middot;kv&middot;C_out)/(k0 + kv + CADR/V), P 0.8, kv 0.8, k0 0.2</dd></div>
+        <div><dt>Sample</dt><dd>300 sq ft &times; 2.75 m = 76.6 m&sup3;; AQI 285 &rarr; PM2.5 115.5 &rarr; 4.8 ACH; Q_req = <b>367.9 m&sup3;/h</b> (216.5 CFM). Xiaomi 4 Lite at 360 m&sup3;/h = 4.70 eACH, <b>&minus;2.1%</b>, steady state 13.0 &micro;g/m&sup3;, &tau; 10.5 min</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/air-purifier-cadr/">Open build</a>
+        <a href="/builds/tools/air-purifier-cadr/spec.md">Spec</a>
+        <a href="/builds/tools/air-purifier-cadr/draft.md">Draft</a>
+        <a href="/builds/tools/air-purifier-cadr/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Public Toilet Gap Index</h2><span class="pill">staging</span></div>
       <p class="concept">Public Toilet Gap Index &mdash; one functional toilet for every 63,636 people (toiletsnearme)</p>
       <dl>
