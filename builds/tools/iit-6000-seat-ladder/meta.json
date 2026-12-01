@@ -1,0 +1,29 @@
+{
+  "slug": "iit-6000-seat-ladder",
+  "title": "IIT 6,000-seat ladder — how many of the new seats reach your course, category and year",
+  "concept": "6,000 new IIT seats in Robotics, Physical AI and Space - the 2027 seat map (examstatus)",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/iit-6000-new-seats-2027/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-01",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2027-06-30",
+  "source_trend": "https://indianexpress.com/article/education/mehta-family-foundation-iits-6000-seats-robotics-physical-ai-space-technology-2027-jee-main-advanced-10976380/",
+  "source_date": "2026-11-24",
+  "formula": "seats(year) = level_total x (year_index / phase_years), capped at level_total, where level_total comes from the published split (Robotics 2,500 BTech / 1,200 Master's / 1,300 PhD; Space 500 / 300 / 200); seats_in_category = seats(year) x (category_seats_2026 / 18,826) with Open 7,655, EWS 1,880, OBC-NCL 5,071, SC 2,818, ST 1,402; seats_per_campus = seats(year) / 6 existing partner IITs or / 23 IITs; share_of_today = seats(year) / 18,826",
+  "sample_run": "B.Tech, Robotics and Physical AI, Open category, ten-year ramp, 2027: 2,500 x (1/10) = 250 seats; 250 x (7,655/18,826) = 250 x 0.40662 = 101.65 -> 102 seats in the Open pool; 250 / 6 = 41.7 per partner IIT; 250 / 23 = 10.9 per IIT nationally; 250 / 18,826 = 1.3% of today's 18,826 seats. Eight-year ramp instead: 313 seats, 127 in the Open pool.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Build the page in the examstatus Astro stack using designs/layouts/iit-6000-seat-ladder/theme.css, strip noindex on the production copy only, add the FAQPage + Article + Dataset JSON-LD from spec.md section 5, add the six internal links and the two reciprocal links, then refresh the model when the JoSAA 2027 seat matrix publishes (June 2027) and re-date the freshness stamp.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/iit-6000-seat-ladder/"
+}
