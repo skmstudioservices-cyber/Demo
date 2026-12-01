@@ -1,0 +1,26 @@
+{
+  "slug": "tn-70plus-cashless-hospital",
+  "build_type": "tools",
+  "title": "Cashless at 70 — Tamil Nadu's 70+ hospital scheme checker",
+  "target_site": "hospitalsnearme",
+  "built": "2026-12-01",
+  "status": "staging",
+  "tier": "T0",
+  "score": 38,
+  "window_days": 14,
+  "formula": "eligible = (age >= 70); mode = assurance if an existing CMCHIS/AB-PMJAY card is held, else insurance for new beneficiaries",
+  "sample_run": {
+    "input": {
+      "age": 72,
+      "district": "Madurai",
+      "existing_card": "no",
+      "hospital": "private"
+    },
+    "output": {
+      "eligible": true,
+      "mode": "insurance",
+      "next_step": "enrol at the nearest e-Sevai centre, then confirm package empanelment at the hospital insurance desk"
+    }
+  },
+  "promote_step": "Copy the checker to hospitalsnearme as /tamil-nadu/70-plus-cashless/ and link it from the Chennai, Coimbatore, Madurai and Tiruchirappalli city pages; add the empanelled-hospital list to the city pages once Data Collector has the cmchistn.com extract."
+}

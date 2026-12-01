@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cashless at 70 — Tamil Nadu's 70+ hospital scheme checker</title>
+<meta name="description" content="Is your parent covered by Tamil Nadu's Chief Minister's Elderly Health Insurance Scheme? Check eligibility, which mode you fall under, and what to carry to the hospital.">
+<style>
+:root{--ink:#14181d;--mute:#5b6672;--rule:#dfe4ea;--bg:#fbfbf9;--card:#fff;--accent:#0f5c4d;--warn:#8a3b12;--ok:#0f5c4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+header{border-bottom:1px solid var(--rule);padding-bottom:18px;margin-bottom:26px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;letter-spacing:-.02em;margin:.35em 0 .3em}
+.dek{color:var(--mute);margin:0;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 28px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:14px 16px}
+.stat b{display:block;font-size:1.45rem;letter-spacing:-.02em;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--mute);display:block;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px;margin-bottom:22px}
+h2{font-size:1.05rem;letter-spacing:-.01em;margin:0 0 14px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input,select{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--rule);border-radius:5px;background:#fff;color:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{margin-top:18px;width:100%;padding:12px 16px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:5px;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+#out{margin-top:18px}
+.verdict{border-left:4px solid var(--accent);padding:12px 16px;background:#f2f7f5;border-radius:0 5px 5px 0;margin-bottom:14px}
+.verdict.no{border-color:var(--warn);background:#fdf4ef}
+.verdict h3{margin:0 0 6px;font-size:1rem}
+ul.checks{list-style:none;padding:0;margin:0}
+ul.checks li{padding:8px 0 8px 26px;border-bottom:1px dashed var(--rule);position:relative;font-size:14.5px}
+ul.checks li:last-child{border-bottom:0}
+ul.checks li:before{content:"";position:absolute;left:6px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:16px;margin-top:32px}
+.foot a{color:var(--accent)}
+.sample{font-size:12px;color:var(--mute);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Tamil Nadu · launched 1 December 2026</div>
+  <h1>Cashless at 70 — is your parent covered, and which desk do you go to?</h1>
+  <p class="dek">Tamil Nadu's Chief Minister's Elderly Health Insurance Scheme opened on 1 December 2026. It is open to every resident aged 70 and above, with no income ceiling. This page checks your case against the published rules and tells you which of the two modes you fall under.</p>
+</header>
+
+<div class="grid">
+  <div class="stat"><b>38 lakh</b><span>senior citizens aged 70+ expected to benefit (Livemint, 30 Nov 2026)</span></div>
+  <div class="stat"><b>2,168</b><span>empanelled government and private hospitals (PTI, 30 Nov 2026)</span></div>
+  <div class="stat"><b>2,054</b><span>treatment packages, built on the integrated CMCHIS–PMJAY list (TN8 citing ETV Bharat, 1 Dec 2026)</span></div>
+  <div class="stat"><b>No ceiling</b><span>no income limit — the old CMCHIS cut-off was &#8377;1.20 lakh a year (TN8, 1 Dec 2026)</span></div>
+</div>
+
+<div class="panel">
+  <h2>Check one case</h2>
+  <div class="row">
+    <div>
+      <label for="age">Patient's age (years)</label>
+      <input id="age" type="number" min="0" max="120" value="72" inputmode="numeric">
+    </div>
+    <div>
+      <label for="district">District of residence</label>
+      <select id="district"></select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="existing">Already has a CMCHIS or AB-PMJAY card?</label>
+      <select id="existing">
+        <option value="yes">Yes — a card is already in the family</option>
+        <option value="no" selected>No card yet</option>
+        <option value="unsure">Not sure</option>
+      </select>
+    </div>
+    <div>
+      <label for="hospital">Hospital you plan to use</label>
+      <select id="hospital">
+        <option value="govt">Government hospital</option>
+        <option value="private" selected>Private hospital</option>
+        <option value="unknown">Don't know yet</option>
+      </select>
+    </div>
+  </div>
+  <button id="go" type="button">Check this case</button>
+  <div id="out" aria-live="polite"></div>
+  <p class="sample">Sample run: age 72, Madurai, no existing card, private hospital &rarr; eligible, insurance mode, enrol at the e-Sevai centre first.</p>
+</div>
+
+<div class="panel">
+  <h2>What to carry, in order</h2>
+  <ul class="checks">
+    <li><b>Proof of age.</b> Aadhaar, or a document the e-Sevai operator accepts as proof of the 70+ threshold.</li>
+    <li><b>Proof you live in Tamil Nadu.</b> The scheme is for state residents, not visitors.</li>
+    <li><b>Existing health cards, if any.</b> A CMCHIS or AB-PMJAY card changes your mode from insurance to assurance — carry it, or you may be enrolled twice.</li>
+    <li><b>The empanelment check.</b> Ask the hospital's insurance desk, or the Arogya Mitra, whether the package you need is on the CMCHIS–PMJAY list. The scheme uses those packages as its base.</li>
+    <li><b>The helpline number.</b> 1800 425 3993. The empanelled-hospital list is published on cmchistn.com.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>The two modes, side by side</h2>
+  <table>
+    <thead><tr><th>Your situation</th><th>Mode</th><th>What it means at the counter</th></tr></thead>
+    <tbody>
+      <tr><td>Already a CMCHIS or AB-PMJAY beneficiary</td><td>Assurance</td><td>You stay in the existing assurance pool. No new premium is paid for you.</td></tr>
+      <tr><td>New beneficiary, no existing card</td><td>Insurance</td><td>Covered through the state's insurance contract, at the existing &#8377;849 per family premium, until the 2027 tender.</td></tr>
+      <tr><td>Age under 70</td><td>Not this scheme</td><td>Look at CMCHIS on its own income rules instead.</td></tr>
+    </tbody>
+  </table>
+  <p class="sample">The 16 November 2026 government order does not fix a separate sum insured for the new scheme. Confirm package-level limits at the hospital desk before a planned procedure (CNBC TV18, 30 Nov 2026).</p>
+</div>
+
+<p class="foot">
+  Sources, all read on 1 December 2026: The Hindu, 28 Nov 2026 (order, hybrid mode, &#8377;849 premium, TNHSP); PTI via ThePrint, 30 Nov 2026 (launch, 2,168 hospitals, 38 lakh); Livemint, 30 Nov 2026 (eligibility, no income ceiling); TN8 citing ETV Bharat, 1 Dec 2026 (2,054 packages, the &#8377;1.20 lakh gap); CNBC TV18, 30 Nov 2026 (no separate sum insured in the order).
+  This is a checker, not an official source. The enrolling authority is the Tamil Nadu Health Systems Project through e-Sevai centres.
+</p>
+</div>
+<script>
+const DISTRICTS = ["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"];
+const sel = document.getElementById("district");
+DISTRICTS.forEach(function(d){ var o=document.createElement("option"); o.value=d; o.textContent=d; if(d==="Madurai") o.selected=true; sel.appendChild(o); });
+
+function run(){
+  var age = parseInt(document.getElementById("age").value, 10);
+  var dist = document.getElementById("district").value;
+  var existing = document.getElementById("existing").value;
+  var hosp = document.getElementById("hospital").value;
+  var out = document.getElementById("out");
+
+  if (isNaN(age) || age < 0 || age > 120) {
+    out.innerHTML = '<div class="verdict no"><h3>Enter an age between 0 and 120</h3><p>The scheme turns on one number: whether the patient has reached 70.</p></div>';
+    return;
+  }
+
+  var eligible = age >= 70;
+  var mode = existing === "yes" ? "assurance" : (existing === "no" ? "insurance" : "needs a records check");
+  var html = "";
+
+  if (eligible) {
+    html += '<div class="verdict"><h3>Eligible in ' + dist + ' — age ' + age + ' clears the 70 threshold</h3>';
+    html += '<p>Mode: <b>' + mode + '</b>. ' + (mode === "assurance"
+      ? 'The existing CMCHIS or AB-PMJAY card carries over, so no new enrolment is needed before treatment.'
+      : (mode === "insurance"
+        ? 'No existing card, so this is a new insurance-mode enrolment. It is done at an e-Sevai centre or through the TNHSP mechanism before the hospital visit.'
+        : 'Take the family\'s existing cards to the e-Sevai centre. Duplicate coverage is checked before enrolment, so the operator needs to see what you already hold.')) + '</p>';
+    html += '<p>Income is not tested. A family earning above &#8377;1.20 lakh a year — the old CMCHIS cut-off — is eligible at 70.</p></div>';
+  } else {
+    html += '<div class="verdict no"><h3>Not this scheme — age ' + age + ' is under 70</h3>';
+    html += '<p>The 70+ scheme does not apply. The household\'s route is the ordinary CMCHIS, which still tests family income, or AB-PMJAY where the family qualifies.</p></div>';
+  }
+
+  var hospLine = "";
+  if (hosp === "govt") hospLine = "A government hospital in the network bills cashless directly; confirm the package at the insurance desk on arrival.";
+  else if (hosp === "private") hospLine = "A private hospital must be on the 2,168-hospital empanelled list for the cashless route. Ask for the insurance desk or the Arogya Mitra, and check the package before admission — not after.";
+  else hospLine = "Pick the hospital before the procedure. Empanelment is per hospital, and the list is published on cmchistn.com.";
+
+  html += '<ul class="checks">';
+  html += '<li>' + hospLine + '</li>';
+  html += '<li>Helpline <b>1800 425 3993</b> answers the empanelment question and takes complaints if a hospital refuses cashless treatment.</li>';
+  html += '<li>Enrolment point for ' + dist + ': the nearest <b>e-Sevai centre</b>, or the mechanism the Tamil Nadu Health Systems Project names.</li>';
+  html += '<li>The order fixes no separate sum insured. Ask which of the 2,054 packages your procedure falls under, and what is excluded.</li>';
+  html += '</ul>';
+  out.innerHTML = html;
+}
+document.getElementById("go").addEventListener("click", run);
+run();
+</script>
+</body>
+</html>
