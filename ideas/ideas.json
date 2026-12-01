@@ -7800,5 +7800,140 @@
   "notion_url": "https://app.notion.com/p/426d732a925f8105afd1eefd538e69b8",
   "reuse_as": "A free 'what does my fleet's diesel actually cost' calculator on petrolpumpsnearme — litres per month in, monthly spend and the gap out.",
   "revisit_after": "2027-01-15"
+ },
+ {
+  "slug": "rbi-fraud-compensation-board-1-january-2027",
+  "title": "₹25,000 for a scam you reported within five days — the RBI compensation board from 1 January 2027",
+  "verdict": "BUILD NEXT",
+  "notion_score": 33,
+  "revival": 7,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "banksnearme — a calculator page at /bank-fraud-compensation/, sitting above the branch and ATM pages.",
+  "how_it_works": "One screen. Enter the gross loss, any recoveries, and the date of the fraudulent transaction. It returns the compensation you can claim (85% of the net loss, capped at ₹25,000, only where the loss is under ₹50,000), the last date you can report it (five calendar days from the transaction), and the date the bank must answer by (45 days domestic, 60 cross-border). No article, no advice — the arithmetic and the clock.",
+  "build": "Read the RBI directions for the exact caps and timelines, write the three-input calculator in one HTML file, and add a one-line method note naming the directions and their date. The hard part is not code, it is resisting the urge to add a blog post around it.",
+  "build_hours": 5,
+  "money": "banksnearme city page → the calculator → the branch and ATM pages for the 'where do I file it' step → a lead form for a paid complaint-drafting service. The searcher is mid-loss, which is the strongest intent the site will ever see.",
+  "pros": [
+   "The rule is dated, numeric and published: applies to transactions on or after 1 January 2027 (RBI directions, 24 June 2026)",
+   "Nobody publishes the arithmetic as a calculator — every outlet has written the explainer instead",
+   "banksnearme already holds the branch and ATM pages the claim step needs"
+  ],
+  "cons": [
+   "It is a one-rule page: if the RBI changes the caps the calculator is wrong, and a wrong calculator is worse than none",
+   "The audience arrives in a panic, so any error gets complained about loudly",
+   "The page competes with bank help pages and with the RBI's own FAQ for the same query"
+  ],
+  "fix": "Ship it as a calculator with the rule text quoted underneath and a 'last verified' date, never as an explainer. If the caps change, the page changes the same day or it comes down.",
+  "keywords": "bank fraud complaint compensation; how much do I get back after UPI fraud; 1930 cyber fraud helpline complaint; report fraud within 5 days bank; RBI 25000 fraud compensation rules. Demand evidence: none measured this run — no Search Console rows exist for a fraud query on banksnearme and no third-party volume was obtained, so no figure is printed.",
+  "data_needed": "1) RBI (Payments Banks — Responsible Business Conduct) Second Amendment Directions, 2026, para 33T: 85% of net loss, ₹25,000 cap, ₹50,000 gross-loss ceiling, five-day reporting to the bank and to 1930, once per lifetime, compensation available for losses up to one year from the effective date (rbidocs.rbi.org.in PDF, 24 June 2026). 2) Resolution timelines: 45 calendar days domestic, 60 cross-border (same). 3) The change from 90 to 45 days (Mint, 25 November 2026).",
+  "risk": "Do not present the compensation as automatic or guaranteed. The bank decides whether the loss is bona fide, the benefit is once per lifetime, and only losses up to ₹50,000 qualify. Attribute every figure to the RBI directions and their date. Never name a bank as refusing claims.",
+  "source_trend": "https://rbidocs.rbi.org.in/rdocs/Notification/PDFs/NOTI169043F03F8D9074E56A2ADBD9C350E7B13.PDF",
+  "notion_url": "https://app.notion.com/p/429d732a925f8184b2e3f8e7719ab7b2",
+  "reuse_as": "A three-input calculator block that can sit inside any money page: loss, recoveries, date → claim amount and two deadlines. The same shape works for any regulator-set compensation scheme.",
+  "revisit_after": "2027-04-01 — check whether the calculator earned impressions and whether the RBI has changed the caps"
+ },
+ {
+  "slug": "ecommerce-rules-2027-prior-price-dark-pattern-checklist",
+  "title": "The 1 January 2027 e-commerce rules — will your \"50% off\" claim survive the prior-price test",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 4,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "skmtools — but only as a section inside the paid audit, not as a page of its own.",
+  "how_it_works": "Five yes/no questions an Indian seller can answer in two minutes: is the discount banner showing the lowest price of the last 30 days beside the reduced price; are sponsored listings labelled; is there a dark-pattern self-audit certificate for this year; does the site's own search ranking match the query; are bundled fees separated. Each answer carries the rule text and its date.",
+  "build": "Read the amendment rules and the Legal 500 summary, write the five questions, and slot them into the existing audit report template. Three hours, most of it checking the prior-price definition against the PIB text.",
+  "build_hours": 3,
+  "money": "skmtools paid audit → a 'listing and pricing compliance' section inside the report the customer already buys. It raises the audit's perceived value rather than adding a new product.",
+  "pros": [
+   "The prior-price rule (lowest price in the preceding 30 days) hits every seller who runs a discount banner, which is most of them",
+   "The rules are dated and published, so the checklist cannot drift",
+   "It costs almost nothing once the audit template exists"
+  ],
+  "cons": [
+   "skmtools has no standing on consumer law and the audience is offline-first shopkeepers who mostly do not run marketplace listings",
+   "The rule lands hardest on marketplaces — Amazon, Flipkart, Meesho — which no site in the portfolio touches",
+   "A compliance page that gets a detail wrong is a liability, not an asset"
+  ],
+  "fix": "Never a standalone page. Put it inside the audit as five questions with the rule quoted, and only promote it to a URL if the audit shows customers asking for it.",
+  "keywords": "discount rules for online sellers India; is 50% off legal; prior price meaning e-commerce rules; dark pattern compliance certificate; e-commerce rules 1 January 2027 checklist. Demand evidence: none measured this run — no first-party rows and no third-party volume obtained, so no figure is printed.",
+  "data_needed": "Consumer Protection (E-Commerce) (Amendment) Rules, 2026, notified 9 September 2026, in force 1 January 2027: reduced and prior price both displayed, prior price being the lowest in the preceding 30 days; sponsored listings disclosed; search-ranking manipulation barred; dark-pattern self-audit and certificate displayed yearly; bundled fees barred; imported-goods origin disclosed. Sources: PIB release, 10 September 2026; Legal 500 note, 26 November 2026.",
+  "risk": "Never tell a named shop it is breaking the law. Present it as a self-check with the rule text and date beside each line. Make no claim that compliance improves rankings or sales.",
+  "source_trend": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2308759&lang=2&reg=48",
+  "notion_url": "https://app.notion.com/p/429d732a925f8156b7f0ef5940981fbe",
+  "reuse_as": "A five-question checklist block for any business-owner tool: each question answerable yes/no, each with the rule and its date underneath.",
+  "revisit_after": "2027-04-01 — revisit if the audit section ships and customers ask for the standalone version"
+ },
+ {
+  "slug": "irdai-named-seller-insurance-policy-1-january-2027",
+  "title": "Every insurance policy carries a salesperson's name from 1 January 2027 — and no site here sells insurance",
+  "verdict": "WEAK",
+  "notion_score": 23,
+  "revival": 2,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "NO FIT. No portfolio property sells, compares or advises on insurance. banksnearme lists branches, not insurers.",
+  "how_it_works": "A 'who sold me this policy' checker: read the proposal or certificate, find the tagged salesperson, and see what the tagging rule means and where to complain. Useful, and worth nothing without an insurance audience.",
+  "build": "Read the IRDAI instrument, write the explanation of the tagging rule and the 31 January 2027 re-registration deadline. Three hours, almost all of it reading.",
+  "build_hours": 3,
+  "money": "None. There is no insurance affiliate, quote flow or licensed intermediary behind any portfolio site.",
+  "pros": [
+   "A real consumer question — 'who sold me this' — attached to a dated rule",
+   "The 31 January 2027 re-registration deadline gives the page a second date",
+   "Cheap to write once the instrument is read"
+  ],
+  "cons": [
+   "Zero audience in the portfolio and no route to monetise an insurance query",
+   "Insurance conduct content needs a licensed context; a map site cannot carry it",
+   "Every personal-finance outlet in India will publish the same explainer"
+  ],
+  "fix": "Do not build it here. It becomes a two-hour page the day a money or insurance-comparison property exists; until then it stays a note, not a URL.",
+  "keywords": "insurance agent name on policy; how to check which agent sold my policy; IRDAI 1 January 2027 rules; insurance mis-selling complaint. Demand evidence: none measured — no first-party rows and no third-party volume obtained, so no figure is printed.",
+  "data_needed": "IRDAI intermediary amendment: the authorised salesperson must be tagged to every proposal, policy and certificate from 1 January 2027; intermediary registrations become perpetual with an annual fee; existing registrants must apply for a fresh certificate by 31 January 2027, with grace to 31 March 2027 and a ₹750 fee. Source: Clarigital regulatory changelog (checked December 2026) citing IRDAI — the IRDAI instrument itself has not been read and must be before any page is written.",
+  "risk": "Never state or imply that a named agent mis-sold anything. The brand-safety list bars unverified allegations against named individuals, and an insurance-conduct page is exactly where that rule gets broken.",
+  "source_trend": "https://www.clarigital.com/fintech-ai/regulatory-changelog/",
+  "notion_url": "https://app.notion.com/p/429d732a925f81ba853ae35e87205ad5",
+  "reuse_as": "A 'who is responsible for this product' lookup block — one input (policy number or agent code), one output (the named seller and the complaint route) — if a money property is ever built.",
+  "revisit_after": "2027-04-01 — revisit only if a money or insurance property is registered"
+ },
+ {
+  "slug": "irdai-motor-insurance-framework-15-december-2026",
+  "title": "Motor insurance turns structured on 15 December — and there is no insurance site to hold the page",
+  "verdict": "WEAK",
+  "notion_score": 24,
+  "revival": 3,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 13,
+  "site": "NO FIT. carrepairsnearme and tirenearme reach the same vehicle owner, but a garage directory has no standing on insurance terms and there is no quote flow to monetise the click.",
+  "how_it_works": "A 'what to carry when you renew' checklist for December renewals, if — and only if — the IRDAI circular changes renewal documentation or the no-claim process. Until the circular is read, there is nothing to write.",
+  "build": "Read the IRDAI circular first. If it changes what a customer must produce at renewal, a one-page checklist is three hours. If it is only a transparency rule for insurers, there is no page.",
+  "build_hours": 3,
+  "money": "carrepairsnearme and tirenearme city pages with a renewal-reminder form. The portfolio has no insurance affiliate or quote flow, so the click has nowhere to pay.",
+  "pros": [
+   "The date is 13 days out and the reporting is one day old — early enough to build calmly",
+   "The audience overlaps almost perfectly with carrepairsnearme's"
+  ],
+  "cons": [
+   "The reporting so far says only 'more structured and transparent' — the substance is not established",
+   "No insurance affiliate, no quote flow, no licensed intermediary",
+   "Renewal content is owned by the insurers and by Policybazaar, both with quote engines"
+  ],
+  "fix": "Read the circular before deciding anything. If it touches renewal paperwork, build the checklist on carrepairsnearme. If it does not, kill the card and do not revisit.",
+  "keywords": "motor insurance renewal rules December 2026; new car insurance rules India; two-wheeler insurance renewal near me; insurance renewal before 15 December. Demand evidence: none measured — no first-party rows and no third-party volume obtained, so no figure is printed.",
+  "data_needed": "IRDAI's new motor insurance framework effective 15 December 2026, as reported by Moneycontrol on 1 December 2026 — described only as 'more structured and transparent'. The circular itself has not been read; no detail beyond that line is established.",
+  "risk": "Do not describe what the framework changes until the circular is read. No advice on which policy to buy. An insurance page with no licensed intermediary behind it is a compliance risk as well as a dead end.",
+  "source_trend": "https://www.moneycontrol.com/news/business/personal-finance/december-2026-money-changes-new-motor-insurance-rules-rbi-policy-possible-emi-hike-income-tax-deadlines-and-more-14092658.html",
+  "notion_url": "https://app.notion.com/p/429d732a925f81738215ec6e48b358c1",
+  "reuse_as": "A 'what to carry' checklist block on a garage page — five items, each dated — reusable for any renewal-driven query.",
+  "revisit_after": "2027-01-15 — after the 15 December effective date, check whether the circular said anything a garage page can use"
  }
 ]
