@@ -1,0 +1,28 @@
+{
+  "slug": "bank-holiday-checker",
+  "title": "Bank holiday checker — is the branch open on 3 December?",
+  "concept": "December 2026 bank holiday calendar — the state-wise board (banksnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "banksnearme",
+  "target_url_path": "/bank-holidays/december-2026/",
+  "tier": "T3",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-03",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.livemint.com/money/personal-finance/bank-holiday-today-tuesday-1st-december-2026-branches-closed-in-these-two-states-know-reason-why-they-are-not-open-11796097301735.html",
+  "source_date": "2026-12-01",
+  "formula": "closed(office,day) = Sunday OR 2nd Saturday OR 4th Saturday OR RBI holiday(office,day); national closure share = 100 x (offices closed / 34), weight 1 per office; month(office) = count of closed days 1-31 December",
+  "sample_run": "Panaji, 3 December 2026 (Thursday): RBI holiday = Feast of St. Francis Xavier, so 1 of 34 offices closed -> 1/34*100 = 2.94%. Panaji month: Sundays 6,13,20,27 (4) + 2nd Sat 12 + 4th Sat 26 (2) + holidays 3,19,25 (3) = 9 closed, 31-9 = 22 open = 70.97%. Verified headless in jsdom on 2026-12-03.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy into banksnearme Astro as /bank-holidays/december-2026/ keeping the design; generate the /bank-holidays/ hub and January 2027 from the same matrix file; add FAQPage and Dataset schema; link from every state branch index; roll to January 2027 on 28 Dec.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bank holiday December 2026 — is my branch open on 3 December? | banksnearme</title>
+<meta name="description" content="Pick your RBI office and any December 2026 date. The checker tells you whether the branch is shut, why, and how much of the country is shut with it. Built on the RBI Holiday Matrix.">
+<style>
+:root{
+  --bg:#f2eee3; --surface:#fffdf6; --surface-2:#eae4d4;
+  --ink:#15211c; --dim:#5f665e; --rule:#d8d1bd; --rule-strong:#bdb49a;
+  --accent:#0f5132; --accent-soft:#dbe8de;
+  --shut:#a4161a; --shut-soft:#f3dcd8;
+  --open:#146c43; --open-soft:#dcece1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101312; --surface:#181c1a; --surface-2:#202523;
+    --ink:#e9e6da; --dim:#9aa39c; --rule:#2b312e; --rule-strong:#3d453f;
+    --accent:#5fbf8d; --accent-soft:#1c2a22;
+    --shut:#f2726c; --shut-soft:#2c1a19;
+    --open:#63c68e; --open-soft:#16241b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 34px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% -10%,rgba(15,81,50,.07),transparent 70%)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px;position:relative}
+header{padding:44px 0 26px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:600 clamp(1.65rem,4.2vw,2.55rem)/1.06 var(--mono);letter-spacing:-.02em;margin:0 0 14px;text-transform:uppercase}
+h1 .num{color:var(--shut)}
+.sub{margin:0;max-width:66ch;color:var(--dim);font-size:1.02rem}
+.sub b{color:var(--ink);font-weight:600}
+.rule{height:2px;background:var(--ink);margin:24px 0 0}
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;margin:26px 0;box-shadow:0 1px 0 var(--rule-strong)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.panel-head span:last-child{letter-spacing:.06em;text-transform:none}
+.panel-body{padding:20px 18px}
+.controls{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+label{display:block;font:600 10px/1.6 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=date]{width:100%;padding:11px 12px;font:600 14px/1.2 var(--mono);color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;appearance:none}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-top:22px;
+  border-top:1px solid var(--rule);padding-top:20px}
+.stamp{font:700 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:16px 18px;border:2px solid currentColor;border-radius:2px;transform:rotate(-2.2deg);white-space:nowrap}
+.stamp.shut{color:var(--shut);background:var(--shut-soft)}
+.stamp.open{color:var(--open);background:var(--open-soft)}
+.verdict-text h2{margin:0 0 6px;font:600 1.15rem/1.3 var(--mono);letter-spacing:-.01em;text-transform:uppercase}
+.verdict-text p{margin:0;color:var(--dim);font-size:.96rem;max-width:52ch}
+.verdict-text p b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:20px}
+.kpi{background:var(--surface);padding:14px 14px 12px}
+.kpi .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.kpi .v{font:600 1.7rem/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:.8rem;color:var(--dim);margin-top:6px;line-height:1.45}
+.grid31{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font:600 9px/1 var(--mono);letter-spacing:.1em;color:var(--dim);text-align:center;padding-bottom:2px;text-transform:uppercase}
+.cell{position:relative;border:1px solid var(--rule);border-radius:2px;background:var(--surface);
+  padding:8px 4px 7px;text-align:center;min-height:56px}
+.cell .d{font:600 15px/1 var(--mono);font-variant-numeric:tabular-nums}
+.cell .w{font:600 8.5px/1 var(--mono);letter-spacing:.08em;color:var(--dim);margin-top:5px;text-transform:uppercase}
+.cell.shut{background:var(--shut-soft);border-color:var(--shut)}
+.cell.shut .d{color:var(--shut)}
+.cell.shut .w{color:var(--shut)}
+.cell.today{outline:2px solid var(--accent);outline-offset:1px}
+.cell .tag{display:block;font:600 7.5px/1.2 var(--mono);letter-spacing:.04em;margin-top:4px;color:var(--shut);text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+caption{text-align:left;font:600 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 0 10px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong)}
+td.n,th.n{text-align:right;font:600 12.5px/1.5 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.all td{background:var(--shut-soft)}
+tr.all td:first-child{box-shadow:inset 3px 0 0 var(--shut)}
+tbody tr:hover td{background:var(--surface-2)}
+.method{font-size:.93rem;color:var(--dim);max-width:72ch}
+.method code{font:12.5px/1.6 var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.formula{font:12.5px/1.9 var(--mono);background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:12px 14px;margin:14px 0;overflow-x:auto;white-space:pre;color:var(--ink)}
+.sources{font-size:.86rem;color:var(--dim)}
+.sources li{margin-bottom:7px}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--rule-strong);margin-top:32px;padding-top:16px;font-size:.83rem;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--dim);margin-top:12px}
+@media (max-width:640px){
+  .controls{grid-template-columns:1fr}
+  .verdict{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .grid31{gap:4px}
+  .cell{min-height:48px;padding:6px 2px 5px}
+  .cell .tag{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">RBI Holiday Matrix · December 2026 · banksnearme</p>
+  <h1>Is the branch open on <span class="num">3&nbsp;December</span>?</h1>
+  <p class="sub">Thirteen dates in the RBI's December calendar, but only <b>one</b> shuts every office in the country. On <b>17</b> dates at least one office is closed; on <b>7</b> dates all 34 are. Pick your office and a date to see which one you are standing in.</p>
+  <div class="rule"></div>
+</header>
+
+<section class="panel" aria-labelledby="checker-h">
+  <div class="panel-head"><span id="checker-h">Branch checker</span><span>RBI lists holidays by office, not by state</span></div>
+  <div class="panel-body">
+    <div class="controls">
+      <div>
+        <label for="office">RBI office covering your branch</label>
+        <select id="office"></select>
+      </div>
+      <div>
+        <label for="date">Date (December 2026)</label>
+        <input type="date" id="date" min="2026-12-01" max="2026-12-31" value="2026-12-03">
+      </div>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <div class="stamp shut" id="stamp">Closed</div>
+      <div class="verdict-text">
+        <h2 id="v-head">Branch closed on Thursday, 3 December 2026</h2>
+        <p id="v-body">Panaji is shut for the Feast of St. Francis Xavier, a holiday under the Negotiable Instruments Act. UPI, net banking and ATMs keep working.</p>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">India closure share that day</div><div class="v" id="k-share">2.9%</div><div class="n" id="k-share-n">1 of 34 RBI offices shut</div></div>
+      <div class="kpi"><div class="k">Closed days this month</div><div class="v" id="k-month">9</div><div class="n" id="k-month-n">22 of 31 days open at this office</div></div>
+      <div class="kpi"><div class="k">Next closure from this date</div><div class="v" id="k-next">6 Dec</div><div class="n" id="k-next-n">Sunday — closed in all 34 offices</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="ledger-h">
+  <div class="panel-head"><span id="ledger-h">December ledger — <span id="ledger-office">Panaji</span></span><span id="ledger-count">9 closed · 22 open</span></div>
+  <div class="panel-body">
+    <div class="grid31" id="grid"></div>
+    <p class="note">Red cells are days the branch cannot open. The small line under a date is the reason. Weekday closures come from the RBI Holiday Matrix; the weekends are the 2015 rule that keeps every scheduled bank shut on Sundays and on the second and fourth Saturdays.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="nat-h">
+  <div class="panel-head"><span id="nat-h">The 17 dates, and who is shut on each</span><span>closure share = offices shut ÷ 34</span></div>
+  <div class="panel-body">
+    <div style="overflow-x:auto">
+    <table>
+      <caption>Every December 2026 date on which at least one RBI office is closed</caption>
+      <thead><tr><th>Date</th><th>Day</th><th>Reason</th><th>Offices shut</th><th class="n">Share</th></tr></thead>
+      <tbody id="nattable"></tbody>
+    </table>
+    </div>
+    <p class="note">Seven of those 17 dates shut all 34 offices: the four Sundays (6, 13, 20, 27), the second Saturday (12), the fourth Saturday (26) and Christmas Day (25). Christmas is the only festival closure that applies nationwide.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="method-h">
+  <div class="panel-head"><span id="method-h">How this is computed</span><span>no server, no tracking, works offline</span></div>
+  <div class="panel-body method">
+    <p>Each of the 34 RBI offices carries weight 1, so the national closure share for a date is simply the count of closed offices divided by 34. A day is closed at an office when any one of four rules fires:</p>
+    <div class="formula">closed(office, day) = Sunday ∨ 2nd Saturday ∨ 4th Saturday ∨ RBI holiday(office, day)
+share(day)          = 100 × Σ offices(weight × closed) / Σ offices(weight),  weight = 1 each
+month(office)       = Σ over 1–31 December of closed(office, day)</div>
+    <p>The holiday set is read straight off the RBI Holiday Matrix, which publishes 13 December dates and the offices each applies to. Weekend rules come from the RBI's 28 August 2015 press release, under which scheduled banks have closed on the second and fourth Saturdays since 1 September 2015.</p>
+    <p><b>Sample run.</b> Office Panaji, date 3 December 2026 (a Thursday): Panaji is closed for the Feast of St. Francis Xavier, so the office count is 1 of 34 and the share is 1 ÷ 34 × 100 = <code>2.94%</code>. Panaji's month totals 9 closed days (Sundays 6, 13, 20, 27; second Saturday 12; fourth Saturday 26; holidays 3, 19 and 25), leaving 31 − 9 = <code>22 open days</code>, or 70.97% of the month.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="src-h">
+  <div class="panel-head"><span id="src-h">Sources</span><span>checked 3 December 2026</span></div>
+  <div class="panel-body sources">
+    <ul>
+      <li>Reserve Bank of India, <em>Holidays</em> — the December 2026 Holiday Matrix, listing 13 dates and the offices each applies to. Read 3 December 2026. <a href="https://www.rbi.org.in/Scripts/HolidayMatriXDisplay.aspx">rbi.org.in</a></li>
+      <li>Reserve Bank of India, press release 28 August 2015 — second and fourth Saturdays as bank holidays from 1 September 2015.</li>
+      <li>Mint, 30 November 2026 — the day-by-day December list, including the 17-day and 13-date counts. <a href="https://www.livemint.com/money/bank-holidays-in-december-2026-sbi-hdfc-icici-yes-branch-closed-17-days-month-check-full-rbi-calendar-christmas-namsoong-11796014254112.html">livemint.com</a></li>
+      <li>The Indian Express, 1 December 2026 — "banks to remain closed for 13 days in December". <a href="https://indianexpress.com/article/india/rbi-bank-holidays-banks-to-remain-closed-for-13-days-in-december-check-dates-city-wise-closure-list-10986707/">indianexpress.com</a></li>
+      <li>Mint, 2 December 2026 — banks closed in Goa on Thursday, 3 December. <a href="https://www.livemint.com/money/bank-holiday-tomorrow-why-banks-are-closed-in-goa-on-thursday-december-3-2026-rbi-calendar-details-11796220979560.html">livemint.com</a></li>
+    </ul>
+    <p class="note">The RBI publishes holidays by regional office, so pick the office in or nearest your state. Banks may declare extra local closures — check your branch notice. This page reports closures under the Negotiable Instruments Act: UPI, net banking, ATMs and card payments are unaffected.</p>
+  </div>
+</section>
+
+<footer>
+  <span>banksnearme · branch, ATM and IFSC pages for every district</span>
+  <span>Built 3 December 2026 · data: RBI Holiday Matrix</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var OFFICES = [
+    ["Agartala","Tripura"],["Ahmedabad","Gujarat"],["Aizawl","Mizoram"],["Belapur","Maharashtra"],
+    ["Bengaluru","Karnataka"],["Bhopal","Madhya Pradesh"],["Bhubaneswar","Odisha"],["Chandigarh","Chandigarh"],
+    ["Chennai","Tamil Nadu"],["Dehradun","Uttarakhand"],["Gangtok","Sikkim"],["Guwahati","Assam"],
+    ["Hyderabad","Telangana"],["Imphal","Manipur"],["Itanagar","Arunachal Pradesh"],["Jaipur","Rajasthan"],
+    ["Jammu","Jammu & Kashmir"],["Kanpur","Uttar Pradesh"],["Kochi","Kerala"],["Kohima","Nagaland"],
+    ["Kolkata","West Bengal"],["Lucknow","Uttar Pradesh"],["Mumbai","Maharashtra"],["Nagpur","Maharashtra"],
+    ["New Delhi","Delhi"],["Panaji","Goa"],["Patna","Bihar"],["Raipur","Chhattisgarh"],["Ranchi","Jharkhand"],
+    ["Shillong","Meghalaya"],["Shimla","Himachal Pradesh"],["Srinagar","Jammu & Kashmir"],
+    ["Thiruvananthapuram","Kerala"],["Vijayawada","Andhra Pradesh"]
+  ];
+  var HOLIDAY_NAME = {
+    1:"Indigenous Faith Day / State Inauguration Day",3:"Feast of St. Francis Xavier",
+    9:"Losoong / Namsoong",10:"Losoong / Namsoong",11:"Losoong / Namsoong",
+    12:"Death Anniversary of Pa Togan Nengminja Sangma",18:"Death Anniversary of U SoSo Tham",
+    19:"Goa Liberation Day",24:"Christmas Eve",25:"Christmas",26:"Christmas",
+    30:"Death Anniversary of U Kiang Nangbah",31:"New Year's Eve"
+  };
+  var SPECIAL = {
+    "Itanagar":[1,25], "Kohima":[1,24,25,26], "Aizawl":[24,25,31],
+    "Gangtok":[9,10,11,25], "Panaji":[3,19,25], "Shillong":[12,18,24,25,26,30]
+  };
+  var DOW = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MON = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function holidays(office){ return SPECIAL[office] || [25]; }
+  function weekday(day){ return new Date(2026,11,day).getDay(); } // 0 = Sunday, 6 = Saturday
+
+  // the single rule set. Returns null when open, otherwise the reason.
+  function closure(office, day){
+    var wd = weekday(day);
+    if (wd === 0) return {reason:"Sunday", short:"Sunday"};
+    if (wd === 6 && day === 12) return {reason:"Second Saturday", short:"2nd Sat"};
+    if (wd === 6 && day === 26) return {reason:"Fourth Saturday", short:"4th Sat"};
+    if (holidays(office).indexOf(day) !== -1){
+      return {reason:HOLIDAY_NAME[day], short:HOLIDAY_NAME[day]};
+    }
+    return null;
+  }
+
+  function officesClosed(day){
+    return OFFICES.filter(function(o){ return closure(o[0], day) !== null; }).map(function(o){ return o[0]; });
+  }
+
+  function monthCount(office){
+    var n = 0;
+    for (var d = 1; d <= 31; d++){ if (closure(office, d)) n++; }
+    return n;
+  }
+
+  function fmtPct(x){
+    if (x === 100) return "100%";
+    if (x === 0) return "0%";
+    return x.toFixed(2) + "%";
+  }
+
+  function fmtDate(day){ return day + " December 2026"; }
+
+  function render(){
+    var office = document.getElementById("office").value;
+    var raw = document.getElementById("date").value;
+    var day = parseInt((raw || "2026-12-03").slice(8,10), 10);
+    if (isNaN(day) || day < 1 || day > 31) day = 3;
+
+    var c = closure(office, day);
+    var shut = officesClosed(day);
+    var share = shut.length / OFFICES.length * 100;
+    var stamp = document.getElementById("stamp");
+    stamp.className = "stamp " + (c ? "shut" : "open");
+    stamp.textContent = c ? "Closed" : "Open";
+
+    var head = document.getElementById("v-head");
+    var body = document.getElementById("v-body");
+    var dow = DOW[weekday(day)];
+    head.textContent = (c ? "Branch closed on " : "Branch open on ") + dow + ", " + fmtDate(day);
+    if (c){
+      body.innerHTML = "<b>" + office + "</b> is shut for " + c.reason +
+        ". This is a holiday under the Negotiable Instruments Act — the branch counter is closed, but UPI, net banking, ATMs and card payments keep working.";
+    } else {
+      body.innerHTML = "<b>" + office + "</b> has no Negotiable Instruments Act holiday on this date and it is not a Sunday or the second or fourth Saturday. The branch counter should be open — check the branch's own notice for local closures.";
+    }
+
+    document.getElementById("k-share").textContent = fmtPct(share);
+    document.getElementById("k-share-n").textContent = shut.length + " of 34 RBI offices shut" +
+      (shut.length === 34 ? " — every office" : (shut.length > 0 && shut.length <= 3 ? " — " + shut.join(", ") : " — no office has a Negotiable Instruments Act holiday"));
+
+    var closed = monthCount(office);
+    document.getElementById("k-month").textContent = closed;
+    document.getElementById("k-month-n").textContent = (31 - closed) + " of 31 days open at this office (" +
+      ((31 - closed) / 31 * 100).toFixed(2) + "% of the month)";
+
+    var next = null;
+    for (var d = day + 1; d <= 31; d++){ if (closure(office, d)) { next = d; break; } }
+    if (next === null){
+      document.getElementById("k-next").textContent = "None";
+      document.getElementById("k-next-n").textContent = "No further closure this month at this office";
+    } else {
+      document.getElementById("k-next").textContent = next + " Dec";
+      document.getElementById("k-next-n").textContent = closure(office, next).reason + " — " + (next - day) + " day" + (next - day === 1 ? "" : "s") + " away";
+    }
+
+    document.getElementById("ledger-office").textContent = office;
+    document.getElementById("ledger-count").textContent = closed + " closed · " + (31 - closed) + " open";
+
+    // 31-day grid, Monday-first columns to match a wall calendar
+    var grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(l){
+      var h = document.createElement("div"); h.className = "dow"; h.textContent = l; grid.appendChild(h);
+    });
+    var firstWd = (weekday(1) + 6) % 7; // Monday = 0
+    for (var b = 0; b < firstWd; b++){
+      var blank = document.createElement("div"); blank.className = "cell"; blank.style.visibility = "hidden"; grid.appendChild(blank);
+    }
+    for (var dd = 1; dd <= 31; dd++){
+      var cell = document.createElement("div");
+      var cl = closure(office, dd);
+      cell.className = "cell" + (cl ? " shut" : "") + (dd === day ? " today" : "");
+      var tag = cl ? (cl.reason === "Sunday" ? "Sun" : (cl.reason === "Second Saturday" ? "2nd Sat" : (cl.reason === "Fourth Saturday" ? "4th Sat" : cl.reason))) : "";
+      cell.title = fmtDate(dd) + " — " + (cl ? "closed: " + cl.reason : "open");
+      cell.innerHTML = '<span class="d">' + dd + '</span><span class="w">' + DOW[weekday(dd)].slice(0,3) + '</span>' +
+        (tag ? '<span class="tag">' + tag + '</span>' : '');
+      grid.appendChild(cell);
+    }
+
+    // national table
+    var tbody = document.getElementById("nattable");
+    tbody.innerHTML = "";
+    for (var n = 1; n <= 31; n++){
+      var cc = officesClosed(n);
+      if (!cc.length) continue;
+      var reason = closure(cc[0], n).reason;
+      var tr = document.createElement("tr");
+      if (cc.length === OFFICES.length) tr.className = "all";
+      tr.innerHTML = '<td class="n" style="text-align:left">' + n + ' Dec</td><td>' + DOW[weekday(n)] + '</td><td>' + reason +
+        '</td><td>' + (cc.length === OFFICES.length ? "All 34 offices" : cc.join(", ")) +
+        '</td><td class="n">' + (cc.length / 34 * 100).toFixed(2) + '%</td>';
+      tbody.appendChild(tr);
+    }
+  }
+
+  var sel = document.getElementById("office");
+  OFFICES.forEach(function(o){
+    var opt = document.createElement("option");
+    opt.value = o[0];
+    opt.textContent = o[0] + " — " + o[1];
+    sel.appendChild(opt);
+  });
+  sel.value = "Panaji";
+  sel.addEventListener("change", render);
+  document.getElementById("date").addEventListener("change", render);
+  document.getElementById("date").addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

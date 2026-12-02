@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Bank holiday checker &mdash; is the branch open on 3 December?</h2><span class="pill">staging</span></div>
+      <p class="concept">December 2026 bank holiday calendar &mdash; the state-wise board: 13 RBI holiday dates, 17 dates with at least one office shut, 7 with all 34 (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/bank-holidays/december-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>closed(office, day) = Sunday &or; 2nd Saturday &or; 4th Saturday &or; RBI holiday(office, day); closure share = 100 &times; offices closed / 34, weight 1 per office; month(office) = closed days in 1&ndash;31 December</dd></div>
+        <div><dt>Sample</dt><dd>Panaji, 3 Dec 2026 (Thu): Feast of St. Francis Xavier &rarr; 1 of 34 offices shut &rarr; 1/34&times;100 = <b>2.94%</b>. Panaji month: 4 Sundays + 2 Saturdays + holidays 3, 19, 25 = <b>9 closed, 22 open</b> (70.97%)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/bank-holiday-checker/">Open build</a>
+        <a href="/builds/tools/bank-holiday-checker/spec.md">Spec</a>
+        <a href="/builds/tools/bank-holiday-checker/draft.md">Draft</a>
+        <a href="/builds/tools/bank-holiday-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Fog timetable board &mdash; is your train on the 46-service cut list?</h2><span class="pill">staging</span></div>
       <p class="concept">The fog timetable &mdash; 20 services cancelled outright and 26 only trimmed, 1 Dec 2026 to 2 Mar 2027 (railwaystationnearme)</p>
       <dl>

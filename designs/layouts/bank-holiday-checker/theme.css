@@ -1,0 +1,93 @@
+/* theme.css — extracted from builds/tools/bank-holiday-checker/index.html (2026-12-03) */
+:root{
+  --bg:#f2eee3; --surface:#fffdf6; --surface-2:#eae4d4;
+  --ink:#15211c; --dim:#5f665e; --rule:#d8d1bd; --rule-strong:#bdb49a;
+  --accent:#0f5132; --accent-soft:#dbe8de;
+  --shut:#a4161a; --shut-soft:#f3dcd8;
+  --open:#146c43; --open-soft:#dcece1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101312; --surface:#181c1a; --surface-2:#202523;
+    --ink:#e9e6da; --dim:#9aa39c; --rule:#2b312e; --rule-strong:#3d453f;
+    --accent:#5fbf8d; --accent-soft:#1c2a22;
+    --shut:#f2726c; --shut-soft:#2c1a19;
+    --open:#63c68e; --open-soft:#16241b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 34px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(120% 60% at 50% -10%,rgba(15,81,50,.07),transparent 70%)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px;position:relative}
+header{padding:44px 0 26px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:600 clamp(1.65rem,4.2vw,2.55rem)/1.06 var(--mono);letter-spacing:-.02em;margin:0 0 14px;text-transform:uppercase}
+h1 .num{color:var(--shut)}
+.sub{margin:0;max-width:66ch;color:var(--dim);font-size:1.02rem}
+.sub b{color:var(--ink);font-weight:600}
+.rule{height:2px;background:var(--ink);margin:24px 0 0}
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;margin:26px 0;box-shadow:0 1px 0 var(--rule-strong)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.panel-head span:last-child{letter-spacing:.06em;text-transform:none}
+.panel-body{padding:20px 18px}
+.controls{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+label{display:block;font:600 10px/1.6 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=date]{width:100%;padding:11px 12px;font:600 14px/1.2 var(--mono);color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;appearance:none}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-top:22px;
+  border-top:1px solid var(--rule);padding-top:20px}
+.stamp{font:700 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:16px 18px;border:2px solid currentColor;border-radius:2px;transform:rotate(-2.2deg);white-space:nowrap}
+.stamp.shut{color:var(--shut);background:var(--shut-soft)}
+.stamp.open{color:var(--open);background:var(--open-soft)}
+.verdict-text h2{margin:0 0 6px;font:600 1.15rem/1.3 var(--mono);letter-spacing:-.01em;text-transform:uppercase}
+.verdict-text p{margin:0;color:var(--dim);font-size:.96rem;max-width:52ch}
+.verdict-text p b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:20px}
+.kpi{background:var(--surface);padding:14px 14px 12px}
+.kpi .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.kpi .v{font:600 1.7rem/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:.8rem;color:var(--dim);margin-top:6px;line-height:1.45}
+.grid31{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{font:600 9px/1 var(--mono);letter-spacing:.1em;color:var(--dim);text-align:center;padding-bottom:2px;text-transform:uppercase}
+.cell{position:relative;border:1px solid var(--rule);border-radius:2px;background:var(--surface);
+  padding:8px 4px 7px;text-align:center;min-height:56px}
+.cell .d{font:600 15px/1 var(--mono);font-variant-numeric:tabular-nums}
+.cell .w{font:600 8.5px/1 var(--mono);letter-spacing:.08em;color:var(--dim);margin-top:5px;text-transform:uppercase}
+.cell.shut{background:var(--shut-soft);border-color:var(--shut)}
+.cell.shut .d{color:var(--shut)}
+.cell.shut .w{color:var(--shut)}
+.cell.today{outline:2px solid var(--accent);outline-offset:1px}
+.cell .tag{display:block;font:600 7.5px/1.2 var(--mono);letter-spacing:.04em;margin-top:4px;color:var(--shut);text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+caption{text-align:left;font:600 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 0 10px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong)}
+td.n,th.n{text-align:right;font:600 12.5px/1.5 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.all td{background:var(--shut-soft)}
+tr.all td:first-child{box-shadow:inset 3px 0 0 var(--shut)}
+tbody tr:hover td{background:var(--surface-2)}
+.method{font-size:.93rem;color:var(--dim);max-width:72ch}
+.method code{font:12.5px/1.6 var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.formula{font:12.5px/1.9 var(--mono);background:var(--surface-2);border-left:3px solid var(--accent);
+  padding:12px 14px;margin:14px 0;overflow-x:auto;white-space:pre;color:var(--ink)}
+.sources{font-size:.86rem;color:var(--dim)}
+.sources li{margin-bottom:7px}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--rule-strong);margin-top:32px;padding-top:16px;font-size:.83rem;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.note{font-size:.85rem;color:var(--dim);margin-top:12px}
+@media (max-width:640px){
+  .controls{grid-template-columns:1fr}
+  .verdict{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+  .grid31{gap:4px}
+  .cell{min-height:48px;padding:6px 2px 5px}
+  .cell .tag{display:none}
+}
