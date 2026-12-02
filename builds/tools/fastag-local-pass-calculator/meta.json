@@ -1,0 +1,28 @@
+{
+  "slug": "fastag-local-pass-calculator",
+  "build_type": "tools",
+  "title": "FASTag local pass calculator — annual pass, monthly pass or pay per trip?",
+  "concept": "The ₹1,500 toll local pass lands on the Rajmargyatra app today — which plaza near you qualifies (tollplazanearme)",
+  "status": "staging",
+  "target_site": "tollplazanearme",
+  "target_url_path": "/fastag-local-pass-calculator/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-02",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2026-12-20",
+  "source_trend": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329077",
+  "source_date": "2026-10-27",
+  "formula": "C_trip = 12*c*T; C_month = 12*M; C_annual = A (1500 outside municipal limits, 3000 inside); cheapest = min of the three. Break-even annual = A/(12*T) crossings/month, monthly = M/T. WIS = 100*(0.50*Sv + 0.30*Br + 0.20*Cv) with Sv = (C_month-A)/C_month capped 1, Br = (c - A/(12T))/(A/(12T)) capped 1, Cv = C_trip/A capped 1.",
+  "sample_run": "T=Rs85, c=40, M=Rs350, plaza outside municipal limits: C_trip = 12*40*85 = Rs40,800; C_month = 12*350 = Rs4,200; C_annual = Rs1,500. Break-even annual = 1500/1020 = 1.4706 crossings/month, monthly = 350/85 = 4.1176. Sv = (4200-1500)/4200 = 0.642857 -> 32.14; Br = (40-1.4706)/1.4706 = 26.2 capped 1 -> 30.00; Cv = 40800/1500 = 27.2 capped 1 -> 20.00. WIS = 82.14 -> 82. Verdict: buy the annual local pass; saves Rs2,700/year vs the monthly pass and Rs39,300/year vs paying per trip.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as a server-rendered page on tollplazanearme at /fastag-local-pass-calculator/: keep the four-gate block and the receipt panel, move the monthly and annual pass prices into the site's data layer so the 1 April 2027 revision is a row insert, and inject each plaza page's own toll rate and pass status as the default input so the calculator opens pre-filled. Carry the FAQPage and WebApplication schema from spec.md section 8. Every plaza page links here with the plaza name in the anchor; this page links back to /plazas-near-me/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

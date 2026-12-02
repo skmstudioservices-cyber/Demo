@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Local pass or pay per trip? — the FASTag toll pass calculator</title>
+<meta name="description" content="Work out whether the Rs 1,500 / Rs 3,000 annual local toll pass, the Rs 350 monthly pass, or paying per trip costs you less. Eligibility gates from the 27 Oct 2026 notification.">
+<style>
+:root{
+  --paper:#f2ede2; --surface:#fffdf6; --ink:#16150f; --dim:#6a6355;
+  --rule:#d9d1bf; --stamp:#a3341c; --stamp-soft:#f0ded6;
+  --olive:#4d5a30; --olive-soft:#e4e7d6; --shadow:0 1px 0 rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#131210;--surface:#1c1a16;--ink:#f2ece0;--dim:#9c9384;
+  --rule:#332f27;--stamp:#e0703f;--stamp-soft:#33221a;
+  --olive:#b4c489;--olive-soft:#242a1a;--shadow:none}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* ---- masthead ---- */
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 18px;margin-bottom:0}
+.kicker{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;background:var(--stamp);border-radius:50%;display:inline-block}
+h1{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.06;letter-spacing:-.018em;margin:0 0 14px;font-weight:600}
+h1 em{font-style:normal;color:var(--stamp)}
+.standfirst{max-width:62ch;color:var(--dim);margin:0;font-size:1.02rem}
+.stamp-line{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;
+  font:600 10px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.stamp-line b{color:var(--ink);font-weight:600}
+
+/* ---- layout ---- */
+.cols{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;margin-top:28px}
+@media (max-width:900px){.cols{grid-template-columns:1fr;gap:24px}}
+
+section.block{margin-bottom:26px}
+.block-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:14px}
+.block-head h2{font:600 11px/1 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;margin:0;color:var(--ink)}
+.block-head span{font:11px/1 ui-monospace,monospace;color:var(--dim);letter-spacing:.06em}
+
+/* ---- gates ---- */
+.gate{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;
+  padding:11px 0;border-bottom:1px dotted var(--rule)}
+.gate:last-child{border-bottom:0}
+.gate .box{width:18px;height:18px;border:1.5px solid var(--ink);border-radius:2px;
+  display:grid;place-items:center;cursor:pointer;background:var(--surface);transition:.12s;flex:none}
+.gate .box::after{content:"";width:9px;height:9px;background:var(--olive);transform:scale(0);transition:.12s}
+.gate.on .box::after{transform:scale(1)}
+.gate label{cursor:pointer;font-size:.94rem}
+.gate .hint{font:10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.gate.fail .hint{color:var(--stamp);font-weight:700}
+
+/* ---- inputs ---- */
+.field{display:grid;grid-template-columns:1fr 132px;gap:14px;align-items:center;
+  padding:9px 0;border-bottom:1px dotted var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.93rem;line-height:1.35}
+.field label small{display:block;color:var(--dim);font-size:.79rem;margin-top:2px}
+.field input[type=number]{width:100%;text-align:right;font:600 17px/1 ui-monospace,monospace;
+  padding:9px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid var(--stamp);outline-offset:-1px;border-color:var(--stamp)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;font:600 11px/1 ui-monospace,monospace;letter-spacing:.06em;padding:10px 6px;
+  border:1px solid var(--rule);background:var(--surface);color:var(--dim);border-radius:2px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chips button{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:99px;cursor:pointer}
+.chips button:hover{background:var(--stamp);border-color:var(--stamp);color:#fff}
+
+/* ---- receipt ---- */
+.receipt{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:var(--shadow);position:sticky;top:20px;overflow:hidden}
+@media (max-width:900px){.receipt{position:static}}
+.receipt-top{background:var(--ink);color:var(--paper);padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.receipt-top b{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.receipt-top span{font:10px/1 ui-monospace,monospace;letter-spacing:.1em;opacity:.65}
+.receipt-body{padding:18px 20px 20px}
+.verdict{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.42rem;line-height:1.2;
+  margin:0 0 4px;letter-spacing:-.01em}
+.verdict-sub{color:var(--dim);font-size:.87rem;margin:0 0 16px}
+.verdict-sub b{color:var(--ink)}
+
+.bar-row{margin-bottom:11px}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;
+  font:11.5px/1.4 ui-monospace,monospace;letter-spacing:.03em;margin-bottom:5px}
+.bar-label .amt{font-weight:700}
+.bar-track{height:9px;background:var(--paper);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;width:0;transition:width .35s ease;background:var(--dim)}
+.bar-row.win .bar-fill{background:var(--olive)}
+.bar-row.win .bar-label{color:var(--olive);font-weight:700}
+.bar-row.win .amt{color:var(--olive)}
+
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px dotted var(--rule);font-size:.88rem}
+.kv:last-child{border-bottom:0}
+.kv dt{color:var(--dim);margin:0}
+.kv dd{margin:0;font:600 13px/1.5 ui-monospace,monospace;text-align:right}
+.saving{background:var(--olive-soft);border-left:3px solid var(--olive);
+  padding:12px 14px;margin:14px 0 4px;border-radius:2px}
+.saving b{font:700 19px/1.2 ui-monospace,monospace;display:block;letter-spacing:-.01em}
+.saving span{font-size:.8rem;color:var(--dim);display:block;margin-top:3px}
+
+.score-wrap{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}
+.score-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.score-head span{font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.score-head b{font:700 26px/1 ui-monospace,monospace;letter-spacing:-.03em}
+.score-track{height:6px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
+.score-fill{height:100%;width:0;background:var(--stamp);transition:width .35s ease}
+.score-parts{margin:12px 0 0;font:11px/1.7 ui-monospace,monospace;color:var(--dim);letter-spacing:.02em}
+.score-parts b{color:var(--ink)}
+
+.blocked{background:var(--stamp-soft);border-left:3px solid var(--stamp);padding:14px 16px;border-radius:2px}
+.blocked h3{margin:0 0 6px;font-size:.95rem;color:var(--stamp)}
+.blocked p{margin:0;font-size:.86rem;line-height:1.55}
+.blocked ul{margin:8px 0 0;padding-left:18px;font-size:.86rem}
+
+/* ---- table ---- */
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:6px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule);font-family:ui-monospace,monospace;font-size:12.5px}
+th:first-child,td:first-child{text-align:left}
+thead th{font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1.5px solid var(--ink)}
+tr.best td{background:var(--olive-soft);font-weight:700}
+tr.best td:first-child::after{content:" ←";color:var(--olive)}
+
+.method{font-size:.87rem;color:var(--dim);line-height:1.65}
+.method h3{font:600 11px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.method ol{padding-left:20px;margin:0 0 14px}
+.method li{margin-bottom:7px}
+.method code{font:12px/1.5 ui-monospace,monospace;background:var(--stamp-soft);color:var(--ink);padding:1px 5px;border-radius:2px}
+.sources{list-style:none;padding:0;margin:0;font-size:.83rem}
+.sources li{padding:8px 0;border-bottom:1px dotted var(--rule);line-height:1.5}
+.sources a{color:var(--stamp);text-decoration:none;border-bottom:1px solid var(--stamp-soft)}
+.sources a:hover{border-bottom-color:var(--stamp)}
+.sources .d{color:var(--dim);font:10.5px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;margin-left:6px}
+
+.note{border:1px dashed var(--rule);padding:12px 14px;border-radius:2px;font-size:.82rem;color:var(--dim);margin-top:18px}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;color:var(--dim);font-size:.82rem}
+footer a{color:var(--stamp);text-decoration:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker"><span>SKM Lab</span><span class="dot"></span><span>staging build</span><span class="dot"></span><span>tollplazanearme</span></div>
+  <h1>Local pass, monthly pass, or pay per trip — <em>which one actually costs you less?</em></h1>
+  <p class="standfirst">From 1 December 2026 the annual local toll pass is sold inside the Rajmargyatra app. It is ₹1,500 a year, or ₹3,000 if your plaza sits inside municipal limits — but only at one plaza, only within 20 km, and not at every plaza. Put your own numbers in and see the three bills side by side.</p>
+  <div class="stamp-line">
+    <span>Rule in force <b>1 Nov 2026</b></span>
+    <span>App sales <b>1 Dec 2026</b></span>
+    <span>Rates revise <b>1 April</b></span>
+    <span>Plazas live <b>740+</b></span>
+  </div>
+</header>
+
+<div class="cols">
+  <!-- ============ LEFT: gates + inputs ============ -->
+  <div>
+    <section class="block">
+      <div class="block-head"><h2>Step 1 — the four gates</h2><span>tap to toggle</span></div>
+      <div class="gate on" data-gate="dist"><div class="box" role="checkbox" aria-checked="true" tabindex="0"></div><label>I live within 20 km of this plaza</label><span class="hint">gate 1</span></div>
+      <div class="gate on" data-gate="priv"><div class="box" role="checkbox" aria-checked="true" tabindex="0"></div><label>My vehicle is a car, jeep or van, registered non-commercial</label><span class="hint">gate 2</span></div>
+      <div class="gate on" data-gate="tag"><div class="box" role="checkbox" aria-checked="true" tabindex="0"></div><label>My FASTag is valid and functional</label><span class="hint">gate 3</span></div>
+      <div class="gate on" data-gate="open"><div class="box" role="checkbox" aria-checked="true" tabindex="0"></div><label>This plaza is not closed-user-fee and has no service road</label><span class="hint">gate 4</span></div>
+      <p class="note">Gates 1–3 come from the PIB release of 27 Oct 2026. Gate 4 is the one that catches people: the pass is barred on closed user-fee stretches and wherever a service road or alternative road already exists. That is decided plaza by plaza — check the plaza or the app, not this page.</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Step 2 — your numbers</h2><span>₹ per year, computed live</span></div>
+
+      <div class="field">
+        <label for="toll">One-way toll at this plaza
+          <small>The rate your car pays per single crossing</small></label>
+        <input id="toll" type="number" min="0" step="5" value="85" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label for="cross">Crossings per month
+          <small>A return trip counts as two crossings</small></label>
+        <input id="cross" type="number" min="0" step="1" value="40" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label for="monthly">Monthly pass price
+          <small>NHAI's app page shows ₹350; BusinessToday reported ₹360</small></label>
+        <input id="monthly" type="number" min="0" step="10" value="350" inputmode="numeric">
+      </div>
+
+      <div class="field">
+        <label>Where is the plaza?
+          <small>Sets the annual pass fee — ₹1,500 outside town limits, ₹3,000 inside</small></label>
+        <div class="seg" id="loc">
+          <button type="button" data-v="out" aria-pressed="true">Outside limits</button>
+          <button type="button" data-v="in" aria-pressed="false">Inside limits</button>
+        </div>
+      </div>
+
+      <div class="chips">
+        <button type="button" data-preset="85,40,350,out">Office commute, 20 return trips</button>
+        <button type="button" data-preset="85,8,350,out">Weekend trips only</button>
+        <button type="button" data-preset="120,44,350,in">City-fringe plaza, inside limits</button>
+        <button type="button" data-preset="65,2,350,out">Rare user, 1 return trip</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Step 3 — what you would pay</h2><span>twelve months</span></div>
+      <table id="sens">
+        <thead><tr><th>Crossings / month</th><th>Pay per trip</th><th>Monthly pass</th><th>Local pass</th><th>Cheapest</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note" id="sens-note"></p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>How this is worked out</h2><span>the arithmetic, in the open</span></div>
+      <div class="method">
+        <h3>The three annual bills</h3>
+        <ol>
+          <li>Pay per trip: <code>C_trip = 12 × c × T</code>, where <code>c</code> is crossings a month and <code>T</code> the one-way toll.</li>
+          <li>Monthly pass: <code>C_month = 12 × M</code>. Unlimited crossings at the chosen plaza for 30 days at a time, renewed monthly.</li>
+          <li>Annual local pass: <code>C_annual = A</code>, with <code>A = 1,500</code> outside municipal limits and <code>A = 3,000</code> inside them.</li>
+          <li>The cheapest of the three wins. Ties go to the shorter commitment.</li>
+        </ol>
+        <h3>Break-even, in crossings</h3>
+        <ol>
+          <li>Monthly pass pays off above <code>M ÷ T</code> crossings a month.</li>
+          <li>Annual pass pays off above <code>A ÷ (12 × T)</code> crossings a month.</li>
+        </ol>
+        <h3>The worth-it score (0–100)</h3>
+        <p style="margin:0 0 10px"><code>WIS = 0.50·Sv + 0.30·Br + 0.20·Cv</code>, each term capped at 1:</p>
+        <ol>
+          <li><b>Sv, weight 0.50</b> — the annual pass's saving against the monthly pass: <code>(C_month − A) ÷ C_month</code>. The money is half the answer.</li>
+          <li><b>Br, weight 0.30</b> — how far your usage clears the annual break-even: <code>(c − c*) ÷ c*</code>. Living just above break-even is thin ice.</li>
+          <li><b>Cv, weight 0.20</b> — toll value extracted per rupee of pass: <code>C_trip ÷ A</code>. How hard the pass works for you.</li>
+        </ol>
+        <p style="margin:14px 0 0">A score below 50 means the annual pass is a lock-in you may regret; between 50 and 75 it is a fair bet; above 75 you are the person this rule was written for.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Sources</h2><span>every figure dated</span></div>
+      <ul class="sources">
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329077">PIB — Concessional Local Pass for highway users living near fee plazas</a><span class="d">27 Oct 2026</span><br>₹1,500 / ₹3,000 a year, 20 km rule, one plaza, non-transferable, exclusions, plaza sales from 1 Nov 2026, app from 1 Dec 2026, annual revision on 1 April.</li>
+        <li><a href="https://rajmargyatra.nhai.gov.in/buy-fastag-local-pass">NHAI Rajmargyatra — Local Pass page</a><span class="d">accessed 2 Dec 2026</span><br>740+ plazas live on the app, monthly pass from ₹350, unlimited crossings for 30 days, Aadhaar address checked through DigiLocker.</li>
+        <li><a href="https://www.livemint.com/news/india/morth-notifies-fastag-based-annual-local-pass-11793098949147.html">Mint — MoRTH notifies FASTag annual local pass</a><span class="d">27 Oct 2026</span><br>₹350 a month is ₹4,200 a year; ₹3,000 is nearly 29% below that.</li>
+        <li><a href="https://www.businesstoday.in/india/story/fastag-new-rules-from-november-1-who-can-apply-how-much-will-it-cost-and-more-564186-2026-10-28">BusinessToday — who can apply and what it costs</a><span class="d">28 Oct 2026</span><br>Monthly local pass reported at ₹360, or ₹4,320 a year.</li>
+        <li><a href="https://www.business-standard.com/finance/personal-finance/fastag-local-pass-vs-annual-pass-cost-rules-and-differences-explained-126102800743_1.html">Business Standard — local pass vs the general annual pass</a><span class="d">28 Oct 2026</span><br>General annual pass is ₹3,075 for 2026-27 and covers up to 200 crossings across participating plazas.</li>
+      </ul>
+    </section>
+
+    <footer>
+      Staging build — <b>tollplazanearme</b>, not indexed. No data leaves this page: every number is computed in your browser. <a href="/builds/">All builds</a>.
+    </footer>
+  </div>
+
+  <!-- ============ RIGHT: receipt ============ -->
+  <aside>
+    <div class="receipt" id="receipt">
+      <div class="receipt-top"><b>Toll counter</b><span id="rcpt-stamp">2 DEC 2026</span></div>
+      <div class="receipt-body" id="rcpt-body">
+        <div class="blocked" id="blocked" hidden><h3>Blocked at the gate</h3><ul id="blocked-list"></ul></div>
+        <div id="normal">
+        <p class="verdict" id="verdict">—</p>
+        <p class="verdict-sub" id="verdict-sub"></p>
+
+        <div class="bar-row" id="row-trip">
+          <div class="bar-label"><span>Pay per trip</span><span class="amt" id="v-trip">₹0</span></div>
+          <div class="bar-track"><div class="bar-fill" id="b-trip"></div></div>
+        </div>
+        <div class="bar-row" id="row-month">
+          <div class="bar-label"><span>Monthly pass</span><span class="amt" id="v-month">₹0</span></div>
+          <div class="bar-track"><div class="bar-fill" id="b-month"></div></div>
+        </div>
+        <div class="bar-row" id="row-annual">
+          <div class="bar-label"><span>Annual local pass</span><span class="amt" id="v-annual">₹0</span></div>
+          <div class="bar-track"><div class="bar-fill" id="b-annual"></div></div>
+        </div>
+
+        <dl style="margin:14px 0 0">
+          <div class="kv"><dt>Annual pass pays off above</dt><dd id="k-be">—</dd></div>
+          <div class="kv"><dt>Monthly pass pays off above</dt><dd id="k-bm">—</dd></div>
+          <div class="kv"><dt>Your crossings a month</dt><dd id="k-c">—</dd></div>
+          <div class="kv"><dt>Headroom over break-even</dt><dd id="k-head">—</dd></div>
+        </dl>
+
+        <div class="saving" id="saving-box">
+          <b id="saving-amt">₹0</b>
+          <span id="saving-sub">saved a year</span>
+        </div>
+
+        <div class="score-wrap">
+          <div class="score-head"><span>Worth-it score</span><b id="wis">—</b></div>
+          <div class="score-track"><div class="score-fill" id="wis-bar"></div></div>
+          <p class="score-parts" id="wis-parts"></p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RATE = { out: 1500, in: 3000 };
+  var gates = { dist:true, priv:true, tag:true, open:true };
+  var loc = "out";
+
+  function $(id){ return document.getElementById(id); }
+  function clamp01(x){ return x < 0 ? 0 : (x > 1 ? 1 : x); }
+  function inr(n){
+    n = Math.round(n);
+    return "₹" + n.toLocaleString("en-IN");
+  }
+  function num(id, fallback){
+    var v = parseFloat($(id).value);
+    return (isFinite(v) && v >= 0) ? v : fallback;
+  }
+
+  function compute(){
+    var T = num("toll", 85);
+    var c = num("cross", 40);
+    var M = num("monthly", 350);
+    var A = RATE[loc];
+
+    var cTrip   = 12 * c * T;
+    var cMonth  = 12 * M;
+    var cAnnual = A;
+
+    // cheapest option; ties go to the shorter commitment
+    var best = "trip", bestCost = cTrip;
+    if (cMonth < bestCost) { best = "month"; bestCost = cMonth; }
+    if (cAnnual < bestCost) { best = "annual"; bestCost = cAnnual; }
+
+    var beAnnual = T > 0 ? A / (12 * T) : Infinity;   // crossings/month
+    var beMonth  = T > 0 ? M / T : Infinity;
+
+    var Sv = cMonth > 0 ? clamp01((cMonth - A) / cMonth) : 0;
+    var Br = (isFinite(beAnnual) && beAnnual > 0) ? clamp01((c - beAnnual) / beAnnual) : 1;
+    var Cv = A > 0 ? clamp01(cTrip / A) : 0;
+    var wis = 100 * (0.50 * Sv + 0.30 * Br + 0.20 * Cv);
+
+    return {
+      T:T, c:c, M:M, A:A,
+      cTrip:cTrip, cMonth:cMonth, cAnnual:cAnnual,
+      best:best, bestCost:bestCost,
+      beAnnual:beAnnual, beMonth:beMonth,
+      Sv:Sv, Br:Br, Cv:Cv, wis:wis,
+      saveTrip:cTrip - bestCost,
+      saveTripPct: cTrip > 0 ? (cTrip - bestCost) / cTrip * 100 : 0,
+      saveMonth:cMonth - cAnnual,
+      saveMonthPct: cMonth > 0 ? (cMonth - cAnnual) / cMonth * 100 : 0
+    };
+  }
+
+  function eligible(){
+    return gates.dist && gates.priv && gates.tag && gates.open;
+  }
+
+  function renderBlocked(){
+    var missing = [];
+    if (!gates.dist) missing.push("Your address is more than 20 km from the plaza, so the pass cannot be issued for it.");
+    if (!gates.priv) missing.push("The pass is only for cars, jeeps and vans registered for non-commercial use.");
+    if (!gates.tag) missing.push("A valid, functional FASTag is required \u2014 the pass is issued against it.");
+    if (!gates.open) missing.push("This plaza is closed-user-fee, or a service road or alternative road already exists, so no pass is issued there.");
+
+    $("blocked-list").innerHTML = missing.map(function(m){ return "<li>" + m + "</li>"; }).join("");
+    $("blocked").hidden = false;
+    $("normal").hidden = true;
+  }
+
+  function render(){
+    if (!eligible()) { renderBlocked(); renderSensitivity(); return; }
+    $("blocked").hidden = true;
+    $("normal").hidden = false;
+
+    var r = compute();
+
+    var names = { trip:"Pay per trip", month:"Monthly pass", annual:"Annual local pass" };
+    var label, sub;
+    if (r.best === "annual") {
+      label = "Buy the annual local pass";
+      sub = inr(r.A) + " once, unlimited crossings at this one plaza for twelve months. Saves " +
+            inr(r.saveTrip) + " a year against paying per trip.";
+    } else if (r.best === "month") {
+      label = "Take the monthly pass";
+      sub = inr(r.M) + " a month beats both. The annual pass only wins above " +
+            (isFinite(r.beAnnual) ? r.beAnnual.toFixed(2) : "—") + " crossings a month.";
+    } else {
+      label = "Just pay per trip";
+      sub = "You cross too rarely for either pass to pay for itself. Both break-even points sit above your usage.";
+    }
+
+    $("verdict").textContent = label;
+    $("verdict-sub").innerHTML = sub;
+
+    var max = Math.max(r.cTrip, r.cMonth, r.cAnnual, 1);
+    [["trip", r.cTrip], ["month", r.cMonth], ["annual", r.cAnnual]].forEach(function(pair){
+      var k = pair[0], v = pair[1];
+      $("v-" + k).textContent = inr(v);
+      $("b-" + k).style.width = (v / max * 100).toFixed(1) + "%";
+      $("row-" + k).classList.toggle("win", k === r.best);
+    });
+
+    $("k-be").textContent = isFinite(r.beAnnual) ? r.beAnnual.toFixed(2) + " / mo" : "—";
+    $("k-bm").textContent = isFinite(r.beMonth) ? r.beMonth.toFixed(2) + " / mo" : "—";
+    $("k-c").textContent = r.c.toFixed(0) + " / mo";
+    var head = isFinite(r.beAnnual) && r.beAnnual > 0 ? (r.c / r.beAnnual) : 0;
+    $("k-head").textContent = (isFinite(head) ? head.toFixed(1) + "× break-even" : "—");
+
+    if (r.best === "annual" && r.saveMonth > 0) {
+      $("saving-amt").textContent = inr(r.saveMonth);
+      $("saving-sub").textContent = "saved a year against the monthly pass (" + r.saveMonthPct.toFixed(1) + "%), and " +
+        inr(r.saveTrip) + " against paying per trip";
+    } else if (r.best === "month") {
+      $("saving-amt").textContent = inr(r.cTrip - r.cMonth);
+      $("saving-sub").textContent = "saved a year against paying per trip";
+    } else {
+      $("saving-amt").textContent = inr(0);
+      $("saving-sub").textContent = "no pass beats paying per trip at your usage";
+    }
+
+    $("wis").textContent = Math.round(r.wis);
+    $("wis-bar").style.width = Math.max(0, Math.min(100, r.wis)) + "%";
+    $("wis-parts").innerHTML =
+      "Sv <b>" + r.Sv.toFixed(4) + "</b> × 0.50 = " + (0.50 * r.Sv * 100).toFixed(2) + "<br>" +
+      "Br <b>" + r.Br.toFixed(4) + "</b> × 0.30 = " + (0.30 * r.Br * 100).toFixed(2) + "<br>" +
+      "Cv <b>" + r.Cv.toFixed(4) + "</b> × 0.20 = " + (0.20 * r.Cv * 100).toFixed(2) + "<br>" +
+      "total <b>" + r.wis.toFixed(2) + "</b>";
+
+    renderSensitivity();
+  }
+
+  function renderSensitivity(){
+    var T = num("toll", 85), M = num("monthly", 350), A = RATE[loc];
+    var cNow = num("cross", 40);
+    var rows = [2, 8, 16, 24, 32, 40, 60];
+    var mark = rows.reduce(function(a, b){ return Math.abs(b - cNow) < Math.abs(a - cNow) ? b : a; }, rows[0]);
+    var html = "", bestAny = null;
+    rows.forEach(function(c){
+      var trip = 12 * c * T, month = 12 * M, ann = A;
+      var cheapest = Math.min(trip, month, ann);
+      var name = cheapest === ann ? "Local pass" : (cheapest === month ? "Monthly" : "Per trip");
+      html += "<tr" + (c === mark ? ' class="best"' : "") + "><td>" + c + "</td><td>" + inr(trip) +
+              "</td><td>" + inr(month) + "</td><td>" + inr(ann) + "</td><td>" + name + "</td></tr>";
+    });
+    var tb = $("sens").querySelector("tbody");
+    if (tb) tb.innerHTML = html;
+    var be = T > 0 ? (A / (12 * T)) : Infinity;
+    var bem = T > 0 ? (M / T) : Infinity;
+    $("sens-note").textContent =
+      "At ₹" + T + " a crossing: the local pass starts winning above " +
+      (isFinite(be) ? be.toFixed(2) : "—") + " crossings a month, the monthly pass above " +
+      (isFinite(bem) ? bem.toFixed(2) : "—") + ". The highlighted row is your " + mark + " crossings a month.";
+  }
+
+  // gate toggles
+  Array.prototype.forEach.call(document.querySelectorAll(".gate"), function(g){
+    function toggle(){
+      var k = g.getAttribute("data-gate");
+      gates[k] = !gates[k];
+      g.classList.toggle("on", gates[k]);
+      g.classList.toggle("fail", !gates[k]);
+      g.querySelector(".box").setAttribute("aria-checked", String(gates[k]));
+      g.querySelector(".hint").textContent = gates[k] ? "pass" : "fails";
+      render();
+    }
+    g.querySelector(".box").addEventListener("click", toggle);
+    g.querySelector(".box").addEventListener("keydown", function(e){
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+    });
+    g.querySelector("label").addEventListener("click", toggle);
+  });
+
+  // location segment
+  Array.prototype.forEach.call(document.querySelectorAll("#loc button"), function(b){
+    b.addEventListener("click", function(){
+      loc = b.getAttribute("data-v");
+      Array.prototype.forEach.call(document.querySelectorAll("#loc button"), function(x){
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      render();
+    });
+  });
+
+  // presets
+  Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-preset").split(",");
+      $("toll").value = p[0];
+      $("cross").value = p[1];
+      $("monthly").value = p[2];
+      loc = p[3];
+      Array.prototype.forEach.call(document.querySelectorAll("#loc button"), function(x){
+        x.setAttribute("aria-pressed", String(x.getAttribute("data-v") === loc));
+      });
+      render();
+    });
+  });
+
+  ["toll","cross","monthly"].forEach(function(id){
+    $(id).addEventListener("input", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

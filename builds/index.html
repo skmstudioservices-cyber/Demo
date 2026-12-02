@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>FASTag local pass calculator &mdash; annual pass, monthly pass or pay per trip?</h2><span class="pill">staging</span></div>
+      <p class="concept">The ₹1,500 toll local pass lands on the Rajmargyatra app today &mdash; which plaza near you qualifies (tollplazanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/fastag-local-pass-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>C_trip = 12&middot;c&middot;T, C_month = 12&middot;M, C_annual = A (₹1,500 outside municipal limits, ₹3,000 inside); cheapest wins. WIS = 100&middot;(0.50&middot;Sv + 0.30&middot;Br + 0.20&middot;Cv)</dd></div>
+        <div><dt>Sample</dt><dd>T ₹85, 40 crossings/mo, M ₹350, plaza outside limits &rarr; ₹40,800 vs ₹4,200 vs ₹1,500; break-even 1.47 crossings/mo; Sv 0.6429 (32.14) + Br 1.0000 (30.00) + Cv 1.0000 (20.00) = <b>82.14 &rarr; 82</b> &mdash; buy the annual pass, ₹39,300 saved</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fastag-local-pass-calculator/">Open build</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>NTA date conflict checker &mdash; do the official exam dates agree?</h2><span class="pill">staging</span></div>
       <p class="concept">The NTA date ledger &mdash; one table for the three dates NTA publishes for the same exam (examcentrenearme)</p>
       <dl>

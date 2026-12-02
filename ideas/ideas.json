@@ -8883,5 +8883,39 @@
   "risk": "Low. The risk is not safety but misreading one grant as a market rate. Risk 4/5.",
   "source_trend": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
   "notion_url": "https://app.notion.com/p/42ad732a925f81658706f04ecc7a1a78"
+ },
+ {
+  "slug": "plaza-pass-status-board",
+  "title": "Plaza-by-plaza local pass status board — which of the 740+ plazas will actually issue it",
+  "verdict": "PARK",
+  "notion_score": 0,
+  "revival": 7,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "tollplazanearme — the plaza pages, filtered to the ones that can issue the Concessional Local Pass",
+  "how_it_works": "One row per NHAI fee plaza: state, corridor, toll for a car, closed-user-fee yes/no, service road available yes/no, and therefore pass-issuable yes/no/unknown. The 740+ plazas NHAI lists as live on the Rajmargyatra app are the seed set. Each plaza page gets a pass badge; the board is the sortable index.",
+  "build": "Join the existing plaza coordinates to three new boolean columns, render a filterable table, and add the badge to each plaza page template. The gates are the product; the join is the work.",
+  "build_hours": 8,
+  "money": "Plaza pages are the money pages: local-servicing ads on the corridor pages, a sponsor slot for a concessionaire or FASTag issuer, and a lead-gen handoff to the Rajmargyatra app. The board is the internal-link spine that makes 155k plaza pages pass equity to each other.",
+  "pros": [
+   "Answers the one question the calculator deliberately cannot: does THIS plaza issue the pass",
+   "Turns a one-off news story into a standing filter that survives the trend",
+   "Every plaza page is already indexed, so the badge is a template change rather than a new page"
+  ],
+  "cons": [
+   "The exclusion data is not published — closed-user-fee status and service-road availability are not in any machine-readable NHAI list",
+   "A wrong 'issuable: yes' on a plaza page sends someone to a booth that refuses them",
+   "740+ plazas with three unverified booleans is a large surface for error, and the Rajmargyatra list changes without notice"
+  ],
+  "fix": "Do not guess. Ship it as a three-state board (issuable / not issuable / unknown) with unknown as the default and an explicit 'confirmed by <source> on <date>' column, and only mark a plaza when NHAI or the concessionaire publishes it. That is a Data Collector job: pull the Rajmargyatra plaza list, match to the existing coordinate set, and flag the closed-user-fee stretches from the NHAI fee notification PDFs.",
+  "reuse_as": "A general 'which plaza accepts what' reference table — local pass, monthly pass, general annual pass, MLFF — that outlives this one scheme and becomes the reference page for every future toll product.",
+  "revisit_after": "2027-01-15",
+  "keywords": "toll plaza local pass list | which toll plaza gives local pass | rajmargyatra plaza list | closed user fee plaza list | toll plaza 20 km from my house. Demand evidence: none pulled this run — no volume figure printed.",
+  "data_needed": "NHAI Rajmargyatra live-plaza list (740+ per rajmargyatra.nhai.gov.in, accessed 2 Dec 2026); existing tollplazanearme coordinates; NHAI fee notifications for closed-user-fee stretches; service-road status per plaza, which likely needs a field check.",
+  "risk": "Medium. The whole page is a claim about a named plaza's status. Three-state labelling plus a confirmed-on date keeps it honest; anything else is a guess presented as an answer. Risk 3/5.",
+  "source_trend": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329077",
+  "notion_url": "https://app.notion.com/p/429d732a925f81f5a4ede06f60373e4c"
  }
 ]
