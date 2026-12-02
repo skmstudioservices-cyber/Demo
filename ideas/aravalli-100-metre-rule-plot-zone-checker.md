@@ -1,7 +1,7 @@
 # Aravalli's 100-metre rule is gone — the plot-zone checker nobody owns
 
 **Verdict given:** PARK · **Original score:** 26/45 · **Revival:** 5/10
-**Tier:** T1 · **Window:** 30 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ad732a925f810996d3e8ee1268b7f0
+**Tier:** T1 · **Window:** 30 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ad732a925f81529c74c29813f5d0de
 
 ## Where it would live
 

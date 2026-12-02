@@ -1,7 +1,7 @@
 # Srinagar's 22 cancellations — the Valley version of the IGI fog-hotel board
 
 **Verdict given:** WEAK · **Original score:** 28/45 · **Revival:** 4/10
-**Tier:** T0 · **Window:** 4 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42ad732a925f81dcb767f6e09334bf0b
+**Tier:** T0 · **Window:** 4 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42ad732a925f81379a3ccd270ef7a089
 
 ## Where it would live
 

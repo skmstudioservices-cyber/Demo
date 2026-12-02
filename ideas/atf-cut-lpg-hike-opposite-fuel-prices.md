@@ -1,7 +1,7 @@
 # ATF cut, cylinder hike — the two fuel prices that moved opposite on 1 December
 
 **Verdict given:** WEAK · **Original score:** 25/45 · **Revival:** 3/10
-**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ad732a925f819296b4ffff5761bec8
+**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ad732a925f817e8e86d87f21865b2e
 
 ## Where it would live
 
