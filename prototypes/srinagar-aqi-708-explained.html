@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What does AQI 708 mean? — the Srinagar reading, decoded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2; --bg-2:#f2ece3; --surface:#fffdf9; --border:rgba(60,40,20,.12);
+  --text:#241c15; --text-dim:#6b5c4c; --ink:#1c150f;
+  --clay:#b23a1f; --clay-dim:#f3ded6; --sage:#4f6b3a; --sage-dim:#e6ecdd;
+  --amber:#a86a10; --amber-dim:#f7ead2; --rule:#ded3c4;
+  --shadow:0 1px 2px rgba(60,40,20,.05),0 12px 32px -18px rgba(60,40,20,.35);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'DM Sans',ui-sans-serif,system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#16120e; --bg-2:#1d1813; --surface:#221c16; --border:rgba(255,240,220,.11);
+    --text:#f2e9dd; --text-dim:#b3a493; --ink:#fbf5ec;
+    --clay:#e8765a; --clay-dim:#3a241d; --sage:#a3c184; --sage-dim:#243021;
+    --amber:#e0a44a; --amber-dim:#332617; --rule:#3a3128;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -20px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0; background:
+    radial-gradient(1200px 500px at 12% -10%, var(--bg-2), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 78px, rgba(120,90,60,.035) 78px 79px),
+    var(--bg);
+  color:var(--text); font-family:var(--sans); font-weight:400;
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px 96px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,62px);line-height:1.02;margin:18px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--clay)}
+.lede{font-size:clamp(16px,2.1vw,19px);max-width:62ch;color:var(--text-dim);margin:0 0 30px}
+.lede b{color:var(--text);font-weight:500}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin:0 0 26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.card--hero{background:linear-gradient(180deg,var(--clay-dim),var(--surface) 78%);border-color:rgba(178,58,31,.28)}
+.bignum{font-family:var(--serif);font-size:clamp(58px,12vw,104px);line-height:.86;color:var(--clay);letter-spacing:-.02em}
+.bignum small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);display:block;margin-bottom:8px}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--bg-2);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;margin:14px 0 0;overflow-wrap:break-word;line-height:1.7}
+.metric{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--rule);font-size:14px}
+.metric:last-child{border-bottom:0}
+.metric span:first-child{color:var(--text-dim)}
+.metric b{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+
+section{margin-top:52px}
+.slabel{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.slabel::before{content:"";width:22px;height:1px;background:var(--clay)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.15}
+p{margin:0 0 14px;max-width:72ch}
+
+.tool{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.tool{grid-template-columns:1fr}}
+label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:0 0 6px}
+input[type=number]{width:100%;font-family:var(--mono);font-size:20px;padding:12px 14px;border-radius:9px;border:1px solid var(--border);background:var(--bg-2);color:var(--text)}
+input[type=number]:focus{outline:2px solid var(--clay);outline-offset:1px}
+.hint{font-size:12px;color:var(--text-dim);margin:6px 0 0}
+.out{border-left:3px solid var(--clay);padding:6px 0 6px 18px;margin-top:22px}
+.out .n{font-family:var(--serif);font-size:clamp(44px,9vw,72px);line-height:.9;font-variant-numeric:tabular-nums}
+.out .band{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px;padding:4px 9px;border-radius:99px;display:inline-block;background:var(--clay-dim);color:var(--clay)}
+.out .note{font-size:13px;color:var(--text-dim);margin-top:10px;max-width:44ch}
+
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);background:var(--bg-2);font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--bg-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid var(--border);white-space:nowrap}
+.tag.haz{background:var(--clay-dim);color:var(--clay);border-color:rgba(178,58,31,.3)}
+.tag.ok{background:var(--sage-dim);color:var(--sage);border-color:rgba(79,107,58,.3)}
+.tag.mid{background:var(--amber-dim);color:var(--amber);border-color:rgba(168,106,16,.3)}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{position:relative;padding-left:18px;margin-bottom:9px;font-size:14.5px;color:var(--text)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--clay)}
+.callout{background:var(--bg-2);border-left:3px solid var(--sage);border-radius:0 10px 10px 0;padding:16px 18px;font-size:14.5px}
+.callout.warn{border-left-color:var(--amber)}
+.method{font-size:13px;color:var(--text-dim);border-top:1px solid var(--rule);padding-top:18px;margin-top:16px}
+.method b{color:var(--text)}
+a{color:var(--clay);text-decoration-thickness:1px;text-underline-offset:2px}
+footer{margin-top:64px;font-family:var(--mono);font-size:11px;color:var(--text-dim);letter-spacing:.06em;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:18px}
+.fade{opacity:0;transform:translateY(10px);animation:up .6s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fade{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow fade"><span class="dot"></span> airqualitynearme · 2 December 2026 · worked example</div>
+  <h1>What does AQI <em>708</em> mean?<br>The Srinagar reading, decoded.</h1>
+  <p class="lede">On 1 December 2026, weather apps showed Srinagar at <b>708</b>. A legislator quoted <b>1014</b>. The J&amp;K Pollution Control Board showed something lower. All three can be right. This page shows the arithmetic behind the number, and what it takes to stop a flight landing.</p>
+
+  <div class="hero">
+    <div class="card card--hero fade">
+      <div class="bignum"><small>PM2.5 measured in Srinagar, 1 Dec 2026</small>430<span style="font-size:.28em;font-family:var(--mono);letter-spacing:.1em"> µg/m³</span></div>
+      <div class="formula">
+        AQI = 500 + (430 − 325.4) × 1.992<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;= 500 + 104.6 × 1.992<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;= <b>708.4 → 708</b>
+      </div>
+      <p class="hint">325.4 µg/m³ is the last PM2.5 breakpoint on the US EPA table, where the index reaches 500. Above that, the table stops — apps keep going by extending the last segment.</p>
+    </div>
+    <div class="card fade">
+      <div class="slabel" style="margin-bottom:6px">Same day, same city</div>
+      <div class="metric"><span>PM2.5 (private trackers)</span><b>430 µg/m³</b></div>
+      <div class="metric"><span>PM10 (private trackers)</span><b>559 µg/m³</b></div>
+      <div class="metric"><span>AQI from PM2.5, extrapolated</span><b>708</b></div>
+      <div class="metric"><span>AQI from PM10, extrapolated</span><b>639</b></div>
+      <div class="metric"><span>AQI quoted by an MLA (PM2.5 584)</span><b>1014</b></div>
+      <div class="metric"><span>Flights cancelled / diverted</span><b>22 / 5</b></div>
+    </div>
+  </div>
+
+  <section class="fade">
+    <div class="slabel">Try it</div>
+    <h2>Put a number in, get the index out</h2>
+    <p>Every AQI figure you see is a pollutant concentration pushed through a breakpoint table. Two tables (PM2.5, PM10), one rule: find the band, interpolate, and above the top band, continue the last slope. That continuation is why you see numbers over 500 at all.</p>
+    <div class="card">
+      <div class="tool">
+        <div>
+          <label for="pm25">PM2.5 — µg/m³ (24-hour)</label>
+          <input id="pm25" type="number" value="430" min="0" step="1" inputmode="decimal">
+          <p class="hint">Delhi's Anand Vihar was 275 on the CPCB index on 2 Dec. Srinagar's PM2.5 was 430 on 1 Dec.</p>
+          <label for="pm10" style="margin-top:16px">PM10 — µg/m³</label>
+          <input id="pm10" type="number" value="559" min="0" step="1" inputmode="decimal">
+          <p class="hint">The index is the <em>higher</em> of the two sub-indices.</p>
+        </div>
+        <div>
+          <div class="out">
+            <div class="n" id="aqiOut">708</div>
+            <div class="band" id="bandOut">Beyond the table</div>
+            <div class="note" id="noteOut">Above 500 the published EPA table has no entry. The number is the last segment's slope extended.</div>
+          </div>
+          <div class="formula" id="workOut"></div>
+          <table style="margin-top:16px">
+            <thead><tr><th>Reading</th><th class="num">Concentration</th><th class="num">Index</th></tr></thead>
+            <tbody id="cmp"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="slabel">The scale</div>
+    <h2>Where the table ends</h2>
+    <p>The US EPA's PM2.5 breakpoints, the ones most weather apps use, run to 325.4 µg/m³. Every Indian winter headline above 500 is arithmetic past that ceiling, not a different scale. India's own CPCB index has a different, lower banding — which is the second reason two screens disagree.</p>
+    <table>
+      <thead><tr><th>Band</th><th class="num">PM2.5 µg/m³</th><th class="num">Index</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Good</td><td class="num">0.0 – 9.0</td><td class="num">0 – 50</td><td>Air is clean.</td></tr>
+        <tr><td>Moderate</td><td class="num">9.1 – 35.4</td><td class="num">51 – 100</td><td>Acceptable; sensitive people notice.</td></tr>
+        <tr><td>Unhealthy for sensitive groups</td><td class="num">35.5 – 55.4</td><td class="num">101 – 150</td><td>Asthma, heart and lung patients feel it.</td></tr>
+        <tr><td>Unhealthy</td><td class="num">55.5 – 125.4</td><td class="num">151 – 200</td><td>Everyone begins to feel effects.</td></tr>
+        <tr><td>Very unhealthy</td><td class="num">125.5 – 225.4</td><td class="num">201 – 300</td><td>Health alert.</td></tr>
+        <tr><td>Hazardous</td><td class="num">225.5 – 325.4</td><td class="num">301 – 500</td><td>Emergency conditions.</td></tr>
+        <tr><td><span class="tag haz">Off the table</span></td><td class="num">above 325.4</td><td class="num">500+</td><td>No published band. Slope extended: +1.99 index points per µg/m³.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="fade">
+    <div class="slabel">Why the flights stopped</div>
+    <h2>AQI does not ground an aircraft. Visibility does.</h2>
+    <div class="two">
+      <div class="card">
+        <div class="slabel" style="margin-bottom:8px">Srinagar, 1 December 2026</div>
+        <ul class="clean">
+          <li>60 movements scheduled; 39 operated (19 arrivals, 20 departures).</li>
+          <li>22 cancelled — 11 arrivals, 11 departures. IndiGo cancelled seven, Air India three, Air India Express one.</li>
+          <li>5 diverted to alternate airports after landing attempts failed.</li>
+          <li>Operations hit from 11:30 am as visibility fell below landing minima.</li>
+          <li>By 2 December morning, three flights had landed and operations had resumed — fog persisted, visibility stayed near minima.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="slabel" style="margin-bottom:8px">The minima that matter</div>
+        <table>
+          <thead><tr><th>Landing aid</th><th class="num">Runway visibility needed</th></tr></thead>
+          <tbody>
+            <tr><td>ILS serviceable</td><td class="num">1,000 m</td></tr>
+            <tr><td>ILS not serviceable</td><td class="num">1,600 – 1,700 m</td></tr>
+          </tbody>
+        </table>
+        <p class="hint" style="margin-top:12px">Srinagar's ILS was out of service during runway repair work from April 2026 and was restored on 1 December — the same day 22 flights were cancelled anyway. That is the number worth watching, not the AQI.</p>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:18px"><b>What is disputed:</b> the J&amp;K Pollution Control Board's readings are lower than the private trackers' 708. Both are published; neither is being called wrong here. This page explains how a tracker arrives at 708 from a stated PM2.5, and leaves the choice of official source to the reader.</div>
+  </section>
+
+  <section class="fade">
+    <div class="slabel">What changes it</div>
+    <h2>The wet spell is the whole forecast</h2>
+    <p>Particulates in the Valley are trapped by a dry, cold inversion: still air, firewood hamams, orchard pruning burnt in the open, and traffic in a bowl of mountains. Rain or snow scrubs the air out in hours. The Meteorological Centre in Srinagar has light to moderate snow over the higher reaches for <b>4–5 December</b> and <b>7–8 December 2026</b> — which is also the reason not to treat today's number as a trend.</p>
+    <div class="two" style="margin-top:6px">
+      <div class="card"><div class="slabel" style="margin-bottom:6px">Before the snow</div><p style="margin:0;font-size:14.5px">AQI stays in the hazardous band. Flight risk stays high in the morning window. Purifier and mask demand peaks.</p></div>
+      <div class="card"><div class="slabel" style="margin-bottom:6px">After the snow</div><p style="margin:0;font-size:14.5px">AQI collapses within a day, as it does in Delhi after a western disturbance. The page has to say so, or it looks broken by 6 December.</p></div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="slabel">Method</div>
+    <h2>How the numbers on this page were produced</h2>
+    <p class="method">
+      <b>Concentrations and flight counts:</b> The Hindu, 1 December 2026 (22 flights cancelled, 39 of 60 movements operated, PM2.5 430 µg/m³, PM10 559 µg/m³, AQI 708 on private trackers, MLA's quoted AQI 1014 at PM2.5 584 µg/m³); Greater Kashmir, 2 December 2026 (ILS restored, 1,000 m vs 1,600–1,700 m minima, IndiGo's seven cancellations); News9live, 1 December 2026; Kashmir News Observer, 1 December 2026 (five diversions, airline split).<br><br>
+      <b>Breakpoints:</b> US EPA AQI technical assistance document, PM2.5 and PM10 24-hour breakpoint tables (the 2018 revision, which is the one that tops out at index 500).<br><br>
+      <b>The extrapolation is this page's arithmetic, not an official formula.</b> It is stated as a reproduction test: at PM2.5 430 it returns 708.4, matching the published 708; at 404 it returns 656.6 against a published 658; at 584 it returns 1015 against a quoted 1014. Three published figures, one slope. That is evidence, not proof of the tracker's source code.<br><br>
+      <b>Forecast dates:</b> Meteorological Centre Srinagar via The Hindu, 1 December 2026.<br><br>
+      <b>Not used:</b> no CPCB or J&amp;K PCB station-level reading is quoted, because none was published for Srinagar in the reports checked on 2 December 2026.
+    </p>
+  </section>
+
+  <footer>
+    <span>airqualitynearme — the AQI board for Indian cities</span>
+    <span>Built 2 Dec 2026 · figures dated, sources named</span>
+  </footer>
+</div>
+
+<script>
+const PM25=[[0,9,0,50],[9.1,35.4,51,100],[35.5,55.4,101,150],[55.5,125.4,151,200],[125.5,225.4,201,300],[225.5,325.4,301,500]];
+const PM10=[[0,54,0,50],[55,154,51,100],[155,254,101,150],[255,354,151,200],[355,424,201,300],[425,504,301,500]];
+function subIndex(c,t){
+  if(c<=0) return 0;
+  for(const [lo,hi,ilo,ihi] of t){
+    if(c<=hi) return {v: ilo+(ihi-ilo)/(hi-lo)*(c-lo), seg:[lo,hi,ilo,ihi], ext:false};
+  }
+  const [lo,hi,ilo,ihi]=t[t.length-1];
+  const slope=(ihi-ilo)/(hi-lo);
+  return {v: ihi+slope*(c-hi), seg:[lo,hi,ilo,ihi], ext:true, slope};
+}
+function band(v){
+  if(v<=50) return ['Good','ok'];
+  if(v<=100) return ['Moderate','ok'];
+  if(v<=150) return ['Unhealthy for sensitive groups','mid'];
+  if(v<=200) return ['Unhealthy','mid'];
+  if(v<=300) return ['Very unhealthy','haz'];
+  if(v<=500) return ['Hazardous','haz'];
+  return ['Beyond the table','haz'];
+}
+function render(){
+  const a=Math.max(0,parseFloat(document.getElementById('pm25').value)||0);
+  const b=Math.max(0,parseFloat(document.getElementById('pm10').value)||0);
+  const s25=subIndex(a,PM25), s10=subIndex(b,PM10);
+  const top = s25.v>=s10.v ? s25 : s10;
+  const which = s25.v>=s10.v ? 'PM2.5' : 'PM10';
+  const v=Math.round(top.v);
+  document.getElementById('aqiOut').textContent=v;
+  const [name,cls]=band(top.v);
+  const bd=document.getElementById('bandOut');
+  bd.textContent=name; bd.className='band'; bd.style.background='var(--'+(cls==='ok'?'sage':cls==='mid'?'amber':'clay')+'-dim)';
+  bd.style.color='var(--'+(cls==='ok'?'sage':cls==='mid'?'amber':'clay')+')';
+  document.getElementById('noteOut').textContent = top.ext
+    ? 'Above the last breakpoint ('+top.seg[1]+' µg/m³), so the index is the final segment\'s slope extended: +'+top.slope.toFixed(2)+' per µg/m³.'
+    : 'Inside the published table, interpolated between '+top.seg[0]+' and '+top.seg[1]+' µg/m³.';
+  document.getElementById('workOut').textContent = top.ext
+    ? which+' = '+ (s25.v>=s10.v?a:b) +' → 500 + ('+(s25.v>=s10.v?a:b)+' − '+top.seg[1]+') × '+top.slope.toFixed(3)+' = '+top.v.toFixed(1)
+    : which+' = '+ (s25.v>=s10.v?a:b) +' → '+top.seg[2]+' + ('+(s25.v>=s10.v?a:b)+' − '+top.seg[0]+') / ('+top.seg[1]+' − '+top.seg[0]+') × ('+top.seg[3]+' − '+top.seg[2]+') = '+top.v.toFixed(1);
+  const rows=[
+    ['PM2.5',a,s25],
+    ['PM10',b,s10],
+    ['Published, 1 Dec (PM2.5)',430,subIndex(430,PM25)],
+    ['MLA quoted (PM2.5)',584,subIndex(584,PM25)]
+  ];
+  document.getElementById('cmp').innerHTML=rows.map(([n,c,s])=>{
+    const bnd=band(s.v);
+    return '<tr><td>'+n+'</td><td class="num">'+c+'</td><td class="num"><span class="tag '+bnd[1]+'">'+Math.round(s.v)+'</span></td></tr>';
+  }).join('');
+}
+document.getElementById('pm25').addEventListener('input',render);
+document.getElementById('pm10').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
