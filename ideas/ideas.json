@@ -1,5 +1,72 @@
 [
  {
+  "slug": "digipin-kyc-field-broker-address-code",
+  "title": "DIGIPIN is now a KYC field — the address code your broker may ask for",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 5,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "digipincode-india — the only property in the portfolio that turns a coordinate into a DIGIPIN and back, which is exactly the tool someone needs when a form asks them for the code.",
+  "how_it_works": "SEBI's 25 November 2026 circular simplifying KYC and rationalising the KRA risk framework lists the Central KYC Identifier and 'Digital Postal Index Number (DIGIPIN), if available' among the fields an intermediary uploads to the KRA system. That is a soft trigger: no intermediary is obliged to ask, and there is no deadline. The asset is a two-way converter plus a plain answer to 'my broker is asking for a DIGIPIN, what do I give them'.",
+  "build": "One page on digipincode-india: a converter (coordinates to DIGIPIN, DIGIPIN to a map pin), a three-step 'what to give your broker' block, and a dated note of the SEBI clause with the 'if available' wording quoted exactly. Wire the existing D1 tables; no new dataset.",
+  "build_hours": 6,
+  "money": "Converter page → DIGIPIN-change alert signup → broker account-opening affiliate if one exists. Weak: the visitor's question is answered in one screen and the affiliate does not exist yet.",
+  "pros": [
+   "The dataset already exists on the site — this is a wiring job, not a data job",
+   "SEBI is a citable, stable source with a clause number, not a press report",
+   "A converter is a linkable utility for logistics, fintech and property writers"
+  ],
+  "cons": [
+   "Angle fit 3/5: the site is about addresses, not securities KYC, so the bridge is the code itself and nothing more",
+   "No verified search demand for 'digipin for kyc' — the query may not exist yet",
+   "SEBI's 'if available' means the whole premise can stay hypothetical for a year"
+  ],
+  "fix": "Wait for a form, not for a circular. The moment any large broker (Zerodha, Groww, HDFC Securities) shows a DIGIPIN field in its account-opening flow, this becomes a SHIP NOW page with a real query behind it. Until then the converter is worth building only as a free tool on the existing digipincode-india site, not as a KYC page.",
+  "reuse_as": "A two-way DIGIPIN converter — the same utility already parked under 'DigiPIN vs PIN Code', and the shape that survives even if the KYC angle dies.",
+  "revisit_after": "2027-02-01",
+  "keywords": "digipin for kyc | digipin kaise nikale | digipin generator | digipin kyc broker | digipin vs pincode. Demand evidence: none verified for the KYC-specific phrases — check Search Console and Keyword Planner before quoting a volume. The generic DIGIPIN phrases carry a small real signal on digipincode-india per the 24 Nov 2026 Search Console pull.",
+  "data_needed": "SEBI circular of 25 Nov 2026 (clause number and exact 'if available' wording); the current KRA upload field list; whether Zerodha, Groww or HDFC Securities have added a DIGIPIN field to their account-opening form; the DIGIPIN technical document (Mar 2025, revised May 2026) for the conversion arithmetic.",
+  "risk": "Medium-low. SEBI's wording is 'if available' — never imply the code is mandatory or that a form will be rejected without it. Attribute the qualifier to SEBI every time. DIGIPIN is privacy-adjacent: quote India Post and IIT Hyderabad's own statements, do not editorialise about surveillance.",
+  "source_trend": "https://taxguru.in/sebi/sebi-simplifies-kyc-process-rationalises-risk-management-framework-kras.html",
+  "notion_url": "https://app.notion.com/42ad732a925f81dd9141d512b7842ce8"
+ },
+ {
+  "slug": "spotify-wrapped-year-in-review-no-buyer",
+  "title": "Spotify Wrapped 2026 — the biggest year-in-review moment, and no site here can claim it",
+  "verdict": "WEAK",
+  "notion_score": 18,
+  "revival": 0,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 5,
+  "site": "No site. The portfolio is near-me maps, live data utilities, government paperwork, exams, one festival generator and a shop-visibility tool. None of them has music, culture or year-in-review standing, and a Wrapped explainer on a near-me domain would be a general-news post with no reason to exist on that domain.",
+  "how_it_works": "Spotify released 2026 Wrapped on 2 December 2026. Bairan by Banjaare is India's most-streamed song — the first Haryanvi song to top the list — and Arijit Singh is the top artist for the eighth year. It is the single biggest culture-traffic moment of the Indian December. It also converts to nothing in this portfolio: no buyer, no standing, and every entertainment outlet published within the hour.",
+  "build": "A Wrapped explainer page with the India top-song list and a 'how to find yours' block. That is the whole build, and it is a commodity — six national outlets had it live before noon on 2 December.",
+  "build_hours": 3,
+  "money": "None. There is no money page on any portfolio site that a Wrapped reader would convert on.",
+  "pros": [
+   "Genuinely enormous, dated, verifiable traffic",
+   "A first for Indian music (first Haryanvi song at number one) — a real story, not a listicle"
+  ],
+  "cons": [
+   "Angle fit 1/5: nothing in the portfolio can claim it",
+   "Zero purchase intent — nobody reading a Wrapped page is buying a plumber or an EV charger",
+   "The window is five days and the incumbents already own the query"
+  ],
+  "fix": "There is no fix on an existing domain. The only honest version is a business-audience year in review — 'your shop's year in searches' — which is a skmtools product idea, not a Spotify idea. Do not re-propose the Wrapped page.",
+  "reuse_as": "Nothing as a page or a tool. The value in Wrapped is the listening data, which only Spotify holds; there is no public dataset to build a utility on.",
+  "revisit_after": "never — no site in the portfolio has music or culture standing, there is no buyer, and the page would be a commodity on a domain with no reason to host it. Reconsider only if a culture property is acquired.",
+  "keywords": "spotify wrapped 2026 | spotify wrapped india top song | how to see spotify wrapped | bairan banjaare. Demand evidence: high volume by inspection of Google's trending board (Trends MCP, 2 Dec 2026, 'spotify wrapped 2026' at #13) — but volume without a buyer is the whole problem, not a reason to build.",
+  "data_needed": "Spotify newsroom release of 2 Dec 2026; the India top-song and top-artist lists. Nothing else would be used.",
+  "risk": "Low on brand safety, high on wasted hours. Report artist and song names only — never print lyric lines.",
+  "source_trend": "https://newsroom.spotify.com/2026-12-02/2026-wrapped-user-experience/",
+  "notion_url": "https://app.notion.com/42ad732a925f81d99ce1ed29f21299c7"
+ },
+ {
   "slug": "nineteen-fake-meta-ads-apps-ad-account-hygiene-check",
   "title": "Nineteen fake Meta Ads Manager apps passed App Review — the ad-account hygiene check",
   "verdict": "WEAK",
