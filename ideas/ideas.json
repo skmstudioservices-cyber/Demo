@@ -8574,5 +8574,75 @@
   "risk": "Low, but volatile data. Any table must carry a 'checked on' date.",
   "source_trend": "https://www.jntufastupdates.com/",
   "notion_url": "https://app.notion.com/p/42ad732a925f8139bc6cc1cc16d830a5"
+ },
+ {
+  "slug": "toll-local-pass-1500-rajmargyatra",
+  "title": "The ₹1,500 toll local pass — which plaza near you qualifies, and which is excluded",
+  "verdict": "SHIP NOW",
+  "notion_score": 39,
+  "revival": 8,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "tollplazanearme. The site already holds the plaza pages, and the pass is issued against one named plaza, so every plaza page is a landing page for it.",
+  "how_it_works": "A ₹1,500-a-year local toll pass for non-commercial vehicles with a valid FASTag, announced 27 October 2026 and opened in the Rajmargyatra app on 1 December 2026. ₹3,000 inside municipal limits. Valid at one plaza within 20 km, and excluded on closed-user-fee plazas and wherever a service road exists. The page is the filter: which plaza near me is not excluded.",
+  "build": "Take the existing plaza list, drop closed-user-fee plazas and any plaza with a service road, compute distance from stored coordinates, render an eligibility card per plaza. 6 hours.",
+  "build_hours": 6,
+  "money": "tollplazanearme plaza pages → /plazas-near-me hub. Local-servicing ads plus a plaza/NHAI sponsorship enquiry. No paid product yet.",
+  "pros": [
+   "The rule is numeric and checkable: 20 km, ₹1,500, one plaza — a calculator writes itself",
+   "13 crore FASTags issued (PIB, 27 Oct 2026), so the audience is already tagged",
+   "Every plaza page is a separate landing page for the same intent"
+  ],
+  "cons": [
+   "Twenty days of life before the story is old",
+   "NHAI decides eligibility plaza by plaza, so the page can only say 'check at the plaza'",
+   "No first-party demand evidence: no keyword tool connected, no Search Console rows pulled"
+  ],
+  "fix": "Do not write a news post. Ship the eligibility filter as a small tool on the plaza pages, with the pass rules underneath as a table. The tool survives the news cycle; the post does not.",
+  "reuse_as": "A 'which toll pass applies to me' checker — rules in a table, a filter over the site's own records, one computed answer",
+  "revisit_after": "2026-12-10",
+  "keywords": "toll local pass; fastag local pass apply; rajmargyatra app local pass; annual toll pass 1500; toll plaza within 20 km of my house; concession pass toll 3000",
+  "data_needed": "Eligibility rules and app launch (PIB, 27 Oct 2026): ₹1,500/yr outside municipal limits, ₹3,000/yr inside; non-commercial vehicle; within 20 km; valid FASTag; one plaza only; excluded on closed-user-fee plazas and where a service road exists. App availability 1 Dec 2026, plazas 1 Nov 2026. Plaza list from the existing tollplazanearme build.",
+  "risk": "Low. Quote PIB and date it. Never state that a named plaza offers the pass — the exclusions are decided plaza by plaza. Say 'check at the plaza or in the app'. No financial advice.",
+  "source_trend": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2329077&lang=1&reg=1",
+  "notion_url": "https://app.notion.com/p/429d732a925f81f5a4ede06f60373e4c",
+  "parked_reason": "Tie-break, not merit. Ranked second of the three 39-scored Draft cards on window (20 days against the NTA ledger's 45) in the 2 Dec 2026 build run."
+ },
+ {
+  "slug": "december-2026-bank-holiday-board",
+  "title": "December 2026 bank holiday board — 13 dates, 17 closed days, and the difference matters",
+  "verdict": "BUILD NEXT",
+  "notion_score": 39,
+  "revival": 8,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 29,
+  "site": "banksnearme. State and city pages, feeding branch detail pages.",
+  "how_it_works": "RBI's December 2026 holiday list, state by state, as one board: 13 declared holiday dates plus Sundays and the second and fourth Saturdays, giving 17 days on which a branch is shut somewhere. Christmas Day is the only pan-India festival holiday. The asset is the state filter and the distinction between the two counts.",
+  "build": "A state-select board: pick your state, get the closed dates for December with the reason against each, then the national row. Static HTML, one data file, refreshed annually. 5 hours.",
+  "build_hours": 5,
+  "money": "banksnearme state and city pages → branch detail → sponsored listing.",
+  "pros": [
+   "A recurring annual page — the strongest signal in the log, re-shippable every December",
+   "Two numbers that are easy to confuse and therefore worth explaining (13 dates vs 17 closed days)",
+   "Every state is its own landing page for a 'bank holiday in <state>' query"
+  ],
+  "cons": [
+   "December only; by 1 January the page is history",
+   "Mint and every other outlet publish a version on each holiday",
+   "No first-party demand evidence: no keyword tool, no Search Console rows"
+  ],
+  "fix": "Ship the state-filter board rather than the list article, and state plainly which count you mean. 'Branch closed' is the right phrase — UPI, net banking and ATMs keep working.",
+  "reuse_as": "A recurring holiday board regenerated each year from the RBI calendar — the 2027 board is a data swap, not a rebuild",
+  "revisit_after": "2027-11-15",
+  "keywords": "bank holidays in december 2026; bank holiday tomorrow; is bank open on 3 december; bank holiday list december 2026 state wise; rbi bank holiday calendar 2026",
+  "data_needed": "RBI December 2026 calendar, 13 holiday dates: 1 (Itanagar, Kohima), 3 (Panaji), 9, 10, 11 (Gangtok), 12 (Shillong, and second Saturday nationwide), 18 (Shillong), 19 (Panaji), 24 (Aizawl, Kohima, Shillong), 25 (Christmas, all 34 regional lists), 26 (Kohima, Shillong, and fourth Saturday nationwide), 30 (Shillong), 31 (Aizawl). With Sundays 6, 13, 20, 27 and the second and fourth Saturdays, branches are shut on 17 days. Source: RBI holiday calendar, reported 30 Nov–1 Dec 2026.",
+  "risk": "Low. The 13-date count and the 17-day count are different measures and outlets mix them; state which one you mean. Say 'branch closed', not 'banking unavailable'.",
+  "source_trend": "https://www.livemint.com/money/personal-finance/bank-holiday-today-tuesday-1st-december-2026-branches-closed-in-these-two-states-know-reason-why-they-are-not-open-11796097301735.html",
+  "notion_url": "https://app.notion.com/p/429d732a925f81c795f5d5712f478171",
+  "parked_reason": "Tie-break, not merit. Ranked third of the three 39-scored Draft cards on window (29 days against the NTA ledger's 45) in the 2 Dec 2026 build run."
  }
 ]

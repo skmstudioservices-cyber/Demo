@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NTA date conflict checker — do the official dates agree?</title>
+<style>
+:root{
+  --paper:#f4efe3; --sheet:#fbf8f1; --ink:#17140f; --dim:#6e6555; --faint:#8d8474;
+  --rule:#d9cfba; --rule-strong:#b9ac92;
+  --stamp:#8e2314; --stamp-soft:#f0e0d8;
+  --olive:#4f6134; --olive-soft:#e6ead8;
+  --amber:#8a6208; --amber-soft:#f5e9cd;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#151310; --sheet:#1d1a15; --ink:#f2ece0; --dim:#a49a88; --faint:#8a8071;
+    --rule:#332d24; --rule-strong:#4a4235;
+    --stamp:#e2795c; --stamp-soft:#3a231b;
+    --olive:#a8bd7e; --olive-soft:#26301c;
+    --amber:#dfae4e; --amber-soft:#33280f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--serif);
+  background-image:repeating-linear-gradient(90deg,transparent 0 47px,rgba(0,0,0,.022) 47px 48px);}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.022) 47px 48px)}}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 70px}
+a{color:var(--stamp);text-decoration:none;border-bottom:1px solid currentColor}
+a:hover{background:var(--stamp-soft)}
+header{padding:46px 0 24px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--stamp);margin-bottom:14px}
+h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.04;margin:0 0 14px;letter-spacing:-.022em;font-weight:600}
+h1 em{font-style:italic;color:var(--stamp)}
+.sub{color:var(--dim);margin:0;max-width:60ch;font-size:1.02rem}
+.dateline{display:flex;gap:18px;flex-wrap:wrap;font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-top:20px}
+
+/* exam switcher */
+.tabs{display:flex;gap:0;flex-wrap:wrap;margin:26px 0 0;border-bottom:1px solid var(--rule-strong)}
+.tab{appearance:none;border:0;background:transparent;color:var(--dim);cursor:pointer;
+  font:600 11px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+  padding:14px 18px 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink);background:var(--sheet)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--stamp)}
+.tab .dci{display:block;font:600 10px/1 var(--mono);letter-spacing:.06em;color:var(--faint);margin-top:6px}
+.tab[aria-selected="true"] .dci{color:var(--stamp)}
+
+/* result band */
+.verdict{display:grid;grid-template-columns:170px 1fr;gap:0;border:1px solid var(--rule-strong);
+  background:var(--sheet);margin:26px 0 0}
+@media (max-width:640px){.verdict{grid-template-columns:1fr}}
+.score{display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:22px 16px;border-right:1px solid var(--rule);background:var(--stamp-soft)}
+@media (max-width:640px){.score{border-right:0;border-bottom:1px solid var(--rule)}}
+.score .lbl{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.score .num{font:600 3.6rem/1 var(--mono);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--stamp)}
+.score .band{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-top:8px;color:var(--stamp)}
+.score .of{font:400 10.5px/1 var(--mono);color:var(--faint);margin-top:6px;letter-spacing:.08em}
+.read{padding:22px 24px;min-width:0}
+.read h2{font-size:1.22rem;margin:0 0 8px;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+.read p{margin:0 0 10px;font-size:.95rem}
+.read p:last-child{margin-bottom:0}
+.agreed{font:600 10.5px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.agreed.yes{color:var(--olive)}.agreed.no{color:var(--stamp)}
+
+/* breakdown */
+.bars{margin:22px 0 0;border:1px solid var(--rule);background:var(--sheet)}
+.bars .row{display:grid;grid-template-columns:150px 1fr 92px;gap:14px;align-items:center;
+  padding:11px 16px;border-bottom:1px solid var(--rule);font-size:.88rem}
+.bars .row:last-child{border-bottom:0}
+.bars .row.tot{background:var(--stamp-soft);font-weight:600}
+@media (max-width:640px){.bars .row{grid-template-columns:1fr;gap:4px}}
+.bars .nm{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.bars .nm b{display:block;font-weight:600;font-size:11px;letter-spacing:.02em;color:var(--ink);text-transform:none;margin-top:3px}
+.track{height:9px;background:var(--rule);border-radius:0;overflow:hidden}
+.fill{height:100%;background:var(--stamp);width:0;transition:width .45s cubic-bezier(.2,.7,.3,1)}
+.bars .row:nth-child(2) .fill{background:var(--amber)}
+.bars .row:nth-child(3) .fill{background:var(--olive)}
+.bars .row:nth-child(4) .fill{background:var(--dim)}
+.bars .val{font:600 11px/1.4 var(--mono);font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+.bars .val small{display:block;font-weight:400;color:var(--faint);font-size:10px}
+
+/* ledger table */
+h3.sec{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);
+  margin:38px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--rule-strong)}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:600px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);background:var(--paper);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--paper)}
+td.when{font:600 11px/1.5 var(--mono);color:var(--faint);white-space:nowrap}
+td.dates{font:600 12px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+td.dates .s{display:inline-block;background:var(--stamp-soft);color:var(--stamp);padding:1px 6px;margin:1px 3px 1px 0;border-radius:2px}
+td.dates .s.ok{background:var(--olive-soft);color:var(--olive)}
+.tag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 6px;border:1px solid var(--rule-strong);color:var(--dim);border-radius:2px}
+.tag.own{border-color:var(--stamp);color:var(--stamp)}
+tr.user td{background:var(--olive-soft)}
+
+/* date strip */
+.strip{margin-top:14px;border:1px solid var(--rule);background:var(--sheet);padding:16px;overflow-x:auto}
+.striprow{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin-bottom:7px}
+.striprow:last-child{margin-bottom:0}
+.striprow .nm{font:600 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.striprow{grid-template-columns:1fr;gap:5px}}
+.days{display:flex;gap:4px;flex-wrap:nowrap}
+.day{flex:1 1 0;min-width:26px;height:26px;border:1px solid var(--rule);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font:600 10px/1 var(--mono);color:var(--faint);font-variant-numeric:tabular-nums}
+.day.on{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.striprow.agg .day.on{background:var(--olive);border-color:var(--olive)}
+.striprow.agg .nm{color:var(--olive)}
+@media (prefers-color-scheme:dark){.day.on{color:#151310}}
+
+/* add source */
+.addform{display:grid;grid-template-columns:1fr 150px 110px;gap:10px;margin-top:14px}
+@media (max-width:700px){.addform{grid-template-columns:1fr}}
+.addform input{font:inherit;font-size:.9rem;padding:10px 12px;border:1px solid var(--rule-strong);
+  border-radius:2px;background:var(--sheet);color:var(--ink);min-width:0}
+.addform input[type=date]{font-family:var(--mono);font-size:.82rem}
+.addform button{appearance:none;border:1px solid var(--stamp);background:var(--stamp);color:#fff;
+  font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:11px;cursor:pointer;border-radius:2px}
+.addform button:hover{background:transparent;color:var(--stamp)}
+.formhint{font-size:.82rem;color:var(--faint);margin-top:8px}
+.formhint code{font-family:var(--mono);font-size:.9em;background:var(--stamp-soft);padding:1px 4px;border-radius:2px}
+.err{color:var(--stamp);font-weight:600}
+
+/* formula + notes */
+.formula{font:12px/1.85 var(--mono);background:var(--sheet);border:1px solid var(--rule);
+  border-left:3px solid var(--stamp);padding:16px 18px;overflow-x:auto;white-space:pre;margin:12px 0 0}
+.note{font-size:.9rem;color:var(--dim)}
+.note strong{color:var(--ink)}
+ul.src{list-style:none;padding:0;margin:10px 0 0;font-size:.85rem}
+ul.src li{padding:8px 0;border-bottom:1px dotted var(--rule);display:grid;grid-template-columns:74px 1fr;gap:12px}
+ul.src li span.k{font:600 10px/1.7 var(--mono);color:var(--faint);letter-spacing:.06em}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding-top:16px;color:var(--faint);font-size:.8rem;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style></head><body><div class="wrap">
+
+<header>
+  <div class="kicker">NTA date ledger &middot; three exams, one problem</div>
+  <h1>NTA publishes the same exam date <em>twice</em>, and the two do not match</h1>
+  <p class="sub">A bulletin says 20 January. The exam page on the same domain says 22 January. This page lists every dated NTA source for three live exams, works out which dates every source agrees on, and scores how bad the disagreement is.</p>
+  <div class="dateline"><span>Built 2 Dec 2026</span><span>Sources fetched 2 Dec 2026</span><span>No prediction, no verdict</span></div>
+</header>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<section class="verdict">
+  <div class="score">
+    <div class="lbl">Conflict index</div>
+    <div class="num" id="dci">—</div>
+    <div class="band" id="band">—</div>
+    <div class="of">out of 100</div>
+  </div>
+  <div class="read">
+    <h2 id="vhead">—</h2>
+    <p id="vbody">—</p>
+    <p class="agreed" id="vagreed">—</p>
+  </div>
+</section>
+
+<div class="bars" id="bars"></div>
+
+<h3 class="sec">The ledger &mdash; every dated source, newest first</h3>
+<div class="tblwrap">
+  <table>
+    <thead><tr><th style="width:92px">Dated</th><th>Source</th><th style="width:200px">Dates it publishes</th><th style="width:74px">Owner</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<h3 class="sec">Which days each source claims</h3>
+<div class="strip" id="strip"></div>
+
+<h3 class="sec">Test it &mdash; add a fourth source</h3>
+<form class="addform" id="addform" autocomplete="off">
+  <input id="fdates" placeholder="2026-12-20, 2026-12-21" aria-label="Dates, comma separated, YYYY-MM-DD">
+  <input id="fdate" type="date" value="2026-12-02" aria-label="Date this source was published">
+  <button type="submit">Add source</button>
+</form>
+<p class="formhint" id="formhint">Type dates as <code>YYYY-MM-DD</code>, separated by commas. The index, the agreed-date count and the gap all recompute. <a href="#" id="reset">Reset to the three official sources</a>.</p>
+
+<h3 class="sec">The formula</h3>
+<pre class="formula" id="formula"></pre>
+
+<h3 class="sec">What the score means</h3>
+<p class="note"><strong>0&ndash;24 &mdash; settled.</strong> One date set, or the disagreements are trivial. Book around it.<br>
+<strong>25&ndash;49 &mdash; drifting.</strong> Sources differ on the edges of the window. Plan for the agreed dates only.<br>
+<strong>50&ndash;74 &mdash; split.</strong> Two official sources describe two different weeks. Do not book anything that is not refundable.<br>
+<strong>75&ndash;100 &mdash; no common ground.</strong> There is no date every source agrees on. Nothing on this page tells you the exam date; only the newest notice does.</p>
+
+<h3 class="sec">Method and limits</h3>
+<p class="note">Every date on this page is quoted from a named NTA document with the date that document carries. NTA has not reconciled them, and this page does not say which one is correct &mdash; a later notice always overrides an earlier one, and the newest source is flagged in the table. The index is a reading aid, not a probability: it measures how far apart the published dates are, not the chance of any date being the real one. Ranges are expanded to every calendar day they cover, including weekends, because NTA has scheduled weekend papers.</p>
+
+<h3 class="sec">Sources</h3>
+<ul class="src" id="srclist"></ul>
+
+<footer><span>NTA date conflict checker &middot; staging build</span><span>Formula and weights are printed above, in full.</span></footer>
+</div>
+
+<script>
+const DATA = {"today":"2026-12-02","weights":{"spread":40,"gap":25,"official":20,"proximity":15},"exams":[{"id":"csir","name":"CSIR-UGC NET, December 2026","short":"CSIR-UGC NET","sources":[{"org":"NTA","kind":"bulletin","label":"Information Bulletin, 7 Oct 2026","url":"https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/10/202610071407707951.pdf","date":"2026-10-07","dates":["2026-12-19","2026-12-22","2026-12-27"],"owner":"NTA"},{"org":"NTA","kind":"calendar","label":"Examination Calendar PDF, 26 Oct 2026","url":"https://nta.ac.in/Download/Notice/Notice_20261026114247.pdf","date":"2026-10-26","dates":["2026-12-19","2026-12-22","2026-12-27"],"owner":"NTA"},{"org":"NTA","kind":"page","label":"nta.gov.in/notices calendar, last reviewed 16 Sep 2026","url":"https://www.nta.gov.in/notices/","date":"2026-09-16","dates":["2026-12-20","2026-12-21"],"owner":"NTA"}]},{"id":"ugcnet","name":"UGC-NET, December 2026","short":"UGC-NET","sources":[{"org":"NTA","kind":"notice","label":"Public Notice opening registration, 8 Oct 2026","url":"https://www.nta.ac.in/Download/Notice/Notice_20261008212430.pdf","date":"2026-10-08","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19"],"owner":"NTA"},{"org":"NTA","kind":"notice","label":"Corrigendum to the Information Bulletin, 17 Oct 2026","url":"https://indianexpress.com/article/education/ugc-net-december-2026-nta-revises-evaluation-rules-exam-dates-and-admit-card-schedule-10925647/","date":"2026-10-17","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21"],"owner":"NTA"},{"org":"NTA","kind":"calendar","label":"Examination Calendar PDF, 26 Oct 2026","url":"https://nta.ac.in/Download/Notice/Notice_20261026114247.pdf","date":"2026-10-26","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21"],"owner":"NTA"},{"org":"NTA","kind":"page","label":"nta.gov.in/notices calendar, last reviewed 16 Sep 2026","url":"https://www.nta.gov.in/notices/","date":"2026-09-16","dates":["2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19"],"owner":"NTA"}]},{"id":"jee","name":"JEE (Main) 2027, Session 1","short":"JEE Main S1","sources":[{"org":"NTA","kind":"page","label":"nta.gov.in/exams/jee, last reviewed 16 Sep 2026","url":"https://www.nta.gov.in/exams/jee/","date":"2026-09-16","dates":["2027-01-22","2027-01-23","2027-01-24","2027-01-25","2027-01-26","2027-01-27","2027-01-28","2027-01-29","2027-01-30"],"owner":"NTA"},{"org":"NTA","kind":"calendar","label":"nta.gov.in/notices calendar, last reviewed 16 Sep 2026","url":"https://www.nta.gov.in/notices/","date":"2026-09-16","dates":["2027-01-22","2027-01-23","2027-01-24","2027-01-25","2027-01-26","2027-01-27","2027-01-28","2027-01-29","2027-01-30"],"owner":"NTA"},{"org":"NTA","kind":"bulletin","label":"Information Bulletin, 24 Oct 2026","url":"https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf","date":"2026-10-24","dates":["2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24","2027-01-28"],"owner":"NTA"},{"org":"NTA","kind":"notice","label":"JEE (Main) 2027 FAQ, 13 Nov 2026","url":"https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/11/202611131752745450.pdf","date":"2026-11-13","dates":["2027-01-20","2027-01-21","2027-01-22","2027-01-23","2027-01-24","2027-01-28"],"owner":"NTA"}]}]};
+
+const WEIGHTS = DATA.weights;              // spread 40, gap 25, official 20, proximity 15
+const TODAY   = DATA.today;                // "2026-12-02"
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+let active = DATA.exams[0].id;
+let extra  = [];                            // user-added sources
+
+const dayNum = iso => { const [y,m,d] = iso.split("-").map(Number); return Date.UTC(y, m-1, d)/86400000; };
+const addDays = (iso, n) => { const t = new Date((dayNum(iso)+n)*86400000); return t.toISOString().slice(0,10); };
+const fmt  = iso => { const [y,m,d] = iso.split("-").map(Number); return d + " " + MON[m-1]; };
+const fmtFull = iso => { const [y,m,d] = iso.split("-").map(Number); const w = new Date(Date.UTC(y,m-1,d)).getUTCDay(); return DOW[w] + " " + d + " " + MON[m-1] + " " + y; };
+const sorted = a => a.slice().sort();
+
+function sourcesFor(exam){
+  return exam.sources.concat(extra.filter(s => s.examId === exam.id));
+}
+
+function compute(exam, srcs){
+  const sets  = srcs.map(s => new Set(s.dates));
+  const U     = sorted([...new Set(srcs.flatMap(s => s.dates))]);
+  const I     = U.filter(dt => sets.every(st => st.has(dt)));
+  const n     = srcs.length;
+  const spread = U.length ? (U.length - I.length) / U.length : 0;
+  const gapDays = U.length ? dayNum(U[U.length-1]) - dayNum(U[0]) : 0;
+  const gap    = Math.min(gapDays, 14) / 14;
+
+  const nta    = srcs.filter(s => s.owner === "NTA");
+  const newest = nta.slice().sort((a,b) => a.date < b.date ? 1 : -1)[0];
+  const ref    = newest ? new Set(newest.dates) : new Set();
+  const disagree = nta.filter(s => !sameSet(new Set(s.dates), ref)).length;
+  const official = nta.length > 1 ? Math.min(disagree / (nta.length - 1), 1) : 0;
+
+  const daysTo = U.length ? dayNum(U[0]) - dayNum(TODAY) : 0;
+  const proximity = 1 - Math.min(Math.max(daysTo, 0), 60) / 60;
+
+  const parts = {
+    spread:    WEIGHTS.spread    * spread,
+    gap:       WEIGHTS.gap       * gap,
+    official:  WEIGHTS.official  * official,
+    proximity: WEIGHTS.proximity * proximity
+  };
+  const dci = parts.spread + parts.gap + parts.official + parts.proximity;
+
+  return { U, I, n, spread, gapDays, gap, disagree, ntaCount: nta.length, official,
+           daysTo, proximity, parts, dci };
+}
+
+function sameSet(a,b){
+  if(a.size !== b.size) return false;
+  for(const v of a) if(!b.has(v)) return false;
+  return true;
+}
+
+function bandOf(v){
+  if(v < 25) return { label: "Settled",   cls: "olive" };
+  if(v < 50) return { label: "Drifting",  cls: "amber" };
+  if(v < 75) return { label: "Split",     cls: "stamp" };
+  return       { label: "No common ground", cls: "stamp" };
+}
+
+function render(){
+  // tabs
+  document.getElementById("tabs").innerHTML = DATA.exams.map(ex => {
+    const srcs = sourcesFor(ex);
+    const c = compute(ex, srcs);
+    return `<button class="tab" role="tab" aria-selected="${ex.id===active}" data-id="${ex.id}">
+      ${ex.short}<span class="dci">DCI ${c.dci.toFixed(0)}</span></button>`;
+  }).join("");
+
+  const exam = DATA.exams.find(e => e.id === active);
+  const srcs = sourcesFor(exam);
+  const c = compute(exam, srcs);
+  const band = bandOf(c.dci);
+
+  // score
+  document.getElementById("dci").textContent = c.dci.toFixed(0);
+  document.getElementById("band").textContent = band.label;
+
+  // verdict copy
+  const head = document.getElementById("vhead");
+  const body = document.getElementById("vbody");
+  const vag  = document.getElementById("vagreed");
+  if(c.I.length === 0){
+    head.textContent = "No date is agreed by every source.";
+    body.textContent = "The " + c.n + " sources name " + c.U.length + " different days between " + fmt(c.U[0]) + " and " + fmt(c.U[c.U.length-1]) + ", and not one of those days appears in all of them. Until a newer notice lands, no date on this page is safe to book against.";
+  } else {
+    head.textContent = c.I.length + " of the " + c.U.length + " published days are agreed by every source.";
+    body.textContent = "The sources disagree on " + (c.U.length - c.I.length) + " day" + ((c.U.length-c.I.length)===1?"":"s") + ", and the spread runs " + c.gapDays + " days from " + fmt(c.U[0]) + " to " + fmt(c.U[c.U.length-1]) + ". The agreed days are the only ones you can plan around without checking again.";
+  }
+  vag.className = "agreed " + (c.I.length ? "yes" : "no");
+  vag.textContent = c.I.length
+    ? "Agreed: " + c.I.map(fmt).join(" · ")
+    : "Agreed: none";
+
+  // breakdown bars
+  const pct = v => Math.max(0, Math.min(100, v));
+  const rows = [
+    ["Spread", "share of days not agreed", c.parts.spread, WEIGHTS.spread,
+      (c.U.length - c.I.length) + "/" + c.U.length + " days", c.spread],
+    ["Gap", "first to last day, capped at 14", c.parts.gap, WEIGHTS.gap,
+      c.gapDays + " days", c.gap],
+    ["Official conflict", "NTA sources off the newest set", c.parts.official, WEIGHTS.official,
+      c.disagree + " of " + Math.max(1,c.ntaCount-1), c.official],
+    ["Proximity", "closer exam, higher cost of error", c.parts.proximity, WEIGHTS.proximity,
+      c.daysTo + " days out", c.proximity]
+  ];
+  document.getElementById("bars").innerHTML = rows.map(r => `
+    <div class="row">
+      <div class="nm">${r[0]}<b>${r[1]}</b></div>
+      <div class="track"><div class="fill" style="width:${pct(r[2]/r[3]*100)}%"></div></div>
+      <div class="val">${r[2].toFixed(1)}<small>w ${r[3]} · ${r[4]}</small></div>
+    </div>`).join("") + `
+    <div class="row tot">
+      <div class="nm">Total</div>
+      <div class="track"><div class="fill" style="width:${pct(c.dci)}%"></div></div>
+      <div class="val">${c.dci.toFixed(1)}<small>of 100</small></div>
+    </div>`;
+
+  // ledger rows, newest first
+  const ordered = srcs.slice().sort((a,b) => a.date < b.date ? 1 : -1);
+  document.getElementById("rows").innerHTML = ordered.map(s => {
+    const isUser = s.examId !== undefined;
+    const isNewest = !isUser && s === ordered.filter(x => x.owner === "NTA" && x.examId === undefined)[0];
+    return `<tr class="${isUser ? "user" : ""}">
+      <td class="when">${fmt(s.date)}<br>${s.date.slice(0,4)}</td>
+      <td>${isUser ? "Added by you" : s.label}</td>
+      <td class="dates">${sorted(s.dates).map(dt => `<span class="s ${c.I.includes(dt)?"ok":""}">${fmt(dt)}</span>`).join("")}</td>
+      <td><span class="tag ${isNewest?"own":""}">${s.owner}</span></td>
+    </tr>`;
+  }).join("");
+
+  // date strip
+  const strip = document.getElementById("strip");
+  const first = c.U[0], last = c.U[c.U.length-1];
+  const span = dayNum(last) - dayNum(first) + 1;
+  const header = `<div class="striprow"><div class="nm">${MON[Number(first.slice(5,7))-1]} ${first.slice(0,4)}</div>
+    <div class="days">${Array.from({length: span}, (_, i) => {
+      const dt = addDays(first, i);
+      return `<div class="day" style="border:0;color:var(--faint)">${Number(dt.slice(8,10))}</div>`;
+    }).join("")}</div></div>`;
+  const stripBody = ordered.map(s => {
+    const set = new Set(s.dates);
+    return `<div class="striprow"><div class="nm" title="${s.label}">${s.owner} · ${fmt(s.date)}</div>
+      <div class="days">${Array.from({length: span}, (_, i) => {
+        const dt = addDays(first, i);
+        return `<div class="day ${set.has(dt) ? "on" : ""}">${Number(dt.slice(8,10))}</div>`;
+      }).join("")}</div></div>`;
+  }).join("");
+  const agg = `<div class="striprow agg"><div class="nm">Agreed by all ${c.n}</div>
+    <div class="days">${Array.from({length: span}, (_, i) => {
+      const dt = addDays(first, i);
+      return `<div class="day ${c.I.includes(dt) ? "on" : ""}">${Number(dt.slice(8,10))}</div>`;
+    }).join("")}</div></div>`;
+  strip.innerHTML = header + stripBody + agg;
+
+  // formula, with the live numbers in the worked example
+  const f = (x,n) => x.toFixed(n);
+  document.getElementById("formula").textContent =
+`DCI = ${WEIGHTS.spread}·S + ${WEIGHTS.gap}·G + ${WEIGHTS.official}·O + ${WEIGHTS.proximity}·P
+
+S = spread   = (|union| − |intersection|) / |union|
+G = gap      = min(last − first, 14) / 14
+O = official = sources whose set ≠ the newest NTA set ÷ (NTA sources − 1)
+P = proximity = 1 − min(days to first date, 60) / 60
+
+Worked, ${exam.short}, on ${TODAY}
+  S = (${c.U.length} − ${c.I.length}) / ${c.U.length} = ${f(c.spread,4)}  × ${WEIGHTS.spread} = ${f(c.parts.spread,2)}
+  G = min(${c.gapDays}, 14) / 14 = ${f(c.gap,4)}       × ${WEIGHTS.gap} = ${f(c.parts.gap,2)}
+  O = ${c.disagree} / ${Math.max(1,c.ntaCount-1)} = ${f(c.official,4)}       × ${WEIGHTS.official} = ${f(c.parts.official,2)}
+  P = 1 − min(${c.daysTo}, 60)/60 = ${f(c.proximity,4)}  × ${WEIGHTS.proximity} = ${f(c.parts.proximity,2)}
+
+  DCI = ${f(c.parts.spread,2)} + ${f(c.parts.gap,2)} + ${f(c.parts.official,2)} + ${f(c.parts.proximity,2)} = ${f(c.dci,2)} → ${c.dci.toFixed(0)}`;
+
+  // sources list
+  document.getElementById("srclist").innerHTML = srcs.map(s => {
+    if(s.examId !== undefined)
+      return `<li><span class="k">yours</span><span>${s.dates.length} date${s.dates.length===1?"":"s"}, dated ${fmt(s.date)}</span></li>`;
+    return `<li><span class="k">${s.date}</span><span>${s.label} &mdash; <a href="${s.url}" rel="nofollow noopener">source</a></span></li>`;
+  }).join("");
+}
+
+// interactions
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if(!b) return;
+  active = b.dataset.id;
+  render();
+});
+
+document.getElementById("addform").addEventListener("submit", e => {
+  e.preventDefault();
+  const raw  = document.getElementById("fdates").value;
+  const when = document.getElementById("fdate").value || TODAY;
+  const parts = raw.split(/[,\s]+/).filter(Boolean);
+  const good = [], bad = [];
+  parts.forEach(p => {
+    if(/^\d{4}-\d{2}-\d{2}$/.test(p) && !isNaN(dayNum(p))) good.push(p); else bad.push(p);
+  });
+  const hint = document.getElementById("formhint");
+  if(bad.length || !good.length){
+    hint.innerHTML = `<span class="err">Could not read: ${bad.join(", ") || "(nothing)"}</span> — use <code>YYYY-MM-DD</code>, separated by commas.`;
+    return;
+  }
+  extra.push({ examId: active, owner: "You", label: "Added by you", url: "#", date: when, dates: [...new Set(good)] });
+  document.getElementById("fdates").value = "";
+  hint.innerHTML = `Added ${good.length} date${good.length===1?"":"s"} as a new source. <a href="#" id="reset">Reset to the three official sources</a>.`;
+  render();
+});
+
+document.addEventListener("click", e => {
+  if(e.target.id === "reset"){
+    e.preventDefault();
+    extra = [];
+    document.getElementById("formhint").innerHTML =
+      `Type dates as <code>YYYY-MM-DD</code>, separated by commas. The index, the agreed-date count and the gap all recompute. <a href="#" id="reset">Reset to the three official sources</a>.`;
+    render();
+  }
+});
+
+render();
+</script>
+</body></html>

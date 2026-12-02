@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>NTA date conflict checker &mdash; do the official exam dates agree?</h2><span class="pill">staging</span></div>
+      <p class="concept">The NTA date ledger &mdash; one table for the three dates NTA publishes for the same exam (examcentrenearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/nta-exam-date-conflict-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>DCI = 40&middot;S + 25&middot;G + 20&middot;O + 15&middot;P, where S = (union &minus; intersection) &divide; union of published days, G = min(last &minus; first, 14) &divide; 14, O = NTA sources differing from the newest NTA set &divide; (NTA sources &minus; 1), P = 1 &minus; min(days to first date, 60) &divide; 60</dd></div>
+        <div><dt>Sample</dt><dd>CSIR-UGC NET Dec 2026 on 2 Dec 2026 &rarr; S 1.0000 (40.00) + G 0.5714 (14.29) + O 0.5000 (10.00) + P 0.7167 (10.75) = <b>75.04 &rarr; 75</b> &mdash; no date agreed by every source</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/nta-date-conflict-checker/">Open build</a>
+        <a href="/builds/tools/nta-date-conflict-checker/spec.md">Spec</a>
+        <a href="/builds/tools/nta-date-conflict-checker/draft.md">Draft</a>
+        <a href="/builds/tools/nta-date-conflict-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AP Police 2027 application clock &mdash; days left and hours per advertised post</h2><span class="pill">staging</span></div>
       <p class="concept">AP Police 2027 &mdash; 1,534 posts and the 19-day application clock (examstatus)</p>
       <dl>

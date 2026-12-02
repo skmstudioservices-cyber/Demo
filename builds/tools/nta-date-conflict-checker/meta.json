@@ -1,0 +1,28 @@
+{
+  "slug": "nta-date-conflict-checker",
+  "build_type": "tools",
+  "title": "NTA date conflict checker — do the official exam dates agree?",
+  "concept": "The NTA date ledger — one table for the three dates NTA publishes for the same exam",
+  "status": "staging",
+  "target_site": "examcentrenearme",
+  "target_url_path": "/nta-exam-date-conflict-checker/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-02",
+  "publish_by": "2026-12-09",
+  "hard_stop": "2026-12-20",
+  "source_trend": "https://nta.ac.in/Download/Notice/Notice_20261026114247.pdf",
+  "source_date": "2026-10-26",
+  "formula": "DCI = 40*S + 25*G + 20*O + 15*P, where S = (union-intersection)/union of published days, G = min(last-first,14)/14, O = NTA sources differing from the newest NTA set / (NTA sources - 1), P = 1 - min(days to first date, 60)/60",
+  "sample_run": "CSIR-UGC NET Dec 2026 on 2026-12-02: 3 sources, union 5 days, intersection 0 -> S=1.0000 (40.00); gap 19->27 Dec = 8 days -> G=0.5714 (14.29); 1 of 2 NTA sources differs from the newest -> O=0.5000 (10.00); 17 days out -> P=0.7167 (10.75). DCI = 40.00+14.29+10.00+10.75 = 75.04 -> 75 (No common ground).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as a server-rendered page on examcentrenearme at /nta-exam-date-conflict-checker/: keep the three-exam switcher and the DCI formula, move the source table into the site's data layer so a new NTA notice is a row insert rather than a code change, carry the schema graph from spec.md section 9, and link every city centre page back to it. examstatus carries the alert signup on the same page.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
