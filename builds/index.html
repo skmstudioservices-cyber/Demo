@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Fog timetable board &mdash; is your train on the 46-service cut list?</h2><span class="pill">staging</span></div>
+      <p class="concept">The fog timetable &mdash; 20 services cancelled outright and 26 only trimmed, 1 Dec 2026 to 2 Mar 2027 (railwaystationnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-03-02</dd></div>
+        <div><dt>Computes</dt><dd>FEI = 0.55&middot;C + 0.25&middot;W + 0.20&middot;P, clamped 0&ndash;100. C = order cover (100 cancelled that day, 70 inside window but runs, 40 in order outside window, 0 not in order); W = 100&middot;(1 &minus; days_to_travel/14), floored at 0; P = fog overlay (100 dense-fog day, 50 the day either side, 0 otherwise)</dd></div>
+        <div><dt>Sample</dt><dd>14618 Amritsar&ndash;Purnia Court Jansewa, travel 10 Dec 2026, scored 2 Dec 2026: C 100 (inside 1 Dec 2026&ndash;28 Feb 2027, fully cancelled) + W 42.857 (8 days out) + P 0 (Punjab fog is 2&ndash;3 Dec) &rarr; 0.55&middot;100 + 0.25&middot;42.857 + 0.20&middot;0 = 65.714 = <b>66 &mdash; high, act now</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-timetable-board/">Open build</a>
+        <a href="/builds/tools/fog-timetable-board/spec.md">Spec</a>
+        <a href="/builds/tools/fog-timetable-board/draft.md">Draft</a>
+        <a href="/builds/tools/fog-timetable-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>FASTag local pass calculator &mdash; annual pass, monthly pass or pay per trip?</h2><span class="pill">staging</span></div>
       <p class="concept">The ₹1,500 toll local pass lands on the Rajmargyatra app today &mdash; which plaza near you qualifies (tollplazanearme)</p>
       <dl>

@@ -1,0 +1,31 @@
+{
+  "slug": "fog-timetable-board",
+  "title": "Fog timetable board — is your train on the 46-service cut list?",
+  "concept": "The fog timetable — 46 trains cut from 1 December and the ones only trimmed (railwaystationnearme)",
+  "status": "staging",
+  "target_site": "railwaystationnearme",
+  "target_url_path": "/fog-train-cancellation/",
+  "tier": "T2",
+  "score": 44,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-02",
+  "publish_by": "2026-12-04",
+  "hard_stop": "2027-03-02",
+  "source_trend": "https://www.etnownews.com/infrastructure/indian-railways-cancels-20-trains-due-to-fog-from-december-1-2026-to-march-2-2027-check-full-list-article-156584412",
+  "source_date": "2026-11-29",
+  "formula": "FEI = 0.55*C + 0.25*W + 0.20*P, rounded and clamped 0-100; C = order cover (100 cancelled that day, 70 inside window but runs, 40 in order outside window, 0 not in order), W = 100*(1 - days_to_travel/14) floored at 0, P = fog overlay (100 dense-fog day for the origin sub-division, 50 the day either side, 0 otherwise); bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 act now",
+  "sample_run": "Train 14618 Amritsar-Purnia Court Jansewa Express, travel 10 Dec 2026, scored 2 Dec 2026: C=100 (inside 1 Dec 2026-28 Feb 2027, fully cancelled), 8 days to travel so W=100*(1-8/14)=42.857, Punjab dense-fog days are 2-3 Dec so P=0; 0.55*100 + 0.25*42.857 + 0.20*0 = 55 + 10.714 + 0 = 65.714 -> 66 (high, act now)",
+  "self_contained": true,
+  "external_requests": [
+    "https://fonts.googleapis.com (typefaces only; the page and its arithmetic work without it)"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift sections 2-8 into the railwaystationnearme Astro page as an inline island, keep the paper-and-ledger tokens, refresh both tables every morning before 07:00 IST while the order is live, add reciprocal links from the Patna, Muzaffarpur, Barauni, Amritsar, Chandigarh and Howrah station pages, and strip noindex only on the production copy. After 2 March 2027 retire the checker to a static table and re-title the page as a record of how the 2026-27 fog order worked.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/fog-timetable-board/",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
