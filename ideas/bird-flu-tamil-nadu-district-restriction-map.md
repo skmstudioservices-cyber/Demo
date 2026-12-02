@@ -63,3 +63,7 @@ https://news.dtnext.in/dt-next · logged 29 November 2026
 ## Notion
 
 https://app.notion.com/p/427d732a925f81f6a402e035a18f9417
+
+## Refresh — 2 December 2026 (radar run, same card updated, no duplicate)
+
+The trend widened from districts to a **state border**: Tamil Nadu barred poultry and eggs from Kerala after bird flu was confirmed in Alappuzha, with checkposts screening and disinfecting vehicles (IBC Global Times states roundup, 2 Dec 2026). Score moved 23 → 25, window 10 days. The verdict does not move: restaurantsnearme has no price or food-safety standing, and the page must never state that a food is safe. Notion card updated in place.

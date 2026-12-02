@@ -55,3 +55,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Refresh — 2 December 2026 (radar run, same card updated, no duplicate)
+
+Brent traded **$95.04** and WTI **$86.71** at 09:34 IST on 2 December 2026, with WTI up 4.9% to $86.41 after Iran threatened Gulf oil infrastructure and Brent at its highest since 13 November (Investing.com, 2 Dec 2026; Zee Business, 2 Dec 2026). The premium the page was built to price has grown, but the card stays **WEAK** for the same reason: petrolpumpsnearme answers "where is a pump", not "what does a barrel cost". Score moved 26 → 28, window cut to 3 days. Notion card updated in place.

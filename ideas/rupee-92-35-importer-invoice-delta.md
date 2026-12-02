@@ -62,3 +62,7 @@ never — until a markets or import-costing property is registered; the idea has
 ## Source trend
 
 https://timesofindia.indiatimes.com/business/india-business/rupee-gains-nearly-3-in-november-logs-best-monthly-rise-since-2018/articleshow/136292769.cms
+
+## Refresh — 2 December 2026 (radar run, same card updated, no duplicate)
+
+The rupee opened at 92.68 and weakened 38 paise to 92.80, then traded **92.92–93.02** intraday — its first session above 93 since the May 2026 low of 96.96 (TOI live blog, 2 Dec 2026; HinduBusinessLine, 2 Dec 2026 14:08 IST). The delta table now runs 92.40 → 93.02. Still **WEAK**: no importer or markets site to host it. Score moved 24 → 26, window 3 days. Notion card updated in place.
