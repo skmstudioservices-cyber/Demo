@@ -1,0 +1,45 @@
+{
+  "slug": "ev-charger-capacity-index",
+  "title": "EV charger capacity index — how many of India's chargers can actually charge a car",
+  "concept": "How Many Chargers Can Actually Charge a Car - India EV capacity index",
+  "build_type": "tool",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/ev-charging-capacity-index/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-13",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://www.deccanherald.com/india/ev-chargers-h-d-kumaraswamy-urges-to-focus-on-working-stations-not-installations-4225468",
+  "source_date": "2026-11-20",
+  "formula": "cars_per_day = stations x points_per_station x operational_rate x connector_fit_rate x usable_hours x average_kW / kWh_per_topup; days_to_cycle_fleet = registered_electric_cars / cars_per_day",
+  "sample_run": "Chandigarh: 36 stations x 4 points = 144 installed points; x 0.85 operational = 122.4; x 0.75 connector fit = 91.8 usable car-compatible points; x 8 h x 30 kW = 22,032 kWh/day; / 30 kWh per top-up = 734 cars/day; 3,147 registered electric cars / 734.4 = 4.3 days to cycle the fleet; combined weight 0.85 x 0.75 = 63.75% of installed points usable for a car",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "data_sources": [
+    "BHEL charger counts (67,702; >50% under 30 kW; 545 at 120-240 kW; 26 above 240 kW) via Mint, 2026-11-20",
+    "Minister on operational vs installed, PM E-DRIVE Rs 2,000 crore / 72,300 stations / Rs 904 crore for 8,610 stations - Deccan Herald and PTI, 2026-11-20",
+    "Sub-1% utilisation at some public stations - Tarun Kapoor, PMO adviser, via PTI, 2026-11-20",
+    "Chandigarh audit of 36 stations and CREST's ~15 more - Times of India Chandigarh, 2026-12-03",
+    "Chandigarh 36 stations, 16 battery-swapping stations, 32 with fast chargers, ~Rs 1 crore revenue May 2024-Nov 2025 - Tribune, 2026-03-23",
+    "Chandigarh 3,147 electric cars registered in the 12 months to Oct 2026 - Vahan via Vehicle Stats India, updated 2026-11-15"
+  ],
+  "assumptions": [
+    "4 charge points per station (default, user-editable)",
+    "85% operational rate (default, user-editable)",
+    "75% connector-fit rate (default, user-editable)",
+    "8 usable hours per day (default, user-editable)",
+    "30 kW average power per usable point (default, user-editable)",
+    "30 kWh per top-up (default, user-editable)",
+    "15 / 150 / 300 kW per class on the national board (page's own assumption, labelled)"
+  ],
+  "promote": "Ship at /ev-charging-capacity-index/ on evchargersnearme with the calculator above the fold; then generate a city variant per top-20 city pre-filled with the station count and Vahan EV stock; add a monthly refresh job for the BHEL count.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

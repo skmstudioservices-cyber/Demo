@@ -1,5 +1,73 @@
 [
  {
+  "slug": "cng-price-ladder-hike-ledger",
+  "title": "The CNG price ladder — every hike since January, and what 1 December adds",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 6,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "cngpumpsnearme — city pages (Mumbai, Delhi, Pune, Hyderabad, Lucknow) plus the petrolpumpsnearme running-cost comparison",
+  "how_it_works": "A running ledger of CNG price changes by city: date, city, old rate, new rate, change, and the distributor's stated reason. The 1 December 2026 hike is the peg — Vadodara went to ₹92.50/kg, the second hike in a month and +₹3.50 since 1 November — but the page's value is the ladder behind it, not the single step.",
+  "build": "One table, one chart, both static. Columns: date, city, rate before, rate after, change, distributor, source URL. Add a running-cost calculator block (CNG ₹/kg vs petrol ₹/litre vs km/kg and km/l) because that is the purchase-intent question underneath. 4 hours once the city series is collected; the series is the work, not the page.",
+  "build_hours": 5,
+  "money": "cngpumpsnearme city pages are the money page — the click path is 'what will it cost tomorrow' to 'the pump nearest me that sells it'. The comparison block also feeds petrolpumpsnearme's running-cost page.",
+  "pros": [
+   "Pure portfolio fit: cngpumpsnearme exists, ranks and already serves the exact query",
+   "The ladder is a real recurring asset — every future hike appends a row instead of resetting the page",
+   "The running-cost calculator is a strong internal-link hub to every city page"
+  ],
+  "cons": [
+   "The 1 December peg is now three days old and the trend card's due date of 30 November 2026 has passed",
+   "City-level CNG rates are published in inconsistent places, so the series needs manual collection every month",
+   "A price ledger dates fast — a stale top row makes the whole page look abandoned"
+  ],
+  "fix": "Reframe from 'what 1 December adds' to 'every hike in FY27', publish with the December row included, and set a monthly refresh on the 1st. The hook becomes the ladder, not the latest step, so a missed week does not kill the page.",
+  "reuse_as": "A fuel-price ladder template that ports straight to petrolpumpsnearme and LPG cylinder prices — same columns, different commodity.",
+  "revisit_after": "2027-01-01",
+  "keywords": "cng price from 1 december 2026 · cng price in mumbai today · cng price hike december 2026 · cng rate delhi vs mumbai · cng pump near me price · cng vs petrol running cost per km",
+  "data_needed": "City rates with dates: Vadodara ₹92.50/kg from 1 Dec 2026 (+₹3.50 since 1 Nov, TOI Vadodara, 3 Dec 2026); Jaipur ₹103.50 (third Torrent Gas hike in two months); Chennai ₹101.50; Mathura ₹106; Mumbai ₹91.50; Hyderabad ₹115; Delhi/NCR ₹86.98 (Goodreturns, 1–2 Dec 2026). MMR: +₹5.50/kg in 75 days across 529 CNG stations.",
+  "risk": "Low. Every price is a published city rate with a date and a named distributor. Label the page a record, not a forecast — never predict the next number.",
+  "source_trend": "https://www.livemint.com/news/india/petrol-and-diesel-prices-today-november-30-how-much-does-fuel-cost-in-delhi-mumbai-bengaluru-11796004598366.html",
+  "notion_url": "https://app.notion.com/p/426d732a925f81bfa2a7cdae604f515a"
+ },
+ {
+  "slug": "repo-rate-forecaster-scoreboard",
+  "title": "Who called 4 December right — the RBI repo-rate forecaster scoreboard",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 7,
+  "tier": "T0",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 5,
+  "site": "NEW NICHE — no finance site in the portfolio. The adjacent money page is an EMI calculator, already owned by the RBI EMI Shock card",
+  "how_it_works": "One row per forecaster per meeting: house, published call (hold / +25 / +50 bps), date published, the actual decision, and a hit or miss. Two meetings of history (October and December 2026) is enough for a hit-rate column and a small leaderboard. The hook is that every house publishes a call and none of them publishes a public track record.",
+  "build": "A single HTML page: a static table of calls with sources, a hit-rate column, and a countdown to the next MPC. The scoreboard has to be scored by hand once per meeting — the decision is a single number, so there is no scraper to write. Publish 30 minutes after the 10:00 IST announcement with the decision and the calls side by side, then leave it up as a two-meeting record.",
+  "build_hours": 3,
+  "money": "No money page of its own without a finance site. The realistic route is a lead magnet for an EMI or loan-eligibility calculator on skmtools, or the seed page for a new finance niche where the money page is a loan comparison.",
+  "pros": [
+   "Highest link-magnet shape in the pipeline: journalists quote hit rates, and every forecaster has an incentive to link to a page that scores them fairly",
+   "Rebuildable every six weeks — six MPC meetings a year is a recurring publishing slot, not a one-off",
+   "The data is six numbers and six dates; nothing to scrape, nothing to licence"
+  ],
+  "cons": [
+   "Built before the decision it scores, the page has no verdict column and no story — it would ship empty at 00:31 IST on 4 December",
+   "The window is 5 days and the value is concentrated in the first six hours after the announcement",
+   "No portfolio site has standing to host a markets scoreboard, so the link equity lands on a domain that does not exist yet"
+  ],
+  "fix": "Build it after 10:00 IST on 4 December 2026, when the decision exists. The asset is the scoreboard, not the prediction — a page of calls with no result is a list of guesses.",
+  "reuse_as": "A reusable 'who called it right' scoreboard template for any scheduled binary outcome — MPC meetings, CPI prints, election results, exam cut-offs. The same table shape works for every one.",
+  "revisit_after": "2026-12-04",
+  "keywords": "rbi repo rate decision 4 december 2026 · repo rate forecaster accuracy · who predicted the rbi decision · rbi mpc hit rate · repo rate prediction december 2026",
+  "data_needed": "Each house's published call with date (Kotak Neo 2 Dec 2026, ET 2 Dec 2026, SBI Research, Nomura); the actual decision at 10:00 IST 4 Dec 2026; the October 2026 meeting's calls and outcome for a second row. Going-in repo 5.50%; pre-decision consensus a majority +25 bps to 5.75%, a minority +50 bps to 6.00%.",
+  "risk": "Medium. Every forecast stays attributed to the named house and dated; never present a house's call as fact or as the site's own view. Prediction-market odds are a third-party estimate and must be labelled with a timestamp. Do not editorialise on the RBI's decision.",
+  "source_trend": "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms",
+  "notion_url": "https://app.notion.com/p/429d732a925f81d5bb18fc3c8bb11557"
+ },
+ {
   "slug": "khelo-session-time-alert-board",
   "title": "Khelo India session-time alert board — the page that emails you when the gate opens",
   "verdict": "PARK",

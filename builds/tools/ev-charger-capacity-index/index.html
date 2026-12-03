@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EV charger capacity index — how many of India's chargers can actually charge a car</title>
+<meta name="description" content="India has 67,702 public EV chargers but only 545 rated 120–240 kW. Enter your city's station count to compute how many cars its public network can actually top up in a day.">
+<style>
+:root{
+  --paper:#f7f5ef; --surface:#fffefb; --ink:#16181c; --dim:#63635c; --rule:#ddd7c9;
+  --accent:#0f6f5c; --accent-soft:#e2efe9; --warn:#b8601b; --warn-soft:#f6e8db;
+  --shadow:0 1px 0 rgba(22,24,28,.04),0 12px 28px -18px rgba(22,24,28,.35);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#131518;--surface:#1a1d21;--ink:#ece9e1;--dim:#98968d;--rule:#2c3037;
+  --accent:#5fd0b4;--accent-soft:#16302a;--warn:#e0955a;--warn-soft:#33251a;
+  --shadow:0 1px 0 rgba(0,0,0,.4),0 14px 30px -20px rgba(0,0,0,.9)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--sans)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--accent);text-underline-offset:2px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+header{padding:44px 0 30px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.6vw,3.05rem);line-height:1.06;letter-spacing:-.018em;margin:16px 0 14px;max-width:20ch}
+.lede{color:var(--dim);max-width:62ch;margin:0;font-size:1.03rem}
+.byline{margin-top:22px;font:500 11.5px/1.5 var(--mono);color:var(--dim);letter-spacing:.04em}
+
+section{padding:40px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.15;margin:10px 0 8px;letter-spacing:-.012em}
+h3{font:600 1.02rem/1.3 var(--sans);margin:0 0 6px}
+p{margin:0 0 14px}
+.small{font-size:.88rem;color:var(--dim)}
+.src{font:500 11px/1.5 var(--mono);color:var(--dim);letter-spacing:.02em}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 0}
+.stat{background:var(--surface);padding:16px 14px 15px}
+.stat b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1;letter-spacing:-.02em;margin-bottom:7px}
+.stat span{display:block;font-size:.79rem;line-height:1.35;color:var(--dim)}
+.stat.hot b{color:var(--warn)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);margin-top:24px}
+.controls{padding:22px 22px 8px;border-right:1px solid var(--rule)}
+.results{padding:22px;background:var(--accent-soft)}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.presets button{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 4px}
+legend{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.field{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.9rem;line-height:1.3}
+.field label i{display:block;font-style:normal;font-size:.75rem;color:var(--dim);margin-top:2px}
+.field input[type=number]{width:100%;font:600 15px/1 var(--mono);padding:9px 8px;text-align:right;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px}
+.field input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.field .rangewrap{display:flex;flex-direction:column}
+.field .rangewrap output{font:600 12px/1 var(--mono);color:var(--accent);text-align:right}
+
+.results .kicker{color:var(--accent)}
+.big{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.5rem);line-height:.98;letter-spacing:-.025em;margin:8px 0 4px;font-variant-numeric:lining-nums}
+.big small{font-family:var(--sans);font-size:.9rem;letter-spacing:0;color:var(--dim);display:block;margin-top:10px;line-height:1.45}
+.rows{margin:20px 0 0;border-top:1px solid rgba(15,111,92,.22)}
+@media (prefers-color-scheme:dark){.rows{border-color:rgba(95,208,180,.22)}}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(15,111,92,.14);font-size:.87rem}
+@media (prefers-color-scheme:dark){.row{border-color:rgba(95,208,180,.14)}}
+.row span{color:var(--dim)}
+.row b{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;margin-top:16px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border:1px solid currentColor;color:var(--accent);border-radius:2px}
+
+/* working */
+.working{margin-top:20px;border:1px solid var(--rule);background:var(--surface)}
+.working summary{cursor:pointer;padding:14px 18px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);list-style:none}
+.working summary::-webkit-details-marker{display:none}
+.working summary::before{content:"+ ";color:var(--accent)}
+.working[open] summary::before{content:"– "}
+.working .body{padding:2px 18px 20px;border-top:1px solid var(--rule)}
+.calc-line{font:500 13px/1.9 var(--mono);padding:9px 0;border-bottom:1px dotted var(--rule);overflow-x:auto;white-space:nowrap}
+.calc-line:last-child{border-bottom:0}
+.calc-line em{font-style:normal;color:var(--accent);font-weight:600}
+
+/* national table */
+table{width:100%;border-collapse:collapse;margin:18px 0 6px;font-size:.9rem}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--ink)}
+tbody td{font-variant-numeric:tabular-nums}
+tbody tr.total td{font-weight:700;border-top:1px solid var(--ink);border-bottom:0}
+td .bar{display:block;height:4px;background:var(--accent);margin-top:5px;border-radius:2px}
+
+/* method + faq */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.method div p{font-size:.88rem;color:var(--dim);margin:0}
+ol.steps{margin:16px 0 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px;font-size:.94rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);border-radius:50%;font:600 11px/1 var(--mono)}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-family:var(--mono)}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 16px;font-size:.92rem;color:var(--dim);max-width:72ch}
+.sources{font-size:.8rem;line-height:1.7;color:var(--dim);margin-top:14px}
+.sources li{margin-bottom:7px}
+footer{padding-top:26px;font-size:.8rem;color:var(--dim)}
+@media (max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .controls{border-right:0;border-bottom:1px solid var(--rule)}
+  .stats{grid-template-columns:1fr 1fr}
+  .method{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Lab · live calculator · updated 4 December 2026</div>
+  <h1>India has 67,702 public EV chargers. How many can actually charge a car?</h1>
+  <p class="lede">The government's own number counts everything from a 3 kW scooter socket to a 240 kW car bay. This page turns the count into capacity: enter a city's station count and it computes how many cars that network can top up in a day — and how long it takes to give every registered electric car one charge.</p>
+  <p class="byline">Charger counts: BHEL, nodal agency under PM E-DRIVE, reported by Mint on 20 November 2026 · Station counts: municipal and UT records, dated in the table below</p>
+</header>
+
+<section>
+  <div class="kicker">01 · The count</div>
+  <h2>More than half the network cannot charge a car at all</h2>
+  <p>India counted <strong>67,702 public EV chargers</strong> as of 20 November 2026, according to data compiled by Bharat Heavy Electricals Ltd, the nodal agency for charging under the ₹11,900 crore PM E-DRIVE scheme. Of those, more than half are rated under 30 kW — enough for a two-wheeler or a small three-wheeler, not for a car on a highway.</p>
+  <p>Only <strong>545 chargers are rated 120–240 kW</strong>, the band that suits a car, and only <strong>26 exceed 240 kW</strong>, the band a bus or truck needs.</p>
+  <div class="stats">
+    <div class="stat"><b>67,702</b><span>public chargers counted, all speeds<br><span class="src">BHEL via Mint, 20 Nov 2026</span></span></div>
+    <div class="stat"><b>&gt;50%</b><span>rated under 30 kW — two- and three-wheelers only<br><span class="src">BHEL via Mint, 20 Nov 2026</span></span></div>
+    <div class="stat hot"><b>545</b><span>rated 120–240 kW, the car band<br><span class="src">BHEL via Mint, 20 Nov 2026</span></span></div>
+    <div class="stat hot"><b>26</b><span>rated above 240 kW, the bus and truck band<br><span class="src">BHEL via Mint, 20 Nov 2026</span></span></div>
+  </div>
+  <p class="small" style="margin-top:16px">That is 0.81% of the network in the car band. The union heavy industries minister made the same point on 20 November 2026: progress "must be measured by the number of operational stations rather than those merely sanctioned or installed". A PMO adviser at the same event said some public stations run below 1% utilisation.</p>
+</section>
+
+<section>
+  <div class="kicker">02 · The calculator</div>
+  <h2>From installed chargers to cars actually charged</h2>
+  <p class="small" style="max-width:70ch">Two weights do the work: the share of installed points that are working today, and the share that fit the car you drive. Both multiply the installed count. Every input below is yours to change — the defaults for Chandigarh come from the sources under the calculator.</p>
+
+  <div class="calc">
+    <div class="controls">
+      <div class="presets" role="group" aria-label="Load a preset">
+        <button type="button" data-preset="chandigarh" aria-pressed="true">Chandigarh</button>
+        <button type="button" data-preset="india" aria-pressed="false">India national</button>
+        <button type="button" data-preset="blank" aria-pressed="false">Blank</button>
+      </div>
+
+      <fieldset>
+        <legend>What is installed</legend>
+        <div class="field">
+          <label for="stations">Public charging stations<i>count of sites, not points</i></label>
+          <input id="stations" type="number" min="0" step="1" value="36">
+        </div>
+        <div class="field">
+          <label for="points">Charge points per station<i>average; 4 is a common bay count</i></label>
+          <input id="points" type="number" min="0" step="1" value="4">
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top:18px">
+        <legend>What actually works</legend>
+        <div class="field">
+          <label for="op">Operational rate<i>share of points working on a normal day</i></label>
+          <div class="rangewrap"><output id="opOut" for="op">85%</output><input id="op" type="range" min="0" max="100" step="1" value="85"></div>
+        </div>
+        <div class="field">
+          <label for="fit">Connector-fit rate<i>share of points that suit a car's plug and power</i></label>
+          <div class="rangewrap"><output id="fitOut" for="fit">75%</output><input id="fit" type="range" min="0" max="100" step="1" value="75"></div>
+        </div>
+      </fieldset>
+
+      <fieldset style="margin-top:18px">
+        <legend>How hard it is used</legend>
+        <div class="field">
+          <label for="hours">Usable hours per day<i>after queues, faults and closures</i></label>
+          <input id="hours" type="number" min="0" max="24" step="0.5" value="8">
+        </div>
+        <div class="field">
+          <label for="kw">Average power per usable point<i>kW</i></label>
+          <input id="kw" type="number" min="1" step="1" value="30">
+        </div>
+        <div class="field">
+          <label for="topup">Energy per top-up<i>kWh delivered to one car</i></label>
+          <input id="topup" type="number" min="1" step="1" value="30">
+        </div>
+        <div class="field">
+          <label for="fleet">Electric cars registered here<i>stock or last 12 months</i></label>
+          <input id="fleet" type="number" min="0" step="1" value="3147">
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="kicker">Cars the public network can top up per day</div>
+      <div class="big" id="outCars">734<small id="outCarsNote">from 91.8 usable car-compatible points running 8 hours a day</small></div>
+      <div class="rows">
+        <div class="row"><span>Installed charge points</span><b id="outP">144</b></div>
+        <div class="row"><span>Usable, working today</span><b id="outU">122.4</b></div>
+        <div class="row"><span>Usable and car-compatible</span><b id="outUf">91.8</b></div>
+        <div class="row"><span>Energy delivered per day</span><b id="outE">22,032 kWh</b></div>
+        <div class="row"><span>Days to give every registered car one top-up</span><b id="outDays">4.3</b></div>
+        <div class="row"><span>Cars per 1,000 registered</span><b id="outPer1000">233</b></div>
+      </div>
+      <div class="badge" id="outBadge">Combined weight: 63.8% of installed points usable</div>
+    </div>
+  </div>
+
+  <details class="working" open>
+    <summary>Show the arithmetic</summary>
+    <div class="body" id="workingBody"></div>
+  </details>
+</section>
+
+<section>
+  <div class="kicker">03 · The national board</div>
+  <h2>0.84% of the chargers hold 8.2% of the power</h2>
+  <p class="small" style="max-width:72ch">The BHEL count, weighted by the power each class can deliver. Power per class is an assumption stated in the table — 15 kW for a sub-30 kW point, 150 kW mid-band, 300 kW for the top band — so read the shares, not the megawatts.</p>
+  <table>
+    <thead><tr><th>Charger class</th><th>Chargers</th><th>Share of chargers</th><th>Assumed kW</th><th>Capacity (kW)</th><th>Share of power</th></tr></thead>
+    <tbody id="natBody"></tbody>
+  </table>
+  <p class="src">Charger counts: BHEL data reported by Mint, 20 November 2026. Class split (<em>&gt;50% under 30 kW, 545 at 120–240 kW, 26 above 240 kW</em>) from the same report. Power assumptions are this page's, not the government's.</p>
+</section>
+
+<section>
+  <div class="kicker">04 · Why the count lies</div>
+  <h2>Chandigarh is auditing its own 36 stations right now</h2>
+  <p>On 3 December 2026 the Chandigarh administration began a review of all 36 of its EV charging stations, covering "operational status, functionality, usage, utilisation and revenue generation", according to the Times of India. A committee of an assistant engineer, a municipal corporation representative and the EV project manager is running it, and the report goes to the UT chief secretary.</p>
+  <p>The city has 36 stations and 16 battery-swapping stations, 32 of the 36 with fast chargers, and earned close to ₹1 crore in charging revenue between May 2024 and November 2025 — about ₹56,000 a station a month across that stretch. CREST has proposed roughly 15 more stations; the proposal is still with the municipal corporation.</p>
+  <p>That is the national problem in one city: nobody can say how many of the 36 work today. Until they can, every capacity figure — including the one above — is an assumption with a slider attached, which is why the sliders are there.</p>
+</section>
+
+<section>
+  <div class="kicker">05 · Method</div>
+  <h2>Five steps, no hidden constants</h2>
+  <ol class="steps">
+    <li><strong>Installed points.</strong> Stations × charge points per station. The station count is public; the points per station usually is not, so it is an input.</li>
+    <li><strong>Usable points.</strong> Installed × operational rate × connector-fit rate. These two are the weights: at 85% and 75% they combine to 63.75%, so a third of the installed network is unavailable to a car at any moment.</li>
+    <li><strong>Energy per day.</strong> Usable car-compatible points × usable hours × average kW. This is the only place power enters; a 30 kW point and a 150 kW point are the same count and ten times the capacity.</li>
+    <li><strong>Cars per day.</strong> Energy ÷ kWh per top-up. A 30 kWh top-up is roughly a 40 kWh car going from 25% to full.</li>
+    <li><strong>Coverage.</strong> Registered electric cars ÷ cars per day = days to give the whole fleet one charge. Below 7 days means the public network could, in principle, cycle the fleet weekly.</li>
+  </ol>
+  <div class="method">
+    <div><h3>What this is not</h3><p>Not a claim that a charger works. Not a utilisation forecast — it is a ceiling, the most the network could deliver if every usable point ran eight hours.</p></div>
+    <div><h3>What it is for</h3><p>Sizing a city's gap before approving more stations, and answering "is 36 enough?" with arithmetic instead of a press release.</p></div>
+    <div><h3>How to break it</h3><p>Set operational to 40% and watch cars per day halve. That is the minister's point, in a number.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">06 · Questions</div>
+  <h2>FAQ</h2>
+  <div class="faq">
+    <details><summary>How many public EV chargers does India have?</summary><div class="a">67,702, according to data compiled by Bharat Heavy Electricals Ltd, the nodal agency for charging under PM E-DRIVE, as reported by Mint on 20 November 2026. An earlier BHEL count put it at 67,657 on 7 August 2026, so the number moves by a few dozen a month.</div></details>
+    <details><summary>How many of them can charge an electric car quickly?</summary><div class="a">545 chargers are rated 120–240 kW, the band suited to cars, and 26 are rated above 240 kW for buses and trucks. More than half the network is under 30 kW, which suits two- and three-wheelers. Source: BHEL data via Mint, 20 November 2026.</div></details>
+    <details><summary>Why isn't the charger count enough to plan with?</summary><div class="a">Because an installed charger is not a working one. Union heavy industries minister H D Kumaraswamy said on 20 November 2026 that progress must be measured by operational stations, not sanctioned or installed ones, and a PMO adviser said some public stations run below 1% utilisation. Installed counts also mix 3 kW scooter sockets with 240 kW car bays.</div></details>
+    <details><summary>How many charging stations does Chandigarh have?</summary><div class="a">36 charging stations and 16 battery-swapping stations, with 32 of the 36 sites having fast chargers, per Tribune reporting on 23 March 2026. On 3 December 2026 the UT administration began auditing all 36 for operational status, utilisation and revenue, with CREST's proposal for about 15 more still pending with the municipal corporation.</div></details>
+    <details><summary>What does "days to give every registered car one top-up" mean?</summary><div class="a">It is the registered electric car count divided by the cars the public network can top up in a day. It is a lower bound on how often a car could use public charging, assuming every usable point ran at full tilt for the hours you set. Real networks serve a fraction of it, because cars queue, drivers charge at home, and points sit idle.</div></details>
+    <details><summary>Where do the default numbers come from?</summary><div class="a">36 stations: Chandigarh UT records via the Times of India, 3 December 2026. 4 points per station: this page's assumption, adjustable. 85% operational and 75% connector fit: assumptions, chosen to sit either side of the minister's complaint that installed is not working. 3,147 electric cars: Vahan registrations for Chandigarh in the 12 months to October 2026, compiled by Vehicle Stats India and updated 15 November 2026.</div></details>
+  </div>
+</section>
+
+<section style="border-bottom:0">
+  <div class="kicker">Sources</div>
+  <ul class="sources">
+    <li>BHEL charger counts and the 545 / 26 / &gt;50% class split — Mint, "Discoms must gear up for rising EV power demand, says PMO official Tarun Kapoor", 20 November 2026. <span class="src">livemint.com</span></li>
+    <li>Minister's "operational, not installed" statement and the ₹2,000 crore / 72,300-station PM E-DRIVE target — Deccan Herald and PTI, 20 November 2026.</li>
+    <li>Sub-1% utilisation at some public stations — Tarun Kapoor, PMO adviser, reported by PTI, 20 November 2026.</li>
+    <li>Chandigarh audit of 36 stations, CREST's ~15 additional stations — Times of India, Chandigarh, 3 December 2026.</li>
+    <li>Chandigarh 36 stations, 16 battery-swapping stations, 32 with fast chargers, ~₹1 crore revenue May 2024–November 2025 — Tribune, 23 March 2026.</li>
+    <li>3,147 electric cars registered in Chandigarh in the 12 months to October 2026 — Vahan, compiled by Vehicle Stats India, updated 15 November 2026.</li>
+    <li>2.55 million EV registrations in FY26, from 2.04 million in FY25 — Vahan, reported by Mint, 20 November 2026.</li>
+  </ul>
+  <footer>
+    Built by SKM Lab as a staging prototype. Charger counts change weekly; the page carries its own date. Nothing here says a specific charger is working — only the operator or the city's own audit can say that.
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var els = {
+    stations:$("stations"), points:$("points"), op:$("op"), fit:$("fit"),
+    hours:$("hours"), kw:$("kw"), topup:$("topup"), fleet:$("fleet")
+  };
+  var out = {
+    cars:$("outCars"), carsNote:$("outCarsNote"), P:$("outP"), U:$("outU"), Uf:$("outUf"),
+    E:$("outE"), days:$("outDays"), per1000:$("outPer1000"), badge:$("outBadge"),
+    opOut:$("opOut"), fitOut:$("fitOut"), working:$("workingBody")
+  };
+
+  var PRESETS = {
+    chandigarh:{stations:36, points:4, op:85, fit:75, hours:8, kw:30, topup:30, fleet:3147},
+    india:{stations:16926, points:4, op:85, fit:75, hours:8, kw:30, topup:30, fleet:2550000},
+    blank:{stations:0, points:4, op:85, fit:75, hours:8, kw:30, topup:30, fleet:0}
+  };
+
+  function num(el, fallback){
+    var v = parseFloat(el.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+  function fmt(n, d){
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+
+  function compute(){
+    var stations = num(els.stations, 0);
+    var points   = num(els.points, 0);
+    var op       = num(els.op, 0) / 100;
+    var fit      = num(els.fit, 0) / 100;
+    var hours    = num(els.hours, 0);
+    var kw       = num(els.kw, 0);
+    var topup    = num(els.topup, 1) || 1;
+    var fleet    = num(els.fleet, 0);
+
+    var P  = stations * points;          // installed charge points
+    var U  = P * op;                     // working points
+    var Uf = U * fit;                    // working and car-compatible
+    var E  = Uf * hours * kw;            // kWh delivered per day
+    var C  = E / topup;                  // cars topped up per day
+    var days = (fleet > 0 && C > 0) ? fleet / C : Infinity;
+    var per1000 = (fleet > 0 && C > 0) ? (C / fleet) * 1000 : 0;
+    var weight = Math.round(op * fit * 1000) / 10; // percent, rounded to 0.1
+
+    return {stations:stations, points:points, op:op, fit:fit, hours:hours, kw:kw,
+            topup:topup, fleet:fleet, P:P, U:U, Uf:Uf, E:E, C:C, days:days,
+            per1000:per1000, weight:weight};
+  }
+
+  function render(){
+    var r = compute();
+    out.opOut.textContent  = Math.round(r.op * 100) + "%";
+    out.fitOut.textContent = Math.round(r.fit * 100) + "%";
+
+    out.cars.textContent = r.C >= 1 ? fmt(r.C, 0) : (r.C > 0 ? fmt(r.C, 2) : "0");
+    out.carsNote.textContent = "from " + fmt(r.Uf, 1) + " usable car-compatible points running " +
+      fmt(r.hours, r.hours % 1 ? 1 : 0) + " hours a day at " + fmt(r.kw, 0) + " kW";
+    out.P.textContent  = fmt(r.P, 0);
+    out.U.textContent  = fmt(r.U, 1);
+    out.Uf.textContent = fmt(r.Uf, 1);
+    out.E.textContent  = fmt(r.E, 0) + " kWh";
+    out.days.textContent = isFinite(r.days) ? fmt(r.days, 1) : "—";
+    out.per1000.textContent = r.fleet > 0 ? fmt(r.per1000, 0) : "—";
+    out.badge.textContent = "Combined weight: " + fmt(r.weight, 1) +
+      "% of installed points usable for a car";
+
+    out.working.innerHTML =
+      line("Installed points", fmt(r.stations, 0) + " stations × " + fmt(r.points, 0) + " points", r.P, 0) +
+      line("Working today", fmt(r.P, 0) + " × " + fmt(r.op * 100, 0) + "%", r.U, 1) +
+      line("Working and car-compatible", fmt(r.U, 1) + " × " + fmt(r.fit * 100, 0) + "%", r.Uf, 1) +
+      line("Energy per day", fmt(r.Uf, 1) + " × " + fmt(r.hours, 1) + " h × " + fmt(r.kw, 0) + " kW", r.E, 0) +
+      line("Cars topped up per day", fmt(r.E, 0) + " kWh ÷ " + fmt(r.topup, 0) + " kWh", r.C, 1) +
+      (r.fleet > 0
+        ? line("Days to cycle the registered fleet", fmt(r.fleet, 0) + " cars ÷ " + fmt(r.C, 1) + " a day", r.days, 1)
+        : line("Days to cycle the registered fleet", "no fleet size entered", NaN, 1));
+
+    // national board
+    var slow = 67702 - 545 - 26, mid = 545, heavy = 26;
+    var rows = [
+      {name:"Under 30 kW — two- and three-wheelers", n:slow, kw:15},
+      {name:"120–240 kW — cars", n:mid, kw:150},
+      {name:"Above 240 kW — buses and trucks", n:heavy, kw:300}
+    ];
+    var totN = 0, totKW = 0;
+    rows.forEach(function(x){ x.power = x.n * x.kw; totN += x.n; totKW += x.power; });
+    var html = "";
+    rows.forEach(function(x){
+      var shareN = x.n / totN * 100, shareKW = x.power / totKW * 100;
+      html += "<tr><td>" + x.name + "<span class='bar' style='width:" + Math.max(shareN, 0.6) + "%'></span></td>" +
+        "<td>" + fmt(x.n, 0) + "</td><td>" + fmt(shareN, 2) + "%</td>" +
+        "<td>" + fmt(x.kw, 0) + "</td><td>" + fmt(x.power, 0) + "</td><td>" + fmt(shareKW, 2) + "%</td></tr>";
+    });
+    html += "<tr class='total'><td>Total</td><td>" + fmt(totN, 0) + "</td><td>100%</td><td>—</td><td>" +
+      fmt(totKW, 0) + "</td><td>100%</td></tr>";
+    $("natBody").innerHTML = html;
+  }
+
+  function line(label, expr, value, d){
+    return "<div class='calc-line'>" + label + ": " + expr + " = <em>" +
+      (isFinite(value) ? fmt(value, d) : "—") + "</em></div>";
+  }
+
+  Object.keys(els).forEach(function(k){
+    els[k].addEventListener("input", function(){
+      if (k === "op" || k === "fit") { /* live */ }
+      render();
+    });
+    els[k].addEventListener("change", render);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+    b.addEventListener("click", function(){
+      var p = PRESETS[b.getAttribute("data-preset")];
+      if (!p) return;
+      els.stations.value = p.stations; els.points.value = p.points;
+      els.op.value = p.op; els.fit.value = p.fit;
+      els.hours.value = p.hours; els.kw.value = p.kw;
+      els.topup.value = p.topup; els.fleet.value = p.fleet;
+      Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(o){
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

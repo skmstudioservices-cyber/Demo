@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>EV charger capacity index</h2><span class="pill">staging</span></div>
+      <p class="concept">India counts 67,702 public EV chargers and only 545 in the car band &mdash; the calculator that turns the count into cars per day (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-capacity-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; 21 days from the 20 Nov minister statement; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>cars_per_day = stations &times; points_per_station &times; operational_rate &times; connector_fit_rate &times; usable_hours &times; average_kW &divide; kWh_per_topup. The two weights are the operational rate and the connector-fit rate, multiplied together (0.85 &times; 0.75 = 63.75% of installed points usable for a car)</dd></div>
+        <div><dt>Sample</dt><dd>Chandigarh, 36 stations &times; 4 points = 144; &times; 0.85 = 122.4; &times; 0.75 = 91.8; &times; 8 h &times; 30 kW = 22,032 kWh; &divide; 30 kWh = <b>734 cars/day</b>; 3,147 registered electric cars &divide; 734.4 = <b>4.3 days</b> to cycle the fleet</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ev-charger-capacity-index/">Open build</a>
+        <a href="/builds/tools/ev-charger-capacity-index/spec.md">Spec</a>
+        <a href="/builds/tools/ev-charger-capacity-index/draft.md">Draft</a>
+        <a href="/builds/tools/ev-charger-capacity-index/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi's last CNG auto &mdash; the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
       <p class="concept">On 1 January 2027 Delhi registers only electric three-wheelers &mdash; the day count, the district map and the five-year bill on both sides (EVchargersnearme)</p>
       <dl>
