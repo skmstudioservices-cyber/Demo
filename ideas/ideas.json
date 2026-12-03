@@ -10945,5 +10945,110 @@
   "risk": "Low. No claim that any named vendor is unsafe; no technical security advice for a business audience.",
   "source_trend": "https://www.shareuhack.com/ja/posts/product-hunt-weekly-2026-12-03",
   "notion_url": "https://app.notion.com/p/42bd732a925f811a8ba2d24ddae0f5d1"
+ },
+ {
+  "slug": "nsa-pqc-migration-clock",
+  "title": "The post-quantum migration clock — the NSA advisory, costed per stack",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 7,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "NEW NICHE — no portfolio site has standing on cryptography. Cheapest host is a standalone free checker on a new domain.",
+  "how_it_works": "The NSA published an advisory on 2 December 2026 telling operators of national security systems to immediately accelerate the move to post-quantum cryptography. Hacker News carried it at 2,412 points, the day's top story, and Cloudflare followed on 3 December committing to being fully post-quantum in 2027. Every practitioner now needs the same thing and nobody has published it: a plain table of what to change, in what order, and how long each step takes.",
+  "build": "Two parts. First a static table: layer (TLS terminator, SSH, VPN, code signing, secrets store, certificate authority), current state, the PQC option, effort in days, and the primary source for each row. Second, and this is the reason to build it at all, a checker that takes a hostname, completes a TLS handshake, reads the negotiated key-exchange group, and reports 'negotiates X25519MLKEM768' or 'does not negotiate a PQC group'. The handshake is a dozen lines of Python and needs no third-party service.",
+  "build_hours": 10,
+  "money": "No money page and no audience today. The realistic route is the free checker as a lead magnet for a paid migration checklist, or an agency-service landing page for small Indian SaaS teams who cannot afford a security consultancy. Neither is worth building until the checker has traffic.",
+  "pros": [
+   "Genuine technical authority is available: the check is mechanical and verifiable, so the output is a fact rather than an opinion",
+   "The audience is exactly the audience that links: infrastructure engineers and security writers cite working tools, not essays",
+   "Rebuildable every quarter as the CNSA 2.0 deadlines approach and Cloudflare's 2027 commitment lands",
+   "The tool is small and permanent — a handshake checker does not go stale the way a news post does"
+  ],
+  "cons": [
+   "No portfolio site has standing on cryptography; forcing this onto a near-me directory would be indefensible",
+   "Security advice that is wrong is actively harmful, which raises the accuracy bar above anything else in this pipeline",
+   "The searcher is a developer, not a buyer — purchase intent is thin and monetisation is speculative",
+   "Ten hours is the largest build in this run for the least certain return"
+  ],
+  "fix": "Do not build it as a page on an existing site. Build the handshake checker alone, on its own domain, with the migration table as supporting content — and only after the existing eight-a-day pipeline is clear. Until then it stays parked.",
+  "reuse_as": "A free 'is this endpoint post-quantum?' checker: paste a hostname, get the negotiated group and a yes/no. That is the whole product; the migration table is the page it sits on.",
+  "revisit_after": "2027-03-01",
+  "keywords": "post quantum cryptography migration; pqc readiness check; is my website post quantum; ml-kem ml-dsa; nsa pqc advisory 2026; cnsa 2.0 timeline. No volume figure claimed — no keyword tool was queried this run.",
+  "data_needed": "NSA advisory text (2 Dec 2026); CNSA 2.0 algorithm set; Filippo Valsorda's analysis (2 Dec 2026); Cloudflare's 2027 commitment (3 Dec 2026); OpenSSH post-quantum documentation. Per-layer effort estimates are the owner's own judgement and must be labelled as such.",
+  "risk": "Low brand safety, high accuracy risk. Every claim cites a primary source with a date. Never state that a system 'is secure' — only what group it negotiates. No advice framed as a compliance guarantee.",
+  "source_trend": "https://crosswalk.to/crosswalk/hn-news",
+  "notion_url": "https://app.notion.com/p/42bd732a925f815ca7f7ddabd4caf611"
+ },
+ {
+  "slug": "anthropic-india-applied-ai-lab-watch",
+  "title": "Anthropic's India applied-AI lab — the citizen-services brief tracker",
+  "verdict": "WEAK",
+  "notion_score": 24,
+  "revival": 3,
+  "tier": "T0",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "NEW NICHE — and a bad one. skmtools audits small-business visibility and has no standing on enterprise or government AI procurement.",
+  "how_it_works": "On 3 December 2026 Anthropic said it will set up an applied AI lab in India to work with government agencies, research institutions and non-profits on citizen services, cyber defence, health workers, farmers and teachers, expected to start in early 2027. The tracker would follow which ministries, states and institutions sign on, and any tender or partnership notice.",
+  "build": "A single dated table: date, institution, what was announced, source URL. Plus a one-paragraph explainer of what 'applied AI lab' means in procurement terms. It is a two-hour build and that is the problem — there is nothing to build it from yet.",
+  "build_hours": 2,
+  "money": "None. There is no money page and no searcher with purchase intent. An Indian SaaS founder looking for an AI partner is not searching for this, and the government buyer does not search at all.",
+  "pros": [
+   "Genuinely early — the announcement is a day old and no tracker exists",
+   "A dated, attributed record of institutional commitments is a citable artefact if the story develops",
+   "Two hours to build, so the downside is small"
+  ],
+  "cons": [
+   "Single-source announcement with no named ministry, no budget, no tender and no start date beyond 'early 2027'",
+   "No portfolio site can host it and no obvious new domain has an audience today",
+   "Adjacent to politics and procurement, where a small site has neither standing nor protection",
+   "The tracker would sit empty for weeks, which is worse than not existing"
+  ],
+  "fix": "Wait for a second, harder datapoint — a named ministry, a signed MoU, a tender notice or a budget line. A tracker of one announcement is a press release with a table around it. If a real procurement trail appears, the fix is a paid B2B newsletter for Indian AI vendors, not a free page.",
+  "reuse_as": "A reference table of AI lab and centre announcements in India with dates and sources — useful as a free index if the count ever passes roughly twenty entries. Below that it is a list, not a resource.",
+  "revisit_after": "2027-01-15",
+  "keywords": "anthropic india lab; anthropic india jobs; ai jobs india government; applied ai india; citizen services ai india. No volume data — no tool queried this run.",
+  "data_needed": "Anthropic's 3 December 2026 statement (Hindustan Times evening brief); any subsequent PIB or ministry release; tender notices. Nothing else exists.",
+  "risk": "Low but real: single-source, no detail, and adjacent to government policy. Attribute everything to Anthropic. Do not speculate about which ministry, which datasets or which citizens' data would be involved.",
+  "source_trend": "https://www.hindustantimes.com/india-news/ht-evening-brief-december-3-delimitation-bills-passed-in-both-houses-fahad-ahmad-quits-ncp-sp-and-other-news-101796297280066.html",
+  "notion_url": "https://app.notion.com/p/42bd732a925f8181bdfdf670f2f4ff8b"
+ },
+ {
+  "slug": "asian-games-2026-site-repurpose",
+  "title": "Asian Games 2026 — the tracker that outlived its event",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 5,
+  "tier": "T3",
+  "type": "Internal fix",
+  "status": "Draft",
+  "window_days": 0,
+  "site": "asiangamesmedaltally2026 — an existing portfolio property that has been stale since 4 October 2026.",
+  "how_it_works": "The 20th Asian Games ran 19 September to 4 October 2026 in Aichi-Nagoya. The site was built as a live, auto-updating medal tally. The event ended two months ago; the final table is settled (China 341, Japan 269, South Korea 150, India 85 including 21 gold). A live tracker showing a finished event is now a liability rather than an asset.",
+  "build": "Three options, in order of preference. One: freeze it as a permanent record page — strip the live-updating language, publish the final table with a source and a date, and leave it as an evergreen reference. Two: 301 it to bharatlive, which already carries live public-data panels, and stop spending crawl budget on a dead property. Three: repurpose the template for the next dated multi-sport event. Option one is an hour; option two is ten minutes.",
+  "build_hours": 1,
+  "money": "None, and none is possible. The event is over and the searcher has already had their answer from a news site. This is portfolio hygiene: recover the crawl budget, remove the brand risk of a broken live page.",
+  "pros": [
+   "The final table is already public and sourced, so freezing it costs almost nothing",
+   "India finished fourth with 85 medals — a genuinely searched-for historical fact with a long tail",
+   "Removes a stale 'live' page from a network that otherwise keeps its data dated"
+  ],
+  "cons": [
+   "Zero commercial value in any of the three options",
+   "The demand is historical and mostly satisfied by Wikipedia and the news sites that covered it",
+   "Building it at all is a distraction from the four live concepts in this run"
+  ],
+  "fix": "Freeze, do not rebuild. Strip the live-updating language, add the final table with its source and a 4 October 2026 date, and set a review date. The site becomes a small permanent record instead of a broken product.",
+  "reuse_as": "A permanent final-table reference page for the 2026 Games, linked from bharatlive's archive. If a reusable template emerges, it is a 'dated multi-sport event final table' generator for the 2027 National Games and the 2030 Asian Games.",
+  "revisit_after": "2027-06-01",
+  "keywords": "asian games 2026 medal tally; india medal tally asian games; asian games 2026 final medal table. Demand is historical, not live.",
+  "data_needed": "Final medal table from the official Aichi-Nagoya 2026 results summary (4 October 2026) and Olympics.com; India's 21-27-37 split confirmed by The Hindu and Times of India.",
+  "risk": "None on content. The risk of leaving it alone is a live countdown page pointing at an event that finished in October.",
+  "source_trend": "https://www.olympics.com/en/news/20th-asian-games-aichi-nagoya-2026-medal-table-live-updates",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81f5a4b7cddae2e3ecf3"
  }
 ]
