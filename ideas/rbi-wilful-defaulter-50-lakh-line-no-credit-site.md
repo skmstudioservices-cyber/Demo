@@ -1,7 +1,7 @@
 # RBI's wilful-defaulter draft — the ₹50 lakh line, and the comment clock that closes on 28 December
 
 **Verdict given:** WEAK · **Original score:** 19/45 · **Revival:** 2/10
-**Tier:** T2 · **Window:** 25 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42bd732a925f814a86c2e485fc57b347
+**Tier:** T2 · **Window:** 25 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42bd732a925f81df8f36f4f2d84882f3
 
 ## Where it would live
 

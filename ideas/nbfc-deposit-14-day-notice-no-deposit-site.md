@@ -1,7 +1,7 @@
 # NBFC deposits get a 14-day maturity notice — comments close 24 December, the rule lands 1 April 2027
 
 **Verdict given:** WEAK · **Original score:** 20/45 · **Revival:** 2/10
-**Tier:** T2 · **Window:** 21 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42bd732a925f810b81b3-d35c1c1288d0
+**Tier:** T2 · **Window:** 21 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42bd732a925f8196a1c6c91162ad88d8
 
 ## Where it would live
 
