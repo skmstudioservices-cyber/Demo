@@ -10368,5 +10368,72 @@
   "source_trend": "https://dgma.gov.in/download/1795438945_6b0439618f45d_engg-exam-notice-for-dec-2026.pdf",
   "notion_url": "https://app.notion.com/p/42bd732a925f8182a63bca1e20d40ef6",
   "revival_reason": "Revival 1: correct and dated, but the audience is a rounding error for this portfolio. A table row at best."
+ },
+ {
+  "slug": "india-trend-date-checker",
+  "title": "Is that 'breaking' trend actually old? — the India trend date-checker",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 7,
+  "tier": "T0",
+  "type": "Internal fix",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "No portfolio site. It is a tool for the radar itself — belongs in the Demo repo under scripts/, never on a public domain.",
+  "how_it_works": "Google Trends India surfaces a topic with a headline and a '3 hours ago' stamp. That stamp is when the feed picked the article up, not when it was published. The tool resolves every linked article, reads its own og:published_time or datePublished, and prints feed-age next to article-age. Anything over 90 days old is flagged RESURFACED, not breaking. On 3 December 2026 the India realtime list ranked 'Bajaj Auto · Compressed natural gas' second, pointing at an NDTV story shown as three hours old. The article is from 5 July 2024 — the day the Bajaj Freedom 125 actually launched. Nothing launched on 3 December 2026.",
+  "build": "8 hours. Fetch the realtime list for geo=IN, resolve each outbound link, parse the article's published date from meta tags or JSON-LD, and print a three-column table: feed age, article age, flag. No database, no UI — a script that writes a table.",
+  "build_hours": 8,
+  "money": "None directly. It protects build days: a false T0 read at face value justifies a six-hour asset build on the wrong site, which is the exact cost this tool prevents.",
+  "pros": [
+   "The failure mode is proven, not hypothetical — it happened in this run and was caught only by checking the article's own date",
+   "Cheap and self-contained: no data licensing, no site, no design",
+   "Every future sweep gets more trustworthy, which compounds across eight runs a day"
+  ],
+  "cons": [
+   "Earns nothing and ranks for nothing",
+   "Google Trends does not expose the article URL reliably in every entry, so some rows will need manual resolution",
+   "A script nobody runs is worth zero — it has to be wired into the sweep, not left in the repo"
+  ],
+  "fix": "Do not build it as a page or a product. Build it as a ten-line step at the top of the sweep: for every Google Trends entry, print the article's publication date beside the feed age, and refuse to score anything T0 whose article is over 90 days old.",
+  "reuse_as": "A one-command pre-flight check in the radar's sweep — `python scripts/trend_dates.py` — that outputs a dated table the run pastes into the Trend Ranking page.",
+  "revisit_after": "2027-01-15",
+  "keywords": "No purchase intent — internal radar tool. Would-be queries if ever published: google trends india topic date · is this news old · when was this article published.",
+  "data_needed": "Google Trends India realtime list (geo=IN), plus the publication date from each linked article's own meta tags or JSON-LD.",
+  "risk": "None to brand. The risk it removes is a wasted build day, not a reputational one.",
+  "source_trend": "https://trends.google.com/trends/trendingsearches/realtime?category=all&geo=IN&hl=en-US",
+  "notion_url": "https://app.notion.com/p/42bd732a925f816c9f14d939ddcc8b51"
+ },
+ {
+  "slug": "ugc-vacant-teaching-posts-board",
+  "title": "UGC's vacant teaching posts — the faculty recruitment board",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 3,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 14,
+  "site": "examstatus — the results and government-job tracker.",
+  "how_it_works": "The UGC asked universities and colleges on 3 December 2026 to fill vacant teaching positions at the earliest. The obvious page is a board of every vacancy: university, subject, posts, last date, apply link. The problem is that the trigger is a policy nudge, not an event — there is no list, no deadline and no single date for an aspirant to search for.",
+  "build": "20+ hours, because the data is the work: every state university publishes recruitment on its own page in its own format, refreshed weekly. Cheapest first version is ten universities in one state, hand-collected.",
+  "build_hours": 22,
+  "money": "examstatus ads and coaching/application affiliate — both weak for a faculty audience that clicks neither.",
+  "pros": [
+   "Dated and sourced: the UGC instruction is in the Akashvani morning bulletin of 3 December 2026",
+   "examstatus already has the stack — Astro, D1, a cron research job — so the marginal build is data, not code"
+  ],
+  "cons": [
+   "No query shape: aspirants search the named university or the exam name, never 'vacant teaching posts'",
+   "The data does not aggregate — every university is a separate scrape that breaks on its next redesign",
+   "Zero purchase intent and near-zero affiliate value, which is the whole reason examstatus exists"
+  ],
+  "fix": "Do not build a board. If anything, one evergreen explainer on examstatus — 'why teaching posts stay vacant and which states publish them fastest' — with no per-university table and no deadline claims.",
+  "reuse_as": "A single reference table of the 12 states that publish faculty vacancies in a machine-readable form, kept as a static list rather than a live board.",
+  "revisit_after": "2027-06-30",
+  "keywords": "ugc vacant teaching posts · university recruitment 2026 · assistant professor vacancy india. Demand evidence: none sourced this run — no volume figure printed.",
+  "data_needed": "UGC circular of 3 December 2026 (via the Akashvani morning bulletin), plus state university recruitment notices.",
+  "risk": "Low on brand safety. The failure is demand shape, not safety: no recurring query, no buying intent.",
+  "source_trend": "https://newsonair.gov.in/bulletins-detail-category/morning-news/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f819cb8e9d388055b212c"
  }
 ]
