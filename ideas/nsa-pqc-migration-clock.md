@@ -3,11 +3,11 @@
 **Slug:** `nsa-pqc-migration-clock`  
 **Verdict given:** PARK · **Original score:** 33/45 · **Revival score:** 7/10  
 **Tier:** T1 · **Window:** 120 days · **Status in pipeline:** Draft  
-**Notion card:** https://app.notion.com/p/42bd732a925f815ca7f7ddabd4caf611
+**Notion card:** https://app.notion.com/p/428d732a925f813ca0c2e66410ef2672 (the skmtools-hosted variant; this record is the own-domain variant)
 
 ## Where it would live
 
-NEW NICHE — no portfolio site has standing on cryptography. Cheapest host is a standalone free checker on a new domain.
+NEW NICHE for the standalone version. A skmtools-hosted variant ('Is your domain post-quantum ready — the TLS handshake checker', BUILD NEXT 35) already exists in the pipeline; this record is the own-domain variant, parked until that one proves demand.
 
 ## What it is
 

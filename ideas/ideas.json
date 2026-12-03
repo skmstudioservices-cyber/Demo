@@ -10956,7 +10956,7 @@
   "type": "New niche",
   "status": "Draft",
   "window_days": 120,
-  "site": "NEW NICHE — no portfolio site has standing on cryptography. Cheapest host is a standalone free checker on a new domain.",
+  "site": "NEW NICHE for the standalone version. NOTE: a skmtools-hosted variant already exists in the pipeline ('Is your domain post-quantum ready — the TLS handshake checker', BUILD NEXT 35) — this record is the own-domain variant, parked until that one proves demand.",
   "how_it_works": "The NSA published an advisory on 2 December 2026 telling operators of national security systems to immediately accelerate the move to post-quantum cryptography. Hacker News carried it at 2,412 points, the day's top story, and Cloudflare followed on 3 December committing to being fully post-quantum in 2027. Every practitioner now needs the same thing and nobody has published it: a plain table of what to change, in what order, and how long each step takes.",
   "build": "Two parts. First a static table: layer (TLS terminator, SSH, VPN, code signing, secrets store, certificate authority), current state, the PQC option, effort in days, and the primary source for each row. Second, and this is the reason to build it at all, a checker that takes a hostname, completes a TLS handshake, reads the negotiated key-exchange group, and reports 'negotiates X25519MLKEM768' or 'does not negotiate a PQC group'. The handshake is a dozen lines of Python and needs no third-party service.",
   "build_hours": 10,
@@ -10980,7 +10980,7 @@
   "data_needed": "NSA advisory text (2 Dec 2026); CNSA 2.0 algorithm set; Filippo Valsorda's analysis (2 Dec 2026); Cloudflare's 2027 commitment (3 Dec 2026); OpenSSH post-quantum documentation. Per-layer effort estimates are the owner's own judgement and must be labelled as such.",
   "risk": "Low brand safety, high accuracy risk. Every claim cites a primary source with a date. Never state that a system 'is secure' — only what group it negotiates. No advice framed as a compliance guarantee.",
   "source_trend": "https://crosswalk.to/crosswalk/hn-news",
-  "notion_url": "https://app.notion.com/p/42bd732a925f815ca7f7ddabd4caf611"
+  "notion_url": "https://app.notion.com/p/428d732a925f813ca0c2e66410ef2672"
  },
  {
   "slug": "anthropic-india-applied-ai-lab-watch",
