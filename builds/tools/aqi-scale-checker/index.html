@@ -1,154 +1,558 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Two Delhies — the CPCB vs US AQI scale converter</title>
+<meta name="description" content="One PM2.5 or PM10 reading, two official indices. See the CPCB national AQI and the US EPA AQI side by side, the gap between them, and the GRAP stage the Indian number sits in.">
 <style>
-:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--accent-soft:#f3e4dc;--ok:#2f6b3a;--warn:#8a5a00;--bad:#9c2a1c}
-@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--accent-soft:#33221a;--ok:#7fb98a;--warn:#d6a640;--bad:#e0705f}}
+:root{
+  --bg:#f4f2ec; --surface:#fffefb; --surface-2:#efece3; --ink:#16212b; --dim:#5d6a72;
+  --rule:#d9d3c5; --rule-strong:#bdb5a3; --accent:#a55f0e; --accent-soft:#f2e4cf;
+  --slate:#1e3240; --marker:#16212b;
+  --good:#2f7d32; --sat:#6f9c1c; --mod:#b58900; --poor:#c2570a; --vpoor:#a52020; --sev:#6d1414;
+  --shadow:0 1px 0 rgba(22,33,43,.04),0 12px 28px -18px rgba(22,33,43,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11161b; --surface:#1a2026; --surface-2:#222a31; --ink:#eef2f4; --dim:#95a1aa;
+    --rule:#2b343c; --rule-strong:#3d4852; --accent:#e29a52; --accent-soft:#2c2419;
+    --slate:#c9d6de; --marker:#eef2f4;
+    --good:#4fae54; --sat:#96c23a; --mod:#d9ad2b; --poor:#e5792c; --vpoor:#d4483f; --sev:#a8443c;
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 14px 30px -20px rgba(0,0,0,.9);
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:0 20px 64px}
-header{padding:40px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:26px}
-.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
-.sub{color:var(--dim);margin:0;max-width:62ch}
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px;margin-bottom:20px}
-label{display:block;font:600 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
-input[type=number]{width:100%;font:inherit;font-size:1.4rem;padding:12px 14px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
-input[type=range]{width:100%;margin-top:14px}
-.hint{font-size:.82rem;color:var(--dim);margin-top:8px}
-.out{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-@media(max-width:560px){.out{grid-template-columns:1fr}}
-.box{border:1px solid var(--rule);border-radius:4px;padding:16px 18px;background:var(--bg)}
-.box h3{margin:0 0 2px;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.big{font-size:2.5rem;line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.band{font-size:.86rem;margin-top:4px;font-weight:600}
-.gap{margin-top:22px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 4px 4px 0}
-.gap b{font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-.grap{margin-top:16px;font-size:.88rem;padding:12px 14px;border:1px dashed var(--rule);border-radius:4px}
-.grap b{font-weight:700}
-h2{font-size:1.05rem;margin:34px 0 8px;letter-spacing:-.01em}
-p{margin:0 0 12px}
-code{font:12.5px/1.5 ui-monospace,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:2px}
-.formula{font:12.5px/1.7 ui-monospace,monospace;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px;overflow-x:auto;white-space:pre}
-footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;color:var(--dim);font-size:.82rem}
-.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-</style></head><body><div class="wrap">
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  background-image:
+    linear-gradient(var(--rule) 1px,transparent 1px),
+    linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:96px 96px; background-position:-1px -1px;
+  background-blend-mode:normal;
+}
+@media (prefers-color-scheme:dark){ body{background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);} }
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% -10%,rgba(255,255,255,.75),transparent 62%);}
+@media (prefers-color-scheme:dark){body::before{background:radial-gradient(ellipse at 50% -10%,rgba(80,110,130,.18),transparent 62%);}}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+
+/* ---------- header ---------- */
+header{padding:44px 0 26px}
+.kicker{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+h1{font-size:clamp(2rem,5.4vw,3rem);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;font-weight:600}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:56ch;margin:0}
+.sub b{color:var(--ink);font-weight:600}
+
+/* ---------- proof strip ---------- */
+.proof{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:30px 0 34px}
+.proof .cell{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;box-shadow:var(--shadow)}
+.proof .cell .lab{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.proof .cell .n{font:600 2.35rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.proof .cell .band{font-size:.83rem;color:var(--dim);margin-top:5px}
+.proof .vs{display:flex;align-items:center;justify-content:center;font:600 10px/1 ui-monospace,Menlo,monospace;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:0 2px}
+.proof .n-cpcb{color:var(--vpoor)} .proof .n-us{color:var(--sev)}
+@media (max-width:620px){.proof{grid-template-columns:1fr;gap:8px}.proof .vs{padding:2px 0;justify-content:flex-start}}
+
+/* ---------- converter ---------- */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;box-shadow:var(--shadow);margin-bottom:22px}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 20px;border-bottom:1px solid var(--rule)}
+.panel-h h2{font-size:.95rem;margin:0;font-weight:600;letter-spacing:-.005em}
+.panel-h .hint{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.panel-b{padding:20px}
+.field-row{display:grid;grid-template-columns:1fr 150px;gap:18px;align-items:end}
+@media (max-width:560px){.field-row{grid-template-columns:1fr}}
+label.lbl{display:block;font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+input[type=number]{width:100%;font:600 1.7rem/1.2 ui-monospace,Menlo,monospace;letter-spacing:-.02em;
+  color:var(--ink);background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:3px;
+  padding:11px 13px;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--accent);height:22px}
+.seg{display:inline-flex;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden}
+.seg button{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--dim);border:0;padding:9px 13px;cursor:pointer;transition:background .12s,color .12s}
+.seg button+button{border-left:1px solid var(--rule-strong)}
+.seg button[aria-pressed=true]{background:var(--slate);color:var(--bg)}
+.seg button:hover:not([aria-pressed=true]){background:var(--surface-2);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.presets button{font:500 12px/1 inherit;font-family:inherit;background:var(--surface-2);color:var(--ink);
+  border:1px solid var(--rule);border-radius:99px;padding:7px 12px;cursor:pointer;transition:border-color .12s,background .12s}
+.presets button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.presets button b{font-family:ui-monospace,Menlo,monospace;font-weight:600}
+
+/* ---------- instrument ---------- */
+.axis{position:relative;margin:26px 0 8px;padding:0 0 22px}
+.strip{margin-bottom:14px}
+.strip-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.strip-top .name{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.strip-top .val{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums}
+.bands{display:flex;height:34px;border-radius:2px;overflow:hidden;border:1px solid var(--rule-strong)}
+.band{position:relative;min-width:0;transition:opacity .15s}
+.band span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;padding:0 2px}
+.band.dim{opacity:.34}
+.marker{position:absolute;top:0;bottom:22px;width:2px;background:var(--marker);transform:translateX(-1px);pointer-events:none;
+  transition:left .18s cubic-bezier(.2,.8,.2,1)}
+.marker::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--marker)}
+.marker::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid var(--marker)}
+.ticks{display:flex;justify-content:space-between;font:500 10px/1 ui-monospace,Menlo,monospace;
+  color:var(--dim);border-top:1px solid var(--rule);padding-top:7px;margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* ---------- result ---------- */
+.result{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule)}
+.result .side{padding:20px}
+.result .side+.side{border-left:1px solid var(--rule)}
+@media (max-width:560px){.result{grid-template-columns:1fr}.result .side+.side{border-left:0;border-top:1px solid var(--rule)}}
+.side .who{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.side .big{font:600 3.1rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.04em;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:9px}
+.side .big .cat{font:600 .8rem/1 inherit;font-family:inherit;letter-spacing:.01em;color:var(--dim)}
+.side .arith{font:500 11px/1.55 ui-monospace,Menlo,monospace;color:var(--dim);margin-top:11px;
+  border-left:2px solid var(--rule-strong);padding-left:10px;overflow-wrap:anywhere}
+.gap{display:flex;align-items:center;gap:14px;padding:15px 20px;background:var(--accent-soft);
+  border-top:1px solid var(--rule);flex-wrap:wrap}
+.gap .g-num{font:600 1.55rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.gap .g-txt{font-size:.92rem;color:var(--ink);flex:1;min-width:200px}
+.grap{display:flex;align-items:center;gap:12px;padding:13px 20px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.grap .tag{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--bg);background:var(--slate);padding:5px 8px;border-radius:2px}
+.grap .txt{font-size:.9rem;color:var(--dim);flex:1;min-width:220px}
+.grap .txt b{color:var(--ink)}
+
+/* ---------- tables / prose ---------- */
+section{margin:44px 0 0}
+.sec-label{display:flex;align-items:center;gap:11px;margin-bottom:16px;
+  font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--rule)}
+h2.sec{font-size:1.5rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;font-weight:600}
+h3{font-size:1.02rem;margin:26px 0 8px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+p.lede{font-size:1.06rem;color:var(--ink)}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
+caption{caption-side:top;text-align:left;padding:12px 14px 10px;font:600 9.5px/1.4 ui-monospace,Menlo,monospace;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule)}
+th,td{text-align:left;padding:8px 13px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font:600 9.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+  background:var(--surface-2);position:sticky;top:0}
+td.num{font-family:ui-monospace,Menlo,monospace;text-align:right}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+tr.hit td{background:var(--accent-soft)}
+tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.method{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 3px 3px 0;padding:18px 20px;margin:18px 0}
+.method .formula{font:600 .95rem/1.9 ui-monospace,Menlo,monospace;background:var(--surface-2);
+  padding:11px 13px;border-radius:2px;overflow-x:auto;margin:0 0 12px;white-space:nowrap}
+.method p{font-size:.9rem;color:var(--dim);margin:0 0 8px}
+.method p:last-child{margin:0}
+.method p b{color:var(--ink)}
+details.faq{border-bottom:1px solid var(--rule);padding:2px 0}
+details.faq summary{cursor:pointer;padding:13px 26px 13px 0;font-weight:600;position:relative;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:2px;top:11px;font:400 1.15rem/1 ui-monospace,monospace;color:var(--accent)}
+details.faq[open] summary::after{content:"–"}
+details.faq .a{padding:0 0 14px;color:var(--dim);font-size:.94rem;max-width:66ch}
+details.faq .a p{margin:0 0 8px}
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--dim)}
+footer h2{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+footer ol{margin:0;padding-left:18px}
+footer li{margin-bottom:7px;max-width:72ch;overflow-wrap:break-word}
+footer a{color:var(--accent);text-underline-offset:2px}
+.note{font-size:.84rem;color:var(--dim);font-style:italic;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
 <header>
-<div class="kicker">airqualitynearme &middot; free tool &middot; no login</div>
-<h1>Why your phone says 464 and CPCB says 285</h1>
-<p class="sub">Two official scales read the same air. Enter a PM2.5 concentration and see both indices, both bands and the GRAP stage the CPCB number triggers. Nothing is stored, nothing is sent.</p>
+  <div class="kicker">Air quality · two official scales</div>
+  <h1>Two readings, <em>one air</em></h1>
+  <p class="sub">Two dashboards, one city, one hour. On the morning of 3 December 2026 AQI.in showed Delhi at <b>489</b> on the US scale (PM2.5 320&nbsp;µg/m³); the CPCB bulletin showed <b>307</b>. Convert that same 320 through both tables and you get 489 and 428 — so <b>61 of the 182 points are the scale</b>, and the rest is what each figure averages.</p>
 </header>
 
+<div class="proof" aria-label="Delhi readings on the morning of 3 December 2026">
+  <div class="cell">
+    <div class="lab">CPCB national AQI</div>
+    <div class="n n-cpcb">307</div>
+    <div class="band">Very poor · city figure, 6 am</div>
+  </div>
+  <div class="vs">same city<br>same hour</div>
+  <div class="cell">
+    <div class="lab">US EPA AQI (AQI.in)</div>
+    <div class="n n-us">489</div>
+    <div class="band">Hazardous · 6:41 am, PM2.5 320 µg/m³</div>
+  </div>
+</div>
+
 <div class="panel">
-<label for="pm">PM2.5, 24-hour average &mdash; &micro;g/m&sup3;</label>
-<input id="pm" type="number" min="0" max="500" step="1" value="120" inputmode="numeric">
-<input id="rng" type="range" min="0" max="500" step="1" value="120">
-<p class="hint">CPCB publishes this as &ldquo;PM2.5&rdquo; on every station card. Anything from 0 to 500 works; above 500 both scales are clamped at their top breakpoint.</p>
+  <div class="panel-h">
+    <h2>Convert a concentration</h2>
+    <span class="hint" id="avgHint">24-hour average</span>
+  </div>
+  <div class="panel-b">
+    <div class="field-row">
+      <div>
+        <label class="lbl" for="conc">Concentration (µg/m³)</label>
+        <input id="conc" type="number" min="0" max="600" step="0.1" value="320" inputmode="decimal" aria-describedby="avgHint">
+      </div>
+      <div>
+        <label class="lbl" for="pol">Pollutant</label>
+        <div class="seg" role="group" aria-label="Pollutant">
+          <button type="button" id="pol-pm25" aria-pressed="true" data-pol="pm25">PM2.5</button>
+          <button type="button" id="pol-pm10" aria-pressed="false" data-pol="pm10">PM10</button>
+        </div>
+      </div>
+    </div>
+    <input id="slider" type="range" min="0" max="500" step="1" value="320" aria-label="Concentration slider">
+    <div class="presets" id="presets">
+      <button type="button" data-v="60">60 <b>· CPCB standard</b></button>
+      <button type="button" data-v="120">120 <b>· Poor ceiling</b></button>
+      <button type="button" data-v="250">250 <b>· Severe floor</b></button>
+      <button type="button" data-v="320">320 <b>· Delhi, 3 Dec 6:41 am</b></button>
+    </div>
+  </div>
 
-<div class="out">
-  <div class="box"><h3>India &mdash; CPCB NAQI sub-index</h3><div class="big" id="cpcb">&mdash;</div><div class="band" id="cpcbband">&mdash;</div></div>
-  <div class="box"><h3>US EPA AQI (what most apps show)</h3><div class="big" id="us">&mdash;</div><div class="band" id="usband">&mdash;</div></div>
+  <div class="panel-b" style="padding-top:4px">
+    <div class="axis" id="axis">
+      <div class="strip">
+        <div class="strip-top"><span class="name">CPCB · India NAQI</span><span class="val" id="cpcbVal">—</span></div>
+        <div class="bands" id="cpcbBands"></div>
+      </div>
+      <div class="strip">
+        <div class="strip-top"><span class="name">US EPA · AQI</span><span class="val" id="usVal">—</span></div>
+        <div class="bands" id="usBands"></div>
+      </div>
+      <div class="marker" id="marker" style="left:64%"></div>
+      <div class="ticks"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="side">
+      <div class="who">CPCB national AQI</div>
+      <div class="big"><span id="cpcbNum">428</span><span class="cat" id="cpcbCat">Severe</span></div>
+      <div class="arith" id="cpcbArith"></div>
+    </div>
+    <div class="side">
+      <div class="who">US EPA AQI</div>
+      <div class="big"><span id="usNum">489</span><span class="cat" id="usCat">Hazardous</span></div>
+      <div class="arith" id="usArith"></div>
+    </div>
+  </div>
+
+  <div class="gap">
+    <span class="g-num" id="gapNum">61</span>
+    <span class="g-txt" id="gapTxt"></span>
+  </div>
+
+  <div class="grap">
+    <span class="tag" id="grapTag">GRAP II</span>
+    <span class="txt" id="grapTxt"></span>
+  </div>
 </div>
 
-<div class="gap" id="gapbox">&nbsp;</div>
-<div class="grap" id="grapbox">&nbsp;</div>
-</div>
+<section>
+  <div class="sec-label">Why the two numbers differ</div>
+  <h2 class="sec">Same particles, different arithmetic</h2>
+  <p class="lede">Neither index is wrong. Each turns a concentration into a 0–500 number using its own breakpoint table, and the tables were set for different purposes. India's table spreads six bands across the range Delhi reaches in winter. The US table is built around American concentrations, where 9&nbsp;µg/m³ is already the top of "good".</p>
+  <p>The result is not a constant offset. The two scales cross over twice. Below about <b>81&nbsp;µg/m³</b> the US index reads higher; between roughly <b>81 and 282&nbsp;µg/m³</b> India's index reads higher, because its middle band is steep — 30&nbsp;µg/m³ of extra PM2.5 buys 100 index points between 61 and 90; above about <b>282&nbsp;µg/m³</b> the US index pulls ahead again, because its top band is capped at 500 for 325.4&nbsp;µg/m³ while India's runs on to 500&nbsp;µg/m³.</p>
+</section>
 
-<h2>Today&rsquo;s published readings, side by side</h2>
-<p>These are the numbers as each publisher printed them on 30 November 2026. They are not the same measurement, which is the whole point.</p>
-<table>
-<thead><tr><th>Source &amp; time</th><th>Number</th><th>Scale</th><th>Band as published</th></tr></thead>
-<tbody>
-<tr><td>CPCB via Swechha, 19:00 IST, 30 Nov 2026</td><td class="n">285</td><td>CPCB city mean</td><td>Very Poor</td></tr>
-<tr><td>CPCB via Swechha, 19:00 IST, 30 Nov 2026</td><td class="n">389</td><td>CPCB worst monitor</td><td>Very Poor</td></tr>
-<tr><td>AQI.in via Livemint, 08:01 IST, 30 Nov 2026</td><td class="n">464</td><td>US AQI</td><td>Hazardous</td></tr>
-<tr><td>Times Now, 06:00 IST, 30 Nov 2026</td><td class="n">287</td><td>CPCB</td><td>Poor</td></tr>
-<tr><td>CPCB 24-h average, 29 Nov 2026 (HT)</td><td class="n">299</td><td>CPCB</td><td>Poor</td></tr>
-</tbody>
-</table>
-<p class="hint">A 179-point gap between 285 and 464 is not a mistake by either publisher. It is a different scale, a different averaging window and, often, a different monitor.</p>
+<section>
+  <div class="sec-label">The two breakpoint tables</div>
+  <h2 class="sec">PM2.5, 24-hour, both scales</h2>
+  <div class="tablewrap">
+    <table id="bpTable">
+      <caption id="bpCaption">PM2.5 breakpoints — the band your reading falls in is highlighted</caption>
+      <thead><tr><th>Band</th><th class="num">CPCB µg/m³</th><th class="num">CPCB index</th><th class="num">US µg/m³</th><th class="num">US index</th></tr></thead>
+      <tbody id="bpBody"></tbody>
+    </table>
+  </div>
+  <p class="note">CPCB publishes six bands and an open top; the tool closes the top band at 500 µg/m³ so the arithmetic is finite. The US table has been in force since 6 May 2024.</p>
+</section>
 
-<h2>What the tool actually computes</h2>
-<p>Both indices are piecewise-linear interpolations of the same concentration. Only the breakpoints differ, and India&rsquo;s are far more permissive at the low end.</p>
-<div class="formula" id="formula"></div>
+<section>
+  <div class="sec-label">Method</div>
+  <h2 class="sec">The formula, and the weight of every input</h2>
+  <div class="method">
+    <div class="formula">I = I_lo + (C − C_lo) / (C_hi − C_lo) × (I_hi − I_lo)</div>
+    <p><b>I</b> is the sub-index, <b>C</b> the concentration, and the lo/hi pair the band the concentration falls in. Both agencies use this identical linear interpolation; only the breakpoint tables differ.</p>
+    <p><b>Weights.</b> Concentration carries weight <b>1.00</b> — it is the only measured input. Band selection carries <b>1.00</b> and is exclusive: a reading uses exactly one band per scale. Interpolation carries <b>1.00</b> inside that band. The two indices are never blended, so neither is weighted against the other; the gap is a plain subtraction, <b>US − CPCB</b>, weight <b>1.00</b>. The GRAP stage is read from the CPCB index alone, weight <b>1.00</b>.</p>
+    <p><b>CPCB</b> truncates the concentration to a whole number before banding, as its published method does. <b>US EPA</b> uses the concentration as entered, to one decimal. Neither figure is a health verdict: a band is a description of the air, not advice about a person.</p>
+  </div>
+</section>
 
-<h2>Three things this page will not do</h2>
-<p><b>It will not convert a CPCB index back into a concentration.</b> A sub-index is a band, not a measurement; several concentrations share one index value. Enter the PM2.5 figure instead.</p>
-<p><b>It will not tell you the air is safe.</b> The CPCB &ldquo;Poor&rdquo; band starts at 201, which on the US scale is already &ldquo;Very Unhealthy&rdquo;. If a page says 285 is merely Poor, the page is using the Indian scale and saying so matters.</p>
-<p><b>It will not average your city.</b> A city mean hides a monitor reading 389. Where a station board exists, read the worst monitor, not the average.</p>
+<section>
+  <div class="sec-label">Questions</div>
+  <h2 class="sec">What people ask when the numbers disagree</h2>
+
+  <details class="faq"><summary>Why does my phone show a much higher AQI than the CPCB bulletin?</summary>
+    <div class="a"><p>Most phone weather apps and several Indian air-quality sites report the <b>US EPA</b> index, not India's national AQI. At 320 µg/m³ of PM2.5 the US index reads 489 and the CPCB index reads 428 — 61 points apart on the same air. Check which scale the app names; if it says "hazardous", it is almost certainly the US scale, because CPCB has no hazardous band at all.</p><p>The gap is not always in that direction. At 120 µg/m³ India's index reads 300 and the US index reads 196.</p></div>
+  </details>
+
+  <details class="faq"><summary>Is the US AQI wrong for India?</summary>
+    <div class="a"><p>Not wrong, just built for a different range. The US breakpoints were set against American concentrations and were revised on 6 May 2024 when the annual PM2.5 standard fell to 9 µg/m³. India's table was set in 2014 against Indian conditions, with a "severe" band that only opens at 250 µg/m³. Both are linear interpolations of a concentration; neither measures the dose a particular person receives.</p></div>
+  </details>
+
+  <details class="faq"><summary>Which number should I quote?</summary>
+    <div class="a"><p>Quote the one whose scale you name. "Delhi's AQI is 307" is ambiguous; "Delhi's CPCB AQI is 307" and "Delhi's US AQI is 489" are both checkable. If you are writing for an Indian audience, the CPCB figure is the one the government publishes and the one GRAP is keyed to.</p></div>
+  </details>
+
+  <details class="faq"><summary>Does a GRAP stage start automatically at 301?</summary>
+    <div class="a"><p>No. GRAP stages begin at Delhi AQI 201, 301, 401 and above 450, but a stage is in force only when CAQM's GRAP sub-committee orders it — sometimes ahead of a forecast. The threshold says when the commission may act, not that it has.</p></div>
+  </details>
+
+  <details class="faq"><summary>Why is my PM10 number so much higher than my PM2.5?</summary>
+    <div class="a"><p>They measure different size fractions. PM10 includes everything up to 10 micrometres, dust included; PM2.5 stops at 2.5. On 3 December 2026 at 6:41 am Delhi read PM2.5 320 and PM10 447 µg/m³ — a 127-point gap that usually means dust is carrying a large share of the mass. Switch the pollutant toggle above to see how each scale treats the PM10 figure.</p></div>
+  </details>
+</section>
 
 <footer>
-<p>Breakpoints: CPCB National Air Quality Index technical document (PM2.5, 24-hour); US EPA AQI technical assistance document (PM2.5, 24-hour). GRAP stage thresholds from CAQM&rsquo;s Graded Response Action Plan, revision 21.11.2025. Readings as published on 30 November 2026, each attributed above.</p>
-<p>Built as a staging page for airqualitynearme. Not indexed. No tracking, no cookies, no network calls.</p>
+  <h2>Sources, with dates</h2>
+  <ol>
+    <li>CPCB, <em>How is AQI Calculated?</em> — breakpoints, the sub-index formula and the worked examples (51 at 31 µg/m³, 75 at 45, 100 at 60). <a href="https://app.cpcbccr.com/ccr_docs/How_AQI_Calculated.pdf">app.cpcbccr.com/ccr_docs/How_AQI_Calculated.pdf</a></li>
+    <li>US EPA, <em>AQI Breakpoints</em> reference table, page dated 2 December 2026. <a href="https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html">aqs.epa.gov</a></li>
+    <li>US EPA, <em>Final Updates to the Air Quality Index for Particulate Matter</em>, final rule published 6 March 2024, effective 6 May 2024. <a href="https://www.federalregister.gov/documents/2024/03/06/2024-02637/reconsideration-of-the-national-ambient-air-quality-standards-for-particulate-matter">federalregister.gov</a></li>
+    <li>Livemint, 3 December 2026, 7:17 am IST — Delhi US AQI 489 at 6:41 am, PM2.5 320 µg/m³, PM10 447 µg/m³. <a href="https://www.livemint.com/news/india/delhi-aqi-today-capital-wakes-up-to-hazardous-air-as-pollution-index-hits-489-most-polluted-indian-city-hits-824-11796262118961.html">livemint.com</a></li>
+    <li>Hindustan Times, 3 December 2026, 7:30 am IST — CPCB AQI 307 at 6 am, up from 293 at 4 pm on 2 December. <a href="https://www.hindustantimes.com/india-news/shallow-fog-engulfs-delhi-as-aqi-deteriorates-to-very-poor-101796263181426.html">hindustantimes.com</a></li>
+    <li>CAQM GRAP schedule as revised 21 November 2025, thresholds as summarised by Swechha, 3 December 2026. <a href="https://swechha.in/now/air">swechha.in/now/air</a></li>
+  </ol>
+  <p class="note">Built as a staging prototype. Every figure on this page carries a source and a date. It describes air, it does not advise anyone medically.</p>
 </footer>
+
 </div>
+
 <script>
-var CPCB=[[0,30,0,50],[30,60,51,100],[60,90,101,200],[90,120,201,300],[120,250,301,400],[250,500,401,500]];
-var US=[[0,12.0,0,50],[12.1,35.4,51,100],[35.5,55.4,101,150],[55.5,150.4,151,200],[150.5,250.4,201,300],[250.5,350.4,301,400],[350.5,500.4,401,500]];
-function sub(tbl,c){
-  if(c<=tbl[0][0])return tbl[0][2];
-  for(var i=0;i<tbl.length;i++){
-    var lo=tbl[i][0],hi=tbl[i][1],ilo=tbl[i][2],ihi=tbl[i][3];
-    if(c>=lo&&c<=hi){return Math.round(ilo+(c-lo)/(hi-lo)*(ihi-ilo));}
+(function(){
+  "use strict";
+
+  var T = {
+    pm25: {
+      label: "PM2.5", avg: "24-hour average", max: 500,
+      cpcb: {
+        lo:   [0, 31, 61, 91, 121, 251],
+        hi:   [30, 60, 90, 120, 250, 500],
+        ilo:  [0, 51, 101, 201, 301, 401],
+        ihi:  [50, 100, 200, 300, 400, 500],
+        names:["Good","Satisfactory","Moderately polluted","Poor","Very poor","Severe"],
+        cols: ["var(--good)","var(--sat)","var(--mod)","var(--poor)","var(--vpoor)","var(--sev)"],
+        short:["Good","Satisf.","Moderate","Poor","Very poor","Severe"]
+      },
+      us: {
+        lo:   [0, 9.0, 35.4, 55.4, 125.4, 225.4, 325.4],
+        hi:   [9.0, 35.4, 55.4, 125.4, 225.4, 325.4, 500],
+        ilo:  [0, 51, 101, 151, 201, 301, 500],
+        ihi:  [50, 100, 150, 200, 300, 500, 500],
+        names:["Good","Moderate","Unhealthy for sensitive groups","Unhealthy","Very unhealthy","Hazardous","Hazardous"],
+        cols: ["var(--good)","var(--sat)","var(--mod)","var(--poor)","var(--vpoor)","var(--sev)","var(--sev)"],
+        short:["Good","Moderate","USG","Unhealthy","V. unhealthy","Hazardous","Hazardous"]
+      }
+    },
+    pm10: {
+      label: "PM10", avg: "24-hour average", max: 600,
+      cpcb: {
+        lo:   [0, 51, 101, 251, 351, 431],
+        hi:   [50, 100, 250, 350, 430, 600],
+        ilo:  [0, 51, 101, 201, 301, 401],
+        ihi:  [50, 100, 200, 300, 400, 500],
+        names:["Good","Satisfactory","Moderately polluted","Poor","Very poor","Severe"],
+        cols: ["var(--good)","var(--sat)","var(--mod)","var(--poor)","var(--vpoor)","var(--sev)"],
+        short:["Good","Satisf.","Moderate","Poor","Very poor","Severe"]
+      },
+      us: {
+        lo:   [0, 55, 155, 255, 355, 425, 505],
+        hi:   [54, 154, 254, 354, 424, 504, 604],
+        ilo:  [0, 51, 101, 151, 201, 301, 500],
+        ihi:  [50, 100, 150, 200, 300, 500, 500],
+        names:["Good","Moderate","Unhealthy for sensitive groups","Unhealthy","Very unhealthy","Hazardous","Hazardous"],
+        cols: ["var(--good)","var(--sat)","var(--mod)","var(--poor)","var(--vpoor)","var(--sev)","var(--sev)"],
+        short:["Good","Moderate","USG","Unhealthy","V. unhealthy","Hazardous","Hazardous"]
+      }
+    }
+  };
+
+  var GRAP = [
+    {min:450.0001, tag:"GRAP IV", txt:"above 450 — the Severe+ stage"},
+    {min:401,      tag:"GRAP III", txt:"401–450 — the Severe stage"},
+    {min:301,      tag:"GRAP II", txt:"301–400 — the Very Poor stage"},
+    {min:201,      tag:"GRAP I", txt:"201–300 — the Poor stage"},
+    {min:-1,       tag:"Below GRAP", txt:"under 201 — no GRAP stage threshold applies"}
+  ];
+
+  function bandIndex(c, t){
+    for (var i=0;i<t.lo.length;i++){
+      if (c <= t.hi[i]) return i;
+    }
+    return t.lo.length-1;
   }
-  return tbl[tbl.length-1][3];
-}
-function bandCPCB(v){
-  if(v<=50)return["Good","ok"];if(v<=100)return["Satisfactory","ok"];
-  if(v<=200)return["Moderate","warn"];if(v<=300)return["Poor","warn"];
-  if(v<=400)return["Very Poor","bad"];return["Severe","bad"];
-}
-function bandUS(v){
-  if(v<=50)return["Good","ok"];if(v<=100)return["Moderate","ok"];
-  if(v<=150)return["Unhealthy for Sensitive Groups","warn"];if(v<=200)return["Unhealthy","warn"];
-  if(v<=300)return["Very Unhealthy","bad"];return["Hazardous","bad"];
-}
-function grap(v){
-  if(v<=200)return"No GRAP stage (Stage I applies from 201)";
-  if(v<=300)return"<b>GRAP Stage I</b> &mdash; Poor. Dust control, mechanised sweeping, water sprinkling.";
-  if(v<=400)return"<b>GRAP Stage II</b> &mdash; Very Poor. Coal, firewood and generator restrictions, parking charges up.";
-  if(v<=450)return"<b>GRAP Stage III</b> &mdash; Severe. Construction and demolition stop, BS-III petrol and BS-IV diesel cars barred.";
-  return"<b>GRAP Stage IV</b> &mdash; Severe plus. Trucks barred, schools move online, odd-even considered.";
-}
-function render(){
-  var c=parseFloat(document.getElementById('pm').value);
-  if(isNaN(c)||c<0)c=0;if(c>500)c=500;
-  var a=sub(CPCB,c),b=sub(US,c);
-  var ba=bandCPCB(a),bb=bandUS(b);
-  document.getElementById('cpcb').textContent=a;
-  document.getElementById('us').textContent=b;
-  document.getElementById('cpcbband').innerHTML='<span class="'+ba[1]+'">'+ba[0]+'</span>';
-  document.getElementById('usband').innerHTML='<span class="'+bb[1]+'">'+bb[0]+'</span>';
-  var d=b-a;
-  document.getElementById('gapbox').innerHTML='At <b>'+c+' &micro;g/m&sup3;</b> of PM2.5 the US number is <b>'+Math.abs(d)+' points '+(d>=0?'higher':'lower')+'</b> than the Indian one. '+
-    (d>0?'The same air, read stricter. This is why a phone screenshot and a CPCB bulletin disagree.':(d===0?'The two scales agree here, which happens only in a narrow band.':'The Indian scale reads higher at this concentration.'));
-  document.getElementById('grapbox').innerHTML='At CPCB '+a+': '+grap(a);
-  document.getElementById('rng').value=c;
-}
-document.getElementById('pm').addEventListener('input',render);
-document.getElementById('rng').addEventListener('input',function(){document.getElementById('pm').value=this.value;render();});
-document.getElementById('formula').textContent=
-"Index = Ilo + ((C - Clo) / (Chi - Clo)) x (Ihi - Ilo)\n\n"+
-"CPCB PM2.5 breakpoints  (C ug/m3 -> index)\n"+
-"   0-30 -> 0-50      30-60 -> 51-100     60-90 -> 101-200\n"+
-"  90-120 -> 201-300 120-250 -> 301-400 250-500 -> 401-500\n\n"+
-"US EPA PM2.5 breakpoints\n"+
-"  0-12.0 -> 0-50     12.1-35.4 -> 51-100   35.5-55.4 -> 101-150\n"+
-"  55.5-150.4 -> 151-200  150.5-250.4 -> 201-300\n"+
-"  250.5-350.4 -> 301-400 350.5-500.4 -> 401-500\n\n"+
-"Worked sample, C = 120 ug/m3\n"+
-"  CPCB: band 90-120 -> 201-300\n"+
-"        201 + ((120-90)/(120-90)) x (300-201) = 201 + 99 = 300\n"+
-"  US  : band 55.5-150.4 -> 151-200\n"+
-"        151 + ((120-55.5)/(150.4-55.5)) x (200-151)\n"+
-"      = 151 + (64.5/94.9) x 49 = 151 + 33.31 = 184\n"+
-"  Same 120 ug/m3: India says 300 (Very Poor), the US says 184 (Unhealthy).";
-render();
+
+  function subIndex(c, t, isCpcb){
+    // CPCB truncates the concentration to a whole number before banding.
+    var x = isCpcb ? Math.floor(c) : c;
+    if (x < 0) x = 0;
+    var i = bandIndex(x, t);
+    var clo = t.lo[i], chi = t.hi[i], ilo = t.ilo[i], ihi = t.ihi[i];
+    var v = ilo + (x - clo) / (chi - clo) * (ihi - ilo);
+    // both indices are defined on 0-500; a concentration past the top of a
+    // table is pinned to 500 rather than extrapolated past the scale.
+    var capped = v > 500;
+    if (capped) v = 500;
+    return { i:i, raw:v, val: Math.round(v), lo:clo, hi:chi, ilo:ilo, ihi:ihi, x:x, capped:capped };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var concEl = $("conc"), slider = $("slider"), marker = $("marker");
+  var state = { pol:"pm25" };
+
+  function current(){
+    var v = parseFloat(concEl.value);
+    if (isNaN(v) || v < 0) v = 0;
+    return v;
+  }
+
+  function buildBands(el, t){
+    el.innerHTML = "";
+    var total = t.hi[t.hi.length-1] - 0;
+    for (var i=0;i<t.lo.length;i++){
+      var span = t.hi[i] - t.lo[i];
+      var d = document.createElement("div");
+      d.className = "band";
+      d.style.flex = span + " 1 0";
+      d.style.background = t.cols[i];
+      d.setAttribute("data-i", i);
+      var s = document.createElement("span");
+      s.textContent = t.short[i];
+      d.appendChild(s);
+      el.appendChild(d);
+    }
+  }
+
+  function paintStrip(el, t, idx){
+    var kids = el.children;
+    for (var i=0;i<kids.length;i++){
+      kids[i].className = "band" + (i === idx ? "" : " dim");
+    }
+  }
+
+  function buildTable(){
+    var t = T[state.pol], body = $("bpBody");
+    body.innerHTML = "";
+    var n = Math.max(t.cpcb.lo.length, t.us.lo.length);
+    for (var i=0;i<n;i++){
+      var tr = document.createElement("tr");
+      var cName = t.cpcb.names[i] || "—";
+      var uName = t.us.names[i] || "—";
+      tr.setAttribute("data-i", i);
+      tr.innerHTML =
+        "<td>" + cName + "</td>" +
+        "<td class='num'>" + (t.cpcb.lo[i] !== undefined ? t.cpcb.lo[i] + "–" + t.cpcb.hi[i] : "—") + "</td>" +
+        "<td class='num'>" + (t.cpcb.ilo[i] !== undefined ? t.cpcb.ilo[i] + "–" + t.cpcb.ihi[i] : "—") + "</td>" +
+        "<td class='num'>" + (t.us.lo[i] !== undefined ? t.us.lo[i] + "–" + t.us.hi[i] : "—") + "</td>" +
+        "<td class='num'>" + (t.us.ilo[i] !== undefined ? t.us.ilo[i] + "–" + t.us.ihi[i] : "—") + "</td>";
+      body.appendChild(tr);
+    }
+  }
+
+  function highlightTable(ci, ui){
+    var rows = $("bpBody").children;
+    for (var i=0;i<rows.length;i++){
+      rows[i].className = (i === ci || i === ui) ? "hit" : "";
+    }
+  }
+
+  function render(){
+    var c = current();
+    var t = T[state.pol];
+    var cp = subIndex(c, t.cpcb, true);
+    var us = subIndex(c, t.us, false);
+
+    $("cpcbNum").textContent = cp.val;
+    $("cpcbCat").textContent = t.cpcb.names[cp.i];
+    $("usNum").textContent = us.val;
+    $("usCat").textContent = t.us.names[us.i];
+
+    $("cpcbArith").textContent =
+      cp.ilo + " + (" + cp.x + " − " + cp.lo + ") / (" + cp.hi + " − " + cp.lo + ") × (" + cp.ihi + " − " + cp.ilo + ") = " + cp.raw.toFixed(1) + " → " + cp.val + (cp.capped ? " (capped at 500)" : "");
+    $("usArith").textContent =
+      us.ilo + " + (" + (+us.x.toFixed(1)) + " − " + us.lo + ") / (" + us.hi + " − " + us.lo + ") × (" + us.ihi + " − " + us.ilo + ") = " + us.raw.toFixed(1) + " → " + us.val + (us.capped ? " (capped at 500)" : "");
+
+    var gap = us.val - cp.val;
+    $("gapNum").textContent = (gap > 0 ? "+" : "") + gap;
+    $("gapTxt").textContent = gap === 0
+      ? "The two scales agree at this concentration."
+      : (gap > 0
+        ? "points higher on the US scale for the same " + t.label + " reading. Below about 81 µg/m³ and above about 282 µg/m³ the US table runs ahead of India's."
+        : "points lower on the US scale for the same " + t.label + " reading. Between roughly 81 and 282 µg/m³ India's steeper middle band makes its index the higher of the two.");
+
+    var g = GRAP.find(function(x){ return cp.val > x.min; }) || GRAP[GRAP.length-1];
+    $("grapTag").textContent = g.tag;
+    $("grapTxt").innerHTML = "A city figure of " + cp.val + " sits in <b>" + g.txt + "</b>. A stage is in force only when CAQM orders it, sometimes ahead of a forecast — this is the threshold, not the status.";
+
+    $("cpcbVal").textContent = "index " + cp.val;
+    $("usVal").textContent = "index " + us.val;
+
+    var pct = Math.min(c, 500) / 500 * 100;
+    marker.style.left = pct + "%";
+
+    paintStrip($("cpcbBands"), t.cpcb, cp.i);
+    paintStrip($("usBands"), t.us, us.i);
+    highlightTable(cp.i, us.i);
+    $("avgHint").textContent = t.avg;
+  }
+
+  function setConc(v){
+    v = Math.max(0, Math.min(600, v));
+    concEl.value = (Math.round(v*10)/10);
+    slider.value = Math.min(500, Math.round(v));
+    render();
+  }
+
+  concEl.addEventListener("input", function(){
+    var v = parseFloat(concEl.value);
+    if (!isNaN(v)) slider.value = Math.min(500, Math.round(v));
+    render();
+  });
+  slider.addEventListener("input", function(){ setConc(parseFloat(slider.value)); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+    b.addEventListener("click", function(){ setConc(parseFloat(b.getAttribute("data-v"))); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.addEventListener("click", function(){
+      state.pol = b.getAttribute("data-pol");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(x){
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      buildBands($("cpcbBands"), T[state.pol].cpcb);
+      buildBands($("usBands"), T[state.pol].us);
+      buildTable();
+      render();
+    });
+  });
+
+  buildBands($("cpcbBands"), T[state.pol].cpcb);
+  buildBands($("usBands"), T[state.pol].us);
+  buildTable();
+  render();
+})();
 </script>
-</body></html>
+<noscript><p style="padding:20px;border:1px solid #ccc;margin:20px">This converter needs JavaScript. With it off, the tables and method above still stand.</p></noscript>
+</body>
+</html>

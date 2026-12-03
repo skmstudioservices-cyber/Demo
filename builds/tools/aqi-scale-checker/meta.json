@@ -1,20 +1,30 @@
 {
- "slug": "aqi-scale-checker",
- "title": "Two Delhies \u2014 the CPCB vs US AQI scale converter",
- "site": "airqualitynearme",
- "path": "/builds/tools/aqi-scale-checker/",
- "tier": "T0",
- "verdict": "SHIP NOW",
- "score": 39,
- "window_days": 120,
- "publish_by": "2026-12-02",
- "concept": "Why your phone says 464 and CPCB says 285 \u2014 the two-scale AQI converter",
- "computes": "CPCB sub-index = Ilo + ((C-Clo)/(Chi-Clo))*(Ihi-Ilo) over India's PM2.5 breakpoints; US AQI over EPA breakpoints; GRAP stage from the CPCB value",
- "sample": "C=120 ug/m3 -> CPCB 300 (Very Poor), US 184 (Unhealthy), gap 116",
- "sources": [
-  "https://swechha.in/now/air/india",
-  "https://www.livemint.com/news/india/delhi-aqi-today-national-capital-s-air-quality-improves-slightly-to-464-but-no-relief-for-residents-still-11796009163179.html",
-  "https://www.hindustantimes.com/cities/delhi-news/delhi-gets-cleanest-nov-in-11-yrs-101795973067801.html",
-  "https://caqm.nic.in/FileUploadDomain/WebsiteDocument/Home/News/GRAP%20Schedule7e3bd726-7308-484f-995f-7cb3fa705b8d.pdf"
- ]
+  "slug": "aqi-scale-checker",
+  "build_type": "tools",
+  "title": "Two Delhies — the CPCB vs US AQI scale converter",
+  "concept": "Why your phone says 464 and CPCB says 285 — the two-scale AQI converter (airqualitynearme)",
+  "status": "staging",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/aqi-scale-converter/",
+  "tier": "T0",
+  "score": 43,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-03",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2027-04-02",
+  "source_trend": "https://www.livemint.com/news/india/delhi-aqi-today-capital-wakes-up-to-hazardous-air-as-pollution-index-hits-489-most-polluted-indian-city-hits-824-11796262118961.html",
+  "source_date": "2026-12-03",
+  "formula": "I = I_lo + (C - C_lo) / (C_hi - C_lo) * (I_hi - I_lo), applied twice: once over the CPCB PM2.5/PM10 bands (concentration truncated to a whole number) and once over the US EPA 2024 bands. Gap = US - CPCB. GRAP stage read from the CPCB index at 201 / 301 / 401 / 450.",
+  "sample_run": "C = 320 ug/m3 PM2.5. CPCB: 401 + (320-251)/(500-251)*(500-401) = 428 (Severe). US EPA: 301 + (320-225.4)/(325.4-225.4)*(500-301) = 489 (Hazardous). Gap +61. Reproduces AQI.in's published 489 from its published 320.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in airqualitynearme's own stack; take title, meta and the three JSON-LD blocks from spec.md; wire the live CPCB/US pair at the top with the static 3 Dec 2026 pair as fallback; link from every city page; keep the 81 / 282 ug/m3 crossover paragraph.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/aqi-scale-checker/",
+  "notion_card": "https://app.notion.com/p/428d732a925f818197baf6c8d76d4cc5"
 }

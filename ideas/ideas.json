@@ -10116,5 +10116,73 @@
   "source_trend": "https://newsonair.gov.in/most-read/",
   "notion_url": "https://app.notion.com/p/42bd732a925f818a94e1c2dc7a5c7992",
   "revival_reason": "The naming and the template are right; the data does not exist and the window is ten days. A 2027 build, not a 2026 one."
+ },
+ {
+  "slug": "aqi-forecast-accuracy-scoreboard",
+  "title": "Did the AQI forecast get it right? — the weekly forecast-accuracy scoreboard",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 6,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 90,
+  "site": "airqualitynearme — /aqi-forecast-scoreboard/, linked from the scale converter and every city page",
+  "how_it_works": "One row per forecast day: the AIRWISE-Delhi bulletin's forecast band and value, the CPCB city mean actually recorded, and the error in points. A rolling 30-day mean error plus the worst misses of the month.",
+  "build": "Archive one AIRWISE-Delhi bulletin a day and pair it with the same day's CPCB city mean. Once 30 days exist the page is a table and one mean — 2 hours. The archive is the build; the page is an afternoon.",
+  "build_hours": 2,
+  "money": "Indirect. A link magnet for environment desks and a reason to return each smog season; routes to the city AQI pages and the purifier board on high-accuracy weeks.",
+  "pros": [
+   "Nobody in the Indian AQI space keeps a forecast track record",
+   "The quotable line (average error in points) is a number only this page would hold",
+   "Repeats every winter, so it is a T3 asset rather than a one-off"
+  ],
+  "cons": [
+   "The data does not exist yet — no downloadable archive of EWS bulletins",
+   "Invites 'the government got it wrong' framing on a health topic",
+   "The audience is journalists and researchers, not buyers"
+  ],
+  "fix": "Let Data Collector run a daily capture of the EWS bulletin for 30 days, then build from the archive in January 2027. Never start the page with an empty table.",
+  "reuse_as": "A 'how good is the forecast' block inside the city AQI pages and a weekly card on the station board",
+  "revisit_after": "2027-01-15",
+  "keywords": "delhi aqi forecast accuracy · air quality early warning system delhi · aqi prediction vs actual · did delhi aqi forecast come true — demand evidence: no volume figure sourced this run; shape inferred from the 3 Dec 2026 forecast-miss reporting (IPB News)",
+  "data_needed": "One archived AIRWISE-Delhi (ews.tropmet.res.in) bulletin per day with forecast band and value; the same-day CPCB city mean; a 30-day rolling window",
+  "risk": "Health topic. Report forecast error, never blame a person or an agency for an outcome. Attribute bulletins to IITM / MoES.",
+  "source_trend": "https://ipbnews.in/delhi-aqi-today-307-very-poor-3-december/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f818ba8d4f79569ead300"
+ },
+ {
+  "slug": "aqi-app-scale-lookup",
+  "title": "Which scale is your app on? — the app-by-app AQI scale lookup",
+  "verdict": "WEAK",
+  "notion_score": 29,
+  "revival": 5,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 180,
+  "site": "airqualitynearme — /which-aqi-app/, beside the scale converter",
+  "how_it_works": "A dated table: for each of six named apps, the reading shown, the concentration it implies, the scale it matches, the app version and the test date.",
+  "build": "Install each app, read its value at the same moment as a known concentration, and work out which breakpoint table reproduces it. Six apps is a two-hour audit; publish with the test date in the title.",
+  "build_hours": 3,
+  "money": "Weak and indirect. Keeps people on site after they arrive and routes to the purifier board. No affiliate path of its own.",
+  "pros": [
+   "Answers a question people ask in exactly those words during a smog week",
+   "Cheap as a one-off snapshot",
+   "Makes the converter more credible by naming who reports what"
+  ],
+  "cons": [
+   "Data cannot be gathered at scale — every row is a manual test",
+   "Goes stale after any app update; a stale row about a named company is a correction request",
+   "Turns a neutral explainer into testable claims about other people's software"
+  ],
+  "fix": "Publish a dated snapshot of six named apps with the method shown, never a 'current' list. Repeat monthly only if it earns links.",
+  "reuse_as": "A single 'which scale does your app use?' FAQ entry on the converter page, with the table as an optional appendix",
+  "revisit_after": "2026-12-20",
+  "keywords": "which aqi does google show · aqi.in vs cpcb · weather app aqi scale india · why does my app say hazardous — demand evidence: no volume figure sourced this run",
+  "data_needed": "Per app: reading shown, implied concentration, matched scale, app version, test date. No public source lists this.",
+  "risk": "Names third-party products. Every row is a claim about a specific app version on a specific date — publish method and date, correct on request, claim nothing about intent or accuracy.",
+  "source_trend": "https://www.livemint.com/news/india/delhi-aqi-today-capital-wakes-up-to-hazardous-air-as-pollution-index-hits-489-most-polluted-indian-city-hits-824-11796262118961.html",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81528d49e5439aa0c91d"
  }
 ]

@@ -1,72 +1,206 @@
 # Build spec — Two Delhies: the CPCB vs US AQI scale converter
 
-- **Site:** airqualitynearme (primary), bharatlive (secondary embed)
-- **Concept:** "Why your phone says 464 and CPCB says 285 — the two-scale AQI converter"
-- **Type:** Portfolio asset · **Tier:** T0/T4 hybrid (breaking numbers, structural question) · **Verdict:** SHIP NOW
-- **Score:** 39/45 · **Window:** evergreen through the winter AQI season; refresh daily while GRAP is live
-- **Money page:** air purifier CADR calculator and the air purifier running-cost board on airqualitynearme, plus city AQI pages carrying purifier affiliate
+- **Slug:** `aqi-scale-checker`
+- **Build type:** `tools` (a converter — it computes)
+- **Target site:** `airqualitynearme`
+- **Target URL path:** `/aqi-scale-converter/`
+- **Tier:** T0 breaking → T3 recurring (the page is built for the November–January smog season and refreshed every year)
+- **Window:** 120 days from 3 December 2026; hard stop 2 April 2027
+- **Publish by:** 2026-12-05
+- **Score:** 43/45 (raised from 42 on 3 Dec 2026 as the gap widened)
+- **Status:** staging — owner promotes
+- **Source trend:** Livemint, 3 December 2026, 7:17 am IST — https://www.livemint.com/news/india/delhi-aqi-today-capital-wakes-up-to-hazardous-air-as-pollution-index-hits-489-most-polluted-indian-city-hits-824-11796262118961.html
+
+## One-line pitch
+
+One PM2.5 reading, two official indices: see what the CPCB bulletin and the US EPA table make of the same air, the gap between them, and the GRAP stage the Indian number sits in.
+
+## Forced connection
+
+This works because airqualitynearme already shows AQI city by city, and the first question every visitor arrives with is why their phone disagrees with the government bulletin — a question the site currently answers only by implication.
+
+---
 
 ## Page structure, section by section
 
-1. **Hero.** Headline: "Why your phone says 464 and CPCB says 285". Sub: two official scales, same air, one converter. No login, no cookies, no network calls.
-2. **The converter.** One input (PM2.5 24-hour average in µg/m³) with a slider. Two output boxes: CPCB NAQI sub-index and US EPA AQI, each with its band and a colour. Below them: the point gap in plain words.
-3. **GRAP stage line.** Derived from the CPCB sub-index only, because GRAP is keyed to India's NAQI, not to a US reading. Stages I–IV, with the headline restriction for each.
-4. **Today's published readings table.** Five rows, each with publisher, time and scale. This is the section journalists screenshot.
-5. **The formula block.** Both breakpoint tables in full, plus one worked sample with the arithmetic shown.
-6. **Three things this page will not do.** Honesty block: cannot invert an index into a concentration; will not call 285 safe; will not average away the worst monitor.
-7. **FAQ (schema-marked).** Seven questions, below.
-8. **Internal links.** Station board, outdoor-window tool, purifier CADR calculator, purifier running-cost board, city AQI pages.
+### 1. Header
+Kicker `AIR QUALITY · TWO OFFICIAL SCALES`. H1 "Two readings, one air". Sub-headline carries today's pair and the split of the gap (61 of 182 points is the scale).
 
-## Data table — columns and sources
+### 2. Proof strip (above the fold)
+Two cells side by side: CPCB 307 (very poor, city figure, 6 am) and US EPA 489 (hazardous, 6:41 am, PM2.5 320 µg/m³), with "same city / same hour" between them. This is the screenshot people share. Every figure carries its time.
 
-| Column | Source | Cadence |
-|---|---|---|
-| PM2.5 concentration (µg/m³), 24-h | CPCB CAAQMS station feed, published per station | hourly |
-| CPCB city mean NAQI | CPCB daily bulletin | daily |
-| Worst-monitor NAQI | CPCB station feed, max of reporting stations | hourly |
-| US AQI citywide | AQI.in (third-party, US EPA scale) — labelled as third party | hourly |
-| GRAP stage in force | CAQM orders and PIB releases | on order |
-| Breakpoints, India | CPCB National Air Quality Index technical document, PM2.5 24-h | static |
-| Breakpoints, US | US EPA AQI technical assistance document, PM2.5 24-h | static |
+### 3. Converter panel
+- Pollutant toggle: PM2.5 / PM10 (both breakpoint tables are public; PM10 is what the "dust not smoke" question needs).
+- Number input, 0–600, step 0.1.
+- Slider, 0–500.
+- Four presets: 60 (CPCB's own standard), 120 (top of Poor), 250 (floor of Severe), 320 (Delhi, 3 Dec 6:41 am).
+- Twin band strips on a shared 0–500 µg/m³ axis with a moving marker — the visual argument that the band boundaries sit in different places.
+- Two result cards, each printing its own arithmetic line.
+- Gap line, signed, with the crossover explanation.
+- GRAP line: stage implied by the CPCB value, plus the CAQM caveat.
 
-Never print a city figure without the hour it was read. The 19:00 IST snapshot is used because it is the hour the station board reads.
+### 4. "Why the two numbers differ"
+The crossover section: below ~81 µg/m³ US reads higher; 81–282 CPCB reads higher; above ~282 US pulls ahead. This is the paragraph journalists will lift.
+
+### 5. Breakpoint table
+Both tables side by side for the selected pollutant, with the current reading's band highlighted.
+
+### 6. Method
+Formula written out, weights stated, CPCB truncation noted, "not a health verdict" line.
+
+### 7. FAQ (5 questions)
+Phone vs bulletin; is US AQI wrong for India; which number to quote; does GRAP start automatically; why PM10 is higher than PM2.5.
+
+### 8. Sources footer
+Six numbered sources with dates and links.
+
+---
+
+## Data table (columns and where each number comes from)
+
+| Column | What it holds | Source | Cadence |
+|---|---|---|---|
+| `observed_at` | timestamp with IST offset | CPCB / AQI.in as reported | hourly |
+| `city` | city name | CPCB CAAQMS feed | static list |
+| `cpcb_city_mean` | CPCB's own city average AQI | CPCB daily bulletin | daily, afternoon |
+| `cpcb_worst_monitor` | worst monitor AQI + station name | CPCB station feed | hourly |
+| `cpcb_band` | Good / Satisfactory / Moderate / Poor / Very poor / Severe | derived | — |
+| `us_aqi` | US EPA AQI, labelled third party | AQI.in via Livemint | hourly |
+| `pm25` | µg/m³, 24-h average | CPCB station feed / AQI.in | hourly |
+| `pm10` | µg/m³, 24-h average | CPCB station feed / AQI.in | hourly |
+| `grap_stage` | stage in force, if any | CAQM orders, via PIB | on order |
+| `source_url` | link to the article or bulletin | — | — |
+
+**Static rows shipped with the prototype (all 3 December 2026 unless stated):**
+
+| Time | Figure | Value | Source |
+|---|---|---|---|
+| 6:00 am | CPCB city AQI | 307 | Hindustan Times, 3 Dec 2026 |
+| 4:00 pm 2 Dec | CPCB city AQI | 293 | Hindustan Times, 3 Dec 2026 |
+| 1 Dec | CPCB daily bulletin | 284 | Hindustan Times, 3 Dec 2026 |
+| 6:41 am | US AQI (AQI.in) | 489 | Livemint, 3 Dec 2026 |
+| 6:41 am | PM2.5 / PM10 | 320 / 447 µg/m³ | Livemint, 3 Dec 2026 |
+| 12:00 pm | CPCB worst monitor (Sirifort) / city mean | 394 / 311 | Swechha, 3 Dec 2026 |
+| 11:00 am | GRAP stage in force | II | IITM AIRWISE-Delhi, 3 Dec 2026 |
+
+---
 
 ## Copy blocks
 
-- **Headline:** Why your phone says 464 and CPCB says 285
-- **Subhead:** Two official scales, one city, the same morning. Enter a PM2.5 number and see both — plus the GRAP stage the Indian number actually triggers.
-- **The quotable line:** *A CPCB reading of 285 is "Poor" in India and "Very Unhealthy" on the scale most phones use. Same air, two words, and only one of them makes you open a purifier.*
-- **CTA:** "Check your city's worst monitor →" (station board) and "Size the purifier your room actually needs →" (CADR calculator).
+**Headline:** Two readings, one air
+
+**Sub-headline:** Two dashboards, one city, one hour. On the morning of 3 December 2026 AQI.in showed Delhi at 489 on the US scale (PM2.5 320 µg/m³); the CPCB bulletin showed 307. Convert that same 320 through both tables and you get 489 and 428 — so 61 of the 182 points are the scale, and the rest is what each figure averages.
+
+**The quotable line:** *The same air reads 489 on the US scale and 428 on India's — and at 120 µg/m³ the direction reverses, with India's index 104 points ahead.*
+
+**Call to action (primary):** Enter your PM2.5 reading → see both indices, both bands, and the GRAP stage.
+**Call to action (secondary, below the converter):** "Check your city's reading on the airqualitynearme city pages."
+
+**Proof line for outreach emails:** "We reproduced AQI.in's published 489 from its published 320 µg/m³ using the EPA table in force since May 2024 — the pre-2024 table gives 369."
+
+---
 
 ## SEO
 
-- **Title:** AQI Scale Converter | Why CPCB Says 285 and Your Phone Says 464
-- **Meta description:** Two official AQI scales read the same air. Enter PM2.5 and see the CPCB and US EPA numbers, both bands, and the GRAP stage the Indian reading triggers.
-- **Schema:** `WebApplication` for the converter, `FAQPage` for the seven questions, `Dataset` for the readings table with `temporalCoverage` set to the snapshot hour.
-- **Crawlability:** static HTML, all content in the DOM before JavaScript runs, no client-side rendering, an `llms.txt` entry naming the breakpoint sources.
+**Title (formula `Target Keyword | Benefit`):**
+`CPCB vs US AQI: why your phone says 489 and CPCB says 307 | Converter`
 
-## FAQ block
+**Meta description (154 chars):**
+`One PM2.5 reading, two official indices. Convert µg/m³ to the CPCB national AQI and the US EPA AQI, see the gap, and find the GRAP stage.`
 
-1. Why does my phone show a much higher AQI than CPCB? — Different scale (US EPA vs India's NAQI), different averaging window, often a different monitor.
-2. Which AQI does Google show for Delhi? — Google surfaces multiple providers; the scale is stated per card. Check which one before quoting it.
-3. Is 285 a "Poor" AQI? — Yes on India's scale, where Poor is 201–300. On the US scale the same concentration reads far worse.
-4. What is GRAP Stage II? — The second of four CAQM stages, triggered at NAQI 301, carrying restrictions on coal, firewood and generators.
-5. Can I convert an AQI number into PM2.5? — Not reliably; an index is a band. Enter the concentration instead.
-6. Why does the city average differ from my locality? — A mean of 40+ monitors hides the worst one.
-7. Does this page store my input? — No. Everything runs in the browser.
+**H1:** Two readings, one air
 
-## Outreach list
+**Compact keywords (from the Notion card, with demand evidence):**
 
-| Outlet / person | Why they would cite it |
-|---|---|
-| Down To Earth (environment desk) | Runs scale-confusion explainers every winter; needs a citable converter |
-| The Hindu data team | Published the GRAP/NAQI distinction repeatedly; would link a breakpoint table |
-| Factly / Boom Live | Fact-check viral AQI screenshots; need the scale line in one sentence |
-| Swechha (swechha.in/now/air) | Publishes all-city CPCB snapshots; a converter is the natural companion link |
-| goodairapp.com | Tracks GRAP orders; complementary, not competing |
-| r/delhi, r/india weather threads | Screenshot-driven; the readings table travels |
-| X accounts of AQI bot builders | A stable formula block they can reuse |
+| Keyword | Intent | Demand evidence |
+|---|---|---|
+| cpcb aqi vs us aqi | comparison, high intent | no volume source obtained; the query shape is screenshot-driven (card note, 2 Dec 2026) |
+| aqi scale difference | comparison | same |
+| why is my aqi 464 | diagnosis, screenshot-driven | card note, 2 Dec 2026 |
+| aqi 285 meaning | band lookup | same |
+| aqi 455 meaning | band lookup | new variant, 3 Dec 2026 |
+| delhi aqi today live | news, high volume | same |
+| aqi near me | local, routes to city pages | same |
 
-## Effort
+No search-volume figure is printed here because none was obtained from a named source this run. Do not invent one.
 
-6 hours: 2 to build the converter and readings table, 2 for the copy and FAQ, 1 for schema and llms.txt, 1 for the station-board cross-links.
+**Schema (JSON-LD, three blocks):**
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CPCB vs US AQI scale converter",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "description": "Converts a PM2.5 or PM10 concentration into India's CPCB national AQI and the US EPA AQI, and states the GRAP stage the Indian value sits in."
+    },
+    {
+      "@type": "Dataset",
+      "name": "CPCB and US EPA PM2.5 / PM10 breakpoint tables",
+      "creator": [
+        { "@type": "Organization", "name": "Central Pollution Control Board, India" },
+        { "@type": "Organization", "name": "US Environmental Protection Agency" }
+      ],
+      "datePublished": "2024-05-06",
+      "license": "https://www.epa.gov/air-quality/aqi-breakpoints"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why does my phone show a higher AQI than the CPCB bulletin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most apps report the US EPA index. At 320 µg/m³ of PM2.5 the US index reads 489 and India's CPCB index reads 428." } },
+        { "@type": "Question", "name": "Is the US AQI wrong for India?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. It is a linear interpolation over a table built for American concentrations, revised on 6 May 2024. India's table was set in 2014 for Indian conditions." } },
+        { "@type": "Question", "name": "Does a GRAP stage start automatically at AQI 301?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Stages begin at 201, 301, 401 and above 450, but a stage is in force only when CAQM's GRAP sub-committee orders it." } },
+        { "@type": "Question", "name": "Which AQI number should I quote?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Quote the one whose scale you name. Delhi's CPCB AQI and Delhi's US AQI are different numbers for the same air." } }
+      ]
+    }
+  ]
+}
+```
+
+---
+
+## Internal links (money pages)
+
+| Anchor | Destination | Why |
+|---|---|---|
+| "air purifier sizing calculator" | `/air-purifier-cadr/` | the buyer arrives asking "which purifier for AQI 400" |
+| "purifier running cost" | `/purifier-running-cost/` | second-step intent, high conversion |
+| "Delhi's station-by-station board" | `/delhi-aqi-station-board/` | keeps the visitor on site when they want their own locality |
+| "why PM10 is higher than PM2.5" | `/pm25-pm10-ratio/` (build pending, card 429d732a…) | the dust-vs-smoke question |
+| "your city's AQI page" | `/city/<slug>/` | 15 city pages, each carrying purifier affiliate |
+
+---
+
+## Named outreach list
+
+| Who | Why they would care | The ask |
+|---|---|---|
+| **Factly** (fact-check desk) | they debunk AQI screenshots every winter; a citable converter ends the argument | "here is a permanent link that converts any reading" |
+| **Down To Earth** (environment desk) | covers CPCB methodology critically; the 61-vs-121 split of the gap is a fresh angle | data note + embeddable table |
+| **Swechha** (`swechha.in/now/air`) | already publishes worst-monitor vs city-mean; the scale question is the missing piece | reciprocal link, they cite the crossover |
+| **AQI.in** | their number is the one being converted; being the reference for "what does 489 mean" helps them too | "we reproduce your 489 from your 320 — here is the table" |
+| **r/delhi, r/india** winter air threads | screenshot-driven, high engagement, low effort | post the converter as a comment answer, not a link drop |
+| **The News Mill / IPB News** | both published the 307-vs-308 hour-by-hour detail on 3 Dec | offer the converter as the explainer link |
+| **goodairapp / local air-quality bloggers** | small sites that get the same "why is my number different" question | free embed of the breakpoint table with attribution |
+
+---
+
+## Promotion path
+
+1. Rebuild in airqualitynearme's own stack and design — this hub file is the specification, not the production artefact.
+2. Take title, meta and the three schema blocks from this spec.
+3. Wire the live pair of readings at the top from the CPCB feed and a labelled third-party US-scale source; keep the static 3 Dec pair as the fallback when the feed is down.
+4. Add `/aqi-scale-converter/` to the sitemap and link it from every city page.
+5. Keep the crossover paragraph. It is the only thing on the page nobody else has.
+
+## Risk line
+
+Health topic. Present bands and government thresholds; never advise a person. Do not call any reading safe. Name the scale on every figure. GRAP restrictions are attributed to CAQM orders, never asserted as status. AQI.in figures are labelled third party.

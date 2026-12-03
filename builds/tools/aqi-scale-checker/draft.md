@@ -1,68 +1,90 @@
-# Why your phone says 464 and CPCB says 285
+# Two readings, one air: why Delhi shows 489 on your phone and 307 on the CPCB bulletin
 
-On the morning of 30 November 2026, three published numbers described Delhi's air within thirteen hours of each other. Times Now reported 287 at 6 am on the CPCB scale. Livemint reported 464 at 8:01 am on the US AQI scale, citing AQI.in. Swechha's 19:00 IST snapshot of the CPCB feed put the city mean at 285 and the worst reporting monitor at 389. [Sources: Times Now, 30 Nov 2026; Livemint, 30 Nov 2026; Swechha, CPCB snapshot 19:00 IST, 30 Nov 2026.]
+At 6:41 am on 3 December 2026, AQI.in reported Delhi's air quality index as **489**, and classified it as hazardous on the US scale. It also published the number behind that figure: PM2.5 at **320 micrograms per cubic metre** (Livemint, 3 December 2026).
 
-None of those three is wrong. They are not the same measurement, and the gap between 285 and 464 is not a scandal — it is arithmetic that almost nobody publishes.
+At 6 am the same morning, the Central Pollution Control Board's rolling city figure was **307** — "very poor", not hazardous (Hindustan Times, 3 December 2026). By 8 am it was 308, with 37 of Delhi's monitoring stations in the very poor band and none in the severe band (Zee Business, 3 December 2026).
 
-## Two scales, one sky
+Two numbers, one city, one hour, 182 points apart. Neither is a mistake. Part of that gap is what each figure averages, and part of it is arithmetic that nobody explains on either dashboard.
 
-India's National Air Quality Index, run by the Central Pollution Control Board, and the US EPA's Air Quality Index both work the same way. Each pollutant gets a sub-index, computed by linear interpolation between published breakpoints, and the worst sub-index becomes the headline number. Only the breakpoints differ.
+## The scale question, in one line
 
-For PM2.5 over a 24-hour average, India's scale runs 0–30 µg/m³ as Good and 60–90 as Moderate. The US scale puts 12.1–35.4 µg/m³ at 51–100 and 35.5–55.4 at 101–150. A concentration of 60 µg/m³ reads 100 in India — "Satisfactory" — and 153 in the United States — "Unhealthy". Same air. One word that lets you forget about it, one that does not.
+Run that same 320 µg/m³ through both official tables and you get **489** on the US EPA scale and **428** on India's national AQI.
 
-That single design choice is why a phone screenshot and a CPCB bulletin can differ by 179 points on the same morning, and why "AQI 285" travels through a WhatsApp group with nobody asking which scale it is on.
+That is the clean version of the gap: 61 points, from the breakpoint table alone. The other 121 points between 489 and 307 are the difference between one dashboard's city reading and CPCB's rolling 24-hour average across its stations. Two different questions, two different numbers, and both get printed under the single word "AQI".
 
-## What the number triggers
+## Why the tables disagree
 
-The scale is not academic, because Indian policy is keyed to the Indian number. The Commission for Air Quality Management's Graded Response Action Plan, in its revision of 21 November 2025, sets Stage I at NAQI 201, Stage II at 301, Stage III at 401 and Stage IV above 450. Delhi has been in Stage II since 2 November 2026, with Stage III revoked on 17 November 2026 when the 24-hour average sat at 204, per PIB's release of that date.
+Both agencies use the identical formula. Each pollutant's concentration is mapped onto a 0–500 index by straight-line interpolation inside a band:
 
-So a CPCB figure of 285 is not merely "Poor". It is 16 points below the threshold that brings construction bans and car restrictions back. A US-scale reading of 464 — "Hazardous" — would be a national emergency if it were a CPCB number. It is not, and reading it as one is how people conclude that official air quality data is broken.
+> I = I_lo + (C − C_lo) / (C_hi − C_lo) × (I_hi − I_lo)
 
-## Why the winter matters more than the scale
+India's CPCB publishes this in its own method note, with worked examples: a PM2.5 sub-index of 51 at 31 µg/m³, 75 at 45, and 100 at 60 (CPCB, *How is AQI Calculated?*). The US Environmental Protection Agency uses the same interpolation over a different table, revised on 6 May 2024 when the annual PM2.5 standard fell to 9 µg/m³ (US EPA final rule, 6 March 2024; AQI breakpoints table, current as of 2 December 2026).
 
-Hindustan Times reported on 29 November 2026 that Delhi had its cleanest November in eleven years, with a monthly average AQI of 299 — still in the Poor band, with 13 Very Poor days and no Severe days. The India Meteorological Department forecast a minimum of 8–10°C between 1 and 5 December, per Times Now on 30 November 2026. Cold, still air traps what is already there. The numbers will move, and the scale question will come back with every cold snap.
+The difference is where the band edges sit. India's table gives six bands across a range Indian cities actually reach: PM2.5 of 0–30 is Good, 31–60 Satisfactory, 61–90 Moderately polluted, 91–120 Poor, 121–250 Very poor, and 250+ Severe. The US table tops out at 325.4 µg/m³ for an index of 500, and its "good" band ends at 9 µg/m³ — a level Delhi has not seen in months.
 
-## The tool
+## The part nobody publishes: the gap reverses
 
-We built a converter, and it is deliberately small. You enter one number — PM2.5 as a 24-hour average in µg/m³, which is what every CPCB station card publishes — and it returns both indices, both bands, and the GRAP stage the Indian number triggers.
+The obvious assumption is that the US index always reads higher. It does not. Plot both scales against concentration and they cross twice.
 
-At 120 µg/m³, which is an ordinary December afternoon in north India, the Indian scale reads 300 — Very Poor, one point from Stage III. The US scale reads 184 — Unhealthy, but nowhere near Hazardous. The tool shows the 116-point gap in a sentence rather than leaving you to guess.
+- Below about **81 µg/m³**, the US index reads higher.
+- Between roughly **81 and 282 µg/m³**, India's index reads higher — because its middle band is steep. Between 61 and 90 µg/m³, thirty micrograms of extra PM2.5 buys a hundred index points.
+- Above about **282 µg/m³**, the US index pulls ahead again, because its top band is capped at 500 for 325.4 µg/m³ while India's runs on to 500 µg/m³.
 
-It also refuses three things, and the refusals are the point:
+So at 120 µg/m³ — a level Delhi hit repeatedly in late November — India's index reads **300** (Poor) and the US index reads **196** (Unhealthy). India is the stricter of the two there, by 104 points. On 3 December, at 320 µg/m³, the direction flipped: 489 against 428.
 
-- It will not convert an AQI number back into a concentration. An index is a band; several concentrations share one value. Enter the measurement.
-- It will not call a CPCB reading of 285 safe. On the US scale that concentration is already Very Unhealthy. If a page calls it merely Poor, the page is using the Indian scale, and that should be said out loud.
-- It will not average your city into a single comfortable number. A mean of 40-plus monitors hides the one reading 389.
+That explains most of the confusion in a winter of screenshots: the two scales are not offset by a constant, and they disagree in both directions.
 
-## What to do with it
+## What the number is keyed to
 
-If you are deciding whether to open a window, the answer is no — the outdoor-window tool on this site runs that calculation against ventilation and mixing depth. If you are deciding whether to buy a purifier, size it properly: a 12 m² room and a 40 m² room need different clean air delivery rates, and buying on the headline AQI rather than your room volume is the most common expensive mistake in this category.
+Delhi's Graded Response Action Plan has four stages, beginning at a city AQI of 201, 301, 401 and above 450, as revised by the Commission for Air Quality Management on 21 November 2025. A stage is in force only when CAQM's GRAP sub-committee orders it — sometimes ahead of a forecast — so a threshold is not a status.
 
-If you are quoting an AQI number in public, do the one thing almost nobody does: say which scale it is on.
+On 3 December the AIRWISE-Delhi system run by IITM showed the city in the very poor band with GRAP Stage II in force at 11 am. At noon, Swechha's reading of the CPCB feed put Delhi's worst monitor, Sirifort, at **394**, with a city mean of **311** across 58 stations. Worst monitor and city mean are different questions, routinely reported as one.
 
-## FAQ
+## Why PM10 is the other half of the story
 
-**Why does my phone show a much higher AQI than CPCB?**
-Usually the US EPA scale, often a shorter averaging window, sometimes a single monitor rather than the city mean.
+Livemint's 6:41 am dashboard also carried PM10 at **447 µg/m³** against PM2.5 at **320**. That 127-point gap is the dust signal: PM10 counts every particle up to ten micrometres, PM2.5 stops at two and a half. A large PM10-to-PM2.5 gap usually means construction dust and road dust are carrying a big share of the mass, rather than smoke alone.
 
-**Which AQI does Google show for Delhi?**
-Google surfaces several providers. The scale is stated per card. Check it before you quote it.
+Both scales treat PM10 differently again, so the converter switches pollutants using the same formula and the two published tables.
 
-**Is 285 a "Poor" AQI?**
-On India's scale, yes — Poor runs 201 to 300. On the US scale the same concentration reads far worse.
+## Use the converter
 
-**What is GRAP Stage II?**
-The second of four CAQM stages, triggered at NAQI 301, carrying restrictions on coal, firewood and diesel generators, and higher parking charges.
+Enter any PM2.5 or PM10 concentration and the tool returns both indices, both bands, the signed gap, each scale's arithmetic and the GRAP stage. It runs offline and needs no account.
 
-**Can I convert an AQI number into PM2.5?**
-Not reliably. An index is a band, not a measurement.
+One worked example, so you can check it before you trust it: 320 µg/m³ of PM2.5.
 
-**Why does the city average differ from my locality?**
-Because it is a mean across every reporting monitor, and the worst one is usually the one you are standing next to.
+- **CPCB:** 320 falls in the 251–500 band, which maps to 401–500. So 401 + (320 − 251) / (500 − 251) × (500 − 401) = 401 + 27.4 = **428**.
+- **US EPA:** 320 falls in the 225.4–325.4 band, which maps to 301–500. So 301 + (320 − 225.4) / (325.4 − 225.4) × (500 − 301) = 301 + 188.2 = **489**.
+- Gap: **61 points**, and the 489 reproduces AQI.in's own published figure from its own published concentration.
 
-**Does the page store my input?**
-No. It runs entirely in your browser, with no network calls.
+## Frequently asked
+
+**Why does my phone show a much higher AQI than the CPCB bulletin?**
+Most phone weather apps and several Indian air-quality sites report the US EPA index, not India's national AQI. If the app says "hazardous", it is almost certainly the US scale, because CPCB has no hazardous band at all. At 320 µg/m³ the two read 489 and 428.
+
+**Is the US AQI wrong for India?**
+Not wrong, just built for a different range. Its breakpoints were set against American concentrations and revised in May 2024. India's table was set in 2014 for Indian conditions, with a severe band that only opens at 250 µg/m³. Both are linear interpolations of a concentration; neither measures the dose a particular person receives.
+
+**Which number should I quote?**
+The one whose scale you name. "Delhi's AQI is 307" is ambiguous; "Delhi's CPCB AQI is 307" and "Delhi's US AQI is 489" are both checkable. For an Indian audience, the CPCB figure is the one the government publishes and the one GRAP is keyed to.
+
+**Does a GRAP stage start automatically at 301?**
+No. The stages begin at 201, 301, 401 and above 450, but a stage is in force only when CAQM's sub-committee orders it.
+
+**Why is my PM10 number so much higher than my PM2.5?**
+They measure different size fractions. PM10 includes dust up to ten micrometres; PM2.5 stops at 2.5. On 3 December at 6:41 am Delhi read 320 and 447 — a gap that usually points to dust rather than smoke.
 
 ---
 
-*Breakpoints: CPCB National Air Quality Index technical document (PM2.5, 24-hour average); US EPA AQI technical assistance document (PM2.5, 24-hour average). GRAP thresholds: CAQM Graded Response Action Plan, revision 21.11.2025. Readings as published on 30 November 2026, each attributed in the text.*
+*This page describes air quality. It does not give medical advice, and no band on either scale should be read as a statement that the air is safe for a particular person.*
+
+### Sources
+
+1. CPCB, *How is AQI Calculated?* — https://app.cpcbccr.com/ccr_docs/How_AQI_Calculated.pdf
+2. US EPA, *AQI Breakpoints* reference table, dated 2 December 2026 — https://aqs.epa.gov/aqsweb/documents/codetables/aqi_breakpoints.html
+3. US EPA, final PM NAAQS rule, published 6 March 2024, effective 6 May 2024 — https://www.federalregister.gov/documents/2024/03/06/2024-02637/reconsideration-of-the-national-ambient-air-quality-standards-for-particulate-matter
+4. Livemint, 3 December 2026, 7:17 am IST — https://www.livemint.com/news/india/delhi-aqi-today-capital-wakes-up-to-hazardous-air-as-pollution-index-hits-489-most-polluted-indian-city-hits-824-11796262118961.html
+5. Hindustan Times, 3 December 2026, 7:30 am IST — https://www.hindustantimes.com/india-news/shallow-fog-engulfs-delhi-as-aqi-deteriorates-to-very-poor-101796263181426.html
+6. Zee Business, 3 December 2026, 11:28 am IST — https://www.zeebiz.com/india/news-delhi-ncr-continues-to-battle-pollution-as-air-quality-deteriorates-check-area-wise-aqi-mundka-chhawla-wazirpur-igi-airport-tikri-village-alipur-kartavya-path-nangloi-gurugram-noida-406366
+7. Swechha, CPCB feed read at 12:00 IST, 3 December 2026 — https://swechha.in/now/air
+8. IITM AIRWISE-Delhi, 3 December 2026, 11:00 IST — https://ews.tropmet.res.in/
+9. CAQM GRAP schedule as revised 21 November 2025 — https://caqm.nic.in/

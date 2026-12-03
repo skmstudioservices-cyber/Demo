@@ -221,14 +221,14 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ai-visibility-check/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Two Delhies &mdash; the AQI scale converter</h2><span class="pill">staging</span></div>
+      <div class="card-head"><h2>Two Delhies &mdash; the CPCB vs US AQI scale converter</h2><span class="pill">staging</span></div>
       <p class="concept">Why your phone says 464 and CPCB says 285 &mdash; the two-scale AQI converter (airqualitynearme)</p>
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/aqi-scale-converter/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; evergreen through the winter AQI season</dd></div>
-        <div><dt>Computes</dt><dd>Index = Ilo + ((C &minus; Clo)/(Chi &minus; Clo)) &times; (Ihi &minus; Ilo), run twice &mdash; once over India&rsquo;s CPCB PM2.5 breakpoints (0&ndash;30&rarr;0&ndash;50, 30&ndash;60&rarr;51&ndash;100, 60&ndash;90&rarr;101&ndash;200, 90&ndash;120&rarr;201&ndash;300, 120&ndash;250&rarr;301&ndash;400, 250&ndash;500&rarr;401&ndash;500) and once over the US EPA PM2.5 breakpoints. GRAP stage is read off the CPCB value only: 201&ndash;300 Stage I, 301&ndash;400 Stage II, 401&ndash;450 Stage III, above 450 Stage IV</dd></div>
-        <div><dt>Sample</dt><dd>C = 120 &micro;g/m&sup3;. CPCB: band 90&ndash;120 &rarr; 201&ndash;300, so 201 + (30/30)&times;99 = <b>300</b> (Very Poor). US: band 55.5&ndash;150.4 &rarr; 151&ndash;200, so 151 + (64.5/94.9)&times;49 = 151 + 33.31 = <b>184</b> (Unhealthy). Gap 116 points, same air</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-04-02 &middot; refreshed 3 Dec 2026</dd></div>
+        <div><dt>Computes</dt><dd>Index = Ilo + ((C &minus; Clo)/(Chi &minus; Clo)) &times; (Ihi &minus; Ilo), run twice &mdash; once over India&rsquo;s CPCB bands (PM2.5 0&ndash;30&rarr;0&ndash;50, 31&ndash;60&rarr;51&ndash;100, 61&ndash;90&rarr;101&ndash;200, 91&ndash;120&rarr;201&ndash;300, 121&ndash;250&rarr;301&ndash;400, 251&ndash;500&rarr;401&ndash;500; concentration truncated) and once over the US EPA bands in force since 6 May 2024 (0&ndash;9.0, 9.1&ndash;35.4, 35.5&ndash;55.4, 55.5&ndash;125.4, 125.5&ndash;225.4, 225.5&ndash;325.4). PM10 tables included. GRAP stage read off the CPCB value only: 201&ndash;300 I, 301&ndash;400 II, 401&ndash;450 III, above 450 IV</dd></div>
+        <div><dt>Sample</dt><dd>C = 320 &micro;g/m&sup3; PM2.5. CPCB: 401 + (69/249)&times;99 = <b>428</b> (Severe). US EPA: 301 + (94.5/99.9)&times;199 = 301 + 188.2 = <b>489</b> (Hazardous). Gap +61 &mdash; and 489 reproduces AQI.in&rsquo;s own published figure from its own published 320</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/aqi-scale-checker/">Open build</a>
         <a href="/builds/tools/aqi-scale-checker/spec.md">Spec</a>
