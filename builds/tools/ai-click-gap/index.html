@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The AI click gap — what your Search Console numbers would be without AI answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f4; --grid:rgba(11,93,122,.07);
+  --surface:#fbfcfc; --surface-2:#f2f6f7; --recess:#e6ecee;
+  --ink:#0e1e26; --ink-2:#3b4f59; --dim:#6d8189;
+  --rule:rgba(11,45,60,.14); --rule-strong:rgba(11,45,60,.28);
+  --accent:#0b5d7a; --accent-ink:#ffffff; --accent-soft:#dceaf0;
+  --warn:#a86400; --warn-soft:#f7ecd8;
+  --good:#2f6b4f; --good-soft:#dfeae3;
+  --bad:#9c2f26; --bad-soft:#f6e0dd;
+  --font:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1418; --grid:rgba(120,190,215,.06);
+    --surface:#121d22; --surface-2:#16242a; --recess:#0f1a1f;
+    --ink:#e6eef1; --ink-2:#b6c7cd; --dim:#7f959d;
+    --rule:rgba(180,215,225,.14); --rule-strong:rgba(180,215,225,.28);
+    --accent:#5fb6d4; --accent-ink:#07161b; --accent-soft:#12303b;
+    --warn:#e0a94f; --warn-soft:#33280f;
+    --good:#78c39c; --good-soft:#122a20;
+    --bad:#e58b80; --bad-soft:#2e1512;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px,28px 28px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+
+/* ── header ─────────────────────────────── */
+header{padding:46px 0 26px;border-bottom:1px solid var(--rule-strong);margin-bottom:0}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+h1{font-size:clamp(1.8rem,4.4vw,2.85rem);line-height:1.06;letter-spacing:-.028em;margin:16px 0 14px;font-weight:600;max-width:24ch}
+.standfirst{font-size:1.06rem;color:var(--ink-2);max-width:62ch;margin:0}
+.standfirst b{color:var(--ink);font-weight:600}
+
+/* ── layout ─────────────────────────────── */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;border-bottom:1px solid var(--rule-strong)}
+.pane{padding:28px 0 32px}
+.pane+.pane{border-left:1px solid var(--rule);padding-left:28px}
+@media (max-width:840px){
+  .cols{grid-template-columns:1fr}
+  .pane+.pane{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+}
+.section-label{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.section-label::before{content:"";width:14px;height:1px;background:var(--rule-strong)}
+
+/* ── inputs ─────────────────────────────── */
+.field{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;margin-bottom:14px}
+.field label{font-size:.92rem;color:var(--ink-2)}
+.field label small{display:block;font-size:.78rem;color:var(--dim);line-height:1.35;margin-top:2px}
+.field input[type=number]{width:100%;font:500 15px/1 var(--mono);padding:10px 11px;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);border-radius:2px;text-align:right;font-variant-numeric:tabular-nums}
+.field input[type=number]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 0}
+.slider-wrap{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.share-out{font:600 13px/1 var(--mono);color:var(--accent);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.presets button{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;background:var(--surface);color:var(--ink-2);border:1px solid var(--rule-strong);border-radius:2px;cursor:pointer}
+.presets button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ── results ────────────────────────────── */
+.hero-num{font:600 clamp(2.6rem,7vw,3.9rem)/1 var(--mono);letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.hero-cap{font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.cell{background:var(--surface);padding:15px 16px;min-width:0}
+.cell dt{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.cell dd{margin:0;font:600 1.32rem/1.1 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.cell dd small{display:block;font:400 11px/1.4 var(--mono);color:var(--dim);margin-top:5px;letter-spacing:0}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-top:0;border-radius:0 0 3px 3px;overflow:hidden}
+.money .cell{background:var(--surface-2)}
+.bar{height:9px;background:var(--recess);border-radius:2px;overflow:hidden;margin:20px 0 8px;display:flex}
+.bar i{display:block;height:100%}
+.bar .keep{background:var(--good)}
+.bar .lost{background:var(--bad)}
+.bar-legend{display:flex;gap:16px;flex-wrap:wrap;font:500 11px/1.4 var(--mono);color:var(--dim)}
+.bar-legend span{display:flex;align-items:center;gap:6px}
+.bar-legend i{width:9px;height:9px;border-radius:2px;display:block}
+
+/* ── method table ───────────────────────── */
+section.method{padding:34px 0 0}
+h2{font-size:1.28rem;letter-spacing:-.015em;margin:0 0 8px;font-weight:600}
+h3{font-size:.98rem;margin:26px 0 8px;font-weight:600;letter-spacing:-.005em}
+p{margin:0 0 14px;color:var(--ink-2);max-width:74ch}
+.formula{background:var(--recess);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:2px;padding:16px 18px;margin:0 0 16px;font:500 13.5px/1.85 var(--mono);color:var(--ink);overflow-x:auto;white-space:pre}
+.formula em{color:var(--dim);font-style:normal}
+table{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:.86rem}
+caption{caption-side:top;text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:9px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td code,code{font:12px/1.5 var(--mono);background:var(--accent-soft);color:var(--ink);padding:1px 5px;border-radius:2px;overflow-wrap:break-word}
+.notes{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:18px 20px;margin:22px 0 0}
+.notes ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.9rem}
+.notes li{margin-bottom:8px}
+.notes li:last-child{margin-bottom:0}
+footer{border-top:1px solid var(--rule-strong);margin-top:34px;padding-top:18px;font-size:.82rem;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:560px){
+  .field{grid-template-columns:1fr}
+  .field input[type=number]{text-align:left}
+  .grid2,.money{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pane,.method{animation:fade .5s ease both}
+  .pane+.pane{animation-delay:.08s}
+  .method{animation-delay:.14s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span class="dot"></span>skmtools · click forensics · built 3 Dec 2026</div>
+  <h1>What did AI answers actually cost you?</h1>
+  <p class="standfirst">Search Console now reports clicks from AI Overviews and AI Mode. This turns four numbers into the one figure nobody publishes: <b>the clicks your site would have had if no AI answer stood in front of the result.</b></p>
+</header>
+
+<div class="cols">
+
+  <div class="pane">
+    <p class="section-label">Your last 28 days</p>
+
+    <div class="field">
+      <label for="imp">Impressions<small>Search Console → Performance → Total impressions</small></label>
+      <input id="imp" type="number" min="0" step="100" value="120000" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label for="clk">Clicks<small>Same screen, same date range</small></label>
+      <input id="clk" type="number" min="0" step="10" value="2400" inputmode="numeric">
+    </div>
+
+    <div class="field">
+      <label for="share">Share of your queries that show an AI answer<small>Default 45%. No India-specific figure is published — set it from your own queries.</small></label>
+      <div class="slider-wrap">
+        <input id="share" type="range" min="0" max="100" step="1" value="45" aria-describedby="shareOut">
+        <span class="share-out" id="shareOut">45%</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="vpc">What one click is worth to you (₹)<small>Cost per lead × conversion rate, or AdSense revenue per click</small></label>
+      <input id="vpc" type="number" min="0" step="1" value="18" inputmode="numeric">
+    </div>
+
+    <div class="presets">
+      <button type="button" data-set="120000,2400,45,18">Example · 120k impressions</button>
+      <button type="button" data-set="9000,310,30,12">Small site · 9k</button>
+      <button type="button" data-set="0,0,45,18">Clear</button>
+    </div>
+  </div>
+
+  <div class="pane">
+    <p class="section-label">The gap</p>
+    <p class="hero-num" id="heroLost">524</p>
+    <p class="hero-cap">clicks lost in 28 days <span id="heroPct">(17.9% of what you would have had)</span></p>
+
+    <dl class="grid2">
+      <div class="cell"><dt>Clicks you got</dt><dd id="oGot">2,400</dd></div>
+      <div class="cell"><dt>Clicks without AI answers</dt><dd id="oBefore">2,924</dd></div>
+      <div class="cell"><dt>Your CTR now</dt><dd id="oCtrl">2.00%<small>2,400 ÷ 120,000</small></dd></div>
+      <div class="cell"><dt>CTR without AI answers</dt><dd id="oCtrlB">2.44%</dd></div>
+    </dl>
+    <div class="money">
+      <div class="cell"><dt>Lost a month</dt><dd id="oMonth">₹9,425</dd></div>
+      <div class="cell"><dt>Lost a year</dt><dd id="oYear">₹1,13,102</dd></div>
+    </div>
+
+    <div class="bar" role="img" aria-label="Share of clicks kept versus lost"><i class="keep" id="barKeep" style="width:82.1%"></i><i class="lost" id="barLost" style="width:17.9%"></i></div>
+    <div class="bar-legend"><span><i style="background:var(--good)"></i>kept</span><span><i style="background:var(--bad)"></i>lost to the AI answer</span></div>
+  </div>
+</div>
+
+<section class="method">
+  <p class="section-label">How this is computed</p>
+  <h2>One constant, two sources, and no guessing about your traffic</h2>
+  <p>The model assumes AI answers remove a fixed fraction of clicks from the searches that show them, and that the searches without an AI answer behave exactly as they always did. That is the only assumption. Everything else is your own Search Console numbers.</p>
+
+  <div class="formula"><em># where an AI answer appears, clicks fall by 39.8%</em>
+factor  = share × 0.398
+clicks_before_AI = clicks_now ÷ (1 − factor)
+clicks_lost      = clicks_before_AI − clicks_now
+money_lost       = clicks_lost × value_per_click</div>
+
+  <table>
+    <caption>The 39.8% is measured, not modelled</caption>
+    <thead><tr><th>Evidence</th><th>Figure</th><th>Method and date</th></tr></thead>
+    <tbody>
+      <tr><td>Agarwal &amp; Sen, randomised controlled trial</td><td class="num">−39.8%</td><td>US desktop Chrome users randomised to see or not see AI Overviews, two weeks of January–February 2026 searches. 0.37 clicks per search with an Overview against 0.62 without. Working paper, April 2026.</td></tr>
+      <tr><td>Pew Research Center</td><td class="num">8% vs 15%</td><td>A result was clicked on 8% of searches that showed an AI summary, against 15% that did not; a link inside the summary was clicked 1% of the time. 2025.</td></tr>
+      <tr><td>AI Overviews coverage</td><td class="num">more than half</td><td>Overviews now appear on more than half the US keywords DataForSEO tracks, up from 6% two years earlier. November 2026.</td></tr>
+      <tr><td>AI referral share of traffic</td><td class="num">0.3%</td><td>Share of website traffic sent by AI assistants in March 2026. Click-through from ChatGPT is generally below 1%, per an OpenAI report cited by Search Engine Journal.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Worked example — the numbers loaded above</h3>
+  <p>120,000 impressions and 2,400 clicks is a CTR of 2.00%. At a 45% AI-answer share: 0.45 × 0.398 = 0.1791. Clicks before AI answers = 2,400 ÷ (1 − 0.1791) = 2,400 ÷ 0.8209 = <b>2,923.62</b>, so 2,924. Clicks lost = 2,924 − 2,400 = <b>524</b>, which is 17.91% of 2,924. At ₹18 a click that is <b>₹9,425 a month</b> and <b>₹1,13,102 a year</b>.</p>
+
+  <div class="notes">
+    <p class="section-label">Read this before you quote the number</p>
+    <ul>
+      <li>The 39.8% comes from a US desktop experiment on informational searches. Local and transactional samples in that study were too small to settle anything, so treat this as an upper bound for a "near me" page.</li>
+      <li>The AI-answer share is the one input you must not invent. Set it by searching your own top 20 queries and counting how many return an AI Overview or AI Mode answer. Forty-five per cent is a placeholder, not a finding.</li>
+      <li>This measures clicks that moved, not clicks that vanished. Some of them return later as direct visits or brand searches, and Search Console will not show you that.</li>
+      <li>Google disputes the scale of the loss and says total clicks from Search have been relatively stable year on year. Both claims can be true at once: the totals hold up while the clicks that remain are worth less.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <span>skmtools · built 3 Dec 2026 · sources dated above, none later than 2 Dec 2026</span>
+  <span>Not a Google product. No data leaves this page.</span>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var AI_LOSS = 0.398;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function nf(n, d){
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("en-IN", {minimumFractionDigits:d||0, maximumFractionDigits:d||0});
+  }
+  function money(n){
+    if (!isFinite(n)) return "—";
+    return "₹" + n.toLocaleString("en-IN", {maximumFractionDigits:0});
+  }
+  function pct(n){ return (n*100).toFixed(2) + "%"; }
+
+  function readNum(el, fallback){
+    var v = parseFloat(el.value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function compute(){
+    var imp   = readNum($("imp"), 0);
+    var clk   = readNum($("clk"), 0);
+    var share = readNum($("share"), 45) / 100;
+    var vpc   = readNum($("vpc"), 0);
+
+    var factor = share * AI_LOSS;
+    var before = factor < 1 ? clk / (1 - factor) : clk;
+    var lost   = Math.max(0, before - clk);
+    var ctr    = imp > 0 ? clk / imp : 0;
+    var ctrB   = imp > 0 ? before / imp : 0;
+    var shareLost = before > 0 ? lost / before : 0;
+
+    $("shareOut").textContent = Math.round(share*100) + "%";
+    $("heroLost").textContent = nf(Math.round(lost));
+    $("heroPct").textContent  = "(" + pct(shareLost) + " of what you would have had)";
+    $("oGot").textContent     = nf(clk);
+    $("oBefore").textContent  = nf(Math.round(before));
+    $("oCtrl").innerHTML      = pct(ctr) + "<small>" + nf(clk) + " ÷ " + nf(imp) + "</small>";
+    $("oCtrlB").textContent   = pct(ctrB);
+    $("oMonth").textContent   = money(lost * vpc);
+    $("oYear").textContent    = money(lost * vpc * 12);
+    $("barKeep").style.width  = (100 - shareLost*100).toFixed(2) + "%";
+    $("barLost").style.width  = (shareLost*100).toFixed(2) + "%";
+  }
+
+  ["imp","clk","vpc"].forEach(function(id){
+    $(id).addEventListener("input", compute);
+  });
+  $("share").addEventListener("input", compute);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-set").split(",");
+      $("imp").value = p[0]; $("clk").value = p[1];
+      $("share").value = p[2]; $("vpc").value = p[3];
+      compute();
+    });
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>

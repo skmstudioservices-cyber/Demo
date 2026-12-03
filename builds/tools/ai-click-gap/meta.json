@@ -1,0 +1,31 @@
+{
+  "slug": "ai-click-gap",
+  "title": "The AI Click Gap",
+  "concept": "Search Console now reports AI clicks — the calculator that says what they cost you (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-click-gap/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-03",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2027-03-31",
+  "source_trend": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+  "source_date": "2026-12-01",
+  "formula": "factor = share x 0.398; clicks_before_ai = clicks / (1 - factor); clicks_lost = clicks_before_ai - clicks; money_lost = clicks_lost x value_per_click. 0.398 is the click reduction on searches showing an AI Overview (Agarwal & Sen RCT, 0.37 vs 0.62 clicks per search)",
+  "sample_run": "120,000 impressions, 2,400 clicks (CTR 2.00%), 45% AI-answer share, Rs 18 a click: factor = 0.45 x 0.398 = 0.1791; clicks_before = 2400 / 0.8209 = 2923.62 -> 2,924; lost = 524, which is 17.91% of 2,924; money = 524 x 18 = Rs 9,425 a month, Rs 1,13,102 a year",
+  "self_contained": true,
+  "external_requests": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools.pages.dev/ai-click-gap/, drop the noindex meta, add WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, and point the primary CTA at /audit/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

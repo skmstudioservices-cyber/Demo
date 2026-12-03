@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The AI click gap</h2><span class="pill">staging</span></div>
+      <p class="concept">Search Console now reports AI clicks &mdash; the calculator that says what they cost you (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-click-gap/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; the hook is the 1 Dec rollout, so it decays; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>factor = share &times; 0.398; clicks_before_ai = clicks &divide; (1 &minus; factor); clicks_lost = clicks_before_ai &minus; clicks; money_lost = clicks_lost &times; value_per_click. The 0.398 is the click reduction on searches that show an AI Overview (Agarwal &amp; Sen, randomised trial: 0.37 against 0.62 clicks per search)</dd></div>
+        <div><dt>Sample</dt><dd>120,000 impressions, 2,400 clicks (CTR 2.00%), 45% AI-answer share, &#8377;18 a click: 0.45 &times; 0.398 = 0.1791; 2,400 &divide; 0.8209 = <b>2,923.62 &rarr; 2,924</b>; lost <b>524</b> (17.91%); <b>&#8377;9,425</b> a month, <b>&#8377;1,13,102</b> a year</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-click-gap/">Open build</a>
+        <a href="/builds/tools/ai-click-gap/spec.md">Spec</a>
+        <a href="/builds/tools/ai-click-gap/draft.md">Draft</a>
+        <a href="/builds/tools/ai-click-gap/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Stadium to bed &mdash; stay overnight or drive back?</h2><span class="pill">staging</span></div>
       <p class="concept">Khelo India's five district venues sit 90&ndash;180 km from Hyderabad &mdash; the stadium-to-bed board (hotelnearme)</p>
       <dl>

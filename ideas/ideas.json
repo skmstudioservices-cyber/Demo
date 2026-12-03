@@ -9836,5 +9836,110 @@
   "risk": "Trade policy is political-adjacent. Attribute every tariff claim to whoever announced it, quote the figure from the announcement, and do not characterise the policy. No 'prices will rise' claim without a duty calculation.",
   "source_trend": "https://english.mathrubhumi.com/news/india/school-assembly-news-headlines-dec-3-womens-quota-bill-row-new-nuclear-submarines-and-more-g1izsqi1",
   "notion_url": "https://app.notion.com/p/42bd732a925f81a49917fcb9df5d9771"
+ },
+ {
+  "slug": "sabarimala-204-special-trains-nearest-station",
+  "title": "Sabarimala 2026-27 — 204 special trains, and the nearest station to Pampa",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 6,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 45,
+  "site": "railwaystationnearme — and only as the station-to-Pampa leg, not as a train timetable",
+  "how_it_works": "Indian Railways notified over 204 special train services for Sabarimala pilgrims for the 2026-27 season. The page answers the one question a pilgrim actually types — which station do I get off at, and how far is Pampa from there — with the candidate stations (Chengannur, Punalur, Kottayam, Tenkasi), the road distance to Pampa, and the KSRTC bus that covers the last leg.",
+  "build": "Station table: station, district, road distance to Pampa, KSRTC connection, walk at the end. Reuse the existing railwaystationnearme template and the OSM coordinates already in the repo. 4 hours.",
+  "build_hours": 4,
+  "money": "hotelsnearme and templesnearme city pages along the route; railwaystationnearme station pages carry the map and the ads. One hotel night per pilgrim is the only real transaction.",
+  "pros": [
+   "The station list with distances is a genuine gap — the railway notification lists trains, not access",
+   "The station-to-Pampa leg never goes stale, unlike the special-train list",
+   "Reusable every season, and for other pilgrimage routes on the same template"
+  ],
+  "cons": [
+   "The site is a map product with no standing in train timetables; NTES and IRCTC own that query outright",
+   "A static special-train list is wrong within days and a maintained one costs more than the traffic is worth",
+   "Pilgrim logistics is religious-adjacent with low tolerance for error and almost no purchase intent"
+  ],
+  "fix": "Do not build a train page. Build the station-to-Pampa leg only: nearest station, distance, the KSRTC bus, the walk. It is a page the site can win and it survives the season.",
+  "reuse_as": "A reusable 'pilgrimage station access' template — Sabarimala, Tirumala, Shirdi, Vaishno Devi — each as one station-to-shrine leg table",
+  "revisit_after": "2027-10-01 — the season's notification arrives in late October, and the station leg is worth building then even without it",
+  "keywords": "nearest railway station to sabarimala · chenganur to pampa bus · sabarimala special trains 2026 · pampa railway station distance · sabarimala route by train. Demand evidence: no third-party volume figure sourced this run; none is printed.",
+  "data_needed": "Southern Railway notification of the 204 special services (numbers, origin, dates); candidate stations with road distance to Pampa; KSRTC Pampa bus connection per station; OSM station coordinates already in the repo.",
+  "risk": "Religious site. Factual pilgrimage logistics only — no commentary on the deity or the practice, no crowd or casualty framing, and no claims about darshan booking rules the Travancore Devaswom Board has not published.",
+  "source_trend": "https://newsonair.gov.in/most-read/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f810ba73dc9993c8bc718",
+  "revival_reason": "6 rather than 0 because the fix — the station-to-Pampa leg — is an evergreen page the site can actually win, and it is one table. It is not 8 because the seasonal hook alone never justifies the train list."
+ },
+ {
+  "slug": "bank-branch-open-today-idbi-strike",
+  "title": "Is my branch open today — the 3 December IDBI strike and the December holiday board",
+  "verdict": "WEAK",
+  "notion_score": 24,
+  "revival": 3,
+  "tier": "T0",
+  "type": "Internal fix",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "banksnearme — as a branch-level open/closed column, not a calendar page",
+  "how_it_works": "Three bank unions (AIBEA, AIBOA, BEFI) called a strike for 3 December 2026 against the proposed sale of a 60% stake in IDBI Bank to Canada's Fairfax, covering about 2.5 lakh employees and officers. The reusable asset is not a strike page: it is a per-branch open/closed column on banksnearme, fed by the strike feed and the RBI holiday list.",
+  "build": "A build already exists at builds/tools/bank-holiday-checker. This is a wiring job: add a strike override table and surface the result on the branch page beside the phone number. 3 hours.",
+  "build_hours": 3,
+  "money": "banksnearme and atmsnearme city pages feed mapsnearme listings; the branch phone number is the conversion.",
+  "pros": [
+   "banksnearme already holds every branch's location, which is the hard part",
+   "A per-branch answer is defensible in a way a calendar page is not",
+   "The strike and holiday feeds are both official and dated"
+  ],
+  "cons": [
+   "A bank-holiday calendar is a commodity that Google answers directly",
+   "The NACH auto-debit angle is already archived separately",
+   "The strike is one day; the evergreen version is a calendar nobody needs a site for"
+  ],
+  "fix": "Only build the branch-level version: 'is the branch on this street open today', with its phone number. Anything coarser loses to the answer box.",
+  "reuse_as": "The open/closed column generalises to every civic counter in the network — ration office, RTO, Aadhaar centre, passport office — all of which close on state-specific days",
+  "revisit_after": "never as a page — the branch-level column is worth adding to banksnearme during the next rebuild, not as its own URL",
+  "keywords": "bank strike today · is bank open tomorrow · bank holiday december 2026 · idbi bank strike · bank holiday list 2026 · are banks closed on 3 december. Demand evidence: no third-party volume figure sourced this run; none is printed.",
+  "data_needed": "The AIBEA/AIBOA/BEFI strike call and its scope; RBI and IBA holiday lists by state for December 2026; branch coordinates and phone numbers already in banksnearme.",
+  "risk": "The IDBI sale is a contested privatisation. Report the strike as the unions' action, attributed to them, with their stated reason. No commentary on whether the sale is right, and no claim that a specific branch will be shut.",
+  "source_trend": "https://www.thehindu.com/newsletter/the-morning-brew/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81ec9abbfad6cc86a4fb",
+  "revival_reason": "3 — the only worthwhile version is a branch-level column inside an existing site, which is a rebuild task rather than a page. It should never be proposed again as a standalone URL."
+ },
+ {
+  "slug": "india-ai-answer-share-index",
+  "title": "The India AI-answer share index — the number every AI-visibility pitch is missing",
+  "verdict": "PARK",
+  "notion_score": 31,
+  "revival": 8,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "skmtools — as the free credibility layer under the paid audit",
+  "how_it_works": "Every AI-visibility pitch in India quotes a US keyword sample. Nobody publishes what share of Indian searches actually returns an AI Overview. The index is a fixed panel of queries per city, captured weekly through a SERP API, published as one monthly number with the full method attached. It is the missing input in the AI click-gap calculator, which has to ask the user to find their own share.",
+  "build": "Phase 1: one city, 100 queries, weekly capture, one table and a sparkline. Phase 2: five cities and a monthly change figure. Needs a paid SERP API (DataForSEO or SerpApi) and a scheduled job — that is the whole cost.",
+  "build_hours": 16,
+  "money": "skmtools /audit/ and a future paid monthly report. The index is the free credibility layer that makes the audit's claims checkable.",
+  "pros": [
+   "It is the one number the portfolio's own AI tools currently have to ask the user for",
+   "A twelve-week series becomes the citation every Indian AI-visibility article needs",
+   "The pipeline and scheduling pattern already exist across the network"
+  ],
+  "cons": [
+   "No window — structural, and it gets more valuable every quarter, so there is no reason to rush it",
+   "Blocked on a paid SERP API key the owner does not hold",
+   "A share figure with a hidden method is exactly the kind of unsourced number this portfolio does not print"
+  ],
+  "fix": "Start with one city and 100 queries, weekly, and publish only the monthly change. One number with a stated method beats a dashboard nobody trusts.",
+  "reuse_as": "A free public 'AI answer share' widget that any of the near-me sites can embed, plus the method paragraph as the citable block",
+  "revisit_after": "2027-02-01 — by then the AI click-gap page will have shown whether anyone asks for the input, and a SERP API trial can be priced",
+  "keywords": "what percentage of google searches show ai overviews · ai overviews india · ai overview share by country · does google show ai overviews in india · ai mode india rollout. Demand evidence: no third-party volume figure sourced this run; none is printed.",
+  "data_needed": "A fixed 100-300 query panel per city (informational, local, transactional), weekly capture with city location and English language; a boolean per query for AI Overview or AI Mode presence; published method and capture date. US comparison: DataForSEO's tracked set, Overviews on more than half of US keywords, November 2026.",
+  "risk": "Low, but the method must be published in full: query list, city, device, date and capture tool. Never present a sample as a national rate.",
+  "source_trend": "https://digiday.com/media/google-expands-ai-search-click-data-to-publishers-globally/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f8196b7c8c37c531a41ce",
+  "revival_reason": "8 — the highest-value parked idea in this run. It unblocks the AI click-gap calculator's weakest input and gives skmtools a citable number no Indian competitor has. Only the SERP API cost stands in the way."
  }
 ]
