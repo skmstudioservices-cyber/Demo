@@ -10,7 +10,7 @@ Two numbers, one city, one hour, 182 points apart. Neither is a mistake. Part of
 
 Run that same 320 µg/m³ through both official tables and you get **489** on the US EPA scale and **428** on India's national AQI.
 
-That is the clean version of the gap: 61 points, from the breakpoint table alone. The other 121 points between 489 and 307 are the difference between one dashboard's city reading and CPCB's rolling 24-hour average across its stations. Two different questions, two different numbers, and both get printed under the single word "AQI".
+That is the clean version of the gap: 61 points, from the breakpoint table alone. The other 121 points between 489 and 307 are the difference between one dashboard's city reading and CPCB's rolling 24-hour average across its stations.
 
 ## Why the tables disagree
 
@@ -42,13 +42,13 @@ On 3 December the AIRWISE-Delhi system run by IITM showed the city in the very p
 
 ## Why PM10 is the other half of the story
 
-Livemint's 6:41 am dashboard also carried PM10 at **447 µg/m³** against PM2.5 at **320**. That 127-point gap is the dust signal: PM10 counts every particle up to ten micrometres, PM2.5 stops at two and a half. A large PM10-to-PM2.5 gap usually means construction dust and road dust are carrying a big share of the mass, rather than smoke alone.
+Livemint's 6:41 am dashboard also carried PM10 at **447 µg/m³** against PM2.5 at **320**. That 127-point gap is the dust signal: PM10 counts every particle up to ten micrometres, PM2.5 stops at two and a half. A large PM10-to-PM2.5 gap usually means dust is carrying a big share of the mass, rather than smoke alone.
 
 Both scales treat PM10 differently again, so the converter switches pollutants using the same formula and the two published tables.
 
 ## Use the converter
 
-Enter any PM2.5 or PM10 concentration and the tool returns both indices, both bands, the signed gap, each scale's arithmetic and the GRAP stage. It runs offline and needs no account.
+Enter any PM2.5 or PM10 concentration and the tool returns both indices, both bands, the signed gap, each scale's arithmetic and the GRAP stage.
 
 One worked example, so you can check it before you trust it: 320 µg/m³ of PM2.5.
 
