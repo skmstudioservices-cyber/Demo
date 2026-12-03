@@ -53,7 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** Notice IIE-125/2026-3672 (2 Dec 2026): test date 28 Dec, two shifts, 40% qualifying for all categories, posts covered, admission letter upload date
 - **Risk line:** Low. One state, one official notice. The admission letter date is unpublished — do not invent one.
 - **Source trend:** https://testbook.com/news/odisha-ri-ari-practical-skill-test-2026/
-- **Notion card:** https://app.notion.com/p/42bd732a925f8138b3b4e9eb2083da66
+- **Notion card:** https://app.notion.com/p/42bd732a925f812ba408d280fcf80d69
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

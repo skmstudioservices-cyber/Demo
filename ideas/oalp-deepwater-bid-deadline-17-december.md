@@ -53,7 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** MoPNG revised OALP modalities (3 Dec 2026): 18 unawarded deepwater and ultra-deepwater blocks, bid deadline 17 Dec, EoI windows first of each month for 21 days, revised onshore entry norms, new offshore fiscal terms
 - **Risk line:** Low on safety, high on relevance. Any page here edges toward investment commentary on oil and gas acreage; with no owned site and no audience it is a link nobody clicks.
 - **Source trend:** https://economictimes.indiatimes.com/industry/energy/oil-gas/oil-gas-exploration-rules-overhauled-govt-opens-monthly-deepwater-block-nominations-eases-entry-norms-and-rejigs-revenue-sharing/articleshow/136413898.cms
-- **Notion card:** https://app.notion.com/p/42bd732a925f814f8902f9d2f533e6a7
+- **Notion card:** https://app.notion.com/p/42bd732a925f81a29049df9965f45c34
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

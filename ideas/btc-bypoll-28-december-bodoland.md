@@ -53,7 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** SEC.30/2026/13 notification (3 Dec 2026): three constituencies, nomination and scrutiny dates, polling hours 07:30–16:00, counting 08:00 on 30 Dec, repolling 29 Dec if required
 - **Risk line:** Brand safety: electoral politics. The off-limits list rules out political controversy, so any page would have to stay on published schedule facts and never touch candidates, parties or results commentary.
 - **Source trend:** https://timesofindia.indiatimes.com/city/guwahati/assam-announces-btc-bypoll-schedule-for-3-st-reserved-constituencies-polling-on-dec-28-counting-on-dec-30-nominations-open-until-dec-10/articleshow/136416083.cms
-- **Notion card:** https://app.notion.com/p/42bd732a925f818bba4df660357ed31d
+- **Notion card:** https://app.notion.com/p/42bd732a925f815482eaf317148061d9
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

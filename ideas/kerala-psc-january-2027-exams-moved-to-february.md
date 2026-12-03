@@ -53,7 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** Kerala PSC modified January 2027 programme (3 Dec 2026); Junior Instructor (Mechanic Tractor) and Fisheries Extension Officer moved to 18 and 25 Feb; fire and rescue driver PM/PE test 14–18 Dec, Kollam; application cut-offs 16 and 30 Dec
 - **Risk line:** Low on safety, moderate on accuracy: verify against keralapsc.gov.in before publishing any date, because the source is a secondary report.
 - **Source trend:** https://chooduvartha.com/kerala-psc-updates-fire-service-driver-tests-from-december-14-thursday-december-3/
-- **Notion card:** https://app.notion.com/p/42bd732a925f81bbbadee4217ff0d5ca
+- **Notion card:** https://app.notion.com/p/42bd732a925f8108ba4be158391cf7e6
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

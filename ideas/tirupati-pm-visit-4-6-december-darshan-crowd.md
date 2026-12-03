@@ -53,7 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** TTD official darshan and queue notices; temple location and opening hours from OSM. Nothing else templesnearme can legitimately publish.
 - **Risk line:** VIP security movement. No crowd estimates, no route details, no timings beyond the official release, no speculation about security arrangements. Family A may claim only where a temple is and when it opens.
 - **Source trend:** https://www.narendramodi.in/prime-minister-narendra-modi-to-visit-andhra-pradesh-and-tamil-nadu-from-4-6-december-twenty-twenty-six-610870
-- **Notion card:** https://app.notion.com/p/42bd732a925f816399fdfab6821b03e9
+- **Notion card:** https://app.notion.com/p/42bd732a925f81daa273d63e71f8f7e0
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
