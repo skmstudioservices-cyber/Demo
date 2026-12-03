@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Stadium to bed &mdash; stay overnight or drive back?</h2><span class="pill">staging</span></div>
+      <p class="concept">Khelo India's five district venues sit 90&ndash;180 km from Hyderabad &mdash; the stadium-to-bed board (hotelnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/khelo-india-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-22</dd></div>
+        <div><dt>Computes</dt><dd>depart = start &minus; (km&divide;speed + 1.5h) &middot; home = end + km&divide;speed + 0.5h &middot; fuel = 2&middot;km&middot;(price&divide;mileage) &middot; stay = fuel + room + party&middot;2&middot;meal &middot; score = 40&middot;night + 25&middot;min(awake&divide;14,1) + 20&middot;[stay/head &le; fuel/head] + 15&middot;min(party,4)&divide;4</dd></div>
+        <div><dt>Sample</dt><dd>Khammam 180 km, 09:00&ndash;17:00, 3 people, 15 km/l at &#8377;107, room &#8377;1,800, 55 km/h: depart <b>04:14</b> (night 40) + awake 16.55 h (25) + stay &#8377;1,956/head vs fuel &#8377;856/head (0) + 11.25 = <b>76.25 &mdash; book the bed</b>. Mahabubnagar 90 km: depart 05:51, <b>34.95 &mdash; drive it</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/stadium-to-bed/">Open build</a>
+        <a href="/builds/tools/stadium-to-bed/spec.md">Spec</a>
+        <a href="/builds/tools/stadium-to-bed/draft.md">Draft</a>
+        <a href="/builds/tools/stadium-to-bed/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Bank holiday checker &mdash; is the branch open on 3 December?</h2><span class="pill">staging</span></div>
       <p class="concept">December 2026 bank holiday calendar &mdash; the state-wise board: 13 RBI holiday dates, 17 dates with at least one office shut, 7 with all 34 (banksnearme)</p>
       <dl>

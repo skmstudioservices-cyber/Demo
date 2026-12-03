@@ -1,0 +1,28 @@
+{
+  "slug": "stadium-to-bed",
+  "build_type": "tools",
+  "title": "Stadium to bed — stay overnight or drive back? Khelo India 2026 district venues",
+  "concept": "Khelo India's five district venues sit 90-180 km from Hyderabad - the stadium-to-bed board (hotelnearme)",
+  "status": "staging",
+  "target_site": "hotelnearme",
+  "target_url_path": "/khelo-india-2026/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-03",
+  "publish_by": "2026-12-08",
+  "hard_stop": "2026-12-22",
+  "source_trend": "https://www.newindianexpress.com/states/telangana/2026/Nov/30/telangana-takes-khelo-india-youth-games-beyond-hyderabad-to-five-districts",
+  "source_date": "2026-11-30",
+  "formula": "depart = start - (km/speed + 1.5h); home = end + km/speed + 0.5h; night = 1 if depart<05:00 or home>22:30; fuel = 2*km*(price/mileage); stay = fuel + room + party*2*meal; score = 40*night + 25*min(awake/14,1) + 20*[stay/head<=fuel/head] + 15*min(party,4)/4",
+  "sample_run": "Khammam 180 km, 09:00-17:00, 3 people, 15 km/l at Rs107, room Rs1800, meal Rs250, 55 km/h: drive 3.27h -> depart 04:14 (night=1 -> 40); awake 16.55h -> 25; fuel 360km*Rs7.13=Rs2568 (Rs856/head) vs stay Rs5868 (Rs1956/head) -> 0; party 15*3/4=11.25. Score 76.25 = book the bed. Mahabubnagar 90 km same inputs: depart 05:51, awake 13.28h, score 34.95 = drive it.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish /khelo-india-2026/ on hotelnearme as the hub, then five town pages (Khammam, Karimnagar, Nizamabad, Hanumakonda, Mahabubnagar) that carry the same calculator pre-set to that venue, link to the town's hotel page and booking partner, and carry the official 'dates and venues can change' line. Add Event + FAQPage schema and the five town pages to the sitemap before 11 December 2026.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

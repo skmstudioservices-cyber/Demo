@@ -1,5 +1,70 @@
 [
  {
+  "slug": "khelo-session-time-alert-board",
+  "title": "Khelo India session-time alert board — the page that emails you when the gate opens",
+  "verdict": "PARK",
+  "notion_score": 34,
+  "revival": 7,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "hotelnearme — /khelo-india-2026/timings/ with five town variants",
+  "how_it_works": "One row per venue per day for the five Khelo India district venues (Khammam, Karimnagar, Nizamabad, Hanumakonda, Mahabubnagar): sport, date, session times, and a 'tell me when timings publish' capture. It feeds the departure clock already built in builds/tools/stadium-to-bed — once the real session start is known, the board answers 'leave at 04:14' instead of 'leave before dawn'.",
+  "build": "Reuse the stadium-to-bed page shell. Add a table of venue x date rows with nullable start/end columns and one email field. 4 hours on top of the existing build; no new library, no API. In the meantime publish the date-level table with a 'check back on 8 December' line and do not gate it behind the email field.",
+  "build_hours": 4,
+  "money": "The alert list is the owned asset: a family that asked to be emailed when the Khammam timings publish is a warm lead for the town hotel page, and the list survives the event for the next edition.",
+  "pros": [
+   "The only page in the set that converts before the user knows what they want to buy",
+   "Zero data work beyond copying the official timings table once it exists",
+   "Reusable for every future Khelo edition and every state games"
+  ],
+  "cons": [
+   "Session-level timings were not published on 3 December 2026 — only date ranges, so building today means inventing times",
+   "The email capture needs a working backend; hotelnearme is a static Pages site"
+  ],
+  "fix": "Ship it as a static table with the 'check back on 8 December' line, and wire the capture to the existing Cloudflare Worker once one is available.",
+  "reuse_as": "A date-and-time board template for any multi-venue event — state games, university sports meets, district melas",
+  "revisit_after": "2026-12-08",
+  "keywords": "khelo india 2026 session timings · khelo india khammam archery schedule · khelo india ticket price 2026 · khelo india live streaming schedule",
+  "data_needed": "Official session timings per venue per day (Khelo Telangana schedule, not published as of 3 Dec 2026); entry and ticket rules from SATS",
+  "risk": "Low. Never imply affiliation with Khelo India or SATS. No ticket price unless an official source states one.",
+  "source_trend": "https://www.newindianexpress.com/states/telangana/2026/Nov/30/telangana-takes-khelo-india-youth-games-beyond-hyderabad-to-five-districts",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81c7a199efe7c1faf569"
+ },
+ {
+  "slug": "district-lodge-supply-gap",
+  "title": "District lodge supply gap — how many beds each Khelo host town actually has",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 5,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "hotelnearme — /khelo-india-2026/supply/, plus a strip on each town page",
+  "how_it_works": "A count of accommodation tagged in OpenStreetMap within 5 km of each of the five district venues, set against the athlete and official load per district — the honest answer to 'are there enough beds in Khammam'.",
+  "build": "Overpass query for tourism=hotel|guest_house|hostel within 5 km of each venue coordinate, dedupe, then a manual spot-check of 20 records per town. 8 hours, most of it the spot-check. Publish as 'properties tagged in OSM' with the pull date, never as a beds number.",
+  "build_hours": 8,
+  "money": "Indirect. It is the credibility block that makes the town pages linkable — 'the town has 11 tagged lodges for 16 judo events' is a sentence a journalist will use.",
+  "pros": [
+   "The number nobody has published, and the one that makes the booking urgency real",
+   "Reusable every year, for every district event"
+  ],
+  "cons": [
+   "OSM coverage of district lodges is thin and uneven; a low count may mean 'not mapped', not 'not there'",
+   "Room counts are almost never tagged, so 'beds' is not derivable — only 'properties'"
+  ],
+  "fix": "Publish it as properties tagged in OSM with the pull date, and say plainly that unmapped lodges exist. Never convert it to a beds number.",
+  "reuse_as": "A facility-density checker: count of any OSM facility type within a radius of a point — toilets, ATMs, chemists. The engine is reusable across the whole near-me portfolio",
+  "revisit_after": "2026-12-08",
+  "keywords": "hotels in khammam near bus stand · lodges in karimnagar · hotels in nizamabad telangana · where to stay in mahabubnagar",
+  "data_needed": "OSM accommodation POIs per host town with pull date, venue coordinates, athlete and official counts per district from SATS",
+  "risk": "Medium. A wrong count reads as a factual claim about named businesses. Label it OSM-derived, dated, and explicitly incomplete.",
+  "source_trend": "https://kheloquiz.telangana.gov.in/schedule",
+  "notion_url": "https://app.notion.com/p/42bd732a925f8179ac56ee233da7d25e"
+ },
+ {
   "slug": "delhi-nursery-admission-2027-school-list",
   "title": "Delhi nursery admissions 2027-28 — forms close 28 December and no near-me site can host the school list",
   "verdict": "PARK",
