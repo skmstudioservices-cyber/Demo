@@ -155,7 +155,33 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule-2);font-
       <thead><tr>
         <th>Venue</th><th>Sport</th><th>Competition dates</th><th class="n">Distance</th><th class="n">Drive</th><th>09:00 start means leaving</th><th>Read</th>
       </tr></thead>
-      <tbody></tbody>
+      <tbody>
+        <tr>
+          <td><span class="venue">District Indoor Stadium</span><span class="town">Mahabubnagar</span></td>
+          <td>Kabaddi</td><td>17–20 Dec</td><td class="n">90 km</td><td class="n">1 h 38 m</td><td class="n">05:51</td>
+          <td><span class="badge drive">Day trip</span></td>
+        </tr>
+        <tr>
+          <td><span class="venue">JN Stadium</span><span class="town">Hanumakonda</span></td>
+          <td>Athletics</td><td>18–21 Dec</td><td class="n">135 km</td><td class="n">2 h 27 m</td><td class="n">05:02</td>
+          <td><span class="badge drive">Day trip</span></td>
+        </tr>
+        <tr>
+          <td><span class="venue">Ambedkar Indoor Stadium</span><span class="town">Karimnagar</span></td>
+          <td>Judo</td><td>17–20 Dec</td><td class="n">150 km</td><td class="n">2 h 44 m</td><td class="n">04:46</td>
+          <td><span class="badge stay">Before 05:00</span></td>
+        </tr>
+        <tr>
+          <td><span class="venue">Navya Bharati Global School</span><span class="town">Nizamabad</span></td>
+          <td>Table tennis</td><td>13–17 Dec</td><td class="n">150 km</td><td class="n">2 h 44 m</td><td class="n">04:46</td>
+          <td><span class="badge stay">Before 05:00</span></td>
+        </tr>
+        <tr>
+          <td><span class="venue">Sardar Patel Stadium</span><span class="town">Khammam</span></td>
+          <td>Archery</td><td>17–20 Dec</td><td class="n">180 km</td><td class="n">3 h 16 m</td><td class="n">04:14</td>
+          <td><span class="badge stay">Before 05:00</span></td>
+        </tr>
+      </tbody>
     </table>
   </div>
   <p class="note">Distances and venues: Sports Authority of Telangana venue list, published on the Khelo Telangana schedule page (accessed 3 December 2026). Dates: New Indian Express, 30 November 2026. Organisers state that dates and venues can change.</p>
@@ -285,25 +311,6 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule-2);font-
   function rupees(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
   function toMin(v){ var p = (v||"09:00").split(":"); return (+p[0])*60 + (+p[1]||0); }
   function num(id, fallback){ var n = parseFloat($(id).value); return isFinite(n) ? n : fallback; }
-
-  // ---- board ----
-  var tbody = document.querySelector("#boardTable tbody");
-  VENUES.slice().sort(function(a,b){ return a.km - b.km; }).forEach(function(v){
-    var drive = v.km/55;
-    var depart = 9*60 - (drive*60 + BUFFER_OUT*60);
-    var home = 9*60 + 8*60 + drive*60 + BUFFER_BACK*60; // an 8-hour session
-    var night = (depart < NIGHT_START || home > NIGHT_END);
-    var tr = document.createElement("tr");
-    tr.innerHTML =
-      '<td><span class="venue">' + v.venue + '</span><span class="town">' + v.town + '</span></td>' +
-      '<td>' + v.sport + '</td>' +
-      '<td>' + v.dates + '</td>' +
-      '<td class="n">' + v.km + ' km</td>' +
-      '<td class="n">' + dur(drive) + '</td>' +
-      '<td class="n">' + hhmm(depart) + '</td>' +
-      '<td>' + (night ? '<span class="badge stay">Before 05:00</span>' : '<span class="badge drive">Day trip</span>') + '</td>';
-    tbody.appendChild(tr);
-  });
 
   // ---- venue select ----
   var sel = $("venue");
