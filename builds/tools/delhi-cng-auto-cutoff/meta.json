@@ -1,0 +1,28 @@
+{
+  "slug": "delhi-cng-auto-cutoff",
+  "title": "Delhi's last CNG auto — the 2027 cut-off and the five-year bill",
+  "concept": "Delhi's last CNG auto — 1 January 2027 is the final day a new CNG three-wheeler can be registered (EVchargersnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/delhi/cng-auto-registration-2027/",
+  "tier": "T2",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-03",
+  "publish_by": "2026-12-15",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://caqm.nic.in/FileUploadDomain/WebsiteDocument/Home/News/Direction%20No%201003a63b862-3772-4550-82ce-401616a1dba3.pdf",
+  "source_date": "2026-05-15",
+  "formula": "cng_per_km = cng_price / cng_km_per_kg; ev_per_km = tariff * kwh_per_km; km_total = km_day * days_month * 12 * years; cng_total = cng_on_road + km_total*cng_per_km + cng_maint*12*years; ev_total = ev_on_road - incentive + km_total*ev_per_km + ev_maint*12*years; gap = cng_total - ev_total; breakeven = (ev_on_road - incentive - cng_on_road) / save_month",
+  "sample_run": "Delhi, 100 km/day, 26 days/month, 5 years, CNG Rs 86.98/kg at 32 km/kg, Rs 8/kWh at 0.055 kWh/km, CNG on-road Rs 2,75,000, e-auto on-road Rs 3,50,000, incentive Rs 50,000, servicing Rs 2,250 vs Rs 750. cng_per_km = 86.98/32 = Rs 2.718125; ev_per_km = 8*0.055 = Rs 0.44; km_total = 100*26*12*5 = 156,000 km. CNG = 275000 + 424027.50 + 135000 = Rs 8,34,027.50. E-auto = 350000 - 50000 + 68640 + 45000 = Rs 4,13,640. gap = Rs 4,20,387.50 in favour of the e-auto. save_month = 2.278125*2600 + 1500 = Rs 7,423.125. net upfront = 350000 - 50000 - 275000 = Rs 25,000 -> break-even 3.37 months, month 4. Days to the Delhi cut-off from 3 Dec 2026: 29.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in the EVchargersnearme Astro stack at /delhi/cng-auto-registration-2027/, keep the FAQPage + WebApplication schema from spec.md section 8, add the six same-site internal links, and set the CNG price and incentive-year defaults to the values live on promotion day.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -10435,5 +10435,106 @@
   "risk": "Low on brand safety. The failure is demand shape, not safety: no recurring query, no buying intent.",
   "source_trend": "https://newsonair.gov.in/bulletins-detail-category/morning-news/",
   "notion_url": "https://app.notion.com/p/42bd732a925f819cb8e9d388055b212c"
+ },
+ {
+  "slug": "igl-cng-volume-displacement-tracker",
+  "title": "IGL's shrinking CNG tank — the Delhi volume-displacement tracker",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 6,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "cngpumpsnearme — /delhi/volumes/ as a quarterly table under the station map",
+  "how_it_works": "A four-row-a-year table: Indraprastha Gas' disclosed CNG volumes for Delhi against the count of L5 electric three-wheelers registered in the same quarter. The Economic Times reported on 29 November 2026 that Delhi's 2027 rule puts about 2,00,000 kg a day of IGL CNG sales at risk; this page is the running number behind that claim, refreshed each quarter instead of argued once. It is the only page in the portfolio where the CNG station map meets the electric switch.",
+  "build": "8 hours. IGL publishes volumes in its quarterly results deck (investor relations page, PDF). Delhi L5 registrations come from the Vahan dashboard, which has no clean export and needs manual capture. Two columns, four rows a year, one line chart. No API.",
+  "build_hours": 8,
+  "money": "cngpumpsnearme station pages are the money pages and this is the authority page above them; the secondary audience is IGL shareholders searching for volume commentary, which sells nothing but earns links from energy and market desks.",
+  "pros": [
+   "The only portfolio site with standing on the CNG side of the story — cngpumpsnearme already holds the station dataset",
+   "A running number nobody else maintains at city level; IGL reports company-wide, not Delhi-specific",
+   "Survives the trend: it keeps earning for as long as the switch takes, which is years"
+  ],
+  "cons": [
+   "Four data points a year means four reasons to visit, not a traffic page",
+   "No purchase intent at all — nobody searches 'IGL CNG volume Delhi' on the way to buying something",
+   "Vahan has no stable export for L5 by fuel, so the electric column is a manual weekly capture"
+  ],
+  "fix": "Do not build it as a live tracker. Build it as a four-row table that appends on each IGL result, and put it under the Delhi station page rather than on a URL of its own.",
+  "reuse_as": "A two-series 'market being displaced' table — one incumbent series, one replacement series, four rows a year — reusable for petrol vs EV two-wheelers or diesel vs CNG trucks",
+  "revisit_after": "2027-02-15",
+  "keywords": "igl cng volume delhi · cng sales decline delhi · cng station closing delhi 2027 · igl q3 fy27 results",
+  "data_needed": "IGL quarterly CNG volumes (investor relations results deck); Delhi L5 electric three-wheeler registrations by quarter (Vahan dashboard, manual capture); the 2,00,000 kg/day exposure figure (Economic Times, 29 Nov 2026)",
+  "risk": "Low. Quote IGL's own disclosed numbers and never infer a station closure from a volume fall — a station can close for a lease reason.",
+  "source_trend": "https://economictimes.indiatimes.com/industry/renewables/ev-push-threatens-indias-cng-business-as-delhis-new-rules-put-200000-kg-daily-igl-sales-at-risk/articleshow/136274626.cms",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81ee9134d5b1e6d11423"
+ },
+ {
+  "slug": "konwert-retrofit-vs-new-e-auto",
+  "title": "Retrofit or replace — the CNG auto conversion calculator",
+  "verdict": "PARK",
+  "notion_score": 34,
+  "revival": 7,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "EVchargersnearme — /delhi/retrofit-vs-new/ as a sibling to the 2027 cut-off build",
+  "how_it_works": "A three-way comparison for a driver who already owns a CNG auto: keep running it, retrofit it to electric, or buy a new e-auto. Konwert India launched the XJET180 retrofit on 1 December 2026 — 180 km claimed range, about an hour to charge, 90 minutes to fit, an estimated 70 paise a kilometre against Rs 2.70-4.50 for conventional fuels, and roughly half the price of a new e-auto (PTI via The Hindu BusinessLine). The calculator reuses the exact shell of builds/tools/delhi-cng-auto-cutoff and adds a third column.",
+  "build": "5 hours on the existing shell. The blocker is not code: it is that Konwert has not published a retrofit price, only 'about 50% less than a new electric auto with comparable range'. Until a rupee figure exists, the third column has to be derived and labelled as derived, which weakens the page.",
+  "build_hours": 5,
+  "money": "Feeds the same Delhi charger page and dealer enquiry as the cut-off build, and it is the only path for the driver who cannot finance a new vehicle — the largest segment of the fleet.",
+  "pros": [
+   "Retrofit is the genuinely new option as of 1 December 2026 and no calculator covers it yet",
+   "Reuses an already-built shell, so the marginal cost is a third column and a paragraph",
+   "Answers the objection that kills the e-auto sale: 'I cannot afford a new vehicle'"
+  ],
+  "cons": [
+   "No published retrofit price, so the headline comparison rests on a vendor's percentage rather than a rupee figure",
+   "RTO approval status for retrofitted L5 autos is not established in the reporting — a calculator that ignores that is misleading",
+   "Single vendor: the page would effectively be an advert for Konwert"
+  ],
+  "fix": "Wait for a published retrofit price or a second vendor, then build it as a three-column version of the cut-off calculator with an explicit 'RTO approval not confirmed' flag on the retrofit column.",
+  "reuse_as": "A three-way ownership comparison template — keep, convert, replace — for any vehicle or appliance with a retrofit market",
+  "revisit_after": "2027-01-15",
+  "keywords": "cng auto to electric conversion cost · auto rickshaw retrofit kit price india · konwert xjet180 price · convert auto to electric delhi",
+  "data_needed": "Retrofit price per vehicle (Konwert or any competitor, published); RTO and homologation status for retrofitted L5 autos; battery warranty terms; the PTI figures of 1 Dec 2026 (180 km, 70 paise/km, ~50% of a new e-auto)",
+  "risk": "Medium. All retrofit performance claims are the vendor's and must be attributed as such. Never imply RTO approval that has not been granted.",
+  "source_trend": "https://www.thehindubusinessline.com/companies/petrol-diesel-cng-autos-can-now-be-converted-into-evs-with-180-km-range/article71765605.ece",
+  "notion_url": "https://app.notion.com/p/42bd732a925f819dbf6ad1131e34d246"
+ },
+ {
+  "slug": "delhi-ev-scrappage-25k-uptake-board",
+  "title": "The Rs 25,000 nobody claimed — Delhi's scrappage uptake board",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 3,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "EVchargersnearme — would sit inside /delhi/cng-auto-registration-2027/ rather than on its own URL",
+  "how_it_works": "A single-number page: how many applications Delhi has received for the Rs 25,000 scrappage incentive for conventional three-wheelers, and the Rs 50,000 e-auto purchase incentive, month by month. The Indian Express reported on 24 November 2026 that both stood at zero, five months into the policy. The problem is that the number is a headline, not a page: there is nothing to compute, nothing to compare and no query shape behind it.",
+  "build": "3 hours, but only if the Transport Department publishes monthly uptake. It does not. The figure arrives through RTI or a newspaper, roughly monthly, which makes it a news item rather than a tracker.",
+  "build_hours": 3,
+  "money": "None of its own. It would earn a link from a policy desk and route no buyer anywhere.",
+  "pros": [
+   "A zero in a subsidy scheme is a genuinely quotable fact and it is already sourced and dated",
+   "Cheap to state: one line, one source, no chart"
+  ],
+  "cons": [
+   "No search demand: nobody types 'scrappage incentive applications received'",
+   "No computation, so it is not a tool, and no comparison, so it is not a tracker — it is a statistic",
+   "The data does not exist monthly from any public source, so the page would go stale and stay stale"
+  ],
+  "fix": "Do not build it as a page. It already ships as a paragraph inside builds/tools/delhi-cng-auto-cutoff and that is where it belongs — the zero is the hook for the calculator, not a destination.",
+  "reuse_as": "One row in a subsidy-uptake table across Delhi's EV policy segments (two-wheelers, three-wheelers, goods carriers), if such a table is ever worth building",
+  "revisit_after": "2027-06-30",
+  "keywords": "delhi ev subsidy not claimed · delhi scrappage incentive 25000 auto · delhi ev policy uptake",
+  "data_needed": "Monthly application counts per incentive category (Delhi Transport Department; only available via RTI or press reporting)",
+  "risk": "Low. The zero is a press-reported figure from 24 Nov 2026 and must carry that date — it may have changed.",
+  "source_trend": "https://indianexpress.com/article/cities/delhi/delhi-ev-policy-electric-auto-subsidy-applications-pollution-control-10977181/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81159da4f48ff141c6a9"
  }
 ]

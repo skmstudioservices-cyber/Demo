@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Delhi's last CNG auto &mdash; the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
+      <p class="concept">On 1 January 2027 Delhi registers only electric three-wheelers &mdash; the day count, the district map and the five-year bill on both sides (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/cng-auto-registration-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; the clock is the asset and it dies on 1 Jan 2027; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>cng_per_km = price &divide; km_per_kg; ev_per_km = tariff &times; kWh_per_km; km_total = km_day &times; days &times; 12 &times; years; cng_total = on_road + km_total&times;cng_per_km + maint&times;12&times;years; ev_total = on_road &minus; incentive + km_total&times;ev_per_km + maint&times;12&times;years; gap = cng_total &minus; ev_total; break-even = net_upfront &divide; monthly saving. Every input enters once, weight 1, no index</dd></div>
+        <div><dt>Sample</dt><dd>100 km/day, 26 days, 5 years, &#8377;86.98/kg at 32 km/kg, &#8377;8/kWh at 0.055 kWh/km: &#8377;2.718125 vs &#8377;0.44 a km &middot; 156,000 km &rarr; CNG <b>&#8377;8,34,027.50</b> vs e-auto <b>&#8377;4,13,640</b> &middot; gap <b>&#8377;4,20,387.50</b> &middot; &#8377;25,000 net upfront &divide; &#8377;7,423.13 a month = break-even <b>month 4</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-cng-auto-cutoff/">Open build</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The AI click gap</h2><span class="pill">staging</span></div>
       <p class="concept">Search Console now reports AI clicks &mdash; the calculator that says what they cost you (skmtools)</p>
       <dl>
