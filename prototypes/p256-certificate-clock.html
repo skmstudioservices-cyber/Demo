@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-256 Certificate Checker | Is your SSL chain affected by Chrome's 15 March 2027 deadline?</title>
+<meta name="description" content="Paste a certificate and see whether it carries a P-256 key or an ECDSA P-256 signature — the two things Chrome stops trusting on 15 March 2027. Free, offline, no signup.">
+<style>
+  :root{
+    --ink:#111418; --muted:#5a6472; --line:#e3e7ec; --bg:#ffffff; --panel:#f7f9fb;
+    --red:#b3261e; --redbg:#fdeceb; --amber:#8a5a00; --amberbg:#fdf3e0; --green:#1c6b3c; --greenbg:#e9f5ee;
+    --accent:#0b5fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 72px}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 14px;letter-spacing:-.02em}
+  h2{font-size:21px;margin:38px 0 12px;letter-spacing:-.01em}
+  h3{font-size:17px;margin:24px 0 8px}
+  p{margin:0 0 14px}
+  .lede{font-size:19px;color:#2b323b}
+  .clock{display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0 8px}
+  .clock .num{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+  .clock .lbl{font-size:14px;color:var(--muted)}
+  .clock .sep{width:1px;align-self:stretch;background:var(--line)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+  textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical;background:#fcfdfe}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 16px;cursor:pointer}
+  button.ghost{background:#fff;color:var(--accent)}
+  button:disabled{opacity:.55;cursor:default}
+  .out{margin-top:16px;display:grid;gap:10px}
+  .res{border-radius:10px;padding:12px 14px;border:1px solid var(--line);font-size:15px}
+  .res.red{background:var(--redbg);border-color:#f3c4c0;color:#5d1512}
+  .res.amber{background:var(--amberbg);border-color:#f0dcb4;color:#4a3300}
+  .res.green{background:var(--greenbg);border-color:#c3e2d0;color:#12432a}
+  .res b{display:block;font-size:16px;margin-bottom:3px}
+  .res .meta{font:12px/1.5 ui-monospace,Menlo,monospace;opacity:.75;margin-top:6px;word-break:break-all}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel)}
+  .note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:16px 0}
+  details{border-top:1px solid var(--line);padding:14px 0}
+  details summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:#2b323b}
+  .cta{background:#0f1720;color:#fff;border-radius:12px;padding:22px;margin-top:34px}
+  .cta h2{margin:0 0 8px;color:#fff;font-size:20px}
+  .cta p{color:#c8d2de;margin:0 0 14px}
+  .cta a{display:inline-block;background:#fff;color:#0f1720;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:8px}
+  footer{margin-top:34px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  code{background:var(--panel);padding:1px 5px;border-radius:4px;font-size:13px}
+  .err{background:var(--redbg);color:#5d1512;border:1px solid #f3c4c0;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Certificate deadline checker · updated 5 December 2026</p>
+  <h1>Is your SSL certificate caught by Chrome's 15 March 2027 deadline?</h1>
+  <p class="lede">Chrome will stop trusting certificate authority keys that use ECDSA P-256 from 15 March 2027. Sites whose chain runs through one of those CAs get a full-page warning. Paste a certificate below and this page names its key type, its curve and its signature algorithm — then tells you which side of the line you are on.</p>
+
+  <div class="clock">
+    <div>
+      <div class="num" id="days">—</div>
+      <div class="lbl">days to 15 March 2027</div>
+    </div>
+    <div class="sep"></div>
+    <div>
+      <div class="num" id="today" style="font-size:22px">—</div>
+      <div class="lbl">checked against today's date</div>
+    </div>
+  </div>
+
+  <h2>Check a certificate</h2>
+  <div class="card">
+    <p style="font-size:14px;color:var(--muted);margin-bottom:10px">Paste one or more PEM blocks (the <code>-----BEGIN CERTIFICATE-----</code> text). To check a whole chain, paste every certificate in it — the rule is about the CA's key, so the intermediate matters more than your own leaf.</p>
+    <textarea id="pem" placeholder="-----BEGIN CERTIFICATE-----&#10;MIIBgjCCASmgAwIBAgIUWOIXJn3EHiyl0UOgfkISczZ8QCMwCgYIKoZIzj0EAwIw&#10;...&#10;-----END CERTIFICATE-----"></textarea>
+    <div class="row">
+      <button id="go">Check certificate</button>
+      <button class="ghost" id="sampleP256">Load sample: P-256 CA</button>
+      <button class="ghost" id="sampleRsa">Load sample: RSA CA</button>
+      <button class="ghost" id="clear">Clear</button>
+    </div>
+    <div id="err" class="err" style="display:none"></div>
+    <div class="out" id="out"></div>
+  </div>
+
+  <p class="note">Everything runs in your browser. No certificate, domain or IP is sent anywhere — this page makes no network requests after it loads.</p>
+
+  <h2>What Chrome is actually changing</h2>
+  <p>On 3 December 2026 Google's Chrome Root Program said that from <b>00:00 UTC on 15 March 2027</b> Chrome will reject any TLS certificate whose chain to a Chrome-trusted root includes a CA certificate with an ECDSA P-256 (secp256r1) key. Enforcement is expected in Chrome 164 and later. It applies to certificates already issued: one issued before the deadline stops working on the deadline.</p>
+  <p>The size of the problem, as Chrome published it on 2 December 2026: about <b>330 subordinate CA certificates</b> and <b>3 roots</b> in the Chrome Root Store use a P-256 key. They are run by <b>8 CA owners</b> and account for about <b>25% of unexpired TLS certificates</b> trusted by Chrome. More than <b>99%</b> of those certificates expire before 15 March 2027, so routine renewal fixes most of them without anyone doing anything.</p>
+  <p>Two things are <i>not</i> affected: your own site's leaf key (a P-256 leaf key is fine as long as no CA in the chain uses P-256), and every other key type. Chrome recommends replacing affected chains with P-384 or RSA-3072 and larger, and adopting hybrid ML-KEM key agreement (X25519MLKEM768) in the same move.</p>
+
+  <h2>What each verdict means for you</h2>
+  <table>
+    <thead><tr><th>Result</th><th>What it means</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td><b>P-256 CA key found</b></td><td>This certificate is a CA certificate with a P-256 key. If it is in your chain, Chrome stops trusting the chain on 15 March 2027.</td><td>Ask your CA or host for a certificate issued from a chain with no P-256 CA. If you self-manage an internal CA, issue from a P-384 or RSA-3072 CA.</td></tr>
+      <tr><td><b>ECDSA P-256 signature</b></td><td>This certificate was signed with ECDSA P-256. That does not by itself decide the rule — the CA's key does.</td><td>Check the certificate above it in the chain. If any CA certificate shows a P-256 key, the chain is affected.</td></tr>
+      <tr><td><b>Not affected</b></td><td>RSA or P-384 key, and not signed with ECDSA P-256.</td><td>Nothing. Renew as normal — but confirm the new certificate still comes from a non-P-256 CA chain.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The dates that matter</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Event</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>2 December 2026</td><td>Chrome publishes the count: ~330 subordinate CAs, 3 roots, 8 CA owners, ~25% of unexpired certificates</td><td>Chrome Root Program, CCADB public list</td></tr>
+      <tr><td>3 December 2026</td><td>Google announces the 15 March 2027 cutoff; CAs told to stop issuing from P-256 CAs immediately</td><td>Google Security Blog</td></tr>
+      <tr><td>15 December 2026</td><td>Last date a 90-day certificate issued from a P-256 CA can be handed out and still be expected to work past the deadline</td><td>Chrome Root Program</td></tr>
+      <tr><td>15 March 2027, 00:00 UTC</td><td>Chrome rejects chains containing a P-256 CA key (expected Chrome 164+)</td><td>Google Security Blog</td></tr>
+      <tr><td>2027 onward</td><td>Merkle Tree Certificates replace the interim fix for post-quantum authentication</td><td>Google Security Blog</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Questions</h2>
+  <details><summary>My site uses a free certificate from a hosting panel. Am I affected?</summary><p>Probably not directly — most free issuers use RSA or P-384 chains. Check anyway: paste your leaf certificate, then the intermediate your host installs. The intermediate is the one to look at.</p></details>
+  <details><summary>Does a P-256 key on my own server matter?</summary><p>No, not for this rule. Chrome said subscriber (leaf) keys are not affected at this time. It does recommend moving your own server keys off P-256 and adding hybrid ML-KEM key agreement, but a P-256 leaf key alone will not trigger the warning.</p></details>
+  <details><summary>What happens if I do nothing?</summary><p>If your chain runs through an affected CA, visitors on Chrome 164+ see a full-page interstitial instead of your site. Chrome says more than 99% of the affected certificates expire before the deadline, so renewal usually solves it — the risk sits with certificates that were issued for longer terms, typically paid multi-year or enterprise-managed ones.</p></details>
+  <details><summary>Is this the same as the NSA's post-quantum warning?</summary><p>Related, not the same. The NSA, CISA and ONCD urged faster migration to post-quantum algorithms on 2 December 2026; Chrome's P-256 distrust is an interim step taken in that direction. Chrome's own assessment, with the labs, is that recent advances do not present an immediate and widespread threat to current cryptography.</p></details>
+  <details><summary>Why does the checker ask for the intermediate too?</summary><p>Because the rule is about the CA's key, not yours. A leaf certificate signed by an ECDSA P-256 intermediate can itself carry an RSA key and still be in an affected chain.</p></details>
+
+  <div class="cta">
+    <h2>Not sure what your chain is doing?</h2>
+    <p>We audit the certificate chain, the hosting setup and the search visibility of Indian small-business sites — one report, in plain language.</p>
+    <a href="https://skmtools.pages.dev">Get the visibility audit</a>
+  </div>
+
+  <footer>
+    <p>Built 5 December 2026. Facts from the Google Security Blog post "Keeping HTTPS Connections Safe in Chrome" (3 December 2026), the Chrome Root Program message to the CCADB public list (3 December 2026) and BleepingComputer's report (4 December 2026). No figure here is an estimate; each is Chrome's own published count. Sample certificates are generated test certificates, not real ones.</p>
+    <p>This page is a demonstration build. It reads the certificate you paste locally and makes no network request.</p>
+  </footer>
+</div>
+
+<script>
+/* ---------- certificate reader ---------- */
+const OIDS = {
+  "1.2.840.113549.1.1.1":"RSA","1.2.840.113549.1.1.11":"RSA with SHA-256",
+  "1.2.840.113549.1.1.12":"RSA with SHA-384","1.2.840.113549.1.1.13":"RSA with SHA-512",
+  "1.2.840.10045.2.1":"EC (elliptic curve) public key","1.2.840.10045.4.3.2":"ECDSA with SHA-256",
+  "1.2.840.10045.4.3.3":"ECDSA with SHA-384","1.2.840.10045.3.1.7":"P-256 (prime256v1 / secp256r1)",
+  "1.3.132.0.34":"P-384 (secp384r1)","1.3.132.0.35":"P-521 (secp521r1)",
+  "1.3.101.112":"Ed25519","2.16.840.1.101.3.4.3.17":"ML-DSA-44 (post-quantum)","2.16.840.1.101.3.4.3.18":"ML-DSA-65 (post-quantum)"
+};
+const nameOid = o => OIDS[o] || ("OID " + o);
+
+function b64ToBytes(b64){
+  const clean = b64.replace(/-----[^-]+-----/g,"").replace(/\s+/g,"");
+  const bin = atob(clean);
+  const out = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
+function readTLV(buf,pos){
+  const tag=buf[pos]; let len=buf[pos+1]; let off=pos+2;
+  if(len & 0x80){ const n=len & 0x7f; len=0; for(let i=0;i<n;i++) len=len*256+buf[off+i]; off+=n; }
+  return {tag,start:pos,len,valueStart:off,end:off+len};
+}
+function children(buf,node){
+  const out=[]; let p=node.valueStart;
+  while(p<node.end){ const t=readTLV(buf,p); out.push(t); p=t.end; }
+  return out;
+}
+function oidToString(buf,node){
+  if(!node || node.tag!==0x06) return null;
+  const v=buf.slice(node.valueStart,node.end);
+  const parts=[Math.floor(v[0]/40), v[0]%40];
+  let acc=0;
+  for(let i=1;i<v.length;i++){ acc=acc*128+(v[i]&0x7f); if(!(v[i]&0x80)){ parts.push(acc); acc=0; } }
+  return parts.join(".");
+}
+function parseCert(bytes){
+  const root=readTLV(bytes,0);
+  const top=children(bytes,root);
+  if(top.length<2) throw new Error("Not a certificate: outer SEQUENCE has "+top.length+" children");
+  const tbs=top[0], sigAlgSeq=top[1];
+  const sigAlgOid=oidToString(bytes,children(bytes,sigAlgSeq)[0]);
+  const tbsKids=children(bytes,tbs);
+  let spki=null;
+  for(const k of tbsKids){
+    if(k.tag===0x30){
+      const inner=children(bytes,k);
+      if(inner.length===2 && inner[0].tag===0x30 && inner[1].tag===0x03){ spki=k; break; }
+    }
+  }
+  let keyAlgOid=null, curveOid=null;
+  if(spki){
+    const alg=children(bytes,spki)[0], algKids=children(bytes,alg);
+    keyAlgOid=oidToString(bytes,algKids[0]);
+    if(algKids[1] && algKids[1].tag===0x06) curveOid=oidToString(bytes,algKids[1]);
+  }
+  return {sigAlgOid,keyAlgOid,curveOid};
+}
+/* Verdict rules: P-256 public key on a CA = affected; ECDSA P-256 signature = look one step up. */
+function judge(p){
+  const p256Key = p.curveOid === "1.2.840.10045.3.1.7";
+  const p256Sig = p.sigAlgOid === "1.2.840.10045.4.3.2";
+  const pq = /ML-DSA|Ed25519/.test(nameOid(p.keyAlgOid||""));
+  if(p256Key) return {level:"red",verdict:"P-256 CA key found — affected chain if this is a CA certificate",
+    why:"This certificate carries a P-256 (prime256v1) public key. If it is a root or intermediate in your chain, Chrome stops trusting that chain on 15 March 2027."};
+  if(p256Sig) return {level:"amber",verdict:"ECDSA P-256 signature — check the CA certificate above it",
+    why:"This certificate was signed with ECDSA P-256. Chrome's rule is about the CA key, not this key: the certificate one step up the chain decides it."};
+  if(pq) return {level:"green",verdict:"Not caught by the March 2027 rule",
+    why:"A post-quantum or Ed25519 key sits outside this rule. Check the rest of the chain too."};
+  return {level:"green",verdict:"Not affected by this rule",
+    why:"RSA or P-384 key, and not signed with ECDSA P-256. Chrome's March 2027 change does not touch this certificate."};
+}
+function daysBetween(fromISO,toISO){
+  return Math.round((Date.parse(toISO+"T00:00:00Z")-Date.parse(fromISO+"T00:00:00Z"))/86400000);
+}
+
+/* ---------- page wiring ---------- */
+const out=document.getElementById("out"), err=document.getElementById("err"), pem=document.getElementById("pem");
+const SAMPLE_P256 = "-----BEGIN CERTIFICATE-----\nMIIBgjCCASmgAwIBAgIUWOIXJn3EHiyl0UOgfkISczZ8QCMwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMVGVzdCBQMjU2IENBMB4XDTI2MTIwNDE4MzkxNloXDTI4MDEw\nODE4MzkxNlowFzEVMBMGA1UEAwwMVGVzdCBQMjU2IENBMFkwEwYHKoZIzj0CAQYI\nKoZIzj0DAQcDQgAEYPNa4xRu8KuRthl4jFgw9ulnuldlo9tbxVDd8fPVB+V9J7hG\ncBsc7dde8JZD6T9neSkn3hYwGPR+5m+oD60D0qNTMFEwHQYDVR0OBBYEFHEnt1a5\nDiQ8614MV/lwieqclr5MMB8GA1UdIwQYMBaAFHEnt1a5DiQ8614MV/lwieqclr5M\nMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDRwAwRAIgQfS3FmJoLthmfjCi\n4FKWaQtbyjQDK7AhjFcnk4cfnHQCIHqS5le9RUx6LP5YSZvaFhNAM3T2uPWuBWT3\nqv+7aIYd\n-----END CERTIFICATE-----";
+const SAMPLE_RSA = "-----BEGIN CERTIFICATE-----\nMIIEDTCCAnWgAwIBAgIUCfPtE6+7Yb7QtR5BaRDrPt56Z+AwDQYJKoZIhvcNAQEL\nBQAwFjEUMBIGA1UEAwwLVGVzdCBSU0EgQ0EwHhcNMjYxMjA0MTgzOTE4WhcNMjgw\nMTA4MTgzOTE4WjAWMRQwEgYDVQQDDAtUZXN0IFJTQSBDQTCCAaIwDQYJKoZIhvcN\nAQEBBQADggGPADCCAYoCggGBALVkyDaXvSJxJyiVmrWbIj+yaFKti8m1JScuenDV\nFdlGblBHkpE6nTWFpW+WWUYF3BEqZJ+plucNwtbU/xqSgXq11pxwBvqm/W75QoFT\n2+qUqUtxa3t/M3vqMMaYO6AC0NWpjweD8IRRHkY7MkFC5gOn9Fy5L6xqa7DB6XEL\nLXQaGwadbjKAKOeZqxTzTO1SyujCiRswBKqmSoYie0XdRCdXqloqghgd1gut4Woq\nDixWj2ErwV8fvBckdv676L2AnkxeSZhSXNNdzXZGG7W8PRKB9a9PVugGDWERD2+p\nRMszurPeE795lhgWp8+9qTf7kWVhfoyTI8bIKhRWJ+RJ2exMcPtbPYV8IjWeLl2I\nGIU/5P5dSvDNhnZcMVfd9RfoFF725Fc2d3vl1EVQU4CKT4s8CkrtoAThJUws3GhB\nJd8uE6DmsbRtFFHIiX5qvWgAsyoHk497Zcc7Tr3E5/UEw+BqMh8G0cCUk9/YAHrC\nB2JvopD1x/c2D/fjQl7nY+xWnwIDAQABo1MwUTAdBgNVHQ4EFgQUdyi+oOUrXyaJ\nu48BEZTJP4QeVwswHwYDVR0jBBgwFoAUdyi+oOUrXyaJu48BEZTJP4QeVwswDwYD\nVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEArUWMdix+gBwKHpT0Z9Ae\nZKzd8jG8vf9mG842BzZDJibjeP8JhmBZV5l8ViDszyWvTg604kRVwZxOrdo6PXJV\nf2MbdqTxsIZCI+xUL7j3OMDpwydN/u41hoTKRfbIQqkov/gGrmKl5IO/ctfkAkex\nHBOjbGXz7N0AcX2HEFH7Mc/6oVuf88ZoEXshuBqYQH/h7rdwM9hkWHaro1lFmH3y\np/kw9r4f08++N4+KidrqtvZ3WYydjAjlQLi6zQB4TqjWgadG9YVVh/AdcqAOsnT3\nb9xvJx56z0294BfqasQnAnblEO6zsc/XnYJIyu1ynQplxyEwc7FROixizXU4IusK\n5I1KbqVgdMHEnaY1yGYPYi9CR7aWTf4eaS6U66FfQCF7VVWo4alVlXW0kPJ7KQzf\n4y2NbSbWLaecRf39r//ZTXlREymCAvQpWycVXEZn0gVZ0+OXVLsZjKqT1rw/swhp\nWqyidK7xnzuvGDNAIs7LBILpc5xiiLeeDwVIGF9Z/PqF\n-----END CERTIFICATE-----";
+
+function render(pems){
+  out.innerHTML="";
+  pems.forEach((b64,i)=>{
+    try{
+      const p=parseCert(b64ToBytes(b64));
+      const j=judge(p);
+      const div=document.createElement("div");
+      div.className="res "+j.level;
+      div.innerHTML="<b>"+j.verdict+"</b>"+j.why+
+        '<div class="meta">certificate '+(i+1)+' · signature: '+nameOid(p.sigAlgOid)+
+        ' · key: '+nameOid(p.keyAlgOid||"unknown")+(p.curveOid?' · curve: '+nameOid(p.curveOid):'')+'</div>';
+      out.appendChild(div);
+    }catch(e){
+      const div=document.createElement("div");
+      div.className="res amber";
+      div.innerHTML="<b>Could not read certificate "+(i+1)+"</b>"+e.message+
+        '<div class="meta">Paste the full block from BEGIN CERTIFICATE to END CERTIFICATE.</div>';
+      out.appendChild(div);
+    }
+  });
+}
+
+document.getElementById("go").addEventListener("click",()=>{
+  err.style.display="none";
+  const text=pem.value.trim();
+  if(!text){ err.textContent="Paste a certificate first, or load one of the samples."; err.style.display="block"; return; }
+  const blocks=text.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g);
+  if(!blocks){ err.textContent="No PEM block found. The text must include BEGIN CERTIFICATE and END CERTIFICATE lines."; err.style.display="block"; return; }
+  render(blocks);
+});
+document.getElementById("sampleP256").addEventListener("click",()=>{ pem.value=SAMPLE_P256; render([SAMPLE_P256]); });
+document.getElementById("sampleRsa").addEventListener("click",()=>{ pem.value=SAMPLE_RSA; render([SAMPLE_RSA]); });
+document.getElementById("clear").addEventListener("click",()=>{ pem.value=""; out.innerHTML=""; err.style.display="none"; });
+
+/* clock */
+(function(){
+  const today=new Date();
+  const iso=today.toISOString().slice(0,10);
+  document.getElementById("today").textContent=iso;
+  const d=daysBetween(iso,"2027-03-15");
+  document.getElementById("days").textContent=d>0?d:(d===0?"today":"past");
+})();
+</script>
+</body>
+</html>
