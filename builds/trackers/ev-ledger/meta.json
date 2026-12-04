@@ -1,0 +1,43 @@
+{
+  "slug": "ev-ledger",
+  "title": "EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them",
+  "concept": "The November EV ledger — 3,44,725 registrations, and the charger count behind them",
+  "build_type": "tracker",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/ev-ledger/",
+  "tier": "T3",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-11",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://flashfinance.news/vahan/reports/ev-sales-november-2026",
+  "source_date": "2026-12-04",
+  "formula": "car_capable_fast = fastA + fastB; chargers_per_1000 = C / E * 1000; evs_per_charger = E / C; cars_per_fast = K / (fastA + fastB); fast_needed = K / T; shortfall = fast_needed - car_capable_fast",
+  "sample_run": "C=67,702 chargers, fastA=545 (120-240 kW), fastB=26 (above 240 kW), E=3,45,026 EVs registered in Nov 2026, K=34,540 electric cars in Nov 2026, T=20 target cars per fast charger. car_capable_fast = 545 + 26 = 571 (0.84% of 67,702). chargers_per_1000 = 67,702 / 3,45,026 x 1000 = 196.22. evs_per_charger = 3,45,026 / 67,702 = 5.10. cars_per_fast = 34,540 / 571 = 60.49. fast_needed = 34,540 / 20 = 1,727; shortfall = 1,727 - 571 = 1,156, which is 3.02x the current car-capable base.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "data_sources": [
+    "EV registrations November 2026: 3,45,026, +51.0% YoY, -3.8% MoM, 8.3% share, YTD 32,42,743 - Vahan 4 via Flash Finance, updated 4 Dec 2026 11:53 IST",
+    "Earlier reads of the same month: 3,44,725 (Flash Finance, 3 Dec 2026) and 3,44,373 (VehicleStats, 2 Dec 2026)",
+    "CY 2026 monthly series Jan-Nov - Vahan via Flash Finance, updated 3 Dec 2026",
+    "Segment split: 2W 2,23,731 (+79.1%), 3W 82,037 (-2.5%), cars & SUVs 34,540 (+96.0%), trucks & buses 4,065 (+129%) - VehicleStats, updated 2 Dec 2026",
+    "67,702 public chargers, >half below 30 kW, 545 at 120-240 kW, 26 above 240 kW - BHEL database via Mint, 20 Nov 2026",
+    "Sub-1% utilisation at some stations - Tarun Kapoor, PMO adviser, via Mint, 20 Nov 2026",
+    "52,718 public charging stations, 16,561 with fast chargers for cars, July 2026 - Ministry of Heavy Industries via PIB, 21 Jul 2026",
+    "PM E-DRIVE: Rs 2,000 crore for 72,300 chargers, Rs 904 crore for 8,610 stations; 6,562 approved and none installed as of 22 Jul 2026 - DMRK Insights, 15 Nov 2026"
+  ],
+  "assumptions": [
+    "Target of 20 cars per car-capable fast charger is a user-editable assumption, not an official norm",
+    "The charger count is an installed count, not a working count - the ratio is a floor on the gap",
+    "Segment shares are approximate to 653 units, the gap between the 2 Dec segment total and the 4 Dec print"
+  ],
+  "promote": "Ship at /ev-ledger/ on EVchargersnearme with the calculator above the fold; prefill per-city charger counts from the site's OSM extract and publish the six city variants with their own ratio; add a monthly job on the first working day to pull the new Vahan print, append the row, rerun the ratio and extend the revision trail.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

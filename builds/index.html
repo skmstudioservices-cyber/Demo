@@ -522,6 +522,21 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>The EV Ledger &mdash; 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
+      <p class="concept">India registered 3,45,026 EVs in November 2026; the whole public charger fleet is 67,702 units and only 571 can fast-charge a car &mdash; a monthly register that prints both halves and the revision trail (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T3 &middot; SHIP NOW &middot; score 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-ledger/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; re-issued on the first Vahan print of each month &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>car_capable_fast = fastA + fastB; chargers_per_1000 = C &divide; E &times; 1000; evs_per_charger = E &divide; C; cars_per_fast = K &divide; (fastA + fastB); fast_needed = K &divide; T; shortfall = fast_needed &minus; car_capable_fast. Weights: C +1.0, fastA +1.0, fastB +1.0, E &minus;1.0, K +1.0, T &minus;1.0</dd></div>
+        <div><dt>Sample</dt><dd>C = 67,702 &middot; fastA = 545 &middot; fastB = 26 &middot; E = 3,45,026 &middot; K = 34,540 &middot; T = 20 &rarr; car-capable = <b>571</b> (0.84%); <b>196.22</b> chargers per 1,000 EVs; <b>5.10</b> EVs per charger; <b>60.49</b> cars per fast charger; needed 1,727, short <b>1,156</b> (3.02&times;)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/ev-ledger/">Open build</a>
+        <a href="/builds/trackers/ev-ledger/spec.md">Spec</a>
+        <a href="/builds/trackers/ev-ledger/draft.md">Draft</a>
+        <a href="/builds/trackers/ev-ledger/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Vaikuntha Dwara Darshan Ticket Clock</h2><span class="pill">staging</span></div>
       <p class="concept">TTD Vaikuntha Dwara Darshan — the six ticket-release dates on one countdown page (templesnearme)</p>
       <dl>

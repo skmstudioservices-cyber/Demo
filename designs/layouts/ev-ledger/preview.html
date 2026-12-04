@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them</title>
+<meta name="description" content="India registered 3,45,026 electric vehicles in November 2026. Enter a charger count and see chargers per 1,000 EVs, cars per fast charger, and the shortfall against a target.">
+<style>
+:root{
+  --paper:#f5f2e9; --paper-2:#efeade; --surface:#fffdf7; --ink:#141619; --ink-2:#3c4046;
+  --dim:#6b6a62; --rule:#d9d2c1; --rule-strong:#bdb4a0;
+  --accent:#13604d; --accent-soft:#dfece5; --accent-ink:#0c3f33;
+  --warn:#9d5312; --warn-soft:#f6e6d3;
+  --shadow:0 1px 0 rgba(20,22,25,.05), 0 18px 36px -26px rgba(20,22,25,.55);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#111413; --paper-2:#161a19; --surface:#1a1f1e; --ink:#ece8dd; --ink-2:#c3c1b8;
+    --dim:#95968e; --rule:#2b3230; --rule-strong:#3c4442;
+    --accent:#63c9ab; --accent-soft:#17332c; --accent-ink:#8fdcc5;
+    --warn:#e0a061; --warn-soft:#33251a;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 18px 36px -26px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16.5px/1.6 var(--sans);
+  background:
+    linear-gradient(180deg,var(--paper) 0%,var(--paper) 62%,var(--paper-2) 100%);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.16;margin:0}
+p{margin:0 0 1em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-bottom:2px solid var(--ink);margin-bottom:30px;padding:22px 0 12px;
+  display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;
+}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.brand b{color:var(--accent)}
+.stamp{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim);text-align:right;line-height:1.5}
+.stamp b{color:var(--ink-2);font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:34px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+h1{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px}
+h1 em{font-style:italic;color:var(--accent-ink)}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:52ch}
+.bignum{
+  font-family:var(--mono);font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.bignum span{font-size:.32em;letter-spacing:.02em;color:var(--dim);display:block;margin-top:10px;font-family:var(--sans)}
+.deltas{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.delta{font-family:var(--mono);font-size:12.5px;color:var(--dim);line-height:1.45}
+.delta b{display:block;font-size:19px;color:var(--accent);letter-spacing:-.01em}
+.delta.warn b{color:var(--warn)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow);padding:22px}
+.panel--hero{background:linear-gradient(180deg,var(--surface) 0%,color-mix(in srgb,var(--accent-soft) 42%,var(--surface)) 100%)}
+.seclabel{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:9px;margin:0 0 16px;
+}
+.seclabel::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.seclabel.warn::before{background:var(--warn)}
+section{margin-bottom:38px}
+h2{font-size:clamp(22px,2.6vw,29px);margin-bottom:8px}
+.sub{color:var(--dim);font-size:14.5px;max-width:66ch;margin-bottom:18px}
+
+/* ---------- revision trail ---------- */
+.trail{display:grid;gap:0;border-top:1px solid var(--rule)}
+.trail-row{
+  display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid var(--rule);font-size:14px;
+}
+@media (max-width:560px){.trail-row{grid-template-columns:1fr auto}.trail-row .src{grid-column:1/-1}}
+.trail-row .when{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.03em}
+.trail-row .val{font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums}
+.trail-row .val i{font-style:normal;color:var(--accent);font-size:12px;margin-left:8px;letter-spacing:.02em}
+.trail-row .src{color:var(--dim);font-size:12.5px}
+.trail-row.now{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+.trail-row.now .val{font-weight:600}
+.trail-note{font-size:13px;color:var(--dim);margin-top:12px}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:13.5px;color:var(--ink-2);line-height:1.35}
+.field label small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+.field input{
+  width:100%;padding:8px 9px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--paper);
+  color:var(--ink);font-family:var(--mono);font-size:14px;text-align:right;font-variant-numeric:tabular-nums;
+}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.out{display:grid;gap:0}
+.out-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.out-row:last-child{border-bottom:0}
+.out-row .k{font-size:13.5px;color:var(--ink-2);max-width:30ch}
+.out-row .v{font-family:var(--mono);font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.out-row .v.bad{color:var(--warn)}
+.out-row .v small{font-size:11.5px;color:var(--dim);letter-spacing:0;display:block;text-align:right;margin-top:2px;font-family:var(--sans)}
+.formula{
+  font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ink-2);
+  background:var(--paper-2);border-left:3px solid var(--accent);padding:12px 14px;margin-top:16px;
+  overflow-wrap:break-word;
+}
+.formula b{color:var(--accent-ink)}
+.weights{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}
+.weights th,.weights td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.weights th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.weights td.w{font-family:var(--mono);text-align:right;white-space:nowrap}
+.btn{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:transparent;color:var(--accent);border:1px solid var(--rule-strong);border-radius:2px;
+  padding:8px 12px;cursor:pointer;margin-top:14px;
+}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- monthly ledger ---------- */
+table.ledger{width:100%;border-collapse:collapse;font-size:14px}
+table.ledger th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  font-weight:500;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap;
+}
+table.ledger td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+table.ledger td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.ledger tr:last-child td{border-bottom:2px solid var(--ink);font-weight:600}
+table.ledger tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 38%,transparent)}
+.bar{height:9px;background:var(--accent);border-radius:1px;min-width:2px}
+.bar.dip{background:var(--rule-strong)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.up{color:var(--accent)} .down{color:var(--warn)}
+caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--dim);padding-top:10px}
+
+/* ---------- prose ---------- */
+.prose{max-width:70ch;font-size:16px;color:var(--ink-2)}
+.prose h3{font-size:18px;margin:22px 0 8px;color:var(--ink)}
+.prose strong{color:var(--ink)}
+.pull{
+  font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);line-height:1.4;color:var(--ink);
+  border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:24px 0;max-width:46ch;
+}
+details{border-top:1px solid var(--rule);padding:13px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);color:var(--accent);margin-right:10px;display:inline-block;width:10px}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0 20px;font-size:14.5px;color:var(--ink-2)}
+ol.sources{padding-left:0;list-style:none;counter-reset:s;font-size:13.5px}
+ol.sources li{counter-increment:s;position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+ol.sources li::before{
+  content:counter(s);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:11px;
+  color:var(--accent);border:1px solid var(--rule-strong);border-radius:50%;width:20px;height:20px;
+  display:grid;place-items:center;
+}
+ol.sources .d{font-family:var(--mono);font-size:11.5px;color:var(--dim);display:block;margin-top:2px}
+
+/* ---------- cta ---------- */
+.cta{background:var(--ink);color:var(--paper);border-radius:3px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+@media (max-width:700px){.cta{grid-template-columns:1fr}}
+.cta h3{font-family:var(--serif);font-size:23px;color:#fdfbf4;margin-bottom:6px}
+.cta p{color:#cfd2cc;font-size:14px;margin:0}
+.cta .go{
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--accent);color:#06110d;padding:12px 18px;border-radius:2px;border:0;white-space:nowrap;
+}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding-top:16px;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--warn);border:1px solid var(--rule-strong);padding:3px 7px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="brand">EV <b>LEDGER</b> · INDIA · MONTHLY REGISTER</div>
+    <div class="stamp">
+      November 2026 print · <b>read 4 Dec 2026, 11:53 IST</b><br>
+      Re-issued on the first Vahan print of each month
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="kicker">Vahan retail registrations, November 2026</div>
+      <h1>India registered <em>3,45,026</em> electric vehicles in November. Here is the charger count behind them.</h1>
+      <p class="lede">Every outlet ran the registration number on 1 December. Almost none ran the other half of the sentence: how many public chargers those vehicles are meant to plug into. This page keeps both halves and prints the arithmetic.</p>
+    </div>
+    <div class="panel panel--hero">
+      <div class="bignum">3,45,026<span>EVs registered, November 2026</span></div>
+      <div class="deltas">
+        <div class="delta"><b>+51.0%</b>year on year<br>(2,28,500 in Nov 2025)</div>
+        <div class="delta warn"><b>−3.8%</b>month on month<br>(3,58,719 in Oct)</div>
+        <div class="delta"><b>8.3%</b>of all vehicles<br>registered in the month</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="seclabel warn">The number is still moving</div>
+    <h2 style="font-size:20px;margin-bottom:6px">Three reads of the same month, three days apart</h2>
+    <p class="sub">Registrations reach Vahan a few days after the sale, so a month keeps rising for about a fortnight after it closes. Any figure quoted without a read time is already wrong by a few hundred units.</p>
+    <div class="trail">
+      <div class="trail-row">
+        <div class="when">2 Dec 2026</div>
+        <div class="val">3,44,373</div>
+        <div class="src">VehicleStats, updated 2 December 2026</div>
+      </div>
+      <div class="trail-row">
+        <div class="when">3 Dec 2026, 23:11</div>
+        <div class="val">3,44,725 <i>+352</i></div>
+        <div class="src">Flash Finance, Vahan reports, updated 3 December 2026</div>
+      </div>
+      <div class="trail-row now">
+        <div class="when">4 Dec 2026, 11:53</div>
+        <div class="val">3,45,026 <i>+301</i></div>
+        <div class="src">Flash Finance, November 2026 report, updated 4 December 2026 — the figure used on this page</div>
+      </div>
+    </div>
+    <p class="trail-note">The same publisher's November total moved +301 in twelve hours. The spread across three reads is 653 units, or 0.19% — small enough not to change any conclusion on this page, large enough that a number without a read time cannot be checked.</p>
+  </section>
+
+  <section>
+    <div class="seclabel">The gap, computed</div>
+    <h2>How many chargers stand behind one month of EVs</h2>
+    <p class="sub">Six inputs, five outputs, no hidden weights. The defaults are the real November 2026 numbers; change any of them and the arithmetic reruns in the browser. Nothing is sent anywhere.</p>
+    <div class="panel">
+      <div class="calc">
+        <div>
+          <div class="field">
+            <label for="c">Public chargers installed in India<small>BHEL database, via Mint, 20 Nov 2026</small></label>
+            <input id="c" type="number" value="67702" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="fa">of which rated 120–240 kW<small>Mint, 20 Nov 2026 — car-capable DC</small></label>
+            <input id="fa" type="number" value="545" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="fb">of which rated above 240 kW<small>Mint, 20 Nov 2026 — bus and truck capable</small></label>
+            <input id="fb" type="number" value="26" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="e">EVs registered in November 2026<small>Vahan via Flash Finance, read 4 Dec 2026</small></label>
+            <input id="e" type="number" value="345026" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="k">Electric cars and SUVs in that month<small>VehicleStats, read 2 Dec 2026</small></label>
+            <input id="k" type="number" value="34540" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="t">Target cars per car-capable fast charger<small>your assumption, not an official norm — default 20</small></label>
+            <input id="t" type="number" value="20" min="1" step="1">
+          </div>
+          <button class="btn" id="reset" type="button">Reset to November 2026</button>
+        </div>
+
+        <div class="out">
+          <div class="out-row">
+            <div class="k">Public chargers per 1,000 EVs registered in the month</div>
+            <div class="v" id="o1">—</div>
+          </div>
+          <div class="out-row">
+            <div class="k">EVs registered per installed public charger</div>
+            <div class="v" id="o2">—</div>
+          </div>
+          <div class="out-row">
+            <div class="k">Chargers that can fast-charge a car (≥120 kW)</div>
+            <div class="v" id="o3">—</div>
+          </div>
+          <div class="out-row">
+            <div class="k">Electric cars registered per fast charger, one month</div>
+            <div class="v" id="o4">—</div>
+          </div>
+          <div class="out-row">
+            <div class="k">Fast chargers short of your target</div>
+            <div class="v bad" id="o5">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula" id="fbox"></div>
+
+      <table class="weights">
+        <thead><tr><th>Input</th><th>Where it enters</th><th style="text-align:right">Weight</th></tr></thead>
+        <tbody>
+          <tr><td>C — chargers installed</td><td>numerator of the ratio, base of the fast-charger count</td><td class="w">+1.0</td></tr>
+          <tr><td>fastA — 120–240 kW</td><td>added straight into the car-capable count</td><td class="w">+1.0</td></tr>
+          <tr><td>fastB — above 240 kW</td><td>added straight into the car-capable count</td><td class="w">+1.0</td></tr>
+          <tr><td>E — EVs registered in the month</td><td>denominator, then ×1,000 to read per thousand</td><td class="w">−1.0</td></tr>
+          <tr><td>K — electric cars in the month</td><td>numerator of cars-per-fast-charger and of the target gap</td><td class="w">+1.0</td></tr>
+          <tr><td>T — target cars per fast charger</td><td>divisor that turns cars into a required charger count</td><td class="w">−1.0</td></tr>
+        </tbody>
+      </table>
+      <p class="trail-note">No input is scaled, damped or weighted beyond its stated role. The only derived quantity is the car-capable count, (fastA + fastB), which is 571 of 67,702 — 0.84% of the fleet. That 0.84% is the entire argument of this page.</p>
+    </div>
+  </section>
+
+  <p class="pull">Every public charger in India is matched by 5.1 electric vehicles registered in a single month — and only 571 of the country's 67,702 chargers can fast-charge a car at all.</p>
+
+  <section>
+    <div class="seclabel">The year so far</div>
+    <h2>Eleven months, six of them above three lakh</h2>
+    <p class="sub">Vahan retail registrations, CY 2026 to November. The bar is scaled to the year's peak, October.</p>
+    <div class="panel">
+      <div class="tbl-wrap">
+        <table class="ledger">
+          <caption>Source: Vahan 4 dashboard, Ministry of Road Transport and Highways, compiled by Flash Finance, updated 4 December 2026. November is the 4 December read (3,45,026); the monthly table on Flash Finance's CY 2026 page still carries the 3 December read (3,44,725). The eleven rows below add to 32,42,692. Flash Finance publishes the year-to-date total as 32,42,743, a 51-unit gap that is late registrations still arriving.</caption>
+          <thead>
+            <tr><th>Month</th><th style="text-align:right">EVs, CY 2026</th><th style="text-align:right">Same month 2025</th><th style="text-align:right">YoY</th><th style="width:38%">Volume</th></tr>
+          </thead>
+          <tbody id="series"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel">Where the vehicles went</div>
+    <h2>Two-wheelers are the volume. Cars are the story, and the problem.</h2>
+    <p class="sub">Each segment charges differently, so each one loads the public network differently. A single national charger ratio hides this completely.</p>
+    <div class="panel">
+      <div class="tbl-wrap">
+        <table class="ledger">
+          <caption>Segment split: VehicleStats, Vahan data, updated 2 December 2026. These four lines total 3,44,373 — 653 below the 4 December print — so segment shares are approximate to that margin.</caption>
+          <thead>
+            <tr><th>Segment</th><th style="text-align:right">Nov 2026</th><th style="text-align:right">vs Nov 2025</th><th>What it needs to charge</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Two-wheelers</td><td class="n">2,23,731</td><td class="n up">+79.1%</td><td>A 15 A home socket. Barely touches the public network.</td></tr>
+            <tr><td>Three-wheelers</td><td class="n">82,037</td><td class="n down">−2.5%</td><td>Depot charging and battery swapping, mostly on L5 cargo routes.</td></tr>
+            <tr><td>Cars and SUVs</td><td class="n">34,540</td><td class="n up">+96.0%</td><td>A 7.4 kW AC home charger in month one, and DC on the highway by month six.</td></tr>
+            <tr><td>Trucks and buses</td><td class="n">4,065</td><td class="n up">+129%</td><td>Above 240 kW at a depot, on a schedule, not on a whim.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="trail-note" style="margin-top:14px">Cars grew twice as fast as the EV market as a whole. They are also the only segment that needs the 545 chargers rated 120–240 kW — and the 26 above 240 kW are the only ones that can serve the trucks and buses that grew 129%.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel">How this number is built</div>
+    <h2>The method, so you can disagree with it</h2>
+    <div class="prose">
+      <h3>Registrations: the numerator everyone has</h3>
+      <p>Vahan 4, the Ministry of Road Transport and Highways' registration system, is the same source FADA and the industry use for retail data. A vehicle counts when it is registered to a buyer at an RTO, which is why a manufacturer's press release and this number rarely match — those are wholesale dispatches to dealers. Registrations arrive with a lag, so the most recent month keeps rising for about a fortnight. That is why this page prints a read time beside every figure.</p>
+
+      <h3>Chargers: the denominator nobody prints</h3>
+      <p>The installed count is 67,702 public chargers from the BHEL database, the nodal agency for charging under the ₹11,900 crore PM E-DRIVE scheme, as reported by Mint on 20 November 2026. The capacity split is from the same report: more than half below 30 kW, 545 between 120 and 240 kW, and 26 above 240 kW.</p>
+
+      <h3>What the ratio is not</h3>
+      <p>It is not a measure of whether a charger works. A station with four guns behind one node can count as one, so the charger count is closer to a floor than a ceiling. It says nothing about uptime, queueing, connector standard, or whether the charger sits on a road you actually drive. Tarun Kapoor, adviser to the Prime Minister's Office, told Mint on 20 November that some public stations run below 1% utilisation because they only fit one automaker's vehicles — an installed charger and a usable charger are different objects.</p>
+      <p>Read the ratio as scale, not adequacy. Then use the city map for the question it cannot answer.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel">Frequently asked</div>
+    <h2>Four questions this page exists to answer</h2>
+    <div class="panel">
+      <details open>
+        <summary>How many EVs were registered in India in November 2026?</summary>
+        <p>3,45,026, per Vahan retail registrations read on 4 December 2026 at 11:53 IST. The same month read 3,44,725 on 3 December and 3,44,373 on 2 December, from two trackers. Registrations settle upward for about two weeks after a month closes, so expect the final figure to be slightly higher again.</p>
+      </details>
+      <details>
+        <summary>How many public EV chargers does India have per 1,000 EVs?</summary>
+        <p>196 per 1,000 EVs registered in November alone, against 67,702 installed public chargers. That is not a stock ratio — it compares a monthly flow to a cumulative fleet. The calculator above reruns it for any charger count you supply, including your own city's.</p>
+      </details>
+      <details>
+        <summary>Why do different outlets give different November EV numbers?</summary>
+        <p>Three reasons. Retail registrations versus wholesale dispatches. Whether low-speed e-rickshaws are inside the total. And when the data was pulled — Vahan adds late registrations for days after a month closes. Every figure on this page carries the date it was read, and the spread between the three reads was 653 units.</p>
+      </details>
+      <details>
+        <summary>Is the charger number an official statistic?</summary>
+        <p>The registrations are. The 67,702 is an official count too — BHEL compiles it for PM E-DRIVE — but it counts installed chargers, not working ones, and its capacity split is a snapshot from 20 November 2026. The ratio built from them is our arithmetic, labelled as such everywhere it appears.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="seclabel">Sources</div>
+    <h2>Six numbers, six citations</h2>
+    <ol class="sources">
+      <li>Vahan 4 dashboard, Ministry of Road Transport and Highways — November 2026 registrations, 3,45,026, +51.0% YoY, −3.8% MoM, 8.3% share, YTD 32,42,743. Compiled by Flash Finance, updated 4 December 2026. <a href="https://flashfinance.news/vahan/reports/ev-sales-november-2026">flashfinance.news/vahan/reports/ev-sales-november-2026</a><span class="d">read 4 Dec 2026, 11:53 IST</span></li>
+      <li>Vahan CY 2026 month-by-month series, January to November 2026, and the 3 December read of November (3,44,725). Flash Finance, updated 3 December 2026. <a href="https://flashfinance.news/vahan/reports/ev-sales-india-2026">flashfinance.news/vahan/reports/ev-sales-india-2026</a><span class="d">read 4 Dec 2026</span></li>
+      <li>Segment split for November 2026: two-wheelers 2,23,731 (+79.1%), three-wheelers 82,037 (−2.5%), cars and SUVs 34,540 (+96.0%), trucks and buses 4,065 (+129%). VehicleStats, updated 2 December 2026. <a href="https://vehiclestats.in/electric/november-2026/">vehiclestats.in/electric/november-2026</a><span class="d">read 4 Dec 2026</span></li>
+      <li>67,702 public EV chargers, more than half below 30 kW, 545 at 120–240 kW, 26 above 240 kW; sub-1% utilisation at some stations, per Tarun Kapoor, adviser to the PMO. Mint, 20 November 2026. <a href="https://www.livemint.com/industry/discoms-ev-power-demand-ev-charging-points-electric-vehicles-india-11795175428673.html">livemint.com — Discoms must gear up for rising EV power demand</a><span class="d">published 20 Nov 2026</span></li>
+      <li>52,718 public charging stations on the BHEL portal, of which 16,561 have fast chargers for cars, July 2026. Ministry of Heavy Industries, PIB, 21 July 2026. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287125">pib.gov.in — charging stations for electric vehicles</a><span class="d">published 21 Jul 2026</span></li>
+      <li>PM E-DRIVE: ₹2,000 crore for 72,300 chargers and ₹904 crore for 8,610 stations; 6,562 chargers approved and none installed as of 22 July 2026. DMRK Insights, 15 November 2026. <a href="https://dmrkinsights.com/insights/india-ev-charging-pm-e-drive-what-2000-crore-buys">dmrkinsights.com — what ₹2,000 crore will actually buy</a><span class="d">published 15 Nov 2026</span></li>
+    </ol>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h3>You have the number. Now find the charger.</h3>
+      <p>Public charging points near you, by city, free to paid, open now — on the map. The count above is national; the one that matters is the one on your road.</p>
+    </div>
+    <a class="go" href="https://evchargersnearme.pages.dev/">Chargers near me</a>
+  </section>
+
+  <footer>
+    <div>EV Ledger · monthly register · re-issued on the first Vahan print of each month.</div>
+    <div class="tag">Staging prototype · not indexed</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SERIES = [
+    ["January 2026",   229113, 177191],
+    ["February 2026",  203819, 145289],
+    ["March 2026",     292058, 213705],
+    ["April 2026",     251671, 174914],
+    ["May 2026",       276693, 186920],
+    ["June 2026",      310793, 188075],
+    ["July 2026",      332900, 197342],
+    ["August 2026",    303444, 195273],
+    ["September 2026", 338456, 191539],
+    ["October 2026",   358719, 244902],
+    ["November 2026",  345026, 228500]
+  ];
+
+  function inr(n){
+    if(!isFinite(n)) return "—";
+    var s = Math.round(n).toString(), last3 = s.slice(-3), rest = s.slice(0,-3);
+    if(rest) last3 = "," + last3;
+    return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last3;
+  }
+  function dec(n,d){ return isFinite(n) ? n.toFixed(d) : "—"; }
+
+  // ---- monthly ledger ----
+  var max = 0, i;
+  for(i=0;i<SERIES.length;i++) if(SERIES[i][1] > max) max = SERIES[i][1];
+  var tb = document.getElementById("series"), html = "";
+  for(i=0;i<SERIES.length;i++){
+    var m = SERIES[i], yoy = (m[1]/m[2]-1)*100;
+    var w = Math.max(2, Math.round(m[1]/max*100));
+    var dip = m[1] < SERIES[i-1 >= 0 ? i-1 : 0][1];
+    html += "<tr><td>"+m[0]+"</td>"+
+      "<td class='n'>"+inr(m[1])+"</td>"+
+      "<td class='n' style='color:var(--dim)'>"+inr(m[2])+"</td>"+
+      "<td class='n "+(yoy>0?"up":"down")+"'>"+(yoy>0?"+":"")+dec(yoy,1)+"%</td>"+
+      "<td><div class='bar"+(dip?" dip":"")+"' style='width:"+w+"%'></div></td></tr>";
+  }
+  tb.innerHTML = html;
+
+  // ---- calculator ----
+  var ids = ["c","fa","fb","e","k","t"];
+  var defaults = {};
+  ids.forEach(function(id){ defaults[id] = document.getElementById(id).value; });
+
+  function val(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+
+  function compute(){
+    var C = val("c"), A = val("fa"), B = val("fb"), E = val("e"), K = val("k"), T = val("t");
+    var fast = A + B;
+    var per1000 = E > 0 ? C / E * 1000 : NaN;
+    var evPerCharger = C > 0 ? E / C : NaN;
+    var carsPerFast = fast > 0 ? K / fast : NaN;
+    var needed = T > 0 ? K / T : NaN;
+    var shortfall = needed - fast;
+    var mult = fast > 0 ? needed / fast : NaN;
+
+    document.getElementById("o1").innerHTML = dec(per1000,1) + "<small>chargers per 1,000 EVs</small>";
+    document.getElementById("o2").innerHTML = dec(evPerCharger,2) + "<small>EVs per charger, one month</small>";
+    document.getElementById("o3").innerHTML = inr(fast) + "<small>"+dec(C>0?fast/C*100:NaN,2)+"% of the fleet</small>";
+    document.getElementById("o4").innerHTML = dec(carsPerFast,1) + "<small>cars per fast charger</small>";
+    document.getElementById("o5").innerHTML = (shortfall>0?inr(shortfall):"none")
+      + "<small>"+(shortfall>0? dec(mult,2)+"× the current base · need "+inr(needed) : "target met")+"</small>";
+
+    document.getElementById("fbox").innerHTML =
+      "<b>chargers per 1,000 EVs</b> = C ÷ E × 1000 = "+inr(C)+" ÷ "+inr(E)+" × 1000 = <b>"+dec(per1000,2)+"</b><br>"+
+      "<b>EVs per charger</b> = E ÷ C = "+inr(E)+" ÷ "+inr(C)+" = <b>"+dec(evPerCharger,2)+"</b><br>"+
+      "<b>car-capable fast chargers</b> = fastA + fastB = "+inr(A)+" + "+inr(B)+" = <b>"+inr(fast)+"</b> ("+dec(C>0?fast/C*100:NaN,2)+"% of C)<br>"+
+      "<b>cars per fast charger</b> = K ÷ (fastA + fastB) = "+inr(K)+" ÷ "+inr(fast)+" = <b>"+dec(carsPerFast,2)+"</b><br>"+
+      "<b>fast chargers needed</b> = K ÷ T = "+inr(K)+" ÷ "+inr(T)+" = <b>"+inr(needed)+"</b> · shortfall = needed − fast = <b>"+inr(Math.max(0,shortfall))+"</b>";
+  }
+
+  ids.forEach(function(id){
+    document.getElementById(id).addEventListener("input", compute);
+    document.getElementById(id).addEventListener("change", compute);
+  });
+  document.getElementById("reset").addEventListener("click", function(){
+    ids.forEach(function(id){ document.getElementById(id).value = defaults[id]; });
+    compute();
+  });
+  compute();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "India registered 3,45,026 electric vehicles in November 2026 — and has 67,702 public chargers behind them",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {"@type": "Organization", "name": "EVchargersnearme"},
+      "about": "Electric vehicle registrations and public charging infrastructure in India",
+      "citation": [
+        "https://flashfinance.news/vahan/reports/ev-sales-november-2026",
+        "https://www.livemint.com/industry/discoms-ev-power-demand-ev-charging-points-electric-vehicles-india-11795175428673.html",
+        "https://vehiclestats.in/electric/november-2026/"
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "EV registrations and public chargers, India, monthly",
+      "description": "Monthly battery-electric vehicle registrations from Vahan 4 (January–November 2026) set against India's installed public EV charger base from the BHEL database.",
+      "temporalCoverage": "2026-01/2026-11",
+      "datePublished": "2026-12-04",
+      "creator": [
+        {"@type": "Organization", "name": "Ministry of Road Transport and Highways, Government of India"},
+        {"@type": "Organization", "name": "Bharat Heavy Electricals Ltd"}
+      ],
+      "variableMeasured": [
+        "EV registrations per month",
+        "Public EV chargers installed",
+        "Chargers rated 120-240 kW",
+        "Chargers rated above 240 kW"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How many EVs were registered in India in November 2026?",
+         "acceptedAnswer": {"@type": "Answer", "text": "3,45,026, per Vahan retail registrations read on 4 December 2026. The same month read 3,44,725 on 3 December and 3,44,373 on 2 December; registrations settle upward for about two weeks after a month closes."}},
+        {"@type": "Question", "name": "How many public EV chargers does India have per 1,000 EVs?",
+         "acceptedAnswer": {"@type": "Answer", "text": "196 public chargers per 1,000 EVs registered in November 2026, against 67,702 installed chargers. This compares a monthly flow to a cumulative fleet and is a scale measure, not an adequacy measure."}},
+        {"@type": "Question", "name": "How many public EV chargers can fast-charge a car in India?",
+         "acceptedAnswer": {"@type": "Answer", "text": "571 of 67,702 — 545 rated 120-240 kW and 26 above 240 kW, per BHEL data reported by Mint on 20 November 2026. That is 0.84% of the installed fleet, against 34,540 electric cars registered in November alone."}},
+        {"@type": "Question", "name": "Why do different outlets give different November 2026 EV numbers?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Retail registrations versus wholesale dispatches, whether low-speed e-rickshaws are included, and when the data was pulled. Vahan keeps adding late registrations for days after a month closes."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
