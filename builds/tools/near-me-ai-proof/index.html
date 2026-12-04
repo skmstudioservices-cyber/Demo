@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Near me vs city name — the lead-cost ledger | SKM Studio</title>
+<meta name="description" content="Two costs for the same customer: the &quot;near me&quot; search and the city-name search. Enter your own volume, CPC and conversion rate and see the annual bill for each.">
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf8; --surface-2:#f1ebe0; --ink:#1d1a16; --dim:#6f6558;
+  --rule:#ddd3c4; --rule-strong:#c4b7a4;
+  --terra:#b4441f; --terra-soft:#f2e0d6;
+  --teal:#12595a; --teal-soft:#dce9e6;
+  --amber:#8a6412; --amber-soft:#f4e9cf;
+  --shadow:0 1px 2px rgba(29,26,22,.05), 0 8px 24px -12px rgba(29,26,22,.18);
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#161412; --surface:#1e1b18; --surface-2:#26221e; --ink:#f2ece1; --dim:#a2978a;
+    --rule:#332d26; --rule-strong:#4a423a;
+    --terra:#e07a4c; --terra-soft:#38231a;
+    --teal:#6fbdb8; --teal-soft:#14302f;
+    --amber:#d8ac52; --amber-soft:#332a17;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 var(--sans);
+  background-image:radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--terra) 7%, transparent) 0%, transparent 42%),
+                   radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--teal) 6%, transparent) 0%, transparent 38%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--terra)}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* masthead */
+.masthead{padding:44px 0 26px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin:0 0 16px}
+h1{font:400 clamp(2.1rem,5.4vw,3.5rem)/1.04 var(--serif);letter-spacing:-.022em;margin:0 0 14px;max-width:19ch}
+.deck{font-size:1.08rem;color:var(--dim);max-width:60ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin:22px 0 0;font:500 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600}
+
+/* section labels */
+.sec{margin-top:52px}
+.sec-label{display:flex;align-items:baseline;gap:12px;font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.sec-label::before{content:"";width:7px;height:7px;background:var(--terra);display:block;flex:0 0 auto;transform:translateY(-1px)}
+h2{font:400 1.62rem/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:600 .95rem/1.3 var(--sans);margin:0 0 8px}
+p{margin:0 0 14px}
+.lede{font-size:1.02rem;color:var(--dim);max-width:64ch}
+
+/* hero index */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;margin-top:34px;background:var(--surface);border:1px solid var(--rule-strong);box-shadow:var(--shadow)}
+.hero-num{padding:32px 30px;border-right:1px solid var(--rule);background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.hero-num .cap{font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.bignum{font:400 clamp(3.4rem,9vw,5.2rem)/0.9 var(--serif);letter-spacing:-.04em;margin:0;color:var(--terra)}
+.bignum small{font-size:.32em;letter-spacing:0;color:var(--dim);margin-left:4px}
+.hero-num .note{font-size:.86rem;color:var(--dim);margin:14px 0 0;max-width:26ch}
+.hero-bars{padding:28px 30px 24px;min-width:0}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:baseline;margin-bottom:14px}
+.bar-row .name{font-size:.86rem;font-weight:600}
+.bar-row .val{font:600 .82rem/1 var(--mono);color:var(--dim)}
+.bar-track{grid-column:1/-1;height:7px;background:var(--surface-2);border:1px solid var(--rule);position:relative;overflow:hidden}
+.bar-fill{position:absolute;inset:0 auto 0 0;background:var(--teal);width:0;transition:width .5s ease}
+.bar-row .wt{grid-column:1/-1;font:500 10px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em;margin-top:2px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0;border:1px solid var(--rule-strong);background:var(--surface);box-shadow:var(--shadow)}
+.inputs{padding:26px 26px 22px;border-right:1px solid var(--rule);min-width:0}
+.field{margin-bottom:16px}
+.field label{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field .hint{display:block;font:400 11px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--dim);margin-top:4px}
+.inrow{display:flex;align-items:center;gap:8px}
+input[type=number]{
+  width:100%;min-width:0;padding:9px 10px;font:600 15px/1 var(--mono);
+  color:var(--ink);background:var(--bg);border:1px solid var(--rule-strong);border-radius:2px;
+}
+input[type=number]:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.affix{font:600 12px/1 var(--mono);color:var(--dim);flex:0 0 auto}
+.outputs{padding:26px 26px 22px;min-width:0;background:linear-gradient(180deg,var(--surface),var(--surface-2) 140%)}
+.out-head{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.kpi{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--rule)}
+.kpi:last-of-type{border-bottom:0}
+.kpi .k{font-size:.88rem;min-width:0}
+.kpi .k small{display:block;font-size:.74rem;color:var(--dim);line-height:1.35}
+.kpi .v{font:600 1.12rem/1.1 var(--mono);white-space:nowrap;color:var(--ink)}
+.kpi .v.neg{color:var(--terra)}
+.kpi .v.pos{color:var(--teal)}
+.verdict{margin:16px 0 0;padding:14px 16px;background:var(--teal-soft);border-left:3px solid var(--teal);font-size:.92rem;line-height:1.55}
+.verdict b{font-family:var(--mono);font-size:.95em}
+.warn{margin:10px 0 0;padding:10px 14px;background:var(--amber-soft);border-left:3px solid var(--amber);font-size:.82rem;color:var(--ink)}
+.calc-foot{grid-column:1/-1;padding:14px 26px;border-top:1px solid var(--rule);font:400 11.5px/1.5 var(--sans);color:var(--dim);background:var(--surface-2)}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule-strong);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);text-align:left;
+  font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  padding:11px 14px;border-bottom:1px solid var(--rule-strong);white-space:nowrap;
+}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--surface-2) 55%, transparent)}
+tbody tr:hover{background:var(--terra-soft)}
+tbody tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.src{font-size:.78rem;color:var(--dim);min-width:170px}
+th.n{text-align:right}
+.flag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;background:var(--amber-soft);color:var(--amber);border-radius:2px}
+
+/* prose blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.panel{background:var(--surface);border:1px solid var(--rule);padding:20px 22px}
+.panel p:last-child{margin-bottom:0}
+.pull{margin:32px 0;padding:22px 26px;border-left:3px solid var(--terra);background:var(--surface);font:400 1.22rem/1.45 var(--serif);max-width:56ch}
+.pull cite{display:block;font:500 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-style:normal;margin-top:12px}
+ol.steps{padding-left:20px;margin:0 0 14px}
+ol.steps li{margin-bottom:9px}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--mono);color:var(--terra);font-weight:600}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;font-size:.92rem;color:var(--dim)}
+
+/* cta */
+.cta{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:26px;align-items:center;margin-top:52px;padding:28px 30px;background:var(--ink);color:var(--bg);border-radius:2px}
+.cta h2{color:var(--bg);margin-bottom:8px}
+.cta p{color:color-mix(in srgb, var(--bg) 72%, transparent);margin:0;font-size:.94rem}
+.cta a.btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:15px 22px;border-radius:2px;text-align:center}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--dim);line-height:1.7}
+footer a{color:var(--dim)}
+
+@media (max-width:760px){
+  .hero,.calc,.cta{grid-template-columns:1fr}
+  .hero-num{border-right:0;border-bottom:1px solid var(--rule)}
+  .inputs{border-right:0;border-bottom:1px solid var(--rule)}
+  .masthead{padding-top:30px}
+  .wrap{padding:0 16px 56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.calc-foot,.cta{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="kicker">SKM Studio · the near-me ledger</p>
+    <h1>Two searches, one customer, two prices</h1>
+    <p class="deck">A Delhi dentist pays $0.91 for a click from “dentist near me” and $3.54 for a click from “dentist in delhi”. Same customer, same chair. This page works out what that gap costs you in a year.</p>
+    <div class="meta">
+      <span>Study: <b>Nico Digital, Delhi NCR Lead Cost Map</b></span>
+      <span>Run: <b>2 December 2026</b></span>
+      <span>Sample: <b>72 live Google searches</b></span>
+      <span>Built: <b>5 December 2026</b></span>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Pack-first index">
+    <div class="hero-num">
+      <p class="cap">Pack-first index</p>
+      <p class="bignum" id="pfs">90.2<small>/100</small></p>
+      <p class="note">How much of a local service's page-one decision is settled inside the map and the AI answer, before a single organic link is read.</p>
+    </div>
+    <div class="hero-bars" id="bars"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="calc-h">
+    <p class="sec-label">01 · your numbers</p>
+    <h2 id="calc-h">Run your own gap</h2>
+    <p class="lede">Defaults are “dentist near me” and “dentist in delhi” from the study, at a 5% click-to-enquiry rate — the study's own illustration, not a measured figure. Change any field.</p>
+
+    <div class="calc">
+      <div class="inputs">
+        <div class="field">
+          <label for="volNear">Monthly searches — “[service] near me”</label>
+          <div class="inrow"><input type="number" id="volNear" value="27100" min="0" step="100" inputmode="numeric"><span class="affix">/mo</span></div>
+          <span class="hint">Delhi, “dentist near me” (Nico Digital, 2 Dec 2026)</span>
+        </div>
+        <div class="field">
+          <label for="volCity">Monthly searches — “[service] in [city]”</label>
+          <div class="inrow"><input type="number" id="volCity" value="2900" min="0" step="100" inputmode="numeric"><span class="affix">/mo</span></div>
+          <span class="hint">Delhi, “dentist in delhi” (Nico Digital, 2 Dec 2026)</span>
+        </div>
+        <div class="field">
+          <label for="cpcNear">Average CPC — near me</label>
+          <div class="inrow"><span class="affix">$</span><input type="number" id="cpcNear" value="0.91" min="0" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="cpcCity">Average CPC — city name</label>
+          <div class="inrow"><span class="affix">$</span><input type="number" id="cpcCity" value="3.54" min="0" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="field">
+          <label for="cvr">Click-to-enquiry rate</label>
+          <div class="inrow"><input type="number" id="cvr" value="5" min="0.1" max="100" step="0.1" inputmode="decimal"><span class="affix">%</span></div>
+          <span class="hint">Your own landing-page figure. The study assumes 5% for illustration only.</span>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="leads">Enquiries wanted per month</label>
+          <div class="inrow"><input type="number" id="leads" value="100" min="1" step="10" inputmode="numeric"><span class="affix">leads</span></div>
+        </div>
+      </div>
+
+      <div class="outputs">
+        <p class="out-head">What the two searches cost</p>
+        <div class="kpi"><div class="k">Share of demand that says “near me”<small id="shareNote"></small></div><div class="v" id="oShare">—</div></div>
+        <div class="kpi"><div class="k">Cost per enquiry — near me<small>CPC ÷ click-to-enquiry rate</small></div><div class="v pos" id="oCplNear">—</div></div>
+        <div class="kpi"><div class="k">Cost per enquiry — city name<small>CPC ÷ click-to-enquiry rate</small></div><div class="v neg" id="oCplCity">—</div></div>
+        <div class="kpi"><div class="k">The city-name click costs<small>ratio of the two CPCs</small></div><div class="v neg" id="oRatio">—</div></div>
+        <div class="kpi"><div class="k">Monthly ad bill for your lead target<small id="billNote">near me, then city name</small></div><div class="v" id="oBill">—</div></div>
+        <div class="kpi"><div class="k">Annual saving if the near-me route holds<small>12 × the monthly difference</small></div><div class="v pos" id="oSave">—</div></div>
+        <p class="verdict" id="verdict">—</p>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+
+      <div class="calc-foot">
+        Formula: cost per enquiry = CPC ÷ click-to-enquiry rate; monthly bill = enquiries × cost per enquiry; annual saving = 12 × (city bill − near-me bill). CPC is Google's reported historical average in US dollars, not an auction price (Nico Digital, 2 December 2026). Volumes are rounded Google Ads estimates.
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="data-h">
+    <p class="sec-label">02 · the dataset</p>
+    <h2 id="data-h">What the 72 searches found</h2>
+    <p class="lede">Every row is from one published study, run on one day, in three cities. Nothing here is our estimate.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Measure</th><th class="n">Value</th><th>What it means</th><th>Source and date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Searches with a local pack</td><td class="n">69 / 72</td><td>95.8% — the map is on almost every local-service page one</td><td class="src">Nico Digital, Delhi NCR Lead Cost Map, 2 Dec 2026</td></tr>
+          <tr><td>Searches with an AI Overview</td><td class="n">62 / 72</td><td>86.1% — an AI answer sits above the links</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+          <tr><td>AI Overviews naming a local-pack business</td><td class="n">59 / 62</td><td>95.2% — the AI summary and the map are one shortlist</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+          <tr><td>Page-one organic results that are a single business's own page</td><td class="n">136 / 565</td><td>24.1% — directories take 42.8%, listicles 33.1%</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+          <tr><td>Searches where Justdial appeared</td><td class="n">57 / 72</td><td>One directory holds 158 of 565 page-one results</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+          <tr><td>Monthly searches, “[service] near me” (24 services)</td><td class="n">192,230</td><td>2.1× the city-name phrasing</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Monthly searches, “[service] in [city]” (24 services)</td><td class="n">91,380</td><td>Delhi 50,510 · Gurugram 23,680 · Noida 17,190</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Median CPC, near me</td><td class="n">$0.63</td><td>Across the 24 services</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Median CPC, city name</td><td class="n">$0.92</td><td>46% more expensive than near me</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>“dentist near me” vs “dentist in delhi”</td><td class="n">$0.91 / $3.54</td><td>3.89× for the same service in the same city</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Healthcare: near me vs city name</td><td class="n">142,090 / 36,460</td><td>Almost 4:1 — the widest gap of the four groups</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Median CPC by city, city-name phrasing</td><td class="n">$0.77 / $1.12 / $0.85</td><td>Delhi · Gurugram · Noida — the Gurugram premium</td><td class="src">Nico Digital via Google Ads API, 2 Dec 2026</td></tr>
+          <tr><td>Categories where Gurugram cost more than Delhi</td><td class="n">17 / 22</td><td>Median 1.39× for the identical service</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+          <tr><td>Results pages showing any ad</td><td class="n">8 / 72</td><td><span class="flag">snapshot</span> Ad delivery varies by hour and device; likely undercounts</td><td class="src">Nico Digital, 2 Dec 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.82rem;color:var(--dim);margin-top:12px">Limitations, in the study's own words: one location point per city on one day; ad counts are a snapshot; Google Ads volumes are rounded estimates; the 5% conversion rate is illustrative, not measured; association does not prove cause.</p>
+  </section>
+
+  <p class="pull">A business outside the map is not on page one in any meaningful sense. It is in the directory that the AI answer read instead.<cite>The pattern behind the 90.2</cite></p>
+
+  <section class="sec" aria-labelledby="means-h">
+    <p class="sec-label">03 · what it changes</p>
+    <h2 id="means-h">Three moves the numbers support</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>1. Fix the profile before the page</h3>
+        <p>The local pack decides first on 95.8% of these searches, and the AI answer copies it 95.2% of the time. Google Business Profile categories, service areas, hours and photographs move both at once. A new city landing page moves neither.</p>
+      </div>
+      <div class="panel">
+        <h3>2. Bid the radius, not the city name</h3>
+        <p>Near-me phrases carry 2.1× the volume at roughly two-thirds the CPC in this sample. A tight radius around a real address plus near-me terms is usually better value than a city-name keyword set — and it does not need a new page to work.</p>
+      </div>
+      <div class="panel">
+        <h3>3. Split the budget by city</h3>
+        <p>Seventeen of 22 services cost more per click in Gurugram than in Delhi, at a median of 1.39×. One NCR-wide campaign either overspends in Gurugram or starves it. Bid adjustments by city are a one-hour fix with a measurable bill.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="method-h">
+    <p class="sec-label">04 · method</p>
+    <h2 id="method-h">How the index is built</h2>
+    <p>The pack-first index is our own instrument, not the study's. It weights four published measurements by how much of the decision each one carries:</p>
+    <ol class="steps">
+      <li><b>35% — local-pack coverage.</b> 69 of 72 searches showed a map pack. Weighted highest because it is the first block a customer sees below any ads.</li>
+      <li><b>25% — AI Overview coverage.</b> 62 of 72 carried an AI answer. It sits above the organic links, so it gates them.</li>
+      <li><b>25% — AI answer dependence on the pack.</b> 59 of 62 overviews named a pack business. This is the measure that makes the map and the answer one shortlist.</li>
+      <li><b>15% — organic crowding.</b> Only 24.1% of page-one results were a single business's own page, so the organic route is worth least. Weighted lowest, and inverted: 1 − 0.241 = 0.759.</li>
+    </ol>
+    <p style="font-family:var(--mono);font-size:.86rem;background:var(--surface);border:1px solid var(--rule);padding:14px 16px;overflow-x:auto">PFS = 100 × [0.35·(69/72) + 0.25·(62/72) + 0.25·(59/62) + 0.15·(1 − 136/565)] = <b>90.2</b></p>
+    <p style="font-size:.9rem;color:var(--dim)">It is a description of one study's sample, not a law. Run it on a different city and the four inputs change; the weights are ours and are stated so you can disagree with them.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <p class="sec-label">05 · questions</p>
+    <h2 id="faq-h">The ones that come up</h2>
+
+    <details open>
+      <summary>Does this prove near-me keywords are cheaper for my business?</summary>
+      <p>No. It shows one study found a median CPC of $0.63 for near-me phrasing against $0.92 for city-name phrasing across 24 services in Delhi NCR on 2 December 2026. Your category, your city and your landing page change the number. Enter your own figures in the calculator and the answer is yours, not the study's.</p>
+    </details>
+    <details>
+      <summary>Why is the cost per enquiry not the same as the cost per click?</summary>
+      <p>A click is not a customer. Cost per enquiry is the CPC divided by the share of clicks that become a call, a WhatsApp message or a form. At 5%, a $0.91 click is $18.20 per enquiry. At 10% it is $9.10. Halving the conversion rate doubles the bill, which is why a landing-page fix often beats a bid change.</p>
+    </details>
+    <details>
+      <summary>What counts as “near me” demand if my customers type the city?</summary>
+      <p>Both are counted separately here, because they are answered differently. City-name searches surface more organic pages and cost more per click. Near-me searches are answered mainly by the map pack, which ranks on distance, relevance and prominence — not on how many times your page says the city's name.</p>
+    </details>
+    <details>
+      <summary>Are these Google's real prices?</summary>
+      <p>They are Google's reported historical average CPC, in US dollars, pulled through the Ads API for each phrase and location. They are not auction prices and they are not what your next click will cost. Treat them as a ranking of relative cost, not a quote.</p>
+    </details>
+    <details>
+      <summary>Can I quote this page?</summary>
+      <p>Yes, with attribution: “SKM Studio, the near-me ledger, 5 December 2026”, built on “Nico Digital, Delhi NCR Lead Cost Map, December 2026”. The underlying figures belong to that study; the index and the calculator are ours.</p>
+    </details>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Find out where your own shop sits</h2>
+      <p>This page prices the two searches. The audit checks whether you are in the map and the AI answer at all — twelve public checks, run on your own site, scored out of 100.</p>
+    </div>
+    <div><a class="btn" href="https://skmtools.pages.dev/audit/">Run the visibility audit</a></div>
+  </section>
+
+  <footer>
+    <p><b>Sources.</b> Nico Digital, “Delhi NCR Digital Marketing: Where Leads Come From (72 Searches)”, published 2 December 2026 — https://www.nicodigital.com/digital-marketing/delhi-ncr-digital-marketing-lead-generation/. All CPC, volume, pack and AI Overview figures on this page come from that study. The pack-first index, its weights and the calculator are SKM Studio's.</p>
+    <p><b>Method note.</b> 72 live Google searches on 2 December 2026 — 24 enquiry-driven services, each as “[service] in delhi”, “in gurgaon” and “in noida” — through DataForSEO's live Google APIs, located to each city, English. Page-one organic results hand-classified into directories, listicles and single-business pages. CPC and volume from the Google Ads API. Not affiliated with Google, OpenAI or Perplexity. No figure on this page is a promise of a ranking, a citation or a lead.</p>
+    <p>SKM Studio Network · built 5 December 2026 · <a href="https://skmtools.pages.dev/">skmtools</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var W = [
+    {k:"Local-pack coverage",      w:0.35, v:69/72,  src:"69 of 72 searches",   why:"first block below any ads"},
+    {k:"AI Overview coverage",     w:0.25, v:62/72,  src:"62 of 72 searches",   why:"sits above the organic links"},
+    {k:"AI answer names a pack business", w:0.25, v:59/62, src:"59 of 62 overviews", why:"map and answer are one shortlist"},
+    {k:"Organic route is crowded", w:0.15, v:1-136/565, src:"1 − 24.1% single-business pages", why:"worth least, so weighted least"}
+  ];
+
+  var bars = document.getElementById("bars");
+  var pfs = W.reduce(function(s,x){return s + x.w*x.v;},0) * 100;
+
+  bars.innerHTML = W.map(function(x){
+    var pct = (x.v*100);
+    return '<div class="bar-row">'
+      + '<span class="name">'+x.k+'</span>'
+      + '<span class="val">'+pct.toFixed(1)+'%</span>'
+      + '<span class="bar-track"><span class="bar-fill" style="width:'+pct.toFixed(1)+'%;background:'
+      + (x.k.indexOf("Organic")>-1 ? "var(--amber)" : "var(--teal)")+'"></span></span>'
+      + '<span class="wt">weight '+(x.w*100)+'% · '+x.src+' · '+x.why+'</span>'
+      + '</div>';
+  }).join("");
+  document.getElementById("pfs").innerHTML = pfs.toFixed(1) + '<small>/100</small>';
+
+  var ids = ["volNear","volCity","cpcNear","cpcCity","cvr","leads"];
+  var el = {};
+  ids.forEach(function(id){ el[id] = document.getElementById(id); });
+
+  function money(n){
+    if (!isFinite(n)) return "—";
+    var d = n >= 1000 ? 0 : 2;
+    return "$" + n.toLocaleString("en-US",{minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function num(n,dp){ return isFinite(n) ? n.toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp}) : "—"; }
+
+  function calc(){
+    var N  = parseFloat(el.volNear.value) || 0;
+    var C  = parseFloat(el.volCity.value) || 0;
+    var pn = parseFloat(el.cpcNear.value) || 0;
+    var pc = parseFloat(el.cpcCity.value) || 0;
+    var cv = (parseFloat(el.cvr.value) || 0) / 100;
+    var L  = parseFloat(el.leads.value) || 0;
+
+    var total = N + C;
+    var share = total > 0 ? N/total : NaN;
+    var cplN = cv > 0 ? pn/cv : NaN;
+    var cplC = cv > 0 ? pc/cv : NaN;
+    var billN = L * cplN;
+    var billC = L * cplC;
+    var save = 12 * (billC - billN);
+    var ratio = pn > 0 ? pc/pn : NaN;
+
+    document.getElementById("oShare").textContent = isFinite(share) ? (share*100).toFixed(1) + "%" : "—";
+    document.getElementById("shareNote").textContent = isFinite(share)
+      ? num(N,0) + " near me vs " + num(C,0) + " city name"
+      : "enter both volumes";
+    document.getElementById("oCplNear").textContent = money(cplN);
+    document.getElementById("oCplCity").textContent = money(cplC);
+    document.getElementById("oRatio").textContent = isFinite(ratio) ? ratio.toFixed(2) + "×" : "—";
+    document.getElementById("oBill").textContent = money(billN) + " / " + money(billC);
+    document.getElementById("oSave").textContent = save > 0 ? money(save) : money(0);
+
+    var v = document.getElementById("verdict");
+    var warn = document.getElementById("warn");
+    var notes = [];
+    if (isFinite(ratio) && ratio > 1.05) {
+      notes.push("The city-name route costs <b>" + ratio.toFixed(2) + "×</b> more per click for the same customer.");
+    } else if (isFinite(ratio) && ratio < 0.95) {
+      notes.push("Here the city-name click is cheaper — <b>" + (1/ratio).toFixed(2) + "×</b> cheaper. Do not assume the near-me discount; this category inverts it.");
+    } else if (isFinite(ratio)) {
+      notes.push("The two routes cost about the same per click — <b>" + ratio.toFixed(2) + "×</b>. Choose on volume and intent, not price.");
+    }
+    if (save > 0) {
+      notes.push("Holding " + num(L,0) + " enquiries a month on the near-me route saves <b>" + money(save) + "</b> a year.");
+    }
+    v.innerHTML = notes.length ? notes.join(" ") : "Enter your volumes and CPCs to see the gap.";
+
+    var flags = [];
+    if (total === 0) flags.push("Both volumes are zero — the demand split cannot be computed.");
+    if (cv <= 0) flags.push("Click-to-enquiry rate must be above zero for a cost per enquiry.");
+    if (pn <= 0) flags.push("A near-me CPC of zero makes the ratio undefined.");
+    warn.hidden = flags.length === 0;
+    warn.textContent = flags.join(" ");
+  }
+
+  ids.forEach(function(id){ el[id].addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
