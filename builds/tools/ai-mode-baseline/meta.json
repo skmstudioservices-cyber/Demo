@@ -1,0 +1,31 @@
+{
+  "slug": "ai-mode-baseline",
+  "title": "AI Click Share — the Search Console baseline board",
+  "site": "skmtools",
+  "route": "/ai-mode-baseline/",
+  "tier": "T0",
+  "verdict": "SHIP NOW",
+  "window_days": 10,
+  "publish_by": "2026-12-08",
+  "status": "staging",
+  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
+  "source_date": "2026-12-04",
+  "formula": "ai_click_share = (ai_mode_clicks + aio_clicks) / all_clicks * 100; classic_ctr = classic_clicks / (all_imp - ai_imp) * 100; ratio = ai_ctr / classic_ctr",
+  "sample": {
+    "all_impressions": 100000,
+    "classic_clicks": 2400,
+    "ai_mode_impressions": 18000,
+    "ai_mode_clicks": 396,
+    "aio_impressions": 22000,
+    "aio_clicks": 264
+  },
+  "sample_output": {
+    "all_clicks": 3060,
+    "ai_click_share_pct": 21.57,
+    "classic_impressions": 60000,
+    "classic_ctr_pct": 4.0,
+    "blended_ai_ctr_pct": 1.65,
+    "ctr_ratio": 0.4125
+  },
+  "built": "2026-12-05"
+}

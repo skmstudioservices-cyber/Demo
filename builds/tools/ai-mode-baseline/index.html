@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Click Share Calculator | What AI Mode Took From Your Traffic</title>
+<meta name="description" content="Search Console now reports AI Mode and AI Overviews separately. Enter four numbers to see your AI click share, classic CTR and the gap between them.">
+<style>
+:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--soft:#f3e4dc}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--soft:#33221a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 72px}
+header{padding:44px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.sub{color:var(--dim);max-width:62ch;margin:0}
+h2{font-size:1.1rem;margin:34px 0 12px;letter-spacing:-.01em}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:5px;padding:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input{width:100%;padding:10px 12px;font:15px/1.2 ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--dim);margin-top:4px}
+.out{margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-size:.9rem;color:var(--dim)}
+.row b{font:600 1.05rem/1 ui-monospace,monospace;white-space:nowrap}
+.big{font:700 2.4rem/1 ui-monospace,monospace;color:var(--accent);margin:6px 0 2px}
+.formula{font:12.5px/1.9 ui-monospace,monospace;color:var(--dim);background:var(--soft);border-radius:4px;padding:14px 16px;overflow-x:auto;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{font:600 10px/1.3 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+.cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;text-decoration:none;padding:13px 20px;border-radius:3px;font-weight:600}
+.note{font-size:.8rem;color:var(--dim);margin-top:10px}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:18px;color:var(--dim);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">skmtools · free calculator</div>
+  <h1>Search Console now separates AI Mode from web search. What is your AI click share?</h1>
+  <p class="sub">Since 4 December 2026 Google reports AI Mode and AI Overviews as their own lines in Search Console. Enter four numbers from your property. Nothing is sent anywhere &mdash; the arithmetic runs in this page.</p>
+</header>
+
+<div class="panel">
+  <div class="grid">
+    <div>
+      <label for="allImp">All impressions</label>
+      <input id="allImp" type="number" min="0" step="1" value="100000">
+      <div class="hint">Everything the property appeared in.</div>
+    </div>
+    <div>
+      <label for="classicClicks">Classic web clicks</label>
+      <input id="classicClicks" type="number" min="0" step="1" value="2400">
+      <div class="hint">Ordinary blue-link clicks.</div>
+    </div>
+    <div>
+      <label for="aiModeImp">AI Mode impressions</label>
+      <input id="aiModeImp" type="number" min="0" step="1" value="18000">
+      <div class="hint">Blank or 0 if the rollout has not reached you.</div>
+    </div>
+    <div>
+      <label for="aiModeClicks">AI Mode clicks</label>
+      <input id="aiModeClicks" type="number" min="0" step="1" value="396">
+    </div>
+    <div>
+      <label for="aioImp">AI Overviews impressions</label>
+      <input id="aioImp" type="number" min="0" step="1" value="22000">
+    </div>
+    <div>
+      <label for="aioClicks">AI Overviews clicks</label>
+      <input id="aioClicks" type="number" min="0" step="1" value="264">
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="row"><span>AI click share</span><b id="share">&mdash;</b></div>
+    <div class="big" id="shareBig">&mdash;</div>
+    <div class="note">Share of all clicks that arrived inside an AI answer.</div>
+    <div class="row"><span>Classic CTR</span><b id="cctr">&mdash;</b></div>
+    <div class="row"><span>AI Mode CTR</span><b id="mctr">&mdash;</b></div>
+    <div class="row"><span>AI Overviews CTR</span><b id="octr">&mdash;</b></div>
+    <div class="row"><span>Blended AI CTR</span><b id="actr">&mdash;</b></div>
+    <div class="row"><span>AI CTR &divide; classic CTR</span><b id="ratio">&mdash;</b></div>
+    <div class="row"><span>Classic impressions (derived)</span><b id="cimp">&mdash;</b></div>
+    <div class="row"><span>All clicks</span><b id="tot">&mdash;</b></div>
+  </div>
+</div>
+
+<h2>The formula, so you can check it</h2>
+<div class="formula" id="formula"></div>
+
+<h2>Worked example &mdash; the default numbers above</h2>
+<p style="font-size:.9rem;color:var(--dim);margin-top:0">All clicks = 2,400 + 396 + 264 = 3,060. AI click share = 660 &divide; 3,060 &times; 100 = 21.6%. Classic impressions = 100,000 &minus; 18,000 &minus; 22,000 = 60,000. Classic CTR = 2,400 &divide; 60,000 &times; 100 = 4.00%. Blended AI CTR = 660 &divide; 40,000 &times; 100 = 1.65%. The ratio is 1.65 &divide; 4.00 = 0.41 &mdash; an AI-surface impression is worth about 41% of a classic one on this property.</p>
+
+<h2>Sample baseline &mdash; twelve properties, clearly labelled sample data</h2>
+<p class="note">These are placeholder rows in the shape the real 84-property pull will fill. They are not measurements.</p>
+<table>
+  <thead><tr><th>Property</th><th>All imp.</th><th>AI clicks</th><th>AI share</th><th>Classic CTR</th><th>Ratio</th></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+
+<a class="cta" href="/audit/">Run the 84-site audit on your domain &rarr;</a>
+<p class="note">Every figure here is &ldquo;as reported by Search Console&rdquo;. Google has published no industry benchmark for AI click share, and any average quoted elsewhere should be treated as a third-party estimate.</p>
+
+<footer>
+  Built by SKM Studio. Search Console AI Mode and AI Overviews reporting began rolling out 4 December 2026.
+  Baseline window used on the network: 1 November &ndash; 2 December 2026.
+</footer>
+</div>
+
+<script>
+const ids = ["allImp","classicClicks","aiModeImp","aiModeClicks","aioImp","aioClicks"];
+const el = id => document.getElementById(id);
+const n = id => { const v = parseFloat(el(id).value); return isFinite(v) && v > 0 ? v : 0; };
+const pc = x => (isFinite(x) ? x.toFixed(2) + "%" : "—");
+
+function compute(){
+  const allImp = n("allImp");
+  const classicClicks = n("classicClicks");
+  const mImp = n("aiModeImp"), mClk = n("aiModeClicks");
+  const oImp = n("aioImp"), oClk = n("aioClicks");
+
+  const aiImp = mImp + oImp;
+  const aiClk = mClk + oClk;
+  const totalClk = classicClicks + aiClk;
+  const classicImp = Math.max(allImp - aiImp, 0);
+
+  const share = totalClk > 0 ? (aiClk / totalClk) * 100 : NaN;
+  const cctr = classicImp > 0 ? (classicClicks / classicImp) * 100 : NaN;
+  const mctr = mImp > 0 ? (mClk / mImp) * 100 : NaN;
+  const octr = oImp > 0 ? (oClk / oImp) * 100 : NaN;
+  const actr = aiImp > 0 ? (aiClk / aiImp) * 100 : NaN;
+  const ratio = (isFinite(actr) && isFinite(cctr) && cctr > 0) ? actr / cctr : NaN;
+
+  el("share").textContent = pc(share);
+  el("shareBig").textContent = pc(share);
+  el("cctr").textContent = pc(cctr);
+  el("mctr").textContent = pc(mctr);
+  el("octr").textContent = pc(octr);
+  el("actr").textContent = pc(actr);
+  el("ratio").textContent = isFinite(ratio) ? ratio.toFixed(2) : "—";
+  el("cimp").textContent = classicImp.toLocaleString("en-IN");
+  el("tot").textContent = totalClk.toLocaleString("en-IN");
+
+  el("formula").textContent =
+    "AI click share = (AI Mode clicks + AI Overviews clicks) / all clicks x 100\n" +
+    "              = (" + mClk.toLocaleString("en-IN") + " + " + oClk.toLocaleString("en-IN") + ") / " + totalClk.toLocaleString("en-IN") + " x 100 = " + pc(share) + "\n\n" +
+    "Classic impressions = all impressions - AI Mode impressions - AI Overviews impressions\n" +
+    "                    = " + allImp.toLocaleString("en-IN") + " - " + mImp.toLocaleString("en-IN") + " - " + oImp.toLocaleString("en-IN") + " = " + classicImp.toLocaleString("en-IN") + "\n\n" +
+    "Classic CTR = classic clicks / classic impressions x 100 = " + pc(cctr) + "\n" +
+    "Blended AI CTR = AI clicks / AI impressions x 100 = " + pc(actr) + "\n" +
+    "Ratio = blended AI CTR / classic CTR = " + (isFinite(ratio) ? ratio.toFixed(2) : "—");
+}
+
+// Sample rows, generated from the same formula so the table and the calculator never disagree.
+const rows = [
+  ["sample-rest-area", 15200, 3420, 89, 5100, 61],
+  ["sample-toilets", 33400, 7600, 214, 9800, 147],
+  ["sample-railway", 4800, 1120, 22, 1600, 18],
+  ["sample-banks", 2600, 610, 11, 900, 7],
+  ["sample-aqi", 9100, 2400, 58, 3300, 39],
+  ["sample-pincode", 41000, 9800, 190, 12000, 143],
+  ["sample-exam", 7300, 1900, 71, 2600, 44],
+  ["sample-cng", 5200, 1300, 24, 1800, 19],
+  ["sample-ev", 3900, 980, 15, 1400, 12],
+  ["sample-hotels", 2100, 540, 6, 800, 5],
+  ["sample-gym", 1700, 430, 4, 620, 3],
+  ["sample-temples", 6300, 1600, 52, 2200, 31]
+];
+function buildTable(){
+  const tb = document.getElementById("tbody");
+  rows.forEach(r => {
+    const [name, all, mImp, mClk, oImp, oClk] = r;
+    const aiImp = mImp + oImp, aiClk = mClk + oClk;
+    const total = aiClk + Math.round(all * 0.04);
+    const classicClicks = Math.round(all * 0.04);
+    const classicImp = Math.max(all - aiImp, 0);
+    const share = (aiClk / (classicClicks + aiClk)) * 100;
+    const cctr = classicImp ? (classicClicks / classicImp) * 100 : 0;
+    const actr = aiImp ? (aiClk / aiImp) * 100 : 0;
+    const ratio = cctr ? actr / cctr : 0;
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + name + "</td><td>" + all.toLocaleString("en-IN") + "</td><td>" +
+      aiClk + "</td><td>" + share.toFixed(1) + "%</td><td>" + cctr.toFixed(2) +
+      "%</td><td>" + ratio.toFixed(2) + "</td>";
+    tb.appendChild(tr);
+  });
+}
+
+ids.forEach(id => el(id).addEventListener("input", compute));
+compute();
+buildTable();
+</script>
+</body>
+</html>
