@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PCS 6 December — what time do I have to leave? · staging</title>
+<style>
+:root{--bg:#f7f5f1;--surface:#fffdfa;--ink:#1b1a17;--dim:#6b645a;--rule:#e0d9cd;--accent:#b4441f;--accent-soft:#f3e4dc;--warn:#8a3b12}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1c1a18;--ink:#f0eae0;--dim:#9a9287;--rule:#302c27;--accent:#e0703f;--accent-soft:#33221a;--warn:#f0a37a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 64px}
+header{padding:36px 0 22px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+.kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+.sub{color:var(--dim);margin:0;font-size:.95rem}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px 22px;margin-bottom:18px}
+label{display:block;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.row{display:grid;gap:14px;margin-bottom:14px}
+@media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}}
+input,select{width:100%;font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--dim);margin:5px 0 0}
+button{font:600 .9rem/1 ui-sans-serif,sans-serif;padding:12px 18px;border:0;border-radius:3px;background:var(--accent);color:#fff;cursor:pointer}
+button:hover{filter:brightness(.93)}
+.result{margin-top:22px;border-top:1px solid var(--rule);padding-top:18px}
+.big{font:600 2.1rem/1.05 ui-sans-serif,sans-serif;letter-spacing:-.02em;margin:0 0 4px;color:var(--accent)}
+.bigcap{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+dl{margin:0;display:grid;gap:8px;font-size:.9rem}
+dl>div{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:baseline}
+dt{font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+dd{margin:0;min-width:0}
+.warn{margin:16px 0 0;padding:11px 13px;border-left:3px solid var(--warn);background:var(--accent-soft);font-size:.88rem}
+.math{margin-top:20px;font:12px/1.65 ui-monospace,monospace;color:var(--dim);background:var(--bg);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:break-word}
+h2{font-size:1.05rem;margin:30px 0 10px;letter-spacing:-.01em}
+p{max-width:66ch}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;color:var(--dim);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Staging build · examcentrenearme</div>
+  <h1>PCS prelims, Sunday 6 December: what time do I have to leave?</h1>
+  <p class="sub">1,978 centres across all 75 districts of Uttar Pradesh, two shifts, and a gate that shuts 45 minutes before each paper. Enter your travel time and the clock prints your leave-by time. It does no guessing about which centre you have — that is printed on your admit card, and only there.</p>
+</header>
+
+<div class="panel">
+  <div class="row two">
+    <div>
+      <label for="shift">Paper</label>
+      <select id="shift">
+        <option value="1">Paper I — General Studies, 9:30 am</option>
+        <option value="2">Paper II — CSAT, 2:30 pm</option>
+      </select>
+      <p class="hint">Each paper is 2 hours, 200 marks.</p>
+    </div>
+    <div>
+      <label for="travel">Travel time to the centre (minutes)</label>
+      <input id="travel" type="number" min="0" max="300" step="5" value="40">
+      <p class="hint">Door to gate. Add 10 minutes if you cross the city.</p>
+    </div>
+  </div>
+  <div class="row two">
+    <div>
+      <label for="buffer">Your safety buffer (minutes)</label>
+      <input id="buffer" type="number" min="0" max="180" step="5" value="15">
+      <p class="hint">Queue, ID check, finding the block.</p>
+    </div>
+    <div>
+      <label for="now">Time you are leaving from (optional)</label>
+      <input id="now" type="time">
+      <p class="hint">Leave blank to skip the late check.</p>
+    </div>
+  </div>
+  <button id="go">Work out my leave-by time</button>
+
+  <div class="result" id="result" hidden>
+    <p class="bigcap">Leave your starting point by</p>
+    <p class="big" id="leaveBy">—</p>
+    <dl>
+      <div><dt>Entry opens</dt><dd id="opens">—</dd></div>
+      <div><dt>Gate shuts</dt><dd id="shuts">—</dd></div>
+      <div><dt>Paper starts</dt><dd id="starts">—</dd></div>
+      <div><dt>Paper ends</dt><dd id="ends">—</dd></div>
+      <div><dt>Time inside</dt><dd id="inside">—</dd></div>
+    </dl>
+    <div class="warn" id="late" hidden></div>
+    <div class="math" id="math"></div>
+  </div>
+</div>
+
+<h2>What the commission actually said</h2>
+<p>The exam is on Sunday 6 December 2026 in two shifts: General Studies 9:30–11:30 am and CSAT 2:30–4:30 pm, 200 marks each. Entry opens 90 minutes before a paper and the gate closes 45 minutes before it, so the usable window is 45 minutes long and missing it is absolute — no candidate is admitted after the gate shuts. (Source: UPPSC, reported by Dainik Jagran, 27 November 2026.)</p>
+<p>Carry a printed admit card, two recent passport photographs, and the original photo ID with one photocopy. The district information slip released on 27 November shows only your district; the centre name and address are on the admit card, released 1 December. (Source: PW Live, 2 December 2026.)</p>
+
+<footer>Staging build for <code>examcentrenearme</code>. Sample logic, no personal data stored, nothing sent anywhere. Never marked Shipped or Approved by the agent.</footer>
+</div>
+
+<script>
+(function(){
+  var S = {1:{start:9*60+30, len:120, name:'Paper I — General Studies'}, 2:{start:14*60+30, len:120, name:'Paper II — CSAT'}};
+  function fmt(m){ m=((m%1440)+1440)%1440; var h=Math.floor(m/60), mm=m%60; var ap=h<12?'am':'pm'; var hh=h%12; if(hh===0)hh=12; return hh+':'+(mm<10?'0':'')+mm+' '+ap; }
+  function fmt24(m){ m=((m%1440)+1440)%1440; var h=Math.floor(m/60), mm=m%60; return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm; }
+  function run(){
+    var s = S[document.getElementById('shift').value];
+    var travel = Math.max(0, parseInt(document.getElementById('travel').value||'0',10));
+    var buffer = Math.max(0, parseInt(document.getElementById('buffer').value||'0',10));
+    var nowStr = document.getElementById('now').value;
+
+    var opens = s.start - 90;
+    var shuts = s.start - 45;
+    var ends  = s.start + s.len;
+    var arriveBy = shuts - buffer;
+    var leaveBy  = arriveBy - travel;
+
+    document.getElementById('leaveBy').textContent = fmt(leaveBy);
+    document.getElementById('opens').textContent = fmt(opens);
+    document.getElementById('shuts').textContent = fmt(shuts);
+    document.getElementById('starts').textContent = fmt(s.start);
+    document.getElementById('ends').textContent = fmt(ends);
+    document.getElementById('inside').textContent = (ends - shuts) + ' minutes from gate-shut to paper-end; ' + (shuts - opens) + ' minutes of entry window';
+
+    var warn = document.getElementById('late');
+    warn.hidden = true;
+    if (nowStr) {
+      var p = nowStr.split(':'), now = parseInt(p[0],10)*60 + parseInt(p[1],10);
+      if (now > leaveBy) {
+        warn.hidden = false;
+        warn.textContent = 'You are already ' + (now - leaveBy) + ' minutes past your leave-by time of ' + fmt(leaveBy) + '. At this travel time you reach the gate at ' + fmt(now + travel) + ', which is ' + (now + travel - shuts) + ' minutes after it shuts.';
+      }
+    }
+
+    document.getElementById('math').textContent =
+      'gate_shut      = start - 45        = ' + fmt24(s.start) + ' - 45 = ' + fmt24(shuts) + '\n' +
+      'arrive_by      = gate_shut - buffer = ' + fmt24(shuts) + ' - ' + buffer + ' = ' + fmt24(arriveBy) + '\n' +
+      'leave_by       = arrive_by - travel = ' + fmt24(arriveBy) + ' - ' + travel + ' = ' + fmt24(leaveBy) + '\n' +
+      'entry_opens    = start - 90        = ' + fmt24(opens) + '\n' +
+      'paper_ends     = start + 120       = ' + fmt24(ends);
+
+    document.getElementById('result').hidden = false;
+  }
+  document.getElementById('go').addEventListener('click', run);
+  ['shift','travel','buffer','now'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', function(){ if(!document.getElementById('result').hidden) run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>

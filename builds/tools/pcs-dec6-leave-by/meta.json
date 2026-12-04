@@ -1,0 +1,28 @@
+{
+  "slug": "pcs-dec6-leave-by",
+  "title": "PCS 6 December — the leave-by clock",
+  "concept": "UP PCS Prelims is on 6 December in all 75 districts — the centre, timing and admit-card board (examcentrenearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "examcentrenearme",
+  "target_url_path": "/pcs-2026-leave-by-clock/",
+  "tier": "T0",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-05",
+  "hard_stop": "2026-12-06",
+  "source_trend": "https://www.educationtimes.com/news/uppsc-prelims-2026-not-postponed-exam-to-be-held-on-december-6-commission-says-check-latest-updates/articleshow/136444080.cms",
+  "source_date": "2026-12-04",
+  "formula": "entry_opens = start - 90; gate_shut = start - 45; arrive_by = gate_shut - buffer; leave_by = arrive_by - travel; paper_ends = start + 120",
+  "sample_run": "Paper I, start 09:30 = 570 min. entry_opens = 570-90 = 480 = 08:00. gate_shut = 570-45 = 525 = 08:45. buffer 15 -> arrive_by 510 = 08:30. travel 40 -> leave_by 470 = 07:50. paper_ends 690 = 11:30.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into examcentrenearme as /pcs-2026-leave-by-clock/, drop the staging kicker and the noindex meta, add the site header, footer and FAQPage schema, and link it from the examcentrenearme hub. Reuse the same shell for JEE Main 2027 when the exam city is announced on 30 December 2026.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
