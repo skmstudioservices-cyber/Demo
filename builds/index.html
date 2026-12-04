@@ -523,6 +523,21 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Guides — static explainers</div>
     <article class="card">
+      <div class="card-head"><h2>India Biennale 2026 venue board</h2><span class="pill">staging</span></div>
+      <p class="concept">23 venues, 108 days, 50 lakh expected visitors &mdash; the board that says which venue is open on the date you can actually go (mapsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>guides</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/india-biennale-2026-venues/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06, before the 7 Dec inauguration &middot; hard stop 2027-03-21</dd></div>
+        <div><dt>Computes</dt><dd>day_of_run = (chosen_date &minus; 2026-12-04) + 1; days_left = 2027-03-21 &minus; chosen_date; total run = 28 + 31 + 28 + 21 = 108; each venue returns closed only if an announced closure covers the chosen date</dd></div>
+        <div><dt>Sample</dt><dd>2026-12-06 &rarr; day_of_run = 2 + 1 = <b>3</b>, days_left = <b>105</b>, Purana Qila = <b>Closed &mdash; inauguration</b>. 2027-01-01 &rarr; day 28 + 1 = <b>29</b>, days_left <b>79</b>, all listed open. 2027-03-22 &rarr; day <b>109</b>, outside the run.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/india-biennale-2026/">Open build</a>
+        <a href="/builds/india-biennale-2026/spec.md">Spec</a>
+        <a href="/builds/india-biennale-2026/draft.md">Draft</a>
+        <a href="/builds/india-biennale-2026/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Aadhaar centre near me — the page that answers the query</h2><span class="pill">staging</span></div>
       <p class="concept">Fulfil the Aadhaar-centre intent the deleted demo property was ranking for at position 36-57, with real depth and no invented fees</p>
       <dl>

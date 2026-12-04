@@ -1,0 +1,27 @@
+{
+  "slug": "india-biennale-2026",
+  "title": "India Biennale 2026 venue board",
+  "concept": "India Biennale 2026 — the 23-venue \"what's near each venue\" board (mapsnearme)",
+  "status": "staging",
+  "target_site": "mapsnearme",
+  "target_url_path": "/india-biennale-2026-venues/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-06",
+  "hard_stop": "2027-03-21",
+  "source_trend": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345026&lang=2&reg=48",
+  "source_date": "2026-12-03",
+  "formula": "day_of_run = (chosen_date - 2026-12-04) + 1; days_left = 2027-03-21 - chosen_date; total = 108; venue status = closed if the venue has an announced closure covering chosen_date, otherwise 'listed open'",
+  "sample_run": "Total run = 28 (Dec) + 31 (Jan) + 28 (Feb) + 21 (Mar) = 108 days. Choose 2026-12-06: day_of_run = 2 + 1 = 3, days_left = 105, and Purana Qila returns 'Closed — inauguration' because its notice covers 6-7 December. Choose 2027-01-01: day_of_run = 28 + 1 = 29, days_left = 79, every venue returns 'listed open'. Choose 2027-03-22: day_of_run = 109, outside the run, all rows return 'Outside the run'.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the date board into mapsnearme's Astro layout, add the near-me columns (parking, toilets, food) from the owner's OSM clip, then split into five cluster pages.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

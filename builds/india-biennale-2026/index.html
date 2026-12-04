@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Biennale 2026 venue board — 23 venues, 108 days, what's near each</title>
+<meta name="description" content="India Biennale 2026 runs 4 December 2026 to 21 March 2027 across 23 Delhi venues. Pick a date, see which venues are open, how many days are left, and what the board still needs.">
+<style>
+  :root{
+    --bg:#f7f4ee; --surface:#fffdf8; --ink:#1b1a17; --dim:#6b645a; --rule:#e3dbcd;
+    --accent:#8a3b12; --accent-soft:#f6e6d8; --ok:#1f5c4a; --ok-soft:#e0ebe6; --warn:#a35a12;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#141312; --surface:#1c1a18; --ink:#efe9df; --dim:#988f83; --rule:#2e2a25;
+          --accent:#e0965f; --accent-soft:#2e2318; --ok:#5fa88d; --ok-soft:#1c2a25; --warn:#d99a52;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header{padding:40px 0 22px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+  .kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h1{font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+  .sub{color:var(--dim);max-width:64ch;margin:0}
+  .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .facts b{display:block;font-size:1.45rem;letter-spacing:-.02em;color:var(--ink);font-family:inherit;text-transform:none}
+  .panel{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin:0 0 22px}
+  .panel h2{font-size:.82rem;font:700 11px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+  label{display:block;font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  input[type=date],select{font:inherit;padding:9px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-width:190px}
+  .row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
+  .result{margin-top:20px;padding-top:18px;border-top:1px dashed var(--rule)}
+  .verdict{font-size:1.15rem;font-weight:600;margin:0 0 6px}
+  .verdict .tag{display:inline-block;font:700 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-right:9px;vertical-align:2px}
+  .tag.go{background:var(--ok-soft);color:var(--ok)}
+  .tag.no{background:var(--accent-soft);color:var(--accent)}
+  .tag.pre{background:var(--accent-soft);color:var(--warn)}
+  .calc{font:13px/1.9 ui-monospace,monospace;color:var(--dim);margin:10px 0 0}
+  .calc b{color:var(--ink);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font:600 10px/1 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:5px;white-space:nowrap}
+  .pill.open{background:var(--ok-soft);color:var(--ok)}
+  .pill.shut{background:var(--accent-soft);color:var(--accent)}
+  .pill.unk{background:transparent;color:var(--dim);border:1px solid var(--rule)}
+  .muted{color:var(--dim)}
+  .note{font-size:13.5px;color:var(--dim);margin:14px 0 0;padding-left:14px;border-left:2px solid var(--rule)}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--dim)}
+  a{color:var(--accent)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">India Biennale 2026 · Delhi · prototype</div>
+  <h1>23 venues, 108 days. The part the official site does not answer: is this venue open on the day I can go?</h1>
+  <p class="sub">The Biennale runs 4 December 2026 to 21 March 2027 at more than 20 Delhi monuments, museums and gardens. This board takes a date and tells you what is actually open that day, how much of the run is left, and which venue cluster suits that weekday. Every number below is computed from the date you pick.</p>
+  <div class="facts">
+    <div><b id="f-days">—</b>days in the run</div>
+    <div><b id="f-venues">—</b>venues listed</div>
+    <div><b>₹100</b>reported pass price</div>
+    <div><b>50 lakh</b>visitor target</div>
+  </div>
+</header>
+
+<section class="panel">
+  <h2>Pick a date</h2>
+  <div class="row">
+    <div>
+      <label for="d">Visit date</label>
+      <input type="date" id="d" value="2026-12-04" min="2026-12-04" max="2027-03-21">
+    </div>
+    <div>
+      <label for="c">Filter cluster</label>
+      <select id="c">
+        <option value="all">All clusters</option>
+        <option value="olddelhi">Old Delhi &amp; the Ridge</option>
+        <option value="central">Central Delhi</option>
+        <option value="south">South &amp; Mehrauli</option>
+        <option value="institutions">Museums &amp; academies</option>
+      </select>
+    </div>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>The 23 venues</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Venue</th><th>Cluster</th><th>Nearest metro</th><th>Status on chosen date</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note" id="gap"></p>
+</section>
+
+<section class="panel">
+  <h2>What this prototype does and does not know</h2>
+  <p style="margin:0 0 10px">It knows, from published sources: the run dates, the venue list, the reported pass price, the visitor target, and the one closure that has been announced — Purana Qila on 6 and 7 December 2026, for the formal inauguration.</p>
+  <p style="margin:0 0 10px">It does not yet know the nearest metro for 22 of the 23 venues, the opening hours of any venue, or which exhibitions sit in which building. Those are a Data Collector job against the official booking page, and the table says so rather than guessing.</p>
+  <p style="margin:0">The next build on top of this is the near-me layer: parking, toilets and food within a kilometre of each venue, pulled from the owner's own datasets. That is what turns a culture listing into a page a visitor uses twice.</p>
+</section>
+
+<footer>
+  Sources: Ministry of Culture / PIB release on the India Biennale 2026, 3 December 2026; India Today venue and ticket list, 3 December 2026; The Hindu on Purana Qila and the Supreme Court metro station, 2 December 2026; booking-page closure notice for 6–7 December 2026, reported 2 December 2026. Prototype for internal review — not a published page.
+</footer>
+</div>
+
+<script>
+const START = "2026-12-04", END = "2027-03-21";
+const VENUES = [
+  ["Purana Qila","olddelhi","Supreme Court (Blue Line)"],
+  ["Red Fort","olddelhi","not yet sourced"],
+  ["Feroz Shah Kotla","olddelhi","not yet sourced"],
+  ["Qila Rai Pithora","south","not yet sourced"],
+  ["Humayun's Tomb","central","not yet sourced"],
+  ["Safdarjung Tomb","central","not yet sourced"],
+  ["Sabz Burj","central","not yet sourced"],
+  ["Barah Khamba","central","not yet sourced"],
+  ["Sakri Gumti","central","not yet sourced"],
+  ["Chhoti Gumti","central","not yet sourced"],
+  ["Lodhi Garden","central","not yet sourced"],
+  ["Agrasen ki Baoli","central","not yet sourced"],
+  ["Jantar Mantar","central","not yet sourced"],
+  ["India Habitat Centre","central","not yet sourced"],
+  ["Qutub Minar","south","not yet sourced"],
+  ["Mehrauli","south","not yet sourced"],
+  ["Hauz Khas","south","not yet sourced"],
+  ["National Museum","institutions","not yet sourced"],
+  ["National Gallery of Modern Art","institutions","not yet sourced"],
+  ["Indira Gandhi National Centre for the Arts","institutions","not yet sourced"],
+  ["Lalit Kala Akademi","institutions","not yet sourced"],
+  ["Sangeet Natak Akademi","institutions","not yet sourced"],
+  ["National School of Drama","institutions","not yet sourced"]
+];
+const CLOSED = {"Purana Qila":["2026-12-06","2026-12-07"]};
+const DAY = 86400000;
+const parse = s => new Date(s + "T00:00:00");
+const iso = d => d.toISOString().slice(0,10);
+const totalDays = Math.round((parse(END) - parse(START)) / DAY) + 1;
+
+document.getElementById("f-days").textContent = totalDays;
+document.getElementById("f-venues").textContent = VENUES.length;
+
+function render(){
+  const dEl = document.getElementById("d");
+  const chosen = dEl.value || START;
+  const c = document.getElementById("c").value;
+  const day = parse(chosen);
+
+  const offset = Math.round((day - parse(START)) / DAY);
+  const remaining = Math.round((parse(END) - day) / DAY);
+
+  let head = "", tag = "", cls = "pre";
+  if (offset < 0) {
+    tag = "Before it opens"; cls = "no";
+    head = "The Biennale has not started on that date. It opens on 4 December 2026.";
+  } else if (offset > totalDays - 1) {
+    tag = "After it closes"; cls = "no";
+    head = "That date is past the last day, 21 March 2027.";
+  } else {
+    tag = "Day " + (offset + 1) + " of " + totalDays; cls = "go";
+    head = "Open, with " + remaining + " days still to run after this one.";
+  }
+
+  const dow = day.getDay();
+  const dowName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][dow];
+  const suggestion = dow === 0 || dow === 6
+    ? "Weekend: the monuments carry the crowd. Start at a museum or an academy and reach the open sites after 3 p.m."
+    : "Weekday: the open monuments are the better bet. Purana Qila and Lodhi Garden take the morning light.";
+
+  document.getElementById("out").innerHTML =
+    '<p class="verdict"><span class="tag ' + cls + '">' + tag + '</span>' + head + '</p>' +
+    '<p class="calc">Day of run = <b>' + (offset + 1) + '</b> &nbsp;|&nbsp; ' + chosen + ' is a <b>' + dowName + '</b> &nbsp;|&nbsp; days left = <b>' + Math.max(remaining,0) + '</b></p>' +
+    '<p class="note">' + suggestion + '</p>';
+
+  const tbody = document.getElementById("rows");
+  let openCount = 0, shutCount = 0, unknown = 0;
+  tbody.innerHTML = VENUES.filter(v => c === "all" || v[1] === c).map((v,i) => {
+    const closed = (CLOSED[v[0]] || []).includes(chosen);
+    let pill, label;
+    if (offset < 0 || offset > totalDays - 1) { pill = "unk"; label = "Outside the run"; }
+    else if (closed) { pill = "shut"; label = "Closed — inauguration"; shutCount++; }
+    else { pill = "open"; label = "Listed open"; openCount++; }
+    if (pill === "unk") unknown++;
+    return "<tr><td class='num muted'>" + (i+1) + "</td><td>" + v[0] + "</td><td class='muted'>" +
+      ({olddelhi:"Old Delhi & Ridge",central:"Central",south:"South & Mehrauli",institutions:"Museums & academies"})[v[1]] +
+      "</td><td class='muted'>" + v[2] + "</td><td><span class='pill " + pill + "'>" + label + "</span></td></tr>";
+  }).join("");
+
+  document.getElementById("gap").textContent =
+    "On " + chosen + ": " + openCount + " venue(s) listed open, " + shutCount +
+    " closed by an announced notice. Nearest metro is sourced for 1 of " + VENUES.length +
+    " venues (Purana Qila → Supreme Court, Blue Line). The remaining 22 are marked 'not yet sourced' on purpose: no guess is printed.";
+}
+
+document.getElementById("d").addEventListener("change", render);
+document.getElementById("c").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
