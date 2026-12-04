@@ -51,4 +51,4 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** Notification No. 04/2026-Central Tax dated 26 Oct 2026 (extension of e-invoicing to RCMDOM and RCMIMP from 1 Jan 2027); Notification No. 05/2026-Central Tax (CGST rule and schema amendments); GSTN advisory 16 Oct 2026 and follow-up 17 Nov 2026 (production enablement from 15 Dec 2026, voluntary to 31 Dec 2026, mandatory from 1 Jan 2027); the current e-invoice schema version.
 - **Risk:** Medium-high. Tax compliance advice. Quote the notifications and the GSTN advisory with dates, never paraphrase a threshold, and add a line that the reader should confirm with their CA. No claim about penalties without the section cited.
 - **Source trend:** https://www.mahagst.gov.in/public/uploads/gstnadvisory/1796299569_433.Advisory%20on%20Implementation%20of%20e-Invoicing%20for%20RCM%20Domestic%20Supplies%20(RCMDOM)%20and%20Import%20of%20Services%20(RCMIMP)%20with%20effect%20from%201st%20January%202027.pdf
-- **Notion card:** 
+- **Notion card:** https://app.notion.com/p/42cd732a925f818d804dc2175e3f88b2

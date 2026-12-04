@@ -51,4 +51,4 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** BCCI retained/released list and each franchise's purse, from the official release and the franchise posts; auction date from the BCCI calendar.
 - **Risk:** Low on safety, high on wasted hours. No speculation about a player's price or a franchise's intent; report the published lists only.
 - **Source trend:** https://stanrunge.dev/stats/ind/trends
-- **Notion card:** 
+- **Notion card:** https://app.notion.com/p/42cd732a925f818ba2c0ff35b711e829

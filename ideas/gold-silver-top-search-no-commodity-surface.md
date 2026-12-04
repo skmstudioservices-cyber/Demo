@@ -51,4 +51,4 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** City-wise 22K/24K gold and silver rates with the association source and a twice-daily timestamp; the previous day's rate for the delta column.
 - **Risk:** Medium. A wrong rate is a financial harm to the reader and a legal exposure to the publisher. Never predict tomorrow's rate — every headline in the trend list that did ('நாளை தங்கம் விலை உயருமா?') is the mistake to avoid.
 - **Source trend:** https://socialtrends.app/country/IN
-- **Notion card:** 
+- **Notion card:** https://app.notion.com/p/42cd732a925f81afbc05f65d71965324
