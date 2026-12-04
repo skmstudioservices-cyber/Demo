@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The EMI Repricing Clock &mdash; what 50 bps does to your loan, and when</h2><span class="pill">staging</span></div>
+      <p class="concept">The repo went to 6.00% on 4 December 2026 &mdash; this turns the borrower&rsquo;s own sanction terms into a new EMI, a tenure stretch and the days left before the hike lands (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; score 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/home-loan-emi-repricing-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18 (MPC minutes); refresh at the 3&ndash;5 Feb 2027 meeting</dd></div>
+        <div><dt>Computes</dt><dd>EMI = P &times; r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1) with r = rate/1200; tenure at the new rate holding the old EMI = &minus;ln(1 &minus; P&middot;r&prime;/EMI) / ln(1+r&prime;); extra interest both ways; lag in days = reset date &minus; 4 Dec 2026</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;50,00,000 at 7.50% over 360 months: EMI <b>&#8377;34,961</b>; at 8.00% <b>&#8377;36,688</b>, up <b>&#8377;1,727</b>/month; hold the old EMI and the loan runs 461.6 months (+102 months) for <b>&#8377;35.52 lakh</b> extra interest; reset 1 Apr 2027 = <b>118 days</b> of lag</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/emi-repricing-clock/">Open build</a>
+        <a href="/builds/tools/emi-repricing-clock/spec.md">Spec</a>
+        <a href="/builds/tools/emi-repricing-clock/draft.md">Draft</a>
+        <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>EV charger capacity index</h2><span class="pill">staging</span></div>
       <p class="concept">India counts 67,702 public EV chargers and only 545 in the car band &mdash; the calculator that turns the count into cars per day (EVchargersnearme)</p>
       <dl>

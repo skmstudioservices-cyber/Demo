@@ -1,0 +1,30 @@
+{
+  "slug": "emi-repricing-clock",
+  "title": "The EMI Repricing Clock",
+  "concept": "The repricing calendar — which banks move your EMI on 5 December, and which wait until April (banksnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "banksnearme",
+  "target_url_path": "/home-loan-emi-repricing-clock/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-11",
+  "hard_stop": "2026-12-18",
+  "source_trend": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0",
+  "source_date": "2026-12-04",
+  "formula": "EMI = P*r*(1+r)^n/((1+r)^n-1), r = annual rate/1200; tenure at new rate with old EMI n' = -ln(1 - P*r'/EMI)/ln(1+r'); extra interest (raise EMI) = (EMI'-EMI)*n; extra interest (stretch tenure) = EMI*(n'-n); lag days = reset date - 4 Dec 2026",
+  "sample_run": "P = 50,00,000, rate 7.50%, n = 360, +50 bps, reset 1 Apr 2027. EMI at 7.50% = 5,000,000 x 0.00625 x 1.00625^360 / (1.00625^360 - 1) = 34,960.73 -> Rs 34,961. At 8.00% = 36,688.23 -> Rs 36,688, an increase of Rs 1,727/month. Holding the old EMI at 8.00% gives n' = 461.6 months, i.e. +102 months, extra interest 34,960.73 x 461.6 - 50,00,000 - (34,960.73 x 360 - 50,00,000) = Rs 35.53 lakh. Lag from 4 Dec 2026 to 1 Apr 2027 = 118 days.",
+  "self_contained": true,
+  "external_requests": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to banksnearme as /home-loan-emi-repricing-clock/ with the noindex meta removed, add it to the site's internal links from every city and branch page, and keep the reset table refreshed at each MPC (next: 3-5 Feb 2027). Replace the staging footer and add the site's own header, analytics and schema blocks.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

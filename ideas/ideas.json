@@ -11528,5 +11528,104 @@
   "risk": "Low. Fuel-compatibility claims must come from the vehicle manufacturer, never inferred from the fuel's ethanol percentage. Do not print a pump as E85-enabled without a dated confirmation.",
   "source_trend": "https://www.businesstoday.in/auto/story/bt-big-story-why-there-are-few-takers-for-game-changing-cng-motorcycles-569785-2026-11-27",
   "notion_url": "https://app.notion.com/p/42cd732a925f8152a04cc44ab451a383"
+ },
+ {
+  "slug": "ai-search-visibility-scorecard-duplicate",
+  "title": "AI Search Visibility Scorecard — the duplicate card, killed",
+  "verdict": "WEAK",
+  "notion_score": 40,
+  "revival": 0,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "skmtools / ai-visibility-check — already built; this card adds nothing to it",
+  "how_it_works": "A scorecard answering 'am I cited in ChatGPT and Google AI answers' for a small business. Identical in promise to builds/tools/ai-visibility-check/ and to the parked audit in aeo-12-point-audit-duplicate.md. The card's own title is prefixed [DUPLICATE — delete this].",
+  "build": "Nothing to build. If the shape needs more, it is a new section inside builds/tools/ai-visibility-check/, not a fourth URL.",
+  "build_hours": 0,
+  "money": "None of its own — it would cannibalise the click path of the built AEO checker.",
+  "pros": [
+   "Scored 40/45, so the underlying idea is real",
+   "The query set is live and the built checker already serves it"
+  ],
+  "cons": [
+   "Third record for one product",
+   "A fourth URL for one query set splits the ranking the way washroomsnearme split toiletsnearme",
+   "No artefacts were ever produced for this card"
+  ],
+  "fix": "Fold any new angle into builds/tools/ai-visibility-check/ as a section. Delete the card in Notion.",
+  "reuse_as": "A section of the existing AEO checker, not a standalone page.",
+  "revisit_after": "never",
+  "keywords": "am i cited in chatgpt · ai search visibility checker · is my business in ai answers · aeo scorecard india",
+  "data_needed": "None — the built checker already holds the test set.",
+  "risk": "Low. No named third party is assessed.",
+  "source_trend": "https://skm-lab.pages.dev/builds/tools/ai-visibility-check/",
+  "notion_url": "https://app.notion.com/p/42bd732a925f81b3a756da417c232a45"
+ },
+ {
+  "slug": "fastag-local-pass-rajmargyatra-launch",
+  "title": "FASTag Local Pass goes live on Rajmargyatra — window closed before the build",
+  "verdict": "WEAK",
+  "notion_score": 39,
+  "revival": 3,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 5,
+  "site": "NEW NICHE — no toll or highway property in the portfolio; nearest host would be tollplazanearme",
+  "how_it_works": "A page naming the 20 km plazas that qualify for the new FASTag Local Pass and what a commuter pays with and without it. The value was being the first list before launch traffic arrived; the launch was 30 November 2026.",
+  "build": "Do not rebuild the plaza list — it lives inside the Rajmargyatra app with no public changelog. Build the break-even calculator instead: daily crossings in, trips-to-break-even out. 3 hours.",
+  "build_hours": 3,
+  "money": "tollplazanearme city pages if that property is built; otherwise none.",
+  "pros": [
+   "Real commuter audience with a recurring monthly question",
+   "The pass is new, so the query set is still cheap"
+  ],
+  "cons": [
+   "Window was 5 days and closed on 30 Nov 2026",
+   "The qualifying list changes without a public changelog, so a static page goes stale silently",
+   "No host site with standing"
+  ],
+  "fix": "Ship the arithmetic (pass vs pay-per-trip break-even), not the list.",
+  "reuse_as": "A break-even calculator that ports to any toll product — monthly pass, season ticket, local pass.",
+  "revisit_after": "2027-01-15",
+  "keywords": "fastag local pass · fastag local pass eligible plazas · fastag monthly pass cost · rajmandir local pass",
+  "data_needed": "Plaza list and pass price from the Rajmargyatra app; per-trip toll from the NHAI toll schedule.",
+  "risk": "Low. NHAI product rules only; no personal data.",
+  "source_trend": "https://rajmargyatra.nhai.gov.in/",
+  "notion_url": "https://app.notion.com/p/424d732a925f81e78dffe380963e87ae"
+ },
+ {
+  "slug": "bank-strike-3-december-branch-map",
+  "title": "The 3 December bank strike — which branches and ATMs are open",
+  "verdict": "WEAK",
+  "notion_score": 38,
+  "revival": 2,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "banksnearme — city and branch pages, which already answer 'where is my branch'",
+  "how_it_works": "A same-day board for the 3 December 2026 bank strike: participating banks, branches open, ATM re-fill status, and what to do with a cheque or pension withdrawal. One-day event, three-day window.",
+  "build": "Do not publish a strike page. Feed strike dates into the existing bank-holiday-checker as calendar rows, each with the announcing union and date. 1 hour of data work.",
+  "build_hours": 1,
+  "money": "banksnearme branch pages via the holiday checker's click path.",
+  "pros": [
+   "Strong site fit: banksnearme is the natural host",
+   "The question is urgent and unambiguous on the day"
+  ],
+  "cons": [
+   "Window was 3 days and closed on 3 Dec 2026",
+   "Participation is announced the evening before, per bank and per state — a static page is wrong by noon",
+   "A sibling record (bank-branch-open-today-idbi-strike.md) already covers the shape"
+  ],
+  "fix": "Treat a strike as a data row in the holiday checker, never as a page.",
+  "reuse_as": "An extra data source for builds/tools/bank-holiday-checker/.",
+  "revisit_after": "never",
+  "keywords": "bank strike today · are banks open today · bank strike 3 december · which banks are on strike",
+  "data_needed": "Union strike notices (IBA and bank-wise unions), branch holiday calendars per state.",
+  "risk": "Medium-low. Union and bank names must be attributed to the notice, never inferred; no political framing.",
+  "source_trend": "https://www.iba.org.in/",
+  "notion_url": "https://app.notion.com/p/429d732a925f81f78b6acdb211ed1ec6"
  }
 ]
