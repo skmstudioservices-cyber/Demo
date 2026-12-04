@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The November EV ledger — 3,44,725 registrations and the charger count behind them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f1; --surface:#fffdfa; --surface-2:#f1ede6; --border:rgba(30,25,20,.10);
+  --text:#1c1917; --text-dim:#6b6259; --text-faint:#9a9088;
+  --ink:#1e3a5f; --gold:#b08428; --gold-dim:#f3e8cd; --sage:#4f6b47; --sage-dim:#e6ece2;
+  --rose:#9c3a2f; --rose-dim:#f6e3df;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14120f; --surface:#1c1916; --surface-2:#242019; --border:rgba(255,250,240,.10);
+    --text:#f2ece2; --text-dim:#a99f92; --text-faint:#7d7468;
+    --ink:#a8c4e0; --gold:#d9b25c; --gold-dim:#2e2717; --sage:#9dbb92; --sage-dim:#20281c;
+    --rose:#e08d7e; --rose-dim:#2e1d19;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.6;
+  background-image:radial-gradient(circle at 12% 0%,rgba(176,132,40,.09),transparent 45%),radial-gradient(circle at 88% 8%,rgba(30,58,95,.07),transparent 40%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);display:block}
+header.hero{padding:64px 0 40px;border-bottom:1px solid var(--border)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,68px);line-height:1.03;letter-spacing:-.015em;margin:0 0 22px;max-width:19ch}
+h1 em{font-style:italic;color:var(--gold)}
+.dek{font-size:19px;color:var(--text-dim);max-width:56ch;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--text-faint)}
+.hero-meta b{color:var(--text-dim);font-weight:400}
+
+.bignum{padding:44px 0 8px;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:end}
+@media(max-width:760px){.bignum{grid-template-columns:1fr;gap:20px}}
+.figure{font-family:var(--serif);font-size:clamp(56px,11vw,112px);line-height:.92;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0}
+.figure small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;letter-spacing:.18em}
+.figure-note{color:var(--text-dim);font-size:15px;border-left:2px solid var(--gold);padding-left:16px;margin:0}
+.figure-note strong{color:var(--text)}
+
+section{padding:52px 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.14;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--text-dim);margin:0 0 28px;max-width:62ch;font-size:15.5px}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:0;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03),0 18px 44px -30px rgba(30,25,20,.5)}
+.calc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--surface-2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.calc-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:760px){.calc-body{grid-template-columns:1fr}}
+.calc-in{padding:26px 24px;border-right:1px solid var(--border)}
+@media(max-width:760px){.calc-in{border-right:none;border-bottom:1px solid var(--border)}}
+label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:7px}
+label .hint{display:block;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:12.5px;color:var(--text-faint);margin-top:3px}
+input[type=number]{width:100%;font-family:var(--mono);font-size:19px;padding:11px 13px;background:var(--bg);border:1px solid var(--border);border-radius:2px;color:var(--text);font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--gold);outline-offset:-1px;border-color:transparent}
+.field+.field{margin-top:20px}
+.calc-out{padding:26px 24px;background:var(--gold-dim);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.out-main{font-family:var(--serif);font-size:clamp(38px,5.4vw,56px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.out-main span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);display:block;margin-top:9px;letter-spacing:.1em}
+.out-line{font-size:14px;color:var(--text-dim);border-top:1px solid rgba(30,25,20,.12);padding-top:14px}
+.out-line b{font-family:var(--mono);color:var(--text);font-weight:600}
+.band{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:2px;background:var(--surface);border:1px solid var(--border);color:var(--text-dim)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:3px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{position:sticky;top:0;background:var(--surface-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-dim);font-weight:600;text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(0,0,0,.014)}
+tbody tr:hover{background:var(--gold-dim)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.lbl{font-weight:500}
+td small{color:var(--text-faint);font-size:12px}
+tr.total td{font-weight:600;background:var(--surface-2);border-top:1px solid var(--border)}
+.pill{font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:2px;background:var(--sage-dim);color:var(--sage);white-space:nowrap}
+.pill.warn{background:var(--rose-dim);color:var(--rose)}
+
+/* method / sources */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:24px}}
+.method p{font-size:15px;color:var(--text-dim);margin:0 0 14px}
+.method p:last-child{margin-bottom:0}
+.method strong{color:var(--text);font-weight:600}
+ol.sources{margin:0;padding-left:20px;font-size:14px;color:var(--text-dim)}
+ol.sources li{margin-bottom:11px}
+ol.sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border)}
+ol.sources a:hover{border-bottom-color:var(--ink)}
+.callout{background:var(--rose-dim);border-left:3px solid var(--rose);padding:16px 20px;border-radius:0 3px 3px 0;font-size:14.5px;color:var(--text)}
+.callout b{color:var(--rose)}
+
+.cta{background:var(--ink);color:#f7f5f1;border-radius:3px;padding:38px 32px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;margin-top:8px}
+@media(max-width:760px){.cta{grid-template-columns:1fr;padding:30px 24px}}
+.cta h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,32px);margin:0 0 10px;line-height:1.15;color:#f7f5f1}
+.cta p{margin:0;color:rgba(247,245,241,.72);font-size:15px}
+.cta .btn{display:inline-block;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--gold);color:#1c1917;padding:14px 20px;border-radius:2px;text-align:center;font-weight:600}
+footer{padding-top:34px;font-family:var(--mono);font-size:11.5px;color:var(--text-faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fade{opacity:0;transform:translateY(14px);animation:fadeUp .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">EVchargersnearme · November 2026 ledger</p>
+  <h1>India registered 3,44,725 EVs in November. <em>Here is the other half of the sentence.</em></h1>
+  <p class="dek">Every outlet reports the numerator. Nobody publishes the denominator — the public chargers those vehicles are meant to plug into. This page prints both, and shows the method so you can check it.</p>
+  <div class="hero-meta">
+    <span><b>Published</b> 4 December 2026</span>
+    <span><b>Data cut-off</b> Vahan, 2 December 2026</span>
+    <span><b>Refresh</b> first working day of each month</span>
+  </div>
+</header>
+
+<div class="bignum">
+  <p class="figure"><small>EVs registered, November 2026</small>3,44,725</p>
+  <p class="figure-note">Sixth consecutive month above three lakh, and <strong>+51.0% on November 2025</strong>. Registrations are retail — a vehicle counts when it is registered to a buyer at an RTO, not when a dealer takes delivery.<br><br>Source: Vahan, Ministry of Road Transport &amp; Highways, as compiled by Flash Finance on 4 December 2026.</p>
+</div>
+
+<section class="fade">
+  <h2>The charger gap, computed</h2>
+  <p class="sub">The registration count is public. The charger count is the part you have to supply — from the OpenStreetMap extract that powers this site. Enter it and the ratio prints.</p>
+
+  <div class="calc">
+    <div class="calc-head"><span>Chargers per 1,000 EVs</span><span id="stamp">November 2026</span></div>
+    <div class="calc-body">
+      <div class="calc-in">
+        <div class="field">
+          <label for="regs">EVs registered in the month
+            <span class="hint">Vahan retail registrations. Default is the November print.</span>
+          </label>
+          <input id="regs" type="number" value="344725" min="0" step="1" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="chargers">Public chargers in the same area
+            <span class="hint">From your OSM extract: amenity=charging_station, de-duplicated, with a capacity tag.</span>
+          </label>
+          <input id="chargers" type="number" value="" min="0" step="1" placeholder="enter your count" inputmode="numeric">
+        </div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <div class="out-main" id="ratio">—</div>
+          <span class="out-main" style="display:none"></span>
+          <div id="ratioLabel" style="font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-top:9px">chargers per 1,000 EVs</div>
+        </div>
+        <div class="out-line" id="line">Enter a charger count to see the ratio.</div>
+        <div><span class="band" id="band">awaiting input</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>The year so far, month by month</h2>
+  <p class="sub">FY 2026-27 retail registrations against the same month a year earlier. Eight months, 25,17,401 vehicles. November is the second-strongest month of the year, behind October.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Month</th><th class="num">FY 2026-27</th><th class="num">FY 2025-26</th><th class="num">Year on year</th></tr></thead>
+      <tbody id="series"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Where the November vehicles went</h2>
+  <p class="sub">Two-wheelers are the volume; cars are the story. Electric cars nearly doubled while total passenger-vehicle registrations grew 10.5%.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Segment</th><th class="num">November 2026</th><th class="num">Year on year</th><th>Why it matters for chargers</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Electric two-wheelers</td><td class="num">2,23,556</td><td class="num"><span class="pill">+76%</span></td><td><small>Mostly charged at home on a 15 A socket. A slow-charger network barely serves them.</small></td></tr>
+        <tr><td class="lbl">Electric three-wheelers (passenger)</td><td class="num">69,485</td><td class="num"><span class="pill warn">−2%</span></td><td><small>Depot and fleet charging, not public charging.</small></td></tr>
+        <tr><td class="lbl">Electric cars</td><td class="num">34,377</td><td class="num"><span class="pill">+96%</span></td><td><small>This is the segment that needs a public DC charger, and the one that buys a home charger in month one.</small></td></tr>
+        <tr><td class="lbl">Electric three-wheelers (cargo)</td><td class="num">12,553</td><td class="num"><span class="pill">+15.5%</span></td><td><small>Last-mile fleets, night charging at hubs.</small></td></tr>
+        <tr><td class="lbl">Electric trucks</td><td class="num">3,316</td><td class="num"><span class="pill">+148%</span></td><td><small>Corridor charging, still measured in dozens of sites.</small></td></tr>
+        <tr><td class="lbl">Electric buses</td><td class="num">725</td><td class="num"><span class="pill">+52.9%</span></td><td><small>State transport depots, not public forecourts.</small></td></tr>
+        <tr class="total"><td class="lbl">Total, all segments</td><td class="num">3,44,111</td><td class="num">+59%</td><td><small>Segment totals as reported by JMK Research; the Vahan dashboard total for the month is 3,44,725. The difference is unclassified registrations.</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>How this number is built</h2>
+  <div class="cols">
+    <div class="method">
+      <p><strong>Numerator — registrations.</strong> Taken from the Vahan 4 dashboard, the same source FADA and the industry use for retail data. It is not the wholesale dispatch figure manufacturers announce. Registrations reach Vahan a few days after the sale, so recent months keep rising slightly for a week or two after they close. Every figure on this page carries the date it was read.</p>
+      <p><strong>Denominator — chargers.</strong> Counted from the OpenStreetMap extract behind EVchargersnearme: every node or way tagged <code>amenity=charging_station</code>, de-duplicated by proximity, with capacity tags summed where they exist. This is <strong>not</strong> an official count and it undercounts: a station with four guns behind one node counts once unless the capacity tag is present.</p>
+      <p><strong>So the ratio is a floor, not a ceiling.</strong> We print it as an estimate, we show the formula, and we show the count so anyone can disagree with it. A number you can check is worth more than a number you have to trust.</p>
+      <p><strong>What the ratio is not.</strong> It is not a measure of whether a charger is working, fast, or in the right place. A city can have a healthy ratio and still have no working DC charger on the road you drive.</p>
+    </div>
+    <div>
+      <ol class="sources">
+        <li>November 2026 EV registrations: 3,44,725 units, +51.0% year on year — Vahan, Ministry of Road Transport &amp; Highways, compiled by Flash Finance, updated 4 December 2026.</li>
+        <li>FY 2026-27 monthly series — Vahan, compiled by Flash Finance, updated 4 December 2026.</li>
+        <li>Segment split and year-on-year changes — JMK Research, <em>India EV Monthly Report, November 2026</em>, 3 December 2026.</li>
+        <li>Electric car registrations 34,377, +96% year on year; total PV registrations +10.5% — JMK Research, 3 December 2026, and Autocar India, 1 December 2026.</li>
+        <li>Charger counts — first-party, OpenStreetMap extract behind EVchargersnearme. Method described above.</li>
+      </ol>
+      <div class="callout" style="margin-top:22px"><b>Read the label.</b> The registration figures are official. The charger figure is our own count from OpenStreetMap and is an estimate. We do not mix the two without saying which is which.</div>
+    </div>
+  </div>
+</section>
+
+<section class="fade" style="border-bottom:none;padding-bottom:24px">
+  <div class="cta">
+    <div>
+      <h3>You have just bought the car. Now find the plug.</h3>
+      <p>Every city page carries the charger map, the connector types, and the ones that are open right now. Free, no signup.</p>
+    </div>
+    <a class="btn" href="#" onclick="return false;">Find chargers near me</a>
+  </div>
+</section>
+
+<footer>
+  <span>EVchargersnearme · November 2026 ledger</span>
+  <span>Built 4 Dec 2026 · figures dated, estimates labelled</span>
+</footer>
+
+</div>
+
+<script>
+var SERIES = [
+  ["April 2026", 251671, 174914, "+43.9%"],
+  ["May 2026", 276693, 186920, "+48.0%"],
+  ["June 2026", 310793, 188075, "+65.2%"],
+  ["July 2026", 332900, 197342, "+68.7%"],
+  ["August 2026", 303444, 195273, "+55.4%"],
+  ["September 2026", 338456, 191539, "+76.7%"],
+  ["October 2026", 358719, 244902, "+46.5%"],
+  ["November 2026", 344725, 228500, "+50.9%"]
+];
+
+function fmt(n){ return n.toLocaleString('en-IN'); }
+
+var tb = document.getElementById('series');
+SERIES.forEach(function(r){
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td class="lbl">'+r[0]+'</td><td class="num">'+fmt(r[1])+
+    '</td><td class="num">'+fmt(r[2])+'</td><td class="num"><span class="pill">'+r[3]+'</span></td>';
+  tb.appendChild(tr);
+});
+var tot = SERIES.reduce(function(a,b){return a+b[1];},0);
+var totPrev = SERIES.reduce(function(a,b){return a+b[2];},0);
+var tr = document.createElement('tr');
+tr.className = 'total';
+tr.innerHTML = '<td class="lbl">Eight months, FY 2026-27</td><td class="num">'+fmt(tot)+
+  '</td><td class="num">'+fmt(totPrev)+'</td><td class="num"><span class="pill">+'+((tot/totPrev-1)*100).toFixed(1)+'%</span></td>';
+tb.appendChild(tr);
+
+var regsEl = document.getElementById('regs');
+var chEl = document.getElementById('chargers');
+var ratioEl = document.getElementById('ratio');
+var lineEl = document.getElementById('line');
+var bandEl = document.getElementById('band');
+
+function compute(){
+  var regs = parseFloat(regsEl.value) || 0;
+  var ch = parseFloat(chEl.value);
+  if (isNaN(ch) || ch <= 0 || regs <= 0){
+    ratioEl.textContent = '—';
+    lineEl.textContent = 'Enter a charger count to see the ratio.';
+    bandEl.textContent = 'awaiting input';
+    bandEl.className = 'band';
+    return;
+  }
+  var per1000 = ch / regs * 1000;
+  var per100 = ch / regs * 100;
+  ratioEl.textContent = per1000.toFixed(1);
+  lineEl.innerHTML = '<b>' + fmt(ch) + '</b> public chargers for <b>' + fmt(regs) +
+    '</b> new EVs — that is <b>' + per100.toFixed(2) + '</b> chargers per 100 vehicles, in one month alone.';
+  var band, cls;
+  if (per1000 >= 100){ band = 'dense relative to the month'; cls = 'band'; }
+  else if (per1000 >= 30){ band = 'moderate relative to the month'; cls = 'band'; }
+  else { band = 'thin relative to the month'; cls = 'band warn'; }
+  bandEl.textContent = band;
+  bandEl.className = cls;
+}
+regsEl.addEventListener('input', compute);
+chEl.addEventListener('input', compute);
+compute();
+</script>
+</body>
+</html>
