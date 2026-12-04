@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Five gold rate sites, five numbers, one morning — the gold rate board that reconciles them</title>
+<meta name="description" content="On 4 December 2026 the same 24K gold rate ranged from ₹1,26,025 to ₹1,32,188 per 10 g across eight boards — a ₹6,163 gap. See every board side by side, rebuild the rate from spot + duty + GST, and price the same chain at each one.">
+<style>
+  :root{
+    --paper:#f7f2e8;
+    --paper-2:#efe7d8;
+    --card:#fffdf7;
+    --ink:#1c1814;
+    --ink-2:#4a423a;
+    --dim:#7d7264;
+    --rule:#ddd2be;
+    --brass:#9a6b2f;
+    --brass-soft:#f0e3cb;
+    --up:#a3341f;
+    --down:#3f6b4a;
+    --shadow:0 1px 2px rgba(28,24,20,.06),0 8px 24px -12px rgba(28,24,20,.18);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#16130f;--paper-2:#1e1a15;--card:#211c17;--ink:#f2ead9;--ink-2:#cfc4b2;
+      --dim:#9c9081;--rule:#332c24;--brass:#d3a05a;--brass-soft:#2e2418;--up:#e0705a;--down:#7fb08d;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:17px;line-height:1.62;
+    background-image:radial-gradient(circle at 12% -8%,rgba(154,107,47,.10),transparent 46%),
+                     radial-gradient(circle at 92% 4%,rgba(63,107,74,.07),transparent 40%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+  a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(154,107,47,.35)}
+  a:hover{border-bottom-color:var(--brass)}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+  .rule{height:1px;background:var(--rule);border:0;margin:0}
+
+  header.top{padding:52px 0 0}
+  .topline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;
+    border-bottom:1px solid var(--rule);padding-bottom:14px}
+  .topline .stamp{font:500 11px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em}
+  h1{font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.03;letter-spacing:-.022em;margin:26px 0 0;font-weight:400}
+  h1 em{font-style:italic;color:var(--brass)}
+  .standfirst{font-size:clamp(1.02rem,2.1vw,1.22rem);color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+    border:1px solid var(--rule);margin:38px 0 0}
+  .hero>div{background:var(--card);padding:18px 16px 20px}
+  .hero .k{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:10px}
+  .hero .v{font-family:var(--mono);font-size:clamp(1.05rem,2.6vw,1.5rem);letter-spacing:-.02em;display:block}
+  .hero .n{font:400 11px/1.4 var(--mono);color:var(--dim);display:block;margin-top:7px}
+  .hero .flag{border-top:2px solid var(--brass)}
+
+  section{margin-top:52px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-num{font:600 11px/1 var(--mono);color:var(--brass);letter-spacing:.1em;padding-top:5px}
+  h2{font-size:clamp(1.3rem,2.9vw,1.75rem);line-height:1.15;margin:0;font-weight:400;letter-spacing:-.012em}
+  .sec-sub{color:var(--dim);margin:8px 0 22px;max-width:70ch;font-size:.96rem}
+
+  .tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem}
+  thead th{background:var(--paper-2);font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-2);text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0;white-space:nowrap}
+  th.num,td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:rgba(154,107,47,.035)}
+  tbody tr:hover{background:var(--brass-soft)}
+  tr.hi td{box-shadow:inset 3px 0 0 var(--up)}
+  tr.lo td{box-shadow:inset 3px 0 0 var(--down)}
+  td .src{display:block;font:400 10.5px/1.4 var(--mono);color:var(--dim);margin-top:3px}
+  .tag{font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border-radius:2px;
+    display:inline-block;margin-left:6px;vertical-align:1px}
+  .tag.up{background:rgba(163,52,31,.12);color:var(--up)}
+  .tag.dn{background:rgba(63,107,74,.12);color:var(--down)}
+  .null{color:var(--dim)}
+
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .calc>div{background:var(--card);padding:22px}
+  .fields{display:grid;gap:13px}
+  .field{display:grid;grid-template-columns:1fr 108px;gap:10px;align-items:center}
+  .field label{font-size:.9rem;color:var(--ink-2)}
+  .field label small{display:block;font:400 10.5px/1.35 var(--mono);color:var(--dim);letter-spacing:.02em}
+  .field input,.field select{font:500 14px/1 var(--mono);padding:8px 9px;border:1px solid var(--rule);
+    background:var(--paper);color:var(--ink);border-radius:2px;width:100%}
+  .field input:focus,.field select:focus{outline:2px solid var(--brass);outline-offset:-1px}
+  .out{display:flex;flex-direction:column;justify-content:center}
+  .big{font-family:var(--mono);font-size:clamp(1.7rem,4.6vw,2.5rem);letter-spacing:-.03em;line-height:1;margin:0}
+  .big small{font-family:var(--serif);font-size:.5em;color:var(--dim);letter-spacing:0;display:block;margin-top:10px}
+  .steps{list-style:none;margin:20px 0 0;padding:0;font:400 12.5px/1.9 var(--mono);color:var(--ink-2)}
+  .steps li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--rule);padding:4px 0}
+  .steps li span:last-child{color:var(--ink);font-weight:500}
+  .steps li.total{border-bottom:0;border-top:1px solid var(--rule);margin-top:4px;padding-top:9px;font-size:14px;color:var(--ink)}
+  .note{font-size:.83rem;color:var(--dim);margin:16px 0 0;max-width:70ch}
+  .warn{border-left:2px solid var(--brass);padding:2px 0 2px 14px;margin:18px 0 0;font-size:.9rem;color:var(--ink-2)}
+
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+  .panel{background:var(--card);border:1px solid var(--rule);padding:20px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1rem;margin:0 0 4px;font-weight:600;font-family:var(--serif)}
+  .panel .h3sub{font:400 11px/1.4 var(--mono);color:var(--dim);margin:0 0 14px}
+  .cityrow{display:flex;justify-content:space-between;gap:10px;font:400 13px/2 var(--mono);border-bottom:1px dotted var(--rule)}
+  .cityrow:last-child{border-bottom:0}
+
+  .faq details{border-bottom:1px solid var(--rule);padding:14px 0}
+  .faq summary{cursor:pointer;font-size:1.02rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:14px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);color:var(--brass);flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{margin:12px 0 0;color:var(--ink-2);font-size:.94rem;max-width:74ch}
+
+  .srcs{columns:2;column-gap:34px;font-size:.86rem;color:var(--ink-2);list-style:none;padding:0;margin:0}
+  .srcs li{break-inside:avoid;margin-bottom:12px;line-height:1.45}
+  .srcs .d{font-family:var(--mono);font-size:10.5px;color:var(--dim);display:block}
+  footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:20px;font:400 11.5px/1.7 var(--mono);color:var(--dim)}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:repeat(2,1fr)}
+    .calc{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .srcs{columns:1}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .field{grid-template-columns:1fr}
+    .hero .v{font-size:1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hero>div,section{animation:rise .5s ease both}
+  section:nth-of-type(1){animation-delay:.05s}section:nth-of-type(2){animation-delay:.1s}
+  section:nth-of-type(3){animation-delay:.15s}section:nth-of-type(4){animation-delay:.2s}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="topline">
+    <div class="kicker">Gold rate board · India · staging build</div>
+    <div class="stamp">Snapshot 4 Dec 2026, 06:10 IST · rates are the publishers' own, not live</div>
+  </div>
+  <h1>Five gold rate sites.<br>Five numbers. <em>One morning.</em></h1>
+  <p class="standfirst">On the morning of 4 December 2026 the quoted price of 24K gold in India ranged from
+  <b>₹1,26,025</b> to <b>₹1,32,188</b> per 10 grams — a <b>₹6,163 gap</b> between the cheapest and dearest board,
+  for the same metal on the same day. Here is every board side by side, the arithmetic that explains the gap,
+  and what it costs you on one 10-gram chain.</p>
+</header>
+
+<div class="hero">
+  <div class="flag">
+    <span class="k">24K · Mumbai reference</span>
+    <span class="v" id="h24">₹13,120<span style="font-size:.6em;color:var(--dim)">/g</span></span>
+    <span class="n">All India Bullion, 4 Dec 06:03 IST</span>
+  </div>
+  <div class="flag">
+    <span class="k">Spread · 24K per 10 g</span>
+    <span class="v">₹6,163</span>
+    <span class="n">4.89% between the eight boards below</span>
+  </div>
+  <div>
+    <span class="k">MCX Dec futures · 3 Dec</span>
+    <span class="v">₹1,30,166</span>
+    <span class="n">+₹3,082 (+2.43%) at 21:14 IST</span>
+  </div>
+  <div>
+    <span class="k">999 silver</span>
+    <span class="v">₹1,62,328<span style="font-size:.6em;color:var(--dim)">/kg</span></span>
+    <span class="n">All India Bullion, 4 Dec 06:03 IST</span>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>The board, sorted by the number it quotes</h2></div>
+  <p class="sec-sub">Every figure is the publisher's own published rate, captured at the time shown. Two boards
+  quoting "Delhi" differ by ₹10 per 10 grams; two boards quoting "India" differ by ₹4,933. Sorted low to high on 24K.</p>
+  <div class="tablewrap">
+    <table id="board">
+      <thead><tr>
+        <th>Board</th><th class="num">24K /10 g</th><th class="num">22K /10 g</th><th class="num">18K /10 g</th>
+        <th>As of (IST)</th><th class="num">vs cheapest</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Green edge = cheapest 24K on the board; red edge = dearest. A blank cell means the publisher
+  did not quote that purity in the page captured. MCX is excluded from the spread because a futures price is not
+  a retail rate — it is shown in the hero for context only.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>Rebuild the rate: spot + duty + GST</h2></div>
+  <p class="sec-sub">Most of the spread is not a different gold price — it is a different timestamp, a different
+  city premium, or a rate that includes GST while another excludes it. The one number everyone shares is the
+  international spot price. Rebuild the Indian landed rate from it and you can see which board is quoting metal
+  and which is quoting metal plus charges.</p>
+  <div class="calc">
+    <div>
+      <div class="fields">
+        <div class="field"><label for="spot">Spot gold <small>USD per troy ounce</small></label><input id="spot" type="number" step="0.01" value="3727.26"></div>
+        <div class="field"><label for="fx">USD → INR <small>rupees per dollar</small></label><input id="fx" type="number" step="0.01" value="92.97"></div>
+        <div class="field"><label for="duty">Import duty <small>% on landed metal</small></label><input id="duty" type="number" step="0.1" value="15"></div>
+        <div class="field"><label for="gstl">GST <small>% statutory on gold</small></label><input id="gstl" type="number" step="0.1" value="3"></div>
+      </div>
+      <p class="note">Defaults are the inputs published by Simrahi with its 4 Dec 2026 rate: spot $3,727.26,
+      USD/INR ₹92.97, 15% import duty, 3% GST. Change any of them.</p>
+    </div>
+    <div class="out">
+      <p class="big" id="landed">₹13,196<small>24K landed rate per gram, before city premium and making charges</small></p>
+      <ul class="steps" id="landedSteps"></ul>
+    </div>
+  </div>
+  <p class="warn">The arithmetic, in full: spot ÷ 31.1035 grams per troy ounce = USD per gram; × USD/INR = rupees
+  per gram; × 1.15 for import duty; × 1.03 for GST. It lands on ₹13,196 against the ₹13,197 Simrahi published —
+  a ₹1 rounding difference, which is the check that the method is right.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>Price the same chain at every board</h2></div>
+  <p class="sec-sub">This is the part that matters if you are buying. The board's rate is only the metal. Your bill
+  is metal, plus making charges, plus wastage, plus 3% GST on all of it, plus a hallmarking fee. The same 10-gram
+  22K chain is priced below at every board on this page, using the inputs you set.</p>
+  <div class="calc">
+    <div>
+      <div class="fields">
+        <div class="field"><label for="purity">Purity</label>
+          <select id="purity">
+            <option value="24">24K · 999 · ×1.000</option>
+            <option value="22" selected>22K · 916 · ×0.916</option>
+            <option value="18">18K · 750 · ×0.750</option>
+          </select></div>
+        <div class="field"><label for="grams">Weight <small>grams</small></label><input id="grams" type="number" step="0.1" min="0.1" value="10"></div>
+        <div class="field"><label for="making">Making charge <small>% of metal value</small></label><input id="making" type="number" step="0.5" min="0" value="12"></div>
+        <div class="field"><label for="wastage">Wastage <small>% of metal value</small></label><input id="wastage" type="number" step="0.5" min="0" value="0"></div>
+        <div class="field"><label for="hallmark">Hallmarking <small>₹ per piece, editable</small></label><input id="hallmark" type="number" step="1" min="0" value="45"></div>
+      </div>
+      <p class="note">Making charges are set by the jeweller, not by law — 8% to 20% is the usual retail band, and
+      it is quoted on the metal value only. Wastage is the old "tunch" add-on; many chains now quote 0%. The ₹45
+      hallmarking figure is a placeholder for a per-article fee — treat it as an assumption and put in the number
+      your jeweller quotes.</p>
+    </div>
+    <div class="out">
+      <p class="big" id="billTotal">₹1,33,215<small id="billAt">at IBJA's 22K rate of ₹11,543.90 per gram — the cheapest board</small></p>
+      <ul class="steps" id="billSteps"></ul>
+    </div>
+  </div>
+  <div class="tablewrap" style="margin-top:22px">
+    <table id="compare">
+      <thead><tr><th>Board</th><th class="num">Rate /g</th><th class="num">Metal</th><th class="num">Making</th><th class="num">GST 3%</th><th class="num">Total</th><th class="num">vs cheapest</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note" id="compareNote"></p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>The city premium is smaller than the timestamp premium</h2></div>
+  <div class="split">
+    <div class="panel">
+      <h3>One source's city table, 24K per gram</h3>
+      <p class="h3sub">IBJA reference quoted by ET Now Swadesh, 4 Dec 2026</p>
+      <div class="cityrow"><span>Chennai</span><span>₹12,993</span></div>
+      <div class="cityrow"><span>Mumbai</span><span>₹12,993</span></div>
+      <div class="cityrow"><span>Delhi</span><span>₹13,008</span></div>
+      <p class="note">Chennai to Delhi is ₹15 a gram, ₹150 on 10 grams. Real, but 41 times smaller than the
+      ₹6,163 spread between boards. The city you buy in matters less than the page you read.</p>
+    </div>
+    <div class="panel">
+      <h3>What actually moves the number</h3>
+      <p class="h3sub">In order of size, from the eight boards above</p>
+      <div class="cityrow"><span>Timestamp of the quote</span><span>largest</span></div>
+      <div class="cityrow"><span>GST included or excluded</span><span>3%</span></div>
+      <div class="cityrow"><span>City / dealer premium</span><span>0.1–0.5%</span></div>
+      <div class="cityrow"><span>Rounding to the rupee</span><span>smallest</span></div>
+      <p class="note">Gold moved 2.43% on MCX on the evening of 3 December. A board that refreshed at 04:29 and
+      one that refreshed at 06:03 can legitimately differ by that much before anyone has added a paisa of margin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Questions people actually type</h2></div>
+  <details open>
+    <summary>Why is the gold rate different on every website?</summary>
+    <p>Three reasons, in order of size: the time the rate was captured, whether the quoted number includes 3% GST,
+    and the city or dealer premium. On 4 December 2026 the eight boards on this page ranged ₹1,26,025 to ₹1,32,188
+    per 10 grams for 24K — 4.89% apart — while gold itself had moved 2.43% on MCX the previous evening.</p>
+  </details>
+  <details>
+    <summary>Is the rate on this page live?</summary>
+    <p>No. Every figure is a snapshot captured on 4 December 2026 between 04:29 and 06:10 IST, from the publisher's
+    own page, and dated. The calculators recompute from whatever you type; they do not fetch a price. A live version
+    needs a rate feed and a refresh job, which is the promotion step.</p>
+  </details>
+  <details>
+    <summary>How is the 22K rate worked out from the 24K rate?</summary>
+    <p>By purity. 22K is 22/24 of pure gold, so the rate is 0.916 × the 24K rate; 18K is 0.750 ×. Check it on the
+    board: ₹13,120 × 0.916 = ₹12,017.9, and All India Bullion publishes ₹12,017. Any board whose 22K number does not
+    land on 0.916 × its own 24K number is quoting a different city or a different timestamp.</p>
+  </details>
+  <details>
+    <summary>Does the bill really add 3% GST on top?</summary>
+    <p>GST on gold in India is 3%, and it applies to the metal value, the making charges and the wastage — not just
+    the metal. That is why a 12% making charge adds more than 12% to the metal: on a 10-gram 22K chain at ₹11,543.90
+    a gram, ₹1,15,439 of metal becomes ₹1,33,215 after 12% making, 3% GST and a ₹45 hallmarking fee.</p>
+  </details>
+  <details>
+    <summary>Which number should I trust before I buy?</summary>
+    <p>Your jeweller's, in writing, on the day — because that is the number you will pay. Use the boards to know the
+    range, use the calculator to know what making and GST will add, and ask for the breakup as metal, making,
+    wastage, GST and hallmarking separately. A quote that will not break out those five lines is the one to walk
+    away from.</p>
+  </details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>Sources, with the time each one was read</h2></div>
+  <ul class="srcs">
+    <li>All India Bullion, Zaveri Bazar Mumbai reference rate<span class="d">allindiabullion.com/gold-rate-today · 4 Dec 2026, 06:03 IST</span></li>
+    <li>Simrahi, India average with the full duty and GST breakdown<span class="d">simrahi.com/gold-rate-today · 4 Dec 2026, 05:05 IST</span></li>
+    <li>News Adda, 24K / 22K / silver<span class="d">newsadda.techotd.in/en/gold-silver-rate · 4 Dec 2026, 04:29 IST</span></li>
+    <li>5paisa, Gurugram city page<span class="d">5paisa.com/commodity-trading/gold/gurugram · 4 Dec 2026</span></li>
+    <li>Pricekeeda, Jaipur city page<span class="d">pricekeeda.com/gold-rates-in-jaipur · 4 Dec 2026</span></li>
+    <li>India Today, Delhi city page<span class="d">indiatoday.in/commodity/gold-rate-in-delhi-today · last updated 3 Dec 2026</span></li>
+    <li>ET Markets, Delhi<span class="d">economictimes.indiatimes.com/markets/gold-rate-in-mumbai-today · 4 Dec 2026</span></li>
+    <li>ET Now Swadesh (Hindi), IBJA reference and MCX futures<span class="d">hindi.etnownews.com · updated 4 Dec 2026, 06:10 IST</span></li>
+  </ul>
+  <p class="warn">Not investment advice, and not a buy or sell call. Gold rates are volatile and every board here
+  publishes an indicative rate that its own disclaimer says may differ from what a jeweller charges. Confirm the
+  price with the seller before paying. The 15% duty, 3% GST and 31.1035 g/oz constants are statutory or physical;
+  the making charge, wastage and hallmarking fee are inputs, not facts.</p>
+</section>
+
+<footer>
+  Staging build · noindex · snapshot 4 Dec 2026 · built for the SKM Studio pre-deploy hub.<br>
+  Rates belong to the publishers named above. The arithmetic is this page's own and is shown in full.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- the captured board: publisher, 24K/10g, 22K/10g, 18K/10g, as-of, url ----
+  var BOARD = [
+    {n:"IBJA reference (via ET Now Swadesh)", k24:126025, k22:115439, k18:94519, t:"4 Dec, ref", u:"https://hindi.etnownews.com/personal-finance/aaj-sone-ka-bhav-4-december-2026-today-gold-price-live-updates-mcx-check-ibja-rates-noida-delhi-bihar-jaipur-carat-wise-new-rates-article-156607120"},
+    {n:"ET Markets (Delhi)",                   k24:126840, k22:null,   k18:null,  t:"4 Dec", u:"https://economictimes.indiatimes.com/markets/gold-rate-in-mumbai-today"},
+    {n:"India Today (Delhi)",                  k24:126850, k22:116290, k18:null,  t:"3 Dec", u:"https://www.indiatoday.in/commodity/gold-rate-in-delhi-today"},
+    {n:"5paisa (Gurugram)",                    k24:130080, k22:119250, k18:null,  t:"4 Dec", u:"https://www.5paisa.com/commodity-trading/gold/gurugram"},
+    {n:"Pricekeeda (Jaipur)",                  k24:130080, k22:119250, k18:97600, t:"4 Dec", u:"https://www.pricekeeda.com/gold-rates-in-jaipur/"},
+    {n:"All India Bullion (Mumbai 999 ref)",   k24:131195, k22:120175, k18:98396, t:"06:03", u:"https://allindiabullion.com/gold-rate-today"},
+    {n:"Simrahi (India average)",              k24:131965, k22:120968, k18:98974, t:"05:05", u:"https://www.simrahi.com/gold-rate-today"},
+    {n:"News Adda",                            k24:132188, k22:121172, k18:null,  t:"04:29", u:"https://newsadda.techotd.in/en/gold-silver-rate"}
+  ];
+
+  var inr = function(v){
+    return "₹" + Math.round(v).toLocaleString("en-IN");
+  };
+  var inr2 = function(v){
+    return "₹" + v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  };
+  var $ = function(id){ return document.getElementById(id); };
+
+  // ---- 01 the board ----
+  var sorted = BOARD.slice().sort(function(a,b){ return a.k24 - b.k24; });
+  var lo = sorted[0].k24, hi = sorted[sorted.length-1].k24;
+  var tb = document.querySelector("#board tbody");
+  sorted.forEach(function(r){
+    var tr = document.createElement("tr");
+    if (r.k24 === hi) tr.className = "hi";
+    if (r.k24 === lo) tr.className = "lo";
+    var cell = function(v){
+      return v === null ? '<td class="num null">—</td>' : '<td class="num">' + inr(v) + "</td>";
+    };
+    tr.innerHTML = "<td>" + r.n +
+      (r.k24===hi ? '<span class="tag up">dearest</span>' : "") +
+      (r.k24===lo ? '<span class="tag dn">cheapest</span>' : "") +
+      '<span class="src"><a href="' + r.u + '" rel="nofollow noopener">source</a></span></td>' +
+      cell(r.k24) + cell(r.k22) + cell(r.k18) +
+      "<td class='mono' style='font-size:12px'>" + r.t + "</td>" +
+      '<td class="num">' + (r.k24===lo ? "—" : "+" + inr(r.k24-lo)) + "</td>";
+    tb.appendChild(tr);
+  });
+
+  // ---- 02 landed rate ----
+  var OZ = 31.1035;
+  function landed(){
+    var spot = parseFloat($("spot").value) || 0;
+    var fx   = parseFloat($("fx").value) || 0;
+    var d    = (parseFloat($("duty").value) || 0) / 100;
+    var g    = (parseFloat($("gstl").value) || 0) / 100;
+    var usdG = spot / OZ;
+    var inrG = usdG * fx;
+    var wd   = inrG * (1 + d);
+    var wg   = wd * (1 + g);
+    $("landed").innerHTML = inr(wg) + "<small>24K landed rate per gram, before city premium and making charges</small>";
+    $("landedSteps").innerHTML =
+      row("Spot per gram: " + spot + " ÷ " + OZ, "$" + usdG.toFixed(2)) +
+      row("× USD/INR " + fx, inr2(inrG)) +
+      row("× 1 + duty " + (d*100).toFixed(1) + "%", inr2(wd)) +
+      row("× 1 + GST " + (g*100).toFixed(1) + "%", inr2(wg)) +
+      totalRow("Landed 24K per gram", inr2(wg)) +
+      row("Per 10 grams", inr(wg*10));
+    return wg;
+  }
+  function row(a,b){ return "<li><span>" + a + "</span><span>" + b + "</span></li>"; }
+  function totalRow(a,b){ return "<li class='total'><span>" + a + "</span><span>" + b + "</span></li>"; }
+
+  // ---- 03 the bill ----
+  function bill(rate24, k, grams, making, wastage, hall, gst){
+    var metal   = rate24 * k * grams;
+    var mk      = metal * making;
+    var wa      = metal * wastage;
+    var sub     = metal + mk + wa;
+    var tax     = sub * gst;
+    return {metal:metal, making:mk, wastage:wa, sub:sub, gst:tax, total:sub + tax + hall};
+  }
+  var PURITY = {24:1, 22:0.916, 18:0.750};
+
+  function rebuild(){
+    var k      = PURITY[$("purity").value];
+    var grams  = parseFloat($("grams").value) || 0;
+    var making = (parseFloat($("making").value) || 0) / 100;
+    var wast   = (parseFloat($("wastage").value) || 0) / 100;
+    var hall   = parseFloat($("hallmark").value) || 0;
+    var GST    = 0.03;
+
+    // pick each board's own rate for the chosen purity, else derive it from its 24K rate
+    var rows = [];
+    BOARD.forEach(function(r){
+      var r24g = r.k24 / 10;
+      var raw  = k === 1 ? r.k24 : (k === 0.916 ? r.k22 : r.k18);
+      var derived = raw === null;
+      var rate24 = derived ? r24g : (raw / 10) / k;   // back out the 24K per-gram equivalent
+      rows.push({
+        n: r.n,
+        rateG: derived ? r24g * k : raw / 10,
+        derived: derived,
+        b: bill(rate24, k, grams, making, wast, hall, GST)
+      });
+    });
+    rows.sort(function(a,b){ return a.b.total - b.b.total; });
+    var cheapest = rows[0], dearest = rows[rows.length-1];
+
+    $("billTotal").innerHTML = inr(cheapest.b.total) +
+      "<small id='billAt'>at " + cheapest.n + "'s rate of " + inr2(cheapest.rateG) +
+      " per gram" + (cheapest.derived ? " (derived from its 24K rate)" : "") + " — the cheapest board</small>";
+    $("billSteps").innerHTML =
+      row("Metal: " + inr2(cheapest.rateG) + " × " + grams + " g", inr2(cheapest.b.metal)) +
+      row("Making " + (making*100).toFixed(1) + "% of metal", inr2(cheapest.b.making)) +
+      (wast ? row("Wastage " + (wast*100).toFixed(1) + "% of metal", inr2(cheapest.b.wastage)) : "") +
+      row("Subtotal", inr2(cheapest.b.sub)) +
+      row("GST 3%", inr2(cheapest.b.gst)) +
+      row("Hallmarking", inr(hall)) +
+      totalRow("Bill", inr2(cheapest.b.total));
+
+    var ct = document.querySelector("#compare tbody");
+    ct.innerHTML = "";
+    rows.forEach(function(x){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + x.n + (x.derived ? '<span class="tag dn">derived</span>' : "") + "</td>" +
+        '<td class="num">' + inr2(x.rateG) + "</td>" +
+        '<td class="num">' + inr(x.b.metal) + "</td>" +
+        '<td class="num">' + inr(x.b.making) + "</td>" +
+        '<td class="num">' + inr(x.b.gst) + "</td>" +
+        '<td class="num"><b>' + inr(x.b.total) + "</b></td>" +
+        '<td class="num">' + (x === rows[0] ? "—" : "+" + inr(x.b.total - rows[0].b.total)) + "</td>";
+      ct.appendChild(tr);
+    });
+
+    var gap = dearest.b.total - cheapest.b.total;
+    $("compareNote").innerHTML = "Same " + grams + " grams of " + $("purity").value + "K, same making charge, same GST. " +
+      "Cheapest board " + inr2(cheapest.b.total) + ", dearest " + inr2(dearest.b.total) + " — " +
+      "<b>" + inr2(gap) + "</b> apart, or " + ((gap / cheapest.b.total) * 100).toFixed(2) + "% of the cheaper bill. " +
+      "Rows marked <em>derived</em> are boards that did not quote this purity; their rate is computed from their own 24K rate at the purity factor, which is the same arithmetic they would have used.";
+  }
+
+  ["spot","fx","duty","gstl"].forEach(function(id){ $(id).addEventListener("input", landed); });
+  ["purity","grams","making","wastage","hallmark"].forEach(function(id){ $(id).addEventListener("input", rebuild); });
+  ["purity"].forEach(function(id){ $(id).addEventListener("change", rebuild); });
+
+  landed();
+  rebuild();
+})();
+</script>
+</body>
+</html>

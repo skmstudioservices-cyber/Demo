@@ -1,0 +1,28 @@
+{
+  "slug": "gold-rate-near-me",
+  "title": "Five gold rate sites, five numbers, one morning",
+  "concept": "Gold rate near me — jeweller board comparison (NEW NICHE)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "NEW NICHE",
+  "target_url_path": "/gold-rate-near-me/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-04",
+  "publish_by": "2026-12-06",
+  "hard_stop": "2027-12-04",
+  "source_trend": "https://hindi.etnownews.com/personal-finance/aaj-sone-ka-bhav-4-december-2026-today-gold-price-live-updates-mcx-check-ibja-rates-noida-delhi-bihar-jaipur-carat-wise-new-rates-article-156607120",
+  "source_date": "2026-12-04",
+  "formula": "landed_24k_per_gram = (spot_usd_per_oz / 31.1035) * usd_inr * (1 + duty) * (1 + gst); bill = r24 * k * grams * (1 + making + wastage) * (1 + 0.03) + hallmark, where k = 1.000 / 0.916 / 0.750 for 24K / 22K / 18K",
+  "sample_run": "Spot $3,727.26/oz, USD/INR 92.97, duty 15%, GST 3%: 3727.26 / 31.1035 = $119.8341/g; x 92.97 = Rs 11,140.98; x 1.15 = Rs 12,812.12; x 1.03 = Rs 13,196.49 per gram (Simrahi published Rs 13,197, a Rs 0.51 rounding difference). Bill, 22K 10 g, making 12%, wastage 0%, hallmark Rs 45: at IBJA Rs 11,543.90/g metal = 115,439.00, making = 13,852.68, subtotal = 129,291.68, GST 3% = 3,878.75, + 45 = Rs 1,33,215.43; at News Adda Rs 12,117.20/g the same chain = Rs 1,39,829.02; gap Rs 6,613.59 (4.96%).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on the host site's own stack (mapsnearme's Astro + city template is the fastest host, since it already carries jeweller listings). Wire a daily rate feed: IBJA reference plus the six city associations, one row per city per day into D1. Keep the eight-board reconciliation as a weekly block, not a daily one, and date every capture. Take title, meta and the three JSON-LD blocks from spec.md section 6, add the URL to sitemap.xml and llms.txt, and replace the placeholder Rs 45 hallmarking fee with the confirmed per-article charge.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

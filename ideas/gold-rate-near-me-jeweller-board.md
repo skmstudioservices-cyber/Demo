@@ -1,3 +1,5 @@
+> **BUILT 4 December 2026.** This idea is no longer parked. It shipped to the hub as `builds/trackers/gold-rate-near-me/` — the board that reconciles eight published gold rates and prices a chain at each one. Record kept for the reasoning; the build is the artefact.
+
 # Gold rate near me — jeweller board comparison
 
 **Verdict given:** PARK · **Original score:** 39/45 · **Revival:** 8/10
