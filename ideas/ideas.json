@@ -1,5 +1,75 @@
 [
  {
+  "slug": "ai-visibility-check-ten-check-upgrade",
+  "title": "The ten-check upgrade — finish the checker skmtools already ships",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 8,
+  "tier": "T1",
+  "type": "Internal fix",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "skmtools — the existing /ai-visibility-check/ build, not a new URL.",
+  "how_it_works": "The live six-check build is missing four checks the AEO card names: NAP match against the mapsnearme listing, sitemap freshness, one-click internal link to the money page, and a dated quotable statistic on the homepage. Adding them turns six checks into ten and upgrades the asset without splitting the query set.",
+  "build": "Edit the existing index.html: four new toggles, re-weight the ten checks to 100, and version the instrument label to 'v2, 10 checks' so old scores are not silently re-scaled. 3 hours.",
+  "build_hours": 3,
+  "money": "Same /audit/ enquiry form, same URL. Raises qualification, not volume: an owner failing NAP and internal links has a fixable, sellable problem.",
+  "pros": [
+   "One URL, one score, one form — the opposite of the washroomsnearme/toiletsnearme split already in the log",
+   "NAP and internal links are the two checks most likely to convert into a paid fix",
+   "No new page, no new domain, no new sitemap entry"
+  ],
+  "cons": [
+   "Invisible work: nothing to announce, no new ranking",
+   "Re-weighting changes every historical score, so the version label is mandatory",
+   "The staging build has not been promoted yet; editing it twice may be wasted effort"
+  ],
+  "fix": "Do it after promotion, in skmtools' own stack, as a visible version bump — not as a second checker page.",
+  "reuse_as": "The ten-check rubric doubles as a one-page PDF a customer hands to whoever runs their site — a better sales artefact than a score alone.",
+  "revisit_after": "2027-01-05",
+  "keywords": "check if chatgpt mentions my business; ai visibility audit india; get cited by chatgpt; ai search optimisation india; geo for small business india; am i in google ai overview. Demand evidence: Search Console for skmtools.pages.dev returned 1 impression in 30 days (4 Nov - 2 Dec 2026) — create-demand, not harvest. No third-party volume claimed.",
+  "data": "None beyond the public page. Each of the ten checks has a fetch or lookup that answers it.",
+  "risk": "Low. Never promise a citation, a ranking or an AI mention. Label the score as our own instrument, and label the version, because the weights changed.",
+  "source": "https://hunted.space/top-products/weekly/2026/W49",
+  "source_date": "2026-12-03",
+  "notion": "https://app.notion.com/p/428d732a925f8199b084fb958a33ba34"
+ },
+ {
+  "slug": "near-me-cpc-by-city-table",
+  "title": "Near-me CPC by city — the table the study does not publish",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 7,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "skmtools — a city selector inside /near-me-ledger/, not a second page.",
+  "how_it_works": "The ledger ships a national near-me median ($0.63) and city-name CPCs per city ($0.77 Delhi, $1.12 Gurugram, $0.85 Noida). The study does not publish near-me CPC per city per service — the 72-cell matrix behind the 'near me is cheaper' claim. That matrix is the missing table, and the calculator's verdict is only as good as it.",
+  "build": "Pull average CPC from the Google Ads API for 24 services x 3 cities x both phrasings (144 cells) through DataForSEO; publish a sortable table with a per-cell run date and let the calculator's city selector read from it. 6 hours plus API spend.",
+  "build_hours": 6,
+  "money": "Same /audit/ path, higher trust: a reader who can see their own city and category in the table is likelier to enter their numbers and then ask for the audit.",
+  "pros": [
+   "It is the natural v2 and the build already asks for it",
+   "A per-city matrix is what local-SEO writers cite; the national median is what they skim",
+   "Re-runnable quarterly, which keeps the page alive after the trend decays"
+  ],
+  "cons": [
+   "Needs an Ads API key and a spend the portfolio does not budget",
+   "CPC is a historical average, not an auction price — the table invites that objection",
+   "A single-day snapshot; a quarterly refresh is the honest cadence and a standing cost"
+  ],
+  "fix": "Ship the national version now (done) and treat the per-city matrix as a quarterly tracker: same URL, a new dated column each quarter, so the page compounds instead of expiring.",
+  "reuse_as": "A standing 'near-me CPC index' — the free reference table any Indian local-SEO article links to, refreshed four times a year.",
+  "revisit_after": "2027-01-15",
+  "keywords": "near me cpc india; cost per click local services india; google ads cpc by city india; near me keyword cost; local pack vs ads india. No volume claimed: skmtools has 1 impression in 30 days (4 Nov - 2 Dec 2026).",
+  "data": "Google Ads API average CPC and monthly volume per phrase per city for the 24 services in the Nico Digital study — 144 lookups. Delhi, Gurugram, Noida first, then Bengaluru, Mumbai, Hyderabad, Pune.",
+  "risk": "Low. Every cell carries its run date. Say CPC is a historical average in USD, not a quote, and that the sample is one day per city.",
+  "source": "https://www.nicodigital.com/digital-marketing/delhi-ncr-digital-marketing-lead-generation/",
+  "source_date": "2026-12-02",
+  "notion": "https://app.notion.com/p/428d732a925f8199b084fb958a33ba34"
+ },
+ {
   "slug": "year-in-search-2026-near-me-read",
   "title": "Google Year in Search 2026 — the near-me read the portfolio can actually use",
   "verdict": "PARK",
