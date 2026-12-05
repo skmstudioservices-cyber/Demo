@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eat-safe board — Maharashtra FDA, 4 December 2026</title>
+<meta name="description" content="The Maharashtra FDA suspended 65 food business licences in one drive on 4 December 2026. District counts, the category split, and a six-check self-audit for any restaurant you are about to book.">
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6673; --line:#e2e6eb; --bg:#fbfcfd; --card:#ffffff;
+    --red:#b3261e; --amber:#a86400; --green:#1d6b3f; --accent:#0b4f6c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:clamp(24px,4.4vw,38px);line-height:1.14;margin:.34em 0 .3em;letter-spacing:-.02em}
+  .standfirst{font-size:17px;color:#2c3542;max-width:64ch;margin:0}
+  .stamp{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.03em;
+    background:#fdecea;color:var(--red);border:1px solid #f3c6c1;border-radius:999px;padding:5px 12px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 34px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .stat span{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+  h2{font-size:20px;margin:38px 0 6px;letter-spacing:-.01em}
+  h2 .num{color:var(--muted);font-weight:600;margin-right:8px}
+  .lede{color:var(--muted);margin:0 0 14px;max-width:68ch;font-size:15px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;font-size:14.5px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{background:#f4f6f8;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  tfoot td{background:#f4f6f8;font-weight:700}
+  .bar{display:inline-block;height:9px;background:var(--accent);border-radius:2px;vertical-align:middle}
+  .check{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 4px;margin-top:8px}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .row:last-of-type{border-bottom:none}
+  .row input{margin-top:4px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}
+  .row label{cursor:pointer;flex:1}
+  .row .w{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+  .row small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .out{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:16px}
+  @media(max-width:700px){.out{grid-template-columns:1fr}}
+  .scorebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .scorebox .big{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .scorebox .of{font-size:14px;color:var(--muted)}
+  .verdict{margin-top:10px;font-weight:800;font-size:15px;padding:7px 12px;border-radius:8px;display:inline-block}
+  .v-low{background:#e8f3ec;color:var(--green)}
+  .v-elev{background:#fdf3e0;color:var(--amber)}
+  .v-high{background:#fdecea;color:var(--red)}
+  .v-susp{background:var(--red);color:#fff}
+  .maths{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13.5px}
+  .maths code{background:#f4f6f8;padding:2px 6px;border-radius:4px;font-size:13px}
+  .maths .line{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+    margin:8px 0;word-break:break-word;line-height:1.5}
+  .btn{appearance:none;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;
+    font-weight:700;font-size:14px;padding:9px 16px;border-radius:8px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn:active{transform:translateY(1px)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:18px 0}
+  .danger{border-left-color:var(--red);color:#4a1c18;background:#fdf6f5;padding:12px 16px;border-radius:0 8px 8px 0}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer li{margin-bottom:6px}
+  a{color:var(--accent)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+    background:#eef2f6;color:var(--muted);vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Eat-safe board · Maharashtra · prototype</div>
+  <h1>65 food licences suspended in one drive. Here is where, and here is what to check before you book.</h1>
+  <p class="standfirst">The Maharashtra Food and Drug Administration suspended the licences of 65 food establishments across the state in a single inspection drive. This board puts the district counts in one table, and turns the lapses the FDA actually cited into six questions you can ask about any kitchen.</p>
+  <div class="stamp">FDA statement, 4 December 2026 · all figures sourced below</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>65</b><span>food business licences suspended</span></div>
+  <div class="stat"><b>5</b><span>of them in Mumbai city</span></div>
+  <div class="stat"><b>8,437 kg</b><span>suspected substandard or adulterated stock seized</span></div>
+  <div class="stat"><b>₹1.09 cr</b><span>prohibited food stock seized, separate drive</span></div>
+</div>
+
+<h2><span class="num">01</span>Where the suspensions fell, district by district</h2>
+<p class="lede">Counts as published in the FDA's 4 December 2026 statement. The share column is computed from those counts; the total row is the sum, not a re-stated figure.</p>
+<table id="districtTable">
+  <thead>
+    <tr><th>Division</th><th class="n">Licences suspended</th><th class="n">Share of 65</th><th>&nbsp;</th></tr>
+  </thead>
+  <tbody id="districtBody"></tbody>
+  <tfoot>
+    <tr><td>Total</td><td class="n" id="totCount"></td><td class="n">100%</td><td></td></tr>
+  </tfoot>
+</table>
+<p class="note">Mumbai division carried 21 of the 65. By category the same drive covered 28 hotels, restaurants and retailers, 13 canteens at MSRTC bus stands and depots, and 24 e-commerce and quick-commerce warehouses (UNI, 4 December 2026).</p>
+
+<h2><span class="num">02</span>Six questions, taken from what the FDA actually cited</h2>
+<p class="lede">Every lapse below appears in the FDA's findings of 4 December 2026. Tick the ones you can confirm are a problem at the place you are considering. The score is not a health inspection — it is a checklist, and it shows its arithmetic.</p>
+
+<div class="check" id="checklist"></div>
+
+<div class="out">
+  <div class="scorebox">
+    <div><span class="big" id="scoreVal">0</span><span class="of"> / 8</span></div>
+    <div class="verdict v-low" id="verdict">Nothing ticked</div>
+    <div class="of" style="margin-top:10px" id="ticked">0 of 6 confirmed</div>
+  </div>
+  <div class="maths">
+    <strong style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">The arithmetic</strong>
+    <div class="line" id="formula"></div>
+    <div class="line" id="substitution"></div>
+    <div class="line" id="result"></div>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:12.5px">Pest control and drains carry weight 2 because they are the two conditions the FDA cited at the outlet it described as grossly unhygienic. The other four carry weight 1. Maximum 8.</p>
+  </div>
+</div>
+
+<div class="actions">
+  <button class="btn" id="sample">Load the 4 December sample</button>
+  <button class="btn ghost" id="reset">Reset</button>
+</div>
+
+<p class="note danger"><strong>What this is not.</strong> A tick here is your own observation, not a finding against anyone. The FDA's action against a named establishment is a regulatory decision taken on a stated date; this board reports the counts, not verdicts on individual kitchens. If a licence is suspended, the record is the suspension and its date — not a claim about the food.</p>
+
+<h2><span class="num">03</span>How to check a licence in thirty seconds</h2>
+<p class="lede">Every food business in India must display its FSSAI registration or licence number. It is 14 digits, and it appears on the licence certificate that the premises is required to display, and increasingly on the menu or the door.</p>
+<table>
+  <thead><tr><th>Step</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Ask for the licence number, or photograph the certificate on the wall. A refusal is itself the answer.</td></tr>
+    <tr><td>2</td><td>Search that number on the FSSAI FoSCoS public licence search. It returns the licensee name, the address and whether the licence is active.</td></tr>
+    <tr><td>3</td><td>Check the address matches the premises you are standing in. A licence for a different address is not a licence for this kitchen.</td></tr>
+    <tr><td>4</td><td>Check the licence category against what is being sold. A registration is not a licence for a full-service kitchen.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">04</span>Why this board exists</h2>
+<p class="lede">This is the third FDA drive in five days: nine establishments on 1 December, then 65 on 4 December, with 11 FIRs and 12 arrests alongside. A one-off news post would be stale by Monday. The counts are the asset, and they refresh every time the department publishes.</p>
+
+<footer>
+  <strong>Sources</strong>
+  <ul>
+    <li>Maharashtra FDA statewide inspection statement, 4 December 2026 — district and category counts, seizure values, FIR and arrest totals (reported by UNI, 4 December 2026, and Mid-Day, 1 December 2026).</li>
+    <li>NDTV, 4 December 2026 — the five Mumbai suspensions and the conditions cited at each.</li>
+    <li>India Today, 5 December 2026 — inspection team, the named conditions, and the wider drive.</li>
+    <li>Livemint, 5 December 2026 — the cited lapses, outlet by outlet.</li>
+    <li>The Hindu, 2 December 2026 — the earlier 1 December drive: nine establishments, ₹12.15 lakh seized, eight arrests.</li>
+  </ul>
+  <p>Prototype built 5 December 2026. Sample data is the published FDA count; the scorer is a checklist, not a measurement. No establishment is named on this page.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var DISTRICTS = [
+    ["Mumbai", 21],
+    ["Pune", 16],
+    ["Chhatrapati Sambhajinagar", 14],
+    ["Nagpur", 7],
+    ["Amravati", 4],
+    ["Konkan", 2],
+    ["Nashik", 1]
+  ];
+  var TOTAL = DISTRICTS.reduce(function(a,d){ return a + d[1]; }, 0);
+  var MAXBAR = Math.max.apply(null, DISTRICTS.map(function(d){ return d[1]; }));
+
+  var body = document.getElementById("districtBody");
+  DISTRICTS.forEach(function(d){
+    var share = (d[1] / TOTAL * 100).toFixed(1);
+    var w = Math.round(d[1] / MAXBAR * 120);
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td>' + d[0] + '</td>' +
+      '<td class="n">' + d[1] + '</td>' +
+      '<td class="n">' + share + '%</td>' +
+      '<td><span class="bar" style="width:' + w + 'px"></span></td>';
+    body.appendChild(tr);
+  });
+  document.getElementById("totCount").textContent = TOTAL;
+
+  var CHECKS = [
+    { id:"pest",      w:2, label:"Pest control is not working",
+      hint:"Live cockroaches, rats, droppings, or a pest-control contract that has lapsed. Cited at three of the five Mumbai outlets." },
+    { id:"drains",    w:2, label:"Drains near the kitchen are blocked",
+      hint:"Food waste standing in drains, larvae or worms near where food is handled. Cited at two of the five." },
+    { id:"oil",       w:1, label:"Frying oil is being reused",
+      hint:"Dark or black oil in the fryer, or the same batch carried across days. Cited at one outlet." },
+    { id:"storage",   w:1, label:"Raw material is stored in an unlicensed room",
+      hint:"A store room that is not on the licence, or stock kept outside the approved premises." },
+    { id:"chemicals", w:1, label:"Cleaning chemicals sit next to food preparation",
+      hint:"Bleach, phenyl or sanitiser stored on or beside a prep counter or beside open ingredients." },
+    { id:"utensils",  w:1, label:"Utensils and equipment are rusted",
+      hint:"Rusty knives or utensils in use, or equipment with rust on food-contact surfaces." }
+  ];
+
+  var MAX = CHECKS.reduce(function(a,c){ return a + c.w; }, 0);
+  var list = document.getElementById("checklist");
+
+  CHECKS.forEach(function(c){
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = '<input type="checkbox" id="cb-' + c.id + '">' +
+      '<label for="cb-' + c.id + '">' + c.label + '<small>' + c.hint + '</small></label>' +
+      '<span class="w">weight ' + c.w + '</span>';
+    list.appendChild(row);
+    row.querySelector("input").addEventListener("change", render);
+  });
+
+  function bands(score){
+    if (score <= 1) return ["v-low", "Low — nothing structural confirmed"];
+    if (score <= 3) return ["v-elev", "Elevated — ask to see the licence"];
+    if (score <= 5) return ["v-high", "High — several cited conditions present"];
+    return ["v-susp", "The profile the FDA suspended on"];
+  }
+
+  function render(){
+    var score = 0, ticked = 0, parts = [], terms = [];
+    CHECKS.forEach(function(c){
+      var on = document.getElementById("cb-" + c.id).checked;
+      if (on){ score += c.w; ticked += 1; parts.push(c.w + "×1"); terms.push(c.id); }
+      else { parts.push(c.w + "×0"); }
+    });
+
+    document.getElementById("scoreVal").textContent = score;
+    document.getElementById("ticked").textContent = ticked + " of 6 confirmed";
+
+    var b = bands(score);
+    var v = document.getElementById("verdict");
+    v.className = "verdict " + b[0];
+    v.textContent = ticked === 0 ? "Nothing ticked" : b[1];
+
+    document.getElementById("formula").textContent =
+      "risk = 2×pest + 2×drains + 1×oil + 1×storage + 1×chemicals + 1×utensils   (max " + MAX + ")";
+    document.getElementById("substitution").textContent =
+      "risk = " + parts.join(" + ") + " = " + score;
+    document.getElementById("result").textContent =
+      "risk = " + score + " / " + MAX + "  →  " + (ticked === 0 ? "no condition confirmed" : b[1].toLowerCase());
+  }
+
+  document.getElementById("sample").addEventListener("click", function(){
+    ["pest","drains","oil","utensils"].forEach(function(k){
+      document.getElementById("cb-" + k).checked = true;
+    });
+    ["storage","chemicals"].forEach(function(k){
+      document.getElementById("cb-" + k).checked = false;
+    });
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    CHECKS.forEach(function(c){ document.getElementById("cb-" + c.id).checked = false; });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
