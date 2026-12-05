@@ -1,21 +1,21 @@
 {
   "slug": "us-tariff-landed-cost",
   "title": "US Tariff Landed-Cost Calculator",
-  "concept": "17 or 25? US tariff landed-cost calculator for Indian exporters (NEW NICHE)",
+  "concept": "US tariff at 25% or 17% — the landed-cost calculator (NEW NICHE)",
   "status": "staging",
   "build_type": "tools",
   "target_site": "NEW NICHE",
   "target_url_path": "/us-tariff-landed-cost-calculator/",
-  "tier": "T0",
+  "tier": "T2",
   "score": 40,
   "verdict": "SHIP NOW",
   "built": "2026-11-29",
   "publish_by": "2026-12-06",
   "hard_stop": "2027-01-02",
-  "source_trend": "https://www.thehindu.com/news/the-hindu-morning-digest-november-26-2026/article71744115.ece",
-  "source_date": "2026-11-26",
-  "formula": "duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate)",
-  "sample_run": "FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly.",
+  "source_trend": "https://www.federalregister.gov/documents/2026/12/03/2026-24550/notice-of-determination-and-request-for-comments-concerning-proposed-action-in-the-section-301",
+  "source_date": "2026-12-03",
+  "formula": "duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate); margin vs a rival = (rival rate - rate) x FOB",
+  "sample_run": "FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit, +$7,000). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly; at 17% the cut is 1 - 1.10/1.17 = 5.98%. Margin on the same FOB: 17% vs an 18% rival = +$1,000 (1.0 pt), vs 20% = +$3,000 (3.0 pts); 25% vs 18% = -$7,000 (-7.0 pts), vs 20% = -$5,000 (-5.0 pts).",
   "self_contained": true,
   "external_requests": [],
   "artefacts": {
@@ -24,5 +24,9 @@
     "draft": "draft.md"
   },
   "promote": "Stand up tariffLanded.in (check availability at a registrar first; not verified). Move index.html to the domain root as /us-tariff-landed-cost-calculator/, drop the noindex meta, add datePublished and a Dataset wrapper around the rate table, then build the /hs-code-lookup/ paid tier and the /customs-broker-directory/ money page the result table hands off to. Refresh on 5 January and 25 January 2027 when the comment window closes and hearings open.",
-  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "window": 57,
+  "refreshed": "2026-12-06",
+  "news_story": "https://www.reuters.com/3fec1b0a85a0/world/china/us-proposes-new-tariffs-14-trading-partners-fight-excess-factory-capacity-2026-11-25/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/us-tariff-landed-cost/"
 }

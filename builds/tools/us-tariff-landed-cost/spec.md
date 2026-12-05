@@ -6,7 +6,7 @@
 **Notion score:** 40/45 · **Verdict:** SHIP NOW · **Tier:** T0, window 40 days
 **Source trend:** The Hindu morning digest, 26 November 2026 — https://www.thehindu.com/news/the-hindu-morning-digest-november-26-2026/article71744115.ece
 **Primary source:** USTR, Notice of Determination and Request for Comments, Section 301 investigation of India (structural excess capacity), 25 November 2026 — https://ustr.gov/sites/default/files/files/Press/Releases/2026/India%20FRN.pdf
-**Built:** 29 November 2026 · **Publish by:** 2026-12-06 · **Hard stop:** 2027-01-02
+**Built:** 29 November 2026 · **Refreshed:** 6 December 2026 (Federal Register publication of 3 Dec, Delhi BTA talks 30 Nov–2 Dec, Goyal 3 Dec) · **Publish by:** 2026-12-06 · **Hard stop:** 2027-01-02
 **Prototype:** `index.html` (self-contained, no external requests, noindex)
 
 ---
@@ -65,7 +65,13 @@ Cut to hold = 1 − 1.10 ÷ (1 + rate)
 | `rate_today` | 10% Section 301, on top of ordinary customs duty, imposed June 2026 | Business Standard, 25 Nov 2026; Indian Express, 25 Nov 2026 | 2026-11-25 |
 | `rate_nodeal` | 25% proposed ceiling, "net of existing Section 301 duties", exemptions for certain goods | USTR notice, 25 Nov 2026 | 2026-11-25 |
 | `rate_deal` | 17% if India reaches an Agreement on Reciprocal Trade | USTR notice, 25 Nov 2026 | 2026-11-25 |
-| `comment_deadline` | 5 January 2027, written comments and requests to testify | USTR notice | 2026-11-25 |
+| `comment_deadline` | 5 January 2027, written comments and requests to testify | USTR notice; Federal Register publication confirms | 2026-11-25 / 2026-12-03 |
+| `fr_publication` | Federal Register publication of the notice, 3 December 2026, doc 2026-24550 | federalregister.gov | 2026-12-03 |
+| `docket_comments` | USTR-2026-0731 (written and rebuttal comments) | Federal Register notice | 2026-12-03 |
+| `docket_appear` | USTR-2026-0741 (requests to appear at the hearing) | Federal Register notice | 2026-12-03 |
+| `bta_talks` | Three-day first-phase BTA talks in Delhi, 30 Nov–2 Dec 2026; Commerce Ministry: "positive and forward-looking" | The Hindu | 2026-12-02 |
+| `goyal_framework` | Goyal, 3 Dec: US has "largely put in place" the tariff framework; "cross the hump in the near future"; rate matters less than margin over competitors | Moneycontrol/PTI | 2026-12-03 |
+| `combined_301` | Combined Section 301 exposure read as up to 25% plus applicable MFN | USISPF trade update | 2026-11-25 |
 | `hearing_date` | 25 January 2027, USITC, 500 E Street SW | USTR notice | 2026-11-25 |
 | `earliest_effect` | February 2027 (reported, not USTR-confirmed) | Akashvani News | 2026-11-26 |
 | `exemptions` | Section 232 goods (steel, aluminium, copper, autos and parts, wood), patented pharma, semiconductors, Annex items, informational materials | USTR notice | 2026-11-25 |
@@ -81,11 +87,11 @@ Cut to hold = 1 − 1.10 ÷ (1 + rate)
 
 **Headline (H1):** 10%, 17% or 25%: what the proposed US tariff does to one shipment's landed cost
 
-**Subhead:** On 25 November 2026 USTR proposed duties of up to 25% on all goods of India, falling to 17% if India signs an Agreement on Reciprocal Trade. Enter one shipment and see all three outcomes side by side, plus the FOB cut that would hold your buyer's landed cost where it is today.
+**Subhead:** On 25 November 2026 USTR proposed duties of up to 25% on all goods of India, falling to 17% if India signs an Agreement on Reciprocal Trade — printed in the Federal Register on 3 December 2026. Enter one shipment and see all three outcomes side by side, plus the FOB cut that holds your buyer's landed cost where it is today.
 
 **The quotable line (for a journalist, one sentence):** The proposed 25% is calculated net of the 10% Indian exporters already pay, so the real increase on a $100,000 shipment is $15,000 — and holding the buyer's landed cost flat takes a 12% cut in the FOB price.
 
-**Second quotable line:** At 17% India would sit one point below Indonesia, Malaysia, Cambodia and Thailand at 18%, and three points below China and Vietnam at 20%.
+**Second quotable line:** At 17% India would sit one point below the 18% ASEAN rate, and three points below a 20% rate — worth $1,000 and $3,000 of landed cost on a $100,000 shipment. At 25% the same comparison runs the other way: $7,000 and $5,000 dearer.
 
 **CTA:** Get the rate schedule the day it is published — one email when USTR posts its final determination, with the duty lines that changed and the landed-cost delta on a $100,000 shipment.
 
@@ -100,7 +106,7 @@ Cut to hold = 1 − 1.10 ÷ (1 + rate)
 (66 characters — trim to `US Tariff on India Calculator — 10%, 17% or 25% Landed` if the CMS caps at 60.)
 
 **Meta description (156 characters):**
-`Enter one shipment's FOB value and see the landed cost to your US buyer at today's 10%, the proposed 17% deal rate and the proposed 25% no-deal rate.`
+`Enter one shipment's FOB value and see the landed cost to your US buyer at today's 10%, the proposed 17% deal rate and the proposed 25% no-deal rate — plus the FOB cut that keeps your buyer flat.`
 
 **Compact keywords this page owns** (from the card; no third-party volume figure was available this run — label any figure you add):
 - us tariff on india calculator
@@ -174,3 +180,5 @@ After promotion to `tariffLanded.in` (or the chosen domain):
 | Model presented as an entry summary | "Not in this number" list plus the footer line: your broker's entry summary is the only number that binds |
 | Contested policy framing | GTRI's criticism is attributed to GTRI; the commerce ministry's response is attributed to the ministry |
 | Gems/jewellery figure | Flagged for re-verification before promotion |
+| A deal reported as done when it is not | Goyal's 3 Dec remark is quoted as a remark, attributed and dated; the page states that no signed text with a rate schedule exists |
+| Peer rates presented as settled | 18–20% is labelled "Indian reporting, citing GTRI" and used only for a duty-only comparison, never as a forecast |

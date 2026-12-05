@@ -2,7 +2,7 @@
 
 Frozen reference copy of a design used in a shipped build. Kept so the look survives after the build moves to its real site.
 
-- **Source:** `builds/tools/us-tariff-landed-cost/index.html`
+- **Source:** `builds/tools/us-tariff-landed-cost/index.html` (refreshed 6 December 2026)
 - **Preview:** `preview.html` (the whole page, working)
 - **Tokens:** `theme.css` (the extracted style block, ready to copy)
 
@@ -42,8 +42,10 @@ Two accents, not one: blue carries the tool, red carries the status. That split 
 5. **Three-row comparison table** with the selected row in `--accent-soft` and a mono tag on each row saying in force / proposed. The tag is what makes the table honest.
 6. **Horizontal bars** under the table, scaled to the largest value, the worst case in warn red. Same data, second shape — the gap is felt, not read.
 7. **The insight block** — a bordered left-rule box printing the exact arithmetic of the price cut, with the check line at the end ("= $114,800 — exactly today's landed cost"). Printing the check is the credibility move.
+8. **A second formula box directly under the first** — same component, second question ("your margin against a rival at 18% and 20%"). Reusing the box instead of inventing a chart keeps the page calm and tells the reader both numbers come from the same arithmetic. Each line ends in a plain-English verdict ("your buyer is cheaper than theirs"), not just a figure.
+9. **A dated "This week" line under the status strip** — three dated developments, each with its source and date, so a returning reader can see the page is alive without a changelog.
 8. **Formula block** — four monospaced lines with the left-hand terms in accent, then a prose paragraph explaining the weight of each input.
-9. **FAQ as `<details>`** — first one open so the page never looks like an empty accordion.
+10. **FAQ as `<details>`** — first one open so the page never looks like an empty accordion.
 
 ## Do not
 
@@ -53,3 +55,4 @@ Two accents, not one: blue carries the tool, red carries the status. That split 
 - Do not round the per-unit figure to whole dollars — a $0.20 difference per piece is the entire margin in textiles.
 - Do not stack the hero above the inputs on mobile in a different order than desktop; inputs first, always.
 - Do not add a third accent for "savings". A negative delta is `--good` and needs nothing else.
+- Do not let the "This week" line grow into a news feed. Three dated lines, replaced on refresh, never appended.

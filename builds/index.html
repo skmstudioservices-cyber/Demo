@@ -556,9 +556,9 @@ footer a{color:var(--accent);text-decoration:none}
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/us-tariff-landed-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02</dd></div>
-        <div><dt>Computes</dt><dd>duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate)</dd></div>
-        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly.</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02 &middot; refreshed 2026-12-06</dd></div>
+        <div><dt>Computes</dt><dd>duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate); margin vs a rival = (rival rate - rate) x FOB</dd></div>
+        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly. Margin on the same FOB: 17% vs an 18% rival = +$1,000; 25% vs 18% = -$7,000.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/us-tariff-landed-cost/">Open build</a>
         <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
