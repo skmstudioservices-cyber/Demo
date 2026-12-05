@@ -1,0 +1,29 @@
+{
+  "slug": "dgca-cancelled-flight-refund",
+  "title": "Cancelled Flight — What You Are Owed",
+  "concept": "DGCA refund and compensation calculator: refund deadline by payment channel, cash compensation by block time, capped at basic fare plus fuel charge",
+  "status": "staging",
+  "target_site": "NEW NICHE — consumer-rights site (not yet registered)",
+  "target_url_path": "/flight-cancelled-refund-calculator/",
+  "tier": "T0",
+  "score": 35,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-05",
+  "publish_by": "2026-12-09",
+  "hard_stop": "2026-12-11",
+  "source_trend": "https://indianexpress.com/article/cities/mumbai/spicejet-flight-cancellations-refund-delays-up-to-61-days-dgca-rules-10992733/",
+  "source_date": "2026-12-05",
+  "formula": "refund_deadline = request_date + window(channel) [card 7, agent 14, cash 0 days]; compensation = min(band(block), basic_fare+fuel) where band = 5000 if block<=1h, 7500 if <=2h, else 10000, payable only if told <24h or not told; total_claim = amount_paid + compensation",
+  "sample_run": "Block 2.25 h, basic fare + fuel Rs 6,400, paid Rs 7,920, told <24 h, card booking, requested 2026-12-05 => band Rs 10,000 capped to Rs 6,400, deadline 2026-12-12, total claim Rs 14,320",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Register the niche domain, publish the tool as the home page, add the FAQPage and HowTo schema, then link the escalation checklist and the credit-shell explainer. Re-run the DGCA band check against the CAR text before publish — the numbers are the product.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/dgca-cancelled-flight-refund/"
+}

@@ -41,336 +41,6 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
-      <div class="card-head"><h2>The P-256 certificate clock &mdash; will your SSL chain survive 15 March 2027?</h2><span class="pill">staging</span></div>
-      <p class="concept">Chrome stops trusting ECDSA P-256 certificate authorities on 15 March 2027 &mdash; this reads a pasted certificate chain in the browser and scores its exposure, with the arithmetic shown (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/p256-certificate-checker/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-03-15</dd></div>
-        <div><dt>Computes</dt><dd>score = 50 &times; [a CA cert has a P-256 key] + 40 &times; min(E,365)/365 + 10 &times; [no CA cert pasted], capped at 100; last_safe_issue = 2027-03-15 &minus; validity_days; exposure = max(0, issue_date + validity_days &minus; 2027-03-15)</dd></div>
-        <div><dt>Sample</dt><dd>RSA-2048 leaf expiring 2027-06-01 under a P-256 CA expiring 2028-01-08 &rarr; trigger 50 + exposure 40 &times; 299/365 = <b>32.8</b> = <b>82.8 / 100</b>, Urgent. A 90-day term issued 2026-12-05 &rarr; last safe issue <b>2026-12-15</b>, exposure 0 days</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/p256-certificate-clock/">Open build</a>
-        <a href="/builds/tools/p256-certificate-clock/spec.md">Spec</a>
-        <a href="/builds/tools/p256-certificate-clock/draft.md">Draft</a>
-        <a href="/builds/tools/p256-certificate-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AI Click Share &mdash; the Search Console baseline board</h2><span class="pill">staging</span></div>
-      <p class="concept">Search Console added clicks and CTR to its combined AI Overviews + AI Mode report on 1 December 2026 &mdash; this turns four GSC numbers into an AI click share, a classic CTR and the ratio between them (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-mode-baseline/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>ai_click_share = ai_clicks &divide; web_clicks &times; 100; classic_clicks = web_clicks &minus; ai_clicks; classic_ctr = classic_clicks &divide; (web_imp &minus; ai_imp) &times; 100; ratio = ai_ctr &divide; classic_ctr; shortfall = ai_imp &times; classic_ctr &minus; ai_clicks</dd></div>
-        <div><dt>Sample</dt><dd>Web 100,000 imp / 2,400 clicks; AI 40,000 imp / 660 clicks &rarr; AI click share <b>27.50%</b>; AI impression share 40.00%; AI CTR <b>1.65%</b>; classic clicks 1,740; classic CTR <b>2.90%</b>; ratio <b>0.57</b>; <b>500 clicks</b> short of the classic rate</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-mode-baseline/">Open build</a>
-        <a href="/builds/tools/ai-mode-baseline/spec.md">Spec</a>
-        <a href="/builds/tools/ai-mode-baseline/draft.md">Draft</a>
-        <a href="/builds/tools/ai-mode-baseline/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The near-me ledger &mdash; two searches, one customer, two prices</h2><span class="pill">staging</span></div>
-      <p class="concept">A Delhi dentist pays $0.91 for a click from &ldquo;dentist near me&rdquo; and $3.54 from &ldquo;dentist in delhi&rdquo; &mdash; this prices the gap on the owner&rsquo;s own volumes, CPCs and conversion rate (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/near-me-ledger/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-12-05</dd></div>
-        <div><dt>Computes</dt><dd>cost_per_enquiry = CPC &divide; cvr; monthly_bill = leads &times; cost_per_enquiry; annual_saving = 12 &times; (city &minus; near); PFS = 100 &times; [0.35&middot;(69/72) + 0.25&middot;(62/72) + 0.25&middot;(59/62) + 0.15&middot;(1 &minus; 136/565)]</dd></div>
-        <div><dt>Sample</dt><dd>N 27,100, C 2,900, CPC $0.91 vs $3.54, cvr 5%, 100 leads &rarr; share <b>90.33%</b>; $18.20 vs $70.80 per enquiry; $1,820 vs $7,080 a month; <b>$63,120</b> a year; ratio <b>3.89&times;</b>; PFS <b>90.2</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/near-me-ai-proof/">Open build</a>
-        <a href="/builds/tools/near-me-ai-proof/spec.md">Spec</a>
-        <a href="/builds/tools/near-me-ai-proof/draft.md">Draft</a>
-        <a href="/builds/tools/near-me-ai-proof/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>PCS 6 December — the leave-by clock</h2><span class="pill">staging</span></div>
-      <p class="concept">UP PSC Prelims is on 6 December in all 75 districts &mdash; the centre, timing and admit-card board (examcentrenearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/pcs-2026-leave-by-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-06</dd></div>
-        <div><dt>Computes</dt><dd>entry_opens = start &minus; 90; gate_shut = start &minus; 45; arrive_by = gate_shut &minus; buffer; leave_by = arrive_by &minus; travel; paper_ends = start + 120</dd></div>
-        <div><dt>Sample</dt><dd>Paper I, start 09:30 &rarr; entry opens <b>08:00</b>, gate shuts <b>08:45</b>; buffer 15 &rarr; arrive by 08:30; travel 40 &rarr; <b>leave by 07:50</b>; paper ends 11:30</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/pcs-dec6-leave-by/">Open build</a>
-        <a href="/builds/tools/pcs-dec6-leave-by/spec.md">Spec</a>
-        <a href="/builds/tools/pcs-dec6-leave-by/draft.md">Draft</a>
-        <a href="/builds/tools/pcs-dec6-leave-by/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The EMI Repricing Clock &mdash; what 50 bps does to your loan, and when</h2><span class="pill">staging</span></div>
-      <p class="concept">The repo went to 6.00% on 4 December 2026 &mdash; this turns the borrower&rsquo;s own sanction terms into a new EMI, a tenure stretch and the days left before the hike lands (banksnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; score 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/home-loan-emi-repricing-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18 (MPC minutes); refresh at the 3&ndash;5 Feb 2027 meeting</dd></div>
-        <div><dt>Computes</dt><dd>EMI = P &times; r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1) with r = rate/1200; tenure at the new rate holding the old EMI = &minus;ln(1 &minus; P&middot;r&prime;/EMI) / ln(1+r&prime;); extra interest both ways; lag in days = reset date &minus; 4 Dec 2026</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;50,00,000 at 7.50% over 360 months: EMI <b>&#8377;34,961</b>; at 8.00% <b>&#8377;36,688</b>, up <b>&#8377;1,727</b>/month; hold the old EMI and the loan runs 461.6 months (+102 months) for <b>&#8377;35.52 lakh</b> extra interest; reset 1 Apr 2027 = <b>118 days</b> of lag</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/emi-repricing-clock/">Open build</a>
-        <a href="/builds/tools/emi-repricing-clock/spec.md">Spec</a>
-        <a href="/builds/tools/emi-repricing-clock/draft.md">Draft</a>
-        <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>EV charger capacity index</h2><span class="pill">staging</span></div>
-      <p class="concept">India counts 67,702 public EV chargers and only 545 in the car band &mdash; the calculator that turns the count into cars per day (EVchargersnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-capacity-index/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; 21 days from the 20 Nov minister statement; hard stop 2027-01-31</dd></div>
-        <div><dt>Computes</dt><dd>cars_per_day = stations &times; points_per_station &times; operational_rate &times; connector_fit_rate &times; usable_hours &times; average_kW &divide; kWh_per_topup. The two weights are the operational rate and the connector-fit rate, multiplied together (0.85 &times; 0.75 = 63.75% of installed points usable for a car)</dd></div>
-        <div><dt>Sample</dt><dd>Chandigarh, 36 stations &times; 4 points = 144; &times; 0.85 = 122.4; &times; 0.75 = 91.8; &times; 8 h &times; 30 kW = 22,032 kWh; &divide; 30 kWh = <b>734 cars/day</b>; 3,147 registered electric cars &divide; 734.4 = <b>4.3 days</b> to cycle the fleet</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ev-charger-capacity-index/">Open build</a>
-        <a href="/builds/tools/ev-charger-capacity-index/spec.md">Spec</a>
-        <a href="/builds/tools/ev-charger-capacity-index/draft.md">Draft</a>
-        <a href="/builds/tools/ev-charger-capacity-index/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Delhi's last CNG auto &mdash; the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
-      <p class="concept">On 1 January 2027 Delhi registers only electric three-wheelers &mdash; the day count, the district map and the five-year bill on both sides (EVchargersnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/cng-auto-registration-2027/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; the clock is the asset and it dies on 1 Jan 2027; hard stop 2027-01-31</dd></div>
-        <div><dt>Computes</dt><dd>cng_per_km = price &divide; km_per_kg; ev_per_km = tariff &times; kWh_per_km; km_total = km_day &times; days &times; 12 &times; years; cng_total = on_road + km_total&times;cng_per_km + maint&times;12&times;years; ev_total = on_road &minus; incentive + km_total&times;ev_per_km + maint&times;12&times;years; gap = cng_total &minus; ev_total; break-even = net_upfront &divide; monthly saving. Every input enters once, weight 1, no index</dd></div>
-        <div><dt>Sample</dt><dd>100 km/day, 26 days, 5 years, &#8377;86.98/kg at 32 km/kg, &#8377;8/kWh at 0.055 kWh/km: &#8377;2.718125 vs &#8377;0.44 a km &middot; 156,000 km &rarr; CNG <b>&#8377;8,34,027.50</b> vs e-auto <b>&#8377;4,13,640</b> &middot; gap <b>&#8377;4,20,387.50</b> &middot; &#8377;25,000 net upfront &divide; &#8377;7,423.13 a month = break-even <b>month 4</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/delhi-cng-auto-cutoff/">Open build</a>
-        <a href="/builds/tools/delhi-cng-auto-cutoff/spec.md">Spec</a>
-        <a href="/builds/tools/delhi-cng-auto-cutoff/draft.md">Draft</a>
-        <a href="/builds/tools/delhi-cng-auto-cutoff/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The AI click gap</h2><span class="pill">staging</span></div>
-      <p class="concept">Search Console now reports AI clicks &mdash; the calculator that says what they cost you (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-click-gap/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; the hook is the 1 Dec rollout, so it decays; hard stop 2027-03-31</dd></div>
-        <div><dt>Computes</dt><dd>factor = share &times; 0.398; clicks_before_ai = clicks &divide; (1 &minus; factor); clicks_lost = clicks_before_ai &minus; clicks; money_lost = clicks_lost &times; value_per_click. The 0.398 is the click reduction on searches that show an AI Overview (Agarwal &amp; Sen, randomised trial: 0.37 against 0.62 clicks per search)</dd></div>
-        <div><dt>Sample</dt><dd>120,000 impressions, 2,400 clicks (CTR 2.00%), 45% AI-answer share, &#8377;18 a click: 0.45 &times; 0.398 = 0.1791; 2,400 &divide; 0.8209 = <b>2,923.62 &rarr; 2,924</b>; lost <b>524</b> (17.91%); <b>&#8377;9,425</b> a month, <b>&#8377;1,13,102</b> a year</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-click-gap/">Open build</a>
-        <a href="/builds/tools/ai-click-gap/spec.md">Spec</a>
-        <a href="/builds/tools/ai-click-gap/draft.md">Draft</a>
-        <a href="/builds/tools/ai-click-gap/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Stadium to bed &mdash; stay overnight or drive back?</h2><span class="pill">staging</span></div>
-      <p class="concept">Khelo India's five district venues sit 90&ndash;180 km from Hyderabad &mdash; the stadium-to-bed board (hotelnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/khelo-india-2026/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-22</dd></div>
-        <div><dt>Computes</dt><dd>depart = start &minus; (km&divide;speed + 1.5h) &middot; home = end + km&divide;speed + 0.5h &middot; fuel = 2&middot;km&middot;(price&divide;mileage) &middot; stay = fuel + room + party&middot;2&middot;meal &middot; score = 40&middot;night + 25&middot;min(awake&divide;14,1) + 20&middot;[stay/head &le; fuel/head] + 15&middot;min(party,4)&divide;4</dd></div>
-        <div><dt>Sample</dt><dd>Khammam 180 km, 09:00&ndash;17:00, 3 people, 15 km/l at &#8377;107, room &#8377;1,800, 55 km/h: depart <b>04:14</b> (night 40) + awake 16.55 h (25) + stay &#8377;1,956/head vs fuel &#8377;856/head (0) + 11.25 = <b>76.25 &mdash; book the bed</b>. Mahabubnagar 90 km: depart 05:51, <b>34.95 &mdash; drive it</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/stadium-to-bed/">Open build</a>
-        <a href="/builds/tools/stadium-to-bed/spec.md">Spec</a>
-        <a href="/builds/tools/stadium-to-bed/draft.md">Draft</a>
-        <a href="/builds/tools/stadium-to-bed/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Bank holiday checker &mdash; is the branch open on 3 December?</h2><span class="pill">staging</span></div>
-      <p class="concept">December 2026 bank holiday calendar &mdash; the state-wise board: 13 RBI holiday dates, 17 dates with at least one office shut, 7 with all 34 (banksnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/bank-holidays/december-2026/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>closed(office, day) = Sunday &or; 2nd Saturday &or; 4th Saturday &or; RBI holiday(office, day); closure share = 100 &times; offices closed / 34, weight 1 per office; month(office) = closed days in 1&ndash;31 December</dd></div>
-        <div><dt>Sample</dt><dd>Panaji, 3 Dec 2026 (Thu): Feast of St. Francis Xavier &rarr; 1 of 34 offices shut &rarr; 1/34&times;100 = <b>2.94%</b>. Panaji month: 4 Sundays + 2 Saturdays + holidays 3, 19, 25 = <b>9 closed, 22 open</b> (70.97%)</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/bank-holiday-checker/">Open build</a>
-        <a href="/builds/tools/bank-holiday-checker/spec.md">Spec</a>
-        <a href="/builds/tools/bank-holiday-checker/draft.md">Draft</a>
-        <a href="/builds/tools/bank-holiday-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Fog timetable board &mdash; is your train on the 46-service cut list?</h2><span class="pill">staging</span></div>
-      <p class="concept">The fog timetable &mdash; 20 services cancelled outright and 26 only trimmed, 1 Dec 2026 to 2 Mar 2027 (railwaystationnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-03-02</dd></div>
-        <div><dt>Computes</dt><dd>FEI = 0.55&middot;C + 0.25&middot;W + 0.20&middot;P, clamped 0&ndash;100. C = order cover (100 cancelled that day, 70 inside window but runs, 40 in order outside window, 0 not in order); W = 100&middot;(1 &minus; days_to_travel/14), floored at 0; P = fog overlay (100 dense-fog day, 50 the day either side, 0 otherwise)</dd></div>
-        <div><dt>Sample</dt><dd>14618 Amritsar&ndash;Purnia Court Jansewa, travel 10 Dec 2026, scored 2 Dec 2026: C 100 (inside 1 Dec 2026&ndash;28 Feb 2027, fully cancelled) + W 42.857 (8 days out) + P 0 (Punjab fog is 2&ndash;3 Dec) &rarr; 0.55&middot;100 + 0.25&middot;42.857 + 0.20&middot;0 = 65.714 = <b>66 &mdash; high, act now</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/fog-timetable-board/">Open build</a>
-        <a href="/builds/tools/fog-timetable-board/spec.md">Spec</a>
-        <a href="/builds/tools/fog-timetable-board/draft.md">Draft</a>
-        <a href="/builds/tools/fog-timetable-board/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>FASTag local pass calculator &mdash; annual pass, monthly pass or pay per trip?</h2><span class="pill">staging</span></div>
-      <p class="concept">The ₹1,500 toll local pass lands on the Rajmargyatra app today &mdash; which plaza near you qualifies (tollplazanearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/fastag-local-pass-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-20</dd></div>
-        <div><dt>Computes</dt><dd>C_trip = 12&middot;c&middot;T, C_month = 12&middot;M, C_annual = A (₹1,500 outside municipal limits, ₹3,000 inside); cheapest wins. WIS = 100&middot;(0.50&middot;Sv + 0.30&middot;Br + 0.20&middot;Cv)</dd></div>
-        <div><dt>Sample</dt><dd>T ₹85, 40 crossings/mo, M ₹350, plaza outside limits &rarr; ₹40,800 vs ₹4,200 vs ₹1,500; break-even 1.47 crossings/mo; Sv 0.6429 (32.14) + Br 1.0000 (30.00) + Cv 1.0000 (20.00) = <b>82.14 &rarr; 82</b> &mdash; buy the annual pass, ₹39,300 saved</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/fastag-local-pass-calculator/">Open build</a>
-        <a href="/builds/tools/fastag-local-pass-calculator/spec.md">Spec</a>
-        <a href="/builds/tools/fastag-local-pass-calculator/draft.md">Draft</a>
-        <a href="/builds/tools/fastag-local-pass-calculator/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>NTA date conflict checker &mdash; do the official exam dates agree?</h2><span class="pill">staging</span></div>
-      <p class="concept">The NTA date ledger &mdash; one table for the three dates NTA publishes for the same exam (examcentrenearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/nta-exam-date-conflict-checker/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2026-12-20</dd></div>
-        <div><dt>Computes</dt><dd>DCI = 40&middot;S + 25&middot;G + 20&middot;O + 15&middot;P, where S = (union &minus; intersection) &divide; union of published days, G = min(last &minus; first, 14) &divide; 14, O = NTA sources differing from the newest NTA set &divide; (NTA sources &minus; 1), P = 1 &minus; min(days to first date, 60) &divide; 60</dd></div>
-        <div><dt>Sample</dt><dd>CSIR-UGC NET Dec 2026 on 2 Dec 2026 &rarr; S 1.0000 (40.00) + G 0.5714 (14.29) + O 0.5000 (10.00) + P 0.7167 (10.75) = <b>75.04 &rarr; 75</b> &mdash; no date agreed by every source</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/nta-date-conflict-checker/">Open build</a>
-        <a href="/builds/tools/nta-date-conflict-checker/spec.md">Spec</a>
-        <a href="/builds/tools/nta-date-conflict-checker/draft.md">Draft</a>
-        <a href="/builds/tools/nta-date-conflict-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AP Police 2027 application clock &mdash; days left and hours per advertised post</h2><span class="pill">staging</span></div>
-      <p class="concept">AP Police 2027 &mdash; 1,534 posts and the 19-day application clock (examstatus)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/ap-police-2027-application-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-16 (applications close)</dd></div>
-        <div><dt>Computes</dt><dd>per_post = (prep_days &times; hours_a_day) &divide; posts_in_pool, where prep_days = prelims &minus; max(apply_by, now); share = posts &divide; 1,534</dd></div>
-        <div><dt>Sample</dt><dd>Constable, SCT PC (Civil) 542 posts, 4 h/day, 1 Dec 2026 &rarr; 47.71 prep days &rarr; <b>190.83 study hours</b> &rarr; <b>0.352 hours per advertised post</b> &rarr; 35.3% of all 1,534 posts</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ap-police-2027-application-clock/">Open build</a>
-        <a href="/builds/tools/ap-police-2027-application-clock/spec.md">Spec</a>
-        <a href="/builds/tools/ap-police-2027-application-clock/draft.md">Draft</a>
-        <a href="/builds/tools/ap-police-2027-application-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>IIT 6,000-seat ladder &mdash; how many new seats reach your course, category and year</h2><span class="pill">staging</span></div>
-      <p class="concept">6,000 new IIT seats in Robotics, Physical AI and Space &mdash; the 2027 seat map (examstatus)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/iit-6000-new-seats-2027/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-06-30</dd></div>
-        <div><dt>Computes</dt><dd>seats(year) = level_total &times; (year_index &divide; phase_years), capped at level_total; then &times; (category seats &divide; 18,826); then &divide; 6 partner IITs or &divide; 23 IITs</dd></div>
-        <div><dt>Sample</dt><dd>B.Tech, Robotics, Open, 10-year ramp, 2027 &rarr; <b>250 seats</b> &rarr; <b>102 in the Open pool</b> &rarr; <b>41.7 per partner IIT</b> &rarr; 1.3% of today's 18,826</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/iit-6000-seat-ladder/">Open build</a>
-        <a href="/builds/tools/iit-6000-seat-ladder/spec.md">Spec</a>
-        <a href="/builds/tools/iit-6000-seat-ladder/draft.md">Draft</a>
-        <a href="/builds/tools/iit-6000-seat-ladder/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Cashless at 70 &mdash; Tamil Nadu's 70+ hospital bill splitter</h2><span class="pill">staging</span></div>
-      <p class="concept">Cashless at 70 &mdash; Tamil Nadu's 70+ hospital board: who pays what out of a hospital bill (hospitalsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>hospitalsnearme</code> &rarr; <code>/tamil-nadu/70-plus-cashless/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>eligible = age &ge; 70 &and; resident &and; procedure listed; ceiling = 5,00,000 + (23,00,000 if high-end else 20,00,000); insurer = min(bill, 5,00,000); corpus = min(bill &minus; insurer, ceiling &minus; 5,00,000); you = bill &minus; insurer &minus; corpus</dd></div>
-        <div><dt>Sample</dt><dd>age 74, resident, no card, standard package, &#8377;12,00,000 bill &rarr; insurer <b>&#8377;5,00,000</b> + corpus <b>&#8377;7,00,000</b> &rarr; <b>you pay &#8377;0</b> against a &#8377;25,00,000 ceiling (20% / 80% split)</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/tn-70plus-cashless-hospital/">Open build</a>
-        <a href="/builds/tools/tn-70plus-cashless-hospital/spec.md">Spec</a>
-        <a href="/builds/tools/tn-70plus-cashless-hospital/draft.md">Draft</a>
-        <a href="/builds/tools/tn-70plus-cashless-hospital/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Air purifier CADR sizing calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">Air purifier CADR sizing calculator &mdash; how much purifier your room and today's AQI actually need (airqualitynearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/air-purifier-cadr-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2026-12-20</dd></div>
-        <div><dt>Computes</dt><dd>V = area &times; ceiling; Q_req = V &times; ACH(pm2.5); eACH = CADR / V; margin = CADR/Q_req &minus; 1; C_ss = (P&middot;kv&middot;C_out)/(k0 + kv + CADR/V), P 0.8, kv 0.8, k0 0.2</dd></div>
-        <div><dt>Sample</dt><dd>300 sq ft &times; 2.75 m = 76.6 m&sup3;; AQI 285 &rarr; PM2.5 115.5 &rarr; 4.8 ACH; Q_req = <b>367.9 m&sup3;/h</b> (216.5 CFM). Xiaomi 4 Lite at 360 m&sup3;/h = 4.70 eACH, <b>&minus;2.1%</b>, steady state 13.0 &micro;g/m&sup3;, &tau; 10.5 min</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/air-purifier-cadr/">Open build</a>
-        <a href="/builds/tools/air-purifier-cadr/spec.md">Spec</a>
-        <a href="/builds/tools/air-purifier-cadr/draft.md">Draft</a>
-        <a href="/builds/tools/air-purifier-cadr/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Public Toilet Gap Index</h2><span class="pill">staging</span></div>
-      <p class="concept">Public Toilet Gap Index &mdash; one functional toilet for every 63,636 people (toiletsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>toiletsnearme</code> &rarr; <code>/public-toilet-gap-index/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-14</dd></div>
-        <div><dt>Computes</dt><dd>people_per_complex = population / functional_complexes; seats_per_1000 = seats / population &times; 1,000; women_share = women_seats / seats; required_seats = floating_population &times; (0.5/35 + 0.5/25); shortfall = required_seats &minus; seats</dd></div>
-        <div><dt>Sample</dt><dd>Nagpur, 35,00,000 people, 55 functional complexes, 465 seats, 168 women's seats, floating 5,00,000: <b>63,636</b> people per complex; 0.133 seats per 1,000; <b>36.1%</b> women's share; required 5,00,000 &times; 0.0342857 = <b>17,143</b> seats; shortfall <b>16,678</b> seats, <b>36.9&times;</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/public-toilet-gap-index/">Open build</a>
-        <a href="/builds/tools/public-toilet-gap-index/spec.md">Spec</a>
-        <a href="/builds/tools/public-toilet-gap-index/draft.md">Draft</a>
-        <a href="/builds/tools/public-toilet-gap-index/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AI Search Visibility Check</h2><span class="pill">staging</span></div>
-      <p class="concept">AI Mode took 40% of the clicks &mdash; the free GEO check for an Indian local business (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-check/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; structural, so no expiry &mdash; refresh 2027-06-01</dd></div>
-        <div><dt>Computes</dt><dd>score = &Sigma; (weight &times; pass) over six checks, pass &isin; {0,1}: AI search crawlers allowed 25, copy in the HTML without JavaScript 20, LocalBusiness schema with NAP 15, plain-text Q&amp;A block 15, sitemap with a lastmod inside 90 days 15, <code>/llms.txt</code> 10 &mdash; total 100. Bands: 0&ndash;39 Invisible, 40&ndash;59 Thin, 60&ndash;79 Discoverable, 80&ndash;100 AI-ready. Second output: clicks_after = clicks &times; (1 &minus; share &times; 0.398), the 0.398 being the click loss where an AI Overview appears (Agarwal &amp; Sen, SSRN, 3 Apr 2026)</dd></div>
-        <div><dt>Sample</dt><dd>Lajpat Nagar dental clinic: 0 + 0 + 15 + 0 + 15 + 0 = <b>30 / 100</b> (Invisible). At 4,200 clicks a month and a 42% AI-answer share: 0.42 &times; 0.398 = 0.16716, so 4,200 &times; 0.83284 = <b>3,498 clicks left</b> and <b>702 lost</b> a month (16.7%)</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-check/">Open build</a>
-        <a href="/builds/tools/ai-visibility-check/spec.md">Spec</a>
-        <a href="/builds/tools/ai-visibility-check/draft.md">Draft</a>
-        <a href="/builds/tools/ai-visibility-check/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Two Delhies &mdash; the CPCB vs US AQI scale converter</h2><span class="pill">staging</span></div>
-      <p class="concept">Why your phone says 464 and CPCB says 285 &mdash; the two-scale AQI converter (airqualitynearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/aqi-scale-converter/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-04-02 &middot; refreshed 3 Dec 2026</dd></div>
-        <div><dt>Computes</dt><dd>Index = Ilo + ((C &minus; Clo)/(Chi &minus; Clo)) &times; (Ihi &minus; Ilo), run twice &mdash; once over India&rsquo;s CPCB bands (PM2.5 0&ndash;30&rarr;0&ndash;50, 31&ndash;60&rarr;51&ndash;100, 61&ndash;90&rarr;101&ndash;200, 91&ndash;120&rarr;201&ndash;300, 121&ndash;250&rarr;301&ndash;400, 251&ndash;500&rarr;401&ndash;500; concentration truncated) and once over the US EPA bands in force since 6 May 2024 (0&ndash;9.0, 9.1&ndash;35.4, 35.5&ndash;55.4, 55.5&ndash;125.4, 125.5&ndash;225.4, 225.5&ndash;325.4). PM10 tables included. GRAP stage read off the CPCB value only: 201&ndash;300 I, 301&ndash;400 II, 401&ndash;450 III, above 450 IV</dd></div>
-        <div><dt>Sample</dt><dd>C = 320 &micro;g/m&sup3; PM2.5. CPCB: 401 + (69/249)&times;99 = <b>428</b> (Severe). US EPA: 301 + (94.5/99.9)&times;199 = 301 + 188.2 = <b>489</b> (Hazardous). Gap +61 &mdash; and 489 reproduces AQI.in&rsquo;s own published figure from its own published 320</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/aqi-scale-checker/">Open build</a>
-        <a href="/builds/tools/aqi-scale-checker/spec.md">Spec</a>
-        <a href="/builds/tools/aqi-scale-checker/draft.md">Draft</a>
-        <a href="/builds/tools/aqi-scale-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AFCAT 01/2027 Submission Clock</h2><span class="pill">staging</span></div>
-      <p class="concept">AFCAT 01/2027 &mdash; applications shut 11 December, exam 31 January: the centre-city board before the window closes (examcentrenearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/afcat-2027-submission-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-03 &middot; hard stop 2026-12-11</dd></div>
-        <div><dt>Computes</dt><dd>risk = 45&middot;T + 30&middot;D + 25&middot;P, where T = 1 &minus; hours_left/168 clamped to 0&ndash;1, D = pending steps / 5, P = fee status (unpaid 1.0, attempted 0.7, paid 0). Then start-by = 23:30 IST &minus; (pending&times;10 + 20 + 30) min. Plus a DOB age-band gate and a leave-by planner against the 09:00 gate close</dd></div>
-        <div><dt>Sample</dt><dd>11 Dec 2026 21:00 IST, 3 of 5 steps pending, fee attempted = 45&times;0.9851 (44.33) + 30&times;0.6 (18.00) + 25&times;0.7 (17.50) = 79.83 &rarr; 80/100 critical; start by 22:10 IST</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/afcat-2027-submission-clock/">Open build</a>
-        <a href="/builds/tools/afcat-2027-submission-clock/spec.md">Spec</a>
-        <a href="/builds/tools/afcat-2027-submission-clock/draft.md">Draft</a>
-        <a href="/builds/tools/afcat-2027-submission-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Wedding Tailoring Deadline Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">The 7 December dates are the last ones — wedding tailoring deadline calculator (tailorshopnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>tailorshopnearme</code> &rarr; <code>/wedding-tailoring-deadline/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-12</dd></div>
-        <div><dt>Computes</dt><dd>lead_days = stitch_days + 5 x (fittings - 1) + buffer; hand_over = wedding_date - lead_days; slack = hand_over - today. Then the seven December muhurats are tested against six outfit tiers</dd></div>
-        <div><dt>Sample</dt><dd>Plain blouse (12 + buffer 5), 2 fittings, wedding 12 Dec 2026 = lead 22 days, hand over by 20 Nov 2026, slack -10, missed by 10; fallback alteration = 4 days, hand over by 8 Dec, +8, works</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/wedding-tailoring-deadline/">Open build</a>
-        <a href="/builds/tools/wedding-tailoring-deadline/spec.md">Spec</a>
-        <a href="/builds/tools/wedding-tailoring-deadline/draft.md">Draft</a>
-        <a href="/builds/tools/wedding-tailoring-deadline/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Aadhaar Fee Clock - which update is still free, and until when</p>
       <dl>
@@ -384,6 +54,126 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
         <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
         <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AFCAT 01/2027 Submission Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">AFCAT 01/2027 — applications shut 11 December, exam 31 January: the centre-city board before the window closes</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/afcat-2027-submission-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-03 &middot; hard stop 2026-12-11</dd></div>
+        <div><dt>Computes</dt><dd>risk = 45*T + 30*D + 25*P, where T = clamp(1 - hours_left/168, 0, 1), D = pending_steps/5, P = fee status (unpaid 1.0 / attempted-not-confirmed 0.7 / paid-and-confirmed 0). Start-by = deadline 11 Dec 2026 23:30 IST - (pending*10 + 20 + 30) minutes.</dd></div>
+        <div><dt>Sample</dt><dd>11 Dec 2026, 21:00 IST; 3 of 5 steps pending; fee attempted but not confirmed. h = 2.5 -&gt; T = 1 - 2.5/168 = 0.9851 -&gt; 45 x 0.9851 = 44.33. D = 3/5 = 0.6 -&gt; 30 x 0.6 = 18.00. P = 0.7 -&gt; 25 x 0.7 = 17.50. Total = 79.83 -&gt; 80/100 CRITICAL. Start-by = 23:30 - 80 min = 22:10 IST.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/afcat-2027-submission-clock/">Open build</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/spec.md">Spec</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/draft.md">Draft</a>
+        <a href="/builds/tools/afcat-2027-submission-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The AI Click Gap</h2><span class="pill">staging</span></div>
+      <p class="concept">Search Console now reports AI clicks — the calculator that says what they cost you (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-click-gap/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>factor = share x 0.398; clicks_before_ai = clicks / (1 - factor); clicks_lost = clicks_before_ai - clicks; money_lost = clicks_lost x value_per_click. 0.398 is the click reduction on searches showing an AI Overview (Agarwal &amp; Sen RCT, 0.37 vs 0.62 clicks per search)</dd></div>
+        <div><dt>Sample</dt><dd>120,000 impressions, 2,400 clicks (CTR 2.00%), 45% AI-answer share, Rs 18 a click: factor = 0.45 x 0.398 = 0.1791; clicks_before = 2400 / 0.8209 = 2923.62 -&gt; 2,924; lost = 524, which is 17.91% of 2,924; money = 524 x 18 = Rs 9,425 a month, Rs 1,13,102 a year</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-click-gap/">Open build</a>
+        <a href="/builds/tools/ai-click-gap/spec.md">Spec</a>
+        <a href="/builds/tools/ai-click-gap/draft.md">Draft</a>
+        <a href="/builds/tools/ai-click-gap/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AI Click Share — the Search Console baseline board</h2><span class="pill">staging</span></div>
+      <p class="concept">AI Click Share — Search Console started reporting AI Mode on 4 December, and 84 properties can be baselined this week (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-mode-baseline/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-15</dd></div>
+        <div><dt>Computes</dt><dd>ai_click_share = ai_clicks / web_clicks x 100; classic_clicks = web_clicks - ai_clicks; classic_impressions = web_impressions - ai_impressions; classic_ctr = classic_clicks / classic_impressions x 100; ai_ctr = ai_clicks / ai_impressions x 100; ratio = ai_ctr / classic_ctr; clicks_at_par = ai_impressions x classic_ctr/100; shortfall = clicks_at_par - ai_clicks. Every input enters at weight 1.0, unscaled: every output is a ratio of the four pasted numbers.</dd></div>
+        <div><dt>Sample</dt><dd>Web impressions 100,000; web clicks 2,400; AI impressions 40,000; AI clicks 660 -&gt; AI click share 660/2,400 = 27.50%; AI impression share 40,000/100,000 = 40.00%; AI CTR 660/40,000 = 1.65%; classic clicks 2,400-660 = 1,740; classic impressions 100,000-40,000 = 60,000; classic CTR 1,740/60,000 = 2.90%; ratio 1.65/2.90 = 0.57; clicks at par 40,000 x 0.0290 = 1,160; shortfall 1,160-660 = 500 clicks</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-mode-baseline/">Open build</a>
+        <a href="/builds/tools/ai-mode-baseline/spec.md">Spec</a>
+        <a href="/builds/tools/ai-mode-baseline/draft.md">Draft</a>
+        <a href="/builds/tools/ai-mode-baseline/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AI Search Visibility Check</h2><span class="pill">staging</span></div>
+      <p class="concept">AI Mode took 40% of the clicks — the free GEO check for an Indian local business (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-check/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-06-01</dd></div>
+        <div><dt>Computes</dt><dd>score = sum over six checks of weight x pass, pass in {0,1}, weights 25/20/15/15/15/10 = 100; clicks_after = clicks x (1 - share x 0.398) where share is the user-set fraction of searches showing an AI answer</dd></div>
+        <div><dt>Sample</dt><dd>Lajpat Nagar dental clinic: crawlers blocked 0/25, JS-rendered copy 0/20, LocalBusiness schema 15/15, no answer block 0/15, sitemap dated 2026-10-12 15/15, no llms.txt 0/10 -&gt; score 30/100, band Invisible. Clicks 4200/mo, share 0.42, loss 0.398: 0.42 x 0.398 = 0.16716; 4200 x (1 - 0.16716) = 4200 x 0.83284 = 3497.93 -&gt; 3498 clicks left; 4200 - 3498 = 702 clicks lost a month (16.7%).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-check/">Open build</a>
+        <a href="/builds/tools/ai-visibility-check/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-check/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-check/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Air purifier CADR sizing calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">Air purifier CADR sizing calculator — how much purifier your room and today's AQI actually need</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/air-purifier-cadr-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>Q_req = (area_m2 x ceiling_m) x ACH(pm2.5); eACH = CADR / room volume; margin = CADR/Q_req - 1; C_ss = (P*kv*C_out)/(k0+kv+CADR/V) with P=0.8, kv=0.8, k0=0.2</dd></div>
+        <div><dt>Sample</dt><dd>300 sq ft (27.871 m2) x 2.75 m = 76.6 m3; outdoor AQI 285 -&gt; PM2.5 115.5 -&gt; 4.8 ACH; Q_req = 76.6 x 4.8 = 367.9 m3/h (216.5 CFM). Xiaomi 4 Lite at 360 m3/h = 4.70 eACH, margin -2.1%, steady state 13.0 ug/m3, tau 10.5 min.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/air-purifier-cadr/">Open build</a>
+        <a href="/builds/tools/air-purifier-cadr/spec.md">Spec</a>
+        <a href="/builds/tools/air-purifier-cadr/draft.md">Draft</a>
+        <a href="/builds/tools/air-purifier-cadr/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AP Police 2027 application clock — days left and hours per advertised post</h2><span class="pill">staging</span></div>
+      <p class="concept">AP Police 2027 — 1,534 posts and the 19-day application clock (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/ap-police-2027-application-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-16</dd></div>
+        <div><dt>Computes</dt><dd>prep_days = (prelims - max(apply_by, now)) / 86400000; study_hours = prep_days x hours_per_day; per_post = study_hours / posts_in_pool; share = posts_in_pool / 1534; used = (now - open) / (close - open). Weights: stream 1, post 1, hours/day 1; apply_by buffer fixed at 2 days before close.</dd></div>
+        <div><dt>Sample</dt><dd>Constable, SCT PC (Civil) 542 posts, 4 h/day, read 2026-12-01 18:39 IST: prep days 47.71 -&gt; study hours 47.71 x 4 = 190.83 -&gt; per post 190.83 / 542 = 0.352 hours; share 542/1534 = 35.3%; days to close 14.93; window used 21.4%. Same 4 h against 21 women-warder posts = 9.087 h/post; against SI civil 253 posts over 75.71 prep days = 1.197 h/post.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ap-police-2027-application-clock/">Open build</a>
+        <a href="/builds/tools/ap-police-2027-application-clock/spec.md">Spec</a>
+        <a href="/builds/tools/ap-police-2027-application-clock/draft.md">Draft</a>
+        <a href="/builds/tools/ap-police-2027-application-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Two Delhies — the CPCB vs US AQI scale converter</h2><span class="pill">staging</span></div>
+      <p class="concept">Why your phone says 464 and CPCB says 285 — the two-scale AQI converter (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/aqi-scale-converter/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-04-02</dd></div>
+        <div><dt>Computes</dt><dd>I = I_lo + (C - C_lo) / (C_hi - C_lo) * (I_hi - I_lo), applied twice: once over the CPCB PM2.5/PM10 bands (concentration truncated to a whole number) and once over the US EPA 2024 bands. Gap = US - CPCB. GRAP stage read from the CPCB index at 201 / 301 / 401 / 450.</dd></div>
+        <div><dt>Sample</dt><dd>C = 320 ug/m3 PM2.5. CPCB: 401 + (320-251)/(500-251)*(500-401) = 428 (Severe). US EPA: 301 + (320-225.4)/(325.4-225.4)*(500-301) = 489 (Hazardous). Gap +61. Reproduces AQI.in's published 489 from its published 320.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aqi-scale-checker/">Open build</a>
+        <a href="/builds/tools/aqi-scale-checker/spec.md">Spec</a>
+        <a href="/builds/tools/aqi-scale-checker/draft.md">Draft</a>
+        <a href="/builds/tools/aqi-scale-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Bank holiday checker — is the branch open on 3 December?</h2><span class="pill">staging</span></div>
+      <p class="concept">December 2026 bank holiday calendar — the state-wise board (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/bank-holidays/december-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>closed(office,day) = Sunday OR 2nd Saturday OR 4th Saturday OR RBI holiday(office,day); national closure share = 100 x (offices closed / 34), weight 1 per office; month(office) = count of closed days 1-31 December</dd></div>
+        <div><dt>Sample</dt><dd>Panaji, 3 December 2026 (Thursday): RBI holiday = Feast of St. Francis Xavier, so 1 of 34 offices closed -&gt; 1/34*100 = 2.94%. Panaji month: Sundays 6,13,20,27 (4) + 2nd Sat 12 + 4th Sat 26 (2) + holidays 3,19,25 (3) = 9 closed, 31-9 = 22 open = 70.97%. Verified headless in jsdom on 2026-12-03.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/bank-holiday-checker/">Open build</a>
+        <a href="/builds/tools/bank-holiday-checker/spec.md">Spec</a>
+        <a href="/builds/tools/bank-holiday-checker/draft.md">Draft</a>
+        <a href="/builds/tools/bank-holiday-checker/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>CAT 2026 Score to Percentile Band</h2><span class="pill">staging</span></div>
@@ -431,6 +221,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-aqi-station-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Delhi's last CNG auto — the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi's last CNG auto — 1 January 2027 is the final day a new CNG three-wheeler can be registered (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/cng-auto-registration-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>cng_per_km = cng_price / cng_km_per_kg; ev_per_km = tariff * kwh_per_km; km_total = km_day * days_month * 12 * years; cng_total = cng_on_road + km_total*cng_per_km + cng_maint*12*years; ev_total = ev_on_road - incentive + km_total*ev_per_km + ev_maint*12*years; gap = cng_total - ev_total; breakeven = (ev_on_road - incentive - cng_on_road) / save_month</dd></div>
+        <div><dt>Sample</dt><dd>Delhi, 100 km/day, 26 days/month, 5 years, CNG Rs 86.98/kg at 32 km/kg, Rs 8/kWh at 0.055 kWh/km, CNG on-road Rs 2,75,000, e-auto on-road Rs 3,50,000, incentive Rs 50,000, servicing Rs 2,250 vs Rs 750. cng_per_km = 86.98/32 = Rs 2.718125; ev_per_km = 8*0.055 = Rs 0.44; km_total = 100*26*12*5 = 156,000 km. CNG = 275000 + 424027.50 + 135000 = Rs 8,34,027.50. E-auto = 350000 - 50000 + 68640 + 45000 = Rs 4,13,640. gap = Rs 4,20,387.50 in favour of the e-auto. save_month = 2.278125*2600 + 1500 = Rs 7,423.125. net upfront = 350000 - 50000 - 275000 = Rs 25,000 -&gt; break-even 3.37 months, month 4. Days to the Delhi cut-off from 3 Dec 2026: 29.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-cng-auto-cutoff/">Open build</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-cng-auto-cutoff/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi Outdoor Window</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's outdoor window — the hour-by-hour go/no-go for a run, a walk or a school drop</p>
       <dl>
@@ -446,6 +251,81 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-outdoor-window/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Cancelled Flight — What You Are Owed</h2><span class="pill">staging</span></div>
+      <p class="concept">DGCA refund and compensation calculator: refund deadline by payment channel, cash compensation by block time, capped at basic fare plus fuel charge</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE — consumer-rights site (not yet registered)</code> &rarr; <code>/flight-cancelled-refund-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2026-12-11</dd></div>
+        <div><dt>Computes</dt><dd>refund_deadline = request_date + window(channel) [card 7, agent 14, cash 0 days]; compensation = min(band(block), basic_fare+fuel) where band = 5000 if block&lt;=1h, 7500 if &lt;=2h, else 10000, payable only if told &lt;24h or not told; total_claim = amount_paid + compensation</dd></div>
+        <div><dt>Sample</dt><dd>Block 2.25 h, basic fare + fuel Rs 6,400, paid Rs 7,920, told &lt;24 h, card booking, requested 2026-12-05 =&gt; band Rs 10,000 capped to Rs 6,400, deadline 2026-12-12, total claim Rs 14,320</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/dgca-cancelled-flight-refund/">Open build</a>
+        <a href="/builds/tools/dgca-cancelled-flight-refund/spec.md">Spec</a>
+        <a href="/builds/tools/dgca-cancelled-flight-refund/draft.md">Draft</a>
+        <a href="/builds/tools/dgca-cancelled-flight-refund/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The EMI Repricing Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">The repricing calendar — which banks move your EMI on 5 December, and which wait until April (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/home-loan-emi-repricing-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18</dd></div>
+        <div><dt>Computes</dt><dd>EMI = P*r*(1+r)^n/((1+r)^n-1), r = annual rate/1200; tenure at new rate with old EMI n' = -ln(1 - P*r'/EMI)/ln(1+r'); extra interest (raise EMI) = (EMI'-EMI)*n; extra interest (stretch tenure) = EMI*(n'-n); lag days = reset date - 4 Dec 2026</dd></div>
+        <div><dt>Sample</dt><dd>P = 50,00,000, rate 7.50%, n = 360, +50 bps, reset 1 Apr 2027. EMI at 7.50% = 5,000,000 x 0.00625 x 1.00625^360 / (1.00625^360 - 1) = 34,960.73 -&gt; Rs 34,961. At 8.00% = 36,688.23 -&gt; Rs 36,688, an increase of Rs 1,727/month. Holding the old EMI at 8.00% gives n' = 461.6 months, i.e. +102 months, extra interest 34,960.73 x 461.6 - 50,00,000 - (34,960.73 x 360 - 50,00,000) = Rs 35.53 lakh. Lag from 4 Dec 2026 to 1 Apr 2027 = 118 days.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/emi-repricing-clock/">Open build</a>
+        <a href="/builds/tools/emi-repricing-clock/spec.md">Spec</a>
+        <a href="/builds/tools/emi-repricing-clock/draft.md">Draft</a>
+        <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>EV charger capacity index — how many of India's chargers can actually charge a car</h2><span class="pill">staging</span></div>
+      <p class="concept">How Many Chargers Can Actually Charge a Car - India EV capacity index</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-capacity-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>cars_per_day = stations x points_per_station x operational_rate x connector_fit_rate x usable_hours x average_kW / kWh_per_topup; days_to_cycle_fleet = registered_electric_cars / cars_per_day</dd></div>
+        <div><dt>Sample</dt><dd>Chandigarh: 36 stations x 4 points = 144 installed points; x 0.85 operational = 122.4; x 0.75 connector fit = 91.8 usable car-compatible points; x 8 h x 30 kW = 22,032 kWh/day; / 30 kWh per top-up = 734 cars/day; 3,147 registered electric cars / 734.4 = 4.3 days to cycle the fleet; combined weight 0.85 x 0.75 = 63.75% of installed points usable for a car</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ev-charger-capacity-index/">Open build</a>
+        <a href="/builds/tools/ev-charger-capacity-index/spec.md">Spec</a>
+        <a href="/builds/tools/ev-charger-capacity-index/draft.md">Draft</a>
+        <a href="/builds/tools/ev-charger-capacity-index/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>FASTag local pass calculator — annual pass, monthly pass or pay per trip?</h2><span class="pill">staging</span></div>
+      <p class="concept">The ₹1,500 toll local pass lands on the Rajmargyatra app today — which plaza near you qualifies (tollplazanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/fastag-local-pass-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>C_trip = 12*c*T; C_month = 12*M; C_annual = A (1500 outside municipal limits, 3000 inside); cheapest = min of the three. Break-even annual = A/(12*T) crossings/month, monthly = M/T. WIS = 100*(0.50*Sv + 0.30*Br + 0.20*Cv) with Sv = (C_month-A)/C_month capped 1, Br = (c - A/(12T))/(A/(12T)) capped 1, Cv = C_trip/A capped 1.</dd></div>
+        <div><dt>Sample</dt><dd>T=Rs85, c=40, M=Rs350, plaza outside municipal limits: C_trip = 12*40*85 = Rs40,800; C_month = 12*350 = Rs4,200; C_annual = Rs1,500. Break-even annual = 1500/1020 = 1.4706 crossings/month, monthly = 350/85 = 4.1176. Sv = (4200-1500)/4200 = 0.642857 -&gt; 32.14; Br = (40-1.4706)/1.4706 = 26.2 capped 1 -&gt; 30.00; Cv = 40800/1500 = 27.2 capped 1 -&gt; 20.00. WIS = 82.14 -&gt; 82. Verdict: buy the annual local pass; saves Rs2,700/year vs the monthly pass and Rs39,300/year vs paying per trip.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fastag-local-pass-calculator/">Open build</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/fastag-local-pass-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Fog timetable board — is your train on the 46-service cut list?</h2><span class="pill">staging</span></div>
+      <p class="concept">The fog timetable — 46 trains cut from 1 December and the ones only trimmed (railwaystationnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/fog-train-cancellation/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2027-03-02</dd></div>
+        <div><dt>Computes</dt><dd>FEI = 0.55*C + 0.25*W + 0.20*P, rounded and clamped 0-100; C = order cover (100 cancelled that day, 70 inside window but runs, 40 in order outside window, 0 not in order), W = 100*(1 - days_to_travel/14) floored at 0, P = fog overlay (100 dense-fog day for the origin sub-division, 50 the day either side, 0 otherwise); bands 0-24 low, 25-49 moderate, 50-74 high, 75-100 act now</dd></div>
+        <div><dt>Sample</dt><dd>Train 14618 Amritsar-Purnia Court Jansewa Express, travel 10 Dec 2026, scored 2 Dec 2026: C=100 (inside 1 Dec 2026-28 Feb 2027, fully cancelled), 8 days to travel so W=100*(1-8/14)=42.857, Punjab dense-fog days are 2-3 Dec so P=0; 0.55*100 + 0.25*42.857 + 0.20*0 = 55 + 10.714 + 0 = 65.714 -&gt; 66 (high, act now)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-timetable-board/">Open build</a>
+        <a href="/builds/tools/fog-timetable-board/spec.md">Spec</a>
+        <a href="/builds/tools/fog-timetable-board/draft.md">Draft</a>
+        <a href="/builds/tools/fog-timetable-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Fog Train Risk Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Fog-season train cancellation tracker — score your train from the railway order, the IMD warning and your departure hour</p>
       <dl>
@@ -459,6 +339,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/fog-train-risk-clock/spec.md">Spec</a>
         <a href="/builds/tools/fog-train-risk-clock/draft.md">Draft</a>
         <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>IIT 6,000-seat ladder — how many of the new seats reach your course, category and year</h2><span class="pill">staging</span></div>
+      <p class="concept">6,000 new IIT seats in Robotics, Physical AI and Space - the 2027 seat map (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/iit-6000-new-seats-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-06-30</dd></div>
+        <div><dt>Computes</dt><dd>seats(year) = level_total x (year_index / phase_years), capped at level_total, where level_total comes from the published split (Robotics 2,500 BTech / 1,200 Master's / 1,300 PhD; Space 500 / 300 / 200); seats_in_category = seats(year) x (category_seats_2026 / 18,826) with Open 7,655, EWS 1,880, OBC-NCL 5,071, SC 2,818, ST 1,402; seats_per_campus = seats(year) / 6 existing partner IITs or / 23 IITs; share_of_today = seats(year) / 18,826</dd></div>
+        <div><dt>Sample</dt><dd>B.Tech, Robotics and Physical AI, Open category, ten-year ramp, 2027: 2,500 x (1/10) = 250 seats; 250 x (7,655/18,826) = 250 x 0.40662 = 101.65 -&gt; 102 seats in the Open pool; 250 / 6 = 41.7 per partner IIT; 250 / 23 = 10.9 per IIT nationally; 250 / 18,826 = 1.3% of today's 18,826 seats. Eight-year ramp instead: 313 seats, 127 in the Open pool.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/iit-6000-seat-ladder/">Open build</a>
+        <a href="/builds/tools/iit-6000-seat-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/iit-6000-seat-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/iit-6000-seat-ladder/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Leaflet map kit</h2><span class="pill">staging</span></div>
@@ -506,6 +401,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/mlff-penalty-calculator/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The near-me ledger — two searches, one customer, two prices</h2><span class="pill">staging</span></div>
+      <p class="concept">Near me is AI-proof — the portfolio defence memo</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/near-me-ledger/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-12-05</dd></div>
+        <div><dt>Computes</dt><dd>near_me_share = N/(N+C); cost_per_enquiry = CPC/(cvr/100); monthly_bill = leads x cost_per_enquiry; annual_saving = 12 x (city_bill - near_me_bill); cpc_ratio = city_cpc/near_cpc; PFS = 100 x [0.35x(69/72) + 0.25x(62/72) + 0.25x(59/62) + 0.15x(1 - 136/565)]</dd></div>
+        <div><dt>Sample</dt><dd>Dentist, Delhi: N=27100, C=2900, CPC $0.91 vs $3.54, cvr 5%, 100 enquiries. Share 27100/30000 = 90.33%. Cost per enquiry 0.91/0.05 = $18.20 vs 3.54/0.05 = $70.80. Monthly bill 100x18.20 = $1,820 vs 100x70.80 = $7,080. Annual saving 12x(7080-1820) = 12x5260 = $63,120. Ratio 3.54/0.91 = 3.89x. PFS = 100x(0.35x0.95833 + 0.25x0.86111 + 0.25x0.95161 + 0.15x0.75929) = 100x0.90249 = 90.2.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/near-me-ai-proof/">Open build</a>
+        <a href="/builds/tools/near-me-ai-proof/spec.md">Spec</a>
+        <a href="/builds/tools/near-me-ai-proof/draft.md">Draft</a>
+        <a href="/builds/tools/near-me-ai-proof/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>NTA date conflict checker — do the official exam dates agree?</h2><span class="pill">staging</span></div>
+      <p class="concept">The NTA date ledger — one table for the three dates NTA publishes for the same exam</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/nta-exam-date-conflict-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>DCI = 40*S + 25*G + 20*O + 15*P, where S = (union-intersection)/union of published days, G = min(last-first,14)/14, O = NTA sources differing from the newest NTA set / (NTA sources - 1), P = 1 - min(days to first date, 60)/60</dd></div>
+        <div><dt>Sample</dt><dd>CSIR-UGC NET Dec 2026 on 2026-12-02: 3 sources, union 5 days, intersection 0 -&gt; S=1.0000 (40.00); gap 19-&gt;27 Dec = 8 days -&gt; G=0.5714 (14.29); 1 of 2 NTA sources differs from the newest -&gt; O=0.5000 (10.00); 17 days out -&gt; P=0.7167 (10.75). DCI = 40.00+14.29+10.00+10.75 = 75.04 -&gt; 75 (No common ground).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/nta-date-conflict-checker/">Open build</a>
+        <a href="/builds/tools/nta-date-conflict-checker/spec.md">Spec</a>
+        <a href="/builds/tools/nta-date-conflict-checker/draft.md">Draft</a>
+        <a href="/builds/tools/nta-date-conflict-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>One Day Trip Near Me</h2><span class="pill">staging</span></div>
       <p class="concept">Every one-day trip within your tank, priced — fuel, tolls and cost per head for the nearest day trips</p>
       <dl>
@@ -521,6 +446,51 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>P-256 Certificate Clock</h2><span class="pill">staging</span></div>
+      <p class="concept">The 15 March 2027 certificate clock — Chrome stops trusting ECDSA P-256 CAs and Indian small-business sites have 100 days</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/p256-certificate-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>score = 50 x [a CA cert in the chain has a P-256 key] + 40 x min(E,365)/365 (E = days the last-expiring cert stays valid past 2027-03-15) + 10 x [no CA cert pasted], capped at 100; planner: last_safe_issue = 2027-03-15 - validity_days, exposure = max(0, issue_date + validity_days - 2027-03-15)</dd></div>
+        <div><dt>Sample</dt><dd>Sample chain: RSA-2048 leaf expiring 2027-06-01, signed by a P-256 CA expiring 2028-01-08. Trigger 50 + exposure 40 x min(299,365)/365 = 40 x 299/365 = 32.8 + incompleteness 0 = 82.8 of 100, band Urgent. Planner at 90 days issued 2026-12-05: expiry 2027-03-05, last safe issue 2027-03-15 - 90 = 2026-12-15 (10 days left), exposure max(0, 2027-03-05 - 2027-03-15) = 0 days; the same 90-day term issued 2026-12-20 gives exposure 5 days.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/p256-certificate-clock/">Open build</a>
+        <a href="/builds/tools/p256-certificate-clock/spec.md">Spec</a>
+        <a href="/builds/tools/p256-certificate-clock/draft.md">Draft</a>
+        <a href="/builds/tools/p256-certificate-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>PCS 6 December — the leave-by clock</h2><span class="pill">staging</span></div>
+      <p class="concept">UP PCS Prelims is on 6 December in all 75 districts — the centre, timing and admit-card board (examcentrenearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/pcs-2026-leave-by-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-06</dd></div>
+        <div><dt>Computes</dt><dd>entry_opens = start - 90; gate_shut = start - 45; arrive_by = gate_shut - buffer; leave_by = arrive_by - travel; paper_ends = start + 120</dd></div>
+        <div><dt>Sample</dt><dd>Paper I, start 09:30 = 570 min. entry_opens = 570-90 = 480 = 08:00. gate_shut = 570-45 = 525 = 08:45. buffer 15 -&gt; arrive_by 510 = 08:30. travel 40 -&gt; leave_by 470 = 07:50. paper_ends 690 = 11:30.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pcs-dec6-leave-by/">Open build</a>
+        <a href="/builds/tools/pcs-dec6-leave-by/spec.md">Spec</a>
+        <a href="/builds/tools/pcs-dec6-leave-by/draft.md">Draft</a>
+        <a href="/builds/tools/pcs-dec6-leave-by/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Public Toilet Gap Index</h2><span class="pill">staging</span></div>
+      <p class="concept">Public Toilet Gap Index — one functional toilet for every 63,636 people (toiletsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>toiletsnearme</code> &rarr; <code>/public-toilet-gap-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-14</dd></div>
+        <div><dt>Computes</dt><dd>people_per_complex = population / functional_complexes; seats_per_1000 = seats / population * 1000; women_share = women_seats / seats; required_seats = floating_population * (0.5/35 + 0.5/25); shortfall = required_seats - seats; multiple = required_seats / seats</dd></div>
+        <div><dt>Sample</dt><dd>Nagpur, 3500000 people, 55 functional complexes, 465 seats, 168 women's seats, floating population 500000: people per complex = 3500000 / 55 = 63,636; seats per 1,000 = 465 / 3500000 * 1000 = 0.133; women's share = 168 / 465 = 36.1%; required = 500000 * (0.5/35 + 0.5/25) = 500000 * 0.0342857 = 17,143 seats; shortfall = 17143 - 465 = 16,678 seats; multiple = 17143 / 465 = 36.9x. Cross-checks on the same model: Mumbai 12442373 / 10684 = 1,165 people per block; Bengaluru 10000000 / 907 = 11,025 people per toilet.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/public-toilet-gap-index/">Open build</a>
+        <a href="/builds/tools/public-toilet-gap-index/spec.md">Spec</a>
+        <a href="/builds/tools/public-toilet-gap-index/draft.md">Draft</a>
+        <a href="/builds/tools/public-toilet-gap-index/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
       <p class="concept">Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder (rationcardofficernearme)</p>
       <dl>
@@ -534,6 +504,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ration-ekyc-throughput/spec.md">Spec</a>
         <a href="/builds/tools/ration-ekyc-throughput/draft.md">Draft</a>
         <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Stadium to bed — stay overnight or drive back? Khelo India 2026 district venues</h2><span class="pill">staging</span></div>
+      <p class="concept">Khelo India's five district venues sit 90-180 km from Hyderabad - the stadium-to-bed board (hotelnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/khelo-india-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-22</dd></div>
+        <div><dt>Computes</dt><dd>depart = start - (km/speed + 1.5h); home = end + km/speed + 0.5h; night = 1 if depart&lt;05:00 or home&gt;22:30; fuel = 2*km*(price/mileage); stay = fuel + room + party*2*meal; score = 40*night + 25*min(awake/14,1) + 20*[stay/head&lt;=fuel/head] + 15*min(party,4)/4</dd></div>
+        <div><dt>Sample</dt><dd>Khammam 180 km, 09:00-17:00, 3 people, 15 km/l at Rs107, room Rs1800, meal Rs250, 55 km/h: drive 3.27h -&gt; depart 04:14 (night=1 -&gt; 40); awake 16.55h -&gt; 25; fuel 360km*Rs7.13=Rs2568 (Rs856/head) vs stay Rs5868 (Rs1956/head) -&gt; 0; party 15*3/4=11.25. Score 76.25 = book the bed. Mahabubnagar 90 km same inputs: depart 05:51, awake 13.28h, score 34.95 = drive it.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/stadium-to-bed/">Open build</a>
+        <a href="/builds/tools/stadium-to-bed/spec.md">Spec</a>
+        <a href="/builds/tools/stadium-to-bed/draft.md">Draft</a>
+        <a href="/builds/tools/stadium-to-bed/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Cashless at 70 — Tamil Nadu's 70+ hospital bill splitter</h2><span class="pill">staging</span></div>
+      <p class="concept">Cashless at 70 — Tamil Nadu's 70+ hospital board (hospitalsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>hospitalsnearme</code> &rarr; <code>/tamil-nadu/70-plus-cashless/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-04 &middot; hard stop 2026-12-15</dd></div>
+        <div><dt>Computes</dt><dd>eligible = (age &gt;= 70) AND resident AND procedure in the 2,054-package list; ceiling = 500000 + (2300000 if high-end else 2000000); insurer = min(bill, 500000); corpus = min(bill - insurer, ceiling - 500000); you = bill - insurer - corpus</dd></div>
+        <div><dt>Sample</dt><dd>{'input': {'age': 74, 'resident': True, 'existing_cover': 'none', 'procedure': 'standard package', 'bill_inr': 1200000}, 'output': {'eligible': True, 'ceiling_inr': 2500000, 'insurer_inr': 500000, 'corpus_inr': 700000, 'you_inr': 0}, 'arithmetic': 'insurer = min(12,00,000, 5,00,000) = 5,00,000; corpus = min(12,00,000 - 5,00,000, 25,00,000 - 5,00,000) = 7,00,000; you = 12,00,000 - 5,00,000 - 7,00,000 = 0. Weights: insurer 20% of the ceiling, corpus 80%.', 'second_run': 'age 74, high-end procedure, bill 30,00,000 -&gt; insurer 5,00,000, corpus 23,00,000 (capped), you 2,00,000, against a 28,00,000 ceiling'}</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/tn-70plus-cashless-hospital/">Open build</a>
+        <a href="/builds/tools/tn-70plus-cashless-hospital/spec.md">Spec</a>
+        <a href="/builds/tools/tn-70plus-cashless-hospital/draft.md">Draft</a>
+        <a href="/builds/tools/tn-70plus-cashless-hospital/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>PCS 2025 Reset Exposure Index</h2><span class="pill">staging</span></div>
@@ -566,6 +566,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Wedding Tailoring Deadline Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">The 7 December dates are the last ones — wedding tailoring deadline calculator</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>tailorshopnearme</code> &rarr; <code>/wedding-tailoring-deadline/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-02 &middot; hard stop 2026-12-12</dd></div>
+        <div><dt>Computes</dt><dd>lead_days = stitch_days + 5 x (fittings - 1) + buffer; hand_over = wedding_date - lead_days; slack = hand_over - today; verdict from slack (&gt;=7 comfortable, 1-6 tight, 0 today is the last day, &lt;0 missed)</dd></div>
+        <div><dt>Sample</dt><dd>Plain blouse (stitch_days 12, buffer 5), 2 fittings, wedding 2026-12-12, today 2026-11-30: lead = 12 + 5 x (2-1) + 5 = 22 days; hand over by 2026-12-12 - 22 = 2026-11-20; slack = 2026-11-20 - 2026-11-30 = -10 days, missed by 10. Fallback computed on the same model: alteration (2 + 0 + 2 = 4 days) -&gt; hand over by 2026-12-08, +8 days, works. Cross-check on the same run: semi-stitched lehenga (30, 3 fittings, buffer 5 = 45 days) for the 2027-01-15 season opener lands on 2026-12-01, slack +1, tight; heavy bridal (45, 4 fittings, buffer 5 = 65 days) landed on 2026-11-11, missed by 19.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/wedding-tailoring-deadline/">Open build</a>
+        <a href="/builds/tools/wedding-tailoring-deadline/spec.md">Spec</a>
+        <a href="/builds/tools/wedding-tailoring-deadline/draft.md">Draft</a>
+        <a href="/builds/tools/wedding-tailoring-deadline/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Winter EV Range</h2><span class="pill">staging</span></div>
       <p class="concept">Winter EV range — what a Delhi December morning actually leaves of your range (EVchargersnearme)</p>
       <dl>
@@ -582,19 +597,34 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
-      <div class="card-head"><h2>The EV Ledger &mdash; 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
-      <p class="concept">India registered 3,45,026 EVs in November 2026; the whole public charger fleet is 67,702 units and only 571 can fast-charge a car &mdash; a monthly register that prints both halves and the revision trail (EVchargersnearme)</p>
+      <div class="card-head"><h2>EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
+      <p class="concept">The November EV ledger — 3,44,725 registrations, and the charger count behind them</p>
       <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T3 &middot; SHIP NOW &middot; score 40/45</dd></div>
+        <div><dt>Type</dt><dd><code>tracker</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-ledger/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; re-issued on the first Vahan print of each month &middot; hard stop 2027-01-31</dd></div>
-        <div><dt>Computes</dt><dd>car_capable_fast = fastA + fastB; chargers_per_1000 = C &divide; E &times; 1000; evs_per_charger = E &divide; C; cars_per_fast = K &divide; (fastA + fastB); fast_needed = K &divide; T; shortfall = fast_needed &minus; car_capable_fast. Weights: C +1.0, fastA +1.0, fastB +1.0, E &minus;1.0, K +1.0, T &minus;1.0</dd></div>
-        <div><dt>Sample</dt><dd>C = 67,702 &middot; fastA = 545 &middot; fastB = 26 &middot; E = 3,45,026 &middot; K = 34,540 &middot; T = 20 &rarr; car-capable = <b>571</b> (0.84%); <b>196.22</b> chargers per 1,000 EVs; <b>5.10</b> EVs per charger; <b>60.49</b> cars per fast charger; needed 1,727, short <b>1,156</b> (3.02&times;)</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>car_capable_fast = fastA + fastB; chargers_per_1000 = C / E * 1000; evs_per_charger = E / C; cars_per_fast = K / (fastA + fastB); fast_needed = K / T; shortfall = fast_needed - car_capable_fast</dd></div>
+        <div><dt>Sample</dt><dd>C=67,702 chargers, fastA=545 (120-240 kW), fastB=26 (above 240 kW), E=3,45,026 EVs registered in Nov 2026, K=34,540 electric cars in Nov 2026, T=20 target cars per fast charger. car_capable_fast = 545 + 26 = 571 (0.84% of 67,702). chargers_per_1000 = 67,702 / 3,45,026 x 1000 = 196.22. evs_per_charger = 3,45,026 / 67,702 = 5.10. cars_per_fast = 34,540 / 571 = 60.49. fast_needed = 34,540 / 20 = 1,727; shortfall = 1,727 - 571 = 1,156, which is 3.02x the current car-capable base.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/trackers/ev-ledger/">Open build</a>
         <a href="/builds/trackers/ev-ledger/spec.md">Spec</a>
         <a href="/builds/trackers/ev-ledger/draft.md">Draft</a>
         <a href="/builds/trackers/ev-ledger/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Five gold rate sites, five numbers, one morning</h2><span class="pill">staging</span></div>
+      <p class="concept">Gold rate near me — jeweller board comparison (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-near-me/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-12-04</dd></div>
+        <div><dt>Computes</dt><dd>landed_24k_per_gram = (spot_usd_per_oz / 31.1035) * usd_inr * (1 + duty) * (1 + gst); bill = r24 * k * grams * (1 + making + wastage) * (1 + 0.03) + hallmark, where k = 1.000 / 0.916 / 0.750 for 24K / 22K / 18K</dd></div>
+        <div><dt>Sample</dt><dd>Spot $3,727.26/oz, USD/INR 92.97, duty 15%, GST 3%: 3727.26 / 31.1035 = $119.8341/g; x 92.97 = Rs 11,140.98; x 1.15 = Rs 12,812.12; x 1.03 = Rs 13,196.49 per gram (Simrahi published Rs 13,197, a Rs 0.51 rounding difference). Bill, 22K 10 g, making 12%, wastage 0%, hallmark Rs 45: at IBJA Rs 11,543.90/g metal = 115,439.00, making = 13,852.68, subtotal = 129,291.68, GST 3% = 3,878.75, + 45 = Rs 1,33,215.43; at News Adda Rs 12,117.20/g the same chain = Rs 1,39,829.02; gap Rs 6,613.59 (4.96%).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/gold-rate-near-me/">Open build</a>
+        <a href="/builds/trackers/gold-rate-near-me/spec.md">Spec</a>
+        <a href="/builds/trackers/gold-rate-near-me/draft.md">Draft</a>
+        <a href="/builds/trackers/gold-rate-near-me/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Vaikuntha Dwara Darshan Ticket Clock</h2><span class="pill">staging</span></div>
@@ -611,37 +641,7 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/tirumala-vaikuntha-dwara-clock/draft.md">Draft</a>
         <a href="/builds/trackers/tirumala-vaikuntha-dwara-clock/meta.json">meta.json</a></p>
     </article>
-    <article class="card">
-      <div class="card-head"><h2>Five gold rate sites, five numbers, one morning</h2><span class="pill">staging</span></div>
-      <p class="concept">On 4 December 2026 eight Indian boards quoted 24K gold between &#8377;1,26,025 and &#8377;1,32,188 per 10 g &mdash; a &#8377;6,163 spread. The board that reconciles them, and prices your chain at every one (NEW NICHE)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-near-me/</code> &middot; fastest host: mapsnearme jeweller directory</dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; tracker lives 365 days &middot; hard stop 2027-12-04</dd></div>
-        <div><dt>Computes</dt><dd>landed_24k = (spot_usd_per_oz &divide; 31.1035) &times; usd_inr &times; 1.15 duty &times; 1.03 GST; bill = r24 &times; k &times; grams &times; (1 + making + wastage) &times; 1.03 + hallmark, with k = 1.000 / 0.916 / 0.750 for 24K / 22K / 18K</dd></div>
-        <div><dt>Sample</dt><dd>Spot $3,727.26, &#8377;92.97: 3,727.26 &divide; 31.1035 = $119.8341/g &times; 92.97 = &#8377;11,140.98 &times; 1.15 = &#8377;12,812.12 &times; 1.03 = <b>&#8377;13,196.49/g</b> (Simrahi published &#8377;13,197). 22K 10 g, 12% making, &#8377;45 hallmark: at IBJA &#8377;11,543.90/g &rarr; metal 1,15,439.00 + making 13,852.68 + GST 3,878.75 + 45 = <b>&#8377;1,33,215.43</b>; at News Adda &#8377;12,117.20/g &rarr; <b>&#8377;1,39,829.02</b>; gap <b>&#8377;6,613.59</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/gold-rate-near-me/">Open build</a>
-        <a href="/builds/trackers/gold-rate-near-me/spec.md">Spec</a>
-        <a href="/builds/trackers/gold-rate-near-me/draft.md">Draft</a>
-        <a href="/builds/trackers/gold-rate-near-me/meta.json">meta.json</a></p>
-    </article>
 <div class="type">Guides — static explainers</div>
-    <article class="card">
-      <div class="card-head"><h2>India Biennale 2026 venue board</h2><span class="pill">staging</span></div>
-      <p class="concept">23 venues, 108 days, 50 lakh expected visitors &mdash; the board that says which venue is open on the date you can actually go (mapsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>guides</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/india-biennale-2026-venues/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-06, before the 7 Dec inauguration &middot; hard stop 2027-03-21</dd></div>
-        <div><dt>Computes</dt><dd>day_of_run = (chosen_date &minus; 2026-12-04) + 1; days_left = 2027-03-21 &minus; chosen_date; total run = 28 + 31 + 28 + 21 = 108; each venue returns closed only if an announced closure covers the chosen date</dd></div>
-        <div><dt>Sample</dt><dd>2026-12-06 &rarr; day_of_run = 2 + 1 = <b>3</b>, days_left = <b>105</b>, Purana Qila = <b>Closed &mdash; inauguration</b>. 2027-01-01 &rarr; day 28 + 1 = <b>29</b>, days_left <b>79</b>, all listed open. 2027-03-22 &rarr; day <b>109</b>, outside the run.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/india-biennale-2026/">Open build</a>
-        <a href="/builds/india-biennale-2026/spec.md">Spec</a>
-        <a href="/builds/india-biennale-2026/draft.md">Draft</a>
-        <a href="/builds/india-biennale-2026/meta.json">meta.json</a></p>
-    </article>
     <article class="card">
       <div class="card-head"><h2>Aadhaar centre near me — the page that answers the query</h2><span class="pill">staging</span></div>
       <p class="concept">Fulfil the Aadhaar-centre intent the deleted demo property was ranking for at position 36-57, with real depth and no invented fees</p>

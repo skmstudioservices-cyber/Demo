@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight cancelled — what the DGCA rules say you are owed | SKM Lab</title>
+<meta name="description" content="Enter your booking and the page prints the refund deadline and the cash compensation the DGCA cancellation rules provide, with the arithmetic shown.">
+<style>
+  :root{
+    --ink:#101418; --muted:#5b6673; --line:#e2e6ea; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#0b5cd5; --accent-soft:#eaf1fd; --ok:#0f7a4a; --warn:#a8560a; --bad:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 64px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+  .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;max-width:64ch}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  h2{font-size:16px;margin:0 0 14px;letter-spacing:.01em}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
+  input,select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button{margin-top:20px;width:100%;padding:12px 16px;border:0;border-radius:9px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  button:hover{background:#0a4fb8}
+  .out{margin-top:22px}
+  .verdict{background:var(--accent-soft);border:1px solid #c9dcfb;border-radius:12px;padding:18px 20px}
+  .verdict .big{font-size:22px;font-weight:700;margin:0 0 6px}
+  .verdict p{margin:6px 0 0;color:#25303b}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:14px;font-size:14px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-variant-numeric:tabular-nums}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:14px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+  .money{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:5px;background:#fdf0e6;color:var(--warn)}
+  .flag.ok{background:#e8f5ee;color:var(--ok)}
+  .flag.bad{background:#fdeceb;color:var(--bad)}
+  .src{font-size:12px;color:var(--muted);margin-top:14px}
+  .src a{color:var(--muted)}
+  footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">SKM Lab · prototype · sample logic, real rules</p>
+  <h1>Your flight was cancelled. What are you actually owed?</h1>
+  <p class="sub">Under the DGCA's cancellation rules, a cancelled flight means a full refund on a fixed clock — and cash compensation if you were told late. Enter the booking and this page prints both numbers, with the arithmetic shown.</p>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <h2>The booking</h2>
+    <form id="f" autocomplete="off">
+      <label for="channel">How did you pay for the ticket?</label>
+      <select id="channel">
+        <option value="card">Airline website or app — paid by card / UPI</option>
+        <option value="agent">Travel agent or portal (MakeMyTrip, Goibibo, Paytm Travel, EaseMyTrip)</option>
+        <option value="cash">Cash at the airline's own office</option>
+      </select>
+
+      <label for="requested">Date you asked for the refund</label>
+      <input type="date" id="requested" value="2026-12-05">
+      <p class="hint">Use the date you wrote to the airline, not the date the flight was cancelled.</p>
+
+      <label for="notified">When were you told the flight was cancelled?</label>
+      <select id="notified">
+        <option value="early">Two weeks or more before departure</option>
+        <option value="late">Less than two weeks, but at least 24 hours before</option>
+        <option value="verylate">Less than 24 hours before, or only at the airport</option>
+        <option value="never">I was never told — I found out myself</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="block">Scheduled block time (hours)</label>
+          <input type="number" id="block" value="2.25" step="0.25" min="0.25" max="15">
+        </div>
+        <div>
+          <label for="fare">One-way basic fare + fuel charge (₹)</label>
+          <input type="number" id="fare" value="6400" step="100" min="0">
+          <p class="hint">The cap on cash compensation.</p>
+        </div>
+      </div>
+
+      <label for="paid">Total amount you paid (₹)</label>
+      <input type="number" id="paid" value="7920" step="100" min="0">
+
+      <button type="submit">Work out what I am owed</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>The rule being applied</h2>
+    <table>
+      <thead><tr><th>If the airline told you</th><th>It must offer</th></tr></thead>
+      <tbody>
+        <tr><td>2 weeks or more before departure</td><td>Alternate flight or full refund — your choice</td></tr>
+        <tr><td>Under 2 weeks, but 24 hours or more before</td><td>Alternate flight or full refund — your choice</td></tr>
+        <tr><td>Under 24 hours, or not at all</td><td>Alternate flight, or full refund <strong>plus cash compensation</strong></td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Block time</th><th>Cash compensation (up to)</th></tr></thead>
+      <tbody>
+        <tr><td>Up to 1 hour</td><td class="money">₹5,000</td></tr>
+        <tr><td>1 to 2 hours</td><td class="money">₹7,500</td></tr>
+        <tr><td>Over 2 hours</td><td class="money">₹10,000</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:10px">Compensation is capped at the one-way basic fare plus fuel charge when that is lower. Refund clock: 7 days to a card, 14 days on an agent booking, immediate for cash.</p>
+    <p class="src">Bands as published in DGCA CAR Section 3, Series M, Part IV and the airline passenger-rights pages, read 5 December 2026. <a href="https://www.dgca.gov.in/" rel="nofollow">dgca.gov.in</a></p>
+  </section>
+</div>
+
+<section class="out hidden" id="out">
+  <div class="verdict">
+    <p class="big" id="headline">—</p>
+    <p id="verdictLine">—</p>
+    <dl class="kv">
+      <dt>Refund due</dt><dd id="kRefund">—</dd>
+      <dt>Deadline</dt><dd id="kDeadline">—</dd>
+      <dt>Status today</dt><dd id="kStatus">—</dd>
+      <dt>Cash compensation</dt><dd id="kComp">—</dd>
+      <dt>Total you can claim</dt><dd id="kTotal">—</dd>
+    </dl>
+  </div>
+
+  <div class="grid" style="margin-top:20px">
+    <div class="card">
+      <h2>The arithmetic</h2>
+      <dl class="kv" id="arith"></dl>
+    </div>
+    <div class="card">
+      <h2>What to do, in order</h2>
+      <ol class="steps">
+        <li><strong>Do not cancel the ticket yourself.</strong> Ask the airline in writing to confirm the flight is cancelled, and screenshot the booking and the fare paid.</li>
+        <li><strong>Refuse a credit shell</strong> unless you genuinely want one. On a cancellation the rule gives you a refund, and a voucher is valid only with your written consent.</li>
+        <li><strong>Request the refund in writing</strong> through the airline's site, app or care email — a phone call leaves no record.</li>
+        <li><strong>If the deadline passes</strong>, write to the airline's nodal officer, then file on AirSewa and the National Consumer Helpline with the PNR, the fare and your written request attached.</li>
+        <li><strong>Keep the receipts</strong> for any replacement ticket — the fare difference is a separate claim, and it is the part most people forget.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Prototype for the SKM Lab build queue. The rules are the published DGCA bands; the dates and amounts are yours. This page is arithmetic, not legal advice, and it cannot make an airline pay — the airline decides each case. Built 5 December 2026.
+</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const DAY = 86400000;
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const fmt = d => d.toLocaleDateString("en-IN", {day:"2-digit", month:"short", year:"numeric"});
+
+function compensation(block, farePlusFuel){
+  let band;
+  if (block <= 1) band = 5000;
+  else if (block <= 2) band = 7500;
+  else band = 10000;
+  const cap = farePlusFuel;
+  const payable = Math.min(band, cap);
+  return {band, cap, payable, capped: payable < band};
+}
+
+function refundWindow(channel){
+  if (channel === "card") return {days:7, label:"7 days (card / UPI)"};
+  if (channel === "agent") return {days:14, label:"14 days (agent or portal booking)"};
+  return {days:0, label:"immediate, at the airline's office (cash)"};
+}
+
+function run(e){
+  e.preventDefault();
+  const channel = $("channel").value;
+  const requested = new Date($("requested").value + "T00:00:00");
+  const notified = $("notified").value;
+  const block = parseFloat($("block").value) || 0;
+  const farePlusFuel = parseFloat($("fare").value) || 0;
+  const paid = parseFloat($("paid").value) || 0;
+  const today = new Date("2026-12-05T00:00:00"); // prototype reference date
+
+  const w = refundWindow(channel);
+  const deadline = new Date(requested.getTime() + w.days * DAY);
+  const daysSince = Math.floor((today - requested) / DAY);
+  const daysLeft = Math.ceil((deadline - today) / DAY);
+
+  const lateTold = (notified === "verylate" || notified === "never");
+  const comp = compensation(block, farePlusFuel);
+  const compPayable = lateTold ? comp.payable : 0;
+
+  // headline
+  let head, line, statusFlag;
+  if (lateTold){
+    head = "Full refund plus " + inr(compPayable) + " cash compensation";
+    line = "You were told late or not at all, so the rules give you the refund and a cash payment on top of it — capped at your basic fare plus fuel charge.";
+  } else {
+    head = "Full refund, your choice of an alternate flight";
+    line = "You were told in time, so the rules give you a refund or a rebooking — but no separate cash compensation.";
+  }
+  if (daysLeft < 0){
+    statusFlag = '<span class="flag bad">overdue</span>';
+  } else if (daysLeft <= 3){
+    statusFlag = '<span class="flag">due soon</span>';
+  } else {
+    statusFlag = '<span class="flag ok">inside the window</span>';
+  }
+
+  $("headline").textContent = head;
+  $("verdictLine").textContent = line;
+  $("kRefund").textContent = inr(paid) + " — full amount paid, no deduction";
+  $("kDeadline").textContent = w.days === 0
+      ? "Same day, at the airline's office"
+      : fmt(deadline) + "  (" + w.label + ")";
+  $("kStatus").innerHTML = (w.days === 0 ? "" : daysSince + " days since you asked · ") + statusFlag;
+  $("kComp").textContent = lateTold
+      ? inr(compPayable) + (comp.capped ? "  (capped from " + inr(comp.band) + ")" : "  (band " + inr(comp.band) + ")")
+      : "Not payable — you were told in time";
+  $("kTotal").textContent = inr(paid + compPayable);
+
+  $("arith").innerHTML = [
+    ["Refund clock", w.days === 0 ? "0 days (cash at the office)" : w.days + " days from the date you asked"],
+    ["Requested", fmt(requested)],
+    ["Deadline", w.days === 0 ? "same day" : fmt(deadline)],
+    ["Days elapsed", daysSince + " day" + (daysSince === 1 ? "" : "s")],
+    ["Compensation band", lateTold ? inr(comp.band) + " for " + block + " h block time" : "not triggered"],
+    ["Fare + fuel cap", inr(comp.cap)],
+    ["Compensation payable", inr(compPayable)],
+    ["Refund", inr(paid)],
+    ["Total claim", inr(paid + compPayable)]
+  ].map(([k,v]) => "<dt>" + k + "</dt><dd>" + v + "</dd>").join("");
+
+  $("out").classList.remove("hidden");
+  $("out").scrollIntoView({behavior:"smooth", block:"start"});
+}
+$("f").addEventListener("submit", run);
+</script>
+</body>
+</html>

@@ -13352,5 +13352,75 @@
   "source_trend": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fc36f0c3-a849-4e65-84a0-68c9d5b51ed9.pdf",
   "notion": "https://app.notion.com/p/42dd732a925f819ca94ec32a0d29f8f8",
   "notion_url": "https://app.notion.com/p/42dd732a925f819ca94ec32a0d29f8f8"
+ },
+ {
+  "slug": "ml-dsa-key-upgrade-checklist-indian-dev-teams",
+  "title": "The ML-DSA key upgrade checklist for Indian dev teams — which key, by when, and the one command that does it",
+  "verdict": "WEAK",
+  "notion_score": 25,
+  "revival": 5,
+  "tier": "T0",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 90,
+  "site": "Nowhere in the portfolio. skmtools serves Indian small businesses, not sysadmins; the near-me cluster answers 'where is the nearest X'. Nearest possible home is an appendix table on skmtools' PQC checker.",
+  "how_it_works": "A one-page table: current key algorithm (P-256, ED25519, Curve25519), the replacement (P-384, RSA-4096, ML-DSA), the deadline that applies, and the exact command to rotate — plus the four things that broke for people who did it this week.",
+  "build": "Turn the two Hacker News posts of 4-5 Dec 2026 (Seth Larson's key-upgrade walkthrough, and the 'what broke when I enabled PQC for Git and SSH' note) into a table with one tested command per row. Test each command in a container before publishing. 4 hours, most of it testing.",
+  "build_hours": 4,
+  "money": "Nothing directly. No buyer in the query, and skmtools' audit enquiry is a weak match for a sysadmin.",
+  "pros": [
+   "The HN front page carried four PQC posts in 24 hours on 5 Dec 2026 — the interest is real and it is developer interest",
+   "The commands are public and reproducible, so the data cost is near zero",
+   "It is the natural appendix to the PQC readiness board, which is a buildable card"
+  ],
+  "cons": [
+   "No site in the portfolio has a developer audience — the forced-connection sentence needs a clause, which is the tell",
+   "GitHub, Cloudflare and every security blog already answer this; there is no gap to own",
+   "A wrong command locks someone out of their own server, so the risk sits on the least valuable page in the run"
+  ],
+  "fix": "Do not build it as a page. Build it as the last section of the PQC readiness board on skmtools, where the reader has just been told their domain fails and needs the next step.",
+  "reuse_as": "A reference table — key type, replacement, deadline, command — as the footer of the PQC checker at skmtools. Earns the visit without a page.",
+  "revisit_after": "2027-06-30",
+  "keywords": "\"upgrade ssh key to ml-dsa\"; \"pqc ssh key\"; \"ed25519 to ml-dsa\"; \"post quantum pgp key\". No sourced search volume — do not print a figure until one is attributable.",
+  "data_needed": "Key algorithms in current use, replacement targets, the deadline each maps to, and one tested command per row. Sources: sethmlarson.dev (4 Dec 2026), nordlenord.github.io (5 Dec 2026), NIST FIPS 204.",
+  "risk": "Low, with one hard rule: every command must be tested before publishing. Do not imply any named CA or vendor is compromised — the eMudhra weak-key story stays an attributed allegation, never a finding.",
+  "source_trend": "https://news.ycombinator.com/front?day=2026-12-05",
+  "notion_url": "https://app.notion.com/p/42dd732a925f810daeeddc3e7e821238",
+  "revival_reason": "Rises to 5 only as an appendix to the PQC readiness board. As a standalone page it stays at 3 — no host site, no developer audience."
+ },
+ {
+  "slug": "microsoft-60000-buyout-hiring-chill-board",
+  "title": "Microsoft's 60,000 voluntary buyout and the 2027 hiring-chill board",
+  "verdict": "WEAK",
+  "notion_score": 20,
+  "revival": 0,
+  "tier": "T0",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "Nowhere. Nothing in the portfolio serves job seekers: the near-me cluster answers 'where is the nearest X' and the tools cluster answers a business owner's question about their own visibility.",
+  "how_it_works": "A board tracking the 2026-27 technology hiring contraction in India: buyout schemes, hiring freezes, campus offer revocations, and the state-wise IT headcount trend, refreshed monthly.",
+  "build": "Needs a primary-source spine — company filings and press releases for the buyouts, NASSCOM and EPFO payroll data for the headcount trend — and a monthly refresh. The first version is a table; the collection is the work. 12 hours, then 3 hours a month.",
+  "build_hours": 12,
+  "money": "Nothing on the current portfolio. On a careers site it would earn display revenue and a job-board affiliate; there is no careers site.",
+  "pros": [
+   "'microsoft 60000 employee voluntary buyout' was a top-20 Indian trending search on 5 Dec 2026, at 20K+ searches in a third-party mirror of Google Trends",
+   "The headcount trend is a number nobody publishes cleanly for India",
+   "It recurs: every quarter brings a new round"
+  ],
+  "cons": [
+   "No host site, no audience, no buyer",
+   "It is a layoff story. Monetising it for traffic reads as profiting from other people's job losses, and the brand-safety list warns against exactly that shape",
+   "The primary data is not published at the speed the trend needs — the card would be speculation within a day"
+  ],
+  "fix": "None that keeps it honest. The fix would be 'buy a careers site first', and even then this is the wrong story to open with.",
+  "reuse_as": "Nothing. This is a kill, not a park — no tool, table or checklist form rescues it.",
+  "revisit_after": "never",
+  "keywords": "\"microsoft voluntary buyout\"; \"microsoft 60000 employees\"; \"layoff news india\". Volume of 20K+ from tallyrake.com, 5 Dec 2026 — a third-party estimate, not Google's published figure.",
+  "data_needed": "Microsoft's own statements and filings; NASSCOM and EPFO payroll data for the Indian trend. None of it is collectable from a primary source at the speed the trend needs.",
+  "risk": "Brand safety: layoff content monetised for traffic reads as exploiting job losses. No site in the portfolio has standing to cover it. Kill on fit and brand grounds, not on the numbers.",
+  "source_trend": "https://tallyrake.com/trending/",
+  "notion_url": "https://app.notion.com/p/42dd732a925f811499b6cadf30013ee6",
+  "revival_reason": "0 — no host site, no buying intent, and a layoff story the owner has no standing to cover. Re-proposing it should be treated as a scoring error."
  }
 ]
