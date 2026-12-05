@@ -56,4 +56,4 @@ Reason: the brand-safety list bars political content, no site has standing, and 
 - **Data needed:** ECI press notes for the schedule announcement (eci.gov.in); term expiries published by ECI - Manipur 13 Mar 2027, Goa 14 Mar 2027, Punjab 16 Mar 2027, Uttarakhand 28 Mar 2027, UP 22 May 2027; EC state review visits to be completed by 15 Dec 2026 (The Daily Jagran, 13 Oct 2026; Gandhi News, 10 Nov 2026). Polling dates Feb-Mar 2027 are UNCONFIRMED.
 - **Risk:** HIGH BRAND-SAFETY. Political controversy is on the off-limits list. Even a purely factual booth-address page sits inside a political news cycle, and any framing error on a poll date becomes a partisan story. Attribute every date to the Commission; never forecast a result, a turnout or a winner.
 - **Source trend:** https://www.cnbctv18.com/india/assembly-elections-2027-poll-schedule-five-states-january-20030405.htm (2026-11-09)
-- **Notion card:** https://app.notion.com/p/42dd732a925f818db251f142556f7c9b
+- **Notion card:** https://app.notion.com/p/42dd732a925f81c9804ee22dcc9000b8
