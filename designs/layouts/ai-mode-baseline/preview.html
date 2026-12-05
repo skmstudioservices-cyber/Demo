@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Click Share Calculator | What AI Answers Took From Your Search Traffic</title>
+<meta name="description" content="Search Console now reports clicks from AI Overviews and AI Mode. Paste four numbers from your property and get your AI click share, classic CTR and the ratio between them. Nothing leaves the page.">
+<style>
+:root{
+  --paper:#f6f2e9;
+  --paper-2:#efe9dc;
+  --card:#fffdf7;
+  --ink:#1a1813;
+  --dim:#6d6557;
+  --rule:#ddd4c2;
+  --rule-2:#c8bca6;
+  --accent:#a8411f;
+  --accent-soft:#f2e2d8;
+  --good:#3d6b4a;
+  --good-soft:#e4ece1;
+  --warn:#8a6410;
+  --mono:ui-monospace,"SFMono-Regular","JetBrains Mono","IBM Plex Mono",Menlo,Consolas,monospace;
+  --serif:"Instrument Serif","Iowan Old Style",Charter,"Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,"Helvetica Neue",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15140f;--paper-2:#1c1a15;--card:#211e18;--ink:#f1eade;--dim:#a2977f;
+    --rule:#332e24;--rule-2:#47402f;--accent:#e07a4c;--accent-soft:#33211a;
+    --good:#8fbd94;--good-soft:#1e2a20;--warn:#d9a94e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.65 var(--sans);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(0,0,0,.028) 27px 28px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.035) 27px 28px)}}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 72px}
+header{padding:48px 0 26px;border-bottom:2px solid var(--rule-2);margin-bottom:30px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font:400 clamp(2rem,4.6vw,3.1rem)/1.06 var(--serif);margin:0 0 16px;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{color:var(--dim);max-width:60ch;margin:0 0 18px;font-size:1.02rem}
+.provenance{font:11px/1.6 var(--mono);color:var(--dim);letter-spacing:.02em;border-left:2px solid var(--rule-2);padding-left:12px}
+.provenance a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+h2{font:400 1.4rem/1.2 var(--serif);margin:40px 0 6px;letter-spacing:-.01em}
+h2 .num{font:600 10px/1 var(--mono);color:var(--accent);letter-spacing:.16em;display:block;margin-bottom:8px}
+.lede{color:var(--dim);margin:0 0 16px;font-size:.94rem;max-width:64ch}
+
+/* ---- facts strip ---- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-2);background:var(--card);margin:26px 0 0}
+.facts div{padding:16px 18px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:400 1.5rem/1 var(--serif);margin-bottom:5px}
+.facts span{font:10px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);display:block}
+@media(max-width:640px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--rule)}.facts div:last-child{border-bottom:0}}
+
+/* ---- calculator ---- */
+.calc{background:var(--card);border:1px solid var(--rule-2);border-top:3px solid var(--accent);padding:24px 24px 22px;margin-top:18px}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.calc-head h3{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0;color:var(--dim)}
+.calc-head .src{font:10.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+input{width:100%;padding:10px 12px;font:15px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:2px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.75rem;color:var(--dim);margin-top:4px;line-height:1.4}
+
+.out{margin-top:22px;border-top:1px solid var(--rule-2);padding-top:18px}
+.headline{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.headline .big{font:400 3.4rem/0.95 var(--serif);font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:-.02em}
+.headline .cap{font:10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-bottom:6px}
+.bar{display:flex;height:14px;margin:16px 0 8px;border:1px solid var(--rule-2);overflow:hidden;background:var(--paper-2)}
+.bar i{display:block;height:100%;transition:width .25s ease}
+.bar .classic{background:var(--rule-2)}
+.bar .ai{background:var(--accent)}
+.bar-key{display:flex;gap:18px;font:10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.bar-key s{display:inline-block;width:9px;height:9px;margin-right:6px;text-decoration:none;vertical-align:middle}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-size:.88rem;color:var(--dim)}
+.row b{font:600 .98rem/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.good b{color:var(--good)}
+.formula{font:12px/1.85 var(--mono);color:var(--ink);background:var(--paper-2);border-left:3px solid var(--rule-2);padding:14px 16px;overflow-x:auto;white-space:pre;margin-top:12px}
+.caveat{font:11px/1.6 var(--mono);color:var(--dim);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font:600 9.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.025)}}
+tbody tr:hover{background:var(--accent-soft)}
+td.yes{color:var(--good);font-weight:600}
+td.no{color:var(--accent);font-weight:600}
+.note{font:11px/1.6 var(--mono);color:var(--dim);margin-top:10px}
+
+/* ---- faq ---- */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:600 1rem/1 var(--mono);color:var(--accent)}
+details[open] summary::after{content:"\2212"}
+details p{margin:10px 0 0;font-size:.9rem;color:var(--dim);max-width:66ch}
+
+.cta{display:block;margin:34px 0 0;background:var(--accent);color:#fff;text-decoration:none;padding:15px 22px;text-align:center;font-weight:600;letter-spacing:.01em}
+.cta:hover{background:var(--ink);color:var(--paper)}
+.cta-note{text-align:center;font:11px/1.6 var(--mono);color:var(--dim);margin-top:9px}
+footer{border-top:2px solid var(--rule-2);margin-top:44px;padding-top:18px;color:var(--dim);font:11.5px/1.7 var(--mono)}
+footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">skmtools &middot; free calculator &middot; no signup</div>
+  <h1>Search Console now counts AI clicks. What share of yours came from <em>an AI answer</em>?</h1>
+  <p class="sub">Since 1 December 2026 the Generative AI performance report in Search Console shows clicks and CTR for AI Overviews and AI Mode, not just impressions. Paste four numbers from your own property and this page gives you your AI click share, your classic CTR, and what an AI impression is worth against a blue link.</p>
+  <p class="provenance">Announced by Google Search Central, 1 December 2026 &mdash; <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">developers.google.com/search/blog/2026/12/search-generative-ai-insights</a><br>
+  Runs entirely in this page. No request, no account, no send.</p>
+</header>
+
+<div class="facts">
+  <div><b>1 Dec 2026</b><span>Clicks and CTR added to the report</span></div>
+  <div><b>Combined</b><span>AI Overviews + AI Mode, one line</span></div>
+  <div><b>No API</b><span>Read it by hand or export CSV</span></div>
+</div>
+
+<h2><span class="num">01</span>Your four numbers</h2>
+<p class="lede">Two screens in Search Console, same date range. Use <strong>Web &rarr; Search results</strong> for the first pair and the <strong>Generative AI performance report</strong> for the second. 28 days is the cleanest window; the newest day is preliminary and moves.</p>
+
+<div class="calc">
+  <div class="calc-head">
+    <h3>Inputs</h3>
+    <div class="src">Defaults are a worked example, not a benchmark.</div>
+  </div>
+  <div class="grid">
+    <div>
+      <label for="wImp">Web impressions</label>
+      <input id="wImp" type="number" min="0" step="1" value="100000">
+      <div class="hint">Performance &rarr; Search results, web, total impressions.</div>
+    </div>
+    <div>
+      <label for="wClk">Web clicks</label>
+      <input id="wClk" type="number" min="0" step="1" value="2400">
+      <div class="hint">Same screen, total clicks. This figure already contains the AI clicks.</div>
+    </div>
+    <div>
+      <label for="gImp">AI impressions</label>
+      <input id="gImp" type="number" min="0" step="1" value="40000">
+      <div class="hint">Generative AI performance &rarr; Search &rarr; impressions.</div>
+    </div>
+    <div>
+      <label for="gClk">AI clicks</label>
+      <input id="gClk" type="number" min="0" step="1" value="660">
+      <div class="hint">Same report &rarr; clicks. Blank if the report has not populated.</div>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="headline">
+      <div class="big" id="share">&mdash;</div>
+      <div class="cap">AI click share<br>of all web clicks</div>
+    </div>
+    <div class="bar"><i class="classic" id="barClassic" style="width:72.5%"></i><i class="ai" id="barAi" style="width:27.5%"></i></div>
+    <div class="bar-key"><span><s style="background:var(--accent)"></s>AI clicks</span><span><s style="background:var(--rule-2)"></s>Classic clicks</span></div>
+
+    <div class="row"><span>AI impressions</span><b id="aiImp">&mdash;</b></div>
+    <div class="row"><span>Classic clicks (web &minus; AI)</span><b id="cClk">&mdash;</b></div>
+    <div class="row"><span>Classic impressions (web &minus; AI)</span><b id="cImp">&mdash;</b></div>
+    <div class="row"><span>AI CTR</span><b id="aiCtr">&mdash;</b></div>
+    <div class="row"><span>Classic CTR</span><b id="clCtr">&mdash;</b></div>
+    <div class="row"><span>AI impression share</span><b id="aiShare">&mdash;</b></div>
+    <div class="row"><span>AI CTR &divide; classic CTR</span><b id="ratio">&mdash;</b></div>
+    <div class="row good"><span>Clicks short of classic CTR on the same impressions</span><b id="short">&mdash;</b></div>
+  </div>
+
+  <div class="caveat">Google's help page states the Generative AI report &ldquo;includes data from the Web search type in the Performance report&rdquo;. So AI clicks sit inside your web clicks. Never add the two together &mdash; subtract.</div>
+</div>
+
+<h2><span class="num">02</span>The formula, with your numbers substituted</h2>
+<div class="formula" id="formula">Enter four numbers above.</div>
+
+<h2><span class="num">03</span>Worked example &mdash; the default inputs</h2>
+<p class="lede">100,000 web impressions, 2,400 web clicks, 40,000 AI impressions, 660 AI clicks. Every output is a ratio of those four figures. No weight is applied, no coefficient is estimated: each input enters at 1.0, unscaled.</p>
+<div class="formula">AI click share      = 660 / 2,400 x 100                = 27.50%
+AI impression share = 40,000 / 100,000 x 100          = 40.00%
+AI CTR              = 660 / 40,000 x 100              = 1.65%
+Classic clicks      = 2,400 - 660                     = 1,740
+Classic impressions = 100,000 - 40,000                = 60,000
+Classic CTR         = 1,740 / 60,000 x 100            = 2.90%
+Ratio               = 1.65 / 2.90                     = 0.57
+Clicks at par       = 40,000 x 0.0290                 = 1,160
+Shortfall           = 1,160 - 660                     = 500 clicks</div>
+<p class="note">Read the ratio first. 0.57 means an impression inside an AI answer earned 57% of what a classic impression earned on this property. Read the shortfall second: 500 clicks is what the same 40,000 impressions would have produced at the classic rate.</p>
+
+<h2><span class="num">04</span>What the report gives you, and what it does not</h2>
+<p class="lede">These are the limits that decide whether a number is worth quoting. All from Google's own documentation and help page, December 2026.</p>
+<div class="tw">
+<table>
+  <thead><tr><th>You want</th><th>Available</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>Clicks and CTR from AI features</td><td class="yes">Yes</td><td>Added 1 December 2026, globally.</td></tr>
+    <tr><td>Impressions by page, country, device, date</td><td class="yes">Yes</td><td>Same dimensions as the Performance report.</td></tr>
+    <tr><td>AI Overviews and AI Mode split apart</td><td class="no">No</td><td>One combined line for Search.</td></tr>
+    <tr><td>Position inside the AI answer</td><td class="no">No</td><td>Not reported.</td></tr>
+    <tr><td>The queries that triggered it</td><td class="no">No</td><td>Only topic-level impression bands in Insights.</td></tr>
+    <tr><td>Access through the Search Console API</td><td class="no">No</td><td>Export or read the UI by hand.</td></tr>
+    <tr><td>Discover AI performance</td><td class="yes">Separate</td><td>Its own report, clicks since 1 December 2026.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Source: Google Search Console Help, &ldquo;Generative AI performance report (Search)&rdquo;, and the Google Search Central blog post of 1 December 2026.</p>
+
+<h2><span class="num">05</span>Sample baseline &mdash; twelve properties, computed by this page</h2>
+<p class="lede">These rows are <strong>sample data</strong>, generated in the shape a real pull fills. They are not measurements and must not be quoted as such. Every column is computed from the same formula as the calculator above.</p>
+<div class="tw">
+<table>
+  <thead><tr><th>Property</th><th>Web imp.</th><th>AI imp.</th><th>AI clicks</th><th>AI click share</th><th>Classic CTR</th><th>Ratio</th></tr></thead>
+  <tbody id="tbody"></tbody>
+</table>
+</div>
+
+<h2><span class="num">06</span>Questions this page gets asked</h2>
+<details open><summary>Why is my AI click share higher than my AI impression share, or the other way round?</summary>
+<p>They measure different things. Impression share says how much of your visibility now happens inside an AI answer. Click share says how much of your traffic does. A property can be shown constantly in AI answers and still take most of its clicks from blue links, which is exactly the pattern the ratio column is built to expose.</p></details>
+<details><summary>The numbers do not add up to my Performance report total.</summary>
+<p>They should not. The Generative AI report is a slice of the Web search type in Performance, so AI clicks are already inside your web clicks and AI impressions inside your web impressions. The classic figures on this page are the remainder after subtraction. If you add the AI line to the web total you double-count and inflate both.</p></details>
+<details><summary>Can I automate this with the Search Console API?</summary>
+<p>Not as of December 2026. The Generative AI performance report is not exposed through the Search Console API, so the figures have to be read from the UI or exported as CSV. That is the reason this calculator exists as a manual paste.</p></details>
+<details><summary>Which date range should I use?</summary>
+<p>28 days, ending three days before today. The most recent day in the report is preliminary and can move by a few percent as data settles. Comparing a preliminary day against a settled month is the most common way to get a fake trend.</p></details>
+<details><summary>What is a good ratio?</summary>
+<p>There is no published benchmark from Google, and any average you see elsewhere is a third-party estimate over someone else's site list. Treat your own ratio as a baseline and watch it move. A ratio below 1.0 means AI impressions convert worse than classic ones on your property; above 1.0 means better.</p></details>
+<details><summary>Does a high AI click share mean I am losing traffic?</summary>
+<p>Not on its own. If total clicks are flat or rising while AI click share climbs, AI surfaces are adding clicks, not replacing them. The share only becomes a warning when total clicks fall and the classic pool shrinks faster than the AI pool grows.</p></details>
+<details><summary>Why does the AI impression share look impossible, like 80%?</summary>
+<p>Because impressions are counted per property and an AI answer can show several of your links at once while counting as one impression, or the reverse, depending on the view. Check the chart total against the table total before you trust an extreme share &mdash; Google documents that they can differ.</p></details>
+
+<a class="cta" href="/audit/">Run the visibility audit on your domain &rarr;</a>
+<p class="cta-note">Free check, 12 signals, no account. It reads your live pages, not your Search Console.</p>
+
+<footer>
+  Built by SKM Studio, 5 December 2026. Source: Google Search Central, &ldquo;Deeper insights into your Search generative AI and property group performance in Search Console&rdquo;, 1 December 2026; Google Search Console Help, Generative AI performance report.<br>
+  Every figure on this page is &ldquo;as reported by Search Console&rdquo;. Google has published no industry benchmark for AI click share. Nothing is stored or sent.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var el = function(id){ return document.getElementById(id); };
+  var num = function(id){ var v = parseFloat(el(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  var pc = function(x, d){ return isFinite(x) ? x.toFixed(d === undefined ? 2 : d) + "%" : "\u2014"; };
+  var int = function(x){ return Math.round(x).toLocaleString("en-IN"); };
+
+  function compute(){
+    var wImp = num("wImp"), wClk = num("wClk"), gImp = num("gImp"), gClk = num("gClk");
+
+    var cClk = Math.max(wClk - gClk, 0);
+    var cImp = Math.max(wImp - gImp, 0);
+
+    var share   = wClk  > 0 ? (gClk / wClk) * 100 : NaN;      // AI click share
+    var aiShare = wImp  > 0 ? (gImp / wImp) * 100 : NaN;      // AI impression share
+    var aiCtr   = gImp  > 0 ? (gClk / gImp) * 100 : NaN;      // AI CTR
+    var clCtr   = cImp  > 0 ? (cClk / cImp) * 100 : NaN;      // classic CTR
+    var ratio   = (isFinite(aiCtr) && isFinite(clCtr) && clCtr > 0) ? aiCtr / clCtr : NaN;
+    var atPar   = (isFinite(clCtr) ? gImp * (clCtr / 100) : NaN);
+    var shortf  = (isFinite(atPar) ? atPar - gClk : NaN);
+
+    el("share").textContent   = pc(share, 1);
+    el("aiImp").textContent   = int(gImp);
+    el("cClk").textContent    = int(cClk);
+    el("cImp").textContent    = int(cImp);
+    el("aiCtr").textContent   = pc(aiCtr);
+    el("clCtr").textContent   = pc(clCtr);
+    el("aiShare").textContent = pc(aiShare, 1);
+    el("ratio").textContent   = isFinite(ratio) ? ratio.toFixed(2) : "\u2014";
+    el("short").textContent   = isFinite(shortf) ? (Math.round(shortf) >= 0 ? "" : "+") + int(Math.abs(shortf)) + (shortf >= 0 ? " short" : " ahead") : "\u2014";
+
+    var sp = isFinite(share) ? Math.max(0, Math.min(100, share)) : 0;
+    el("barAi").style.width = sp + "%";
+    el("barClassic").style.width = (100 - sp) + "%";
+
+    el("formula").textContent =
+      "AI click share      = " + int(gClk) + " / " + int(wClk) + " x 100" + pad(28) + "= " + pc(share) + "\n" +
+      "AI impression share = " + int(gImp) + " / " + int(wImp) + " x 100" + pad(28) + "= " + pc(aiShare) + "\n" +
+      "AI CTR              = " + int(gClk) + " / " + int(gImp) + " x 100" + pad(28) + "= " + pc(aiCtr) + "\n" +
+      "Classic clicks      = " + int(wClk) + " - " + int(gClk) + pad(28) + "= " + int(cClk) + "\n" +
+      "Classic impressions = " + int(wImp) + " - " + int(gImp) + pad(28) + "= " + int(cImp) + "\n" +
+      "Classic CTR         = " + int(cClk) + " / " + int(cImp) + " x 100" + pad(28) + "= " + pc(clCtr) + "\n" +
+      "Ratio               = " + (isFinite(aiCtr) ? aiCtr.toFixed(2) : "\u2014") + " / " + (isFinite(clCtr) ? clCtr.toFixed(2) : "\u2014") + pad(28) + "= " + (isFinite(ratio) ? ratio.toFixed(2) : "\u2014") + "\n" +
+      "Clicks at par       = " + int(gImp) + " x " + (isFinite(clCtr) ? (clCtr / 100).toFixed(4) : "\u2014") + pad(28) + "= " + (isFinite(atPar) ? int(atPar) : "\u2014") + "\n" +
+      "Shortfall           = " + (isFinite(atPar) ? int(atPar) : "\u2014") + " - " + int(gClk) + pad(28) + "= " + (isFinite(shortf) ? int(shortf) : "\u2014") + " clicks";
+  }
+  function pad(n){ return new Array(Math.max(2, n)).join(" "); }
+
+  ["wImp","wClk","gImp","gClk"].forEach(function(id){
+    el(id).addEventListener("input", compute);
+  });
+
+  // Sample rows: web impressions, web clicks, AI impressions, AI clicks.
+  // Every derived column is computed with the same function as the calculator.
+  var rows = [
+    ["sample-rest-area",   15200,  640,  5100,  89],
+    ["sample-toilets",     33400, 1100,  9800, 147],
+    ["sample-railway",      4800,  190,  1600,  18],
+    ["sample-banks",        2600,   96,   900,   7],
+    ["sample-aqi",          9100,  340,  3300,  39],
+    ["sample-pincode",     41000, 1500, 12000, 143],
+    ["sample-exam",         7300,  260,  2600,  44],
+    ["sample-cng",          5200,  180,  1800,  19],
+    ["sample-ev",           3900,  140,  1400,  12],
+    ["sample-hotels",       2100,   70,   800,   5],
+    ["sample-gym",          1700,   58,   620,   3],
+    ["sample-temples",      6300,  220,  2200,  31]
+  ];
+
+  var tb = document.getElementById("tbody");
+  rows.forEach(function(r){
+    var name = r[0], wI = r[1], wC = r[2], gI = r[3], gC = r[4];
+    var cC = Math.max(wC - gC, 0);
+    var cI = Math.max(wI - gI, 0);
+    var sh = wC > 0 ? (gC / wC) * 100 : NaN;
+    var ac = gI > 0 ? (gC / gI) * 100 : NaN;
+    var cc = cI > 0 ? (cC / cI) * 100 : NaN;
+    var rt = (isFinite(ac) && isFinite(cc) && cc > 0) ? ac / cc : NaN;
+
+    var tr = document.createElement("tr");
+    var cells = [
+      name,
+      wI.toLocaleString("en-IN"),
+      gI.toLocaleString("en-IN"),
+      gC.toLocaleString("en-IN"),
+      isFinite(sh) ? sh.toFixed(1) + "%" : "\u2014",
+      isFinite(cc) ? cc.toFixed(2) + "%" : "\u2014",
+      isFinite(rt) ? rt.toFixed(2) : "\u2014"
+    ];
+    cells.forEach(function(c, i){
+      var td = document.createElement(i === 0 ? "th" : "td");
+      if (i === 0) td.setAttribute("scope", "row");
+      td.textContent = c;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>

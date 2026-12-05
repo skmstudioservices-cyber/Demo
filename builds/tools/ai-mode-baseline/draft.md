@@ -1,108 +1,84 @@
-# Search Console now separates AI Mode from web search. Here is your AI click share.
+# Search Console now counts AI clicks. Here is the share of your traffic that came from an AI answer.
 
-On 4 December 2026 Google began rolling out dedicated Search Console reporting for AI
-Mode and AI Overviews — the first time AI-answer traffic can be separated from classic
-blue-link traffic in a first-party tool. [Source: Google Search Console AI Insights,
-Product Hunt launch, 4 December 2026.]
+On 1 December 2026 Google added clicks and average click-through rate to the Generative AI performance report in Search Console. Until that morning the report only counted impressions: you could see how often your pages appeared inside AI Overviews and AI Mode, but not whether anyone arrived. From that morning, for sites worldwide, you can count both.
 
-That matters because every AI-visibility audit until this week was inference: you asked a
-model about your brand and read the answer. Now you can count.
+That single change makes one question answerable for the first time with first-party data rather than inference: **what share of my search traffic came from an AI answer, and what is an AI impression worth against a blue link?**
 
-## What the four numbers are
+This page answers it from four numbers you can read off two screens in Search Console.
 
-Search Console reports, per property and per query:
+## What actually changed, and when
 
-- **All impressions** — everything the property appeared in.
-- **AI Mode impressions and clicks** — the conversational, follow-up-capable search surface.
-- **AI Overviews impressions and clicks** — the summarised answer above classic results.
-- **Classic web clicks** — the ordinary result.
+Three dates matter, and only one of them is the launch.
 
-Classic impressions are what is left: all impressions minus the two AI lines.
+The report itself is older. Google's help page states the generative AI performance report was rolled out to all properties worldwide on 31 August 2026, with impressions only. (Source: Google Search Console Help, "Generative AI performance report (Search)", accessed 5 December 2026.)
 
-## The arithmetic, in full
+The clicks arrived on 1 December 2026, announced the same day on the Google Search Central blog: "Starting today, we are adding clicks and average CTR to both reports." (Source: Google Search Central, "Deeper insights into your Search generative AI and property group performance in Search Console", 1 December 2026.) The same day, Google's product blog put numbers on the category: nearly a third of clicks from Search AI features go to a site the reader has not visited from Search in the past year, and among sites with daily impressions in those features, 50% see a higher CTR from them than from Search overall. (Source: blog.google, "New Google Search updates for audience and AI insights", 1 December 2026.)
 
-$$
-\text{AI click share} = \frac{\text{AI Mode clicks} + \text{AI Overviews clicks}}{\text{all clicks}} \times 100
-$$
+The third date is the argument against treating any of this as settled. Search Engine Roundtable looked at more than ten sites with a combined 165 million impressions on 2 December 2026 and found AI click-through rates from 0.09% to 4.74% — a spread of roughly 53 times. (Source: Search Engine Roundtable, "Google AI Mode & AI Overview Click Through Rates Aren't All Bad", 2 December 2026.) There is no average to compare yourself against. There is only your own number, and whether it moves.
 
-$$
-\text{Classic CTR} = \frac{\text{classic clicks}}{\text{all impressions} - \text{AI Mode impressions} - \text{AI Overviews impressions}} \times 100
-$$
+## The four numbers
 
-$$
-\text{AI CTR} = \frac{\text{AI Mode clicks} + \text{AI Overviews clicks}}{\text{AI Mode impressions} + \text{AI Overviews impressions}} \times 100
-$$
+You need two screens, one date range.
 
-$$
-\text{CTR ratio} = \frac{\text{AI CTR}}{\text{Classic CTR}}
-$$
+From **Performance → Search results**, filtered to web: total impressions and total clicks. From the **Generative AI performance report**, filtered to Search: impressions and clicks.
 
-## A worked example
+That is it. Four integers.
 
-Take a sample property with 100,000 impressions in the month.
+The trap is in how they relate. Google's help page says the Generative AI report "includes data from the Web search type in the Performance report". AI clicks are already inside your web clicks. AI impressions are already inside your web impressions. If you add the AI line to your web total you double-count, and every figure after that is wrong. You subtract.
 
-- Classic clicks: 2,400
-- AI Mode: 18,000 impressions, 396 clicks
-- AI Overviews: 22,000 impressions, 264 clicks
+## The arithmetic
 
-Then:
+AI click share is AI clicks over web clicks. Classic clicks are what remains. Classic impressions are what remains. The ratio is the only number that needs a judgement, and the judgement is arithmetic, not opinion.
 
-- All clicks = 2,400 + 396 + 264 = **3,060**
-- AI click share = 660 ÷ 3,060 × 100 = **21.6%**
-- Classic impressions = 100,000 − 18,000 − 22,000 = **60,000**
-- Classic CTR = 2,400 ÷ 60,000 × 100 = **4.00%**
-- AI Mode CTR = 396 ÷ 18,000 × 100 = **2.20%**
-- AI Overviews CTR = 264 ÷ 22,000 × 100 = **1.20%**
-- Blended AI CTR = 660 ÷ 40,000 × 100 = **1.65%**
-- CTR ratio = 1.65 ÷ 4.00 = **0.41**
+With 100,000 web impressions, 2,400 web clicks, 40,000 AI impressions and 660 AI clicks:
 
-Read that last number plainly: on this property, an AI-surface impression is worth about
-41% of a classic impression. One in five clicks now arrives inside an answer.
+- AI click share = 660 ÷ 2,400 × 100 = **27.50%**
+- AI impression share = 40,000 ÷ 100,000 × 100 = **40.00%**
+- AI CTR = 660 ÷ 40,000 × 100 = **1.65%**
+- Classic clicks = 2,400 − 660 = **1,740**
+- Classic impressions = 100,000 − 40,000 = **60,000**
+- Classic CTR = 1,740 ÷ 60,000 × 100 = **2.90%**
+- Ratio = 1.65 ÷ 2.90 = **0.57**
+- Clicks at par = 40,000 × 0.0290 = **1,160**
+- Shortfall = 1,160 − 660 = **500 clicks**
 
-## Why a near-me site should care more than a blog
+Read the ratio first. At 0.57, an impression inside an AI answer earned 57% of what a classic impression earned on that property. Read the shortfall second: the same 40,000 impressions would have produced 1,160 clicks at the classic rate, and produced 660. The gap is 500 clicks over the window.
 
-A local query is the one shape AI Mode answers confidently — it has the map, the hours and
-the phone number. If your page's job is "nearest X to me", an AI answer can satisfy the
-query without a click. The near-me network's own Search Console window (1 November – 2
-December 2026) shows restareanearme at 1,502 impressions and 22 clicks on "rest area near
-me", a 1.46% CTR against a 0.39% network average — good, and still 98.5% of impressions
-that never clicked.
+No weight, no coefficient, no click-loss rate borrowed from a study. Every output is a ratio of the four numbers you pasted, each entering at 1.0, unscaled. If the arithmetic is wrong you can see where.
 
-## What to do with the number
+## Why this is a manual calculator and not a dashboard
 
-1. Pull the four fields for your property. If AI Mode does not appear yet, the rollout has
-   not reached you and the honest answer is "not yet measurable".
-2. Compute AI click share. Above 15% means a fifth of your traffic is decided inside an
-   answer.
-3. Compare AI CTR against classic CTR. A ratio below 0.5 says your snippet is not the
-   thing being quoted.
-4. Fix the quotable facts first — hours, price, distance, a dated number — because those
-   are what an answer lifts.
+Because the report has no API. The Generative AI performance report is not exposed through the Search Console API as of December 2026, which means the numbers have to be read from the UI or exported as CSV and pasted in. (Source: seoskill.dev, "Search Console Generative AI report: what it shows", updated 1 December 2026.)
 
-## FAQ
+That is a limit, not a complaint, and it explains why every "AI traffic dashboard" this month either wants a paid connection or quietly estimates. This page estimates nothing.
 
-**Is AI Mode traffic included in my normal clicks?** As reported by Search Console, the
-AI lines are separate. Whether they are additive is exactly what this page is for: compare
-the four numbers against your pre-rollout baseline.
+## What the report will not tell you
 
-**Does this work for a small local site?** Yes, if the property has enough impressions for
-the split to be non-zero. Below a few thousand impressions a month the percentages are noise.
+It will not split AI Overviews from AI Mode. It gives one combined line for Search. It will not tell you your position inside the AI answer. It will not give you the queries that triggered it, beyond topic-level impression bands in Insights. It counts Discover separately, in its own report that also gained clicks on 1 December 2026. All of this is on Google's help page, and all of it is why a single "AI visibility score" sold as a number should be read carefully.
 
-**Why is classic impressions a subtraction and not a field?** Because Search Console
-reports the AI lines as their own rows; the remainder is the classic surface.
+## Frequently asked
 
-**Can I see which queries went to AI Mode?** The report is at property level first. Query-
-level AI splits are partial at launch.
+**Why is my AI click share higher than my AI impression share?**
+They measure different things. Impression share is how much of your visibility sits inside an AI answer; click share is how much of your traffic does. A property can be shown constantly and still take most clicks from blue links.
 
-**Is this a Google ranking factor?** No. It is a measurement, not a lever.
+**The numbers do not add up to my Performance total.**
+They should not. The AI figures are a subset of your web figures. Classic is the remainder after subtraction. Adding the two inflates both.
 
-**What is a good AI click share?** There is no published benchmark. Google has not issued
-one, and any figure you see quoted as an industry average should be treated as an estimate.
+**Can I automate this with the API?**
+Not as of December 2026. Read the UI or export CSV.
 
-## The tool
+**Which date range?**
+28 days, ending three days ago. The newest day is preliminary and moves as data settles.
 
-The calculator below runs entirely in your browser. Nothing is sent anywhere. Change any
-of the four inputs and every output recomputes.
+**What is a good ratio?**
+Google has published no benchmark. Treat your own ratio as the baseline and watch it move. Below 1.0, AI impressions convert worse than classic ones on your property; above 1.0, better.
 
-*Sources: Google Search Console AI Insights launch (Product Hunt, 4 December 2026);
-owner's Search Console export, 1 November – 2 December 2026; 30 November 2026 network audit.*
+**Does a high AI click share mean I am losing traffic?**
+Not on its own. If total clicks are flat or rising while AI click share climbs, AI surfaces are adding clicks. The share only becomes a warning when total clicks fall and the classic pool shrinks faster than the AI pool grows.
+
+**Why does an AI impression share look impossible, like 80%?**
+Impressions are aggregated by property in the chart and by page in the table, so the two totals can differ. Google documents the discrepancy. Check both before trusting an extreme share.
+
+---
+
+Four numbers in, nine outputs out, nothing sent anywhere. If you would rather someone read those four numbers off your property and tell you what they mean, the visibility audit does it for twelve signals at once.

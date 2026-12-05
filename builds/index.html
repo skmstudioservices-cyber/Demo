@@ -42,13 +42,13 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
       <div class="card-head"><h2>AI Click Share &mdash; the Search Console baseline board</h2><span class="pill">staging</span></div>
-      <p class="concept">Search Console started reporting AI Mode and AI Overviews as their own lines on 4 December 2026 &mdash; this turns the owner&rsquo;s four GSC numbers into an AI click share, a classic CTR and the ratio between them (skmtools)</p>
+      <p class="concept">Search Console added clicks and CTR to its combined AI Overviews + AI Mode report on 1 December 2026 &mdash; this turns four GSC numbers into an AI click share, a classic CTR and the ratio between them (skmtools)</p>
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-mode-baseline/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>ai_click_share = (ai_mode_clicks + aio_clicks) &divide; all_clicks &times; 100; classic_impressions = all_imp &minus; ai_mode_imp &minus; aio_imp; classic_ctr = classic_clicks &divide; classic_impressions &times; 100; ratio = ai_ctr &divide; classic_ctr</dd></div>
-        <div><dt>Sample</dt><dd>100,000 impressions, 2,400 classic clicks, AI Mode 18,000/396, AI Overviews 22,000/264 &rarr; all clicks <b>3,060</b>; AI click share <b>21.57%</b>; classic impressions 60,000; classic CTR <b>4.00%</b>; blended AI CTR <b>1.65%</b>; ratio <b>0.41</b></dd></div>
+        <div><dt>Computes</dt><dd>ai_click_share = ai_clicks &divide; web_clicks &times; 100; classic_clicks = web_clicks &minus; ai_clicks; classic_ctr = classic_clicks &divide; (web_imp &minus; ai_imp) &times; 100; ratio = ai_ctr &divide; classic_ctr; shortfall = ai_imp &times; classic_ctr &minus; ai_clicks</dd></div>
+        <div><dt>Sample</dt><dd>Web 100,000 imp / 2,400 clicks; AI 40,000 imp / 660 clicks &rarr; AI click share <b>27.50%</b>; AI impression share 40.00%; AI CTR <b>1.65%</b>; classic clicks 1,740; classic CTR <b>2.90%</b>; ratio <b>0.57</b>; <b>500 clicks</b> short of the classic rate</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/ai-mode-baseline/">Open build</a>
         <a href="/builds/tools/ai-mode-baseline/spec.md">Spec</a>

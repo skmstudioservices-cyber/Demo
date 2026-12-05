@@ -1,31 +1,28 @@
 {
   "slug": "ai-mode-baseline",
   "title": "AI Click Share — the Search Console baseline board",
-  "site": "skmtools",
-  "route": "/ai-mode-baseline/",
-  "tier": "T0",
-  "verdict": "SHIP NOW",
-  "window_days": 10,
-  "publish_by": "2026-12-08",
+  "concept": "AI Click Share — Search Console started reporting AI Mode on 4 December, and 84 properties can be baselined this week (skmtools)",
+  "build_type": "tools",
   "status": "staging",
-  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/4",
-  "source_date": "2026-12-04",
-  "formula": "ai_click_share = (ai_mode_clicks + aio_clicks) / all_clicks * 100; classic_ctr = classic_clicks / (all_imp - ai_imp) * 100; ratio = ai_ctr / classic_ctr",
-  "sample": {
-    "all_impressions": 100000,
-    "classic_clicks": 2400,
-    "ai_mode_impressions": 18000,
-    "ai_mode_clicks": 396,
-    "aio_impressions": 22000,
-    "aio_clicks": 264
+  "target_site": "skmtools",
+  "target_url_path": "/ai-mode-baseline/",
+  "tier": "T0",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-05",
+  "publish_by": "2026-12-08",
+  "hard_stop": "2026-12-15",
+  "source_trend": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+  "source_date": "2026-12-01",
+  "formula": "ai_click_share = ai_clicks / web_clicks x 100; classic_clicks = web_clicks - ai_clicks; classic_impressions = web_impressions - ai_impressions; classic_ctr = classic_clicks / classic_impressions x 100; ai_ctr = ai_clicks / ai_impressions x 100; ratio = ai_ctr / classic_ctr; clicks_at_par = ai_impressions x classic_ctr/100; shortfall = clicks_at_par - ai_clicks. Every input enters at weight 1.0, unscaled: every output is a ratio of the four pasted numbers.",
+  "sample_run": "Web impressions 100,000; web clicks 2,400; AI impressions 40,000; AI clicks 660 -> AI click share 660/2,400 = 27.50%; AI impression share 40,000/100,000 = 40.00%; AI CTR 660/40,000 = 1.65%; classic clicks 2,400-660 = 1,740; classic impressions 100,000-40,000 = 60,000; classic CTR 1,740/60,000 = 2.90%; ratio 1.65/2.90 = 0.57; clicks at par 40,000 x 0.0290 = 1,160; shortfall 1,160-660 = 500 clicks",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
   },
-  "sample_output": {
-    "all_clicks": 3060,
-    "ai_click_share_pct": 21.57,
-    "classic_impressions": 60000,
-    "classic_ctr_pct": 4.0,
-    "blended_ai_ctr_pct": 1.65,
-    "ctr_ratio": 0.4125
-  },
-  "built": "2026-12-05"
+  "promote": "Copy index.html to skmtools.pages.dev/ai-mode-baseline/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, point the CTA at /audit/, add the internal links from spec.md section 6, then replace the sample table with the measured 84-property pull and label it with the pull date.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Correction carried in this build: the report is one combined AI Overviews + AI Mode line and gained clicks on 1 December 2026, not two separate lines from 4 December."
 }
