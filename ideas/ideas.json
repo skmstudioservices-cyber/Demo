@@ -13205,5 +13205,82 @@
   "source": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
   "source_date": "2026-12-04",
   "notion": "https://app.notion.com/p/42dd732a925f8173a3addb7d2234fec9"
+ },
+ {
+  "slug": "power-cut-near-me-discom-outage-board",
+  "title": "Power cut near me — the DISCOM outage board no portfolio site owns",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 6,
+  "revival_reason": "The query is real and unserved, but every DISCOM publishes outages differently and nothing here parses them yet. Worth building the day one state's feed is confirmed parseable — not before.",
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "NEW NICHE. Nothing in the 84-repo portfolio holds electricity outage data; electricityofficernearme answers a billing-office question, not an outage one.",
+  "how_it_works": "A city + area table of scheduled and live power cuts, scraped from DISCOM outage notices (TANGEDCO, BESCOM, MSEDCL, BSES, Tata Power Delhi, Adani Electricity), with an email/WhatsApp alert for a saved area. Area-to-pincode mapping comes from digipincode-india.",
+  "build": "One state first: parse TANGEDCO's outage page into area, window start, window end; join to pincode; ship a static city page plus an alert form. 6 days for one state, 2 days per extra DISCOM.",
+  "build_hours": 48,
+  "money": "City outage pages carry the search; the alert captures the address. Inverter/UPS affiliate and local electrician lead-gen sit under the alert, not under the article.",
+  "pros": [
+   "No site in the portfolio answers it, and the query is typed during the outage itself — highest possible intent",
+   "Alert capture builds an addressable list for a utility audience",
+   "Reuses digipincode's area-to-pincode mapping and the near-me page template"
+  ],
+  "cons": [
+   "No public API anywhere; every DISCOM is a bespoke scrape that breaks without notice",
+   "Coverage gaps are punished hard — a user whose area is missing never returns",
+   "Seasonal demand: Tamil Nadu and Delhi peak in different months, so a single-state build looks dead half the year"
+  ],
+  "fix": "Build one state only, in that state's peak season, and say on the page exactly which DISCOMs are covered. Never claim national coverage from one feed.",
+  "reuse_as": "A 'is the power out in my area' widget that embeds on any of the near-me sites, fed by the same one-state parser.",
+  "revisit_after": "2027-06-01",
+  "keywords": "power cut near me · current power cut in my area · electricity outage today [city] · power shutdown schedule tomorrow · EB power cut timing",
+  "data": "DISCOM outage notices (TANGEDCO, BESCOM, MSEDCL, BSES Rajdhani/Yamuna, Tata Power Delhi, Adani Electricity); state load dispatch centre notices; area-to-pincode map from digipincode-india. No API.",
+  "data_needed": "DISCOM outage notices (TANGEDCO, BESCOM, MSEDCL, BSES Rajdhani/Yamuna, Tata Power Delhi, Adani Electricity); state load dispatch centre notices; area-to-pincode map from digipincode-india. No API.",
+  "risk": "Low. Never publish a restoration time as fact — attribute it to the DISCOM and timestamp it. No electrical-safety advice.",
+  "source": "https://trends24.org/trends/in",
+  "source_date": "2026-12-05",
+  "source_trend": "https://trends24.org/trends/in",
+  "notion": "https://app.notion.com/p/42dd732a925f81abb9a1dc17efad24ff",
+  "notion_url": "https://app.notion.com/p/42dd732a925f81abb9a1dc17efad24ff"
+ },
+ {
+  "slug": "six-day-gap-spicejet-grounded-train-alternative",
+  "title": "The six-day gap — what a grounded SpiceJet passenger can still book by train",
+  "verdict": "PARK",
+  "notion_score": 27,
+  "revival": 4,
+  "revival_reason": "The window is six days and the page needs route data that does not exist yet. Rebuild it next winter as a fog-season module, not as a SpiceJet page.",
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 6,
+  "site": "railwaystationnearme — already ranks for 'station near me' (108 impressions) and 'nearest railway station from my location' (55), Search Console 1 Nov – 2 Dec 2026.",
+  "how_it_works": "A route table for the six suspended days: the city pairs SpiceJet served, the station pair that covers each, and the airport-to-station walk for the top 12 cities. Static, dated, and taken down on 11 December.",
+  "build": "Pull SpiceJet's served city pairs from its own schedule page, match to the station records already in railwaystationnearme, and publish one table with a dated 'as of' line. 5 hours.",
+  "build_hours": 5,
+  "money": "railwaystationnearme city pages, then hotel and cab affiliate around the station. Thin: the passenger is rebooking, not shopping.",
+  "pros": [
+   "Answers a real question in the week it is asked, on a site that already ranks for the second half of it",
+   "Uses data the portfolio already holds, so the build is a join, not a scrape"
+  ],
+  "cons": [
+   "Six-day life: the page is worthless by 11 December",
+   "The airline may resume earlier or extend, making the table wrong in public",
+   "No purchase intent — the searcher wants a booking, and IRCTC owns that click"
+  ],
+  "fix": "Do not build it as a SpiceJet page. Fold the route table into the fog-season train board, which has the same shape and returns every winter.",
+  "reuse_as": "A 'flight grounded — the train that still runs' module inside the fog timetable, driven by any airline's cancellation notice.",
+  "revisit_after": "2027-11-15",
+  "keywords": "spicejet cancelled flight alternative · train instead of flight [route] · nearest railway station to airport · spicejet refund status · flights cancelled this week india",
+  "data": "BSE filing 4 Dec 2026 (pause 5–10 Dec, resume 11 Dec); DGCA winter schedule cut to 20 flights/day (News18, 5 Dec 2026); SpiceJet served city pairs; IRCTC station pairs; railwaystationnearme station records.",
+  "data_needed": "BSE filing 4 Dec 2026 (pause 5–10 Dec, resume 11 Dec); DGCA winter schedule cut to 20 flights/day (News18, 5 Dec 2026); SpiceJet served city pairs; IRCTC station pairs; railwaystationnearme station records.",
+  "risk": "Low. Report the airline's filing and the regulator's numbers as attributed fact; never predict which flights resume.",
+  "source": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fc36f0c3-a849-4e65-84a0-68c9d5b51ed9.pdf",
+  "source_date": "2026-12-04",
+  "source_trend": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fc36f0c3-a849-4e65-84a0-68c9d5b51ed9.pdf",
+  "notion": "https://app.notion.com/p/42dd732a925f819ca94ec32a0d29f8f8",
+  "notion_url": "https://app.notion.com/p/42dd732a925f819ca94ec32a0d29f8f8"
  }
 ]
