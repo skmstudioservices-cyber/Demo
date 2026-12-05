@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>P-256 Certificate Checker | Is your SSL chain caught by Chrome's 15 March 2027 deadline?</title>
+<meta name="description" content="Paste a certificate chain and this page reads it in your browser: key type, curve, signature algorithm, expiry and the days of exposure past Chrome's 15 March 2027 P-256 deadline. Free, offline, nothing uploaded.">
+<meta name="author" content="SKM Studio">
+<link rel="canonical" href="https://skm-lab.pages.dev/builds/tools/p256-certificate-clock/">
+<style>
+:root{
+  --paper:#f1f2ee; --paper-2:#e8eae4; --card:#fbfbf8; --ink:#141f28; --dim:#5d6b73;
+  --rule:#cdd3ce; --rule-2:#b3bcb8; --navy:#1e3a5f; --gold:#a8801f;
+  --stop:#9e2b25; --stop-bg:#f6e6e4; --wait:#8a5a12; --wait-bg:#f7eeda;
+  --go:#2f6b45; --go-bg:#e7f0e8;
+  --display:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"IBM Plex Sans","Segoe UI","DejaVu Sans",Verdana,sans-serif;
+  --mono:"JetBrains Mono","DejaVu Sans Mono","SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(rgba(30,58,95,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(30,58,95,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  font:16px/1.62 var(--body);
+}
+.wrap{max-width:940px;margin:0 auto;padding:30px 20px 80px}
+.kicker{font:600 10.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:6px;height:6px;background:var(--gold);display:inline-block;border-radius:50%}
+h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.06 var(--display);letter-spacing:-.015em;margin:0 0 16px}
+.lede{font-size:1.09rem;max-width:64ch;color:#25333d;margin:0 0 8px}
+.lede b{font-weight:600}
+.rule{height:1px;background:var(--rule);margin:26px 0}
+.clocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0 6px}
+.clock{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--navy);padding:16px 18px 14px}
+.clock.gold{border-top-color:var(--gold)}
+.clock .num{font:400 2.7rem/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.clock .lbl{font:600 9.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.clock .sub{font-size:.86rem;color:var(--dim);margin-top:8px;line-height:1.45}
+h2{font:400 1.62rem/1.2 var(--display);margin:44px 0 6px;letter-spacing:-.01em}
+.snum{font:600 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h3{font:600 .95rem/1.4 var(--body);margin:24px 0 8px}
+p{margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--rule);padding:18px}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--rule);background:var(--card);margin-top:16px}
+.two>.in{padding:18px}
+.two>.out{padding:18px;background:var(--paper-2);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.two>.out{border-left:0;border-top:1px solid var(--rule)}}
+textarea{width:100%;min-height:132px;font:12.5px/1.5 var(--mono);border:1px solid var(--rule-2);background:#fff;padding:11px;resize:vertical;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--navy);background:var(--navy);color:#fff;padding:11px 15px;cursor:pointer}
+button.ghost{background:transparent;color:var(--navy)}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.verdict{border:1px solid var(--rule-2);background:#fff;padding:14px}
+.verdict .score{font:400 2.5rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.verdict .score small{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin-left:4px}
+.verdict .band{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:6px 9px;display:inline-block;margin-bottom:8px}
+.band.urgent{background:var(--stop-bg);color:var(--stop);border:1px solid #e3c3bf}
+.band.act{background:var(--wait-bg);color:var(--wait);border:1px solid #e6d3ad}
+.band.watch{background:var(--paper-2);color:var(--dim);border:1px solid var(--rule-2)}
+.band.clear{background:var(--go-bg);color:var(--go);border:1px solid #c4d8c7}
+.verdict p{font-size:.9rem;margin:8px 0 0;color:#25333d}
+.calc{font:11.5px/1.6 var(--mono);color:var(--dim);margin-top:10px;border-top:1px dashed var(--rule-2);padding-top:9px}
+.calc div{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:baseline;padding:2px 0}
+.calc div span:first-child{overflow-wrap:anywhere}
+.calc div span:last-child{white-space:nowrap;color:var(--ink);text-align:right}
+.cert{border:1px solid var(--rule);background:#fff;padding:11px 13px;margin-top:9px;font-size:.88rem}
+.cert .t{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.cert dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 14px;font:11.5px/1.5 var(--mono)}
+.cert dt{color:var(--dim);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.cert dd{margin:0 0 4px;overflow-wrap:break-word}
+.flag{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;display:inline-block}
+.flag.bad{background:var(--stop-bg);color:var(--stop)}
+.flag.ok{background:var(--go-bg);color:var(--go)}
+.flag.mid{background:var(--wait-bg);color:var(--wait)}
+.err{display:none;background:var(--stop-bg);color:#5d1512;border:1px solid #e3c3bf;padding:10px 12px;font-size:.86rem;margin-top:12px}
+.note{font-size:.84rem;color:var(--dim);border-left:2px solid var(--rule-2);padding-left:12px;margin:14px 0}
+label.f{display:block;font:600 9.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+input[type=number],input[type=date]{font:13px/1 var(--mono);padding:9px 10px;border:1px solid var(--rule-2);background:#fff;color:var(--ink);width:100%}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan-out{border:1px solid var(--rule-2);background:#fff;padding:13px}
+.plan-out .big{font:400 1.9rem/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.plan-out .lbl{font:600 9.5px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:16px 0;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);background:var(--paper-2);border-bottom:1px solid var(--rule-2)}
+td.n{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+tbody tr:hover{background:#f4f5f1}
+details{border-top:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem}
+details p{margin:9px 0 0;font-size:.92rem;color:#25333d}
+.cta{background:var(--navy);color:#fff;padding:24px;margin-top:36px}
+.cta h2{color:#fff;margin:0 0 8px;font-size:1.5rem}
+.cta p{color:#cdd8e4;margin:0 0 16px;max-width:60ch}
+.cta a{display:inline-block;background:var(--gold);color:#1a1206;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:13px 18px}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font:11.5px/1.7 var(--mono);color:var(--dim)}
+footer a{color:var(--navy)}
+code{font:11.5px/1.4 var(--mono);background:var(--paper-2);padding:1px 5px}
+.src{font-size:.78rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker"><span class="dot"></span>Certificate deadline checker &middot; facts checked 5 December 2026 &middot; runs offline</p>
+<h1>Chrome stops trusting P-256 certificate authorities on 15 March 2027</h1>
+<p class="lede">Google's Chrome Root Program will reject any TLS certificate whose chain includes a certificate authority key on the P-256 curve, from <b>00:00 UTC on 15 March 2027</b>. Sites that do not re-issue get a full-page warning instead of a page. This page reads a certificate chain in your browser &mdash; key, curve, signature, expiry &mdash; and scores how exposed the chain is, with the arithmetic shown.</p>
+
+<div class="clocks">
+  <div class="clock gold">
+    <div class="num" id="clockIssue">&mdash;</div>
+    <div class="lbl">days left to issue</div>
+    <div class="sub">15 December 2026 &mdash; the last date a 90-day certificate from a P-256 CA can be issued and still expire before the deadline.</div>
+  </div>
+  <div class="clock">
+    <div class="num" id="clockDead">100</div>
+    <div class="lbl">days to enforcement</div>
+    <div class="sub">15 March 2027, 00:00 UTC &mdash; Chrome 164 and later show the interstitial.</div>
+  </div>
+  <div class="clock">
+    <div class="num" id="clockToday">&mdash;</div>
+    <div class="lbl">date this page is computing from</div>
+    <div class="sub">Taken from your device clock, so the countdown is correct whenever you open the file.</div>
+  </div>
+</div>
+
+<p class="snum">01 / the checker</p>
+<h2>Paste a chain, get a verdict</h2>
+<p>Paste every certificate in the chain, leaf first. The rule is about the <b>CA's</b> key, not yours: a leaf certificate with an RSA key still fails if the intermediate above it is P-256. One certificate is enough to check that certificate; three give the full answer.</p>
+
+<div class="two">
+  <div class="in">
+    <label class="f" for="pem">PEM blocks</label>
+    <textarea id="pem" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----&#10;MIIB...&#10;-----END CERTIFICATE-----"></textarea>
+    <div class="row">
+      <button id="go">Score this chain</button>
+      <button class="ghost" id="s1">Load sample: affected</button>
+      <button class="ghost" id="s2">Load sample: clear</button>
+      <button class="ghost" id="clear">Clear</button>
+    </div>
+    <div class="err" id="err"></div>
+    <div id="certs"></div>
+  </div>
+  <div class="out">
+    <div class="verdict" id="verdict">
+      <div class="band watch" id="band">no input yet</div>
+      <div class="score"><span id="score">&mdash;</span><small>/ 100</small></div>
+      <p id="summary">Load a sample or paste a chain. Nothing leaves this page.</p>
+      <div class="calc" id="calc"></div>
+    </div>
+    <p class="note" style="margin:0">The score is a reading aid, not a compliance certificate. The only question Chrome asks is whether <em>any CA certificate in the chain</em> has a P-256 key.</p>
+  </div>
+</div>
+
+<p class="snum">02 / the renewal planner</p>
+<h2>When must you re-issue?</h2>
+<p>A certificate issued from an affected CA stops working on 15 March 2027 whether or not it has expired. So the question is not "when does my certificate expire" but "does it still have life left after the deadline". Enter the validity period your CA issues and the date you would issue it.</p>
+
+<div class="two">
+  <div class="in">
+    <div class="fields">
+      <div><label class="f" for="validity">Validity in days</label><input type="number" id="validity" value="90" min="1" max="3650" step="1"></div>
+      <div><label class="f" for="issueDate">Issue date</label><input type="date" id="issueDate" value="2026-12-05"></div>
+    </div>
+    <div class="row"><button id="plan">Run the dates</button></div>
+    <div class="err" id="planErr"></div>
+    <p class="note">Default is 90 days, the term most free and automated issuers use. A 398-day certificate is the maximum the CA/Browser Forum permits for public TLS.</p>
+  </div>
+  <div class="out">
+    <div class="plan-out">
+      <div class="lbl">last safe issue date for this term</div>
+      <div class="big" id="planCut">&mdash;</div>
+      <div class="lbl" style="margin-top:10px">days of exposure if issued on the date above</div>
+      <div class="big" id="planExp">&mdash;</div>
+      <div class="calc" id="planCalc"></div>
+    </div>
+  </div>
+</div>
+
+<p class="snum">03 / what is actually changing</p>
+<h2>The change, the counts, and who is caught</h2>
+<p>On 3 December 2026 the Chrome Root Program told the CCADB public list that from <b>00:00:00 UTC on 15 March 2027</b> Chrome plans to block TLS server-authentication certificates that chain to a Chrome Root Store root if <em>any</em> CA certificate in the chain has an ECDSA P-256 (secp256r1) key. That covers roots, subordinates and cross-certificates. Enforcement is expected in Chrome 164 and later.</p>
+<p>Chrome's own count, as of 2 December 2026: about <b>330 subordinate CA certificates</b> trusted for TLS and <b>3 roots</b> in the Chrome Root Store use a P-256 key. Eight CA owners operate them, and they account for roughly <b>25% of unexpired TLS certificates</b> trusted by Chrome. More than <b>99%</b> of those certificates expire before the deadline, so routine renewal moves most of the web without anyone acting.</p>
+<p>Three things are not affected. Your own server's key: a leaf certificate with a P-256 key keeps working as long as no CA in its chain is P-256. Other key types and sizes. And Certificate Transparency: Chrome's CT requirements are unchanged, and CT logs that sign with P-256 do not put a chain at risk.</p>
+<p>Chrome's recommendation to CAs is to stop issuing from P-256 CAs immediately and to make compliant chains the default, so that ACME renewals move subscribers automatically. Its recommendation to operators is to replace affected chains with P-384 or RSA-3072-and-larger keys, and to adopt hybrid ML-KEM key agreement (X25519MLKEM768) in the same change. The P-256 distrust is an interim step; Chrome's post-quantum plan for HTTPS is Merkle Tree Certificates.</p>
+
+<h3>The numbers, with their sources</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Figure</th><th>Value</th><th>Source and date</th></tr></thead>
+<tbody>
+<tr><td>Subordinate CA certificates trusted for TLS with a P-256 key</td><td class="n">~330</td><td>Chrome Root Program, CCADB public list, 3 Dec 2026 (count as of 2 Dec 2026)</td></tr>
+<tr><td>Roots in the Chrome Root Store with a P-256 key</td><td class="n">3</td><td>Same</td></tr>
+<tr><td>CA owners operating them</td><td class="n">8</td><td>Same</td></tr>
+<tr><td>Share of unexpired Chrome-trusted TLS certificates affected</td><td class="n">~25%</td><td>Same</td></tr>
+<tr><td>Share of those certificates that expire before 15 Mar 2027</td><td class="n">&gt;99%</td><td>Same</td></tr>
+<tr><td>New TLS certificates issued in November 2026</td><td class="n">629.3 million</td><td>ctlogs.dev analysis, reported by The Hacker News, 4 Dec 2026</td></tr>
+<tr><td>Of those, signed by the 64 issuing CAs whose keys use P-256</td><td class="n">173.2 million (27.5%)</td><td>Same. Counts one month of issuance and only the directly signing CA, so it is a lower bound.</td></tr>
+<tr><td>Well-known sites found chaining through a P-256 CA, in a non-random sample of 39</td><td class="n">8</td><td>JP Caparas, Sulat, reported by The Hacker News, 4 Dec 2026. Six ran through Google Trust Services' WE1 intermediate.</td></tr>
+<tr><td>Enforcement date and version</td><td class="n">15 Mar 2027, 00:00 UTC; Chrome 164+</td><td>Google Security Blog, 3 Dec 2026; Chrome Root Program, 3 Dec 2026</td></tr>
+<tr><td>Recommended replacement</td><td class="n">P-384 or RSA-3072+</td><td>Chrome Root Program, 3 Dec 2026</td></tr>
+<tr><td>Last date a 90-day certificate from a P-256 CA is safe to issue</td><td class="n">15 Dec 2026</td><td>Derived from the Chrome Root Program rule that such a certificate issued on or after 15 Dec 2026 is still valid on 15 Mar 2027</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="snum">04 / the calendar</p>
+<h2>Four dates that matter</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Date</th><th>What happens</th><th>What you do</th></tr></thead>
+<tbody>
+<tr><td class="n">15 Dec 2026</td><td>A 90-day certificate issued from a P-256 CA on or after this date is still valid on 15 March 2027, so it will stop working before it expires.</td><td>If you renew between now and March, ask for a chain with no P-256 CA now, not later.</td></tr>
+<tr><td class="n">15 Mar 2027</td><td>Chrome 164+ rejects affected chains and shows a full-page interstitial.</td><td>Nothing to do on the day. This is the date that must be behind you.</td></tr>
+<tr><td class="n">Rolling</td><td>CAs are told to make compliant chains the default, including for ACME, so routine renewal should fix most sites without action.</td><td>Check one renewal. If the new chain is clean, you are done.</td></tr>
+<tr><td class="n">2027 onward</td><td>Merkle Tree Certificates replace P-384 and RSA as the post-quantum authentication path. Chrome's Test MTC Root Store is open for testing now.</td><td>Nothing urgent. Budget for a second migration, not a third.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="snum">05 / how to read your result</p>
+<h2>Four bands, one question</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Score</th><th>Band</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td>Clear</td><td>No CA certificate pasted has a P-256 key. Nothing to do for this rule &mdash; keep the chain clean at the next renewal.</td></tr>
+<tr><td class="n">1&ndash;29</td><td>Watch</td><td>Usually a leaf pasted without its CA, so the chain cannot be cleared. Paste the intermediate and score again.</td></tr>
+<tr><td class="n">30&ndash;69</td><td>Act now</td><td>A P-256 CA is in the chain but everything in it expires before 15 March 2027. Renewal fixes it &mdash; if the renewal comes from a clean chain.</td></tr>
+<tr><td class="n">70&ndash;100</td><td>Urgent</td><td>A P-256 CA is in the chain and something in it stays valid well past the deadline. Get a replacement certificate issued from a non-P-256 chain.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="snum">06 / questions</p>
+<h2>What people actually ask</h2>
+<details><summary>My host installed a free certificate. Am I affected?</summary><p>Possibly. The issuer decides: most free issuers chain to RSA or P-384 roots, but some intermediates in wide use are P-256 even when the root above them is P-384 &mdash; Google Trust Services' WE1 intermediate was the example in one survey of well-known sites. Paste your leaf and your intermediate and this page will tell you which certificate carries the P-256 key.</p></details>
+<details><summary>Does my own P-256 key matter?</summary><p>Not for this rule. Chrome says subscriber (leaf) keys are not affected at this time: a leaf certificate with a P-256 key keeps working as long as no CA certificate in its chain uses P-256. Chrome does recommend moving your server keys off P-256 anyway, along with hybrid ML-KEM key agreement, but that is separate work with no deadline attached.</p></details>
+<details><summary>What happens if I do nothing?</summary><p>If your chain runs through an affected CA and the certificate is still valid on 15 March 2027, visitors on Chrome 164 or later see a full-page warning instead of your site. Chrome says more than 99% of affected certificates expire before the deadline, so for most sites the next ordinary renewal is the fix &mdash; provided that renewal is issued from a chain with no P-256 CA.</p></details>
+<details><summary>Is this the same as the post-quantum warning?</summary><p>Related, not the same. On 2 December 2026 the NSA, CISA and the Office of the National Cyber Director urged faster migration to post-quantum algorithms, while saying the recent advances do not present an immediate and widespread threat. Chrome's P-256 distrust is a separate, dated, practical step in the same direction. The announcement claims no practical attack on P-256 exists today.</p></details>
+<details><summary>Why check the intermediate and not just my certificate?</summary><p>Because the rule is about the CA's key. A leaf with an RSA-3072 key, signed by an ECDSA P-256 intermediate, is caught. A leaf with a P-256 key, signed by an RSA intermediate, is not.</p></details>
+<details><summary>Will this page send my certificate anywhere?</summary><p>No. There is no network request after the page loads: no fonts, no analytics, no API. The parsing happens in the browser's own JavaScript. You can save this file, switch off the network and it still works.</p></details>
+
+<div class="cta">
+  <h2>Not sure what your chain is doing, or who to ask?</h2>
+  <p>We audit certificate chains, hosting and search visibility for Indian small-business sites &mdash; one report, in plain language, with the exact renewal instruction for your host.</p>
+  <a href="https://skmtools.pages.dev/">Get the visibility audit</a>
+</div>
+
+<footer>
+  <p>Built 5 December 2026 by SKM Studio. Every figure above is Chrome's or the cited publisher's own number, not an estimate of ours. Sample certificates on this page are test fixtures generated on 5 December 2026 with OpenSSL; they are not real certificates and the private keys are throwaway.</p>
+  <p>Sources: Google Security Blog, "Keeping HTTPS Connections Safe in Chrome", 3 December 2026 &middot; Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys", CCADB public list, 3 December 2026 &middot; The Hacker News, "Google Chrome to Distrust P-256 CA Keys in March 2027", 4 December 2026 &middot; BleepingComputer, 4 December 2026 &middot; NSA/CISA/ONCD joint statement on post-quantum migration, 2 December 2026.</p>
+  <p>Staging build on the SKM pre-deploy hub. Not indexed. <a href="/builds/">All builds</a></p>
+</footer>
+</div>
+
+<script>
+/* ---------- minimal DER reader ---------- */
+const OIDS = {
+  "1.2.840.113549.1.1.1":"RSA",
+  "1.2.840.113549.1.1.10":"RSASSA-PSS",
+  "1.2.840.113549.1.1.11":"RSA-SHA256",
+  "1.2.840.113549.1.1.12":"RSA-SHA384",
+  "1.2.840.113549.1.1.13":"RSA-SHA512",
+  "1.2.840.10045.2.1":"EC",
+  "1.2.840.10045.4.3.2":"ECDSA-SHA256",
+  "1.2.840.10045.4.3.3":"ECDSA-SHA384",
+  "1.2.840.10045.4.3.4":"ECDSA-SHA512",
+  "1.2.840.10045.3.1.7":"P-256",
+  "1.3.132.0.34":"P-384",
+  "1.3.132.0.35":"P-521",
+  "1.3.101.112":"Ed25519",
+  "1.3.101.113":"Ed448",
+  "2.16.840.1.101.3.4.3.17":"ML-DSA-44",
+  "2.16.840.1.101.3.4.3.18":"ML-DSA-65",
+  "2.16.840.1.101.3.4.3.19":"ML-DSA-87",
+  "2.5.29.19":"basicConstraints",
+  "2.5.29.17":"subjectAltName"
+};
+const nameOf = o => OIDS[o] || ("OID " + o);
+
+function b64ToBytes(b64){
+  const clean = b64.replace(/-----[^-]+-----/g,"").replace(/\s+/g,"");
+  const bin = atob(clean);
+  const out = new Uint8Array(bin.length);
+  for (let i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out;
+}
+function tlv(buf,pos){
+  const tag=buf[pos]; let len=buf[pos+1]; let off=pos+2;
+  if(len===undefined) throw new Error("truncated");
+  if(len & 0x80){ const n=len & 0x7f; if(n===0||n>4) throw new Error("bad length"); len=0; for(let i=0;i<n;i++) len=len*256+buf[off+i]; off+=n; }
+  return {tag,start:pos,len,valueStart:off,end:off+len};
+}
+function kids(buf,node){
+  const out=[]; let p=node.valueStart;
+  while(p<node.end){ const t=tlv(buf,p); out.push(t); p=t.end; }
+  return out;
+}
+function oidStr(buf,node){
+  if(!node || node.tag!==0x06) return null;
+  const v=buf.slice(node.valueStart,node.end);
+  const parts=[Math.floor(v[0]/40), v[0]%40];
+  let acc=0;
+  for(let i=1;i<v.length;i++){ acc=acc*128+(v[i]&0x7f); if(!(v[i]&0x80)){ parts.push(acc); acc=0; } }
+  return parts.join(".");
+}
+function timeStr(buf,node){
+  const s=String.fromCharCode.apply(null, buf.slice(node.valueStart,node.end));
+  let y,rest;
+  if(node.tag===0x17){ y=parseInt(s.slice(0,2),10); y += y<50?2000:1900; rest=s.slice(2); }
+  else if(node.tag===0x18){ y=parseInt(s.slice(0,4),10); rest=s.slice(4); }
+  else return null;
+  const mo=+rest.slice(0,2), d=+rest.slice(2,4);
+  return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+}
+function derSlice(buf,node){ let s=""; for(let i=node.start;i<node.end;i++) s+=buf[i]+","; return s; }
+
+function parseCert(bytes){
+  const root=tlv(bytes,0);
+  const top=kids(bytes,root);
+  if(top.length<3) throw new Error("Not a certificate: outer SEQUENCE has "+top.length+" children");
+  const tbs=top[0];
+  const sigAlgOid=oidStr(bytes,kids(bytes,top[1])[0]);
+  const t=kids(bytes,tbs);
+  let i=0;
+  if(t[i].tag===0xA0) i++;               /* version */
+  i++;                                   /* serial */
+  const tbsSigAlg=oidStr(bytes,kids(bytes,t[i])[0]); i++;
+  const issuer=t[i]; i++;
+  const validity=kids(bytes,t[i]); i++;
+  const subject=t[i]; i++;
+  const spki=t[i];
+  let keyAlgOid=null, curveOid=null;
+  const alg=kids(bytes,spki);
+  if(alg.length){ const ak=kids(bytes,alg[0]); keyAlgOid=oidStr(bytes,ak[0]); if(ak[1]&&ak[1].tag===0x06) curveOid=oidStr(bytes,ak[1]); }
+  const notBefore=timeStr(bytes,validity[0]), notAfter=timeStr(bytes,validity[1]);
+  let isCA=false, hasBC=false, san=[];
+  for(const k of t){
+    if(k.tag===0xA3){
+      const extSeq=kids(bytes,k)[0];
+      for(const ext of kids(bytes,extSeq)){
+        const e=kids(bytes,ext);
+        const o=oidStr(bytes,e[0]);
+        const val=e[e.length-1];
+        if(o==="2.5.29.19" && val.tag===0x04){
+          hasBC=true;
+          const inner=kids(bytes, tlv(bytes,val.valueStart));
+          if(inner.length && inner[0].tag===0x01) isCA = bytes[inner[0].valueStart] !== 0;
+        }
+        if(o==="2.5.29.17" && val.tag===0x04){
+          const inner=kids(bytes, tlv(bytes,val.valueStart));
+          for(const n of inner) if(n.tag===0x82) san.push(String.fromCharCode.apply(null, bytes.slice(n.valueStart,n.end)));
+        }
+      }
+    }
+  }
+  const selfSigned = derSlice(bytes,issuer)===derSlice(bytes,subject);
+  return {sigAlgOid, tbsSigAlg, keyAlgOid, curveOid, notBefore, notAfter, isCA, hasBC, san, selfSigned};
+}
+
+/* ---------- the scoring model ----------
+   score = 50 x [a CA certificate in the chain carries a P-256 key]
+         + 40 x min(E, 365) / 365      E = days the last-expiring certificate stays
+                                          valid past 15 Mar 2027 (0 if none does)
+         + 10 x [no CA certificate was pasted, so the chain cannot be cleared]
+   The leaf's own P-256 key scores nothing: Chrome says subscriber keys are not affected. */
+const DEADLINE = "2027-03-15";
+const W = { trigger:50, exposure:40, incomplete:10 };
+const P256 = "1.2.840.10045.3.1.7";
+
+function days(a,b){ return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000); }
+function addDays(a,n){ return new Date(Date.parse(a+"T00:00:00Z")+n*86400000).toISOString().slice(0,10); }
+
+function scoreChain(certs){
+  const caHit = certs.some(c => c.isCA && c.curveOid===P256);
+  const leafHit = certs.some(c => !c.isCA && c.curveOid===P256);
+  const hasCA = certs.some(c => c.isCA);
+  let worst=0, worstCert=null;
+  for(const c of certs){
+    const d = c.notAfter ? days(DEADLINE, c.notAfter) : 0;
+    if(d>worst){ worst=d; worstCert=c; }
+  }
+  const parts=[];
+  if(caHit) parts.push({label:"a CA certificate in the chain carries a P-256 key", w:W.trigger, pts:W.trigger, calc:"50 × 1"});
+  if(caHit && worst>0){
+    const pts=+(W.exposure*Math.min(worst,365)/365).toFixed(1);
+    parts.push({label:"exposure — the last certificate stays valid "+worst+" days past 15 Mar 2027 ("+worstCert.notAfter+")", w:W.exposure, pts, calc:"40 × "+Math.min(worst,365)+"/365 = "+pts});
+  }
+  if(!hasCA) parts.push({label:"no CA certificate pasted, so this page cannot clear the chain", w:W.incomplete, pts:W.incomplete, calc:"10 × 1"});
+  const raw = parts.reduce((s,p)=>s+p.pts,0);
+  const total = Math.min(100, +raw.toFixed(1));
+  const band = total===0 ? {k:"clear",t:"Clear"} : total<30 ? {k:"watch",t:"Watch"} : total<70 ? {k:"act",t:"Act now"} : {k:"urgent",t:"Urgent"};
+  return {total, parts, caHit, leafHit, hasCA, worst, worstCert, band, raw};
+}
+
+/* ---------- page wiring ---------- */
+const $ = id => document.getElementById(id);
+const SAMPLES = { affected: "-----BEGIN CERTIFICATE-----\nMIIC7TCCApKgAwIBAgIUVGb64w0JEc8LlfuSXPDJJJXg/wcwCgYIKoZIzj0EAwIw\nRTELMAkGA1UEBhMCSU4xGjAYBgNVBAoMEVNLTSBUZXN0IEZpeHR1cmVzMRowGAYD\nVQQDDBFTS00gVGVzdCBQLTI1NiBDQTAeFw0yNjEyMDUwNzAyMjBaFw0yNzA2MDEw\nNzAyMjBaMEUxCzAJBgNVBAYTAklOMRowGAYDVQQKDBFTS00gVGVzdCBGaXh0dXJl\nczEaMBgGA1UEAwwRc2hvcC5leGFtcGxlLnRlc3QwggEiMA0GCSqGSIb3DQEBAQUA\nA4IBDwAwggEKAoIBAQDQABUI0REcI8I2zOWgWPEYRg9fvORg/cx7EAKjOPggFqhz\npFgLNptpHGRe3kcdjU3qQKqEmhM9yYNOBB2k0XR0V5jlMmfRWGKo7P/GfyC2ETHI\n30/aDOB8y90ky3iScloM9ChFRD/fnnD+thzmXALgQsP7NpQ7jnLknjaz0ybT/1G2\nb8aVDOg136XH7fhPXDhpW6890E5mWxsfmwScuh+2Z/NJpWKLlWhooSc3Sbrxktj2\nTd/X3fac2AKeB6huhz/sXiijq0mXACgRIy9QmVbuYLI1ZfP3gS2o7RJ9Fa49NwE5\ns3GyTmnXamBYuSmRrziO7JFteOZoJo/LrIlVUlO7AgMBAAGjgZQwgZEwDAYDVR0T\nAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwHAYD\nVR0RBBUwE4IRc2hvcC5leGFtcGxlLnRlc3QwHQYDVR0OBBYEFLjDZGoLMtWdvh72\nBUBrcSS9hPyQMB8GA1UdIwQYMBaAFJNvyMFa6mtML2wfxFOhduEfBxz1MAoGCCqG\nSM49BAMCA0kAMEYCIQDEF0poSLK3D30AoEo/bfMbsyBpo9dDCjVlU7//bbFaggIh\nAMfVb6d50Z1nuwpD/nZjz65m5K24KtJwXVHaQXpcYj/8\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIB7zCCAZWgAwIBAgIUXsi5uJo2AtqVxq/ki3NwVUjb0YYwCgYIKoZIzj0EAwIw\nRTELMAkGA1UEBhMCSU4xGjAYBgNVBAoMEVNLTSBUZXN0IEZpeHR1cmVzMRowGAYD\nVQQDDBFTS00gVGVzdCBQLTI1NiBDQTAeFw0yNjEyMDUwNzAyMjBaFw0yODAxMDgw\nNzAyMjBaMEUxCzAJBgNVBAYTAklOMRowGAYDVQQKDBFTS00gVGVzdCBGaXh0dXJl\nczEaMBgGA1UEAwwRU0tNIFRlc3QgUC0yNTYgQ0EwWTATBgcqhkjOPQIBBggqhkjO\nPQMBBwNCAAQ7dUkTE2u4EA588dtgw73+lz196saRnOmQ11j+LPOCbXB2ZIUE3EXY\nYR9WXAvmIF8Qyf6a0j5smZW+EBSs0T5Go2MwYTAdBgNVHQ4EFgQUk2/IwVrqa0wv\nbB/EU6F24R8HHPUwHwYDVR0jBBgwFoAUk2/IwVrqa0wvbB/EU6F24R8HHPUwDwYD\nVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYwCgYIKoZIzj0EAwIDSAAwRQIg\nATPUwI9C6f/Ls2BUz8Mq4eU/gXhQO0T91q0F+Yb75j4CIQDjmUyPh5rVIABiVW1r\nANd6gk6e5x2ChFmqYmcgSC5daA==\n-----END CERTIFICATE-----", clear: "-----BEGIN CERTIFICATE-----\nMIIDgTCCAmmgAwIBAgIUJCYf9zDh6hA2s1z9IVoVNict5sUwDQYJKoZIhvcNAQEL\nBQAwSDELMAkGA1UEBhMCSU4xGjAYBgNVBAoMEVNLTSBUZXN0IEZpeHR1cmVzMR0w\nGwYDVQQDDBRTS00gVGVzdCBSU0EtMjA0OCBDQTAeFw0yNjEyMDUwNzAyMTVaFw0z\nMDAxMDMwNzAyMTVaMEgxCzAJBgNVBAYTAklOMRowGAYDVQQKDBFTS00gVGVzdCBG\naXh0dXJlczEdMBsGA1UEAwwUU0tNIFRlc3QgUlNBLTIwNDggQ0EwggEiMA0GCSqG\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCurxXofdWfIHxM0YzIdAUZF0tBYSTBNDCm\nPo8GeR+V0kvofINKnZaDMOBiAxf7euNPZDYOjU4WhRmJ1YFkTFD/fcZs5f2TwyMe\n7SvonEtlEArHQxJA8QZEs/VwmxYkE+/VAodLmELzj4ubeDb9nmrnIIkQ4K6vBgmN\ndcLLv2itRDtp6qVAfJw14aP7lNT6HiHMSih1/eUuXUQxkybA2cFh7fdaGnnUe4KK\nFaIZudOR5N6gGIWqFhnvR/Q/sZ9qNWkC9IJiV6CjZt0K5/YbK55F7j9jrXhLCLVk\nBXBTKLy0hCxVT36VGjcnFuZQ60M/ZVPcXGm+1UW2o/8t7JDYqXDZAgMBAAGjYzBh\nMB0GA1UdDgQWBBR3Cno9J0DzBKMFp6jUBnYjotTN8DAfBgNVHSMEGDAWgBR3Cno9\nJ0DzBKMFp6jUBnYjotTN8DAPBgNVHRMBAf8EBTADAQH/MA4GA1UdDwEB/wQEAwIB\nBjANBgkqhkiG9w0BAQsFAAOCAQEAH0qR/a8tG4pLI8J990z0KcEdhos4cIFH3phy\n4o5wcYqbBfpkocZgwogBKTzlVKb5oDVumy2s1cSYiFtlf+tp6qvlFUn112nvh3mW\nSonpex4r+xe5FSExUIuRGD/JemaO4ikfI8/QnRrJimq6ZyHHsX/IToKGGH/oV3kS\nV5OgTXp/8oR8B8te5kyH+zyzCBk8+PsDuItRVZqAP10WhGmKq/t9UpmqUQVUatVp\nEV3tc7GCfCPdsLIOHix09fYfR7yUpD6tv7Hp1XYtgyZmX7AqDMYqdbJ1/XsGnFjZ\nB5JDMfyCmGMgEBgigi1WgIK/l2NHdktSDonoiPWzGVw9Bovgtg==\n-----END CERTIFICATE-----" };
+
+function daysBetween(a,b){ return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000); }
+function todayISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+function paintClocks(){
+  const t = todayISO();
+  $("clockToday").textContent = t;
+  const toIssue = daysBetween(t,"2026-12-15"), toDead = daysBetween(t,"2027-03-15");
+  $("clockIssue").textContent = toIssue>0 ? toIssue : (toIssue===0 ? "today" : "passed");
+  $("clockDead").textContent = toDead>0 ? toDead : (toDead===0 ? "today" : "passed");
+  $("issueDate").value = t;
+}
+
+function certCard(c,i){
+  const p256 = c.curveOid===P256;
+  const flag = c.isCA && p256 ? '<span class="flag bad">P-256 CA &mdash; the trigger</span>'
+    : c.isCA ? '<span class="flag ok">CA, not P-256</span>'
+    : p256 ? '<span class="flag mid">leaf key is P-256 &mdash; not a trigger</span>'
+    : '<span class="flag ok">not a trigger</span>';
+  const role = c.isCA ? "CA certificate" + (c.selfSigned?" (self-signed root)":"") : "leaf certificate" + (c.san.length?" for "+c.san[0]:"");
+  return '<div class="cert"><div class="t">certificate '+(i+1)+' &middot; '+role+'</div>'+flag+
+    '<dl>'+
+    '<div><dt>key</dt><dd>'+(c.keyAlgOid?nameOf(c.keyAlgOid):"unknown")+(c.curveOid?' / '+nameOf(c.curveOid):'')+'</dd></div>'+
+    '<div><dt>signature</dt><dd>'+(c.sigAlgOid?nameOf(c.sigAlgOid):"unknown")+'</dd></div>'+
+    '<div><dt>valid from</dt><dd>'+c.notBefore+'</dd></div>'+
+    '<div><dt>expires</dt><dd>'+c.notAfter+'</dd></div>'+
+    '</dl></div>';
+}
+
+function runChain(){
+  $("err").style.display="none";
+  const text=$("pem").value.trim();
+  if(!text){ $("err").textContent="Paste a certificate first, or load one of the samples."; $("err").style.display="block"; return; }
+  const blocks=text.match(/-----BEGIN CERTIFICATE-----[\s\S]*?-----END CERTIFICATE-----/g);
+  if(!blocks){ $("err").textContent="No PEM block found. The text must include BEGIN CERTIFICATE and END CERTIFICATE lines."; $("err").style.display="block"; return; }
+  const parsed=[], bad=[];
+  blocks.forEach((b,i)=>{ try{ parsed.push(parseCert(b64ToBytes(b))); }catch(e){ bad.push("certificate "+(i+1)+": "+e.message); } });
+  $("certs").innerHTML = parsed.map(certCard).join("");
+  if(bad.length){ $("err").textContent="Could not read "+bad.join("; ")+". Paste the full block, header line included."; $("err").style.display="block"; }
+  if(!parsed.length) return;
+  const s=scoreChain(parsed);
+  $("score").textContent=s.total.toFixed(1);
+  const b=$("band"); b.className="band "+s.band.k; b.textContent=s.band.t;
+  let msg;
+  if(!s.hasCA) msg="Only a leaf certificate was read. The rule is about the CA's key, so paste the intermediate and the root too before you trust this number.";
+  else if(s.caHit && s.worst>0) msg="A P-256 CA sits in this chain and something in it stays valid past 15 March 2027. Ask your CA or host for a certificate issued from a chain with no P-256 CA.";
+  else if(s.caHit) msg="A P-256 CA sits in this chain, but every certificate in it expires before 15 March 2027. The next renewal fixes it &mdash; if the renewal comes from a clean chain.";
+  else msg="No CA certificate in this chain uses a P-256 key. Chrome's March 2027 rule does not catch it.";
+  $("summary").textContent=msg;
+  $("calc").innerHTML = s.parts.length
+    ? s.parts.map(p=>'<div><span>'+p.label+'</span><span>'+p.calc+'</span></div>').join("")
+      + '<div style="margin-top:6px;border-top:1px solid var(--rule);padding-top:6px"><span>total</span><span>'+(s.raw>100?"capped at 100":s.total.toFixed(1))+'</span></div>'
+    : '<div><span>no scoring input fired</span><span>0.0</span></div>';
+}
+
+function runPlan(){
+  $("planErr").style.display="none";
+  const V=parseInt($("validity").value,10), D=$("issueDate").value;
+  if(!(V>0) || !D){ $("planErr").textContent="Enter a validity in days and an issue date."; $("planErr").style.display="block"; return; }
+  const expiry=addDays(D,V);
+  const cut=addDays("2027-03-15",-V);
+  const exposure=Math.max(0, daysBetween("2027-03-15", expiry));
+  const left=daysBetween(todayISO(), cut);
+  $("planCut").textContent=cut;
+  $("planExp").textContent=exposure+(exposure===1?" day":" days");
+  $("planCalc").innerHTML=
+    '<div><span>expiry &mdash; '+D+' + '+V+'d</span><span>'+expiry+'</span></div>'+
+    '<div><span>last safe issue &mdash; 2027-03-15 &minus; '+V+'d</span><span>'+cut+'</span></div>'+
+    '<div><span>exposure &mdash; max(0, expiry &minus; 2027-03-15)</span><span>'+exposure+' d</span></div>'+
+    '<div><span>days left to issue</span><span>'+(left>0?left:left===0?"today":"passed")+'</span></div>';
+}
+
+$("go").addEventListener("click",runChain);
+$("s1").addEventListener("click",()=>{ $("pem").value=SAMPLES.affected; runChain(); });
+$("s2").addEventListener("click",()=>{ $("pem").value=SAMPLES.clear; runChain(); });
+$("clear").addEventListener("click",()=>{ $("pem").value=""; $("certs").innerHTML=""; $("err").style.display="none"; $("score").textContent="\u2014"; const b=$("band"); b.className="band watch"; b.textContent="no input yet"; $("summary").textContent="Load a sample or paste a chain. Nothing leaves this page."; $("calc").innerHTML=""; });
+$("plan").addEventListener("click",runPlan);
+paintClocks();
+runPlan();
+</script>
+</body>
+</html>

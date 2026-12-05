@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The P-256 certificate clock &mdash; will your SSL chain survive 15 March 2027?</h2><span class="pill">staging</span></div>
+      <p class="concept">Chrome stops trusting ECDSA P-256 certificate authorities on 15 March 2027 &mdash; this reads a pasted certificate chain in the browser and scores its exposure, with the arithmetic shown (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/p256-certificate-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>score = 50 &times; [a CA cert has a P-256 key] + 40 &times; min(E,365)/365 + 10 &times; [no CA cert pasted], capped at 100; last_safe_issue = 2027-03-15 &minus; validity_days; exposure = max(0, issue_date + validity_days &minus; 2027-03-15)</dd></div>
+        <div><dt>Sample</dt><dd>RSA-2048 leaf expiring 2027-06-01 under a P-256 CA expiring 2028-01-08 &rarr; trigger 50 + exposure 40 &times; 299/365 = <b>32.8</b> = <b>82.8 / 100</b>, Urgent. A 90-day term issued 2026-12-05 &rarr; last safe issue <b>2026-12-15</b>, exposure 0 days</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/p256-certificate-clock/">Open build</a>
+        <a href="/builds/tools/p256-certificate-clock/spec.md">Spec</a>
+        <a href="/builds/tools/p256-certificate-clock/draft.md">Draft</a>
+        <a href="/builds/tools/p256-certificate-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AI Click Share &mdash; the Search Console baseline board</h2><span class="pill">staging</span></div>
       <p class="concept">Search Console added clicks and CTR to its combined AI Overviews + AI Mode report on 1 December 2026 &mdash; this turns four GSC numbers into an AI click share, a classic CTR and the ratio between them (skmtools)</p>
       <dl>

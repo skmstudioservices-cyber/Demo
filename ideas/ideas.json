@@ -13067,5 +13067,143 @@
   "source": "https://trendoday.com/google-trends/in",
   "source_date": "2026-12-05",
   "notion": "https://app.notion.com/p/42dd732a925f81ef8c7aeb013ec74f99"
+ },
+ {
+  "slug": "p256-issuance-ledger-by-ca-owner",
+  "title": "The P-256 issuance ledger — 173.2 million of November's certificates, by CA owner",
+  "verdict": "PARK",
+  "notion_score": 24,
+  "revival": 4,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "skmtools — as /p256-issuance-ledger/, a tracker, not a tool. Feeds the certificate clock, does not compete with it.",
+  "how_it_works": "A running ledger of how much of each month's new TLS issuance still goes through a P-256 CA, by CA owner, from the ctlogs.dev CT-log analysis: 173.2 million of 629.3 million new certificates in November 2026, 27.5%, signed by the 64 issuing CAs whose keys use P-256 (The Hacker News, 4 Dec 2026). The asset is the monthly series, not the snapshot — the number that shows the line falling as CAs switch chains.",
+  "build": "One table (month, new certificates, P-256-signed, share, CA owner count) plus a one-line method note. The whole build is the refresh job: a monthly pull from ctlogs.dev's published analysis, or a CT-log query if they publish an API. 6 hours for the static version, 30 minutes a month after.",
+  "build_hours": 6,
+  "money": "None directly. It buys authority for the certificate clock and gives outreach a second, trend-shaped link to offer.",
+  "pros": [
+   "A falling line is a better link magnet than a single date",
+   "Recurs monthly with no editorial work once the pull exists",
+   "Makes the clock's headline figure checkable over time"
+  ],
+  "cons": [
+   "The data is a third party's analysis, not the owner's own measurement",
+   "ctlogs.dev's methodology covers only the directly signing CA, so the series understates exposure",
+   "Needs a monthly job the portfolio has no scheduler for on skmtools"
+  ],
+  "fix": "Build it only if ctlogs.dev publishes a stable CSV or API. Otherwise keep the single dated citation inside the clock and do not create a page that cannot be refreshed.",
+  "reuse_as": "A one-row-per-month reference table that any security writer can quote, and a standing 'as of' line inside the certificate clock.",
+  "revisit_after": "2027-01-15",
+  "keywords": "p-256 certificates issued 2026; how many sites use a p-256 CA; ctlogs p-256 share. No measured demand: no Search Console evidence on file for any of these, and no third-party volume figure is printed.",
+  "data": "Monthly new-issuance totals and P-256 share from ctlogs.dev (reported by The Hacker News, 4 Dec 2026); CA owner names from the CCADB public list.",
+  "risk": "Low. Label it a third-party estimate with its methodology and its lower-bound caveat, every month.",
+  "source": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+  "source_date": "2026-12-04",
+  "notion": "https://app.notion.com/p/42dd732a925f818abd88f431df13eee1"
+ },
+ {
+  "slug": "merkle-tree-certificates-indian-ca-explainer",
+  "title": "Merkle Tree Certificates, explained for Indian CAs — the migration after this one",
+  "verdict": "PARK",
+  "notion_score": 26,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 400,
+  "site": "skmtools — /merkle-tree-certificates/ as a guide, then a test-root checker.",
+  "how_it_works": "Chrome's own post-quantum plan for HTTPS is Merkle Tree Certificates, supported alongside CAs from early 2027, with a Test MTC Root Store open for testing now. The P-256 distrust is explicitly an interim step. The asset is the explainer Indian CAs and hosting resellers will need for the second migration, written while the first one is still in progress and the audience is already reading.",
+  "build": "A guide first (what an MTC is, why it replaces a chain, what a CA must disclose), then a checker against the Test MTC Root Store once CAs issue test MTCs to external parties. 8 hours for the guide.",
+  "build_hours": 8,
+  "money": "Same skmtools audit path as the certificate clock; the guide is the top of the same funnel.",
+  "pros": [
+   "Chrome has already committed to the date and the direction, so the topic is not speculative",
+   "Almost no plain-language Indian coverage exists",
+   "Becomes the reference page for the second migration if it lands before the traffic does"
+  ],
+  "cons": [
+   "No search demand until Chrome ships support and the term enters the press",
+   "Technical detail moves fast; a wrong explanation of MTCs is expensive to correct",
+   "The first migration is the one with a deadline, and it will absorb the attention"
+  ],
+  "fix": "Publish only after the first production MTC issuance, and publish with a working test-root checker rather than an essay — the same shape as the certificate clock.",
+  "reuse_as": "A 'second migration' reference page and a one-screen diagram of chain-versus-MTC that any security explainer can embed.",
+  "revisit_after": "2027-02-15",
+  "keywords": "merkle tree certificates explained; merkle tree certificate india; chrome mtc support. No measured demand: nothing in Search Console for these phrases.",
+  "data": "Chrome's MTC announcements (February 2026 and 3 December 2026), the CQRP testing instructions, the Test MTC Root Store CA list. All public and dated.",
+  "risk": "Low. Technical accuracy only; cite Chrome and the CCADB on every claim, and never imply MTCs are live in production.",
+  "source": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "source_date": "2026-12-03",
+  "notion": "https://app.notion.com/p/42dd732a925f8113915cfec7affb3e48"
+ },
+ {
+  "slug": "hosting-reseller-march-2027-briefing-pack",
+  "title": "The Indian hosting-reseller March 2027 briefing pack",
+  "verdict": "WEAK",
+  "notion_score": 27,
+  "revival": 3,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 100,
+  "site": "skmtools — as a section of /p256-certificate-checker/, never a URL of its own.",
+  "how_it_works": "In February 2027 the support queue fills with 'why does Chrome say my site is unsafe'. A one-page briefing a reseller can send to clients, plus a white-label embed of the checker, is the second adjacent business in the certificate clock's money layer.",
+  "build": "3 hours as a section: five client-facing paragraphs, the four dates, and an embed snippet. 7 hours as a standalone page, which is not recommended.",
+  "build_hours": 3,
+  "money": "Reseller white-label enquiries — an agency deal rather than a consumer conversion.",
+  "pros": [
+   "Resellers are the people who will actually answer this question a hundred times",
+   "A white-label offer is a different buyer from the audit buyer, so it does not cannibalise"
+  ],
+  "cons": [
+   "Same query set as the certificate clock — a second page would split it, which is exactly the washroomsnearme/toiletsnearme mistake in the log",
+   "No demand evidence for 'reseller' framing",
+   "The buyer is a business, so the page cannot be tested by traffic alone"
+  ],
+  "fix": "Ship it as a downloadable section inside the checker and as the outreach offer, not as a page. Measure by enquiries, not impressions.",
+  "reuse_as": "A white-label embed snippet plus a five-paragraph client briefing — reusable for any future certificate or hosting deadline.",
+  "revisit_after": "2027-01-15",
+  "keywords": "ssl certificate warning fix india; hosting reseller ssl chrome 2027; why does chrome say my site is not secure. No measured demand: nothing in Search Console.",
+  "data": "No new data. Reuses the certificate clock's table and dates.",
+  "risk": "Low. A briefing, never legal or compliance advice; every date carries Chrome's source.",
+  "source": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "source_date": "2026-12-03",
+  "notion": "https://app.notion.com/p/42dd732a925f81c0acb9c73869b47a9b"
+ },
+ {
+  "slug": "we1-intermediate-watch",
+  "title": "The WE1 watch — which big sites still chain through a P-256 intermediate",
+  "verdict": "WEAK",
+  "notion_score": 18,
+  "revival": 2,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "Nowhere on its own. One paragraph of /p256-certificate-checker/.",
+  "how_it_works": "A watch page listing well-known sites that still chain through Google Trust Services' WE1 intermediate, whose key is P-256 under a P-384 root — six of the eight affected sites in the Sulat survey (The Hacker News, 4 Dec 2026).",
+  "build": "2 hours to build, plus an unbounded refresh burden, because every listed chain can change at renewal.",
+  "build_hours": 2,
+  "money": "Nothing direct.",
+  "pros": [
+   "A vivid worked example: a P-384 root does not save a P-256 intermediate",
+   "Names people recognise, which is why a writer would cite it"
+  ],
+  "cons": [
+   "A snapshot of other companies' infrastructure that changes without notice",
+   "Naming specific companies as affected is a correction magnet",
+   "No search demand for the intermediate's name outside a few hundred practitioners"
+  ],
+  "fix": "Use WE1 as the worked example inside the checker's explanation, and keep the survey as a dated citation rather than a page.",
+  "reuse_as": "One worked-example paragraph and a two-row diagram (root P-384, intermediate P-256, verdict affected) that explains the rule better than prose.",
+  "revisit_after": "2027-01-10",
+  "keywords": "we1 intermediate p-256; google trust services p-256. No measured demand: nothing in Search Console.",
+  "data": "Live chain checks of a named list of sites. Not ownable, not refreshable, and it names third parties.",
+  "risk": "Medium. Naming companies as affected by a certificate change invites corrections and complaints; the survey itself says the sample was small and not random.",
+  "source": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+  "source_date": "2026-12-04",
+  "notion": "https://app.notion.com/p/42dd732a925f8173a3addb7d2234fec9"
  }
 ]

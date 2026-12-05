@@ -1,0 +1,28 @@
+{
+  "slug": "p256-certificate-clock",
+  "title": "P-256 Certificate Clock",
+  "concept": "The 15 March 2027 certificate clock — Chrome stops trusting ECDSA P-256 CAs and Indian small-business sites have 100 days",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/p256-certificate-checker/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-05",
+  "publish_by": "2026-12-12",
+  "hard_stop": "2027-03-15",
+  "source_trend": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+  "source_date": "2026-12-03",
+  "formula": "score = 50 x [a CA cert in the chain has a P-256 key] + 40 x min(E,365)/365 (E = days the last-expiring cert stays valid past 2027-03-15) + 10 x [no CA cert pasted], capped at 100; planner: last_safe_issue = 2027-03-15 - validity_days, exposure = max(0, issue_date + validity_days - 2027-03-15)",
+  "sample_run": "Sample chain: RSA-2048 leaf expiring 2027-06-01, signed by a P-256 CA expiring 2028-01-08. Trigger 50 + exposure 40 x min(299,365)/365 = 40 x 299/365 = 32.8 + incompleteness 0 = 82.8 of 100, band Urgent. Planner at 90 days issued 2026-12-05: expiry 2027-03-05, last safe issue 2027-03-15 - 90 = 2026-12-15 (10 days left), exposure max(0, 2027-03-05 - 2027-03-15) = 0 days; the same 90-day term issued 2026-12-20 gives exposure 5 days.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish at skmtools.pages.dev/p256-certificate-checker/ with the noindex meta removed and WebApplication + FAQPage + HowTo schema from spec.md. Keep the checker client-side only: no upload endpoint, no analytics on the textarea. Add the page and /audit/ to llms.txt. Send the outreach list in spec.md section 6 the week of 8 December, before the 15 December issuance cut-off, and again on 1 March 2027 as the enforcement date approaches. Rebuild the numbers table if Chrome revises the date; the page must show the date it was last checked.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
