@@ -597,6 +597,21 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>The Consensus Miss Index — who called the 4 December repo decision</h2><span class="pill">staging</span></div>
+      <p class="concept">Who called 4 December right - the repo-rate forecaster scoreboard</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/repo-rate-scoreboard/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-07 &middot; hard stop 2026-12-17</dd></div>
+        <div><dt>Computes</dt><dd>Brier index B = (1/N) &Sigma; (p_i &minus; o)&sup2;, p_i = each poll's share on 25 bps, o = 0 because 25 bps did not happen, N = 6 polls at 1/6 each; EMI E = P&middot;r&middot;(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), r = (spread + pass-through &times; 0.50) / 12, n = years &times; 12</dd></div>
+        <div><dt>Sample</dt><dd>Polls 91.80 / 81.82 / 70.00 / 60.00 / 50.00 / 90.00% on 25 bps &rarr; mean 73.94%, Brier 0.5704 (a coin flip scores 0.25). EMI on &#8377;40,00,000 at a 3.00% spread over 25 years: 8.50% &rarr; &#8377;32,209.08; 9.00% &rarr; &#8377;33,567.85; gap &#8377;1,358.77 a month, &#8377;4,07,631 over 300 months. At 50% pass-through: 8.75%, &#8377;32,885.75, gap &#8377;676.66. At 26 years the gap is &#8377;1,373.74; at a 4.00% spread it is &#8377;1,236.23.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/repo-rate-forecaster-scoreboard/">Open build</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/spec.md">Spec</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/draft.md">Draft</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
       <p class="concept">The November EV ledger — 3,44,725 registrations, and the charger count behind them</p>
       <dl>

@@ -1,0 +1,28 @@
+{
+  "slug": "repo-rate-forecaster-scoreboard",
+  "title": "The Consensus Miss Index — who called the 4 December repo decision",
+  "concept": "Who called 4 December right - the repo-rate forecaster scoreboard",
+  "status": "staging",
+  "build_type": "trackers",
+  "target_site": "skmtools",
+  "target_url_path": "/repo-rate-scoreboard/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-05",
+  "publish_by": "2026-12-07",
+  "hard_stop": "2026-12-17",
+  "source_trend": "https://economictimes.indiatimes.com/news/economy/policy/rbi-mpc-begins-repo-rate-review-as-growth-inflation-test-policy-stance/articleshow/136361034.cms",
+  "source_date": "2026-11-29",
+  "formula": "Brier index B = (1/N) * sum over polls of (p_i - o)^2 with p_i = share of that poll on 25 bps and o = 0 because 25 bps did not happen, N = 6 polls weighted equally; EMI E = P*r*(1+r)^n / ((1+r)^n - 1) with r = (spread + pass-through * 0.50)/12 and n = tenure years * 12",
+  "sample_run": "Polls 91.80 / 81.82 / 70.00 / 60.00 / 50.00 / 90.00 % on 25 bps -> mean 73.94%, Brier 0.5704 (coin flip = 0.25). EMI on 40,00,000 at a 3.00% spread over 25 years: rate 8.50% -> EMI 32,209.08; at 9.00% -> 33,567.85; gap 1,358.77 a month, 4,07,631 over 300 months. At 50% pass-through: 8.75%, EMI 32,885.75, gap 676.66.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools as /repo-rate-scoreboard/, drop the noindex meta, add datePublished and a Dataset wrapper (already present), and link it out to /emi-calculator/ and /repo-rate-tracker/. Add one row per MPC meeting: 18 December 2026 for the minutes, then the February 2027 decision. Attach the email capture at the CTA and keep the page free of affiliate links until it has a home.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

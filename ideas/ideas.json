@@ -13422,5 +13422,110 @@
   "source_trend": "https://tallyrake.com/trending/",
   "notion_url": "https://app.notion.com/p/42dd732a925f811499b6cadf30013ee6",
   "revival_reason": "0 — no host site, no buying intent, and a layoff story the owner has no standing to cover. Re-proposing it should be treated as a scoring error."
+ },
+ {
+  "slug": "cng-price-ladder-2026",
+  "title": "The CNG price ladder — every hike since January, and what 1 December adds",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 7,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "cngpumpsnearme, with a comparison block on petrolpumpsnearme",
+  "how_works": "A dated ladder of every CNG retail price change in 2026, city by city and distributor by distributor, ending in the December step, with the ₹/km running cost at 25 km/kg beside each price.",
+  "build": "One table: city, distributor, ₹/kg, effective date, change since previous, source, source date. Refresh on the 1st and 16th. 6 hours.",
+  "build_hours": 6,
+  "money": "cngpumpsnearme city page -> ladder -> nearest pump that sells it. The money is the pump locator, not the price table.",
+  "pros": [
+   "Data already on the card: Vadodara ₹92.50 from 1 Dec, Jaipur ₹103.50, Chennai ₹101.50, Mathura ₹106, Mumbai ₹91.50, Hyderabad ₹115, Delhi/NCR ₹86.98 (Goodreturns, 1–2 Dec 2026; TOI Vadodara, 3 Dec 2026)",
+   "Recurs twice a month, so it refreshes rather than rots",
+   "Mumbai's ₹5.50/kg rise in 75 days is a quotable single line"
+  ],
+  "cons": [
+   "Distributor-published city prices change without notice; a stale ladder is worse than none",
+   "No Search Console impressions for a CNG price-history query",
+   "cngpumpsnearme sits outside the portfolio's top impression table"
+  ],
+  "fix": "Build it as a monthly ladder with a visible last-verified date per city, not a live price page. Source and date in every row.",
+  "reuse_as": "A 'CNG price per km' converter on every pump page — enter km/kg and see the running cost at today's city rate.",
+  "revisit_after": "2027-01-01",
+  "keywords": "cng price from 1 december 2026; cng price in mumbai today; cng price hike december 2026; cng rate delhi vs mumbai; cng pump near me price; cng vs petrol running cost per km. Demand evidence: no keyword tool connected and no first-party Search Console rows — unverified.",
+  "data": "City CNG retail price with effective date and distributor (Goodreturns; TOI city editions); pump counts from the OSM extract; 25 km/kg stated as an assumption.",
+  "risk": "LOW. Published city rates with dates and named distributors. Label a record, not a forecast.",
+  "source": "https://www.livemint.com/news/india/petrol-and-diesel-prices-today-november-30-how-much-does-fuel-cost-in-delhi-mumbai-bengaluru-11796004598366.html",
+  "source_date": "2026-11-30",
+  "notion": "https://app.notion.com/p/426d732a925f81bfa2a7cdae604f515a"
+ },
+ {
+  "slug": "bank-strike-branch-board-3-december",
+  "title": "3 December bank strike — which branches and ATMs actually open",
+  "verdict": "PARK",
+  "notion_score": 38,
+  "revival": 1,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "banksnearme, with a secondary block on atmsnearme",
+  "how_works": "One table — bank, sector, strike expected (strong / marginal / none), source, advisory link — over the near-me branch and ATM locator.",
+  "build": "Table from the AIBEA/AIBOA/BEFI circular of 17 Nov 2026, the IDBI UFIOE call of 23 Nov and bank advisories of 1 Dec; locator filtered to open branches. 5 hours.",
+  "build_hours": 5,
+  "money": "banksnearme city page -> which branches are open today -> branch detail -> sponsored listing or lead form.",
+  "pros": [
+   "Five-hour build, no design pass needed",
+   "Every input is a published circular or a bank's own advisory",
+   "The underlying question recurs on every holiday"
+  ],
+  "cons": [
+   "Value is entirely date-bound; a day later it is an archive page",
+   "The subject is a labour dispute over the IDBI–Fairfax sale, which invites a position the site cannot take",
+   "No Search Console rows for any strike query in 31 Oct – 27 Nov 2026"
+  ],
+  "fix": "Do not rebuild it as a strike page. builds/tools/bank-holiday-checker already answers 'is my bank open today'; bolt a strike flag onto it when the next strike is called.",
+  "reuse_as": "A strike flag inside the existing bank-holiday-checker, driven by a one-line list of participating banks.",
+  "revisit_after": "never",
+  "keywords": "bank strike 3 december 2026; bank holiday 3 december 2026; are banks open on 3 december; which banks are on strike on 3 december; atm near me open. Demand evidence: none in Search Console; demand was editorial (NDTV Hindi and Goodreturns, 1 Dec 2026).",
+  "data": "AIBEA/AIBOA/BEFI joint circular (17 Nov 2026); IDBI UFIOE call (Moneycontrol, 23 Nov 2026); bank advisories (Goodreturns, 1 Dec 2026); RBI December 2026 holiday calendar.",
+  "risk": "MEDIUM. A labour dispute over a named sale. Report the strike as fact, attribute objections to the unions, take no position, name no individual employee.",
+  "source": "https://www.thehindu.com/newsletter/the-morning-brew/",
+  "source_date": "2026-12-01",
+  "notion": "https://app.notion.com/p/429d732a925f81f78b6acdb211ed1ec6"
+ },
+ {
+  "slug": "november-2026-aqi-ledger",
+  "title": "November 2026's air-quality ledger — 293 on 28 November and the first 'very poor' run since 14 November",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 6,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 3,
+  "site": "airqualitynearme, linked from every city AQI page",
+  "how_works": "A November-by-November comparison of Delhi's AQI since CPCB began publishing: severe days, very-poor days and the peak reading per year, with the El Niño explanation attributed to the meteorologist who gave it.",
+  "build": "CPCB daily AQI bulletins 2015–2026 reduced to one row per November, plus a bar strip per year. 8 hours, mostly data entry.",
+  "build_hours": 8,
+  "money": "November comparison -> city AQI pages -> purifier affiliate and the city alert newsletter.",
+  "pros": [
+   "The finding is counter-intuitive and quotable: 13 'poor' days and zero 'severe' days in November 2026",
+   "Recurs every November and improves as the history grows",
+   "CPCB bulletins are the cleanest public air-quality record in India"
+  ],
+  "cons": [
+   "airqualitynearme has no measurable Search Console footprint",
+   "Health topic: every claim needs the CPCB category and the official advisory",
+   "The premise moved twice in the pipeline (226 -> 293 -> the 28 Nov peak)"
+  ],
+  "fix": "Publish it as a monthly ledger with the current month in a 'still running' row, refreshed on the 1st, so it is never a stale month-end piece.",
+  "reuse_as": "A standing 'Delhi by month' AQI table the city pages link up to.",
+  "revisit_after": "2027-11-01",
+  "keywords": "delhi aqi today; aqi near me; delhi aqi forecast tomorrow; delhi november aqi 2026; grap 3 delhi today. Demand evidence: no Search Console query rows for airqualitynearme in 30 Oct – 26 Nov 2026.",
+  "data": "CPCB daily AQI bulletins 2015–2026; CAQM GRAP orders; real-time source apportionment (vehicular 27.1%, biomass 22.9%, waste 18.5% of the PM2.5 load, via The Hindu, 29 Nov 2026).",
+  "risk": "MEDIUM — health topic. Publish the CPCB category and the official advisory; never a medical instruction; never present one station as the city.",
+  "source": "https://timesofindia.indiatimes.com/city/delhi/breathing-easy-el-nio-curbs-spare-city-its-usual-nov-choke/articleshow/136170892.cms",
+  "source_date": "2026-11-29",
+  "notion": "https://app.notion.com/p/425d732a925f8176bbd4f4c8ef1e85d2"
  }
 ]
