@@ -446,6 +446,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Is your SSH key on the list?</h2><span class="pill">staging</span></div>
+      <p class="concept">Paste an OpenSSH public key and it decodes the blob, counts the bits and checks it against the NSA's 2 December 2026 inventory list</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-key-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>blob = base64(field 2); keyType = readStr(0); RSA bits = (modulus_bytes - leading_zeros - 1) x 8 + bit_length(first_significant_byte); ECDSA bits = curve name mapped to 256/384/521; Ed25519 = 32 bytes x 8; verdict = lookup against the advisory list; days to 2027-03-15 = ceil((Date.UTC(2027,2,15) - now) / 86400000)</dd></div>
+        <div><dt>Sample</dt><dd>ssh-ed25519 32-byte key: type read from the blob is <code>ssh-ed25519</code>, bits = 32 x 8 = 256, EdDSA is on the inventory list = NOT ON LIST. ecdsa-sha2-nistp384: curve name <code>nistp384</code> = 384 bits = APPROVED INTERIM. ssh-rsa, 256-byte modulus with top byte 0xDA: (256-1) x 8 + 8 = 2048 bits = LEGACY ONLY. ssh-rsa, 512-byte modulus: (512-1) x 8 + 8 = 4096 = APPROVED INTERIM. Node run of the page's own functions gave bad / bad / ok / warn / ok.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pq-key-checker/">Open build</a>
+        <a href="/builds/tools/pq-key-checker/spec.md">Spec</a>
+        <a href="/builds/tools/pq-key-checker/draft.md">Draft</a>
+        <a href="/builds/tools/pq-key-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>P-256 Certificate Clock</h2><span class="pill">staging</span></div>
       <p class="concept">The 15 March 2027 certificate clock — Chrome stops trusting ECDSA P-256 CAs and Indian small-business sites have 100 days</p>
       <dl>
