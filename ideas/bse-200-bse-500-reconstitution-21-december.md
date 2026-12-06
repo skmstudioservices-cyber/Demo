@@ -1,7 +1,7 @@
 # BSE 200 and BSE 500 reconstitution at the open on 21 December
 
 **Verdict given:** WEAK · **Original score:** 21/45 · **Revival:** 5/10
-**Tier:** T2 · **Window:** 15 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81efa50ce5fc4004b6d6
+**Tier:** T2 · **Window:** 15 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f8183a929c54f3813c838
 
 ## Where it would live
 

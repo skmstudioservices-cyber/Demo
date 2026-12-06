@@ -1,7 +1,7 @@
 # WhatsApp SIM binding - the trending term with no verified source
 
 **Verdict given:** WEAK · **Original score:** 19/45 · **Revival:** 2/10
-**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f8105937bc008a91a758b
+**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81caa517e9f767389d09
 
 ## Where it would live
 

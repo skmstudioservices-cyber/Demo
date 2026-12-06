@@ -1,7 +1,7 @@
 # Microsoft's 60,000 voluntary buyouts - what the package actually is
 
 **Verdict given:** WEAK · **Original score:** 22/45 · **Revival:** 3/10
-**Tier:** T1 · **Window:** 21 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81bfb803ee4e6f091e78
+**Tier:** T1 · **Window:** 21 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f8191aa0ac079e1be59a8
 
 ## Where it would live
 

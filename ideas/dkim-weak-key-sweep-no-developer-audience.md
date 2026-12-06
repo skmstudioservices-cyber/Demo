@@ -1,7 +1,7 @@
 # The DKIM weak-key sweep - 96 of the top million domains can still be forged
 
 **Verdict given:** WEAK · **Original score:** 26/45 · **Revival:** 4/10
-**Tier:** T1 · **Window:** 30 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f8135888dcca48e45e800
+**Tier:** T1 · **Window:** 30 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81fbaa9ecfd5aa50db5f
 
 ## Where it would live
 
