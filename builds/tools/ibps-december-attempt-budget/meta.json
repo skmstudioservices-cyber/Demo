@@ -1,0 +1,28 @@
+{
+  "build_type": "tools",
+  "slug": "ibps-december-attempt-budget",
+  "title": "IBPS attempt budget — the 20% line",
+  "concept": "IBPS December double - RRB prelims 6-13 December and Clerk Mains 27 December",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/ibps-attempt-budget/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-06",
+  "publish_by": "2026-12-13",
+  "hard_stop": "2027-01-30",
+  "source_trend": "https://www.ibps.in/wp-content/uploads/IBPS_CALENDAR_2026-27_final.pdf",
+  "source_date": "2026-01-16",
+  "formula": "net = A * (1.25*p - 0.25), where A = questions attempted and p = accuracy on attempted questions as a fraction; correct = +1.00 mark, wrong = -0.25 mark, blank = 0.00. Break-even accuracy = 0.20. Attempts needed for a target net N at accuracy p: A = N / (1.25*p - 0.25). Marginal marks per extra attempt = 1.25*p - 0.25.",
+  "sample_run": "A = 80 attempted, p = 0.62: correct 80 x 0.62 = 49.60; wrong 80 x 0.38 = 30.40; net = 49.60 - 0.25 x 30.40 = 49.60 - 7.60 = 42.00 marks. Per attempt = 1.25 x 0.62 - 0.25 = 0.5250. Reverse solve for 40 marks at 62%: 40 / 0.5250 = 76.19, rounded up to 77 of 80 questions. Same paper at 55%: net = 80 x (1.25 x 0.55 - 0.25) = 80 x 0.4375 = 35.00 marks, so a target of 40 needs 91.43 attempts and is out of reach.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy this folder to examstatus as /ibps-attempt-budget/, add the WebApplication + FAQPage + BreadcrumbList JSON-LD blocks from spec.md section 5, add the URL to the sitemap, and wire the second CTA to the existing alert form. Change the PAPER constant to 160 for the 27 December Clerk Mains variant.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

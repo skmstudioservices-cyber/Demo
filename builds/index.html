@@ -356,6 +356,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/iit-6000-seat-ladder/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>IBPS attempt budget — the 20% line</h2><span class="pill">staging</span></div>
+      <p class="concept">IBPS December double - RRB prelims 6-13 December and Clerk Mains 27 December</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/ibps-attempt-budget/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2027-01-30</dd></div>
+        <div><dt>Computes</dt><dd>net = A &times; (1.25p &minus; 0.25), where A = questions attempted and p = accuracy on attempted questions as a fraction; correct +1.00 mark, wrong &minus;0.25 mark, blank 0.00. Break-even accuracy = 0.20. Attempts needed for a target net N: A = N / (1.25p &minus; 0.25). Marginal marks per extra attempt = 1.25p &minus; 0.25.</dd></div>
+        <div><dt>Sample</dt><dd>A = 80 attempted at 62% accuracy: correct 80 &times; 0.62 = 49.60, wrong 80 &times; 0.38 = 30.40, net = 49.60 &minus; 0.25 &times; 30.40 = 49.60 &minus; 7.60 = 42.00 marks; per attempt 1.25 &times; 0.62 &minus; 0.25 = 0.5250. Reverse solve for 40 marks: 40 / 0.5250 = 76.19 &rarr; 77 of 80 questions. Same paper at 55%: 80 &times; 0.4375 = 35.00 marks, so a target of 40 needs 91.43 attempts and is out of reach.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ibps-december-attempt-budget/">Open build</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/spec.md">Spec</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/draft.md">Draft</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Leaflet map kit</h2><span class="pill">staging</span></div>
       <p class="concept">The map every near-me site should ship: clustering, geolocation, search, custom pins and a synced list on free OpenStreetMap tiles</p>
       <dl>

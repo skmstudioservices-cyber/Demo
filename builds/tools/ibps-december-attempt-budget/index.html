@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IBPS attempt budget — how many questions to attempt with 0.25 negative marking</title>
+<meta name="description" content="IBPS deducts 0.25 marks for every wrong answer. Set your accuracy and see the net marks curve, the 20% break-even, and how many questions you need to reach a target score.">
+<style>
+:root{
+  --paper:#f7f3e9; --paper-2:#efe9da; --card:#fffdf6; --ink:#17231d; --dim:#6a7069;
+  --rule:#ded5c1; --rule-2:#c8bda4;
+  --green:#2f6b4f; --green-soft:#e0ebe2;
+  --rust:#b4462a; --rust-soft:#f5e0d8;
+  --amber:#a97c14; --amber-soft:#f6ecd2;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
+  --sans:"Bricolage Grotesque","Trebuchet MS","Segoe UI",Candara,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141816; --paper-2:#1b201d; --card:#1f2521; --ink:#eeeade; --dim:#98a096;
+    --rule:#2d3531; --rule-2:#3b453f;
+    --green:#6fb98d; --green-soft:#1d2c24;
+    --rust:#e0765a; --rust-soft:#2e1e19;
+    --amber:#d9ad4a; --amber-soft:#2a2416;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--sans);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(0,0,0,.028) 31px 32px),
+    radial-gradient(circle at 12% 0%, var(--paper-2), transparent 58%),
+    var(--paper);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  body{background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(255,255,255,.025) 31px 32px),
+    radial-gradient(circle at 12% 0%, var(--paper-2), transparent 58%),
+    var(--paper);background-attachment:fixed}
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:inherit}
+code{font:12.5px/1.5 var(--mono);background:var(--paper-2);padding:1px 5px;border-radius:2px;border:1px solid var(--rule)}
+
+/* ---------- masthead ---------- */
+header{padding:44px 0 22px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rust);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;background:var(--rust);border-radius:50%;display:inline-block}
+h1{font:400 clamp(2rem,5.4vw,3.35rem)/1.02 var(--serif);letter-spacing:-.018em;margin:16px 0 14px;max-width:19ch}
+.lede{font-size:1.06rem;color:var(--ink);max-width:64ch;margin:0}
+.lede b{background:linear-gradient(transparent 62%, var(--amber-soft) 62%);font-weight:600}
+
+/* ---------- date rail ---------- */
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 34px;border-radius:3px;overflow:hidden}
+.rail div{background:var(--card);padding:14px 14px 16px}
+.rail .d{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.rail .n{font:400 1.5rem/1 var(--serif);letter-spacing:-.01em}
+.rail .s{font-size:.78rem;color:var(--dim);margin-top:5px;line-height:1.4}
+.rail .live .n{color:var(--rust)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,1fr)}}
+
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px 22px 24px;box-shadow:0 1px 0 var(--rule)}
+.panel--hero{border-color:var(--rule-2);box-shadow:0 2px 0 var(--rule-2)}
+.label{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.label::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.field label{font:600 .84rem/1.3 var(--sans)}
+.field .val{font:600 .95rem/1 var(--mono);color:var(--rust);font-variant-numeric:tabular-nums}
+.field .hint{font-size:.76rem;color:var(--dim);margin-top:5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;background:var(--rule-2);border-radius:2px;outline:none;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--ink);border:2px solid var(--card);box-shadow:0 0 0 1px var(--ink);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--card);box-shadow:0 0 0 1px var(--ink);cursor:pointer}
+input[type=number]{width:100%;font:600 1rem/1 var(--mono);padding:9px 11px;border:1px solid var(--rule-2);border-radius:3px;background:var(--paper);color:var(--ink)}
+
+/* ---------- answer strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:4px 0 12px}
+@media (max-width:560px){.strip{grid-template-columns:repeat(10,1fr)}}
+.cell{aspect-ratio:1;border-radius:2px;border:1px solid var(--rule-2);background:transparent;transition:background .18s ease,border-color .18s ease}
+.cell.ok{background:var(--green);border-color:var(--green)}
+.cell.bad{background:var(--rust);border-color:var(--rust)}
+.cell.skip{background:transparent;border-style:dashed;border-color:var(--rule-2)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block;border:1px solid var(--rule-2)}
+.legend i.ok{background:var(--green);border-color:var(--green)}
+.legend i.bad{background:var(--rust);border-color:var(--rust)}
+.legend i.skip{border-style:dashed}
+
+/* ---------- score ---------- */
+.score{margin:18px 0 4px}
+.score .big{font:400 clamp(3.4rem,10vw,5rem)/.9 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:block}
+.score .big .u{font-size:.3em;letter-spacing:0;color:var(--dim);margin-left:8px;font-family:var(--mono)}
+.score .cap{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+.verdict{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:2px;margin-top:12px}
+.v-up{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.v-flat{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+.v-down{background:var(--rust-soft);color:var(--rust);border:1px solid var(--rust)}
+
+.work{font:12.5px/1.85 var(--mono);color:var(--dim);border-top:1px dashed var(--rule-2);margin-top:16px;padding-top:14px;overflow-wrap:break-word}
+.work b{color:var(--ink);font-weight:600}
+
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+thead th{background:var(--paper-2);text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:11px 13px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+tbody td{padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--paper-2)}
+td.num{font:600 .88rem/1.4 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--green);font-weight:600}
+.fail{color:var(--rust);font-weight:600}
+
+/* ---------- sections ---------- */
+section{margin-top:40px}
+h2{font:400 1.62rem/1.15 var(--serif);letter-spacing:-.012em;margin:0 0 6px}
+.sub{color:var(--dim);font-size:.92rem;margin:0 0 16px;max-width:70ch}
+h3{font:600 1rem/1.3 var(--sans);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+ul{margin:0 0 14px;padding-left:20px;max-width:72ch}
+li{margin-bottom:7px}
+
+details{border:1px solid var(--rule);border-radius:3px;background:var(--card);margin-bottom:9px}
+details[open]{border-color:var(--rule-2)}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.2rem/1 var(--mono);color:var(--rust)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 16px 16px;font-size:.92rem;color:var(--ink)}
+
+.formula{background:var(--paper-2);border-left:3px solid var(--ink);padding:14px 16px;font:13px/1.9 var(--mono);margin:0 0 14px;border-radius:0 3px 3px 0;overflow-wrap:break-word}
+
+svg{display:block;width:100%;height:auto;max-width:100%}
+
+footer{border-top:2px solid var(--ink);margin-top:52px;padding-top:20px;color:var(--dim);font-size:.84rem}
+footer h4{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+footer ol{padding-left:20px;margin:0 0 16px}
+footer li{margin-bottom:6px;overflow-wrap:break-word}
+footer a{color:var(--rust);text-decoration:none;border-bottom:1px solid var(--rust-soft)}
+.tag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid var(--rule-2);border-radius:2px;color:var(--dim);margin-right:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span class="dot"></span>IBPS · December 2026<span class="dot"></span>0.25 negative marking</div>
+  <h1>How many questions should you actually attempt?</h1>
+  <p class="lede">Every wrong answer costs a quarter of a mark. That makes the arithmetic of attempting simple and brutal: <b>you break even at exactly 20% accuracy</b>, and above it every extra question is worth 1.25p − 0.25 marks. Set your own accuracy below and read your marks curve before the prelims on 6, 12 and 13 December, or the Mains on 27 December.</p>
+</header>
+
+<div class="rail">
+  <div class="live"><div class="d">RRB OA prelims · day 1</div><div class="n">6 Dec</div><div class="s">4 shifts, first reporting 08:00</div></div>
+  <div><div class="d">RRB OA prelims · day 2</div><div class="n">12 Dec</div><div class="s">8,222 Office Assistant posts</div></div>
+  <div><div class="d">RRB OA prelims · day 3</div><div class="n">13 Dec</div><div class="s">80 questions, 45 minutes</div></div>
+  <div><div class="d">Clerk Mains · CRP CSA-XVI</div><div class="n">27 Dec</div><div class="s">160 questions, 200 marks</div></div>
+</div>
+
+<div class="cols">
+
+  <!-- INPUT -->
+  <div class="panel panel--hero">
+    <p class="label">Your inputs</p>
+
+    <div class="field">
+      <div class="top"><label for="att">Questions attempted</label><span class="val" id="attv">80 of 80</span></div>
+      <input type="range" id="att" min="1" max="80" value="80" step="1">
+      <div class="hint">RRB Office Assistant prelims has 80 questions in 45 minutes.</div>
+    </div>
+
+    <div class="field">
+      <div class="top"><label for="acc">Your accuracy on attempted questions</label><span class="val" id="accv">62%</span></div>
+      <input type="range" id="acc" min="0" max="100" value="62" step="1">
+      <div class="hint">Of the questions you answer, how many are right. Below 20% you lose marks by attempting.</div>
+    </div>
+
+    <div class="field">
+      <div class="top"><label for="tgt">Target net score</label><span class="val" id="tgtv">40</span></div>
+      <input type="range" id="tgt" min="1" max="80" value="40" step="1">
+      <div class="hint">Used by the reverse solver below: how many attempts your accuracy needs to reach this.</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="panel">
+    <p class="label">Answer sheet</p>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="legend">
+      <span><i class="ok"></i>correct</span>
+      <span><i class="bad"></i>wrong</span>
+      <span><i class="skip"></i>left blank</span>
+    </div>
+
+    <div class="score">
+      <span class="big" id="net">42.00<span class="u">marks</span></span>
+      <div class="cap">Net score = correct − 0.25 × wrong</div>
+      <div class="verdict v-up" id="verdict">Attempting pays</div>
+    </div>
+
+    <div class="work" id="work"></div>
+  </div>
+</div>
+
+<section>
+  <h2>The curve, at your attempt count</h2>
+  <p class="sub">Net marks against accuracy, for the number of questions you have set above. The line crosses zero at 20% and stays negative below it — the region where guessing actively costs you a rank.</p>
+  <div class="panel" style="padding:18px 18px 10px">
+    <svg id="chart" viewBox="0 0 620 260" role="img" aria-label="Net marks against accuracy, crossing zero at 20 percent"></svg>
+  </div>
+</section>
+
+<section>
+  <h2>The reverse question: how many attempts do you need?</h2>
+  <p class="sub">Same formula, solved for attempts instead of marks. If the answer is more than the paper holds, the honest reading is that the target is out of reach at that accuracy — not that you should guess harder.</p>
+  <div class="panel">
+    <div class="score" style="margin-top:0">
+      <span class="big" id="need">—<span class="u">attempts</span></span>
+      <div class="cap" id="needcap">to reach a net score of 40 at 62% accuracy</div>
+      <div class="verdict v-flat" id="needv">Within the paper</div>
+    </div>
+    <div class="work" id="needwork"></div>
+  </div>
+</section>
+
+<section>
+  <h2>The official December dates</h2>
+  <p class="sub">Two IBPS recruitment cycles run through December 2026. Every date below is from a published source and carries its date of publication — nothing here is inferred.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Exam</th><th>Stage</th><th>Date</th><th>Paper</th><th>Source, dated</th></tr></thead>
+      <tbody>
+        <tr><td>RRB Office Assistant (Multipurpose), CRP RRBs-XV</td><td>Prelims</td><td class="num">6, 12, 13 Dec 2026</td><td class="num">80 Q · 80 marks · 45 min</td><td>IBPS calendar 2026–27 (16 Jan 2026); Jagran Josh, 4 Dec 2026</td></tr>
+        <tr><td>RRB Office Assistant</td><td>Mains</td><td class="num">30 Jan 2027</td><td class="num">—</td><td>IBPS calendar 2026–27 (16 Jan 2026); Times of India, 29 Nov 2026</td></tr>
+        <tr><td>RRB Officer Scale I</td><td>Mains</td><td class="num">20 Dec 2026</td><td class="num">—</td><td>IBPS calendar 2026–27 (16 Jan 2026)</td></tr>
+        <tr><td>Clerk / Customer Service Associate, CRP CSA-XVI</td><td>Mains</td><td class="num">27 Dec 2026</td><td class="num">160 Q · 200 marks · 125 min</td><td>IBPS calendar 2026–27 (16 Jan 2026); Jagran Josh, 1 Dec 2026</td></tr>
+        <tr><td>Clerk / CSA-XVI</td><td>Provisional allotment</td><td class="num">Mar 2027 (tentative)</td><td class="num">—</td><td>IBPS CSA-XVI window notice (1 Aug 2026)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.82rem;color:var(--dim);margin-top:10px">The 2026–27 IBPS calendar is described by IBPS itself as tentative and subject to change. Confirm your own date, shift and centre on your call letter at <a href="https://www.ibps.in/">ibps.in</a>.</p>
+</section>
+
+<section>
+  <h2>How the number is computed</h2>
+  <div class="formula">correct = attempted × accuracy<br>wrong&nbsp;&nbsp;&nbsp;= attempted × (1 − accuracy)<br>net&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= correct − 0.25 × wrong<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= attempted × (1.25 × accuracy − 0.25)</div>
+  <p>The bracketed term is the whole idea. At 20% accuracy it is zero, so every question you attempt is worth nothing. Above 20% each attempt earns 1.25p − 0.25 marks; at 60% that is 0.50 marks a question, and on an 80-question paper attempting everything is worth 40 marks. Below 20%, each attempt loses marks and the best strategy is to leave the question blank.</p>
+  <p>Nothing on this page leaves your browser. There is no request to a server, no analytics call and no font fetch — open the file offline and it computes exactly the same numbers.</p>
+</section>
+
+<section>
+  <h2>Questions</h2>
+
+  <details open><summary>Is the negative marking really 0.25 marks?</summary>
+  <p>Yes, for both papers covered here. The RRB Office Assistant prelims is marked +1 for a correct answer and −0.25 for a wrong one (Jagran Josh, 4 December 2026). The Clerk Mains under CRP CSA-XVI carries 0.25 negative marking across 160 questions and 200 marks (Jagran Josh, 1 December 2026).</p></details>
+
+  <details><summary>So what accuracy do I need before guessing is worth it?</summary>
+  <p>Exactly 20%. That is not a rule of thumb — it is the point where 1.25p − 0.25 equals zero. If you can rule out two of five options, you are guessing at 33% and each such guess is worth +0.17 marks. If you cannot rule out any, you are at 20% and the guess is worth nothing, while adding variance you cannot control.</p></details>
+
+  <details><summary>Does attempting everything beat attempting selectively?</summary>
+  <p>Only if your accuracy on the questions you add is above 20%. On an 80-question paper at 62% accuracy, attempting all 80 gives 42.00 marks; attempting 60 at the same accuracy gives 31.50. The gap is 10.50 marks, which is 20 extra attempts at 0.525 marks each. Selective attempting wins when the questions you skip are the ones you would have got wrong.</p></details>
+
+  <details><summary>Why does the page cap attempts at 80?</summary>
+  <p>Because the RRB Office Assistant prelims paper has 80 questions. For the Clerk Mains change the number to 160 — the formula is identical, and 160 attempts at 60% accuracy is 160 × 0.50 = 80 marks out of 200.</p></details>
+
+  <details><summary>What if my target score needs more attempts than the paper has?</summary>
+  <p>The page says so rather than printing a number above 80. At 55% accuracy the best possible net on the 80-question paper is 80 × (1.25 × 0.55 − 0.25) = 35.00 marks, so a target of 40 is not reachable by attempting more — only by being more accurate, which is a different kind of work.</p></details>
+
+  <details><summary>Is the 8:00 AM reporting time the same for every shift?</summary>
+  <p>No. The RRB Office Assistant prelims runs four shifts a day: reporting at 08:00, 10:15, 12:30 and 14:45, with the handwriting sample taken five minutes before the exam starts at 09:00, 11:15, 13:30 and 15:45 (Jagran Josh, 4 December 2026). Your shift is on your call letter, not on this page.</p></details>
+</section>
+
+<footer>
+  <h4>Sources, with dates</h4>
+  <ol>
+    <li>IBPS, <em>Tentative Calendar of Online CRP for PSBs &amp; RRBs (2026–2027)</em>, PDF dated 16 January 2026 — the preliminary and main examination dates for CRP RRBs-XV and CRP CSA-XVI.</li>
+    <li>Jagran Josh, <em>IBPS RRB Office Assistant Prelims 2026: Shift Timings, Reporting Time, Exam Day Guidelines</em>, 4 December 2026 — the four-shift table, 80 questions in 45 minutes, and +1 / −0.25 marking.</li>
+    <li>Jagran Josh, <em>IBPS Clerk Mains 2026 Syllabus</em>, 1 December 2026 — 160 questions, 200 marks, 125 minutes, 0.25 negative marking.</li>
+    <li>The Times of India (Education Times), <em>IBPS RRB Clerk admit card 2026 out</em>, 29 November 2026 — 8,222 Office Assistant vacancies, prelims on 6, 12 and 13 December 2026, mains 30 January 2027.</li>
+  </ol>
+  <p><span class="tag">staging</span><span class="tag">skm-lab</span>Built 6 December 2026 for examstatus. Dates move; the arithmetic does not. Confirm every date at <a href="https://www.ibps.in/">ibps.in</a> before you act on it.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PAPER = 80;            // RRB Office Assistant prelims question count
+  var NEG   = 0.25;          // marks deducted per wrong answer
+  var el = function(id){ return document.getElementById(id); };
+  var att = el('att'), acc = el('acc'), tgt = el('tgt');
+
+  // ---- core arithmetic -------------------------------------------------
+  // net(A,p) = A*p - NEG*A*(1-p) = A*( (1+NEG)*p - NEG )
+  function netMarks(A, p){ return A * ((1 + NEG) * p - NEG); }
+  function attemptsFor(target, p){
+    var slope = (1 + NEG) * p - NEG;
+    return slope <= 0 ? Infinity : target / slope;
+  }
+  var fmt = function(n, d){ return n.toFixed(d === undefined ? 2 : d); };
+
+  // ---- answer strip ----------------------------------------------------
+  var strip = el('strip'), cells = [];
+  for (var i = 0; i < PAPER; i++){
+    var c = document.createElement('div');
+    c.className = 'cell';
+    strip.appendChild(c);
+    cells.push(c);
+  }
+
+  // ---- chart -----------------------------------------------------------
+  var svg = el('chart'), NS = 'http://www.w3.org/2000/svg';
+  var W = 620, H = 260, L = 46, R = 16, T = 16, B = 34;
+  var iw = W - L - R, ih = H - T - B;
+
+  function mk(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function xOf(p){ return L + p * iw; }              // p in 0..1
+  function yOf(v){                                    // v in -20..+80
+    var lo = -20, hi = 80;
+    return T + ih - ((v - lo) / (hi - lo)) * ih;
+  }
+
+  function drawChart(A, p){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    // grid + y labels
+    [-20, 0, 20, 40, 60, 80].forEach(function(v){
+      svg.appendChild(mk('line', {x1:L, y1:yOf(v), x2:W-R, y2:yOf(v),
+        stroke:'currentColor', 'stroke-opacity': v===0 ? 0.45 : 0.13,
+        'stroke-width': v===0 ? 1.4 : 1, 'stroke-dasharray': v===0 ? '' : '3 4'}));
+      var t = mk('text', {x:L-9, y:yOf(v)+3.5, 'text-anchor':'end',
+        'font-size':'10', 'font-family':'monospace', fill:'currentColor', 'fill-opacity':'0.62'});
+      t.textContent = v;
+      svg.appendChild(t);
+    });
+
+    // x labels
+    [0, 20, 40, 60, 80, 100].forEach(function(v){
+      var t = mk('text', {x:xOf(v/100), y:H-12, 'text-anchor':'middle',
+        'font-size':'10', 'font-family':'monospace', fill:'currentColor', 'fill-opacity':'0.62'});
+      t.textContent = v + '%';
+      svg.appendChild(t);
+    });
+
+    // negative region shading (0 to 20%)
+    svg.appendChild(mk('rect', {x:xOf(0), y:yOf(0), width:xOf(0.2)-xOf(0),
+      height:yOf(-20)-yOf(0), fill:'currentColor', 'fill-opacity':'0.055'}));
+
+    // the curve
+    var pts = [];
+    for (var q = 0; q <= 100; q++) pts.push(xOf(q/100).toFixed(2) + ',' + yOf(netMarks(A, q/100)).toFixed(2));
+    svg.appendChild(mk('polyline', {points:pts.join(' '), fill:'none',
+      stroke:'currentColor', 'stroke-width':'2.2', 'stroke-linejoin':'round'}));
+
+    // break-even marker at 20%
+    svg.appendChild(mk('circle', {cx:xOf(0.2), cy:yOf(0), r:'4.5',
+      fill:'#b4462a', stroke:'#fffdf6', 'stroke-width':'1.5'}));
+    var bl = mk('text', {x:xOf(0.2)+10, y:yOf(0)-9, 'font-size':'10',
+      'font-family':'monospace', fill:'#b4462a', 'font-weight':'700'});
+    bl.textContent = 'break-even 20%';
+    svg.appendChild(bl);
+
+    // your point
+    var yv = netMarks(A, p);
+    svg.appendChild(mk('line', {x1:xOf(p), y1:yOf(yv), x2:xOf(p), y2:yOf(0),
+      stroke:'#2f6b4f', 'stroke-width':'1.2', 'stroke-dasharray':'3 3'}));
+    svg.appendChild(mk('circle', {cx:xOf(p), cy:yOf(yv), r:'5.5',
+      fill:'#2f6b4f', stroke:'#fffdf6', 'stroke-width':'1.8'}));
+    var yl = mk('text', {x:xOf(p) - 10, y:yOf(yv) - 11, 'text-anchor':'end',
+      'font-size':'11', 'font-family':'monospace', fill:'#2f6b4f', 'font-weight':'700'});
+    yl.textContent = fmt(yv) + ' marks';
+    svg.appendChild(yl);
+
+    // axis titles
+    var ax = mk('text', {x:L + iw/2, y:H-1, 'text-anchor':'middle',
+      'font-size':'9.5', 'font-family':'monospace', fill:'currentColor', 'fill-opacity':'0.55'});
+    ax.textContent = 'ACCURACY ON ATTEMPTED QUESTIONS';
+    svg.appendChild(ax);
+  }
+
+  // ---- render ----------------------------------------------------------
+  function render(){
+    var A = +att.value, pct = +acc.value, p = pct/100, target = +tgt.value;
+
+    el('attv').textContent = A + ' of ' + PAPER;
+    el('accv').textContent = pct + '%';
+    el('tgtv').textContent = target;
+
+    var correct = A * p, wrong = A * (1 - p), net = netMarks(A, p);
+
+    // strip
+    var nOk = Math.round(correct), nBad = Math.round(wrong);
+    for (var i = 0; i < PAPER; i++){
+      var cls = 'cell';
+      if (i < A) cls += (i < nOk) ? ' ok' : ' bad';
+      else cls += ' skip';
+      if (cells[i].className !== cls) cells[i].className = cls;
+    }
+
+    // hero
+    el('net').innerHTML = fmt(net) + '<span class="u">marks</span>';
+
+    var v = el('verdict');
+    var slope = (1 + NEG) * p - NEG;
+    if (Math.abs(slope) < 0.0001){
+      v.className = 'verdict v-flat';
+      v.textContent = 'Exactly at break-even — guessing earns nothing';
+    } else if (slope > 0){
+      v.className = 'verdict v-up';
+      v.textContent = 'Attempting pays · +' + fmt(slope) + ' marks per extra question';
+    } else {
+      v.className = 'verdict v-down';
+      v.textContent = 'Attempting costs you · ' + fmt(slope) + ' marks per extra question';
+    }
+
+    el('work').innerHTML =
+      'correct = ' + A + ' × ' + fmt(p) + ' = <b>' + fmt(correct) + '</b><br>' +
+      'wrong&nbsp;&nbsp; = ' + A + ' × ' + fmt(1 - p) + ' = <b>' + fmt(wrong) + '</b><br>' +
+      'net&nbsp;&nbsp;&nbsp;&nbsp; = ' + fmt(correct) + ' − ' + NEG + ' × ' + fmt(wrong) +
+        ' = <b>' + fmt(net) + '</b><br>' +
+      'per attempt = (1 + ' + NEG + ') × ' + fmt(p) + ' − ' + NEG + ' = <b>' + fmt(slope, 4) + '</b>';
+
+    // reverse solver
+    var need = attemptsFor(target, p);
+    var cap = el('needcap'), nv = el('needv'), nw = el('needwork');
+    var maxNet = netMarks(PAPER, p);
+
+    if (!isFinite(need)){
+      el('need').innerHTML = '∞<span class="u">attempts</span>';
+      cap.textContent = 'at ' + pct + '% accuracy no number of attempts reaches ' + target;
+      nv.className = 'verdict v-down';
+      nv.textContent = 'Impossible at this accuracy';
+      nw.innerHTML = 'slope = (1 + 0.25) × ' + fmt(p) + ' − 0.25 = <b>' + fmt(slope, 4) + '</b> ≤ 0, so marks fall with every attempt';
+    } else if (need > PAPER){
+      el('need').innerHTML = fmt(need, 1) + '<span class="u">attempts</span>';
+      cap.textContent = 'to reach a net score of ' + target + ' at ' + pct + '% accuracy — but the paper holds ' + PAPER;
+      nv.className = 'verdict v-down';
+      nv.textContent = 'Out of reach on this paper · maximum ' + fmt(maxNet) + ' marks';
+      nw.innerHTML =
+        'needed = ' + target + ' / ' + fmt(slope, 4) + ' = <b>' + fmt(need, 2) + '</b> attempts<br>' +
+        'ceiling = ' + PAPER + ' × ' + fmt(slope, 4) + ' = <b>' + fmt(maxNet) + '</b> marks at 100% attempt rate';
+    } else {
+      el('need').innerHTML = Math.ceil(need) + '<span class="u">attempts</span>';
+      cap.textContent = 'to reach a net score of ' + target + ' at ' + pct + '% accuracy';
+      nv.className = 'verdict v-up';
+      nv.textContent = 'Within the paper · ' + (PAPER - Math.ceil(need)) + ' questions to spare';
+      nw.innerHTML =
+        'needed = ' + target + ' / ' + fmt(slope, 4) + ' = <b>' + fmt(need, 2) + '</b><br>' +
+        'rounded up = <b>' + Math.ceil(need) + '</b> of ' + PAPER + ' questions<br>' +
+        'check: ' + Math.ceil(need) + ' × ' + fmt(slope, 4) + ' = <b>' + fmt(netMarks(Math.ceil(need), p)) + '</b> marks';
+    }
+
+    drawChart(A, p);
+  }
+
+  [att, acc, tgt].forEach(function(x){ x.addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>
