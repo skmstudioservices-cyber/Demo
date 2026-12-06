@@ -14027,5 +14027,167 @@
   "source": "https://jagrantimes.com/2026/12/05/mbose-hsslc-2027-date-sheet-released-class-12-theory-exams-to-begin-from-february-19-check-complete-schedule-2/",
   "source_date": "2026-12-05",
   "notion": "https://app.notion.com/p/42ed732a925f8106b70bf3f1fcc3ce29"
+ },
+ {
+  "slug": "dkim-weak-key-sweep-no-developer-audience",
+  "title": "The DKIM weak-key sweep - 96 of the top million domains can still be forged",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 4,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 30,
+  "site": "No site. skmtools is the nearest property but its buyer is an Indian shop owner asking whether they appear in AI answers, not a sysadmin asking whether a DNS record is forgeable.",
+  "how_works": "Twenty years after CVE-2008-0166 limited Debian-generated keys to 32,768 possibilities, 96 of the Tranco top million domains still publish a DKIM key weak enough to let someone forge mail from that domain (Hacker News front page, 5 Dec 2026, citing dreamstation.systems). The check is one DNS TXT lookup on the selector: key type, bit length, pass or fail. No database and no crawl.",
+  "build": "One field, one lookup. A Cloudflare Worker reads the selector TXT record and returns key type, bit length and a verdict against the weak set, plus two lines on what a weak DKIM key does and does not mean. Four hours once the weak-key list is fixed.",
+  "build_hours": 4,
+  "money": "None today. On a mail-security or deliverability site it becomes an affiliate to DMARC and email-security vendors, and a paid inbox-placement audit.",
+  "pros": [
+   "A real, checkable finding with a twenty-year-old CVE behind it",
+   "The check is a single public DNS lookup, so the tool is cheap and needs no data pipeline",
+   "Security writers link to checkers",
+   "The same trend produced two shipped Product Hunt products on 5 December (arewepostquantum.com, Quantum Guard for Mac), so the appetite is proven"
+  ],
+  "cons": [
+   "No developer or sysadmin audience anywhere in the portfolio",
+   "The SSH-key and TLS-checker cards already own this trend family on skmtools",
+   "A checker with no site to host it earns nothing"
+  ],
+  "fix": "A host site. Either a mail-deliverability niche domain, or a paid 'is your domain forgeable' audit sold into Indian SMBs through skmtools - and the second only works if skmtools ever sells security rather than visibility.",
+  "reuse_as": "A reference table rather than a tool: the DKIM key types still in the wild, with bit lengths and what each one means. That is the kind of table a security blogger links to once.",
+  "revisit_after": "2027-06-01 - revisit only if a mail-security site enters the portfolio.",
+  "keywords": [
+   "dkim key too weak",
+   "is my dkim record secure",
+   "dkim 1024 bit vulnerability",
+   "cve-2008-0166 dkim",
+   "check dkim dns record"
+  ],
+  "data": "Public DNS: the DKIM selector TXT record per domain, key type and bit length; the Tranco top-million list; the CVE-2008-0166 weak-key set for the comparison.",
+  "risk": "Low. Say only that a published key is short, never that a domain has been spoofed. No naming of victims beyond what the published source said.",
+  "source": "https://news.ycombinator.com/front?day=2026-12-05",
+  "source_date": "2026-12-05",
+  "notion": "https://app.notion.com/p/42ed732a925f8135888dcca48e45e800"
+ },
+ {
+  "slug": "microsoft-60000-voluntary-buyout-india-package",
+  "title": "Microsoft's 60,000 voluntary buyouts - what the package actually is",
+  "verdict": "WEAK",
+  "notion_score": 22,
+  "revival": 3,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "No site. A person deciding whether to take a buyout is served by a careers or personal-finance property, and the portfolio has neither.",
+  "how_works": "'Microsoft 60000 employee voluntary buyout' trended in India at an estimated 20,000+ searches (Tallyrake, 4 Dec 2026 - a third-party estimate built from Google Trends volume bands, not a verified figure). The page that would answer it is a comparison: buyout versus layoff versus resignation, with the gratuity, notice-period and tax treatment that actually decides the number.",
+  "build": "One table and a calculator: years of service, last drawn salary, scheme multiplier, and the three exit treatments side by side. Six hours, but only after the scheme terms are read from the company's own statement - which is not published for India.",
+  "build_hours": 6,
+  "money": "Job-board or reskilling affiliate, on a careers site. None in the portfolio.",
+  "pros": [
+   "Very high purchase intent: someone reading this is deciding about their own income",
+   "The India trend volume is measurable and dated",
+   "A comparison table is cheap to build and easy to keep current"
+  ],
+  "cons": [
+   "No Indian headcount is published, so any India-specific number would be invented",
+   "No portfolio site serves employees making a career decision",
+   "The story decays in weeks and the asset has nowhere to live"
+  ],
+  "fix": "A careers site. Without one this is a news story, not an asset.",
+  "reuse_as": "A generic 'voluntary separation versus layoff' explainer any Indian employee can use, with no company named - a checklist, not a page.",
+  "revisit_after": "2027-01-31 - the story is dead long before then unless a careers site exists.",
+  "keywords": [
+   "microsoft voluntary buyout package",
+   "microsoft 60000 employees buyout",
+   "voluntary retirement scheme india",
+   "vrs calculator india",
+   "microsoft layoff india"
+  ],
+  "data": "Microsoft's own statement and filings; India VRS and gratuity norms. No Indian headcount is published.",
+  "risk": "Named company in a labour story. Attribute everything to Microsoft's statement. Do not estimate an Indian headcount or a rupee package - neither is published.",
+  "source": "https://tallyrake.com/trending/",
+  "source_date": "2026-12-05",
+  "notion": "https://app.notion.com/p/42ed732a925f81bfb803ee4e6f091e78"
+ },
+ {
+  "slug": "bse-200-bse-500-reconstitution-21-december",
+  "title": "BSE 200 and BSE 500 reconstitution at the open on 21 December",
+  "verdict": "WEAK",
+  "notion_score": 21,
+  "revival": 5,
+  "tier": "T2",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 15,
+  "site": "No site. The portfolio's only markets-adjacent surfaces are banksnearme, a branch locator, and skmtools, a visibility audit; neither can credibly claim an index table.",
+  "how_works": "BSE Index Services announced reconstitutions affecting the BSE 200 and BSE 500, effective at the open on 21 December 2026 (RegWatch brief, 5 Dec 2026). Index funds tracking those benchmarks have to trade the additions and deletions on that date, which is why the table gets searched in the week either side of it.",
+  "build": "Two tables - additions and deletions per index - with the effective date, a link to the notice, and one line on why passive money moves. Three hours once the notice is read.",
+  "build_hours": 3,
+  "money": "Broker account-opening affiliate and a paid rebalance-calendar alert. Both need a markets site.",
+  "pros": [
+   "A fixed, dated, checkable table - the cleanest kind of asset",
+   "Passive flows give it a real reason to be searched",
+   "It repeats twice a year, so the template pays back"
+  ],
+  "cons": [
+   "No markets site in the portfolio at all",
+   "The window is fifteen days and closes whatever happens",
+   "A single rebalance is not enough content to justify a domain"
+  ],
+  "fix": "A markets or personal-finance domain. Until then, hold the template.",
+  "reuse_as": "A recurring index-rebalance calendar covering NSE and BSE, updated twice a year. The calendar is the asset, not any single rebalance.",
+  "revisit_after": "2027-06-19 - the next reconstitution window, if a markets site exists by then.",
+  "keywords": [
+   "bse 500 index reconstitution december 2026",
+   "stocks entering bse 200",
+   "index rebalance passive flows india",
+   "bse index changes 21 december"
+  ],
+  "data": "BSE Index Services reconstitution notice (effective at the open on 21 December 2026, per RegWatch brief 5 Dec 2026): additions and deletions by index.",
+  "risk": "Must not read as investment advice. State the reconstitution as a fact of the index, not a view on any stock.",
+  "source": "https://regwatch.onlinejourno.com/brief",
+  "source_date": "2026-12-05",
+  "notion": "https://app.notion.com/p/42ed732a925f81efa50ce5fc4004b6d6"
+ },
+ {
+  "slug": "whatsapp-sim-binding-unverified-trending-term",
+  "title": "WhatsApp SIM binding - the trending term with no verified source",
+  "verdict": "WEAK",
+  "notion_score": 19,
+  "revival": 2,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 14,
+  "site": "No site. The nearest, mobilerepairnearme, is a repair-shop locator, and a security setting is not a place.",
+  "how_works": "'whatsapp sim binding' appeared in India's trending searches on 5 December 2026 (Trend Calendar India, 22:30 IST). No primary source has been read: not WhatsApp's help centre, not a dated report from a named outlet. The record exists so the keyword is not lost, and it must not be written from the trending term alone.",
+  "build": "Nothing until sourced. If a primary source appears, the asset is a five-step checklist with screenshots, which belongs inside an existing phone utility rather than on its own domain.",
+  "build_hours": 2,
+  "money": "None.",
+  "pros": [
+   "The keyword is measurably trending in India",
+   "If a real setting exists, a short checklist ranks quickly"
+  ],
+  "cons": [
+   "The underlying claim is unverified",
+   "No phone-utility surface in the portfolio",
+   "A wrong how-to on account security is worse than no page"
+  ],
+  "fix": "A primary source, plus a phone-utility surface. Neither exists today.",
+  "reuse_as": "A checklist block inside a future phone-settings tool.",
+  "revisit_after": "2027-03-01 - or never, if no primary source is ever published.",
+  "keywords": [
+   "whatsapp sim binding",
+   "whatsapp new sim binding setting",
+   "whatsapp account security india",
+   "whatsapp sim binding how to enable"
+  ],
+  "data": "BLOCKED. Nothing can be written until WhatsApp's own help page or a dated report is in hand.",
+  "risk": "High until sourced. Do not describe a security setting from a trending keyword alone.",
+  "source": "https://in.trend-calendar.com/",
+  "source_date": "2026-12-05",
+  "notion": "https://app.notion.com/p/42ed732a925f8105937bc008a91a758b"
  }
 ]
