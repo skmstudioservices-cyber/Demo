@@ -7,7 +7,7 @@
   "target_site": "skmtools",
   "target_url_path": "/ai-click-gap/",
   "tier": "T0",
-  "score": 38,
+  "score": 41,
   "verdict": "SHIP NOW",
   "built": "2026-12-03",
   "publish_by": "2026-12-05",
@@ -27,5 +27,24 @@
     "draft": "draft.md"
   },
   "promote": "Move index.html to skmtools.pages.dev/ai-click-gap/, drop the noindex meta, add WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, and point the primary CTA at /audit/.",
-  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "updated": "2026-12-06",
+  "note_2026_12_06": "Publish-by date of 2026-12-05 has passed; still staging. Added a second, empirical model on top of the RCT model: the Siege Media medians of 4 Dec 2026 (AI features 13.6% of clicks, AI CTR 1.07% vs traditional 1.46%). Files: spec-benchmark.md, draft-benchmark.md, benchmark.html. Both models stay - the RCT model predicts, the benchmark model measures.",
+  "model_b": {
+    "source": "Siege Media analysis of 143 sites via Search Engine Land, 2026-12-04",
+    "source_url": "https://searchengineland.com/google-ai-clicks-rise-traditional-search-clicks-fall-study-503770",
+    "inputs": {
+      "monthly_google_clicks": 20000,
+      "ai_share": 0.136,
+      "ctr_gap": 0.267,
+      "value_per_visit": 9
+    },
+    "formula": "ai_clicks = clicks x share; traditional_equivalent = ai_clicks / (1 - gap); clicks_lost = traditional_equivalent - ai_clicks; money_lost = clicks_lost x value_per_visit. gap = 1 - 1.07/1.46 = 0.267",
+    "sample_run": "20,000 clicks, 13.6% AI share, 26.7% gap, Rs 9 a visit: ai=2,720; eq=2,720/0.733=3,710.8; lost=990.8 clicks/month; Rs 8,917/month; Rs 1,07,004/year",
+    "artefacts": {
+      "prototype": "benchmark.html",
+      "spec": "spec-benchmark.md",
+      "draft": "draft-benchmark.md"
+    }
+  }
 }

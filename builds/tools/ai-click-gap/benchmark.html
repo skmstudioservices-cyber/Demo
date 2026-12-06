@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Overviews Traffic Loss Calculator | What AI Search Costs Your Site in Rupees</title>
+<meta name="description" content="Enter your monthly Google clicks. See how much the AI-vs-traditional CTR gap costs you per month and per year, using the Siege Media medians of 4 December 2026.">
+<style>
+  :root{
+    --ink:#10151c; --muted:#5b6775; --line:#e3e8ee; --bg:#fbfcfd;
+    --accent:#0b6b5f; --accent-soft:#e6f4f1; --warn:#a8410e; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 72px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;margin:10px 0 12px;letter-spacing:-.02em}
+  .sub{font-size:17px;color:var(--muted);margin:0 0 8px;max-width:64ch}
+  .src{font-size:13px;color:var(--muted);margin:0 0 28px}
+  .src a{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .hint{font-weight:400;color:var(--muted);display:block;font-size:12px;margin-top:2px}
+  input[type=number]{width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=number]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .out{display:flex;flex-direction:column;gap:12px}
+  .big{background:var(--accent-soft);border:1px solid #c9e6e0;border-radius:12px;padding:16px}
+  .big .n{font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--accent);
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .big .l{font-size:13px;color:#28544d;margin-top:2px}
+  .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;
+    border-bottom:1px dashed var(--line);padding-bottom:9px}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row b{font-variant-numeric:tabular-nums}
+  .row .k{color:var(--muted)}
+  .steps{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .steps h2{font-size:15px;margin:0 0 6px;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .steps p{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .step{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
+    background:#f5f7f9;border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 8px 8px 0;
+    margin-bottom:8px;overflow-x:auto;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin-top:26px;font-size:14px}
+  caption{text-align:left;font-size:13px;color:var(--muted);padding-bottom:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#f5f7f9}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:13px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+  .flag{font-size:12px;color:var(--warn);margin-top:10px}
+  footer{margin-top:34px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">skmtools · AI click gap</div>
+  <h1>Your Google traffic fell 28%. Here is the part that is AI, in rupees.</h1>
+  <p class="sub">Google's AI features now carry 13.6% of a typical site's search clicks, at a CTR about 27% lower than ordinary results. Put your own numbers through that and see what the gap costs.</p>
+  <p class="src">Benchmarks: Siege Media analysis of 143 sites via Search Engine Land, 4 December 2026. Reporting change: Google Search Central, 1 December 2026.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your inputs</h2>
+      <label>Monthly Google Search clicks
+        <span class="hint">Search Console → Performance → Total clicks, last 28 days</span>
+        <input type="number" id="clicks" value="20000" min="0" step="100">
+      </label>
+      <label>Share of those clicks from AI features
+        <span class="hint">Median for the 143 sites studied: 13.6%</span>
+        <input type="number" id="share" value="13.6" min="0" max="100" step="0.1">
+      </label>
+      <label>CTR gap, AI vs traditional
+        <span class="hint">1.07% vs 1.46% = 26.7%. Change it to your own two CTRs.</span>
+        <input type="number" id="gap" value="26.7" min="0" max="95" step="0.1">
+      </label>
+      <label>Value of one visit (₹)
+        <span class="hint">Monthly revenue ÷ monthly sessions</span>
+        <input type="number" id="value" value="9" min="0" step="1">
+      </label>
+      <p class="flag" id="flag" hidden></p>
+    </div>
+
+    <div class="card">
+      <h2>The gap</h2>
+      <div class="out">
+        <div class="big">
+          <div class="n" id="perMonth">₹8,917</div>
+          <div class="l">lost per month to the AI CTR gap</div>
+        </div>
+        <div class="row"><span class="k">Clicks from AI features</span><b id="aiClicks">2,720</b></div>
+        <div class="row"><span class="k">Same impressions as blue links</span><b id="eqClicks">3,711</b></div>
+        <div class="row"><span class="k">Clicks lost per month</span><b id="lostClicks">991</b></div>
+        <div class="row"><span class="k">Lost per year</span><b id="perYear">₹1,07,004</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <h2>The arithmetic, with your numbers in it</h2>
+    <p>No ranking model, no forecast. Three published medians applied to your click count and your value per visit.</p>
+    <div id="steps"></div>
+  </div>
+
+  <table>
+    <caption>The published medians this page runs on. Every figure carries its source and date.</caption>
+    <thead><tr><th>Measure</th><th class="n">Value</th><th>Source</th><th class="n">Date</th></tr></thead>
+    <tbody>
+      <tr><td>AI share of a typical site's Google clicks</td><td class="n">13.6%</td><td>Siege Media via Search Engine Land</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>Change vs previous three months</td><td class="n">+1.9 pp</td><td>same</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>Median CTR, AI features</td><td class="n">1.07%</td><td>same</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>Median CTR, traditional results</td><td class="n">1.46%</td><td>same</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>CTR gap (computed)</td><td class="n">26.7%</td><td>1 − 1.07 ÷ 1.46</td><td class="n">—</td></tr>
+      <tr><td>Sites with a higher CTR in AI features</td><td class="n">43%</td><td>Siege Media via Search Engine Land</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>Google web search clicks, year on year</td><td class="n">−28%</td><td>same</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>Clicks from AI features, 143 sites, Sep–Nov</td><td class="n">15.9 million</td><td>same</td><td class="n">4 Dec 2026</td></tr>
+      <tr><td>AI Mode query length vs traditional Search</td><td class="n">3×</td><td>Google Search Central</td><td class="n">1 Dec 2026</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">This is an estimate of a gap, not a forecast. It assumes the AI impressions your site already earns would have earned the traditional CTR as ordinary results. Local-intent sites usually sit well below 13.6%, because "near me" questions are answered in AI features less often — put your own share in. Nothing you type leaves this page.</p>
+
+  <footer>
+    Sources: <a href="https://searchengineland.com/google-ai-clicks-rise-traditional-search-clicks-fall-study-503770">Search Engine Land, 4 December 2026</a> ·
+    <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">Google Search Central, 1 December 2026</a>.
+    Built by SKM Studio.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var F = new Intl.NumberFormat('en-IN');
+  var inr = function(n){ return '₹' + F.format(Math.round(n)); };
+  var num = function(n, d){ return F.format(Number(n.toFixed(d === undefined ? 0 : d))); };
+
+  var el = function(id){ return document.getElementById(id); };
+  var inputs = ['clicks','share','gap','value'].map(el);
+
+  function calc(){
+    var C = Math.max(0, +el('clicks').value || 0);
+    var s = Math.min(100, Math.max(0, +el('share').value || 0)) / 100;
+    var p = Math.min(95, Math.max(0, +el('gap').value || 0)) / 100;
+    var V = Math.max(0, +el('value').value || 0);
+
+    var ai   = C * s;
+    var denom = 1 - p;
+    var eq   = denom > 0 ? ai / denom : ai;
+    var lost = eq - ai;
+    var monthLoss = lost * V;
+
+    el('aiClicks').textContent   = num(ai, 0);
+    el('eqClicks').textContent   = num(eq, 0);
+    el('lostClicks').textContent = num(lost, 0);
+    el('perMonth').textContent   = inr(monthLoss);
+    el('perYear').textContent    = inr(monthLoss * 12);
+
+    var flag = el('flag');
+    if (denom <= 0){ flag.hidden = false; flag.textContent = 'A CTR gap of 95% or more makes the traditional-equivalent undefined. Lower it.'; }
+    else { flag.hidden = true; }
+
+    el('steps').innerHTML =
+      '<div class="step">1. AI clicks = ' + num(C) + ' × ' + (s*100).toFixed(1) + '% = ' + num(ai, 1) + '</div>' +
+      '<div class="step">2. Traditional-equivalent = ' + num(ai, 1) + ' ÷ (1 − ' + (p*100).toFixed(1) + '%) = ' + num(eq, 1) + '</div>' +
+      '<div class="step">3. Clicks lost = ' + num(eq, 1) + ' − ' + num(ai, 1) + ' = ' + num(lost, 1) + ' per month</div>' +
+      '<div class="step">4. Rupees lost = ' + num(lost, 1) + ' × ₹' + num(V) + ' = ' + inr(monthLoss) + ' per month, ' + inr(monthLoss*12) + ' per year</div>';
+  }
+
+  inputs.forEach(function(i){ i.addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
