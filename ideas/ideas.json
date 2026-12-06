@@ -14366,5 +14366,78 @@
   "source": "https://www.48hrstrends.com/India",
   "source_date": "2026-12-06",
   "notion": "https://app.notion.com/p/42ed732a925f8128b114c1f3bf00dc52"
+ },
+ {
+  "slug": "advance-tax-15-december-234c-arithmetic",
+  "title": "What missing the 15 December instalment actually costs — the section 234C arithmetic (skmtools)",
+  "verdict": "PARK",
+  "notion_score": 28,
+  "revival": 5,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "skmtools is the only host that fits, because the asset is pure arithmetic and skmtools is the portfolio's calculator surface. It fits badly: skmtools sells a business-visibility audit, not tax help, so the page would earn trust it cannot convert.",
+  "how_works": "Advance tax is paid in four instalments — 15 June, 15 September, 15 December and 15 March — and the third instalment, due 15 December 2026, is the one most small businesses miss because it lands in the middle of a quarter. Section 234C charges 1% per month on the shortfall against cumulative thresholds of 12%, 36% and 100%. The asset is a calculator that takes the user's own four inputs — estimated annual tax, paid so far, instalment date, date of payment — and prints the interest owed with the formula visible. Every input belongs to the user; nothing is pre-filled.",
+  "build": "One page: four inputs, a formula block that prints the arithmetic, a worked example at three tax levels, and the statutory threshold table with the section reference. The whole thing is arithmetic in the browser — no server, no data leaving the page. 5 hours, of which 2 are checking the 234C thresholds against the Act text rather than against a blog.",
+  "build_hours": 5,
+  "money": "None directly. skmtools has no tax money page and the site's brand is business visibility. The realistic route is a soft cross-sell to the visibility audit, which is a weak fit for a person worried about tax interest — that mismatch is the whole reason this is parked.",
+  "pros": [
+   "The query is dated and repeats four times a year, so one page works every quarter without maintenance",
+   "The arithmetic is verifiable from the statute, so the risk of being wrong is low and the risk of being quoted is decent",
+   "Nobody builds it well — the pages that rank are coaching-site listicles with no calculator",
+   "It ships as a free browser tool, which is exactly the shape skmtools already runs"
+  ],
+  "cons": [
+   "No tax money page anywhere in the portfolio, so the traffic has nowhere to go",
+   "Tax content edges into advice, and the brand-safety list flags money advice as a sensitive niche",
+   "The audience is a person with a problem, not a person buying a service — conversion is close to zero",
+   "The 15 December date is 9 days out from this run; the first useful window is 15 March 2027"
+  ],
+  "fix": "Ship it as a small free tool inside a broader 'Indian small business paperwork' toolkit rather than as a tax page, and only once that toolkit has a host. Until then the honest version is a reference table of the four dates and the three thresholds, which is a one-hour build and needs no money page to be worth having.",
+  "reuse_as": "A four-row reference table — the four instalment dates, the cumulative percentage at each, and the section that applies — embedded in any page about December deadlines. As a tool it is a 234C interest calculator that prints its own arithmetic.",
+  "revisit_after": "2027-03-15",
+  "keywords": "advance tax 15 December; section 234C interest calculator; advance tax calculator India; missed advance tax instalment penalty; third instalment advance tax. Demand evidence: no first-party rows and no third-party volume figure obtained — none printed.",
+  "data": "1) The four instalment dates and the cumulative thresholds (12%, 36%, 100%) from the Income-tax Act text as published. 2) The 1% per month interest basis under section 234C. 3) Three worked examples at different annual tax levels, each computed and shown. MISSING: any measured search volume for the phrase — none obtained this run.",
+  "risk": "Tax arithmetic edges into advice. Publish the formula and the statutory threshold only, never 'you should pay X'. Every input is the user's own; no pre-filled income figures. Label output as an estimate and point to a chartered accountant for anything personal.",
+  "source": "https://www.incometax.gov.in/",
+  "source_date": "2026-12-06",
+  "notion": "https://app.notion.com/p/42ed732a925f81408986d0a4e3e95a7a"
+ },
+ {
+  "slug": "eighth-pay-commission-arrears-calculator-no-fitment-factor",
+  "title": "The 8th Pay Commission arrears calculator nobody can honestly build yet — no notified fitment factor exists (skmtools)",
+  "verdict": "WEAK",
+  "notion_score": 21,
+  "revival": 3,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "skmtools, and only reluctantly. The demand is real and pensioner-shaped, which is the opposite of skmtools' audience of Indian small businesses. Nothing in the portfolio serves central government employees or pensioners.",
+  "how_works": "'પેન્શન' (pension) entered India's Google Trends list on 6 December 2026 at roughly 200+ searches, tied to a Gujarati-language explainer on how 8th Pay Commission arrears would be calculated (Trendoday reproducing Google Trends, 6 Dec 2026, third-party). The temptation is a calculator. The problem is that no fitment factor has been notified as of 6 December 2026, so any calculator would have to invent the one number that determines the entire output.",
+  "build": "It cannot be built honestly today. The honest version is a one-page explainer: what the 8th CPC is, what has been notified and when, what the 7th CPC's fitment factor of 2.57 actually was, and an explicit 'no factor notified' line with a date. 2 hours. A calculator waits for the notification and is then a 4-hour build.",
+  "build_hours": 2,
+  "money": "None. No pension or government-pay money page exists, and ads on pensioner queries pay poorly relative to the trust cost of getting a number wrong.",
+  "pros": [
+   "The demand is genuine and dated — it spikes on every pay-commission headline and again at notification",
+   "It repeats: the 8th CPC will produce at least three more demand spikes before a factor is notified",
+   "A correctly-dated 'nothing has been notified yet' page is more useful than the speculative calculators already ranking"
+  ],
+  "cons": [
+   "No host site — skmtools' audience is small businesses, not central government pensioners",
+   "The only number that matters is not public, so the attractive version of this asset is unbuildable",
+   "Pension-adjacent content attracts political framing around pay commissions, which the brand-safety list keeps at arm's length",
+   "Every news outlet is already running arrears projections with assumed factors — competing means either copying a guess or publishing something duller than the competition"
+  ],
+  "fix": "Wait for the notification. The moment a fitment factor is gazetted, a calculator becomes a legitimate 4-hour build with a primary source. Until then the only defensible asset is a dated 'what has actually been notified' page, which is worth 2 hours and earns nothing.",
+  "reuse_as": "A dated notification tracker — one row per pay commission, the constitution date, the terms of reference, the notification date and the fitment factor — which is a reference table that stays correct for a decade and needs no calculator at all.",
+  "revisit_after": "2027-06-30",
+  "keywords": "8th pay commission arrears; 8th CPC fitment factor; pay commission pension calculator; 8th pay commission salary increase. Demand evidence: 'પેન્શન' at roughly 200+ searches on India's Google Trends list, 6 Dec 2026, via Trendoday reproducing Google Trends (third-party) — a trend spike on a Gujarati query, not a keyword volume.",
+  "data": "1) The 8th CPC's constitution date and terms of reference, if published. 2) Any notified fitment factor — none as of 6 Dec 2026. 3) The 7th CPC fitment factor of 2.57 and its notification date, as the only real comparator. MISSING: the factor itself, which is the entire asset.",
+  "risk": "A calculator with a guessed fitment factor is a fabricated statistic wearing a form. It would also attract pensioner traffic the portfolio cannot serve. Do not build until a factor is notified, and never carry a number from a news report into a calculator without the notification.",
+  "source": "https://trendoday.com/google-trends",
+  "source_date": "2026-12-06",
+  "notion": "https://app.notion.com/p/42ed732a925f8144a376cd6cc2f3e1b0"
  }
 ]
