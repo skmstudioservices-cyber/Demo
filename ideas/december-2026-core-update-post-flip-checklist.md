@@ -50,7 +50,7 @@ Reframe from "what Google changed" to "what it cost you": pair the checklist wit
 - **Data needed:** Google Search Status Dashboard entry for the update; the November 2026 update's start and finish dates; the preannouncement wording; per-property Search Console baseline 1 Nov – 2 Dec 2026.
 - **Risk line:** Low. Say "preannounced for December 2026, not yet started" and never print a date Google has not given. No recovery guarantee.
 - **Source trend:** https://www.seroundtable.com/december-2026-google-webmaster-report-42657.html (2026-12-02)
-- **Notion card:** https://app.notion.com/p/42ed732a925f8159a4e2ce3d5d94e22b
+- **Notion card:** https://app.notion.com/p/42ed732a925f816f9187dece36dc9f24
 
 
 ---
