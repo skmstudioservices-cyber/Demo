@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 15 December board — advance tax, tax year 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf9f4; --surface:#ffffff; --surface-2:#f4f1e9; --border:rgba(20,30,40,.12);
+  --text:#16202a; --dim:#5c6a76; --navy:#1e3a5f; --gold:#b3872b; --gold-dim:#f0e4c8;
+  --red:#9c2f2f; --green:#2f6b4f;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Public Sans',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12181d; --surface:#182026; --surface-2:#1e272e; --border:rgba(255,255,255,.10);
+    --text:#ece7dc; --dim:#9aa7b1; --navy:#a8c4e0; --gold:#e0b969; --gold-dim:#2c2617;
+    --red:#e08383; --green:#7fc0a0;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 15% -10%, rgba(30,58,95,.10), transparent 60%),
+    linear-gradient(var(--border) 1px, transparent 1px) 0 0/100% 34px,
+    var(--bg);
+  color:var(--text); font-family:var(--sans); line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:40px 22px 80px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.04;margin:14px 0 10px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--navy)}
+.dek{font-size:17.5px;color:var(--dim);max-width:64ch;margin:0 0 26px}
+.dek b{color:var(--text);font-weight:600}
+
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:22px}
+.card--hero{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-left:3px solid var(--gold)}
+.label{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--dim);margin-top:4px}
+input[type=number]{width:100%;font-family:var(--mono);font-size:17px;padding:11px 12px;border:1px solid var(--border);border-radius:3px;background:var(--bg);color:var(--text)}
+input[type=number]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+
+.big{font-family:var(--mono);font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:2px 0 2px}
+.big small{font-size:.42em;color:var(--dim);font-weight:400;letter-spacing:0}
+.sub{font-size:13px;color:var(--dim)}
+
+.calc-line{font-family:var(--mono);font-size:13px;padding:9px 0;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between;gap:12px}
+.calc-line:last-child{border-bottom:0}
+.calc-line span:first-child{color:var(--dim)}
+.calc-line b{font-weight:600;font-variant-numeric:tabular-nums}
+
+.flag{margin-top:14px;padding:12px 14px;border-left:3px solid var(--red);background:rgba(156,47,47,.06);font-size:13.5px}
+.flag b{color:var(--red)}
+.ok{margin-top:14px;padding:12px 14px;border-left:3px solid var(--green);background:rgba(47,107,79,.07);font-size:13.5px}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border)}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr.now td{background:var(--gold-dim);font-weight:600}
+
+h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:44px 0 10px}
+p{max-width:74ch}
+.note{font-size:12.5px;color:var(--dim);border-top:1px solid var(--border);padding-top:14px;margin-top:34px;max-width:none}
+.note a{color:var(--navy)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border);border-radius:2px;padding:2px 7px;color:var(--dim);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Advance tax · tax year 2026-27 · due Tuesday 15 December 2026</div>
+  <h1>The 15 December board: <em>75%</em>, not 30%</h1>
+  <p class="dek">The third advance-tax instalment is cumulative. Under <b>section 408 of the Income-tax Act, 2025</b> your total paid must reach <b>75% of your revised annual estimate</b> by 15 December — not 30% of the number you used in September. Put three figures in and this page prints the arithmetic.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="label">Your three inputs</div>
+
+      <div class="field">
+        <label for="liab">Estimated annual advance tax for 2026-27 (₹)</label>
+        <input type="number" id="liab" value="400000" min="0" step="1000">
+        <div class="hint">Your total tax for the year, <em>after</em> deducting TDS and TCS you expect to be credited.</div>
+      </div>
+
+      <div class="field">
+        <label for="paid">Advance tax already paid, June + September (₹)</label>
+        <input type="number" id="paid" value="150000" min="0" step="1000">
+        <div class="hint">Challan 280 / ITNS 280N totals for instalments one and two only.</div>
+      </div>
+
+      <div class="field">
+        <label for="pct">If your estimate changed, your new annual figure (₹)</label>
+        <input type="number" id="pct" value="400000" min="0" step="1000">
+        <div class="hint">Leave equal to the first figure if nothing changed. A revised estimate is the whole point of the December test.</div>
+      </div>
+
+      <div class="flag" id="threshold-note" hidden></div>
+    </div>
+
+    <div class="card card--hero">
+      <div class="label">Pay by 15 December 2026</div>
+      <div class="big" id="due">₹1,50,000</div>
+      <div class="sub" id="due-sub">to bring your total to 75% of ₹4,00,000</div>
+
+      <div style="margin-top:18px">
+        <div class="calc-line"><span>Cumulative minimum (75% × ₹4,00,000)</span><b id="cum">₹3,00,000</b></div>
+        <div class="calc-line"><span>Less advance tax already paid</span><b id="less">− ₹1,50,000</b></div>
+        <div class="calc-line"><span>December instalment</span><b id="dec">₹1,50,000</b></div>
+      </div>
+
+      <div class="flag" id="gap-flag">
+        <b>The 30% shortcut is wrong by ₹30,000.</b> 30% of ₹4,00,000 is ₹1,20,000. Section 408 asks for ₹1,50,000, because the test is 75% cumulative, not 30% of the annual figure.
+      </div>
+      <div class="ok" id="ok-flag" hidden></div>
+      <div class="sub" id="interest" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <h2>The four cumulative tests</h2>
+  <p>Percentages are cumulative minimums, not slices. Source: section 408, Income-tax Act, 2025; Taxmann, 4 December 2026; CNBC-TV18, 1 December 2026.</p>
+  <table>
+    <thead><tr><th>Instalment</th><th>Due date</th><th class="num">Cumulative minimum</th><th class="num">On ₹4,00,000</th></tr></thead>
+    <tbody>
+      <tr><td>First</td><td>15 June 2026</td><td class="num">15%</td><td class="num">₹60,000</td></tr>
+      <tr><td>Second</td><td>15 September 2026</td><td class="num">45%</td><td class="num">₹1,80,000</td></tr>
+      <tr class="now"><td>Third</td><td>15 December 2026</td><td class="num">75%</td><td class="num">₹3,00,000</td></tr>
+      <tr><td>Final</td><td>15 March 2027</td><td class="num">100%</td><td class="num">₹4,00,000</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Who is actually caught by this</h2>
+  <p>Under section 404 of the 2025 Act, advance tax applies when the balance after TDS and TCS is ₹10,000 or more. Salaried people whose only income is salary and whose employer has deducted correctly usually fall outside it. Freelancers, consultants, business owners, landlords, and anyone with capital gains or interest income on top of a salary usually do not.</p>
+  <p>Short payment attracts interest at 1% per month under sections 424 and 425 of the 2025 Act — sections 234B and 234C in the old numbering. On the December instalment, a shortfall runs for three months, so 3% of the gap.</p>
+
+  <div class="note">
+    <span class="tag">Method</span>
+    Instalment = (75% × revised annual advance tax) − advance tax already paid. Interest = shortfall × 1% × 3 months. Figures rounded to the nearest rupee.
+    <br><br>
+    <span class="tag">Sources</span>
+    Section 408 and the cumulative 15/45/75/100 schedule: Taxguru, 19 November 2026; Taxmann, 4 December 2026; CNBC-TV18, 1 December 2026. ₹10,000 threshold and sections 404–405: CNBC-TV18, 1 December 2026. Interest under sections 424 and 425: Taxmann, 4 December 2026.
+    <br><br>
+    <span class="tag">Not advice</span>
+    This page does arithmetic on figures you supply. It does not know your income, your deductions or your TDS credits, and it is not a substitute for a chartered accountant.
+  </div>
+
+</div>
+
+<script>
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const el = id => document.getElementById(id);
+
+function calc(){
+  const base = Math.max(0, +el('liab').value || 0);
+  const revised = Math.max(0, +el('pct').value || base);
+  const paid = Math.max(0, +el('paid').value || 0);
+
+  const L = revised;
+  const belowThreshold = L < 10000;
+  const cum = belowThreshold ? 0 : 0.75 * L;
+  const due = belowThreshold ? 0 : Math.max(0, cum - paid);
+  const shortcut = 0.30 * L;
+  const gap = belowThreshold ? 0 : Math.max(0, cum - paid - shortcut);
+  const interest = gap * 0.01 * 3;
+
+  el('cum').textContent = fmt(cum);
+  el('less').textContent = '− ' + fmt(Math.min(paid, cum));
+  el('dec').textContent = fmt(due);
+  el('due').textContent = fmt(due);
+  el('due-sub').textContent = due > 0
+    ? 'to bring your total to 75% of ' + fmt(L)
+    : 'you have already met the 75% test on this estimate';
+
+  const gapFlag = el('gap-flag'), okFlag = el('ok-flag'), interestEl = el('interest');
+  if (gap > 1) {
+    gapFlag.hidden = false;
+    gapFlag.innerHTML = '<b>The 30% shortcut is wrong by ' + fmt(gap) + '.</b> 30% of ' + fmt(L) +
+      ' is ' + fmt(shortcut) + '. Section 408 asks for ' + fmt(due) +
+      ', because the test is 75% cumulative, not 30% of the annual figure.';
+    okFlag.hidden = true;
+    interestEl.textContent = 'Pay only the 30% shortcut and the ' + fmt(gap) +
+      ' shortfall runs at 1% a month for three months: ' + fmt(interest) + ' in interest.';
+  } else {
+    gapFlag.hidden = true;
+    okFlag.hidden = false;
+    okFlag.innerHTML = 'On these figures the 30% shortcut and the statutory 75% test land in the same place, because you have already paid close to 45%. The moment your estimate rises, they separate.';
+    interestEl.textContent = '';
+  }
+
+  const t = el('threshold-note');
+  if (L < 10000) {
+    t.hidden = false;
+    t.innerHTML = '<b>Below the ₹10,000 threshold.</b> Under section 404 no advance tax is due on this estimate.';
+  } else { t.hidden = true; }
+}
+
+['liab','paid','pct'].forEach(id => el(id).addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

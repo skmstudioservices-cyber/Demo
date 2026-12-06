@@ -1,0 +1,25 @@
+{
+  "build_type": "tools",
+  "slug": "advance-tax-75-board",
+  "title": "The 15 December board",
+  "target_site": "skmtools",
+  "target_path": "/advance-tax-75-board/",
+  "status": "staging",
+  "tier": "T2",
+  "verdict": "SHIP NOW",
+  "score": 35,
+  "window_days": 9,
+  "publish_by": "2026-12-13",
+  "hard_stop": "2026-12-15",
+  "formula": "cumulative = 0.75 x revised_annual_advance_tax; december_instalment = max(0, cumulative - already_paid); shortcut = 0.30 x revised_annual_advance_tax; gap = max(0, cumulative - already_paid - shortcut); interest = gap x 0.01 x 3 (s.425, 1% per month for three months); below_threshold when revised_annual_advance_tax < 10000 (s.404)",
+  "sample_run": "estimate Rs 4,00,000, paid Rs 1,50,000: cumulative 75% = Rs 3,00,000; December instalment Rs 1,50,000; 30% shortcut Rs 1,20,000; gap Rs 30,000; interest Rs 900. At paid Rs 1,80,000 (exactly 45%): instalment Rs 1,20,000 and the shortcut agrees. Revised estimate Rs 6,00,000 with Rs 1,80,000 paid: instalment Rs 2,70,000 against a Rs 1,80,000 shortcut, gap Rs 90,000, interest Rs 2,700.",
+  "verified_against": "node run of the page's own formula over four inputs (default, paid-at-45%, revised-up, below-threshold); every figure in the draft and spec matches the run",
+  "sources": [
+    "https://taxguru.in/income-tax/15-december-2026-advance-tax-instalment-income-tax-act-2025-computation-payment-controls.html (19 Nov 2026)",
+    "https://www.taxmann.com/post/blog/advance-tax-income-tax-act-2025 (4 Dec 2026)",
+    "https://www.cnbctv18.com/personal-finance/december-15-advance-income-tax-deadline-who-needs-to-pay-how-to-calculate-dues-20045486.htm (1 Dec 2026)",
+    "https://www.lawzer.in/compliance/advance-tax (worked 6 Dec 2026)"
+  ],
+  "promote_step": "copy builds/tools/advance-tax-75-board/ to skmtools as /advance-tax-75-board/, add FAQPage + HowTo + WebApplication schema, link from /audit/ and the tools index, and wire the CA handoff to mapsnearme",
+  "prototype": "prototypes/advance-tax-75-board.html"
+}
