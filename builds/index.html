@@ -491,6 +491,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/p256-certificate-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Gangasagar Mela 2027 — the leave-by board</h2><span class="pill">staging</span></div>
+      <p class="concept">Mela runs 10&ndash;17 January 2027 with one peak: the Sankranti moment at 9:14 pm on 14 January. The nearest railhead is Kakdwip, and the board computes the hour to leave Sealdah (toiletsnearme + railwaystationnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>toiletsnearme</code> &rarr; <code>/gangasagar-mela-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-07 &middot; hard stop 2027-01-17</dd></div>
+        <div><dt>Computes</dt><dd>leave_by = target_arrival - (Sealdah&rarr;Kakdwip 180 + station&rarr;Lot8 20 + ferry 45 + Kachuberia&rarr;Ashram 60 + buffer 30) minutes; window = which of five bands the arrival hour falls in, measured as an offset in hours from the Sankranti moment at 2027-01-14 21:14 IST</dd></div>
+        <div><dt>Sample</dt><dd>Target 15 Jan 2027 06:00 IST, legs 180+20+45+60+30 = 335 min: 06:00 minus 5 h 35 m = leave Sealdah by 00:25 IST. The board flags that no Sealdah South local normally runs then, which is why pilgrims travel the previous evening. Arrival 15 Jan 06:45 lands in Maha Punya Kaal (06:19&ndash;08:08), offset +9.5 h from the Sankranti moment.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gangasagar-mela-2027/">Open build</a>
+        <a href="/builds/tools/gangasagar-mela-2027/spec.md">Spec</a>
+        <a href="/builds/tools/gangasagar-mela-2027/draft.md">Draft</a>
+        <a href="/builds/tools/gangasagar-mela-2027/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>PCS 6 December — the leave-by clock</h2><span class="pill">staging</span></div>
       <p class="concept">UP PCS Prelims is on 6 December in all 75 districts — the centre, timing and admit-card board (examcentrenearme)</p>
       <dl>

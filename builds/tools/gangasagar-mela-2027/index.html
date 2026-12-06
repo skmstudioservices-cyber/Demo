@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gangasagar Mela 2027 — the leave-by board</title>
+<meta name="description" content="Gangasagar Mela 2027 dates, the two snan windows, the nearest railway station and a leave-by calculator built from the published journey legs.">
+<style>
+  :root{
+    --ink:#12212e; --muted:#5b6b7a; --line:#dde5ec; --bg:#f6f9fc; --card:#fff;
+    --accent:#0b6b5f; --accent-2:#0e7c6d; --warn:#8a4b00; --warnbg:#fff5e6; --okbg:#eef8f3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(24px,4.4vw,36px);line-height:1.18;margin:8px 0 10px}
+  .sub{color:var(--muted);font-size:16px;margin:0;max-width:62ch}
+  h2{font-size:19px;margin:34px 0 12px;padding-top:6px}
+  h3{font-size:15px;margin:20px 0 8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .n{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--accent);line-height:1.1}
+  .card .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .card .d{font-size:12px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+  table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px;
+        border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef3f8;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+  input[type=datetime-local],input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);
+        border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=number]{width:88px}
+  button{font:inherit;font-weight:700;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);
+         background:var(--accent);color:#fff;cursor:pointer}
+  button.ghost{background:#fff;color:var(--accent)}
+  button:hover{background:var(--accent-2)}
+  button.ghost:hover{background:var(--okbg)}
+  .out{margin-top:16px;border-radius:10px;padding:14px 16px;background:var(--okbg);border:1px solid #cfe8dd}
+  .out.warn{background:var(--warnbg);border-color:#f0d3a8}
+  .out .big{font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .out .small{font-size:13px;color:var(--muted);margin-top:6px}
+  .formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f2f6fa;
+           border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:12px;overflow-x:auto;white-space:pre}
+  .flag{border-left:4px solid var(--warn);background:var(--warnbg);padding:12px 14px;border-radius:8px;font-size:14px}
+  .src{font-size:12.5px;color:var(--muted)}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+  code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  @media (max-width:560px){ .wrap{padding:18px 14px 48px} .card .n{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Sagar Island · South 24 Parganas · 10–17 January 2027</div>
+  <h1>Gangasagar Mela 2027: the two snan windows, the nearest railway station, and the time to leave Sealdah</h1>
+  <p class="sub">There is no railway station on Sagar Island. This board carries the published dates, the journey legs that actually get you to Kapil Muni Ashram, and a leave-by calculator that shows its own arithmetic.</p>
+</header>
+
+<h2>The clock</h2>
+<div class="grid" id="clock"></div>
+
+<h2>Dates, and who published them</h2>
+<table>
+  <thead><tr><th>What</th><th>When</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Mela opens</td><td class="num">Sunday 10 January 2027</td><td class="src">West Bengal government, tentatively 10–17 Jan; CM to inaugurate on 10 Jan (The Statesman, 5 Dec 2026; Times of India, 4 Dec 2026)</td></tr>
+    <tr><td>Sankranti moment (Sun enters Capricorn)</td><td class="num">Thu 14 Jan 2027, 9:14 pm IST</td><td class="src">Drik Panchang for Kolkata, via Trip Under, 21 Nov 2026</td></tr>
+    <tr><td>Punya Kaal — the main bathing window</td><td class="num">Fri 15 Jan 2027, 6:19 am – 5:13 pm</td><td class="src">Drik Panchang for Kolkata, via Trip Under, 21 Nov 2026</td></tr>
+    <tr><td>Maha Punya Kaal</td><td class="num">Fri 15 Jan 2027, 6:19 am – 8:08 am</td><td class="src">Drik Panchang for Kolkata, via Trip Under, 21 Nov 2026</td></tr>
+    <tr><td>Mela closes</td><td class="num">Sunday 17 January 2027</td><td class="src">The Statesman, 5 Dec 2026 (tentative)</td></tr>
+    <tr><td>State review of preparations</td><td class="num">Mon 21 December 2026</td><td class="src">Times of India, 4 Dec 2026 — the CM visits Sagar Island</td></tr>
+  </tbody>
+</table>
+<p class="flag" style="margin-top:12px"><b>Tentative.</b> The 10–17 January window is the state's working date, not a notified schedule. The Mela administration publishes its own snan window from the Bengali almanac — in 2026 that was 1:19 pm on 14 January to 1:19 pm on 15 January — and it can differ from the panchang times above. Confirm both before booking anything that cannot be changed.</p>
+
+<h2>Which window does your arrival fall in?</h2>
+<div class="panel">
+  <div class="row">
+    <div>
+      <label for="arrive">You reach Kapil Muni Ashram at</label>
+      <input type="datetime-local" id="arrive" value="2027-01-15T06:00">
+    </div>
+    <button id="check">Check the window</button>
+    <button class="ghost" id="sample">Load the peak-morning sample</button>
+  </div>
+  <div class="out" id="window-out" role="status" aria-live="polite"></div>
+</div>
+
+<h2>Leave-by calculator</h2>
+<p class="sub" style="font-size:14.5px">Five legs stand between Sealdah and the temple. Change any leg and the board recomputes the departure time you need.</p>
+<div class="panel">
+  <div class="row">
+    <div><label for="target">Be at Kapil Muni Ashram by</label><input type="datetime-local" id="target" value="2027-01-15T06:00"></div>
+    <div><label for="l1">Sealdah → Kakdwip (min)</label><input type="number" id="l1" value="180" min="0" max="600"></div>
+    <div><label for="l2">Kakdwip station → Lot 8 (min)</label><input type="number" id="l2" value="20" min="0" max="240"></div>
+    <div><label for="l3">Lot 8 → Kachuberia ferry (min)</label><input type="number" id="l3" value="45" min="0" max="240"></div>
+    <div><label for="l4">Kachuberia → Ashram road (min)</label><input type="number" id="l4" value="60" min="0" max="300"></div>
+    <div><label for="l5">Buffer at each interchange (min)</label><input type="number" id="l5" value="30" min="0" max="240"></div>
+  </div>
+  <div class="out" id="leave-out" role="status" aria-live="polite"></div>
+  <div class="formula" id="formula"></div>
+</div>
+
+<h2>What last year's Mela actually ran</h2>
+<table>
+  <thead><tr><th>Item</th><th>Number</th><th>Source and date</th></tr></thead>
+  <tbody>
+    <tr><td>Mela special EMU trains, daily, 10–16 Jan 2026</td><td class="num">18</td><td class="src">Eastern Railway, via The Indian Express, 8 Jan 2026 — 6 from Sealdah South, 2 from Kolkata station, 9 from Namkhana, 1 from Kakdwip. The 2027 allocation is not published yet.</td></tr>
+    <tr><td>Nearest railway station</td><td class="num">Kakdwip (KWDP)</td><td class="src">Sealdah–Namkhana line; Namkhana is the alternative. gangasagarecotourism.com, 3 Dec 2026</td></tr>
+    <tr><td>Kakdwip station → Lot 8 (Harwood Point)</td><td class="num">≈ 5 km</td><td class="src">gangasagarecotourism.com, 3 Dec 2026</td></tr>
+    <tr><td>Lot 8 → Kachuberia by vessel</td><td class="num">≈ 5 km, 30–45 min</td><td class="src">gangasagarecotourism.com, 3 Dec 2026</td></tr>
+    <tr><td>Kachuberia → Kapil Muni Ashram by road</td><td class="num">≈ 32–35 km, 45–60 min</td><td class="src">gangasagarecotourism.com, 3 Dec 2026</td></tr>
+    <tr><td>Kolkata Municipal Corporation holding zones</td><td class="num">5 zones, 63 NGO camps</td><td class="src">KMC, via Hindustan Times quickread, 6 Dec 2026; The Statesman, 5 Dec 2026 — capacity about 20,000 pilgrims, 162,000 sq m, 160 sheds</td></tr>
+    <tr><td>Police officers overseeing security</td><td class="num">12 IPS officers, 3 IGs</td><td class="src">IANS, via The Hawk, 26 Nov 2026</td></tr>
+    <tr><td>Plastic-free zone at the Mela</td><td class="num">Yes</td><td class="src">The Statesman, 5 Dec 2026</td></tr>
+  </tbody>
+</table>
+
+<h2>Facilities near the temple — sample rows</h2>
+<p class="src">These rows are <b>sample data</b> in the shape the live page would carry from OpenStreetMap: category, name, distance from the Kapil Muni Ashram, and the attribute a pilgrim actually asks about. They are placeholders to show the table, not verified listings.</p>
+<table>
+  <thead><tr><th>Category</th><th>Name (sample)</th><th>Distance</th><th>The question it answers</th></tr></thead>
+  <tbody>
+    <tr><td>Public toilet</td><td>Mela block, Zone 2</td><td class="num">0.4 km</td><td>Is it free, and is it open at 4 am?</td></tr>
+    <tr><td>Public toilet</td><td>Bus stand block, Kachuberia road</td><td class="num">2.1 km</td><td>Is there one before the queue starts?</td></tr>
+    <tr><td>Rest area / shed</td><td>NGO camp, Zone 4</td><td class="num">0.9 km</td><td>Can I sit down out of the wind?</td></tr>
+    <tr><td>Medical camp</td><td>Mela health post, Zone 1</td><td class="num">0.3 km</td><td>Where is the nearest first-aid post?</td></tr>
+    <tr><td>Drinking water</td><td>KMC water point, Zone 3</td><td class="num">0.6 km</td><td>Is the water potable?</td></tr>
+  </tbody>
+</table>
+
+<h2>Five questions this board answers</h2>
+<h3>Is there a railway station at Gangasagar?</h3>
+<p>No. Sagar Island has no railway. Kakdwip on the Sealdah–Namkhana line is the station most pilgrims use, because it is closest to the Lot 8 (Harwood Point) ferry ghat.</p>
+<h3>How long does it take from Sealdah?</h3>
+<p>About five to six hours in normal conditions: roughly 2.5–3 hours to Kakdwip, a short ride to Lot 8, a 30–45 minute crossing to Kachuberia, then 45–60 minutes by road. On Mela days the queues at the ghat and the island road add time the timetable does not show.</p>
+<h3>Is 14 or 15 January the main bathing day?</h3>
+<p>Both. The Sankranti moment falls at 9:14 pm on 14 January, so the panchang moves the auspicious window to the morning of 15 January. Expect the heaviest movement between the night of the 14th and the morning of the 15th.</p>
+<h3>Do I need to book anything?</h3>
+<p>Nothing here is bookable through this page. Ferries run on tide, not a fixed clock — the operators publish a daily schedule and it changes. Check the vessel timing on your travel day, and check the state's notified Mela dates before you book a train.</p>
+<h3>Why does this page show arithmetic instead of a timetable?</h3>
+<p>Because the timetable does not exist yet for January 2027, and last year's 18 Mela specials were announced eight days before the Mela. The leg times above are the published distances and durations; the calculator turns them into a departure time you can plan against.</p>
+
+<footer>
+  <p><b>Sources, all dated:</b> The Statesman (5 Dec 2026) · Times of India (4 Dec 2026) · Hindustan Times quickread (6 Dec 2026) · IANS via The Hawk (26 Nov 2026) · Drik Panchang for Kolkata via Trip Under (21 Nov 2026) · gangasagarecotourism.com (3 Dec 2026) · Eastern Railway via The Indian Express (8 Jan 2026).</p>
+  <p>Built as a staging prototype for the near-me cluster. Dates marked tentative are the state's working dates, not a notified schedule. Nothing on this page is travel, medical or safety advice.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var TZ_NOTE = "IST (UTC+5:30)";
+  var milestones = [
+    {label:"Days to the Mela opening", date:"2027-01-10T00:00:00+05:30", note:"10 January 2027, tentative"},
+    {label:"Days to the Sankranti moment", date:"2027-01-14T21:14:00+05:30", note:"14 January 2027, 9:14 pm IST"},
+    {label:"Days to Punya Kaal", date:"2027-01-15T06:19:00+05:30", note:"15 January 2027, 6:19 am IST"},
+    {label:"Days to the Mela closing", date:"2027-01-17T00:00:00+05:30", note:"17 January 2027, tentative"}
+  ];
+
+  function daysTo(iso){
+    var ms = new Date(iso).getTime() - Date.now();
+    return ms / 86400000;
+  }
+  function fmt(n, d){
+    return n.toFixed(d === undefined ? 1 : d);
+  }
+
+  var clockEl = document.getElementById("clock");
+  milestones.forEach(function(m){
+    var d = daysTo(m.date);
+    var el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = '<div class="n">' + (d >= 0 ? fmt(d,1) : fmt(d,1)) + '</div>' +
+                   '<div class="l">' + m.label + (d < 0 ? " — passed" : "") + '</div>' +
+                   '<div class="d">' + m.note + '</div>';
+    clockEl.appendChild(el);
+  });
+
+  // ---- window classifier -------------------------------------------------
+  var SANKRANTI = new Date("2027-01-14T21:14:00+05:30").getTime();
+  var PUNYA_START = new Date("2027-01-15T06:19:00+05:30").getTime();
+  var PUNYA_END   = new Date("2027-01-15T17:13:00+05:30").getTime();
+  var MAHA_END    = new Date("2027-01-15T08:08:00+05:30").getTime();
+  var OPEN        = new Date("2027-01-10T00:00:00+05:30").getTime();
+  var CLOSE       = new Date("2027-01-17T23:59:00+05:30").getTime();
+
+  function classify(t){
+    if (t < OPEN) return {cls:"warn", head:"Before the Mela opens",
+      body:"The state's working window starts on 10 January 2027. Camps, water points and the extra ferry capacity are not stood up yet."};
+    if (t > CLOSE) return {cls:"warn", head:"After the Mela closes",
+      body:"The working window ends on 17 January 2027. Ferries and island transport return to their ordinary schedule."};
+    if (t < SANKRANTI) return {cls:"", head:"Mela open, before the Sankranti moment",
+      body:"The Sun enters Capricorn at 9:14 pm on 14 January. Crowds build through the evening; the queues at the ghat are at their worst in the last six hours before it."};
+    if (t < PUNYA_START) return {cls:"", head:"Between the Sankranti moment and the morning window",
+      body:"This is the overnight stretch. The panchang puts the auspicious window after sunrise on 15 January, so most pilgrims who arrive here stay put until 6:19 am."};
+    if (t <= MAHA_END) return {cls:"", head:"Maha Punya Kaal — the busiest 109 minutes",
+      body:"6:19 am to 8:08 am on 15 January is the most auspicious part of the window and, by the same fact, the most crowded. If you can move your arrival to 8:30 am, the queue is materially shorter and the window is still open."};
+    if (t <= PUNYA_END) return {cls:"", head:"Punya Kaal, after the peak",
+      body:"The window runs to 5:13 pm on 15 January. This is the same ritual window with a thinner crowd — the trade-off is a longer wait for the return ferry."};
+    return {cls:"warn", head:"After the Punya Kaal closes",
+      body:"The main window ends at 5:13 pm on 15 January. The Mela stays open to 17 January, but the snan the crowds come for has passed."};
+  }
+
+  var winOut = document.getElementById("window-out");
+  var arriveEl = document.getElementById("arrive");
+  function renderWindow(){
+    var v = arriveEl.value;
+    if (!v){ winOut.className = "out warn"; winOut.innerHTML = "Pick a date and time."; return; }
+    var t = new Date(v).getTime();
+    var r = classify(t);
+    var hrs = (t - SANKRANTI) / 3600000;
+    winOut.className = "out " + r.cls;
+    winOut.innerHTML = '<div class="big">' + r.head + '</div>' +
+      '<div class="small">' + r.body + '</div>' +
+      '<div class="small">Offset from the Sankranti moment: <b>' + (hrs >= 0 ? "+" : "") + fmt(hrs,1) + ' hours</b>.</div>';
+  }
+  arriveEl.addEventListener("change", renderWindow);
+  document.getElementById("check").addEventListener("click", renderWindow);
+  document.getElementById("sample").addEventListener("click", function(){
+    arriveEl.value = "2027-01-15T06:45";
+    renderWindow();
+  });
+  renderWindow();
+
+  // ---- leave-by calculator ----------------------------------------------
+  var ids = ["l1","l2","l3","l4","l5"];
+  var targetEl = document.getElementById("target");
+  var leaveOut = document.getElementById("leave-out");
+  var formulaEl = document.getElementById("formula");
+
+  function renderLeave(){
+    var v = targetEl.value;
+    var legs = ids.map(function(id){ return Number(document.getElementById(id).value) || 0; });
+    var total = legs.reduce(function(a,b){ return a+b; }, 0);
+    if (!v){ leaveOut.className = "out warn"; leaveOut.innerHTML = "Pick the arrival time you are aiming at."; return; }
+    var t = new Date(v).getTime();
+    var leave = new Date(t - total*60000);
+    var byTrain = new Date(t - (legs[1]+legs[2]+legs[3]+legs[4])*60000);
+
+    var opts = {weekday:"short", day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", hour12:true};
+    var leaveStr = leave.toLocaleString("en-IN", opts);
+    var trainStr = byTrain.toLocaleString("en-IN", opts);
+
+    var warn = "";
+    var hour = leave.getHours();
+    if (hour >= 23 || hour < 4){
+      warn = '<div class="small" style="margin-top:8px"><b>Check this one against the timetable.</b> The arithmetic puts your departure in the small hours, when the Sealdah South locals do not normally run. In practice pilgrims travel the previous evening and wait on the island — which is why the overnight crowd exists at all.</div>';
+    }
+    leaveOut.className = "out" + (warn ? " warn" : "");
+    leaveOut.innerHTML = '<div class="big">Leave Sealdah by ' + leaveStr + '</div>' +
+      '<div class="small">Total journey time in this plan: <b>' + total + ' minutes</b> (' + fmt(total/60,1) + ' hours). ' +
+      'You must be on a train out of Sealdah by <b>' + trainStr + '</b>, which is the same total minus the onward legs.</div>' + warn;
+
+    formulaEl.textContent =
+      "total = " + legs[0] + " + " + legs[1] + " + " + legs[2] + " + " + legs[3] + " + " + legs[4] + " = " + total + " min\n" +
+      "leave_by = target - total = " + v.replace("T"," ") + " - " + total + " min\n" +
+      "        = " + leaveStr + "\n" +
+      "sample: target 15 Jan 06:00, legs 180+20+45+60+30 = 335 min -> leave Sealdah 00:25";
+  }
+  targetEl.addEventListener("change", renderLeave);
+  ids.forEach(function(id){ document.getElementById(id).addEventListener("input", renderLeave); });
+  renderLeave();
+})();
+</script>
+</body>
+</html>
