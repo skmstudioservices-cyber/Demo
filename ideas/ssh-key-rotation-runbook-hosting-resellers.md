@@ -2,7 +2,7 @@
 
 **Verdict given:** PARK · **Original score:** 26/45 · **Revival:** 4/10
 **Tier:** T0 · **Window:** 21 days · **Type:** Portfolio asset
-**Notion:** created as Draft, assigned Big Boss
+**Notion:** https://app.notion.com/p/42ed732a925f81d8a2bdcfc5d50f8580 (Draft, assigned Big Boss)
 
 ## Where it would live
 

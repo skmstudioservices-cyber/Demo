@@ -2,7 +2,7 @@
 
 **Verdict given:** PARK · **Original score:** 31/45 · **Revival:** 6/10
 **Tier:** T2 · **Window:** 100 days to 15 March 2027 · **Type:** Portfolio asset
-**Notion:** created as Draft, assigned Big Boss
+**Notion:** https://app.notion.com/p/42ed732a925f81b1b1aff2628eefbe64 (Draft, assigned Big Boss)
 
 ## Where it would live
 
