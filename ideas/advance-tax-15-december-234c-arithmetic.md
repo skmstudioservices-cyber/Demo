@@ -1,9 +1,11 @@
-# What missing the 15 December instalment actually costs — the section 234C arithmetic (skmtools)
+# Section 234C — what missing the 15 December instalment costs in interest (companion to the 75% board, skmtools)
 
 **Verdict given:** PARK · **Notion score:** 28/45 · **Revival score:** 5/10
 **Tier:** T3 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 20 days
 
 ## Where it would live
+
+**Companion, not a duplicate.** The existing card *The 15 December board — advance tax is 75% cumulative, not 30%* (35/45, SHIP NOW, [card](https://app.notion.com/p/42ed732a925f810aac70ea9e67e9b068)) covers the instalment percentage. This record covers only the 234C interest on a missed instalment. Build them as one page with two sections.
 
 skmtools is the only host that fits, because the asset is pure arithmetic and skmtools is the portfolio's calculator surface. It fits badly: skmtools sells a business-visibility audit, not tax help, so the page would earn trust it cannot convert.
 

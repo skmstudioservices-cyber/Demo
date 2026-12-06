@@ -1,9 +1,11 @@
-# The 8th Pay Commission arrears calculator nobody can honestly build yet — no notified fitment factor exists (skmtools)
+# The 8th Pay Commission calculator is blocked — no fitment factor is notified as of 6 December 2026 (correction to the BUILD NEXT card)
 
 **Verdict given:** WEAK · **Notion score:** 21/45 · **Revival score:** 3/10
 **Tier:** T1 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 60 days
 
 ## Where it would live
+
+**Correction to an existing card.** The card *8th Pay Commission — what your salary and pension actually become* (33/45, was BUILD NEXT, [card](https://app.notion.com/p/425d732a925f8193ac91d2734a824649)) assumes a calculator can be built. It cannot, honestly, until a fitment factor is gazetted. That card has been moved to PARK with this reason and a 30 June 2027 revisit date.
 
 skmtools, and only reluctantly. The demand is real and pensioner-shaped, which is the opposite of skmtools' audience of Indian small businesses. Nothing in the portfolio serves central government employees or pensioners.
 
