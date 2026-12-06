@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Is your SSH key on the list? — the post-quantum key decoder</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0b1622; --bg2:#0e1c2b; --surface:#12222f; --surface2:#16293a;
@@ -14,8 +14,8 @@
   --warn:#c9902a; --warn-dim:rgba(201,144,42,0.15);
   --bad:#c0504a; --bad-dim:rgba(192,80,74,0.15);
   --accent:#5fa8c9; --accent-dim:rgba(95,168,201,0.13);
-  --font-body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font-body:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -94,9 +94,9 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-
 <body>
 <div class="wrap">
 
-  <div class="label">Key audit · build 01 · 6 December 2026</div>
+  <div class="label">Key audit · build 01 · 7 December 2026</div>
   <h1>Is your SSH key on the list?</h1>
-  <p class="lede">On 2 December 2026 the NSA told operators to inventory every key that is not <b>P-384, P-521, RSA-3072 or ML-DSA</b>. Three days later OpenSSH changed what <code>ssh-keygen</code> gives you by default. Paste a public key below and this page decodes it, counts its bits, and tells you where it stands. Nothing leaves your browser.</p>
+  <p class="lede">On 2 December 2026 the NSA told operators to inventory every key that is not <b>P-384, P-521, RSA-3072 or ML-DSA</b>. The next day OpenSSH changed what <code>ssh-keygen</code> gives you by default. Paste a public key below and this page decodes it, counts its bits, and tells you where it stands. Nothing leaves your browser.</p>
 
   <div class="hero">
     <div class="label" style="color:var(--text-faint)">Input</div>
@@ -123,8 +123,8 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-
     </div>
     <div class="kpi">
       <div class="k">Keys in the NSA inventory list</div>
-      <div class="v">6</div>
-      <div class="n">DSA, EdDSA, ECDSA on curves other than P-384/P-521, deprecated DH groups, pairing-based crypto, 256-bit curves in practice.</div>
+      <div class="v">5</div>
+      <div class="n">DSA, EdDSA, ECDSA on curves other than P-384/P-521, deprecated Diffie-Hellman groups, pairing-based cryptography. The advisory's own examples, verbatim.</div>
     </div>
     <div class="kpi">
       <div class="k">Bits this page reads</div>
@@ -142,7 +142,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-
     <table>
       <thead><tr><th>Key type</th><th class="mono">Bits</th><th>Status after 2 Dec 2026</th><th>What to do</th></tr></thead>
       <tbody>
-        <tr><td class="mono">ssh-mldsa44-ed25519</td><td class="mono">—</td><td><span class="dot d-ok"></span>Target state</td><td>OpenSSH 10.6 or later. Hybrid ML-DSA signature.</td></tr>
+        <tr><td class="mono">ssh-mldsa44-ed25519</td><td class="mono">—</td><td><span class="dot d-ok"></span>Target state</td><td>Hybrid ML-DSA signature. Preferred first in OpenSSH-current since 3 Dec 2026; not in a stable release yet.</td></tr>
         <tr><td class="mono">ecdsa-sha2-nistp384</td><td class="mono">384</td><td><span class="dot d-ok"></span>Approved interim</td><td>Stopgap. Not quantum-resistant.</td></tr>
         <tr><td class="mono">ecdsa-sha2-nistp521</td><td class="mono">521</td><td><span class="dot d-ok"></span>Approved interim</td><td>Stopgap. Not quantum-resistant.</td></tr>
         <tr><td class="mono">ssh-rsa</td><td class="mono">3072 / 4096</td><td><span class="dot d-ok"></span>Approved interim</td><td>RSA 3K is the stated root-certificate floor.</td></tr>
@@ -153,7 +153,25 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-
       </tbody>
     </table>
   </div>
-  <p class="src">Sources: NSA press release and advisory "Immediate Actions to Push Toward Post-Quantum", 2 December 2026 (nsa.gov); OpenSSH commit changing the <code>ssh-keygen</code> default key type to ECDSA NIST P-384, 5 December 2026 (github.com/openssh/openssh-portable). Reading of the advisory as implying a P-256 weakness is Filippo Valsorda's and Bruce Schneier's, not the NSA's; Adam Back disputes it.</p>
+  <p class="src">Sources: NSA press release and advisory &ldquo;Immediate Actions to Push Toward Post-Quantum&rdquo; (PP-26-4956 v1.0), 2 December 2026 (nsa.gov); OpenSSH commit 5b63da2 switching the <code>ssh-keygen</code> default key type to ECDSA NIST P-384, 3 December 2026, synced to the portable tree and reported 6 December 2026 (github.com/openssh/openssh-portable; linuxiac.com). The advisory names no broken algorithm. It lists what to inventory, and this page checks against that list only.</p>
+
+  <hr class="rule">
+
+  <div class="label">Timeline</div>
+  <h2 style="margin-top:12px">Five days, four documents</h2>
+  <p class="small" style="max-width:70ch;margin-bottom:14px">Every dated claim on this page, in order. If a date here is wrong, the page is wrong, so each row carries its source.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Date</th><th>What happened</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2 Dec 2026</td><td>NSA press release and advisory PP-26-4956: accelerate the move to PQC; inventory everything not approved under CNSA 2.0 or CNSA 1.0. Names no broken algorithm.</td><td class="mono">nsa.gov</td></tr>
+        <tr><td class="mono">3 Dec 2026</td><td>OpenSSH commit <code>5b63da2</code>: <code>ssh-keygen</code> with no key type now generates ECDSA NIST P-384, not Ed25519. Default ECDSA size raised 256 &rarr; 384 bits. Same day, hybrid ML-DSA-44/Ed25519 moved to the front of the signature preference order.</td><td class="mono">github.com/openssh</td></tr>
+        <tr><td class="mono">4 Dec 2026</td><td>Composite <code>ssh-mldsa87-p384</code> key and certificate types added. Neither is enabled by default.</td><td class="mono">github.com/openssh</td></tr>
+        <tr><td class="mono">5 Dec 2026</td><td>OpenAI and Anthropic joint statement: unreleased models found weaknesses in &ldquo;the underlying mathematics&rdquo; of some internet cryptography; they say it is not an immediate threat to the public and does not affect NIST&rsquo;s PQC standards. Both pull their own migration forward to H1 2027.</td><td class="mono">openai.com</td></tr>
+        <tr><td class="mono">15 Mar 2027</td><td>Chrome stops trusting ECDSA P-256 certificate-authority keys. The certificate half of the same question.</td><td class="mono">Google Security Blog, 3 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <hr class="rule">
 
@@ -168,7 +186,7 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-
   </ol>
 
   <footer>
-    <b>Why this exists.</b> The 2 December NSA advisory and the 5 December OpenSSH default change put a dated, checkable question in front of every team running a server in India: is my key still on the approved list? The answer is in the key, not in a policy document.
+    <b>Why this exists.</b> The 2 December NSA advisory and the 3 December OpenSSH default change put a dated, checkable question in front of every team running a server in India: is my key still on the approved list? The answer is in the key, not in a policy document.
     <br><br>
     Built by SKM Studio as a free browser tool. No key is transmitted, logged or stored — the decoder runs in this page. Not legal, security or compliance advice; the source documents are linked above and you should read them.
   </footer>

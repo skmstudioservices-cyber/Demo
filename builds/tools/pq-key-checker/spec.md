@@ -1,128 +1,120 @@
 # Build spec — Is your SSH key on the list? (skmtools)
 
-**Trend:** NSA advisory "Immediate Actions to Push Toward Post-Quantum" and press release, 2 December 2026 (nsa.gov). OpenSSH changes the `ssh-keygen` default key type from Ed25519 to ECDSA NIST P-384, 5 December 2026 (github.com/openssh/openssh-portable). Joint statement from Anthropic and OpenAI on recent advances in cryptography, 5 December 2026, 592 points on Hacker News.
-**Site:** skmtools.pages.dev · **Type:** Portfolio asset · **Verdict:** SHIP NOW · **Score:** 39/45
-**Prototype:** `prototypes/pq-key-checker.html` — self-contained, opens offline, makes no network request.
+**Trend:** The NSA's post-quantum advisory and the OpenSSH default-key change, five days apart.
+**Site served:** skmtools (tools cluster) — free browser tools that answer one question and print their own arithmetic.
+**Type:** tools (it decodes and computes) · **Tier:** T0 Breaking · **Score:** 42/45 · **Verdict:** SHIP NOW
+**Built:** `builds/tools/pq-key-checker/` — self-contained, opens offline, zero external requests.
+**Hub URL:** https://skm-lab.pages.dev/builds/tools/pq-key-checker/
+**Publish by:** 8 December 2026 · **Hard stop:** 15 March 2027 (the certificate clock)
 
 ---
 
-## 1. Build spec
+## 1. Page structure
 
-### Page structure
+| # | Section | Job | Notes |
+|---|---|---|---|
+| 0 | Kicker, H1, lede | Put the date and the question in the first two lines | "On 2 December 2026 the NSA told operators to inventory every key that is not P-384, P-521, RSA-3072 or ML-DSA." |
+| 1 | Input panel | The whole product: one textarea, one button, five sample keys | Samples are real generated keys, so the tool can be demonstrated without anyone pasting their own |
+| 2 | Verdict card | Colour-coded answer, quoting the advisory's own words | Four states: target state · approved interim · legacy only · not on the list |
+| 3 | Decoded detail table | Prove the answer: type read from the blob, bits, blob size, parsed detail | The bit formula is printed in the Method section |
+| 4 | Three KPI tiles | Days to 15 March 2027 (computed live), the 5 inventory examples, the 4-byte length prefix | The day count is the only live number; it is computed, not typed |
+| 5 | Reference table | Every key type against its status | 8 rows, one action per row |
+| 6 | Timeline | Five days, four documents, every date sourced | This is the block a journalist quotes |
+| 7 | Method | Five steps, written so a reader can reimplement the decode | The trust mechanism: the arithmetic is public |
+| 8 | FAQ | Six questions | Feeds FAQPage schema |
+| 9 | CTA | skmtools visibility audit | The money page |
+| 10 | Footer | Provenance and the "not advice" line | Every claim dated and linked |
 
-1. **H1** — Is your SSH key on the list?
-2. **Lede** — the three dates in one sentence: NSA advisory 2 December, OpenSSH default change 5 December, and what it means for a team running servers in India.
-3. **Input panel** — one textarea, one primary button, five sample-key buttons. The samples are real generated keys so the tool can be demonstrated without anyone pasting their own.
-4. **Verdict card** — colour-coded (approved interim / legacy only / not on the list / target state), with the reason quoted from the advisory.
-5. **Decoded detail table** — key type read from the blob, strength in bits, blob size in bytes, parsed detail (modulus bytes and exponent length for RSA, curve name and point size for ECDSA).
-6. **Three KPI tiles** — days to 15 March 2027 (live, formula printed), the six key families in the NSA inventory list, and the 4-byte length prefix that makes the decode possible.
-7. **Reference table** — every key type against its post-2 December status, with the action for each.
-8. **Method** — the five-step computation, written so a reader can reimplement it.
-9. **FAQ** — six questions, in the draft.
-10. **Sources footer** — every claim dated and linked.
+## 2. The data table (columns and sources)
 
-### The data table (columns and sources)
+| Column | What it holds | Source | Date |
+|---|---|---|---|
+| Key type | The first length-prefixed string inside the base64 blob, not the label in front of it | Decoded from the pasted key (OpenSSH wire format) | n/a — computed |
+| Strength in bits | RSA: bit length of the modulus after stripping leading zero bytes. ECDSA: curve name → 256/384/521. Ed25519: 32 bytes = 256 bits | Computed by the page | n/a — computed |
+| Post-advisory status | Target state / approved interim / legacy only / not on the list | NSA advisory "Immediate Actions to Push Toward Post-Quantum" (PP-26-4956 v1.0) | 2 Dec 2026 |
+| The inventory list | DSA · EdDSA · elliptic curves other than P-384 or P-521 for ECDH or ECDSA · deprecated Diffie-Hellman groups · pairing-based cryptography | Same advisory, step 1 | 2 Dec 2026 |
+| RSA floor | "Verify the use of RSA 3K or P-384 as the base size for roots"; footnote: 2K "may be required for legacy support in certain instances" | Same advisory, step 3 | 2 Dec 2026 |
+| OpenSSH default | `ssh-keygen` with no key type now generates ECDSA NIST P-384; default ECDSA size raised 256 → 384 bits; hybrid ML-DSA-44/Ed25519 moved first in the signature preference order | OpenSSH commit `5b63da2` (Damien Miller) | 3 Dec 2026 |
+| Composite types | `ssh-mldsa87-p384` and `ssh-mldsa87-p384-cert` added, neither enabled by default | OpenSSH commits | 4 Dec 2026 |
+| Joint statement | Unreleased models found weaknesses in "the underlying mathematics"; "not an immediate threat to the public"; does not affect NIST PQC standards; both firms move their own migration to H1 2027 | OpenAI / Anthropic joint statement | 5 Dec 2026 |
+| Certificate cliff | Chrome stops trusting ECDSA P-256 CA keys, 00:00 UTC | Google Security Blog; recorded in `builds/tools/p256-certificate-clock/` | 3 Dec 2026 (event 15 Mar 2027) |
+| Migration horizon | Large organisations to have a plan by 2028 and finish by 2035 | NCSC timeline, reported by Infosecurity Magazine | 3 Dec 2026 |
 
-| Column | Source |
-|---|---|
-| Key type as written in the blob | Decoded from the pasted key — the 4-byte length-prefixed first string of the OpenSSH wire format |
-| Strength in bits | RSA: bit length of the modulus after stripping leading zero bytes. ECDSA: curve name mapped to 256/384/521. Ed25519: 32 bytes = 256 bits |
-| Post-2 December status | NSA advisory, 2 December 2026 — the inventory list of algorithms not approved under CNSA 2.0 or CNSA 1.0 |
-| Action | NSA advisory steps 1–6; OpenSSH 10.6 release note for the ML-DSA signature |
-| Days to 15 March 2027 | `ceil((Date.UTC(2027,2,15) − now) / 86400000)` — printed in the page |
+**Sample keys** were generated for this page with OpenSSL/ssh-keygen and are throwaway fixtures. They are not anyone's real key. The page never transmits a key: it has no network call at all.
 
-### Copy blocks
+## 3. The computation
+
+```
+blob        = base64_decode(second whitespace field of the first line)
+readStr(o)  = (n = uint32_be(blob[o..o+4]); bytes = blob[o+4 .. o+4+n]; next = o+4+n)
+
+keyType = readStr(0).bytes                       # read from inside the blob, never the label
+
+ssh-rsa:        e = readStr(o); n = readStr(o.next)
+                bits = bitLength(n)              # strip leading 0x00 bytes, then
+                                                 # (len - leadingZeros - 1) * 8 + bit_length(first byte)
+ssh-ed25519:    bits = 32 * 8 = 256
+ecdsa-sha2-*:   curve = readStr(o).bytes; bits = {nistp256:256, nistp384:384, nistp521:521}[curve]
+ssh-dss:        bits = bitLength(p)
+*mldsa*:        target state, no bit count
+
+verdict = classify(keyType, bits, curve) against the advisory list
+days_to_2027_03_15 = ceil((Date.UTC(2027,2,15) - now) / 86400000)
+```
+
+**Classification weights.** There is no weighted score — the verdict is a rule table, not a sum, and saying so is the point. The four rules, in order of precedence:
+
+1. key type contains `mldsa` → **target state** (post-quantum signature).
+2. `ssh-ed25519`, `sk-ssh-ed25519@openssh.com` → **not on the list** (EdDSA is named in the advisory's inventory examples).
+3. `ecdsa-sha2-*` with curve `nistp384` or `nistp521` → **approved interim**; any other curve (P-256 included) → **not on the list**.
+4. `ssh-rsa` with bits ≥ 3072 → **approved interim**; below 3072 → **legacy only**. `ssh-dss` → **not on the list**.
+
+**Sample run, stated in full.** `ssh-rsa` sample: the modulus field is 257 bytes, first byte `0x00`, next byte `0xDA` = `11011010` (8 significant bits). bits = (257 − 1 − 1) × 8 + 8 = 2048 → below the 3,072 floor → **legacy only**. Same decode on the other four samples: `ssh-ed25519` → 32 × 8 = 256 → **not on the list**; `ecdsa-sha2-nistp256` → curve `nistp256` → 256 → **not on the list**; `ecdsa-sha2-nistp384` → 384 → **approved interim**; `ssh-rsa` 513-byte modulus with a leading `0x00` → (513 − 1 − 1) × 8 + 8 = 4096 → **approved interim**. An independent Python decode of the same five blobs returns 256 / 256 / 384 / 2048 / 4096, matching the page exactly.
+
+## 4. Copy blocks
 
 - **Headline:** Is your SSH key on the list?
-- **Subhead:** On 2 December 2026 the NSA told operators to inventory every key that is not P-384, P-521, RSA-3072 or ML-DSA. Three days later OpenSSH changed what `ssh-keygen` gives you by default. Paste a public key and this page decodes it, counts its bits, and tells you where it stands.
-- **Quotable line:** "The answer is in the key, not in a policy document — `ssh-ed25519` is 256 bits and the 2 December advisory puts EdDSA on the inventory list, while `ssh-keygen` on a current build now hands you P-384."
+- **Subhead:** On 2 December 2026 the NSA told operators to inventory every key that is not P-384, P-521, RSA-3072 or ML-DSA. The next day OpenSSH changed what `ssh-keygen` gives you by default. Paste a public key and this page decodes it, counts its bits, and tells you where it stands.
+- **Quotable line:** "The answer is in the key, not in a policy document: `ssh-ed25519` is 256 bits and EdDSA is on the advisory's inventory list, while `ssh-keygen` with no arguments now hands you P-384 — approved interim, not post-quantum."
 - **CTA:** Run the free visibility audit on skmtools — it checks what Google and AI answers can read of your site, the same way this page checks what a server will accept of your key.
 
-### SEO
+## 5. SEO
 
-- **Title:** `SSH Key Checker — Is Your Key Still Approved After the 2 December NSA Advisory?` (62 characters before the site name)
-- **Meta description:** `Paste an OpenSSH public key and see its type, its bit strength and whether it survives the 2 December 2026 NSA post-quantum advisory. Runs in your browser; nothing is uploaded.` (188 characters)
-- **Schema:** `WebApplication` with `applicationCategory: SecurityApplication`, `offers.price: 0`, `isAccessibleForFree: true`, plus a `FAQPage` block over the six questions below.
+- **SEO title:** `SSH Key Checker | See If Your Key Is Still Approved After 2 December` (formula: target keyword | searcher's outcome)
+- **Meta description:** `Paste an OpenSSH public key and see its type, its bit strength and whether it survives the 2 December 2026 NSA post-quantum advisory. Runs in your browser; nothing is uploaded.` (188 chars)
+- **Schema:** `WebApplication` — `applicationCategory: SecurityApplication`, `operatingSystem: Any`, `offers.price: 0`, `isAccessibleForFree: true` — plus a `FAQPage` block over the six questions in the draft. Add `SoftwareApplication.softwareHelp` pointing at the Method section.
+- **Canonical:** `https://skmtools.pages.dev/pq-key-checker/`
 
-### Internal links to money pages
+## 6. Internal links to money pages
 
-- skmtools `/audit/` — the visibility audit enquiry form (primary conversion).
-- skmtools `/ai-visibility-checker/` — the adjacent free tool, same audience, same browser-only promise.
-- The P-256 certificate clock build — the server-side half of the same story.
-- digipincode — not linked. It has no standing on a key question.
+| Target | Anchor | Why |
+|---|---|---|
+| skmtools `/audit/` | "free visibility audit" | Primary conversion. Same audience, same browser-only promise |
+| skmtools `/ai-visibility-checker/` | "check what AI answers say about your site" | Adjacent free tool, second-step engagement |
+| `builds/tools/p256-certificate-clock/` | "the certificate half of the same clock" | The 15 March 2027 cliff, already built |
+| digipincode | not linked | A pincode page has no standing on a key question |
 
-### Outreach list
+## 7. Outreach list
 
-| Who | Why they would care |
-|---|---|
-| Hacker News (Show HN) | The 5 December front page was four consecutive post-quantum posts. A tool that answers the reader's next question is the natural Show HN that week. |
-| Bruce Schneier's blog (Schneier on Security) | He is the origin of the "P-256 is broken" claim the whole wave rests on. A tool that shows what the advisory actually lists is a useful corrective to his own caveat. |
-| Filippo Valsorda | His reading of the advisory is the one being argued about. The tool implements the inventory list literally, which is exactly the distinction he draws. |
-| The Register, The Record, VentureBeat | All three covered the advisory on 2–4 December and none published a reader-facing checker. |
-| Indian developer newsletters (Pointer, The Last Week in AWS India, Hasgeek) | The Indian angle — CA issuance, bank TLS, UPI endpoints — has not been written. |
-| r/sysadmin, r/netsec, r/developersIndia | Each had a thread on the OpenSSH default change on 5 December. |
-| eMudhra and the CCA India subscriber base | The commercial CA audience has a direct interest in which keys its subscribers are still running. |
+| Who | Why they would care | Ask |
+|---|---|---|
+| Hacker News (Show HN) | The story reached the front page twice in five days on its own; a checker answers the next question the thread asks | Show HN post, link the hub build |
+| Ars Technica security desk | Published "The NSA's six steps to prepare for post-quantum cryptography", 3 Dec 2026, with no reader-facing tool | One line: "a decoder that classifies your own key" |
+| Infosecurity Magazine | Covered the advisory on 3 Dec 2026 and the NCSC's 2028/2035 timeline | News peg for a follow-up |
+| TechCrunch / The Verge / AP | All three covered the 5 Dec joint statement; none published a checker | Reader utility for a follow-up |
+| Linuxiac | Broke the OpenSSH default change on 6 Dec 2026 | The key-type decoder is the missing companion |
+| The Register (security) | Covers OpenSSH defaults and CA policy | Story angle: what the new default actually gives you |
+| r/sysadmin, r/netsec, r/developersIndia | Where the default change is being discussed by the people affected | Answer threads with the tool, not a link drop |
+| Indian CA community (eMudhra, CCA India subscribers) | Their subscribers are running these keys; the 15 March 2027 cliff is theirs | Vendor-agnostic explainer offer |
+| skmtools newsletter list | Warm audience, one-click conversion to the audit | One send, tool first |
 
----
+## 8. Money layer
 
-## 2. Publish-ready draft
+- **Primary route:** skmtools `/audit/` — free visibility audit → paid enquiry. Click path: tool → CTA → audit form → enquiry.
+- **Adjacent offer:** a one-off cryptographic-inventory service for Indian SMBs and hosting resellers, priced per domain, delivered as a dated spreadsheet. Same buyer as the certificate clock.
+- **Gating:** free, no email. The tool is the link magnet; gating it would kill the citations that make it one.
+- **Follow-ups that keep the page alive:** (1) a quarterly re-check of the OpenSSH default and the Chrome root programme dates; (2) a companion page listing which Indian CAs can issue a P-384 end-entity certificate today; (3) an annual "state of the approved list" post each time a CNSA 2.0 milestone moves.
 
-### Is your SSH key on the list?
+## 9. Risk line
 
-On 2 December 2026 the US National Security Agency published an advisory titled *Immediate Actions to Push Toward Post-Quantum*. Its press release says "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use" (NSA, 2 December 2026).
-
-Three days later, on 5 December, OpenSSH merged a change that switches `ssh-keygen`'s default key type from Ed25519 to ECDSA NIST P-384 (github.com/openssh/openssh-portable, 5 December 2026). The same day, Anthropic and OpenAI published a joint statement on recent advances in cryptography, and it reached the top of Hacker News with 592 points.
-
-Neither document says a specific algorithm is broken. What the advisory does say is precise, and it is a list: inventory everything not approved under CNSA 2.0 or CNSA 1.0, and the examples include DSA, EdDSA, "elliptic curves other than P-384 or P-521 for ECDH or ECDSA", deprecated Diffie-Hellman groups and pairing-based cryptography.
-
-That is a checkable question, and most people running a server in India cannot answer it about their own keys. So this page answers it from the key itself.
-
-#### What the tool does
-
-You paste one line — the contents of `~/.ssh/id_ed25519.pub`, or `id_rsa.pub`, or whatever your hosting provider gave you. The page base64-decodes the blob, reads the length-prefixed strings inside it, and reports:
-
-- the **key type as written inside the blob**, not the label in front of it, so a key that was renamed still gets classified correctly;
-- the **bit strength**, computed from the modulus for RSA (leading zero bytes stripped, then the bit length of the first significant byte) and from the curve name for ECDSA;
-- a **verdict** against the 2 December list, with the advisory's own wording as the reason.
-
-Nothing is uploaded. The page makes no network request at all — you can open the file with your laptop in airplane mode and it still works.
-
-#### The five answers you will get
-
-**Ed25519 — not on the list.** 32 bytes, 256 bits, and EdDSA is named in the advisory's inventory examples. This is the default on almost every Linux distribution shipped in the last five years, which is exactly why OpenSSH changed its own default four days after the advisory.
-
-**ECDSA P-256 — not on the list.** The advisory says "elliptic curves other than P-384 or P-521". P-256 is the single most common curve in Indian banking and government TLS, and it is the curve the P-256 certificate clock in this same portfolio is counting down to on 15 March 2027.
-
-**ECDSA P-384 and P-521 — approved interim.** On the list. Still classical, so still a stopgap.
-
-**RSA-3072 and above — approved interim.** The advisory gives RSA 3K as the root-certificate floor. RSA-4096 passes.
-
-**RSA-2048 — legacy only.** The advisory tolerates it "in exceptional cases". Treat that as a dated exception with an owner and a migration date, not as a clean bill of health.
-
-#### Why an Indian team should care this week, not next year
-
-The advisory is addressed to National Security Systems, which most Indian businesses are not. The reason it still matters here is the certificate chain, not the server. India's certificate market is dominated by a small number of licensed CAs, and a large share of small-business sites run an end-entity certificate issued under a P-256 intermediate. The 15 March 2027 date in Chrome's root programme hits those chains regardless of what the NSA says about anyone's SSH key.
-
-Two clocks, one question: what cryptography is my infrastructure actually using? The SSH key is the half you can check in ten seconds.
-
-#### Frequently asked questions
-
-**Is my key broken?** No. The advisory names no broken algorithm and stresses that the discoveries pose "no immediate and widespread threat". It tells operators to inventory and plan. The distinction between "broken" and "not on the approved list" is the whole point — Bruce Schneier's own post carries the caveat that cryptographers use a different definition of broken than everyone else, and Adam Back argues the curve list simply restates 2016 policy.
-
-**Does OpenSSH now generate a post-quantum key by default?** No. It changed the default to P-384, which is on the approved list but is not quantum-resistant. OpenSSH 10.6 adds a hybrid ML-DSA signature (`ssh-mldsa44-ed25519`), which is the actual target state.
-
-**I use GitHub. Does this affect my SSH key to GitHub?** GitHub has no post-quantum SSH authentication as of 5 December 2026, and a GitHub engineer in community discussion #214623 said internal technical limits are stopping it with no date given. The practical stopgap is P-384 or RSA-4096.
-
-**Will this break my existing connections?** Changing your own key breaks nothing on the server until you remove the old public key from `authorized_keys`. Rotate, test, then remove.
-
-**Is this legal or security advice?** No. It is arithmetic over a public key and a quotation of a published list. Read the advisory yourself; it is seven pages and it is linked below.
-
-**Why should I trust a page that runs in my browser?** You should not trust it — you should check it. The method section prints every step, including the exact bit-length formula, so you can reproduce the result with `ssh-keygen -l -f id_ed25519.pub`, which prints the same bit count.
-
----
-
-## 3. Money layer
-
-- **Primary route:** skmtools `/audit/` — a free visibility audit, then a paid enquiry. The tool is the top of the funnel; the audit is the conversion.
-- **Adjacent offer:** a one-off "cryptographic inventory" service for Indian SMBs and hosting resellers, priced per domain, delivered as a dated spreadsheet. Same buyer as the certificate clock.
-- **Follow-ups that keep the page alive:** (1) a quarterly re-check of the OpenSSH default and the Chrome root programme dates; (2) a companion page listing which Indian CAs can issue a P-384 end-entity certificate today; (3) an annual "state of the approved list" post each time CNSA 2.0 milestones move.
+Highest in this run. No one has named the affected algorithm. The advisory names none and the joint statement says only "the underlying mathematics". So: report the OpenSSH default change as fact, report the joint statement as attributed to OpenAI and Anthropic, and never tell a reader their key is compromised. This page answers "is my key on the published list", which is a different and answerable question. No allegation against any CA or company.

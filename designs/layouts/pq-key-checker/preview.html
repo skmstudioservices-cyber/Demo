@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Is your SSH key on the list? — the post-quantum key decoder</title>
+<style>
+:root{
+  --bg:#0b1622; --bg2:#0e1c2b; --surface:#12222f; --surface2:#16293a;
+  --border:rgba(160,200,230,0.16); --border-strong:rgba(160,200,230,0.34);
+  --text:#e6eef5; --text-dim:#93a9bb; --text-faint:#6b8296;
+  --ok:#3f9e6a; --ok-dim:rgba(63,158,106,0.14);
+  --warn:#c9902a; --warn-dim:rgba(201,144,42,0.15);
+  --bad:#c0504a; --bad-dim:rgba(192,80,74,0.15);
+  --accent:#5fa8c9; --accent-dim:rgba(95,168,201,0.13);
+  --font-body:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  background-image:
+    linear-gradient(rgba(160,200,230,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160,200,230,0.045) 1px, transparent 1px),
+    radial-gradient(900px 500px at 78% -8%, rgba(95,168,201,0.10), transparent 65%);
+  background-size:32px 32px, 32px 32px, 100% 100%;
+  background-attachment:fixed;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 22px 90px}
+.label{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:9px}
+.label::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}
+h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.08;margin:16px 0 14px;font-weight:600;letter-spacing:-0.022em;max-width:20ch}
+h2{font-size:1.18rem;margin:0 0 4px;font-weight:600;letter-spacing:-0.01em}
+p{margin:0 0 14px}
+.lede{font-size:1.06rem;color:var(--text-dim);max-width:62ch;margin-bottom:26px}
+.lede b{color:var(--text);font-weight:500}
+.rule{height:1px;background:var(--border);margin:34px 0 26px;border:0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:22px}
+.hero{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border-strong);border-radius:3px;padding:26px;box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+textarea{
+  width:100%;min-height:104px;resize:vertical;background:#0a121b;color:var(--text);
+  border:1px solid var(--border-strong);border-radius:3px;padding:13px 14px;
+  font-family:var(--font-mono);font-size:12.5px;line-height:1.55;letter-spacing:0.01em;
+}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+button{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;
+  background:transparent;color:var(--text-dim);border:1px solid var(--border-strong);
+  border-radius:2px;padding:8px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+button:hover{background:var(--accent-dim);color:var(--text);border-color:var(--accent)}
+button.primary{background:var(--accent-dim);color:var(--text);border-color:var(--accent);font-weight:500}
+button.primary:hover{background:rgba(95,168,201,0.24)}
+.verdict{margin-top:18px;border-left:3px solid var(--text-faint);padding:15px 17px;background:#0a121b;border-radius:2px}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-dim)}
+.verdict.warn{border-left-color:var(--warn);background:var(--warn-dim)}
+.verdict.bad{border-left-color:var(--bad);background:var(--bad-dim)}
+.verdict .vhead{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.verdict.ok .vhead{color:var(--ok)} .verdict.warn .vhead{color:var(--warn)} .verdict.bad .vhead{color:var(--bad)}
+.verdict .vtext{font-size:1rem;line-height:1.5;font-weight:500}
+.verdict .vsub{font-size:.875rem;color:var(--text-dim);margin-top:8px;line-height:1.55}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);font-weight:500;background:#0a121b}
+tbody tr:nth-child(even){background:rgba(160,200,230,0.026)}
+tbody tr:hover{background:var(--accent-dim)}
+td.mono,th.mono{font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.tblwrap{overflow-x:auto;border:1px solid var(--border);border-radius:3px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-bad{background:var(--bad)} .d-info{background:var(--text-faint)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 4px}
+.kpi{border:1px solid var(--border);border-radius:3px;padding:14px 15px;background:#0a121b}
+.kpi .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-faint)}
+.kpi .v{font-family:var(--font-mono);font-size:1.6rem;font-weight:500;margin-top:5px;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.kpi .n{font-size:.76rem;color:var(--text-faint);margin-top:3px;line-height:1.4}
+.small{font-size:.82rem;color:var(--text-faint)}
+.src{font-size:.78rem;color:var(--text-faint);line-height:1.5;margin-top:10px}
+.src a{color:var(--accent);text-decoration:none;border-bottom:1px dotted rgba(95,168,201,.5)}
+code{font-family:var(--font-mono);font-size:.86em;background:rgba(160,200,230,.1);padding:1px 5px;border-radius:2px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:13px;font-size:.93rem;color:var(--text-dim)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border:1px solid var(--border-strong);border-radius:50%;font-family:var(--font-mono);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.steps b{color:var(--text);font-weight:500}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-faint);line-height:1.65}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="label">Key audit · build 01 · 7 December 2026</div>
+  <h1>Is your SSH key on the list?</h1>
+  <p class="lede">On 2 December 2026 the NSA told operators to inventory every key that is not <b>P-384, P-521, RSA-3072 or ML-DSA</b>. The next day OpenSSH changed what <code>ssh-keygen</code> gives you by default. Paste a public key below and this page decodes it, counts its bits, and tells you where it stands. Nothing leaves your browser.</p>
+
+  <div class="hero">
+    <div class="label" style="color:var(--text-faint)">Input</div>
+    <h2 style="margin:8px 0 10px">Your public key</h2>
+    <p class="small" style="margin-bottom:12px">One line, the contents of <code>~/.ssh/id_*.pub</code>. Never paste a private key. This page has no network access and stores nothing.</p>
+    <label class="sr" for="keyin">Public key</label>
+    <textarea id="keyin" spellcheck="false" placeholder="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... you@laptop"></textarea>
+    <div class="btnrow">
+      <button class="primary" onclick="run()">Decode this key</button>
+      <button onclick="sample('ed25519')">Sample: Ed25519</button>
+      <button onclick="sample('p256')">Sample: ECDSA P-256</button>
+      <button onclick="sample('p384')">Sample: ECDSA P-384</button>
+      <button onclick="sample('rsa2048')">Sample: RSA-2048</button>
+      <button onclick="sample('rsa4096')">Sample: RSA-4096</button>
+    </div>
+    <div id="out" aria-live="polite"></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">Days to 15 Mar 2027</div>
+      <div class="v" id="kpi-days">—</div>
+      <div class="n">The date the certificate clock in this portfolio is already counting to.</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Keys in the NSA inventory list</div>
+      <div class="v">5</div>
+      <div class="n">DSA, EdDSA, ECDSA on curves other than P-384/P-521, deprecated Diffie-Hellman groups, pairing-based cryptography. The advisory's own examples, verbatim.</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Bits this page reads</div>
+      <div class="v">4<span style="font-size:.9rem;color:var(--text-faint)"> bytes</span></div>
+      <div class="n">Each length prefix in the OpenSSH wire format. The modulus length is read from the key itself, not guessed from the filename.</div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="label">Reference</div>
+  <h2 style="margin-top:12px">What the 2 December advisory actually approved</h2>
+  <p class="small" style="max-width:70ch;margin-bottom:14px">The advisory names no broken algorithm. It lists what to inventory: everything not approved under CNSA 2.0 or CNSA 1.0. That list is what this page checks against.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Key type</th><th class="mono">Bits</th><th>Status after 2 Dec 2026</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">ssh-mldsa44-ed25519</td><td class="mono">—</td><td><span class="dot d-ok"></span>Target state</td><td>Hybrid ML-DSA signature. Preferred first in OpenSSH-current since 3 Dec 2026; not in a stable release yet.</td></tr>
+        <tr><td class="mono">ecdsa-sha2-nistp384</td><td class="mono">384</td><td><span class="dot d-ok"></span>Approved interim</td><td>Stopgap. Not quantum-resistant.</td></tr>
+        <tr><td class="mono">ecdsa-sha2-nistp521</td><td class="mono">521</td><td><span class="dot d-ok"></span>Approved interim</td><td>Stopgap. Not quantum-resistant.</td></tr>
+        <tr><td class="mono">ssh-rsa</td><td class="mono">3072 / 4096</td><td><span class="dot d-ok"></span>Approved interim</td><td>RSA 3K is the stated root-certificate floor.</td></tr>
+        <tr><td class="mono">ssh-rsa</td><td class="mono">2048</td><td><span class="dot d-warn"></span>Legacy only</td><td>Permitted in exceptional cases. Plan the swap.</td></tr>
+        <tr><td class="mono">ssh-ed25519</td><td class="mono">256</td><td><span class="dot d-bad"></span>Not on the list</td><td>EdDSA is named in the inventory examples.</td></tr>
+        <tr><td class="mono">ecdsa-sha2-nistp256</td><td class="mono">256</td><td><span class="dot d-bad"></span>Not on the list</td><td>"Elliptic curves other than P-384 or P-521."</td></tr>
+        <tr><td class="mono">ssh-dss</td><td class="mono">1024</td><td><span class="dot d-bad"></span>Not on the list</td><td>DSA is named. Retire it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Sources: NSA press release and advisory &ldquo;Immediate Actions to Push Toward Post-Quantum&rdquo; (PP-26-4956 v1.0), 2 December 2026 (nsa.gov); OpenSSH commit 5b63da2 switching the <code>ssh-keygen</code> default key type to ECDSA NIST P-384, 3 December 2026, synced to the portable tree and reported 6 December 2026 (github.com/openssh/openssh-portable; linuxiac.com). The advisory names no broken algorithm. It lists what to inventory, and this page checks against that list only.</p>
+
+  <hr class="rule">
+
+  <div class="label">Timeline</div>
+  <h2 style="margin-top:12px">Five days, four documents</h2>
+  <p class="small" style="max-width:70ch;margin-bottom:14px">Every dated claim on this page, in order. If a date here is wrong, the page is wrong, so each row carries its source.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Date</th><th>What happened</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">2 Dec 2026</td><td>NSA press release and advisory PP-26-4956: accelerate the move to PQC; inventory everything not approved under CNSA 2.0 or CNSA 1.0. Names no broken algorithm.</td><td class="mono">nsa.gov</td></tr>
+        <tr><td class="mono">3 Dec 2026</td><td>OpenSSH commit <code>5b63da2</code>: <code>ssh-keygen</code> with no key type now generates ECDSA NIST P-384, not Ed25519. Default ECDSA size raised 256 &rarr; 384 bits. Same day, hybrid ML-DSA-44/Ed25519 moved to the front of the signature preference order.</td><td class="mono">github.com/openssh</td></tr>
+        <tr><td class="mono">4 Dec 2026</td><td>Composite <code>ssh-mldsa87-p384</code> key and certificate types added. Neither is enabled by default.</td><td class="mono">github.com/openssh</td></tr>
+        <tr><td class="mono">5 Dec 2026</td><td>OpenAI and Anthropic joint statement: unreleased models found weaknesses in &ldquo;the underlying mathematics&rdquo; of some internet cryptography; they say it is not an immediate threat to the public and does not affect NIST&rsquo;s PQC standards. Both pull their own migration forward to H1 2027.</td><td class="mono">openai.com</td></tr>
+        <tr><td class="mono">15 Mar 2027</td><td>Chrome stops trusting ECDSA P-256 certificate-authority keys. The certificate half of the same question.</td><td class="mono">Google Security Blog, 3 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule">
+
+  <div class="label">Method</div>
+  <h2 style="margin-top:12px">How the number is computed</h2>
+  <ol class="steps">
+    <li><b>Split the line</b> into type, base64 blob and comment. The blob is the only part that carries the truth; the leading word is a label a person typed.</li>
+    <li><b>Base64-decode</b> the blob to bytes.</li>
+    <li><b>Read length-prefixed strings.</b> OpenSSH writes each field as a 4-byte big-endian length followed by that many bytes. The first string is the key type, read from inside the blob — which is why a mislabelled key still gets caught.</li>
+    <li><b>Count the modulus.</b> For RSA, read the second string (the modulus), strip its leading zero bytes, and take <code>bits = (bytes − 1) × 8 + bit_length(first byte)</code>. For ECDSA, read the curve name. For Ed25519, the key is always 32 bytes.</li>
+    <li><b>Compare</b> the result against the table above and print the verdict.</li>
+  </ol>
+
+  <footer>
+    <b>Why this exists.</b> The 2 December NSA advisory and the 3 December OpenSSH default change put a dated, checkable question in front of every team running a server in India: is my key still on the approved list? The answer is in the key, not in a policy document.
+    <br><br>
+    Built by SKM Studio as a free browser tool. No key is transmitted, logged or stored — the decoder runs in this page. Not legal, security or compliance advice; the source documents are linked above and you should read them.
+  </footer>
+</div>
+
+<script>
+/* ---- sample keys: generated for this page, not anyone's real key ---- */
+var SAMPLES = {
+  ed25519: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKSurHT/iabV2vxnXUF+emYDRgObwbZTxz7IDcmjA6Zq",
+  p256:    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLH5sbvlaEroxoDy7AxUsn+Lzo/zx2L9dtUwZguZVcIsW1X/FdrWWaIMD5bbsEjUQSO6pUfOkuzF9qRrmVizCc8=",
+  p384:    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBAb2l2CBjIJQqHXLYBNU05+yuGmUZt/NdKas3EjGiGzmprNpqRaV7x/RggRSfgqbQxCVyjIUydR7ETy+N9mxC9ncifdfxhJLLlc9GARvEg080Hc5ftp9dlFBoPWepOQUjg==",
+  rsa2048: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDaj7bM10Libu16dR+VN5qfhuVS6P/5slON/4fjCluZQtHF3wsXG8dsQT8pqY+8NYD7cLTarH9GEA6US/pgcCjLtnW0cq0r6bZjKIktrp/SU89gchW4KAcFT7Rj/C09oPWGyMqFywJwuLZxhBSXmtUHUWPJZdRF4ad3+NJmsLNPof4I2CYyJ2RaZ4NHi5CBAc3pOLouW8YH+xwB2XUWbjAF723DyM7P5m7MTCVXv5v3k6MOUKcxoyVxdQ2x+z6ZLsVMwkSHWksZgxh28lqMZ/g5fXY0X7TBxZWTDax+SQG4xopQCJ8fem1TH+Na3/zbJMYhbcL/4Xlbf1MlWmB+ZSK9",
+  rsa4096: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDa5B+ZUrofmyXCKH5cV6YgcQVn49SGLDU/V1GRyeCX+3p36dKKiMWnp6jjE25blgPXD3owydCmmAB2wglsHjAOeP+6vbq1jhAVXtMX0xsdR3fZXWkkzMQI6Mzv7E8FBVtbzJelINTFvoVV6JvCGpcaLCkd2TCYb0cHCGX9OpnQXM/+p8xpBnEzkgjAkV8PQyB/0y3V6m5SZQZn3Z1Awlt0NTdG1jRmJ/GBbSa6LiHSwrCKSA7L5lWMyZmFa83UT9tgNohkRaqVpWLDpBkqK4DXbRecOkuE76Ia4nAYyKj7VS6+e8TPpqA5fFREpFYfz9uK5cSwzephGB4ZONvnYbi2mi56D003A2acTfrFiXsl4H9a0axPaM+Ev9fiIb0z3GuEctMOitGN2GaxgPqj0g88eLppPuLJowzCmWMAoxA+nz0GWOjN1NW7QCCbRS7DWGwMdy7ed028Ky2zHrv0EVPBFqeaTz0WNv1holhxrLOskBa9D+MazmpM4rTx/M9WepoD88Ta7VptIrrLnnEXmhR6x/79Z1J9CJO9w3x1QZKSo48HSbCAaOE5x/0+FDyV7Y4bDX1zK/zo4q5jmAsNwIzEJe24Ev7xTsXXeYIoK2p9zpgruBJ8LrU3uho3rhne73s/yImToUw+4Kg7DhjiJGsmaNEcZcZiIc+Y6SSZ0FS1qQ=="
+};
+
+function sample(k){ document.getElementById('keyin').value = SAMPLES[k]; run(); }
+
+/* ---- base64 -> Uint8Array ---- */
+function b64(s){
+  var bin = atob(s);
+  var out = new Uint8Array(bin.length);
+  for (var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function u32(b,o){
+  return ((b[o]<<24)>>>0) + (b[o+1]<<16) + (b[o+2]<<8) + b[o+3];
+}
+function readStr(b,o){
+  var n = u32(b,o); o += 4;
+  if (n < 0 || o + n > b.length) throw new Error("Truncated key blob: a length field claims " + n + " bytes but only " + (b.length-o) + " remain.");
+  var bytes = b.subarray(o, o+n);
+  return { bytes: bytes, next: o + n };
+}
+function bitLen(bytes){
+  var i = 0;
+  while (i < bytes.length && bytes[i] === 0) i++;
+  if (i === bytes.length) return 0;
+  var first = bytes[i], high = 0;
+  while (first > 0){ high++; first >>= 1; }
+  return (bytes.length - i - 1) * 8 + high;
+}
+function txt(bytes){
+  var s = "";
+  for (var i=0;i<bytes.length;i++) s += String.fromCharCode(bytes[i]);
+  return s;
+}
+
+var CURVES = { nistp256: 256, nistp384: 384, nistp521: 521 };
+
+function classify(t, bits, curve){
+  if (t.indexOf("mldsa") >= 0) return {k:"ok", head:"Target state", text:"This is a post-quantum signature key. Nothing to do.", sub:"ML-DSA is where the advisory points. Keep the OpenSSH version current."};
+  if (t === "ssh-ed25519") return {k:"bad", head:"Not on the approved list", text:"EdDSA — 256-bit Curve25519.", sub:"The advisory's inventory examples name EdDSA explicitly. Move to ML-DSA if you can, or P-384 as a stopgap."};
+  if (t === "sk-ssh-ed25519@openssh.com") return {k:"bad", head:"Not on the approved list", text:"EdDSA, hardware-backed.", sub:"The security key does not change the algorithm. Same exposure."};
+  if (t.indexOf("ecdsa-sha2-") === 0){
+    if (curve === "nistp384" || curve === "nistp521") return {k:"ok", head:"Approved interim", text:"ECDSA on " + curve.toUpperCase() + " — " + bits + " bits.", sub:"On the approved list. Still classical, so it is a stopgap, not the destination."};
+    return {k:"bad", head:"Not on the approved list", text:"ECDSA on " + (curve ? curve.toUpperCase() : "an unnamed curve") + " — " + bits + " bits.", sub:"The advisory tells operators to inventory \"elliptic curves other than P-384 or P-521 for ECDH or ECDSA\"."};
+  }
+  if (t === "ssh-rsa"){
+    if (bits >= 3072) return {k:"ok", head:"Approved interim", text:"RSA-" + bits + " — at or above the 3K floor.", sub:"RSA 3K is the stated root-certificate floor. It is a stopgap: RSA is not quantum-resistant either."};
+    return {k:"warn", head:"Legacy only", text:"RSA-" + bits + " — below the 3K floor.", sub:"The advisory tolerates 2048 in exceptional cases. Treat this as a dated exception with an owner and a migration date."};
+  }
+  if (t === "ssh-dss") return {k:"bad", head:"Not on the approved list", text:"DSA — " + bits + " bits.", sub:"DSA is named in the inventory list. Retire the key and any host still accepting it."};
+  return {k:"warn", head:"Unrecognised", text:"Key type \"" + t + "\".", sub:"This page knows RSA, ECDSA, Ed25519, DSA and ML-DSA. Check the type against the advisory yourself."};
+}
+
+function run(){
+  var raw = document.getElementById('keyin').value.trim();
+  var out = document.getElementById('out');
+  if (!raw){ out.innerHTML = '<div class="verdict"><div class="vhead">Waiting</div><div class="vtext">Paste a public key, or use a sample.</div></div>'; return; }
+  var line = raw.split(/\r?\n/).filter(function(l){ return l.trim().length > 0; })[0].trim();
+  var parts = line.split(/\s+/);
+  var b64field = null;
+  for (var i=0;i<parts.length;i++){ if (parts[i].length > 24 && /^[A-Za-z0-9+\/=]+$/.test(parts[i])) { b64field = parts[i]; break; } }
+  if (!b64field){ out.innerHTML = '<div class="verdict bad"><div class="vhead">Could not read that</div><div class="vtext">No base64 key blob found on the first line.</div><div class="vsub">An OpenSSH public key looks like <code>ssh-ed25519 AAAAC3Nza... comment</code>. If you pasted a PEM block or a private key, this page will not decode it — and you should not paste a private key anywhere.</div></div>'; return; }
+  var padded = b64field + "=".repeat((4 - b64field.length % 4) % 4);
+  var buf;
+  try { buf = b64(padded); } catch(e){ out.innerHTML = '<div class="verdict bad"><div class="vhead">Could not decode</div><div class="vtext">The base64 blob is malformed.</div></div>'; return; }
+  var t, bits, curve = "", extra = "";
+  try {
+    var r1 = readStr(buf, 0); t = txt(r1.bytes); var o = r1.next;
+    if (t === "ssh-rsa"){
+      var e = readStr(buf, o); o = e.next;
+      var n = readStr(buf, o); bits = bitLen(n.bytes);
+      extra = "Exponent is " + bitLen(e.bytes) + " bits; modulus is " + n.bytes.length + " bytes.";
+    } else if (t === "ssh-ed25519" || t === "sk-ssh-ed25519@openssh.com"){
+      var pk = readStr(buf, o); bits = pk.bytes.length * 8; curve = "ed25519";
+    } else if (t.indexOf("ecdsa-sha2-") === 0){
+      var c = readStr(buf, o); curve = txt(c.bytes); o = c.next;
+      var q = readStr(buf, o); bits = CURVES[curve] || (q.bytes.length - 1) * 4;
+      extra = "Curve name read from the blob: " + curve + ". Point is " + q.bytes.length + " bytes.";
+    } else if (t === "ssh-dss"){
+      var p = readStr(buf, o); bits = bitLen(p.bytes);
+    } else if (t.indexOf("mldsa") >= 0){
+      bits = 0; extra = "Post-quantum signature algorithm.";
+    } else {
+      bits = 0;
+    }
+  } catch(err){
+    out.innerHTML = '<div class="verdict bad"><div class="vhead">Malformed blob</div><div class="vtext">' + err.message.replace(/[<>]/g,"") + '</div></div>'; return;
+  }
+  var v = classify(t, bits, curve);
+  var bitsText = bits ? (bits + " bits") : "variable";
+  out.innerHTML =
+    '<div class="verdict ' + v.k + '">' +
+      '<div class="vhead">' + v.head + '</div>' +
+      '<div class="vtext">' + v.text + '</div>' +
+      '<div class="vsub">' + v.sub + '</div>' +
+    '</div>' +
+    '<div class="tblwrap" style="margin-top:14px"><table><tbody>' +
+      '<tr><td class="mono">Key type (from blob)</td><td class="mono">' + t.replace(/[<>]/g,"") + '</td></tr>' +
+      '<tr><td class="mono">Strength</td><td class="mono">' + bitsText + '</td></tr>' +
+      '<tr><td class="mono">Blob size</td><td class="mono">' + buf.length + ' bytes</td></tr>' +
+      '<tr><td class="mono">Parsed detail</td><td>' + (extra || "—") + '</td></tr>' +
+    '</tbody></table></div>';
+}
+
+/* days to 15 March 2027 — the formula is printed so you can check it */
+(function(){
+  var target = Date.UTC(2027, 2, 15);
+  var now = Date.now();
+  var days = Math.ceil((target - now) / 86400000);
+  document.getElementById('kpi-days').textContent = days > 0 ? days : 0;
+})();
+
+document.getElementById('keyin').addEventListener('keydown', function(e){
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') run();
+});
+</script>
+</body>
+</html>

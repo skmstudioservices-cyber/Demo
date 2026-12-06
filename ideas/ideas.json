@@ -14874,5 +14874,78 @@
   "source": "https://www.newstrustindia.com/rbi-forex-help-desks-walk-in-1-january-2027/",
   "source_date": "2026-12-05",
   "notion": "https://app.notion.com/p/42ed732a925f8147a94cf2aa7dadd41e"
+ },
+ {
+  "slug": "indian-ca-p384-issuance-matrix",
+  "title": "Which Indian CAs can issue a P-384 certificate today - the issuance matrix",
+  "verdict": "PARK",
+  "notion_score": 31,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 100,
+  "site": "skmtools - /p384-ca-matrix/, linked from both the P-256 certificate clock and the post-quantum key decoder. Not digipincode: a pincode page has no standing on certificate policy.",
+  "how_works": "The Chrome Root Program stops trusting P-256 CA keys on 15 March 2027 (Google Security Blog, 3 December 2026), and the NSA advisory asks operators to verify the use of RSA 3K or P-384 as the base size for roots (NSA advisory PP-26-4956 v1.0, 2 December 2026). An Indian small business reading either document lands on one practical question - which of my country's licensed CAs can sell me a P-384 end-entity certificate today - and nobody has published the answer as a table.",
+  "build": "One row per CCA-licensed CA. Columns: CA name, root key algorithm and size, P-384 end-entity issuance offered, RSA-3072+ offered, date checked, source page. Data from each CA's product pages and CPS plus the CCADB public list for the roots. Ten to twelve rows; the sourcing is the work.",
+  "build_hours": 5,
+  "money": "Indirect. Routes to the skmtools audit and the certificate clock, and it is the natural companion page for the decoder's outreach list. No affiliate path: the owner has no CA relationship.",
+  "pros": [
+   "A purchase-intent question with a short checkable answer: who can sell me this",
+   "A dated, sourced row per CA makes the page defensible line by line",
+   "Two existing builds give it free internal links",
+   "Indian CA coverage is exactly the gap - international coverage is all Let's Encrypt and DigiCert"
+  ],
+  "cons": [
+   "Vendor pages change silently, so the table needs a monthly check",
+   "Naming a CA as unable to do P-384 is a factual claim about a named company",
+   "No affiliate path - the money is the audit, not the certificate",
+   "Ten rows is a thin page unless the sourcing beats everyone else's"
+  ],
+  "fix": "Build it only after the decoder is promoted, and make the checked date the most prominent column. If a CA will not confirm in writing, the row says 'not confirmed as of [date]', never 'cannot'.",
+  "reuse_as": "A 'who can sell me X, today, with a date' reference table. The same shape ports to EV charger installers, FASTag issuers, or any regulated product where the searcher needs a supplier.",
+  "revisit_after": "2026-12-20",
+  "keywords": "p384 certificate india · ecdsa p384 certificate authority india · which ca issues p384 · p256 certificate replacement india · buy ecdsa certificate india - demand evidence: no keyword tool run this session; the demand argument is the dated 15 March 2027 deadline, not a volume figure.",
+  "data": "Root key algorithm and size per CA (CCADB public list) · P-384 end-entity issuance yes/no (product page + CPS) · RSA-3072+ offered · date checked · source URL per row.",
+  "risk": "Medium. Every row is a factual claim about a named company: date it, link it, use 'not confirmed' rather than a negative, and never claim any CA is insecure.",
+  "source": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/",
+  "source_date": "2026-12-02",
+  "notion": "pending"
+ },
+ {
+  "slug": "ssh-key-rotation-runbook-hosting-resellers",
+  "title": "The key-rotation runbook for Indian hosting resellers",
+  "verdict": "PARK",
+  "notion_score": 26,
+  "revival": 4,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "skmtools - /ssh-key-rotation/, a guide linked from the decoder's verdict cards. It is a page, not a tool: nothing in it computes.",
+  "how_works": "A step-by-step rotation procedure for the person managing forty client sites on one shared VPS: inventory, generate, add before removing, verify, record the date. The peg is real - ssh-keygen with no arguments now produces ECDSA NIST P-384 rather than Ed25519 (OpenSSH commit 5b63da2, 3 December 2026), and the advisory tells operators to inventory first (NSA advisory, 2 December 2026).",
+  "build": "Six numbered steps, each with the exact command and its failure mode, two screenshots at most. Half a day, most of it testing the commands on a real box so the page does not ship a broken authorized_keys edit.",
+  "build_hours": 4,
+  "money": "Weakly. No purchase intent and no arithmetic; its job is internal linking and dwell time for the decoder.",
+  "pros": [
+   "Cheap, and it answers the exact next question the decoder raises",
+   "Resellers are a genuine buyer for the cryptographic-inventory service in the money layer",
+   "The commands are stable, so the page would not rot quickly"
+  ],
+  "cons": [
+   "A runbook is the most crowded format on the internet",
+   "No computation, so it cannot earn the tools cluster's 'prints its own arithmetic' authority",
+   "The decoder's verdict card already says to rotate",
+   "Four hours for a page with no money path"
+  ],
+  "fix": "Fold the six steps into the decoder as an expandable 'how to rotate' block under the verdict card instead of publishing a page. Promote it to a page only if resellers become a paid segment.",
+  "reuse_as": "A support doc embedded inside a tool - the same for the 'how do I read my result' copy every checker in this portfolio needs.",
+  "revisit_after": "2027-03-31",
+  "keywords": "rotate ssh key · ssh keygen ecdsa p384 · change ssh key without downtime · ssh key rotation checklist - demand evidence: no keyword tool run this session; the only evidence is that the decoder raises the question, which is a guess about volume, not a measurement.",
+  "data": "None. Commands and the OpenSSH commit reference.",
+  "risk": "Low. One accuracy risk: any command sequence that could lock a reader out of a server must be tested end to end before publishing.",
+  "source": "https://github.com/openssh/openssh-portable/commit/5b63da24d3",
+  "source_date": "2026-12-03",
+  "notion": "pending"
  }
 ]
