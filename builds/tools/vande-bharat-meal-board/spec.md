@@ -65,6 +65,10 @@ railwaystationnearme is the portfolio's only rail surface, and this is a rail qu
 | Rail enthusiast forums and r/IndianRailways | The train-number list is the artefact they will link to from a pinned post |
 | Local news desks in Patna, Gaya, Rourkela, Khajuraho | Their city is on the list and no local outlet has the table |
 
+## Known defect in the prototype, and the fix before publishing
+
+The 39 rows render in JavaScript, so a crawler that does not execute JS sees an empty table body — confirmed by extracting the live page on 6 December 2026. Server-render the rows (Astro, at build time) and keep the JS only for the search filter and the tariff calculator. The table is the whole asset; it cannot depend on hydration.
+
 ## Build effort
 
 4 hours: 1 hour to key and verify the 39 rows against the circular, 1.5 hours on the template and calculator, 1 hour on copy and FAQ, 0.5 hours on schema and internal links.
