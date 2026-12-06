@@ -1,0 +1,31 @@
+{
+  "build_type": "tools",
+  "slug": "pcs-prelims-score-board",
+  "title": "PCS Prelims 2026 score board",
+  "concept": "PCS Prelims 2026 — the answer key, the 1-in-1,208 number and the cutoff clock (examstatus)",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/uppsc-pcs-prelims-2026-score/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-06",
+  "publish_by": "2026-12-09",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://www.hindustantimes.com/genesis/uppsc-pcs-2026-prelims-conclude-across-75-districts-3-28-lakh-candidates-appear-101796559375615.html",
+  "source_date": "2026-12-06",
+  "formula": "Paper I score = (correct x 4/3) - (wrong x 4/9), out of 200. Paper II = (correct x 2) - (wrong x 2/3), qualifying at 66. Guess EV = 0.25 x (4/3) - 0.75 x (4/9) = 0. Break-even accuracy p = 0.25. Required accuracy for target S from A attempts: p = (9S/A + 4)/16. Turnout = appeared / registered; appeared per seat = appeared / posts.",
+  "sample_run": "Paper I 92 correct, 34 wrong (24 blank): 92 x 4/3 = 122.6667; 34 x 4/9 = 15.1111; score 107.5556 -> 107.56 of 200. Paper II 58 correct, 21 wrong: 116 - 14 = 102.00 of 200, clears the 66 bar. Accuracy on attempts 92/126 = 73.0%. Target 120 from 126 attempts needs (9x120/126 + 4)/16 = (8.5714 + 4)/16 = 0.7857 = 78.6% -> verdict 'short of target accuracy'. Blanks worth 24 x 4/3 = 32.00 marks. Guess EV = 0.0000. Field: 328240/879234 = 37.33% turnout; 879234/728 = 1207.7 registered per post; 328240/728 = 450.9 appeared per post.",
+  "verified_against": "node test of the page's own constants returned p1 107.56 / p2 102.00 / acc 73.0% / need 78.6% / blanks 32.00 for the sample; 150 correct -> 200.00; 0 correct, 150 wrong -> -66.67; guess EV computed 0 and 0; rule-3 inverse at p=0.7857 returns exactly 120.0000 marks from 126 attempts. Page carries zero external URLs and zero src/href tags, so it loads with no network request.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy to examstatus at /uppsc-pcs-prelims-2026-score/, remove the noindex meta, add the WebApplication + FAQPage + Dataset + BreadcrumbList JSON-LD from spec.md section 5, add the URL to sitemap.xml, link it from /uppsc-pcs-2026/ above the fold, and point the CTA at /uppsc-pcs-result-2026/. Rebuild the calendar table when UPPSC posts the key (expected 9-12 December 2026) and again on result day (expected late January to mid February 2027). The footer 'checked against sources' stamp is the refresh field.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "notion_card": "https://app.notion.com/p/42dd732a925f81d5b21ed6e27eaf4aa8",
+  "risk": "No mention of the reservation dispute or any political statement about this exam (brand-safety list rules out communal, caste and political controversy, and none of it is needed for the arithmetic). No unannounced date is stated as fact - the key and result rows carry 'expected, not announced' in the table itself. No named person's conduct is characterised. The fake-key warning is stated as a principle without naming a publisher. No prelims cutoff is printed as official; the only band is attributed to Legacy IAS and labelled an estimate."
+}

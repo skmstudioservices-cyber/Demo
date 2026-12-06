@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PCS Prelims 2026 score board — your Paper I marks out of 200, and 451 rivals per seat</title>
+<meta name="description" content="Enter your correct and wrong counts from UPPSC PCS Prelims 2026 and get your Paper I score out of 200, your CSAT pass check, the accuracy you needed, and the seat odds behind the paper.">
+<style>
+  :root{
+    --ground:#12151c; --ground-2:#1a1f2a; --paper:#fbfaf6; --paper-2:#f2eee4;
+    --ink:#1b2030; --ink-soft:#59617a; --rule:#dcd6c6;
+    --green:#1f7a4d; --green-bg:#e7f4ec; --amber:#9a5b00; --amber-bg:#fdf1d8;
+    --rust:#b4441f; --rust-bg:#f8e6df; --line:#2c3444; --dim:#98a0b4;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--paper);font-family:var(--sans);line-height:1.55;
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:26px 18px 70px}
+  a{color:#8fd3a8}
+  .kicker{font:700 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8fd3a8}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.6vw,42px);line-height:1.12;
+     margin:12px 0 12px;letter-spacing:-.015em;color:#fff}
+  .sub{color:var(--dim);font-size:16.5px;margin:0;max-width:64ch}
+  .byline{margin-top:16px;font:600 11px/1.6 var(--mono);letter-spacing:.08em;color:#7d879c;text-transform:uppercase}
+  hr.top{border:0;border-top:1px solid var(--line);margin:24px 0 0}
+
+  /* clock strip */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+         border:1px solid var(--line);margin:26px 0 8px}
+  .stat{background:var(--ground-2);padding:16px 16px 14px}
+  .stat .n{font:600 27px/1 var(--mono);color:#fff;letter-spacing:-.02em}
+  .stat .n small{font-size:13px;color:var(--dim);letter-spacing:0}
+  .stat .l{font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8b94a9;margin-top:8px}
+  .stat .s{font-size:11.5px;color:#6f788c;margin-top:5px;line-height:1.35}
+
+  h2{font-family:var(--serif);font-weight:400;font-size:23px;margin:44px 0 6px;color:#fff;letter-spacing:-.01em}
+  h2 .num{font:600 11px/1 var(--mono);color:#8fd3a8;letter-spacing:.16em;display:block;margin-bottom:9px}
+  h3{font-size:14.5px;margin:22px 0 8px;letter-spacing:.01em;color:#e7e3d8}
+  p{margin:0 0 12px}
+
+  /* paper card */
+  .paper{background:var(--paper);color:var(--ink);border-radius:3px;padding:0;margin:18px 0 0;overflow:hidden;
+         box-shadow:0 14px 34px rgba(0,0,0,.32)}
+  .paper-head{background:var(--paper-2);border-bottom:1px solid var(--rule);padding:13px 20px;
+              font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#6a6250}
+  .paper-body{padding:20px}
+  .panel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:680px){.panel{grid-template-columns:1fr}}
+  .field{margin-bottom:14px}
+  .field label{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+               color:#6a6250;margin-bottom:6px}
+  .field .hint{font-size:11.5px;color:#8a8272;text-transform:none;letter-spacing:0;font-weight:400}
+  input[type=number]{width:100%;font:600 20px/1 var(--mono);padding:11px 12px;border:1px solid #cfc7b4;
+       border-radius:2px;background:#fff;color:var(--ink);appearance:textfield}
+  input[type=number]:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:var(--green)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  .out{border-top:2px solid var(--ink);margin-top:6px;padding-top:16px;display:grid;
+       grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+  .big{}
+  .big .v{font:600 40px/1 var(--mono);letter-spacing:-.03em;color:var(--ink)}
+  .big .v span{font-size:15px;color:#8a8272;letter-spacing:0}
+  .big .k{font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#6a6250;margin-top:7px}
+  .verdict{padding:13px 15px;border-radius:2px;font-size:14px;line-height:1.45;margin-top:16px}
+  .verdict b{font-family:var(--mono);letter-spacing:.02em}
+  .v-ok{background:var(--green-bg);border-left:3px solid var(--green);color:#14512f}
+  .v-warn{background:var(--amber-bg);border-left:3px solid var(--amber);color:#6b3f00}
+  .v-bad{background:var(--rust-bg);border-left:3px solid var(--rust);color:#7d2d12}
+
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#cfc7b4;border:1px solid #cfc7b4;margin:18px 0 0}
+  @media(max-width:620px){.calc{grid-template-columns:1fr}}
+  .calc div{background:#fff;padding:12px 14px;font-size:13.5px}
+  .calc .k{font:600 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6a6250;display:block;margin-bottom:3px}
+  .calc .v{font:600 17px/1.3 var(--mono)}
+  .mono{font-family:var(--mono)}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:14px;background:#fff;color:var(--ink)}
+  caption{caption-side:top;text-align:left;font:600 10.5px/1.6 var(--mono);letter-spacing:.1em;
+          text-transform:uppercase;color:#8b94a9;padding-bottom:8px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e3ddcf;vertical-align:top}
+  th{font:600 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#6a6250;
+     background:var(--paper-2);border-bottom:1px solid #cfc7b4}
+  td.n{font-family:var(--mono);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .tbl-wrap{background:#fff;border:1px solid #cfc7b4;border-radius:2px;overflow-x:auto}
+
+  .formula{background:#0c0f15;border:1px solid var(--line);border-left:3px solid #8fd3a8;padding:15px 17px;
+           font:13px/1.75 var(--mono);color:#cfd6e6;overflow-x:auto;white-space:pre-wrap;margin:16px 0}
+  .formula b{color:#8fd3a8;font-weight:600}
+  .formula .c{color:#6f788c}
+
+  ol.steps{padding-left:20px;margin:12px 0;color:#c9d0e0;font-size:15px}
+  ol.steps li{margin-bottom:9px}
+  ul.plain{padding-left:18px;margin:10px 0;color:#c9d0e0;font-size:15px}
+  ul.plain li{margin-bottom:7px}
+  .note{font-size:13px;color:#8b94a9;border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+
+  details{background:var(--ground-2);border:1px solid var(--line);border-radius:2px;margin-bottom:8px;padding:0}
+  details summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15px;color:#e7e3d8;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"+";font-family:var(--mono);color:#8fd3a8;margin-right:10px}
+  details[open] summary:before{content:"–"}
+  details p{padding:0 16px 14px;margin:0;color:#a8b1c4;font-size:14.5px}
+
+  .cta{background:linear-gradient(180deg,#1b2230,#151a24);border:1px solid #33405a;padding:22px;margin-top:34px}
+  .cta h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:20px;color:#fff}
+  .cta p{color:#a8b1c4;font-size:14.5px;margin:0 0 14px}
+  .cta a.btn{display:inline-block;background:#8fd3a8;color:#0d1a12;text-decoration:none;
+             font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:2px}
+
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:#7d879c}
+  footer h4{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8b94a9;margin:0 0 10px}
+  footer li{margin-bottom:7px;line-height:1.5}
+  footer ul{padding-left:18px;margin:0 0 18px}
+  footer .stamp{font-family:var(--mono);font-size:11.5px;color:#5f6879;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">UPPSC PCS Prelims 2026 · held 6 December 2026</div>
+  <h1>Your PCS Prelims score out of 200 — and the 451 people standing where you are</h1>
+  <p class="sub">Paper I decides the merit list. Enter two counts and this page gives you your score out of 200, your CSAT pass check, the accuracy you needed to reach any target, and what a guess is actually worth.</p>
+  <p class="byline">Built 6 December 2026 · arithmetic only, no prediction · sources dated at the foot</p>
+  <hr class="top">
+
+  <div class="stats">
+    <div class="stat"><div class="n">8,79,234</div><div class="l">Registered</div><div class="s">NDTV, 5 Dec 2026</div></div>
+    <div class="stat"><div class="n">3,28,240</div><div class="l">Actually appeared</div><div class="s">Hindustan Times, 6 Dec 2026</div></div>
+    <div class="stat"><div class="n">37.33<small>%</small></div><div class="l">Turnout</div><div class="s">328,240 ÷ 879,234</div></div>
+    <div class="stat"><div class="n">451</div><div class="l">Per seat, among those who sat it</div><div class="s">328,240 ÷ 728 posts</div></div>
+  </div>
+
+  <h2><span class="num">01 — the calculator</span>What did you actually score?</h2>
+  <p>UPPSC marks Paper I out of 200 across 150 questions, so a correct answer is worth 4/3 marks and a wrong one costs 4/9. Paper II is 100 questions, 2 marks each, and only has to clear 66. Change any number and the score moves with it.</p>
+
+  <div class="paper">
+    <div class="paper-head">Response sheet → score · both papers</div>
+    <div class="paper-body">
+
+      <div class="panel">
+        <div>
+          <h3 style="margin-top:0">Paper I — General Studies</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="c1">Correct <span class="hint">of 150</span></label>
+              <input id="c1" type="number" min="0" max="150" step="1" value="92" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="w1">Wrong <span class="hint">of 150</span></label>
+              <input id="w1" type="number" min="0" max="150" step="1" value="34" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field">
+            <label for="t1">Target score <span class="hint">out of 200, optional</span></label>
+            <input id="t1" type="number" min="0" max="200" step="1" value="120" inputmode="numeric">
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Paper II — CSAT</h3>
+          <div class="row2">
+            <div class="field">
+              <label for="c2">Correct <span class="hint">of 100</span></label>
+              <input id="c2" type="number" min="0" max="100" step="1" value="58" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="w2">Wrong <span class="hint">of 100</span></label>
+              <input id="w2" type="number" min="0" max="100" step="1" value="21" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field">
+            <label>Qualifying bar <span class="hint">33% of 200</span></label>
+            <input type="number" value="66" disabled>
+          </div>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="big">
+          <div class="v" id="p1">107.56<span>/200</span></div>
+          <div class="k">Paper I · counts for merit</div>
+        </div>
+        <div class="big">
+          <div class="v" id="p2">102.00<span>/200</span></div>
+          <div class="k">Paper II · qualifying only</div>
+        </div>
+        <div class="big">
+          <div class="v" id="acc">73.0<span>%</span></div>
+          <div class="k">Accuracy on what you attempted</div>
+        </div>
+      </div>
+
+      <div id="verdict" class="verdict v-ok">
+        <b>CSAT cleared.</b> Paper II is 102.00 against the 66-mark bar. Merit is decided on Paper I alone, so 107.56 of 200 is the number that matters.
+      </div>
+
+      <div class="calc">
+        <div><span class="k">Blank in Paper I</span><span class="v" id="blank">24 questions</span></div>
+        <div><span class="k">Paper I attempted</span><span class="v" id="att">126 of 150</span></div>
+        <div><span class="k">Cost of one wrong answer</span><span class="v">−0.44 marks</span></div>
+        <div><span class="k">Accuracy you needed for target</span><span class="v" id="needacc">78.6%</span></div>
+        <div><span class="k">Guessing, per question</span><span class="v">0.00 marks</span></div>
+        <div><span class="k">Marks still on the table</span><span class="v" id="ontable">32.0</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <h2><span class="num">02 — the three rules</span>What the arithmetic actually says</h2>
+  <p>Every coaching post says "don't guess" and "attempt 90-plus". Neither is arithmetic. These three results are, and they hold whatever paper you sat.</p>
+
+  <div class="formula"><b>Rule 1 — a blind guess is worth exactly zero.</b>
+  EV = ¼ × (4/3) − ¾ × (4/9) = 0.3333 − 0.3333 = <b>0.0000</b> marks, Paper I
+  EV = ¼ × (2)   − ¾ × (2/3) = 0.5000 − 0.5000 = <b>0.0000</b> marks, Paper II
+
+<span class="c">Four options, one-third negative: the penalty is calibrated so a coin-toss on four options
+neither helps nor hurts. It is not a reason to skip — it is a reason not to care.</span>
+
+<b>Rule 2 — the break-even accuracy is 25%.</b>
+  score per attempt = p × (4/3) − (1−p) × (4/9)
+  set to 0  →  p = <b>0.25</b>
+
+<span class="c">Above 25% right on the questions you attempt, attempting beats leaving blank.
+Below 25%, it loses. That is the whole strategy.</span>
+
+<b>Rule 3 — the accuracy you needed for a target S, from A attempts.</b>
+  p = (9S/A + 4) / 16
+
+<span class="c">Sample: 120 marks from 126 attempts → (9×120/126 + 4)/16 = (8.5714 + 4)/16 = <b>0.7857</b>
+You needed 78.6% right on everything you touched. 92 correct out of 126 attempts is 73.0%.</span></div>
+
+  <p>The third rule is the useful one, because it flips the question everyone asks. "How many should I attempt?" has no answer. "What accuracy do I need, and am I above it?" does — and it is the only version of the question that can be checked against a response sheet.</p>
+
+  <h2><span class="num">03 — the odds</span>728 posts, 8.79 lakh forms, 3.28 lakh people in the hall</h2>
+  <p>The single number nobody published on exam day is the turnout. UPPSC registered 8,79,234 candidates and 3,28,240 sat the paper. That is 37.33% — which means the competition is not the number on the form, it is the number in the hall.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>The 2026 field, as published</caption>
+      <thead><tr><th>Line</th><th>Number</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td>Posts advertised</td><td class="n">728</td><td>Raised from 500 in the original advertisement A-1/E-1/2026 — Live Hindustan, 28 Nov 2026</td></tr>
+        <tr><td>Registered candidates</td><td class="n">8,79,234</td><td>NDTV, 5 Dec 2026; Live Hindustan, 28 Nov 2026</td></tr>
+        <tr><td>Appeared</td><td class="n">3,28,240</td><td>Hindustan Times, 6 Dec 2026</td></tr>
+        <tr><td>Turnout</td><td class="n">37.33%</td><td>328,240 ÷ 879,234 — computed here</td></tr>
+        <tr><td>Registered per post</td><td class="n">1,207.7</td><td>879,234 ÷ 728 — computed here</td></tr>
+        <tr><td>Appeared per post</td><td class="n">450.9</td><td>328,240 ÷ 728 — computed here</td></tr>
+        <tr><td>Centres</td><td class="n">1,978</td><td>Hindustan Times, 6 Dec 2026 (NDTV's morning report said 1,975 — see the note below)</td></tr>
+        <tr><td>Districts</td><td class="n">75</td><td>Hindustan Times, 6 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The centre count differs between two reports published the same day: NDTV said 1,975 in its morning copy, Hindustan Times said 1,978 after the paper. 1,978 is the figure UPPSC's own pre-exam notices used, so that is the one carried here. The appeared figure is 3.28 lakh, about 60,000 more than last year's sitting, per the Commission's own count.</p>
+
+  <h2><span class="num">04 — the marking</span>Every question is worth less than it looks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <caption>UPPSC preliminary examination — published scheme</caption>
+      <thead><tr><th>Paper</th><th>Questions</th><th>Marks</th><th>Right</th><th>Wrong</th><th>Blank</th><th>Counts for</th></tr></thead>
+      <tbody>
+        <tr><td>Paper I — General Studies</td><td class="n">150</td><td class="n">200</td><td class="n">+1.33</td><td class="n">−0.44</td><td class="n">0</td><td>Merit — the only paper that does</td></tr>
+        <tr><td>Paper II — CSAT</td><td class="n">100</td><td class="n">200</td><td class="n">+2.00</td><td class="n">−0.67</td><td class="n">0</td><td>Qualifying only — 33% bar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Two rules in the advertisement decide most disputes about a score. Marking more than one option on a question is treated as wrong and carries the same penalty. A blank carries none. And Paper II is qualifying at 33% — a candidate who clears 66 but sits at 100 on Paper I is ranked on the 100.</p>
+
+  <h2><span class="num">05 — the calendar</span>What happens next, and what has been announced</h2>
+  <div class="tbl-wrap">
+    <table>
+      <caption>PCS Prelims 2026 — dated and expected, kept separate</caption>
+      <thead><tr><th>Step</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Preliminary examination</td><td class="n">6 Dec 2026</td><td>Held — two shifts, 9.30–11.30 am and 2.30–4.30 pm</td></tr>
+        <tr><td>Provisional answer key</td><td class="n">9–12 Dec 2026</td><td><b>Expected, not announced.</b> The 2024 key came 3 days after the paper; the 2025 key came 6 days after</td></tr>
+        <tr><td>Objection window</td><td class="n">about a week</td><td><b>Not announced.</b> In 2024 and 2025 the window ran roughly a week from the key's release</td></tr>
+        <tr><td>Prelims result</td><td class="n">late Jan – mid Feb 2027</td><td><b>Expected, not announced.</b> 2024 took 68 days, 2025 took 50</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>UPPSC has not fixed a date for the key or the result. Every date in the middle column except the first is a pattern, and is labelled as one. When the Commission posts the notice on uppsc.up.nic.in, that notice is the only version worth trusting — and any "answer key" page dated before 6 December 2026 is not a key at all, because there was no paper to key.</p>
+
+  <h2><span class="num">06 — questions</span>The six things asked in the first hour after a paper</h2>
+  <details open>
+    <summary>How is the PCS Prelims score calculated?</summary>
+    <p>Paper I: (correct × 4/3) − (wrong × 4/9), out of 200. Paper II: (correct × 2) − (wrong × 2/3), out of 200. Paper II is qualifying at 33%, so 66 marks. Only Paper I counts for the merit list that decides who reaches the Mains.</p>
+  </details>
+  <details>
+    <summary>Is guessing worth it under one-third negative marking?</summary>
+    <p>It is worth exactly zero, on both papers. Four options and a one-third penalty means ¼ × 4/3 equals ¾ × 4/9, so the expected value of a blind guess is 0.0000 marks. Guessing is not punished and not rewarded — it is neutral. If you can eliminate even one option, it turns positive.</p>
+  </details>
+  <details>
+    <summary>How many questions should I have attempted?</summary>
+    <p>There is no right number. The checkable version is accuracy: you needed 25% or better on everything you attempted to beat leaving it blank, and the accuracy required for a target score is (9S/A + 4)/16 for S marks from A attempts. A target of 120 from 126 attempts needs 78.6% right.</p>
+  </details>
+  <details>
+    <summary>What was the cutoff last year?</summary>
+    <p>UPPSC does not publish prelims cut-offs with the result, and no official 2025 prelims cut-off has been released. Third-party estimates put the 2025 general-category band at roughly 105–115 out of 200 (Legacy IAS, 12 October 2025) — an estimate from a coaching institute, not a Commission figure. Treat any "official cutoff" page as an estimate.</p>
+  </details>
+  <details>
+    <summary>Does a good Paper II score help my rank?</summary>
+    <p>No. Paper II is a gate, not a score. Clearing 66 of 200 is the whole of its job; a candidate with 190 on CSAT and 95 on Paper I ranks below one with 70 on CSAT and 110 on Paper I. It is also mandatory to appear in both papers — a candidate who skips one is disqualified.</p>
+  </details>
+  <details>
+    <summary>When will the answer key come, and can I object?</summary>
+    <p>Not announced. The pattern from the last two cycles puts the provisional key around 9–12 December 2026, three to six days after the paper, with objections open for about a week. UPPSC publishes the key and the objection format together on uppsc.up.nic.in; objections without documentary evidence are rejected, as are late ones.</p>
+  </details>
+
+  <div class="cta">
+    <h3>Running a site, a coaching page or a result page on this exam?</h3>
+    <p>The same arithmetic — marks per correct, the 25% break-even, the required-accuracy formula — works for any one-third-negative paper. If you publish a result or cutoff page and want to know whether it is actually reaching the people searching for it, that is a separate measurement.</p>
+    <a class="btn" href="/builds/">See the other builds</a>
+  </div>
+
+  <footer>
+    <h4>Sources — every number above, with its date</h4>
+    <ul>
+      <li>UPPSC advertisement A-1/E-1/2025, Appendix 2 — 150 and 100 questions, 200 marks each, one-third penalty, Paper II qualifying at 33%, merit on Paper I. <span class="mono">sarkaridisha.com/wp-content/uploads/uppsc-pre-advt-2025.pdf</span></li>
+      <li>Hindustan Times, 6 December 2026, 17:49 IST — 3,28,240 appeared; 1,978 centres; 75 districts; about 60,000 more than last year. <span class="mono">hindustantimes.com/genesis/uppsc-pcs-2026-prelims-conclude-across-75-districts-3-28-lakh-candidates-appear-101796559375615.html</span></li>
+      <li>NDTV, 5 December 2026 — 8,79,234 registered; two shifts; 1,975 centres in the morning copy. <span class="mono">ndtv.com/education/up-pcs-prelims-2026-exam-begins-across-75-districts-over-8-79-lakh-candidates-to-appear-12424029</span></li>
+      <li>Live Hindustan, 28 November 2026 — posts raised from 500 to 728; 8,79,234 registered; exam-city slips from 28 November. <span class="mono">livehindustan.com/career/in-uppsc-pcs-prelims-record-8-79-lakh-candidates-will-take-up-pcs-pre-at-1978-centres-201795847988129.html</span></li>
+      <li>Answer-key timeline, 2024 and 2025 cycles — 25 December 2024 (3 days after) and 18 October 2025 (6 days after); results 28 February 2025 (68 days) and 1 December 2025 (50 days). <span class="mono">answerwriting.com/up-pcs-prelims-2026-answer-key</span></li>
+      <li>2025 general-category cutoff band of 105–115 of 200 — <b>a coaching estimate, not an official figure</b>. Legacy IAS, 12 October 2025. <span class="mono">legacyias.com/uppcs-prelims-exam-analysis-2025-difficulty-cutoff-trends/</span></li>
+    </ul>
+    <p>This page computes; it does not predict. No rank, no cutoff and no result is forecast here. UPPSC's own notice on uppsc.up.nic.in overrides every date and every number on this page.</p>
+    <p class="stamp">Checked against sources 6 December 2026 · arithmetic in this page is exact-fraction, not rounded twice</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var M1 = 4/3, N1 = 4/9, M2 = 2, N2 = 2/3;
+
+  function num(el, max){
+    var v = parseFloat(el.value);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > max) v = max;
+    return v;
+  }
+  function f2(x){ return (Math.round(x*100)/100).toFixed(2); }
+
+  function run(){
+    var c1 = Math.round(num($('c1'),150)), w1 = Math.round(num($('w1'),150));
+    if (c1 + w1 > 150) { w1 = 150 - c1; $('w1').value = w1; }
+    var c2 = Math.round(num($('c2'),100)), w2 = Math.round(num($('w2'),100));
+    if (c2 + w2 > 100) { w2 = 100 - c2; $('w2').value = w2; }
+    var target = num($('t1'),200);
+
+    var p1 = c1*M1 - w1*N1;
+    var p2 = c2*M2 - w2*N2;
+    var att = c1 + w1;
+    var blank = 150 - att;
+    var acc = att > 0 ? (c1/att)*100 : 0;
+
+    $('p1').innerHTML = f2(p1) + '<span>/200</span>';
+    $('p2').innerHTML = f2(p2) + '<span>/200</span>';
+    $('acc').innerHTML = (att>0 ? acc.toFixed(1) : '0.0') + '<span>%</span>';
+    $('blank').textContent = blank + (blank === 1 ? ' question' : ' questions');
+    $('att').textContent = att + ' of 150';
+    $('ontable').textContent = f2(blank * M1);
+
+    // required accuracy for the target, from the attempts made
+    var need = null;
+    if (att > 0) {
+      need = (9*target/att + 4) / 16;
+    }
+    var needTxt;
+    if (need === null) {
+      needTxt = '—';
+    } else if (need <= 0) {
+      needTxt = '0% (already there)';
+    } else if (need > 1) {
+      needTxt = 'not reachable';
+    } else {
+      needTxt = (need*100).toFixed(1) + '%';
+    }
+    $('needacc').textContent = needTxt;
+
+    var v = $('verdict'), cls = 'v-ok', html = '';
+    var csatPass = p2 >= 66;
+
+    if (!csatPass) {
+      cls = 'v-bad';
+      html = '<b>CSAT bar not cleared.</b> Paper II is ' + f2(p2) + ' against the 66-mark bar, so the Paper I score of ' +
+             f2(p1) + ' would not be considered. Paper II is qualifying only — it needs 66, not a high score.';
+    } else if (need !== null && need > 1) {
+      cls = 'v-warn';
+      html = '<b>CSAT cleared, but the target is out of reach on these attempts.</b> Reaching ' + target +
+             ' marks from ' + att + ' attempts needs more than 100% accuracy. The blank questions are the gap: ' +
+             blank + ' unattempted questions are worth ' + f2(blank*M1) + ' marks at full accuracy.';
+    } else if (need !== null && acc >= need*100) {
+      cls = 'v-ok';
+      html = '<b>CSAT cleared, and above the line you needed.</b> Paper II is ' + f2(p2) +
+             ' against the 66-mark bar. Paper I is ' + f2(p1) + ' of 200, and the accuracy on your attempts — ' +
+             acc.toFixed(1) + '% — is above the ' + (need*100).toFixed(1) + '% needed for ' + target + ' marks.';
+    } else {
+      cls = 'v-warn';
+      html = '<b>CSAT cleared, short of the target accuracy.</b> Paper II is ' + f2(p2) + ' against 66. Paper I is ' +
+             f2(p1) + ' of 200: your ' + acc.toFixed(1) + '% on ' + att + ' attempts sits below the ' +
+             (need*100).toFixed(1) + '% that ' + target + ' marks would have needed.';
+    }
+    v.className = 'verdict ' + cls;
+    v.innerHTML = html;
+  }
+
+  ['c1','w1','c2','w2','t1'].forEach(function(id){
+    $(id).addEventListener('input', run);
+    $(id).addEventListener('change', run);
+  });
+  run();
+})();
+</script>
+</body>
+</html>
