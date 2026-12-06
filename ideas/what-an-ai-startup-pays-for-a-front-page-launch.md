@@ -1,7 +1,7 @@
 # What an AI startup pays for a front-page launch — the $100K-to-$200K receipt nobody publishes
 
 **Verdict given:** WEAK · **Original score:** 21/45 · **Revival:** 3/10
-**Tier:** T1 · **Window:** 10 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81a3b16ff04185e3b033
+**Tier:** T1 · **Window:** 10 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81d695b3c0aee7e01b52
 
 ## Where it would live
 
