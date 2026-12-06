@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Vande Bharat 39-train meal board</h2><span class="pill">staging</span></div>
+      <p class="concept">Thirty-nine Vande Bharat trains now bill every passenger for food, eat or not &mdash; search your train, then see what the published GST-inclusive tariff adds up to</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/vande-bharat-meal-charges/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; trial ends 2028-12-03</dd></div>
+        <div><dt>Computes</dt><dd>bill = sum of the ticked services at the published GST-inclusive tariff; full service day = 15 + 104 + 240 + 48 = 407 (Chair Car) and 15 + 139 + 260 + 89 = 503 (Executive Chair Car); weekly = bill x 52; EC delta = bill(EC) - bill(CC)</dd></div>
+        <div><dt>Sample</dt><dd>Chair Car, all four services: 15 + 104 + 240 + 48 = Rs 407 one way, Rs 21,164 if made weekly. Executive Chair Car: Rs 503, a delta of Rs 96. Search &quot;22303&quot; returns Howrah&ndash;GAYA; search &quot;Khajuraho&quot; returns two services.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/vande-bharat-meal-board/">Open build</a>
+        <a href="/builds/tools/vande-bharat-meal-board/spec.md">Spec</a>
+        <a href="/builds/tools/vande-bharat-meal-board/draft.md">Draft</a>
+        <a href="/builds/tools/vande-bharat-meal-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>PCS Prelims 2026 score board</h2><span class="pill">staging</span></div>
       <p class="concept">PCS Prelims 2026 &mdash; the answer key, the 1-in-1,208 number and the cutoff clock (examstatus)</p>
       <dl>

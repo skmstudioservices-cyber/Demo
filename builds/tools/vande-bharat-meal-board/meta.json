@@ -1,0 +1,28 @@
+{
+  "slug": "vande-bharat-meal-board",
+  "title": "Vande Bharat 39-train meal board",
+  "concept": "Thirty-nine Vande Bharat trains now bill every passenger for food, eat or not — check your train and what the published tariff adds up to",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "railwaystationnearme",
+  "target_url_path": "/vande-bharat-meal-charges/",
+  "tier": "T1",
+  "score": 34,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-06",
+  "publish_by": "2026-12-08",
+  "hard_stop": "2028-12-03",
+  "source_trend": "https://indianexpress.com/article/india/indian-railways-irctc-vande-bharat-catering-rules-10993683/",
+  "source_date": "2026-12-06",
+  "formula": "bill = sum of the ticked services at the published GST-inclusive tariff; full service day = 15 + 104 + 240 + 48 = 407 for Chair Car and 15 + 139 + 260 + 89 = 503 for Executive Chair Car; weekly = bill x 52; EC delta = bill(EC) - bill(CC)",
+  "sample_run": "Chair Car with all four services ticked: 15 + 104 + 240 + 48 = Rs 407 a one-way journey, Rs 407 x 52 = Rs 21,164 if the trip is made weekly. Executive Chair Car: 15 + 139 + 260 + 89 = Rs 503, a delta of Rs 96 over CC. Search '22303' returns one row, Howrah-GAYA Vande Bharat Exp. Search 'Khajuraho' returns two rows, 26305-06 (26421-22) and 22469-70.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish at railwaystationnearme.pages.dev/vande-bharat-meal-charges/ with the noindex meta removed and FAQPage + ItemList + BreadcrumbList schema from spec.md. Keep it static: the tariff only changes when the Railway Board issues a circular, so add a 'last checked' date and a re-check task for 3 December 2028, the end of the two-year trial. Send the outreach list in spec.md the week of 8 December, starting with the Indian Express transport desk that broke the circular.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

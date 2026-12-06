@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vande Bharat meal charges — is your train on the 39-train list?</title>
+<style>
+  :root{
+    --bg:#f5f3ee; --surface:#fffdf8; --ink:#191713; --dim:#6b6357; --rule:#e3dbcc;
+    --accent:#0f5c46; --accent-soft:#dfece6; --warn:#9a4d10; --warn-soft:#f7e8d6;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#12110f; --surface:#1b1916; --ink:#f0eae0; --dim:#9a9082; --rule:#2e2a24;
+          --accent:#63b295; --accent-soft:#1b2b25; --warn:#dda05a; --warn-soft:#2e2317}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header{padding:36px 0 22px;border-bottom:1px solid var(--rule)}
+  .kicker{font:600 11px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  h1{font-size:clamp(1.6rem,3.6vw,2.25rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+  .lede{color:var(--dim);max-width:68ch;margin:0}
+  .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px;font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .facts b{display:block;font:700 1.55rem/1.2 ui-sans-serif,sans-serif;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+  section{margin-top:34px}
+  h2{font-size:1.06rem;margin:0 0 6px;letter-spacing:-.01em}
+  .note{color:var(--dim);font-size:.86rem;margin:0 0 14px;max-width:74ch}
+  .panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:18px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label.f{display:block;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  input[type=search],select{padding:9px 11px;font:inherit;font-size:.94rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px}
+  input[type=search]{flex:1 1 260px;min-width:0}
+  input[type=search]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+  .seg button{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:0;background:var(--bg);color:var(--dim);cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:16px}
+  .chk{display:flex;gap:9px;align-items:center;padding:9px 11px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);cursor:pointer;font-size:.9rem}
+  .chk input{accent-color:var(--accent);margin:0}
+  .chk .amt{margin-left:auto;font:600 .82rem/1 ui-monospace,monospace;color:var(--dim)}
+  .total{display:flex;align-items:baseline;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);flex-wrap:wrap}
+  .total .big{font:700 2.1rem/1 ui-sans-serif,sans-serif;letter-spacing:-.03em;color:var(--accent)}
+  .total .lbl{font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+  .cell{background:var(--accent-soft);border-radius:3px;padding:12px 14px}
+  .cell .k{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  .cell .v{font:700 1.25rem/1.2 ui-sans-serif,sans-serif;letter-spacing:-.02em}
+  .cell .s{font-size:.76rem;color:var(--dim);margin-top:5px}
+  table{width:100%;border-collapse:collapse;font-size:.89rem;background:var(--surface);border:1px solid var(--rule);margin-top:14px}
+  thead th{position:sticky;top:0;background:var(--surface);text-align:left;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);padding:10px 11px;border-bottom:1px solid var(--rule)}
+  tbody td{padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--accent-soft)}
+  td.no{font-family:ui-monospace,monospace;font-size:.8rem;white-space:nowrap}
+  .count{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+  .flag{background:var(--warn-soft);color:var(--warn);border-radius:3px;padding:13px 15px;font-size:.88rem;margin-top:16px}
+  .flag b{color:var(--warn)}
+  .src{font-size:.83rem;color:var(--dim)}
+  .src li{margin-bottom:6px}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--dim)}
+  @media (max-width:700px){ .hide-sm{display:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · working prototype · 6 December 2026</div>
+  <h1>Is your Vande Bharat train on the 39-train list that now bills every passenger for food?</h1>
+  <p class="lede">The Railway Board made onboard catering a default opt-in on 39 named Vande Bharat Chair Car services for a two-year trial — charges apply whether or not you eat. Search your train, then see what the published tariff adds up to.</p>
+  <div class="facts">
+    <div><b>39</b>trains on the trial list</div>
+    <div><b>₹407</b>a full CC service day, incl. GST</div>
+    <div><b>₹503</b>the same day in EC</div>
+    <div><b>2 years</b>trial, from 3 Dec 2026</div>
+  </div>
+</header>
+
+<section>
+  <h2>1. Find your train</h2>
+  <p class="note">Search by train number, train name, origin or destination. All 39 services are listed exactly as the Railway Board annexure names them.</p>
+  <div class="panel">
+    <div class="row">
+      <div style="flex:1 1 260px;min-width:0">
+        <label class="f" for="q">Train number, name, from or to</label>
+        <input type="search" id="q" placeholder="e.g. 22303, Howrah, Vande Bharat, Khajuraho" autocomplete="off">
+      </div>
+      <div>
+        <label class="f" for="cls">Class</label>
+        <select id="cls">
+          <option value="CC">Chair Car (CC)</option>
+          <option value="EC">Executive Chair Car (EC)</option>
+        </select>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <table>
+      <thead>
+        <tr><th class="no">Train no.</th><th>Service</th><th class="hide-sm">From</th><th class="hide-sm">To</th><th>Bill</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>2. What the published tariff adds up to</h2>
+  <p class="note">Tick the services a journey of that length would carry. The tariff is the Railway Board's, inclusive of GST. The Board has <em>not</em> published which services attach to which journey duration, so this is the published price list multiplied out — not a fare quote for a specific train.</p>
+  <div class="panel">
+    <div class="checks" id="checks"></div>
+    <div class="total">
+      <span class="big" id="total">₹0</span>
+      <span class="lbl" id="totallbl">per one-way journey</span>
+    </div>
+    <div class="calc">
+      <div class="cell">
+        <div class="k">If you make this trip weekly</div>
+        <div class="v" id="wk">₹0</div>
+        <div class="s">52 one-way journeys a year, no fare increase assumed</div>
+      </div>
+      <div class="cell">
+        <div class="k">Extra versus CC</div>
+        <div class="v" id="delta">₹0</div>
+        <div class="s">Executive Chair Car pays more for the same meal</div>
+      </div>
+      <div class="cell">
+        <div class="k">Per plate, lunch or dinner</div>
+        <div class="v" id="plate">₹240</div>
+        <div class="s">The single line most likely to be queried</div>
+      </div>
+    </div>
+    <div class="flag"><b>Read this before you quote the number.</b> The circular says catering is provided “depending upon journey time” and sets no duration-to-meal mapping. A 40-minute hop and a nine-hour run are both on the list. Treat the total above as the ceiling of the published tariff, not as what your ticket will be charged.</div>
+  </div>
+</section>
+
+<section>
+  <h2>3. What changed, and when</h2>
+  <p class="note">Railway Board Commercial Circular No. 20/2026, dated 3 December 2026, went to IRCTC, which disclosed it to the exchanges on 4 December 2026. It was reported publicly on 6 December 2026.</p>
+  <ul class="src">
+    <li>Indian Express, 6 Dec 2026 — the circular, the tariff table and the full 39-train annexure: <span style="word-break:break-all">indianexpress.com/article/india/indian-railways-irctc-vande-bharat-catering-rules-10993683/</span></li>
+    <li>IRCTC disclosure under SEBI LODR Regulation 30, filed 4 Dec 2026 — confirms receipt, the two-year trial, and that refunds apply “wherever applicable”.</li>
+    <li>NDTV Profit and Mint, both 6 Dec 2026 — the “even if passengers skip meals” framing and the CC/EC tariff table.</li>
+  </ul>
+</section>
+
+<footer>
+  Prototype data is the published tariff and the published train list, entered by hand from the sources above on 6 December 2026. Nothing here is a fare, an availability check or a booking. Verify against the Railway Board circular before publishing.
+</footer>
+
+</div>
+
+<script>
+const TRAINS = [
+ ["26301-02","DNR–JBN Vande Bharat Exp","Danapur","Jogbani"],
+ ["22303-04","HWH–GAYA Vande Bharat Exp","Howrah","Gaya"],
+ ["22309-10","HWH–JMP Vande Bharat Exp","Howrah","Jamalpur"],
+ ["20871-72","HWH–ROU Vande Bharat Exp","Howrah","Rourkela"],
+ ["20891-92","TATA–BAM Vande Bharat Exp","Tatanagar","Brahmapur"],
+ ["20893-94 / 21895-96","TATA–PNBE Vande Bharat Exp","Tatanagar","Patna"],
+ ["21893-94","TATA–PNBE Vande Bharat Exp","Tatanagar","Patna"],
+ ["20841-42","BBS–VSKP Vande Bharat Exp","Bhubaneswar","Visakhapatnam"],
+ ["20829-30","DURG–VSKP Vande Bharat Exp","Durg","Visakhapatnam"],
+ ["26651-52","SBC–ERS Vande Bharat Exp","KSR Bengaluru","Ernakulam"],
+ ["20677-78","MAS–NS Vande Bharat Exp","MGR Chennai Central","Narasapur"],
+ ["20665-66","MS–TEN Vande Bharat Exp","Chennai Egmore","Tirunelveli"],
+ ["20607-08","MAS–MYS Vande Bharat Exp","MGR Chennai Central","Mysuru"],
+ ["20643-44","MAS–CBE Vande Bharat Exp","MGR Chennai Central","Coimbatore"],
+ ["20671-72","MDU–BNC Vande Bharat Exp","Madurai","Bangalore Cantt"],
+ ["20627-28","MS–NCJ Vande Bharat Exp","Chennai Egmore","Nagercoil"],
+ ["20669-70","UDL–PUNE Vande Bharat Exp","Hubballi","Pune"],
+ ["26751-52","BGM–SBC Vande Bharat Exp","Belagavi","KSR Bengaluru"],
+ ["26101-02","AJNI–PUNE Vande Bharat Exp","Ajni","Pune"],
+ ["20101-02","NGP–SC Vande Bharat Exp","Nagpur","Secunderabad"],
+ ["26901-02","VRL–SBIB Vande Bharat Exp","Veraval","Sabarmati"],
+ ["20673-74","KOP–PUNE Vande Bharat Exp","Kolhapur (CSMT)","Pune"],
+ ["26405-06","SVDK–ASR Vande Bharat Exp","Shri Mata Vaishno Devi Katra","Amritsar"],
+ ["22489-90","BSB–MTC Vande Bharat Exp","Varanasi","Meerut City"],
+ ["20175-76","BSBS–AGC Vande Bharat Exp","Banaras","Agra Cantt"],
+ ["26503-04","SRE–GTNR Vande Bharat Exp","Saharanpur","Gomti Nagar"],
+ ["26501-02","PPTA–GKP Vande Bharat Exp","Patliputra","Gorakhpur"],
+ ["20977-78","AII–CDG Vande Bharat Exp","Ajmer","Chandigarh"],
+ ["26471-72","BKN–DEC Vande Bharat Exp","Bikaner","Delhi Cantt"],
+ ["26481-82","JU–DEC Vande Bharat Exp","Jodhpur","Delhi Cantt"],
+ ["26305-06 (26421-22)","BSBS–KURJ Vande Bharat Exp","Banaras","Khajuraho"],
+ ["22661-62","FZR–DLI Vande Bharat Exp","Firozpur Cantt","Delhi"],
+ ["22469-70","HNZM–KURJ Vande Bharat Exp","Hazrat Nizamuddin","Khajuraho"],
+ ["22499-22500","BSB–DGHR Vande Bharat Exp","Varanasi","Deoghar"],
+ ["20631-32","MAQ–TVC Vande Bharat","Mangalore Central","Thiruvananthapuram"],
+ ["20633-34","TVC–KGQ Vande Bharat","Thiruvananthapuram","Kasargod"],
+ ["26403-04","SINA–SVDK Vande Bharat","Srinagar","SVDK"],
+ ["26401-02","SINA–SVDK Vande Bharat","Srinagar","SVDK"],
+ ["26903-04","ST–UDZ Vande Bharat","Surat","Udaipur"]
+];
+
+// Published on-board catering tariff, Vande Bharat, inclusive of GST (Rs).
+const TARIFF = {
+  CC: {tea:15, breakfast:104, lunch:240, hitea:48},
+  EC: {tea:15, breakfast:139, lunch:260, hitea:89}
+};
+const LABEL = {tea:"Morning tea", breakfast:"Breakfast", lunch:"Lunch or dinner", hitea:"Hi-tea"};
+const FULL = {CC:407, EC:503}; // 15 + 104 + 240 + 48 ; 15 + 139 + 260 + 89
+
+const state = {CC:new Set(["tea","breakfast","lunch","hitea"]), EC:new Set(["tea","breakfast","lunch","hitea"])};
+
+const $ = id => document.getElementById(id);
+const rs = n => "₹" + n.toLocaleString("en-IN");
+
+function currentClass(){ return $("cls").value; }
+
+function billFor(cls, set){
+  const t = TARIFF[cls];
+  return [...set].reduce((s,k)=>s+t[k],0);
+}
+
+function renderTable(){
+  const q = $("q").value.trim().toLowerCase();
+  const cls = currentClass();
+  const rows = TRAINS.filter(t => !q || t.join(" ").toLowerCase().includes(q));
+  const perTrain = billFor(cls, state[cls]);
+  $("count").textContent = rows.length + " of " + TRAINS.length + " services shown · bill column shows the full-service ceiling of " + rs(perTrain) + " at " + cls + " rates";
+  $("tbody").innerHTML = rows.length ? rows.map(t =>
+    "<tr><td class=\"no\">" + t[0] + "</td><td>" + t[1] + "</td><td class=\"hide-sm\">" + t[2] + "</td><td class=\"hide-sm\">" + t[3] + "</td><td class=\"no\">" + rs(perTrain) + "</td></tr>"
+  ).join("") : "<tr><td colspan=\"5\">No service on the 39-train list matches that. Search a train number, a city, or clear the box.</td></tr>";
+}
+
+function renderChecks(){
+  const cls = currentClass();
+  $("checks").innerHTML = Object.keys(TARIFF[cls]).map(k =>
+    "<label class=\"chk\"><input type=\"checkbox\" data-k=\"" + k + "\"" + (state[cls].has(k) ? " checked" : "") + ">" +
+    LABEL[k] + "<span class=\"amt\">" + rs(TARIFF[cls][k]) + "</span></label>"
+  ).join("");
+  $("checks").querySelectorAll("input").forEach(cb => {
+    cb.addEventListener("change", e => {
+      const k = e.target.dataset.k;
+      if (e.target.checked) state[cls].add(k); else state[cls].delete(k);
+      renderTotals(); renderTable();
+    });
+  });
+}
+
+function renderTotals(){
+  const cls = currentClass();
+  const total = billFor(cls, state[cls]);
+  $("total").textContent = rs(total);
+  $("totallbl").textContent = "per one-way journey · " + cls + " · incl. GST";
+  $("wk").textContent = rs(total * 52);
+  $("delta").textContent = rs(total - billFor("CC", state.CC)) + (cls === "CC" ? "" : "");
+  $("delta").textContent = cls === "CC" ? rs(0) + " (you are on CC)" : rs(total - billFor("CC", state.CC));
+  $("plate").textContent = rs(TARIFF[cls].lunch);
+}
+
+$("q").addEventListener("input", renderTable);
+$("cls").addEventListener("change", () => { renderChecks(); renderTotals(); renderTable(); });
+
+renderChecks(); renderTotals(); renderTable();
+</script>
+</body>
+</html>
