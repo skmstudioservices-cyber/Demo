@@ -1,0 +1,28 @@
+{
+  "slug": "grap-stage-gap",
+  "title": "Delhi's average says Stage I, the order says Stage II",
+  "concept": "The GRAP stage-vs-number board — Delhi's city average and the stage actually in force, kept side by side (airqualitynearme)",
+  "status": "staging",
+  "build_type": "trackers",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/delhi-grap-stage/",
+  "tier": "T0",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-07",
+  "publish_by": "2026-12-07",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://news.abplive.com/cities/delhi-aqi-improves-to-poor-at-277-14-stations-remain-in-very-poor-category-grap-2-imposed-1879128",
+  "source_date": "2026-12-07",
+  "formula": "stage(a) = 0 if a <= 200; 1 if 201 <= a <= 300; 2 if 301 <= a <= 400; 3 if 401 <= a <= 450; 4 if a >= 451. gap = stage_in_force - stage(aqi). stations_above_city = count(s for s in stations if stage(s.aqi) > stage(city_avg)). band percentages are counts over the 57 working monitors of 59 installed.",
+  "sample_run": "aqi = 277 -> band 'Poor' -> stage 1; stage in force = 2 (DPCC, 6 Dec 2026); gap = 2 - 1 = +1. aqi = 382 (Sirifort) -> 'Very Poor' -> stage 2 -> gap 0. aqi = 186 (Burari) -> 'Moderate' -> stage 0 -> gap +2. Station split on 7 Dec 2026 07:00 IST: 14 'Very Poor' (301-400) + 40 'Poor' (201-300) + 3 'Moderate' (101-200) = 57 working monitors; stations_above_city = 14, which is 24.6% of 57. Highest Sirifort 382, lowest Burari 186; spread 196 points inside one city average of 277.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the board into airqualitynearme's Astro city-page template as /delhi-grap-stage/, wired to the existing CPCB pull for the city average and a hand-updated stage field (the stage is an order, not a feed). Add the other 14 cities behind the same template where CAQM-equivalent plans exist (Mumbai, Kolkata, Ahmedabad). Keep the stage field dated and attributed or do not publish it.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
