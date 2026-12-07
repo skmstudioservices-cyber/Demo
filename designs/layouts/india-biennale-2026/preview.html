@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>India Biennale '26 — 22 venues, 108 days, and how many you can actually see in one</title>
+<meta name="description" content="A dated route planner for The India Biennale '26: which day of the 108 you are on, which venues are open, and how many of Delhi's 22 Biennale venues fit into one day by car, auto or metro.">
+<style>
+:root{
+  --paper:#f4eee1; --paper-2:#efe7d6; --card:#fffdf6;
+  --ink:#1b1811; --ink-2:#453f31; --dim:#7b7361;
+  --rule:rgba(27,24,17,.15); --rule-2:rgba(27,24,17,.28);
+  --terra:#9d3c1f; --terra-soft:#f0dfd5;
+  --sage:#4f6047; --sage-soft:#e2e7dc;
+  --gold:#8f6f1d; --gold-soft:#f2e9cd;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Gill Sans","Gill Sans MT",Calibri,"Trebuchet MS",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#16140f; --paper-2:#1c1913; --card:#211d16;
+    --ink:#f2ead9; --ink-2:#cfc5ae; --dim:#9a9080;
+    --rule:rgba(242,234,217,.14); --rule-2:rgba(242,234,217,.26);
+    --terra:#d9714a; --terra-soft:#3a2118;
+    --sage:#9db08e; --sage-soft:#26301f;
+    --gold:#d8b45c; --gold-soft:#332b16;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 var(--sans);
+  background-image:radial-gradient(circle at 12% -8%,rgba(157,60,31,.07),transparent 42%),
+                   linear-gradient(var(--rule) 1px,transparent 1px);
+  background-size:auto,100% 34px;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+header{padding:46px 0 30px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 16px}
+h1{font:400 clamp(1.9rem,4.6vw,3.1rem)/1.06 var(--serif);letter-spacing:-.015em;margin:0 0 16px;max-width:20ch}
+.standfirst{font-size:1.06rem;color:var(--ink-2);max-width:62ch;margin:0}
+.standfirst b{color:var(--ink);font-weight:600}
+.plate{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:26px 0 0}
+.strip div{background:var(--card);padding:14px 16px}
+.strip .n{font:400 1.9rem/1 var(--serif);letter-spacing:-.02em;display:block}
+.strip .l{font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);display:block;margin-top:6px}
+section{padding:38px 0 6px;border-top:1px solid var(--rule);margin-top:34px}
+h2{font:400 1.5rem/1.2 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.lede{color:var(--dim);font-size:.95rem;max-width:70ch;margin:0 0 22px}
+.panel{background:var(--card);border:1px solid var(--rule-2);padding:20px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:18px}
+label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;font:15px/1.3 var(--sans);color:var(--ink);background:var(--paper-2);border:1px solid var(--rule-2);border-radius:0;padding:9px 10px;appearance:none}
+input:focus,select:focus{outline:2px solid var(--terra);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:0 0 18px}
+.kpi{background:var(--card);padding:12px 14px}
+.kpi .v{font:400 1.5rem/1.1 var(--serif);display:block;letter-spacing:-.01em}
+.kpi .k{font:600 9.5px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2);position:sticky;top:0;background:var(--card)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.inroute td{background:var(--terra-soft)}
+tr.inroute td:first-child{box-shadow:inset 3px 0 0 var(--terra)}
+.tblwrap{max-height:460px;overflow:auto;border:1px solid var(--rule)}
+.tag{font:600 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 5px;border:1px solid var(--rule-2);color:var(--ink-2);display:inline-block}
+.tag.soon{color:var(--gold);border-color:var(--gold)}
+.tag.shut{color:var(--terra);border-color:var(--terra)}
+.note{font-size:.85rem;color:var(--dim);margin:14px 0 0;max-width:72ch}
+.verdict{margin:18px 0 0;padding:14px 16px;background:var(--sage-soft);border-left:3px solid var(--sage);font-size:.94rem;color:var(--ink-2)}
+.verdict b{color:var(--ink)}
+.method{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.method pre{font:12px/1.75 var(--mono);background:var(--paper-2);border:1px solid var(--rule);padding:14px;overflow:auto;margin:0 0 14px;white-space:pre-wrap}
+.method ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--ink-2)}
+.method li{margin-bottom:7px}
+.srcs{font-size:.82rem;color:var(--dim);line-height:1.7}
+.srcs li{margin-bottom:6px}
+.srcs a{color:var(--terra);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+footer{border-top:2px solid var(--ink);margin-top:44px;padding-top:18px;font-size:.82rem;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .method{grid-template-columns:1fr}
+  h1{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">The India Biennale &rsquo;26 &middot; Delhi &middot; 4 Dec 2026 &ndash; 21 Mar 2027</p>
+  <h1>22 venues, 108 days, and how many you can actually see in one.</h1>
+  <p class="standfirst">The Biennale is spread across the city, not gathered in one compound. This board answers two questions the official calendar does not: <b>which day of the 108 you are standing in</b>, and <b>how many of the 22 venues fit into one day</b> before the travel time eats it. Every number below is computed from the venue coordinates and printed with its arithmetic.</p>
+  <div class="strip">
+    <div><span class="n">108</span><span class="l">Days in the run</span></div>
+    <div><span class="n">22</span><span class="l">Venues announced</span></div>
+    <div><span class="n">21</span><span class="l">With a coordinate</span></div>
+    <div><span class="n">3</span><span class="l">Marked &ldquo;coming soon&rdquo;</span></div>
+  </div>
+</header>
+
+<section>
+  <p class="plate">Panel I</p>
+  <h2>Which day of the 108 is it?</h2>
+  <p class="lede">The run opened to the public on 4 December 2026 and closes on 21 March 2027. Pick any date and the board returns the day number, the days left, and whether the date falls inside the run at all.</p>
+  <div class="panel">
+    <div class="controls">
+      <div>
+        <label for="d-date">Your date</label>
+        <input type="date" id="d-date" min="2026-12-04" max="2027-03-21">
+      </div>
+      <div>
+        <label for="d-venue">Check a venue</label>
+        <select id="d-venue"></select>
+      </div>
+    </div>
+    <div class="kpis" id="d-out"></div>
+    <div id="d-note"></div>
+  </div>
+</section>
+
+<section>
+  <p class="plate">Panel II</p>
+  <h2>How many venues fit in one day?</h2>
+  <p class="lede">A nearest-neighbour route from your first venue, with a road factor for Delhi&rsquo;s one-way grid, a realistic average speed per mode, and a fixed overhead at every stop for parking and security. The route stops when the next venue no longer fits in your day.</p>
+  <div class="panel">
+    <div class="controls">
+      <div>
+        <label for="p-start">Start at</label>
+        <select id="p-start"></select>
+      </div>
+      <div>
+        <label for="p-mode">Mode</label>
+        <select id="p-mode">
+          <option value="car">Car or cab</option>
+          <option value="auto">Auto-rickshaw</option>
+          <option value="metro">Metro + walk</option>
+        </select>
+      </div>
+      <div>
+        <label for="p-dwell">Minutes per venue</label>
+        <input type="number" id="p-dwell" value="45" min="10" max="240" step="5">
+      </div>
+      <div>
+        <label for="p-hours">Hours in the day</label>
+        <input type="number" id="p-hours" value="7" min="2" max="13" step="0.5">
+      </div>
+    </div>
+    <div class="kpis" id="p-out"></div>
+    <div class="tblwrap">
+      <table id="p-route">
+        <thead><tr><th class="num">#</th><th>Venue</th><th>Cluster</th><th class="num">Hop km</th><th class="num">Hop min</th><th class="num">Clock</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="verdict" id="p-verdict"></div>
+    <p class="note">Hop km is road distance: straight-line distance between the two coordinates &times; the mode&rsquo;s detour factor. Hop min adds the stop overhead. &ldquo;Clock&rdquo; is minutes elapsed since you started, dwell time included.</p>
+  </div>
+</section>
+
+<section>
+  <p class="plate">Panel III</p>
+  <h2>The 22 venues</h2>
+  <p class="lede">Coordinates are the ones published for each monument on Wikipedia or OpenStreetMap, not hand-placed. Three of the 22 are still marked &ldquo;coming soon&rdquo; on the official venues page, so the announced count and the open count are not the same number.</p>
+  <div class="tblwrap">
+    <table id="v-table">
+      <thead><tr><th class="num">#</th><th>Venue</th><th>Cluster</th><th class="num">Lat</th><th class="num">Lon</th><th>Coordinate source</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="plate">Panel IV</p>
+  <h2>The method, in full</h2>
+  <div class="method">
+    <div>
+      <pre id="m-formula">loading</pre>
+      <ul>
+        <li><b>Haversine distance</b> between two venue coordinates, on a sphere of radius 6,371.0088 km.</li>
+        <li><b>Detour factor</b> turns straight-line distance into road distance: 1.35 by car (one-ways, U-turns, the Ring Road), 1.20 by auto, 1.45 by metro and walk because the walk to and from a station is never the straight line.</li>
+        <li><b>Average speed</b> is a whole-day average, not a peak figure: 18 km/h by car, 20 km/h by auto, 14 km/h by metro and walk. Delhi traffic makes a car slower than an auto on short hops.</li>
+        <li><b>Stop overhead</b> covers parking, security and the walk in: 8 minutes by car, 4 by auto, 2 on foot.</li>
+        <li>The route is greedy, not optimal. It always takes the nearest venue that still fits. That is the route a person actually walks, and it is deliberately not a travelling-salesman claim.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="plate">Sources, with dates</p>
+      <ul class="srcs">
+        <li>Dates, 108 days, 22 venues, inauguration at Purana Qila on 7 December 2026, 5:15 pm &mdash; Press Information Bureau, 6 December 2026. <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346191&amp;lang=1&amp;reg=1">pib.gov.in</a></li>
+        <li>Run dates and the 108-day span &mdash; PIB, 3 December 2026. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345026&amp;lang=1&amp;reg=3">pib.gov.in</a></li>
+        <li>Pass prices: one day &#8377;100, three day &#8377;200, week &#8377;400, season &#8377;3,000, premium &#8377;10,000 &mdash; official booking page, read 7 December 2026. <a href="https://indiabiennale.culture.gov.in/booking-ticket/book">indiabiennale.culture.gov.in</a></li>
+        <li>Purana Qila closed to visitors on 7 December 2026 &mdash; notice on the same official booking page, read 7 December 2026.</li>
+        <li>Venue list of 23 including Hauz Khas, and 9 am&ndash;10 pm exhibition hours &mdash; India Today, 3 December 2026. <a href="https://www.indiatoday.in/lifestyle/travel/story/india-biennale-2026-delhi-venue-ticket-price-timing-dates-purana-qila-qutub-minar-3051376-2026-12-03">indiatoday.in</a></li>
+        <li>&ldquo;Coming soon&rdquo; markers on eight venues &mdash; official venues page, read 7 December 2026. <a href="https://indiabiennale.culture.gov.in/venues">indiabiennale.culture.gov.in/venues</a></li>
+        <li>Venue coordinates &mdash; Wikipedia article coordinates, read 7 December 2026, and OpenStreetMap via Nominatim, read 7 December 2026. Each row names its own source.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Staging build &middot; not indexed &middot; promoted to mapsnearme only after the OSM facilities layer is joined.</span>
+  <span>SKM Studio &middot; 7 December 2026</span>
+</footer>
+</div>
+
+<script>
+/* ==== DATA: 22 announced venues. src = coordinate source. st = live | soon. ==== */
+var VENUES=[
+ {n:"Purana Qila",c:"Central",lat:28.60944444,lon:77.24416667,src:"Wikipedia",st:"live"},
+ {n:"Red Fort",c:"North",lat:28.65583333,lon:77.24083333,src:"Wikipedia",st:"live"},
+ {n:"Qutb Minar",c:"Mehrauli",lat:28.524355,lon:77.185248,src:"Wikipedia",st:"live"},
+ {n:"Agrasen ki Baoli",c:"Central",lat:28.62611111,lon:77.225,src:"Wikipedia",st:"live"},
+ {n:"Humayun's Tomb",c:"Nizamuddin",lat:28.59327778,lon:77.25069444,src:"Wikipedia",st:"live"},
+ {n:"Lodhi Garden",c:"Lodhi",lat:28.593,lon:77.22,src:"Wikipedia",st:"live"},
+ {n:"Mehrauli",c:"Mehrauli",lat:28.51583333,lon:77.1775,src:"Wikipedia",st:"live"},
+ {n:"Qila Rai Pithora",c:"Mehrauli",lat:28.52,lon:77.18,src:"Wikipedia",st:"live"},
+ {n:"National School of Drama",c:"Central",lat:28.62504722,lon:77.23408889,src:"Wikipedia",st:"live"},
+ {n:"Safdarjung Tomb",c:"Lodhi",lat:28.5893,lon:77.2106,src:"Wikipedia",st:"live"},
+ {n:"Sabz Burj",c:"Nizamuddin",lat:28.59317,lon:77.24366,src:"Wikipedia",st:"live"},
+ {n:"Feroz Shah Kotla",c:"Central",lat:28.635508,lon:77.245047,src:"Wikipedia",st:"live"},
+ {n:"India Habitat Centre",c:"Lodhi",lat:28.5897,lon:77.2249,src:"Wikipedia",st:"live"},
+ {n:"Barah Khamba",c:"Hauz Khas",lat:28.5527893,lon:77.202166,src:"OSM",st:"live"},
+ {n:"Sakri Gumti",c:"Hauz Khas",lat:28.5533691,lon:77.2013064,src:"OSM",st:"live"},
+ {n:"Chhoti Gumti",c:"Hauz Khas",lat:28.5532276,lon:77.2018506,src:"OSM",st:"live"},
+ {n:"Jantar Mantar",c:"Central",lat:28.6271,lon:77.2164,src:"Wikipedia",st:"live"},
+ {n:"National Museum",c:"Central",lat:28.611811,lon:77.219262,src:"Wikipedia",st:"soon"},
+ {n:"National Gallery of Modern Art",c:"Central",lat:28.610182,lon:77.234401,src:"Wikipedia",st:"soon"},
+ {n:"Lalit Kala Akademi (Rabindra Bhavan)",c:"Central",lat:28.6245185,lon:77.2310953,src:"OSM",st:"soon"},
+ {n:"Sangeet Natak Akademi (Rabindra Bhavan)",c:"Central",lat:28.6245185,lon:77.2310953,src:"OSM",st:"live"},
+ {n:"Indira Gandhi National Centre for the Arts",c:"Central",lat:null,lon:null,src:"pending",st:"live"}
+];
+
+var RUN_START="2026-12-04", RUN_END="2027-03-21", RUN_DAYS=108, ANNOUNCED=22;
+var MODES={car:{k:1.35,v:18,o:8,label:"car or cab"},auto:{k:1.20,v:20,o:4,label:"auto-rickshaw"},metro:{k:1.45,v:14,o:2,label:"metro and walk"}};
+
+/* ==== ALGO START ==== */
+function haversineKm(a,b){
+  var R=6371.0088, rad=Math.PI/180;
+  var la1=a.lat*rad, la2=b.lat*rad;
+  var dla=(b.lat-a.lat)*rad, dlo=(b.lon-a.lon)*rad;
+  var h=Math.sin(dla/2)*Math.sin(dla/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)*Math.sin(dlo/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));
+}
+function planDay(venues,startIdx,modeKey,dwellMin,budgetHours){
+  if(!MODES[modeKey]) modeKey="car";
+  var M=MODES[modeKey], budget=budgetHours*60;
+  var remaining={}, i;
+  for(i=0;i<venues.length;i++){ if(venues[i].lat!==null) remaining[i]=true; }
+  delete remaining[startIdx];
+  var route=[{idx:startIdx,hopKm:0,hopMin:0,clock:dwellMin}];
+  var used=dwellMin, km=0, travel=0, cur=startIdx, guard=0;
+  while(guard++<50){
+    var best=-1,bestD=0,bestT=0;
+    for(var key in remaining){
+      var j=parseInt(key,10);
+      var d=haversineKm(venues[cur],venues[j])*M.k;
+      var t=d/M.v*60+M.o;
+      if(used+t+dwellMin<=budget+1e-9 && (best<0 || d<bestD)){best=j;bestD=d;bestT=t;}
+    }
+    if(best<0) break;
+    used+=bestT+dwellMin; km+=bestD; travel+=bestT;
+    route.push({idx:best,hopKm:bestD,hopMin:bestT,clock:used});
+    delete remaining[best]; cur=best;
+  }
+  var covered=route.length;
+  return {
+    route:route, covered:covered, roadKm:km, travelMin:travel,
+    visitMin:covered*dwellMin, usedMin:used, budgetMin:budget,
+    leftover:budget-used, skipped:Object.keys(remaining).length,
+    daysNeeded:Math.ceil(ANNOUNCED/covered),
+    passPerVenue:100/covered
+  };
+}
+function dayOfRun(iso){
+  var p=iso.split("-");
+  var d=Date.UTC(+p[0],+p[1]-1,+p[2]);
+  var s=RUN_START.split("-"), e=RUN_END.split("-");
+  var start=Date.UTC(+s[0],+s[1]-1,+s[2]);
+  var end=Date.UTC(+e[0],+e[1]-1,+e[2]);
+  var day=Math.floor((d-start)/86400000)+1;
+  var left=Math.floor((end-d)/86400000);
+  var state = d<start ? "before" : (d>end ? "after" : "inside");
+  return {day:day,left:left,state:state,total:RUN_DAYS};
+}
+/* ==== ALGO END ==== */
+
+function venueStatus(vi,iso){
+  var v=VENUES[vi];
+  if(v.st==="soon") return {t:"coming soon",cls:"soon"};
+  if(v.n==="Purana Qila" && iso==="2026-12-07") return {t:"closed 7 Dec",cls:"shut"};
+  if(v.lat===null) return {t:"no coordinate",cls:""};
+  return {t:"listed open",cls:""};
+}
+
+function fmt(n,d){return Number(n).toFixed(d===undefined?1:d);}
+
+/* ---------- Panel I ---------- */
+var dDate=document.getElementById("d-date"), dVen=document.getElementById("d-venue"),
+    dOut=document.getElementById("d-out"), dNote=document.getElementById("d-note");
+
+VENUES.forEach(function(v,i){
+  var o=document.createElement("option"); o.value=i; o.textContent=v.n; dVen.appendChild(o);
+});
+
+function renderClock(){
+  var iso=dDate.value||"2026-12-07";
+  var r=dayOfRun(iso);
+  var vi=parseInt(dVen.value,10); if(isNaN(vi)) vi=0;
+  var st=venueStatus(vi,iso);
+  var stateText = r.state==="inside" ? "Inside the run" : (r.state==="before" ? "Before the run" : "After the run");
+  var dayText = r.state==="inside" ? ("Day "+r.day+" of 108") : (r.state==="before" ? "Day "+r.day+" — not open yet" : "Day "+r.day+" — run closed");
+  dOut.innerHTML=
+    '<div class="kpi"><span class="v">'+dayText+'</span><span class="k">Date picked: '+iso+'</span></div>'+
+    '<div class="kpi"><span class="v">'+(r.state==="inside"? r.left+" days":(r.state==="before"?"108 days":"0 days"))+'</span><span class="k">Left after this date</span></div>'+
+    '<div class="kpi"><span class="v">'+stateText+'</span><span class="k">Run state</span></div>'+
+    '<div class="kpi"><span class="v">'+(r.state==="inside"?Math.round((r.day/108)*100)+"%":"—")+'</span><span class="k">Of the run elapsed</span></div>';
+  dNote.innerHTML='<p class="note">Venue check: <b>'+VENUES[vi].n+'</b> on '+iso+' &rarr; <span class="tag '+st.cls+'">'+st.t+'</span>. Day 1 is 4 December 2026; day 108 is 21 March 2027.</p>';
+}
+
+/* ---------- Panel II ---------- */
+var pStart=document.getElementById("p-start"), pMode=document.getElementById("p-mode"),
+    pDwell=document.getElementById("p-dwell"), pHours=document.getElementById("p-hours"),
+    pOut=document.getElementById("p-out"), pBody=document.querySelector("#p-route tbody"),
+    pVerdict=document.getElementById("p-verdict");
+
+VENUES.forEach(function(v,i){
+  if(v.lat===null) return;
+  var o=document.createElement("option"); o.value=i; o.textContent=v.n+" — "+v.c; pStart.appendChild(o);
+});
+
+function renderPlan(){
+  var start=parseInt(pStart.value,10)||0;
+  var dwell=Math.max(10,parseFloat(pDwell.value)||45);
+  var hours=Math.max(2,parseFloat(pHours.value)||7);
+  var mk=MODES[pMode.value]?pMode.value:"car";
+  var r=planDay(VENUES,start,mk,dwell,hours);
+  var M=MODES[mk];
+  pOut.innerHTML=
+    '<div class="kpi"><span class="v">'+r.covered+' of 22</span><span class="k">Venues in one day</span></div>'+
+    '<div class="kpi"><span class="v">'+fmt(r.roadKm,2)+' km</span><span class="k">Road distance</span></div>'+
+    '<div class="kpi"><span class="v">'+Math.round(r.travelMin)+' min</span><span class="k">In transit ('+Math.round(r.travelMin/r.usedMin*100)+'% of the day)</span></div>'+
+    '<div class="kpi"><span class="v">'+Math.round(r.usedMin)+' min</span><span class="k">Day used of '+Math.round(r.budgetMin)+'</span></div>'+
+    '<div class="kpi"><span class="v">'+r.daysNeeded+'</span><span class="k">Days to cover all 22</span></div>'+
+    '<div class="kpi"><span class="v">&#8377;'+fmt(r.passPerVenue,0)+'</span><span class="k">Pass cost per venue (&#8377;100 day pass)</span></div>';
+  var html="";
+  r.route.forEach(function(s,i){
+    var v=VENUES[s.idx];
+    html+='<tr><td class="num">'+(i+1)+'</td><td>'+v.n+'</td><td>'+v.c+'</td>'+
+      '<td class="num">'+(i===0?"—":fmt(s.hopKm,2))+'</td>'+
+      '<td class="num">'+(i===0?"—":fmt(s.hopMin,1))+'</td>'+
+      '<td class="num">'+Math.round(s.clock)+'</td></tr>';
+  });
+  pBody.innerHTML=html;
+  var spare=Math.round(r.leftover);
+  pVerdict.innerHTML='<b>'+r.covered+' venues in a '+hours+'-hour day by '+M.label+', '+dwell+' minutes at each.</b> '+
+    'That is '+fmt(r.roadKm,2)+' km of road and '+Math.round(r.travelMin)+' minutes moving between venues, leaving '+spare+' minutes unused because the next venue on the list does not fit. '+
+    r.skipped+' venues are left out. At this pace the full 22 takes '+r.daysNeeded+' days — against a 108-day run, that is '+
+    Math.round(r.daysNeeded/108*100)+'% of the Biennale.';
+  document.querySelectorAll("#v-table tbody tr").forEach(function(tr,idx){
+    var inRoute=r.route.some(function(s){return s.idx===idx;});
+    tr.classList.toggle("inroute",inRoute);
+  });
+}
+
+/* ---------- Panel III ---------- */
+var vt=document.querySelector("#v-table tbody");
+VENUES.forEach(function(v,i){
+  var st=venueStatus(i,"2026-12-07");
+  var tr=document.createElement("tr");
+  tr.innerHTML='<td class="num">'+(i+1)+'</td><td>'+v.n+'</td><td>'+v.c+'</td>'+
+    '<td class="num">'+(v.lat===null?"—":fmt(v.lat,5))+'</td>'+
+    '<td class="num">'+(v.lon===null?"—":fmt(v.lon,5))+'</td>'+
+    '<td>'+v.src+'</td><td><span class="tag '+st.cls+'">'+st.t+'</span></td>';
+  vt.appendChild(tr);
+});
+
+/* ---------- Method ---------- */
+document.getElementById("m-formula").textContent=
+"straight_km = 2R·asin(√(sin²(Δφ/2) + cosφ₁·cosφ₂·sin²(Δλ/2))),  R = 6371.0088 km\n"+
+"road_km     = straight_km × K        K = 1.35 car | 1.20 auto | 1.45 metro\n"+
+"hop_min     = road_km ÷ V × 60 + O   V = 18 car | 20 auto | 14 metro  (km/h)\n"+
+"                                     O = 8 car | 4 auto | 2 metro    (min)\n"+
+"clock       = Σ(hop_min) + n × dwell\n"+
+"stop rule   : take the nearest unvisited venue while clock + hop_min + dwell ≤ hours × 60\n"+
+"days_needed = ceil(22 ÷ venues_covered)\n"+
+"pass/venue  = 100 ÷ venues_covered   (one-day pass, ₹100)";
+
+dDate.value="2026-12-07";
+dDate.addEventListener("change",renderClock);
+dVen.addEventListener("change",renderClock);
+[pStart,pMode,pDwell,pHours].forEach(function(el){
+  el.addEventListener("input",renderPlan);
+  el.addEventListener("change",renderPlan);
+});
+renderClock();
+renderPlan();
+</script>
+</body>
+</html>

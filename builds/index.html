@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>India Biennale '26 &mdash; 22 venues, 108 days, and how many fit in one day</h2><span class="pill">staging</span></div>
+      <p class="concept">India Biennale 2026 &mdash; the 23-venue "what's near each venue" board (mapsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/india-biennale-2026-venues/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-03-21</dd></div>
+        <div><dt>Computes</dt><dd>haversine between venue coordinates (R = 6,371.0088 km) &times; detour factor K (1.35 car, 1.20 auto, 1.45 metro+walk) = road km; hop min = road km &divide; V &times; 60 + O (V = 18/20/14 km/h, O = 8/4/2 min); greedy nearest-neighbour while clock + hop + dwell &le; hours &times; 60; days needed = ceil(22 &divide; covered)</dd></div>
+        <div><dt>Sample</dt><dd>Purana Qila, car, 45 min a venue, 7 hours: 7 of 22 venues, 6.82 road km, 70.7 min in transit, 385.7 of 420 min used, 4 days for all 22, Rs 14.29 a venue on the Rs 100 day pass. Metro+walk reaches 8 venues over 9.61 km</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/india-biennale-2026/">Open build</a>
+        <a href="/builds/tools/india-biennale-2026/spec.md">Spec</a>
+        <a href="/builds/tools/india-biennale-2026/draft.md">Draft</a>
+        <a href="/builds/tools/india-biennale-2026/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Gold-loan LTV rescue calculator</h2><span class="pill">staging</span></div>
       <p class="concept">The gold-loan LTV rescue calculator — how much gold or cash you must add before the bank auctions (skmtools)</p>
       <dl>

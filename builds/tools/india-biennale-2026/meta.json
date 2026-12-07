@@ -1,0 +1,28 @@
+{
+  "slug": "india-biennale-2026",
+  "title": "India Biennale '26 — 22 venues, 108 days, and how many fit in one day",
+  "concept": "India Biennale 2026 — the 23-venue \"what's near each venue\" board (mapsnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "mapsnearme",
+  "target_url_path": "/india-biennale-2026-venues/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-07",
+  "publish_by": "2026-12-10",
+  "hard_stop": "2027-03-21",
+  "source_trend": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2346191&lang=1&reg=1",
+  "source_date": "2026-12-06",
+  "formula": "straight_km = 2R*asin(sqrt(sin2(dlat/2)+cos(lat1)cos(lat2)sin2(dlon/2))), R=6371.0088; road_km = straight_km*K (K=1.35 car, 1.20 auto, 1.45 metro+walk); hop_min = road_km/V*60 + O (V=18/20/14 km/h, O=8/4/2 min); clock = sum(hop_min) + n*dwell; take the nearest unvisited venue while clock + hop_min + dwell <= hours*60; days_needed = ceil(22/covered); pass_per_venue = 100/covered",
+  "sample_run": "Start Purana Qila, car, 45 min per venue, 7-hour day (420 min): Purana Qila -> NGMA 1.29 km/12.3 min -> National Museum 2.01/14.7 -> Agrasen ki Baoli 2.28/15.6 -> Lalit Kala Akademi 0.84/10.8 -> Sangeet Natak Akademi 0.00/8.0 -> National School of Drama 0.40/9.3. 7 of 22 venues, 6.82 road km, 70.7 min in transit, 385.7 of 420 min used, 34.3 min left, 14 venues skipped, 4 days for all 22, Rs 14.29 a venue on the Rs 100 day pass. Same day on metro+walk: 8 venues over 9.61 km, 415.2 min used. Day clock: 7 Dec 2026 = day 4 of 108, 104 days left.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the board into mapsnearme's Astro layout, join the OSM facilities layer (toilets, parking, ATMs, food) to each of the 22 rows, then split into six cluster pages: Central, North, Nizamuddin, Lodhi, Mehrauli, Hauz Khas. Keep the day clock live to 21 March 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -15299,5 +15299,110 @@
   "source": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12859",
   "source_date": "2025-09-29",
   "notion": "https://app.notion.com/p/42fd732a925f8108abcaeeb822e291d7"
+ },
+ {
+  "slug": "biennale-pass-value-calculator",
+  "title": "The Biennale pass ladder - which of five passes pays off",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 104,
+  "site": "mapsnearme, folded into /india-biennale-2026-venues/ as a control on the day-route planner, not as a page of its own.",
+  "how_works": "The Biennale sells five passes: one day at Rs 100, three days at Rs 200, a week at Rs 400, the season at Rs 3,000 and premium at Rs 10,000 (official booking page, read 7 December 2026). A visitor planning two visits has a genuine break-even question, and nobody has answered it with the venue count attached: 22 venues, and the shipped planner says 7 fit in a car day.",
+  "build": "Add a pass selector to the existing planner: given days planned and venues per day, compute cost per venue for each rung of the ladder and print the cheapest rung. About 2 hours on top of the shipped prototype.",
+  "build_hours": 2,
+  "money": "Nothing directly. It keeps a reader on the venue page longer and gives them a reason to bookmark it, which is the page's whole job.",
+  "pros": [
+   "The pass prices are official, dated and unambiguous",
+   "Cost per venue is a number nobody publishes and every one-day visitor would use",
+   "Sits naturally inside the calculator that already exists"
+  ],
+  "cons": [
+   "The arithmetic is a division; it cannot carry a page",
+   "Prices can change mid-run and the page would need a re-read date",
+   "No search demand measured this session for the pass queries"
+  ],
+  "fix": "Do not give it a page. Ship it as a toggle inside the day-route planner: one select for the pass, one line of output for cost per venue.",
+  "reuse_as": "A pass selector inside the venue planner - one control, one output line, no new page.",
+  "revisit_after": "2027-12-01 - the next Biennale season, when the pass ladder is republished.",
+  "keywords": "india biennale pass price / is the biennale season pass worth it / biennale three day pass - demand evidence: none gathered this session; the price ladder itself is from the official booking page, read 7 December 2026.",
+  "data": "The five pass prices with the read date, and venues covered per day from the planner's own output.",
+  "risk": "Low. Every price must carry the read date and link the official booking page; a stale price is the only failure mode.",
+  "source": "https://indiabiennale.culture.gov.in/booking-ticket/book",
+  "source_date": "2026-12-07",
+  "notion": "https://app.notion.com/p/42fd732a925f818188f2da597cc3b3cd"
+ },
+ {
+  "slug": "biennale-venue-open-status-tracker",
+  "title": "Biennale venue open-status tracker - how many of the 22 are open today",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 7,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 104,
+  "site": "mapsnearme, as the live header on /india-biennale-2026-venues/ - one running number above the venue table.",
+  "how_works": "Of the 22 announced venues, eight carry a Coming Soon marker on the official venues page as of 7 December 2026, three of which are inside the 22 (National Museum, National Gallery of Modern Art, Lalit Kala Akademi). The booking page also states that Purana Qila, the anchor venue, is unavailable to visitors on 7 December 2026 for the inauguration. The announced count, the open count and today's open count are three different numbers, and only the first is widely reported.",
+  "build": "A tracker holding one running number - venues open today of 22 - with a dated change log under it. Needs a daily diff of the official venues page, which has no change feed and no per-venue dates.",
+  "build_hours": 10,
+  "money": "It is the reason to return to the page after the launch spike. No direct money page; it defends the page's impressions for 108 days.",
+  "pros": [
+   "The gap between 22 announced and 19 listed open is a real, checkable fact",
+   "A running number is the cheapest thing to keep fresh",
+   "The 7 December Purana Qila closure proves the status does change"
+  ],
+  "cons": [
+   "The official page publishes no change feed, so the tracker's source is a scrape",
+   "A wrong closed answer wastes a family's trip",
+   "The three coming-soon venues may open without any announcement the diff can catch"
+  ],
+  "fix": "Revisit only if a Firecrawl job can diff the official venues page daily, or if the page starts publishing dated notices. Until then the board's single-date venue check is the honest version of the same idea.",
+  "reuse_as": "A status column with a last-checked stamp, plus one running number above the table.",
+  "revisit_after": "2027-12-15 - the next season, by which time either the official site will publish dated notices or the diff job will be worth building.",
+  "keywords": "india biennale venues open / purana qila closed 7 december / biennale venue timings - demand evidence: the closure notice is on the official booking page (read 7 December 2026); the 9 am-10 pm hours are from India Today, 3 December 2026.",
+  "data": "A daily diff of the official venues page status markers, the booking-page notice block, and per-venue exhibition hours.",
+  "risk": "Medium. A wrong status has a direct cost to the reader. Every status must quote the official page and the time it was read.",
+  "source": "https://indiabiennale.culture.gov.in/venues",
+  "source_date": "2026-12-07",
+  "notion": "https://app.notion.com/p/42fd732a925f81ee8faeccaa2da5b53a"
+ },
+ {
+  "slug": "biennale-after-dark-visit-planner",
+  "title": "The Biennale after dark - which venues are worth an evening",
+  "verdict": "WEAK",
+  "notion_score": 18,
+  "revival": 2,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 104,
+  "site": "Nowhere in the portfolio.",
+  "how_works": "Most Biennale exhibitions run 9 am to 10 pm (India Today, 3 December 2026), so an evening visit is genuinely possible at many venues. The idea was a page ranking venues by how good an evening visit each one is.",
+  "build": "Not built. It would need per-venue closing times from the official calendar and then a judgement on each location after dark.",
+  "build_hours": 6,
+  "money": "Nothing. No money page and no buyer.",
+  "pros": [
+   "The 9 am-10 pm window is sourced and does make evening visits possible",
+   "Commuters in Delhi genuinely plan around the evening"
+  ],
+  "cons": [
+   "It fails the forced-connection test: no site in the portfolio has standing on night-time safety in Delhi",
+   "Ranking venues by how safe they feel after dark is safety advice dressed as a venue guide",
+   "The owner has no data on lighting, footfall or policing at any of the 22 venues",
+   "It would put a negative claim next to a named monument"
+  ],
+  "fix": "None that keeps the page honest. The hours column in the existing venue planner already tells a reader what closes when, without a safety judgement attached.",
+  "reuse_as": "Nothing as a page. The closing-time data belongs in the venue table's status column.",
+  "revisit_after": "2028-12-01 - and only if a site in the portfolio ever acquires real standing on city safety, which none has.",
+  "keywords": "biennale evening visit / biennale night timings - demand evidence: none gathered; the only sourced fact is the 9 am-10 pm exhibition window from India Today, 3 December 2026.",
+  "data": "Per-venue closing times and performance schedules, which the planner's status column can carry.",
+  "risk": "High. It drifts into a safety claim about named public places, which is advice the owner has no standing to give.",
+  "source": "https://indiabiennale.culture.gov.in/",
+  "source_date": "2026-12-07",
+  "notion": "https://app.notion.com/p/42fd732a925f81e3ab03daadcc67ed51"
  }
 ]
