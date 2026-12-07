@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Post-Quantum Readiness India — score your entity in 60 seconds</title>
+<meta name="description" content="CERT-In's 4 Dec 2026 advisory makes a cryptographic inventory urgent. Score your Indian entity on six weighted inputs and see the date that binds you.">
+<style>
+:root{
+  --bg:#111318; --bg2:#0d0f13; --surface:#181b22; --surface2:#1e222b;
+  --rule:rgba(232,226,214,0.13); --rule-strong:rgba(232,226,214,0.28);
+  --ink:#f2efe8; --ink-dim:#a49e93; --ink-faint:#6f6a61;
+  --saffron:#e0912f; --saffron-dim:rgba(224,145,47,0.13);
+  --ok:#84c26a; --ok-dim:rgba(132,194,106,0.14);
+  --warn:#e0b44a; --warn-dim:rgba(224,180,74,0.14);
+  --bad:#d2665b; --bad-dim:rgba(210,102,91,0.14);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.62;
+  background-image:
+    radial-gradient(760px 420px at 84% -6%,rgba(224,145,47,0.09),transparent 68%),
+    linear-gradient(180deg,#14161c,transparent 340px);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:42px 20px 96px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.kicker::before{content:"";width:8px;height:8px;background:var(--saffron);flex:none;border-radius:1px}
+h1{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.07;letter-spacing:-.026em;margin:15px 0 14px;font-weight:600;max-width:23ch}
+.lede{font-size:1.05rem;color:var(--ink-dim);max-width:66ch;margin:0 0 24px}
+.lede b{color:var(--ink);font-weight:500}
+h2{font-size:1.16rem;margin:0 0 6px;letter-spacing:-.012em;font-weight:600}
+h3{font-size:.98rem;margin:22px 0 8px;font-weight:600;letter-spacing:-.005em}
+p{margin:0 0 13px}
+a{color:var(--saffron)}
+hr.rule{border:0;height:1px;background:var(--rule);margin:38px 0 28px}
+.sec-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 6px}
+.clock div{background:var(--surface);padding:14px 16px}
+.clock .n{font-family:var(--mono);font-size:1.72rem;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1;display:block}
+.clock .l{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:5px;display:block}
+.clock .d{font-size:.79rem;color:var(--ink-dim);margin-top:2px}
+.asof{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin:0 0 4px}
+
+/* scorer */
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;padding:22px;margin-top:22px}
+.entity{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.entity button{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;background:transparent;color:var(--ink-dim);
+  border:1px solid var(--rule-strong);border-radius:2px;padding:8px 12px;cursor:pointer;transition:.15s;
+}
+.entity button:hover{color:var(--ink);border-color:var(--saffron)}
+.entity button[aria-pressed="true"]{background:var(--saffron-dim);border-color:var(--saffron);color:var(--ink)}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:1fr 190px 64px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.row .t{font-size:.93rem}
+.row .t small{display:block;color:var(--ink-faint);font-size:.78rem;line-height:1.45;margin-top:2px}
+.row .w{font-family:var(--mono);font-size:11px;color:var(--saffron);letter-spacing:.05em;text-align:right}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.seg button{
+  font-family:var(--mono);font-size:11px;padding:7px 0;background:transparent;color:var(--ink-faint);
+  border:1px solid var(--rule);border-radius:2px;cursor:pointer;transition:.12s;
+}
+.seg button:hover{color:var(--ink);border-color:var(--rule-strong)}
+.seg button[aria-pressed="true"]{background:var(--saffron);border-color:var(--saffron);color:#151007;font-weight:700}
+
+/* result */
+.result{margin-top:20px;border:1px solid var(--rule-strong);border-left:4px solid var(--ink-faint);background:var(--bg2);border-radius:3px;padding:20px 22px}
+.result.ready{border-left-color:var(--ok)}
+.result.adv{border-left-color:var(--warn)}
+.result.early{border-left-color:var(--bad)}
+.result .top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.result .big{font-family:var(--mono);font-size:3.3rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.result .of{font-family:var(--mono);font-size:.86rem;color:var(--ink-faint)}
+.result .band{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:2px;background:var(--saffron-dim);color:var(--saffron)}
+.result .bind{font-size:.92rem;color:var(--ink-dim);margin-top:10px}
+.result .bind b{color:var(--ink)}
+.work{font-family:var(--mono);font-size:11.5px;line-height:1.85;color:var(--ink-dim);background:#0a0c10;border:1px solid var(--rule);border-radius:2px;padding:13px 14px;margin-top:14px;overflow-x:auto;white-space:pre}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:.875rem}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule-strong);font-weight:600;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-bad{background:var(--bad)} .d-none{background:var(--ink-faint)}
+.tbl-wrap{overflow-x:auto}
+.note{font-size:.8rem;color:var(--ink-faint);margin:8px 0 0;line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .clock{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}
+  .row .w{text-align:left}
+  .result .big{font-size:2.6rem}
+}
+.src{font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.src li{margin-bottom:6px}
+ul.src{padding-left:18px}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;font-size:.82rem;color:var(--ink-faint)}
+.cta{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-decoration:none;background:var(--saffron);color:#151007;padding:11px 16px;border-radius:2px;font-weight:700;margin-top:8px}
+.cta:hover{background:#f0a344}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">Post-quantum readiness · India · built 7 Dec 2026</div>
+  <h1>India has a 2027 deadline, a 2029 deadline, and no binding rule. Where does your entity sit?</h1>
+  <p class="lede">On <b>4 December 2026</b> CERT-In told Indian organisations to inventory their cryptography and start moving to post-quantum algorithms. On <b>15 March 2027</b> Chrome stops trusting certificate authorities that use an ECDSA P-256 key. This page scores your entity on six weighted inputs, prints the arithmetic, and names the date that binds you.</p>
+
+  <p class="sec-label">The clock, computed on load</p>
+  <div class="clock" id="clock">
+    <div><span class="n" id="d-win">—</span><span class="l">days · Windows P-256 roots</span><span class="d">23 February 2027</span></div>
+    <div><span class="n" id="d-chrome">—</span><span class="l">days · Chrome + Edge CA trust</span><span class="d">15 March 2027</span></div>
+    <div><span class="n" id="d-cii">—</span><span class="l">days · TEC full PQC, CII/BFSI</span><span class="d">31 December 2029</span></div>
+  </div>
+  <p class="asof" id="asof">computed against —</p>
+
+  <hr class="rule">
+
+  <p class="sec-label">Score your entity</p>
+  <h2>Six inputs, one number, and the working shown</h2>
+  <p style="color:var(--ink-dim);max-width:68ch">Each input is scored 0 to 3 — <b style="color:var(--ink)">0 absent, 1 partial, 2 in progress, 3 done</b>. The weights sum to 100. Change any answer and the score, the band and the binding date recompute immediately.</p>
+
+  <div class="panel">
+    <div class="entity" id="entity" role="group" aria-label="Entity type">
+      <button data-etype="ciia" aria-pressed="true">BFSI / critical infrastructure</button>
+      <button data-etype="other" aria-pressed="false">Other enterprise</button>
+      <button data-etype="web" aria-pressed="false">Website only</button>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="result" id="result">
+      <div class="top">
+        <span class="big" id="score">0</span><span class="of">/ 100</span>
+        <span class="band" id="band">—</span>
+      </div>
+      <div class="bind" id="bind"></div>
+      <div class="work" id="work"></div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <p class="sec-label">The board</p>
+  <h2>Five illustrative profiles, scored by the same function</h2>
+  <p style="color:var(--ink-dim);max-width:70ch">These are <b style="color:var(--ink)">illustrative profiles, not a scan of any named institution</b>. They exist to show the spread the formula produces. The real board needs a TLS handshake scan of a defined Indian domain set — that is a data job, and it is flagged as one.</p>
+  <div class="tbl-wrap">
+    <table id="board">
+      <thead><tr>
+        <th>Profile</th><th class="num">Key agr.</th><th class="num">Cert chain</th><th class="num">Inventory</th><th class="num">Timeline</th><th class="num">Vendor</th><th class="num">Agility</th><th class="num">Score</th><th>Band</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note" id="boardfoot"></p>
+
+  <hr class="rule">
+
+  <p class="sec-label">The dated ladder</p>
+  <h2>Every deadline this page uses, with its source</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>What happens</th><th>Who it binds</th><th>Source, dated</th></tr></thead>
+      <tbody>
+        <tr><td class="num">13 Aug 2024</td><td>NIST publishes FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA)</td><td>Reference standard for everyone</td><td>NIST, 13 Aug 2024</td></tr>
+        <tr><td class="num">25 May 2026</td><td>RBI sets up the Q-SAFE expert committee on a quantum-secure financial system; report due six months after its first meeting</td><td>Indian financial sector</td><td>RBI press release, 25 May 2026</td></tr>
+        <tr><td class="num">2 Dec 2026</td><td>Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle sign a joint statement backing an accelerated NIST PQC migration</td><td>Voluntary, industry</td><td>Anthropic / Google, 2–3 Dec 2026</td></tr>
+        <tr><td class="num">4 Dec 2026</td><td>CERT-In advisory: inventory cryptographic assets, prioritise quantum-vulnerable public-key systems, migrate in four phases; names ML-KEM-1024, ML-DSA-87, LMS/XMSS</td><td>Indian CII and anyone holding sensitive data</td><td>CERT-In, reported 4 Dec 2026</td></tr>
+        <tr><td class="num">5 Dec 2026</td><td>OpenAI and Anthropic disclose cryptographic weaknesses found by their models, state they do not affect the NIST PQC standards, and pull their own migration into the first half of 2027</td><td>Their own systems; advisory to all</td><td>OpenAI, 5 Dec 2026</td></tr>
+        <tr><td class="num">23 Feb 2027</td><td>Windows stops trusting P-256 root certificates</td><td>Any site on a P-256 root</td><td>Microsoft, reported 3 Dec 2026</td></tr>
+        <tr><td class="num">15 Mar 2027</td><td>Chrome and Edge stop trusting CA keys that use ECDSA P-256; full-page interstitial for sites still chaining to one</td><td>Any public website</td><td>Google Security Blog, 3 Dec 2026</td></tr>
+        <tr><td class="num">2027</td><td>TEC milestone 1 for CII and BFSI: foundations — governance, cryptographic inventory, quantum risk assessment</td><td>Indian CII, BFSI</td><td>TEC, Quantum-Safe Ecosystem in India (2026)</td></tr>
+        <tr><td class="num">2028</td><td>CII high-priority migration; other enterprises reach foundations</td><td>CII, then everyone else</td><td>TEC (2026)</td></tr>
+        <tr><td class="num">31 Dec 2029</td><td>CII and BFSI full PQC adoption, PQC as the default</td><td>Indian CII, BFSI</td><td>TEC (2026)</td></tr>
+        <tr><td class="num">31 Dec 2033</td><td>Other enterprises full PQC adoption</td><td>Everyone else</td><td>TEC (2026)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">A roadmap date is not a regulator deadline. As of October 2026 no Indian regulator had set a binding post-quantum migration date; the 2029 and 2033 milestones come from a national roadmap, and a sector regulator could adopt them later. Treat them as planning targets.</p>
+
+  <hr class="rule">
+
+  <p class="sec-label">What the numbers say today</p>
+  <h2>Four figures that make the case, each with its source and date</h2>
+  <div class="grid2">
+    <div>
+      <h3>73% of human traffic to Cloudflare is already post-quantum encrypted</h3>
+      <p class="src">The visitor-to-edge leg, not the whole path. Cloudflare blog, 3 Dec 2026.</p>
+      <h3>18.32% of origin servers support X25519MLKEM768</h3>
+      <p class="src">October 2026 calendar month, Cloudflare Radar as compiled by TechnologyChecker, 29 Nov 2026. A third-party aggregation of Radar's endpoint, not a Cloudflare statement.</p>
+    </div>
+    <div>
+      <h3>64% of the 10,000 most-linked domains negotiate post-quantum key exchange</h3>
+      <p class="src">checkpostquantum.com December 2026 report, 9,411 reachable domains, snapshot 6 Dec 2026 12:57 UTC. 98% of the Cloudflare-hosted ones, 41% of the nginx ones.</p>
+      <h3>27.5% of November 2026's new certificates chain to a P-256 CA</h3>
+      <p class="src">173,230,918 of 629,300,970 certificates, from 64 CA keys. ctlogs.dev, 3 Dec 2026. None of them has a post-quantum key.</p>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <p class="sec-label">Method</p>
+  <h2>How the score is computed</h2>
+  <p>Six inputs, each scored 0 to 3. Each input's weight is multiplied by its score divided by three, so a perfect 3 on every row returns exactly 100.</p>
+  <div class="work">score = 30 × (keyAgreement / 3)
+      + 20 × (certificateChain / 3)
+      + 15 × (inventory / 3)
+      + 15 × (timeline / 3)
+      + 10 × (vendorTerms / 3)
+      + 10 × (agility / 3)</div>
+  <p>The weights follow the order in which the controls actually protect you. <b>Key agreement</b> carries 30 because it is the only control that changes today's traffic and defeats harvest-now-decrypt-later; it is also CERT-In's first migration phase. <b>Certificate chain</b> carries 20 because it has a hard, dated, browser-enforced deadline. <b>Inventory</b> and <b>timeline</b> carry 15 each because CERT-In asks for the inventory first and TEC scores entities against a milestone. <b>Vendor terms</b> and <b>agility</b> carry 10 each: they are the difference between a one-off project and something you can repeat when the next algorithm lands.</p>
+  <p><b>Bands:</b> 0–24 not started, 25–49 early, 50–74 in flight, 75–89 advanced, 90–100 ready.</p>
+  <p><b>What this score is not.</b> It is not a security rating and it is not a compliance certificate. A low score means you have not done the paperwork and the plumbing; it does not mean your data is exposed. A high score means you can show your work.</p>
+
+  <hr class="rule">
+
+  <p class="sec-label">Sources</p>
+  <ul class="src">
+    <li>CERT-In advisory on cryptographic asset inventory and PQC migration, 4 Dec 2026 — reported by Moneycontrol, 4 Dec 2026, and The Economic Times, 5 Dec 2026.</li>
+    <li>Joint statement on transition to post-quantum cryptography — Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle, 2 Dec 2026 (Anthropic); Google Security Blog, 3 Dec 2026.</li>
+    <li>Joint statement from OpenAI and Anthropic on recent advances in cryptography, 5 Dec 2026 — openai.com/index/joint-statement-recent-advances-cryptography/</li>
+    <li>Keeping HTTPS Connections Safe in Chrome, Google Security Blog, 3 Dec 2026 — the 15 March 2027 P-256 CA trust change.</li>
+    <li>Project Quantum Leap, Cloudflare blog, 3 Dec 2026 — 73% of browser-generated connections post-quantum encrypted.</li>
+    <li>Post-quantum encryption statistics 2026, TechnologyChecker, 29 Nov 2026 — Cloudflare Radar origin support at 18.32% for October 2026.</li>
+    <li>How post-quantum-ready is the web? December 2026 report, checkpostquantum.com, snapshot 6 Dec 2026.</li>
+    <li>Chrome will stop trusting P-256 CAs, ctlogs.dev, 3 Dec 2026 — 27.5% of November 2026 certificates, 64 CA keys.</li>
+    <li>Quantum-Safe Ecosystem in India, Telecom Engineering Centre technical report, 2026 — CII milestones 2027 / 2028 / 2029, other enterprises 2028 / 2030 / 2033.</li>
+    <li>RBI, Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) expert committee, press release 25 May 2026.</li>
+    <li>NIST FIPS 203, 204, 205, 13 Aug 2024.</li>
+  </ul>
+
+  <hr class="rule">
+  <p class="sec-label">Next</p>
+  <h2>Two things to do before 15 March 2027</h2>
+  <p>Run a key-exchange test against your own domain, then check whether your certificate chain ends at a P-256 CA key. The first tells you whether traffic is protected today; the second tells you whether Chrome will still trust you in 98 days.</p>
+  <a class="cta" href="/builds/tools/p256-certificate-clock/">Open the P-256 certificate clock →</a>
+  <a class="cta" href="/builds/tools/pq-key-checker/" style="background:transparent;color:var(--saffron);border:1px solid var(--saffron)">Check a key or a certificate →</a>
+
+  <footer>
+    Built 7 December 2026 for skmtools. Self-contained: no network request, no font, no tracker. Illustrative profiles are labelled as such and are not a scan of any named institution. A failed post-quantum handshake is not a vulnerability — most of the internet still fails it — so this page reports what a server negotiated and never calls a site insecure.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MS_DAY = 86400000;
+
+  // ---- inputs -------------------------------------------------------------
+  var INPUTS = [
+    {key:"keyAgreement",  w:30, label:"Key agreement", sub:"Does your server negotiate a hybrid post-quantum group, X25519MLKEM768, with a modern browser?"},
+    {key:"certificateChain", w:20, label:"Certificate chain", sub:"Does any CA key in your chain use ECDSA P-256 — the key Chrome, Edge and Windows stop trusting in early 2027?"},
+    {key:"inventory",     w:15, label:"Cryptographic inventory", sub:"Do you hold a CBOM — algorithms, certificates, keys, protocols — for your own systems?"},
+    {key:"timeline",      w:15, label:"Migration timeline", sub:"Is your plan mapped to the TEC milestone for your sector, with dates and an owner?"},
+    {key:"vendorTerms",   w:10, label:"Vendor PQC terms", sub:"Do your procurement contracts require a CBOM and a PQC roadmap from suppliers?"},
+    {key:"agility",       w:10, label:"Crypto agility", sub:"Can you swap a key-exchange group or a signature algorithm in staging, without a re-architecture?"}
+  ];
+
+  var ENTITIES = {
+    ciia:  {label:"BFSI / critical infrastructure", date:"2029-12-31", what:"TEC full PQC adoption for CII and BFSI", earlier:"Foundations were due by 2027; high-priority migration by 2028."},
+    other: {label:"Other enterprise",               date:"2033-12-31", what:"TEC full PQC adoption for other enterprises", earlier:"Foundations were due by 2028; high-priority migration by 2030."},
+    web:   {label:"Website only",                   date:"2027-03-15", what:"Chrome and Edge stop trusting ECDSA P-256 CA keys", earlier:"Windows removes P-256 roots earlier, on 23 February 2027."}
+  };
+
+  var PROFILES = [
+    {name:"Payments switch",        s:[3,3,3,3,3,3]},
+    {name:"Insurer B",              s:[3,3,3,1,2,1]},
+    {name:"Private bank A",         s:[3,0,2,3,1,0]},
+    {name:"Co-operative bank",      s:[0,1,0,0,0,0]},
+    {name:"State government portal",s:[0,0,1,0,0,0]}
+  ];
+
+  var state = {etype:"ciia", v:{keyAgreement:3, certificateChain:0, inventory:2, timeline:3, vendorTerms:1, agility:0}};
+
+  // ---- the one formula ----------------------------------------------------
+  function score(v){
+    var total = 0, parts = [];
+    for (var i=0;i<INPUTS.length;i++){
+      var inp = INPUTS[i], s = v[inp.key] || 0;
+      var part = inp.w * (s/3);
+      total += part;
+      parts.push({label:inp.label, w:inp.w, s:s, part:part});
+    }
+    return {total: total, rounded: Math.round(total), parts: parts};
+  }
+
+  function band(n){
+    if (n >= 90) return {name:"READY",      cls:"ready", dot:"d-ok"};
+    if (n >= 75) return {name:"ADVANCED",   cls:"adv",   dot:"d-ok"};
+    if (n >= 50) return {name:"IN FLIGHT",  cls:"adv",   dot:"d-warn"};
+    if (n >= 25) return {name:"EARLY",      cls:"early", dot:"d-bad"};
+    return             {name:"NOT STARTED",cls:"early", dot:"d-bad"};
+  }
+
+  function daysTo(iso){
+    var target = Date.parse(iso + "T00:00:00Z");
+    var now = Date.now();
+    return Math.ceil((target - now) / MS_DAY);
+  }
+
+  // ---- render -------------------------------------------------------------
+  function buildRows(){
+    var host = document.getElementById("rows");
+    host.innerHTML = "";
+    INPUTS.forEach(function(inp){
+      var row = document.createElement("div");
+      row.className = "row";
+      var t = document.createElement("div");
+      t.className = "t";
+      t.innerHTML = "<span>" + inp.label + "</span><small>" + inp.sub + "</small>";
+      var seg = document.createElement("div");
+      seg.className = "seg";
+      for (var s=0;s<=3;s++){
+        (function(s){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = s;
+          b.setAttribute("aria-pressed", String(state.v[inp.key] === s));
+          b.addEventListener("click", function(){
+            state.v[inp.key] = s;
+            seg.querySelectorAll("button").forEach(function(x,i){
+              x.setAttribute("aria-pressed", String(i === s));
+            });
+            render();
+          });
+          seg.appendChild(b);
+        })(s);
+      }
+      var w = document.createElement("div");
+      w.className = "w";
+      w.textContent = "w " + inp.w;
+      row.appendChild(t); row.appendChild(seg); row.appendChild(w);
+      host.appendChild(row);
+    });
+  }
+
+  function render(){
+    var r = score(state.v);
+    var b = band(r.rounded);
+    var res = document.getElementById("result");
+    res.className = "result " + b.cls;
+    document.getElementById("score").textContent = r.rounded;
+    document.getElementById("band").textContent = b.name;
+
+    var ent = ENTITIES[state.etype];
+    var d = daysTo(ent.date);
+    document.getElementById("bind").innerHTML =
+      "Binding date for <b>" + ent.label + "</b>: <b>" + ent.what + "</b> — " +
+      (d > 0 ? "<b>" + d.toLocaleString("en-IN") + " days</b> from today." : "<b>already passed.</b>") +
+      " " + ent.earlier;
+
+    var lines = [];
+    r.parts.forEach(function(p){
+      lines.push(
+        pad(p.label, 22) + " " + String(p.w).padStart(2) + " x (" + p.s + "/3) = " + p.part.toFixed(2)
+      );
+    });
+    lines.push(new Array(50).join("─"));
+    lines.push(pad("total", 22) + "        " + r.total.toFixed(2) + "  →  " + r.rounded + " / 100");
+    document.getElementById("work").textContent = lines.join("\n");
+  }
+
+  function pad(s, n){ s = String(s); while (s.length < n) s += " "; return s; }
+
+  function renderBoard(){
+    var tb = document.querySelector("#board tbody");
+    tb.innerHTML = "";
+    var sum = 0;
+    PROFILES.forEach(function(p){
+      var r = score({
+        keyAgreement:p.s[0], certificateChain:p.s[1], inventory:p.s[2],
+        timeline:p.s[3], vendorTerms:p.s[4], agility:p.s[5]
+      });
+      sum += r.rounded;
+      var b = band(r.rounded);
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + p.name + "</td>" +
+        p.s.map(function(x){ return '<td class="num">' + x + "</td>"; }).join("") +
+        '<td class="num"><b>' + r.rounded + "</b></td>" +
+        "<td><span class=\"dot " + b.dot + "\"></span>" + b.name + "</td>";
+      tb.appendChild(tr);
+    });
+    document.getElementById("boardfoot").textContent =
+      "Mean of the five profiles: " + (sum / PROFILES.length).toFixed(1) + " / 100. " +
+      "Each row is the same score() function the panel above uses — nothing is hard-coded.";
+  }
+
+  function renderClock(){
+    var pairs = [["d-win","2027-02-23"],["d-chrome","2027-03-15"],["d-cii","2029-12-31"]];
+    pairs.forEach(function(p){
+      var d = daysTo(p[1]);
+      document.getElementById(p[0]).textContent = d.toLocaleString("en-IN");
+    });
+    var now = new Date();
+    document.getElementById("asof").textContent =
+      "computed against " + now.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) +
+      " · " + now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}) + " IST";
+  }
+
+  document.getElementById("entity").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-etype]");
+    if (!btn) return;
+    state.etype = btn.getAttribute("data-etype");
+    this.querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", String(x === btn));
+    });
+    render();
+  });
+
+  buildRows();
+  renderClock();
+  render();
+  renderBoard();
+})();
+</script>
+</body>
+</html>

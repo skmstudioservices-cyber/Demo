@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>India's post-quantum readiness board &mdash; six inputs, one score, and the date that binds you</h2><span class="pill">staging</span></div>
+      <p class="concept">India's post-quantum readiness board &mdash; how many of the country's top domains pass a PQ handshake (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-readiness-india/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>score = 30&times;(keyAgreement/3) + 20&times;(certificateChain/3) + 15&times;(inventory/3) + 15&times;(timeline/3) + 10&times;(vendorTerms/3) + 10&times;(agility/3), each input 0&ndash;3, weights sum to 100; plus daysTo(iso) = ceil((Date.parse(iso) &minus; now) / 86,400,000)</dd></div>
+        <div><dt>Sample</dt><dd>Key agreement 3, cert chain 0, inventory 2, timeline 3, vendor 1, agility 0 &rarr; 30.00 + 0.00 + 10.00 + 15.00 + 3.33 + 0.00 = 58.33 &rarr; <b>58/100, IN FLIGHT</b>. Clock on 7 Dec 2026: 78 days to Windows P-256 root removal, 98 to Chrome's CA trust change, 1,120 to TEC's 2029 CII milestone</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/india-pq-readiness/">Open build</a>
+        <a href="/builds/tools/india-pq-readiness/spec.md">Spec</a>
+        <a href="/builds/tools/india-pq-readiness/draft.md">Draft</a>
+        <a href="/builds/tools/india-pq-readiness/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>India Biennale '26 &mdash; 22 venues, 108 days, and how many fit in one day</h2><span class="pill">staging</span></div>
       <p class="concept">India Biennale 2026 &mdash; the 23-venue "what's near each venue" board (mapsnearme)</p>
       <dl>
