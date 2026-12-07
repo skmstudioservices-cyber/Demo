@@ -1,7 +1,7 @@
 # 70% of Indian enterprises on Microsoft 365, one 30-hour outage - the dependency audit skmtools is not built to sell
 
 **Verdict given:** WEAK · **Original score:** 25/45 · **Revival:** 3/10
-**Tier:** T1 · **Window:** 14 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42fd732a925f810b86ddc675d7e2cd55
+**Tier:** T1 · **Window:** 14 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42fd732a925f81ada0c6f743a95b6308
 
 ## Where it would live
 

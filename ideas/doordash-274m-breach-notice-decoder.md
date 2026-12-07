@@ -1,7 +1,7 @@
 # DoorDash's 274 million accounts - a breach decoder with no breach index and no Indian exposure
 
 **Verdict given:** WEAK · **Original score:** 19/45 · **Revival:** 2/10
-**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f81c3bbe8e4b751734845
+**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f8191848dddef350f032e
 
 ## Where it would live
 

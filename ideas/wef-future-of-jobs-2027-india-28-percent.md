@@ -1,7 +1,7 @@
 # 28% of Indian job roles change by 2032 - the WEF number with no careers site to hold it
 
 **Verdict given:** WEAK · **Original score:** 21/45 · **Revival:** 3/10
-**Tier:** T1 · **Window:** 20 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f81789a1bf4845c43542b
+**Tier:** T1 · **Window:** 20 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f818ea899fdeff0b417f4
 
 ## Where it would live
 

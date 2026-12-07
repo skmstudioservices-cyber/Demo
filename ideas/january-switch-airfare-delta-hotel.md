@@ -1,7 +1,7 @@
 # The January switch - what waiting two weeks saves on the same route
 
 **Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 6/10
-**Tier:** T2 · **Window:** 20 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42fd732a925f81d9b227-e3169d4b947d
+**Tier:** T2 · **Window:** 20 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/42fd732a925f81d28fd4cb3b208489b7
 
 ## Where it would live
 
