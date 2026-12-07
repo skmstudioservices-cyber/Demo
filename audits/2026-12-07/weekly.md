@@ -69,7 +69,7 @@ Every property with **100 or more impressions** in the window — 15 of 77. "Cli
 
 The previous-audit column is **not** a like-for-like comparison: that window was 31 Oct – 27 Nov, this one is 7 Nov – 4 Dec, and 27 of 28 days differ. It is there to show direction, not change. Only digipincode beats 2% (3.97% at position 7.5) and it is the one site whose ceiling is indexation, not copy.
 
-The 15 rows above carry 268 of 276 clicks and 71,993 of 72,516 impressions. The top ten carry **97.7% of impressions and 90.9% of clicks**.
+The 15 rows above carry 268 of 276 clicks and 71,993 of 72,516 impressions. The top ten carry **97.7% of impressions and 90.9% of clicks**. The per-site gaps sum to 1,173 against the headline 1,174 — that difference is rounding, not a missing site.
 
 ## What is wrong, site by site
 
