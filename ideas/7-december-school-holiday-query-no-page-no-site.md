@@ -1,15 +1,15 @@
 # The 7 December school-holiday query - a dated search with no page and no site
 
-**Verdict given:** WEAK · **Original score:** 17/45 · **Revival:** 1/10
-**Tier:** T0 · **Window:** 2 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f8128b4ffc67b08c5686b
+**Verdict given:** PARK · **Original score:** 27/45 · **Revival:** 5/10
+**Tier:** T0 · **Window:** 90 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42fd732a925f8128b4ffc67b08c5686b
 
 ## Where it would live
 
-Nowhere.
+None.
 
 ## What it is
 
-'dec 7 2026 school holiday list' sat at position 23 in the India Google Trends list on 6 December 2026 22:45 (Trend Calendar, third-party estimate, no volume band published). It is a two-day query with real urgency and no authority publishing a national answer.
+Twelve states have published winter-vacation dates for 2026-27 (Jagran Josh, 6 Dec 2026): J&K up to Class 8 runs 7 December 2026 to 28 February 2027 - 84 days; J&K Classes 9-12 from 14 December to 21 February; Himachal lower areas 24-31 December and winter-closing areas 1 January to 9 February 2027; KVS plains 23 December to 11 January; Delhi and Haryana 1-15 January; UP 31 December to 14 January; Rajasthan 31 December to 10 January; MP 25 December to 4 January; Punjab 22-31 December; Tamil Nadu 24 December to 1 January; Bihar 25-31 December. Jharkhand, Uttarakhand and Chhattisgarh have not notified. District magistrates can extend any of them for cold wave or fog, which is why no single national answer stays right for a week.
 
 ## How to build it
 
@@ -21,7 +21,7 @@ Would need per-state holiday notifications from 36 education departments. Not a 
 
 ## How it earns
 
-Nothing.
+None.
 
 ## Pros
 
@@ -37,7 +37,19 @@ Nothing.
 
 ## The fix
 
-Do not build. The only viable shape is a 36-state holiday calendar that refreshes daily, which is a product, not an asset, and has no buyer.
+Do not build for December 2026. Build the 2027 edition as a 12-row dated table with a 'not yet notified' column and a last-checked stamp, timed for the first week of November 2027, when the queries start and the dates are already published.
+
+## Reuse as
+
+Nothing. This is the example to cite when the next calendar query looks tempting.
+
+## Revisit after
+
+2027-11-15
+
+## Revival score
+
+5/10 — Upgraded from 1 to 5 on 7 December 2026: twelve dated rows now exist in one place, the J&K 84-day break is a genuine outlier worth a headline, and the query returns every December. Still held back by having no site in the portfolio to host it.
 
 ## Keywords
 
@@ -50,18 +62,6 @@ Per-state school holiday notifications.
 ## Risk
 
 A wrong holiday answer has a direct real-world cost. Any page must cite the state notification and timestamp it.
-
-## Reuse as
-
-Nothing. This is the example to cite when the next calendar query looks tempting.
-
-## Revisit after
-
-never - a two-day query with 36 unmaintainable sources and no host site will not become worth building at any future date
-
-## Revival reason
-
-Revival 1 - the data problem is 36 unmaintainable sources and the window is 48 hours. Even a perfect build would miss the query it was built for.
 
 ## Source trend
 
