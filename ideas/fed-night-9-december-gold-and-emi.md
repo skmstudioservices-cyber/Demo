@@ -1,0 +1,57 @@
+# Fed night, 9 December — what a 25bp hike does to your gold and your EMI by Friday
+
+**Verdict given:** PARK · **Notion score:** 28/45 · **Revival score:** 4/10
+**Tier:** T2 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 3 days
+
+## Where it would live
+
+skmtools, secondarily the gold-rate surface already in build. The near-me cluster cannot hold it: a Fed decision ends in no place.
+
+## What it is
+
+The FOMC meets on 9 December 2026 with the dollar index near 105 and the US 10-year above 5%; Indian strategists expect a 25bp hike. The asset is a two-column consequence table: a rupee and gold move on one side, an EMI on a repo-linked home loan on the other, both computed from the same rate change.
+
+## How to build it
+
+A two-input calculator: the Fed move in bps and your outstanding loan, returning the EMI delta and the gold price at which the rupee move nets out. About 4 hours, mostly sourcing the pass-through assumptions.
+
+**Effort:** about 4 hours.
+
+## How it makes money
+
+skmtools audit enquiries, plus gold-loan and gold-savings affiliate already running on the gold surface.
+
+## Pros
+
+- The date is known and sourced, so the page can be live before the event
+- Deterministic arithmetic once the pass-through assumption is stated
+- Reuses the EMI delta table already built for the RBI hike
+
+## Cons
+
+- A Fed decision does not pass through to Indian retail rates in any fixed way, so the whole page rests on an assumption
+- Three-day window: worthless by 11 December
+- Every business newspaper will publish the same consequence table on the morning of 10 December
+
+## The fix — what would make it worth building
+
+Drop the Fed framing and keep the arithmetic: publish it as 'what a 25bp move does to a repo-linked EMI' with no date in the title, then refresh it on every central-bank day. It becomes a permanent tool instead of a dated post.
+
+## As a reusable asset
+
+**Reusable as:** A rate-change-to-EMI widget that any rate story can embed.
+
+**Revisit after:** 2026-12-10
+
+## Why this revival score
+
+4/10. The arithmetic is reusable but the window is three days and the premise needs an assumption the portfolio cannot source. Build the undated version, not this one.
+
+## Carried from the Notion card
+
+- **Compact keywords:** fed rate decision 9 december india impact; gold price after fed meeting; emi after fed rate hike; rupee dollar fed decision. **Demand evidence:** no keyword tool was run for this concept, so no volume figure is claimed.
+- **Money page:** skmtools audit enquiries, plus gold-loan and gold-savings affiliate already running on the gold surface.
+- **Data needed:** FOMC date and expected move (BusinessLine, 7 Dec 2026); dollar index and US 10-year (same); RBI repo at 6.00% after the 4 Dec hike; the bank's repo-linked spread.
+- **Risk:** Financial-advice adjacency. Never predict a rate or a gold price; present arithmetic under a stated assumption.
+- **Source trend:** https://www.thehindubusinessline.com/markets/sensex-nifty-open-higher-as-it-stocks-lead-fed-meet-in-focus/article71785717.ece (2026-12-07)
+- **Notion:** PENDING

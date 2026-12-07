@@ -1,0 +1,31 @@
+{
+  "build_type": "tools",
+  "slug": "square-off-clock",
+  "title": "The Square-Off Clock — your last minute to exit an intraday trade, broker by broker",
+  "concept": "Broker square-off clock after SEBI's 7 December 2026 market-timing change (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/square-off-clock/",
+  "tier": "T0",
+  "score": 35,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-07",
+  "publish_by": "2026-12-08",
+  "hard_stop": "2026-12-31",
+  "window_days": 21,
+  "source_trend": "https://zerodha.com/z-connect/general/changes-to-closing-auction-session-cas",
+  "source_date": "2026-12-02",
+  "formula": "cutoff = the broker's published square-off minute for that position type; minutes_left = cutoff - (IST hours*60 + IST minutes), floored at 0; band = normal if minutes_left > 15, amber if 1-15, red at 0; fee_avoided = broker_square_off_charge * 1.18 (18% GST), or 0 where the broker charges normal brokerage only.",
+  "sample_run": "Zerodha, intraday equity in a stock that has F&O. cutoff = 925 minutes (3:25 pm). At 15:08 IST, now = 908, minutes_left = 17, band normal. At 15:10 IST, now = 910, minutes_left = 15, band amber. At 15:25 IST, minutes_left = 0, band red. fee_avoided = 50 * 1.18 = 59.00. Upstox same position: cutoff 910, fee 75 * 1.18 = 88.50. Groww: cutoff 905, fee 59.00. Angel One: cutoff 910, fee 0.",
+  "verified_against": "The BROKERS table in index.html was extracted and re-run under Node on 7 Dec 2026: all 12 broker/position combinations returned the intended HH:MM (Zerodha 3:25/3:25/3:26 pm; Upstox 3:10/3:25/3:25 pm; Groww 3:05/3:20/3:20 pm; Angel One 3:10/3:10/3:20 pm) and the fee arithmetic returned 59.00 / 88.50 / 59.00 / 0. The IST clock was checked against Intl.DateTimeFormat with timeZone Asia/Kolkata, which returned Mon 15:02 IST at run time.",
+  "self_contained": true,
+  "external_requests": [],
+  "data_status": "Zerodha's row is read from its own support page on 7 December 2026, after the change. Upstox, Groww and Angel One rows are read on 13 October 2026 and carried with that read date in the table and the page copy. They may have moved with the 7 December change. The page says so, per row. Re-reading those three brokers' own pages is a Data Collector job before any re-promotion.",
+  "sources": [
+    "https://zerodha.com/z-connect/general/changes-to-closing-auction-session-cas (Zerodha Z-Connect, 2 Dec 2026)",
+    "https://support.zerodha.com/category/trading-and-markets/trading-faqs/market-sessions/articles/intraday-auto-square-off-timings (read 7 Dec 2026)",
+    "https://www.thehindubusinessline.com/markets/sensex-nifty-open-higher-as-it-stocks-lead-fed-meet-in-focus/article71785717.ece (BusinessLine, 7 Dec 2026, new market timings)",
+    "https://onetradejournal.com/brokers/auto-square-off-times-and-charges (checked 13 Oct 2026)",
+    "NSE circular NSE/CMTR/74466 of 29 May 2026, as summarised in the onetradejournal comparison"
+  ]
+}

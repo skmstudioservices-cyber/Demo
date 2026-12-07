@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The Square-Off Clock &mdash; your last minute to exit an intraday trade, broker by broker</h2><span class="pill">staging</span></div>
+      <p class="concept">Broker square-off clock after SEBI's 7 December 2026 market-timing change (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/square-off-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>minutes_left = cutoff &minus; (IST hour&times;60 + IST minute), floored at 0; band normal &gt;15 min, amber 1&ndash;15, red at 0; fee_avoided = square_off_charge &times; 1.18 (18% GST)</dd></div>
+        <div><dt>Sample</dt><dd>Zerodha, intraday equity in an F&amp;O stock, at 15:08 IST &rarr; cut-off 3:25 pm, <b>17 minutes left</b>, fee avoided &yen;50 &times; 1.18 = <b>&#8377;59.00</b>. At 15:10 &rarr; 15 minutes, amber. Upstox same position &rarr; 3:10 pm, &#8377;88.50</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/square-off-clock/">Open build</a>
+        <a href="/builds/tools/square-off-clock/spec.md">Spec</a>
+        <a href="/builds/tools/square-off-clock/draft.md">Draft</a>
+        <a href="/builds/tools/square-off-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>India's post-quantum readiness board &mdash; six inputs, one score, and the date that binds you</h2><span class="pill">staging</span></div>
       <p class="concept">India's post-quantum readiness board &mdash; how many of the country's top domains pass a PQ handshake (skmtools)</p>
       <dl>
