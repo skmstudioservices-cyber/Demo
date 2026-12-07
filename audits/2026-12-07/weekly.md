@@ -28,7 +28,7 @@ Today's property list: **83 entries — 77 `siteOwner`, 6 `siteUnverifiedUser`**
 
 | Property | Last seen as `siteOwner` | What it was doing | What to do |
 |---|---|---|---|
-| `https://demo-vmv.pages.dev/` | **30 November 2026** — present and owned in both the 28 Nov and 30 Nov audits | 1 click, 2 impressions in the 31 Oct – 27 Nov window; 50% CTR on two impressions is noise, not a finding | **Decide, do not ignore.** This is the Demo repo's earlier Pages project; the hub now serves `skm-lab.pages.dev`. If it is superseded, delete the property and stop carrying it — it will never have search data. If it is still a live public surface, re-add and re-verify (the meta tag is usually already in the `<head>`, so it is one click). It contributes nothing to the table either way, but a property that vanishes from an audit is how a real site goes dark unnoticed. |
+| `https://demo-vmv.pages.dev/` | **30 November 2026** — present and owned in both the 28 Nov and 30 Nov audits | 1 click, 2 impressions in the 31 Oct – 27 Nov window; 50% CTR on two impressions is noise, not a finding | **Decide, do not ignore.** This is the Demo repo's earlier Pages project; the hub now serves `skm-lab.pages.dev`. If it is superseded, delete the property and stop carrying it — it will never have search data. If it is still a live public surface, re-add and re-verify (the meta tag is usually already in the head section, so it is one click). It contributes nothing to the table either way, but a property that vanishes from an audit is how a real site goes dark unnoticed. |
 
 ### (c) The six still unverified
 
