@@ -53,4 +53,4 @@ Nothing makes this safe enough to be worth the exposure. If an aviation property
 - **Data needed:** The company's audited FY26 results and its exchange filings; DGCA data on carriers that ceased operations.
 - **Risk:** High. Any statement about a named listed company's solvency must be attributed to its own filings and dated, never characterised.
 - **Source trend:** https://www.prabhatkhabar.com/national/7-december-top-20-news-rahul-gandhi-ladakh-election-kirti-azad (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f81b2a06fc83eecb3e849

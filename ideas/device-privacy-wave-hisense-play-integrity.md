@@ -53,4 +53,4 @@ Neither. If the owner ever wants a consumer-tech surface, the first page is not 
 - **Data needed:** Each vendor's published privacy policy and telemetry documentation; Google's Play Integrity documentation.
 - **Risk:** Defamation and vendor-relations risk. Every claim about a named brand must be attributed to the reporting and to the vendor's own documentation, never stated as established fact.
 - **Source trend:** https://news.ycombinator.com/front?day=2026-12-07 (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f81c0a291d52e72d17e0d

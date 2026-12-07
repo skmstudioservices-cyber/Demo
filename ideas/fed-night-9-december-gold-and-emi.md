@@ -54,4 +54,4 @@ Drop the Fed framing and keep the arithmetic: publish it as 'what a 25bp move do
 - **Data needed:** FOMC date and expected move (BusinessLine, 7 Dec 2026); dollar index and US 10-year (same); RBI repo at 6.00% after the 4 Dec hike; the bank's repo-linked spread.
 - **Risk:** Financial-advice adjacency. Never predict a rate or a gold price; present arithmetic under a stated assumption.
 - **Source trend:** https://www.thehindubusinessline.com/markets/sensex-nifty-open-higher-as-it-stocks-lead-fed-meet-in-focus/article71785717.ece (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f8121ae78ff6e0f22af08

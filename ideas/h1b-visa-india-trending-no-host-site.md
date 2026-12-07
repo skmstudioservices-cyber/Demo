@@ -53,4 +53,4 @@ Do not. Immigration content is legal advice adjacency with a named-author requir
 - **Data needed:** USCIS published rules, the Federal Register, and the US embassy's own appointment calendar.
 - **Risk:** High. Immigration guidance is licensed advice in most jurisdictions. Attribution to USCIS is mandatory on every row.
 - **Source trend:** https://glyphsignal.com/google-trends/in (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f81aea1a1c50e4f47459b

@@ -54,4 +54,4 @@ Invert it: make the card private by default and generate a *comparison* card ins
 - **Data needed:** The business's own Search Console impressions, clicks, position and best month; the city median from the portfolio's aggregate data.
 - **Risk:** Privacy. Never publish a business's numbers without an explicit opt-in, and never compare two named businesses.
 - **Source trend:** https://www.producthunt.com/leaderboard/daily/2026/12/6 (2026-12-06)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f813996ddc62a43b49344

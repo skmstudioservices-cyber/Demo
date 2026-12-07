@@ -53,4 +53,4 @@ Not a page — a feed. A 'government recruitment closing this week' tracker on e
 - **Data needed:** The official Bihar Vidhan Sabha notification: post count, eligibility, fee, last date.
 - **Risk:** Low, but never state a deadline the recruiting body has not published, and never publish an application link that is not the official one.
 - **Source trend:** https://trendoday.com/google-trends/in (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f8192a8afe38d0c46bc31

@@ -54,4 +54,4 @@ Do not build a generic airport site. Build the transfer page: 'how to get from <
 - **Data needed:** OSM aerodrome extract; IATA codes; terminal counts; distance from city centre; the ground-transport options and their first-service times.
 - **Risk:** Low. Do not publish live flight status without a feed, and do not imply a taxi partner you do not have.
 - **Source trend:** https://newsonair.gov.in/bulletins-detail-category/morning-news/ (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f8149b380d2798bb83b9d

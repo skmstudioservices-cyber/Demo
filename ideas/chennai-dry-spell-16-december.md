@@ -52,4 +52,4 @@ Nothing. This is a weather bulletin, not an asset. The buildable version — a C
 - **Data needed:** IMD district rainfall data; Chennai Metro Water reservoir levels.
 - **Risk:** Low, but a weather page must not become a water-shortage panic page.
 - **Source trend:** https://news.dtnext.in/dt-next/20261207 (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f818388b6fe5381dac8e3

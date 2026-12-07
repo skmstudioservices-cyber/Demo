@@ -54,4 +54,4 @@ Build it without El Niño in the title: 'Delhi's bad-air days, this winter vs la
 - **Data needed:** CPCB historical AQI by city and day; the India Meteorological Department's winter outlook; the El Niño state from NOAA.
 - **Risk:** Low if framed as a comparison. High if framed as a forecast, because a wrong seasonal forecast on a health-adjacent page is worse than no page.
 - **Source trend:** https://trendoday.com/google-trends/in (2026-12-07)
-- **Notion:** PENDING
+- **Notion:** https://app.notion.com/p/42fd732a925f8110a1fadc8a5348f84a
