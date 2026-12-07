@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The post-quantum deadline board — 0 of 5 Indian regulators have published a date</title>
+<meta name="description" content="Every dated post-quantum deadline that touches an Indian organisation, the weight each one carries, and the 15 March 2027 certificate cliff that arrives first. Arithmetic shown.">
+<style>
+:root{
+  --bg:#f4f2ec; --surface:#fffdf7; --surface2:#faf7ee;
+  --ink:#191c19; --dim:#6b6f66; --faint:#96998f;
+  --rule:#ded8c9; --rule-strong:#c9c1ad;
+  --teal:#0d5f5a; --teal-soft:#dceae7; --teal-deep:#08423e;
+  --brick:#a33a22; --brick-soft:#f5e2dc;
+  --ochre:#8a6a1c; --ochre-soft:#f3ead2;
+  --indigo:#2b4a86; --indigo-soft:#e2e8f4;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141614; --surface:#1b1e1b; --surface2:#20241f;
+    --ink:#eeeae0; --dim:#a09c92; --faint:#726f66;
+    --rule:#2e332d; --rule-strong:#454b42;
+    --teal:#63c2b6; --teal-soft:#1c2f2c; --teal-deep:#a8ded6;
+    --brick:#e0836c; --brick-soft:#33211c;
+    --ochre:#d8b25f; --ochre-soft:#2f2818;
+    --indigo:#93aede; --indigo-soft:#1e2534;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.62}
+.wrap{max-width:1000px;margin:0 auto;padding:38px 20px 90px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.kicker::before{content:"";width:9px;height:9px;background:var(--teal);flex:none}
+h1{font-size:clamp(1.75rem,4.1vw,2.75rem);line-height:1.06;letter-spacing:-.027em;margin:15px 0 14px;font-weight:600;max-width:24ch}
+.lede{font-size:1.05rem;color:var(--dim);max-width:68ch;margin:0 0 26px}
+.lede b{color:var(--ink);font-weight:600}
+h2{font-size:1.15rem;margin:0 0 6px;letter-spacing:-.012em;font-weight:600}
+h3{font-size:.97rem;margin:20px 0 7px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+hr{border:0;border-top:1px solid var(--rule);margin:34px 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--rule-strong);background:var(--surface);margin:0 0 30px}
+.hero-main{padding:24px 26px;border-right:1px solid var(--rule)}
+.hero-side{padding:24px 26px;background:var(--surface2)}
+.bignum{font-family:var(--mono);font-size:clamp(3rem,9vw,4.4rem);line-height:.9;letter-spacing:-.05em;font-weight:600;color:var(--teal-deep);font-variant-numeric:tabular-nums}
+.bignum small{font-size:.32em;letter-spacing:0;color:var(--dim);font-weight:400;display:block;margin-top:10px;line-height:1.4}
+.hero-side .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dotted var(--rule);font-size:.9rem}
+.hero-side .row:last-child{border-bottom:0}
+.hero-side .row span:first-child{color:var(--dim)}
+.hero-side .row b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600}
+.panel{border:1px solid var(--rule);background:var(--surface);padding:22px 24px;margin:0 0 22px}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint)}
+/* ---- rail ---- */
+.rail{display:grid;gap:0;border-top:1px solid var(--rule)}
+.ev{display:grid;grid-template-columns:104px 1fr 74px 62px;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.ev .d{font-family:var(--mono);font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.01em}
+.ev .d em{display:block;font-style:normal;color:var(--faint);font-size:.72rem;margin-top:2px}
+.ev .what b{font-weight:600;display:block;font-size:.95rem;line-height:1.4}
+.ev .what span{font-size:.79rem;color:var(--dim);display:block;margin-top:3px}
+.ev .days{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-size:1rem;font-weight:600}
+.ev .days em{display:block;font-style:normal;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-top:2px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border:1px solid;white-space:nowrap;text-align:center}
+.chip.browser{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+.chip.roadmap{color:var(--teal);border-color:var(--teal);background:var(--teal-soft)}
+.chip.voluntary{color:var(--ochre);border-color:var(--ochre);background:var(--ochre-soft)}
+.chip.binding{color:var(--brick);border-color:var(--brick);background:var(--brick-soft)}
+.chip.none{color:var(--brick);border-color:var(--brick);background:var(--brick-soft)}
+.ev.muted .what b{color:var(--dim);font-weight:400}
+/* ---- controls ---- */
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+input[type=date],input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--rule-strong);background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.9rem;border-radius:0}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--rule-strong)}
+.seg button{flex:1;padding:8px 6px;border:0;background:var(--bg);color:var(--dim);font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule-strong)}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#0b1412}}
+.hint{font-size:.76rem;color:var(--faint);margin:6px 0 0;font-family:var(--mono)}
+/* ---- results ---- */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 0}
+.res{background:var(--surface2);padding:16px 16px 14px}
+.res .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);line-height:1.5;min-height:28px}
+.res .val{font-family:var(--mono);font-size:1.62rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:600;margin:4px 0 2px;color:var(--teal-deep)}
+.res .val.alert{color:var(--brick)}
+.res .sub{font-size:.74rem;color:var(--dim);line-height:1.45}
+.verdict{margin:18px 0 0;padding:13px 16px;border-left:3px solid var(--teal);background:var(--teal-soft);font-size:.92rem}
+.verdict.alert{border-left-color:var(--brick);background:var(--brick-soft)}
+.verdict b{font-weight:600}
+.work{font-family:var(--mono);font-size:.79rem;line-height:1.85;background:var(--surface2);border:1px solid var(--rule);padding:15px 17px;margin:16px 0 0;overflow-x:auto;white-space:pre-wrap;color:var(--ink)}
+.work .c{color:var(--faint)}
+.work .hl{color:var(--teal);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0 0}
+th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:400;padding:7px 8px 7px 0;border-bottom:1px solid var(--rule-strong)}
+td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:var(--mono);color:var(--teal)}
+details[open] summary::before{content:"− "}
+details p{margin:9px 0 0;font-size:.9rem;color:var(--dim)}
+details p b{color:var(--ink);font-weight:600}
+.srclist{font-size:.82rem;color:var(--dim);padding-left:0;list-style:none}
+.srclist li{padding:7px 0;border-bottom:1px dotted var(--rule);line-height:1.55}
+.srclist b{color:var(--ink);font-weight:600}
+.note{font-size:.82rem;color:var(--dim);border-left:2px solid var(--rule-strong);padding:2px 0 2px 12px;margin:14px 0}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;font-family:var(--mono);font-size:.75rem;color:var(--faint);letter-spacing:.03em}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}.hero-main{border-right:0;border-bottom:1px solid var(--rule)}
+  .results{grid-template-columns:1fr 1fr}
+  .controls{grid-template-columns:1fr}
+  .ev{grid-template-columns:86px 1fr;gap:8px}
+  .ev .days{grid-column:2;text-align:left}.ev .chip{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">Post-quantum deadline board · checked 8 December 2026</div>
+<h1>The date that breaks your website arrives 1,022 days before the date you were told about</h1>
+<p class="lede">On 5 December 2026 OpenAI and Anthropic said they had moved their own post-quantum migration forward to <b>the first half of 2027</b>. India's regulators still have not published a binding date. What <em>does</em> bind you is smaller and sooner: Chrome stops trusting ECDSA P-256 certificate authorities on <b>15 March 2027</b>. This board lists every dated deadline, the weight each carries, and does the arithmetic for your own profile.</p>
+
+<div class="hero">
+  <div class="hero-main">
+    <div class="bignum">0 of 5<span style="font-size:.28em;letter-spacing:0;display:block;color:var(--dim);font-weight:400;margin-top:6px;line-height:1.4">Indian regulators with a published, binding post-quantum migration date</span></div>
+    <p style="margin:16px 0 0;font-size:.9rem;color:var(--dim)">RBI, SEBI, IRDAI, NPCI, MeitY/CERT-In — each checked against its own instrument, not a news summary. CERT-In's advisory of 4 December 2026 is <em>Critical</em> severity and explicitly sets no dates. RBI's Q-SAFE committee report is still unpublished. <a href="#sources">Sources and dates</a></p>
+  </div>
+  <div class="hero-side">
+    <div class="row"><span>Days to the certificate cliff</span><b id="heroDays">—</b></div>
+    <div class="row"><span>Chrome P-256 CA certificates in the wild</span><b>330</b></div>
+    <div class="row"><span>…of which expire in time</span><b>&gt;99%</b></div>
+    <div class="row"><span>Share of unexpired TLS certs affected</span><b>~25%</b></div>
+    <div class="row"><span>Labs' own migration target</span><b>H1 2027</b></div>
+    <div class="row"><span>Roadmap: CII full adoption</span><b>2029</b></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h2>The board — every dated deadline, and what it binds</h2>
+    <span class="eyebrow">weight: binding 1.0 · browser 0.9 · roadmap 0.6 · voluntary 0.3</span>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="note">A row marked <span class="chip roadmap">roadmap</span> is a national strategy milestone, not a rule. The TEC report of May 2026 gives <em>years</em> only, so this board reads each milestone as 31 December of its stated year — an assumption of this page, labelled as one. A row marked <span class="chip voluntary">voluntary</span> is a company's promise about its own systems and binds nobody else.</p>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h2>Do the arithmetic for your own profile</h2>
+    <span class="eyebrow">nothing leaves this page</span>
+  </div>
+  <div class="controls">
+    <div>
+      <label for="asof">As-of date</label>
+      <input type="date" id="asof" value="2026-12-08">
+    </div>
+    <div>
+      <label>Your sector track</label>
+      <div class="seg" id="sector">
+        <button data-v="cii" aria-pressed="true">CII (BFSI, gov, power, telecom, transport)</button>
+        <button data-v="other" aria-pressed="false">Other enterprise</button>
+      </div>
+      <p class="hint">CII track: milestones 2027 / 2028 / 2029. Other: 2028 / 2030 / 2033.</p>
+    </div>
+    <div>
+      <label for="retention">Longest data retention, years</label>
+      <input type="number" id="retention" value="12" min="0" max="40" step="1">
+      <p class="hint">How long records you hold today must stay confidential.</p>
+    </div>
+    <div>
+      <label>Does your certificate chain use a P-256 CA?</label>
+      <div class="seg" id="p256">
+        <button data-v="yes" aria-pressed="true">Yes / don't know</button>
+        <button data-v="no" aria-pressed="false">No</button>
+      </div>
+      <p class="hint">Check: address bar → Connection is secure → Certificate → Details → each CA cert's key.</p>
+    </div>
+  </div>
+
+  <div class="results">
+    <div class="res">
+      <div class="lab">Nearest dated event that applies to you</div>
+      <div class="val" id="rNearest">—</div>
+      <div class="sub" id="rNearestSub">days</div>
+    </div>
+    <div class="res">
+      <div class="lab">Weighted centre of gravity of your deadlines</div>
+      <div class="val" id="rCentre">—</div>
+      <div class="sub" id="rCentreSub">days</div>
+    </div>
+    <div class="res">
+      <div class="lab">Gap: roadmap date minus the date that breaks you</div>
+      <div class="val" id="rGap">—</div>
+      <div class="sub" id="rGapSub">days</div>
+    </div>
+    <div class="res">
+      <div class="lab">90-day renewal windows left before the cliff</div>
+      <div class="val" id="rWindows">—</div>
+      <div class="sub" id="rWindowsSub">routine renewals</div>
+    </div>
+    <div class="res">
+      <div class="lab">Data that outlives your own roadmap</div>
+      <div class="val" id="rExposure">—</div>
+      <div class="sub" id="rExposureSub">years of retention past full adoption</div>
+    </div>
+    <div class="res">
+      <div class="lab">Certificate issued today, 90-day validity</div>
+      <div class="val" id="rCert">—</div>
+      <div class="sub" id="rCertSub">expiry against the cliff</div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict">—</div>
+  <pre class="work" id="work">—</pre>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>What actually binds an Indian organisation today</h2></div>
+  <p><b>No regulator has set a post-quantum migration date.</b> That is the finding, and it is not a reason to wait. Three things already bite:</p>
+  <table>
+    <thead><tr><th>Instrument</th><th>What it says</th><th>Does it set a date?</th></tr></thead>
+    <tbody>
+      <tr><td>CERT-In advisory CIAD-2026-0063, 4 Dec 2026</td><td>Critical severity. Inventory your cryptographic assets, prioritise RSA / DH / ECC, migrate to ML-KEM-1024 and ML-DSA-87 in hybrid. Website operators: check for ECDSA P-256 in the chain, move to TLS 1.3 with X25519MLKEM768, automate issuance with ACME.</td><td class="num">No</td></tr>
+      <tr><td>RBI cyber directions, 31 Jul 2026, para 140</td><td>Algorithms, key lengths and cipher suites "shall be strong", using standards that are not deprecated or demonstrated to be insecure. Once a body deprecates a quantum-vulnerable algorithm, this becomes a compliance question.</td><td class="num">No</td></tr>
+      <tr><td>SEBI CSCRF, 20 Aug 2024</td><td>Names post-quantum risk in risk assessments; Box Item 7 asks for a cryptographic asset inventory with critical assets prioritised for PQC migration.</td><td class="num">No</td></tr>
+      <tr><td>RBI Q-SAFE expert committee, 25 May 2026</td><td>Report due within six months of its first meeting. Not published.</td><td class="num">Pending</td></tr>
+      <tr><td>TEC / National Quantum Mission, May 2026</td><td>CII: foundations 2027, high-priority migration 2028, full adoption 2029. Other enterprises: 2028, 2030, 2033.</td><td class="num">Roadmap only</td></tr>
+      <tr><td>Chrome Root Program, 3 Dec 2026</td><td>From 00:00 UTC 15 Mar 2027, block any TLS certificate whose chain includes a CA certificate with an ECDSA P-256 key. Full-page interstitial. Applies regardless of issue or expiry date.</td><td class="num">Yes — 2027-03-15</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Two claims that must never be paraphrased away: OpenAI and Anthropic say the weaknesses they found "aren't an immediate threat to the public", and the NSA says the threat is not immediate and widespread. Neither company has published the mathematics. Nothing here says RSA, ECDSA or ML-KEM is broken, and this page makes no such claim.</p>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Questions people actually type</h2></div>
+  <details><summary>Is there a post-quantum deadline for Indian companies?</summary>
+    <p>Not a binding one. CERT-In's 4 December 2026 advisory is rated Critical and recommends a time-bound migration strategy, but sets no date. The National Quantum Mission roadmap gives years — 2027, 2028, 2029 for critical infrastructure; 2028, 2030, 2033 for everyone else. Treat those as planning targets until a sector regulator adopts them.</p></details>
+  <details><summary>What happens on 15 March 2027?</summary>
+    <p>Chrome intends to stop trusting any CA certificate in the chain that uses an ECDSA P-256 key. Affected sites get a full-page interstitial, and with HSTS they become unreachable in Chrome. Leaf certificates with P-256 keys are not affected — only CA certificates in the chain.</p></details>
+  <details><summary>How many sites are affected?</summary>
+    <p>Chrome counted about 330 subordinate CA certificates and 3 roots, run by 8 CA owners, covering roughly 25% of unexpired TLS certificates it trusts as of 2 December 2026. More than 99% of those certificates expire before 15 March 2027, so routine renewal handles most of it — the risk sits in the remainder and in chains that renew from the same P-256 CA.</p></details>
+  <details><summary>Why does a 90-day certificate issued on 15 December 2026 matter?</summary>
+    <p>Because it expires on 15 March 2027 — the same day Chrome stops trusting it. Issued on or after that date from a P-256 CA, a 90-day certificate is still valid when it stops working. That is Chrome's own example, and the certificate calculator above reproduces it.</p></details>
+  <details><summary>What is harvest-now-decrypt-later, in one line?</summary>
+    <p>An adversary records encrypted traffic today and decrypts it once a machine exists that can break the key exchange. It is why CERT-In names HNDL as the urgency argument even though no such machine is publicly available: the confidentiality life of the data, not the date of the machine, is what decides your exposure.</p></details>
+  <details><summary>Does this page tell me my encryption is broken?</summary>
+    <p>No. It lists published deadlines and does date arithmetic. Whether a specific algorithm is weak is a question for the standards bodies and the labs that made the findings, and neither has published its method.</p></details>
+</div>
+
+<div class="panel" id="sources">
+  <div class="panel-head"><h2>Sources, with dates</h2><span class="eyebrow">every number above traces to one of these</span></div>
+  <ul class="srclist">
+    <li><b>Joint statement from OpenAI and Anthropic on recent advances in cryptography</b> — 5 Dec 2026. Migration of their own systems brought forward "from several years out to the first half of 2027", critical systems earlier. openai.com/index/joint-statement-recent-advances-cryptography/</li>
+    <li><b>CERT-In advisory CIAD-2026-0063, "Advancing Cryptographic Security in the Era of Artificial Intelligence (AI) and Quantum Computing"</b> — issued 4 Dec 2026, severity Critical. Eight recommended measures, four additional measures for website operators, four-phase migration roadmap, ML-KEM-1024 / ML-DSA-87. Sets no dates.</li>
+    <li><b>Chrome Root Program, "Chrome will soon block certificate chains that include P-256 CA keys"</b> — 3 Dec 2026: 330 subordinate CA certificates, 3 roots, 8 CA owners, ~25% of unexpired TLS certificates, >99% expiring before the cutoff. Google Security Blog, "Keeping HTTPS Connections Safe in Chrome", 3 Dec 2026.</li>
+    <li><b>TEC, "Quantum Safe Ecosystem in India"</b> — May 2026. CII milestones 2027 / 2028 / 2029; other enterprises 2028 / 2030 / 2033; CBOM in procurement from FY2026-27, mandatory from FY2027-28 as a recommendation to buyers.</li>
+    <li><b>RBI press release, Q-SAFE expert committee</b> — 25 May 2026. Report within six months of the first meeting; not published as of 8 Dec 2026.</li>
+    <li><b>RBI (Commercial Banks) Cybersecurity, Technology: Risk, Resilience and Assurance Framework Directions, 2026</b> — 31 Jul 2026, para 140. SEBI CSCRF — 20 Aug 2024, Box Item 7.</li>
+    <li><b>Analysis of which Indian instruments bind</b> — CipherStance, 7 Oct 2026 ("no Indian regulator has set a binding post-quantum migration date"); PQC Security, 1 Oct 2026 (IRDAI and NPCI have issued no instrument of their own).</li>
+    <li><b>Medianama, "CERT-In calls for post-quantum cryptography: why it matters"</b> — 7 Dec 2026; <b>Moneycontrol</b> — 4 Dec 2026; <b>The Times of India</b> — 7 Dec 2026; <b>The Economic Times</b> — 5 Dec 2026.</li>
+  </ul>
+  <p class="note">Prices, dates and counts are as published on the dates shown. This board is a record, not a forecast: when a regulator publishes a date, the row changes and the note says so.</p>
+</div>
+
+<footer>
+  Staging build · skm-lab · not indexed · board checked 2026-12-08 · arithmetic recomputes in your browser, no network requests
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CLIFF = "2027-03-15";
+  var EVENTS = [
+    {d:"2027-03-15", what:"Chrome stops trusting ECDSA P-256 CA keys", kind:"browser", w:0.9,
+     who:"any HTTPS site whose chain has a P-256 CA certificate", src:"Chrome Root Program, 3 Dec 2026", sectors:["cii","other"]},
+    {d:"2027-06-30", what:"OpenAI and Anthropic finish their own migration (H1 2027)", kind:"voluntary", w:0.3,
+     who:"those two companies' own systems — binds nobody else", src:"Joint statement, 5 Dec 2026", sectors:[]},
+    {d:"2027-12-31", what:"National roadmap: CII foundations milestone (2027)", kind:"roadmap", w:0.6,
+     who:"critical information infrastructure — BFSI, government, power, telecom, transport", src:"TEC, May 2026", sectors:["cii"]},
+    {d:"2028-12-31", what:"CII high-priority migration (2028) · non-CII foundations (2028)", kind:"roadmap", w:0.6,
+     who:"both tracks", src:"TEC, May 2026", sectors:["cii","other"]},
+    {d:"2029-12-31", what:"CII full post-quantum adoption (2029)", kind:"roadmap", w:0.6,
+     who:"critical information infrastructure", src:"TEC, May 2026", sectors:["cii"]},
+    {d:"2030-12-31", what:"Non-CII high-priority migration (2030)", kind:"roadmap", w:0.6,
+     who:"enterprises outside CII", src:"TEC, May 2026", sectors:["other"]},
+    {d:"2033-12-31", what:"Non-CII full post-quantum adoption (2033)", kind:"roadmap", w:0.6,
+     who:"enterprises outside CII", src:"TEC, May 2026", sectors:["other"]}
+  ];
+
+  function dayOf(iso){ return Date.parse(iso + "T00:00:00Z"); }
+  function days(fromIso, toIso){ return Math.round((dayOf(toIso) - dayOf(fromIso)) / 86400000); }
+  function addDays(iso, n){ return new Date(dayOf(iso) + n*86400000).toISOString().slice(0,10); }
+  function fmt(n){ return n.toLocaleString("en-IN"); }
+  function dmy(iso){ var p = iso.split("-"); return p[2]+"."+p[1]+"."+p[0]; }
+
+  var state = { asof:"2026-12-08", sector:"cii", retention:12, p256:"yes" };
+
+  function renderRail(){
+    var rail = document.getElementById("rail");
+    var html = "";
+    EVENTS.forEach(function(e){
+      var n = days(state.asof, e.d);
+      var mine = e.sectors.indexOf(state.sector) !== -1;
+      html += '<div class="ev'+(mine?"":" muted")+'">'
+        + '<div class="d">'+dmy(e.d)+'<em>'+(mine?"yours":"not yours")+'</em></div>'
+        + '<div class="what"><b>'+e.what+'</b><span>'+e.who+' · '+e.src+'</span></div>'
+        + '<div class="days">'+(n>=0?fmt(n):"—")+'<em>days</em></div>'
+        + '<div class="chip '+e.kind+'">'+e.kind+'</div></div>';
+    });
+    html += '<div class="ev muted"><div class="d">no date<em>pending</em></div>'
+      + '<div class="what"><b>RBI Q-SAFE committee report</b><span>Due within six months of its first meeting; unpublished as of 8 Dec 2026 · RBI, 25 May 2026</span></div>'
+      + '<div class="days">—<em>days</em></div><div class="chip none">unpublished</div></div>';
+    rail.innerHTML = html;
+  }
+
+  function compute(){
+    var mine = EVENTS.filter(function(e){ return e.sectors.indexOf(state.sector) !== -1; });
+    var nearest = mine[0], nearestDays = days(state.asof, nearest.d);
+    var num = 0, den = 0;
+    mine.forEach(function(e){ num += e.w * days(state.asof, e.d); den += e.w; });
+    var centre = num / den;
+    var full = state.sector === "cii" ? "2029-12-31" : "2033-12-31";
+    var fullDays = days(state.asof, full);
+    var gap = fullDays - nearestDays;
+    var windows = Math.floor(nearestDays / 90);
+    var yearsToFull = fullDays / 365.25;
+    var exposure = state.retention - yearsToFull;
+    var certExpiry = addDays(state.asof, 90);
+    var diesOn = certExpiry < CLIFF ? certExpiry : CLIFF;
+    var daysLost = Math.max(0, days(CLIFF, certExpiry));
+
+    document.getElementById("heroDays").textContent = fmt(days("2026-12-08", CLIFF));
+    document.getElementById("rNearest").textContent = fmt(nearestDays);
+    document.getElementById("rNearestSub").textContent = "days to "+dmy(nearest.d)+" ("+nearest.kind+")";
+    document.getElementById("rCentre").textContent = fmt(Math.round(centre));
+    document.getElementById("rCentreSub").textContent = "weighted mean of "+mine.length+" rows, weights sum "+den.toFixed(1);
+    document.getElementById("rGap").textContent = fmt(gap);
+    document.getElementById("rGapSub").textContent = "days from 15.03.2027 to "+dmy(full);
+    document.getElementById("rWindows").textContent = fmt(windows);
+    document.getElementById("rWindowsSub").textContent = windows === 1 ? "one routine 90-day renewal fits" : "routine 90-day renewals that fit";
+    document.getElementById("rExposure").textContent = (exposure>0?"+":"") + exposure.toFixed(2);
+    document.getElementById("rExposureSub").textContent = state.retention+" years held − "+yearsToFull.toFixed(2)+" years to full adoption";
+    document.getElementById("rCert").textContent = dmy(diesOn);
+    document.getElementById("rCertSub").textContent = daysLost>0
+      ? "expires "+dmy(certExpiry)+", dies "+daysLost+" days early in Chrome"
+      : (state.p256==="no" ? "unaffected if no P-256 CA in the chain" : "expires before the cliff — still valid on the day");
+
+    var v = document.getElementById("verdict");
+    if(state.p256 === "yes"){
+      v.className = "verdict alert";
+      v.innerHTML = "<b>You have a dated job before anything else.</b> With a P-256 CA certificate somewhere in your chain, 15 March 2027 is the only date on this board that breaks a live website on a stated day. "
+        + "From "+dmy(state.asof)+" that is <b>"+fmt(nearestDays)+" days</b>, or <b>"+windows+"</b> routine 90-day renewal window"
+        + (windows===1?"":"s") + " if your CA leaves the decision to you. The roadmap date you were probably quoted is <b>"+fmt(gap)+" days later</b>.";
+    } else {
+      v.className = "verdict";
+      v.innerHTML = "<b>No certificate cliff in your chain.</b> Nothing on this board breaks a live site on a stated day for you. The nearest obligation is the "+state.sector.toUpperCase()+" roadmap milestone in "+fmt(nearestDays)+" days — a planning target, not a rule, until a regulator adopts it. "
+        + "Your retention exposure is <b>"+(exposure>0?"+"+exposure.toFixed(2):exposure.toFixed(2))+" years</b>.";
+    }
+
+    document.getElementById("work").innerHTML =
+      '<span class="c">// as-of '+state.asof+' · sector '+state.sector+' · retention '+state.retention+' y · P-256 CA: '+state.p256+'</span>\n'
+      + 'days(x)            = round((Date.parse(x+"T00:00:00Z") − Date.parse(asof+"T00:00:00Z")) / 86400000)\n'
+      + 'nearest            = min(days(e) for e in rows where e applies to you)\n'
+      + '                   = days('+nearest.d+') = <span class="hl">'+fmt(nearestDays)+'</span>\n'
+      + 'centre             = Σ(weight × days) / Σ(weight)\n'
+      + '                   = ('+mine.map(function(e){return e.w+"×"+days(state.asof,e.d);}).join(' + ')+') / '+den.toFixed(1)+'\n'
+      + '                   = '+num.toFixed(1)+' / '+den.toFixed(1)+' = <span class="hl">'+centre.toFixed(2)+'</span> days\n'
+      + 'full adoption      = '+full+' → '+fmt(fullDays)+' days = '+yearsToFull.toFixed(4)+' years (÷365.25)\n'
+      + 'gap                = '+fmt(fullDays)+' − '+fmt(nearestDays)+' = <span class="hl">'+fmt(gap)+'</span> days\n'
+      + 'windows            = floor('+nearestDays+' / 90) = <span class="hl">'+windows+'</span>\n'
+      + 'exposure           = retention − yearsToFull = '+state.retention+' − '+yearsToFull.toFixed(4)+' = <span class="hl">'+exposure.toFixed(4)+'</span> years\n'
+      + 'cert expiry        = '+state.asof+' + 90 d = '+certExpiry+'\n'
+      + 'dies on            = min(cert expiry, 2027-03-15) = '+diesOn+(daysLost>0?'  (dies '+daysLost+' days before it expires)':'');
+  }
+
+  function seg(id, key){
+    var box = document.getElementById(id);
+    box.addEventListener("click", function(ev){
+      var b = ev.target.closest("button"); if(!b) return;
+      [].forEach.call(box.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+      state[key] = b.getAttribute("data-v"); compute();
+    });
+  }
+
+  document.getElementById("asof").addEventListener("change", function(e){
+    if(e.target.value){ state.asof = e.target.value; renderRail(); compute(); }
+  });
+  document.getElementById("retention").addEventListener("input", function(e){
+    var v = parseInt(e.target.value,10); if(!isNaN(v)){ state.retention = Math.max(0, Math.min(40, v)); compute(); }
+  });
+  seg("sector","sector"); seg("p256","p256");
+
+  renderRail(); compute();
+})();
+</script>
+</body>
+</html>

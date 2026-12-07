@@ -747,6 +747,21 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>The post-quantum deadline board &mdash; 0 of 5 Indian regulators have published a date</h2><span class="pill">staging</span></div>
+      <p class="concept">The post-quantum deadline board &mdash; OpenAI and Anthropic pulled their own migration to H1 2027, and Indian regulators still have not published (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-deadline-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-26</dd></div>
+        <div><dt>Computes</dt><dd>days(x) = round((Date.parse(x+&#39;T00:00:00Z&#39;) &minus; Date.parse(asof+&#39;T00:00:00Z&#39;)) / 86400000); nearest = min(days) over rows applying to your sector; centre = &Sigma;(weight &times; days) / &Sigma;(weight), with binding 1.0, browser 0.9, roadmap 0.6, voluntary 0.3; gap = days(full adoption) &minus; days(2027-03-15); windows = floor(nearest/90); exposure = retention &minus; days(full adoption)/365.25</dd></div>
+        <div><dt>Sample</dt><dd>As-of 2026-12-08, CII track, 12-year retention, P-256 in chain: nearest <b>97 days</b>; centre (0.9&times;97 + 0.6&times;388 + 0.6&times;754 + 0.6&times;1119)/2.7 = 1443.9/2.7 = <b>534.78</b>; gap 1119 &minus; 97 = <b>1,022 days</b>; windows floor(97/90) = <b>1</b>; exposure 12 &minus; 3.0637 = <b>+8.94 years</b>. A 90-day certificate issued 2026-12-15 expires <b>2027-03-15</b>, the cliff day itself.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/pq-deadline-board/">Open build</a>
+        <a href="/builds/trackers/pq-deadline-board/spec.md">Spec</a>
+        <a href="/builds/trackers/pq-deadline-board/draft.md">Draft</a>
+        <a href="/builds/trackers/pq-deadline-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi's average says Stage I, the order says Stage II</h2><span class="pill">staging</span></div>
       <p class="concept">The GRAP stage-vs-number board &mdash; Delhi's city average and the stage actually in force, kept side by side (airqualitynearme)</p>
       <dl>

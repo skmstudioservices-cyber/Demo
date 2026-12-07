@@ -1,0 +1,28 @@
+{
+  "slug": "pq-deadline-board",
+  "title": "The post-quantum deadline board — 0 of 5 Indian regulators have published a date",
+  "concept": "The post-quantum deadline board — OpenAI and Anthropic pulled their own migration to H1 2027, and Indian regulators still have not published (skmtools)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/pq-deadline-board/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-08",
+  "publish_by": "2026-12-11",
+  "hard_stop": "2026-12-26",
+  "source_trend": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+  "source_date": "2026-12-05",
+  "formula": "days(x) = round((Date.parse(x+'T00:00:00Z') - Date.parse(asof+'T00:00:00Z')) / 86400000); nearest = min(days) over board rows applying to the chosen sector; centre = sum(weight_i * days_i) / sum(weight_i) with binding 1.0, browser 0.9, roadmap 0.6, voluntary 0.3; gap = days(full-adoption milestone) - days(2027-03-15); windows = floor(nearest/90); exposure = retention_years - days(full-adoption)/365.25; dies_on = min(asof + 90, 2027-03-15)",
+  "sample_run": "Sample input: as-of 2026-12-08, CII track, 12-year retention, P-256 CA in chain. days(2027-03-15) = 97. centre = (0.9x97 + 0.6x388 + 0.6x754 + 0.6x1119) / 2.7 = 1443.9 / 2.7 = 534.78. gap = 1119 - 97 = 1,022. windows = floor(97/90) = 1. years to full adoption = 1119/365.25 = 3.0637; exposure = 12 - 3.0637 = +8.94 years. A 90-day certificate issued 2026-12-15 expires 2027-03-15, the cliff day itself. Cross-check: non-CII track, 8-year retention gives nearest 97, centre 1103.00, gap 2,483, exposure +0.94.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on skmtools' own stack (Workers + D1). The board's eight rows live in a D1 table so a regulator publication is a row edit, not a redeploy: columns id, date_iso, milestone, kind, weight, sectors, instrument, source_url, source_date, checked_on. The regulator counter is a COUNT over that table where kind = 'binding' and applies_to_india = 1, rendered as 'N of 5'. Wire a weekly cron that re-checks the five regulator pages and opens a Data Collector task when any of them changes; a changed row should also stamp a change log at the foot of the page, which is the second wave of links. Take the SEO title, meta and three JSON-LD blocks from spec.md section 8, add /pq-deadline-board/ to sitemap.xml and llms.txt, and keep the certificate checklist linking out to the existing p256-certificate-clock and pq-key-checker pages so the cluster consolidates instead of competing.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
