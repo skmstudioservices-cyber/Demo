@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Gold-loan LTV rescue calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">The gold-loan LTV rescue calculator — how much gold or cash you must add before the bank auctions (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gold-loan-ltv-rescue/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-01-20</dd></div>
+        <div><dt>Computes</dt><dd>cap = 85% up to Rs 2.5 lakh, 80% to Rs 5 lakh, 75% above (RBI gold collateral directions 2025, para 19). ltv = basis / collateral; required_collateral = basis / cap; extra_collateral = required - collateral; prepayment = basis - (cap x collateral); extra_grams = extra_collateral / (rate per 10g / 10)</dd></div>
+        <div><dt>Sample</dt><dd>Rs 2,00,000 outstanding against gold now worth Rs 1,80,000 at the 85% cap: LTV 111.1%, required collateral Rs 2,35,294, gap Rs 55,294, prepayment Rs 47,000, or 4.37 g more gold at Rs 12,658.50 a gram</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-loan-ltv-rescue/">Open build</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/spec.md">Spec</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/draft.md">Draft</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Vande Bharat 39-train meal board</h2><span class="pill">staging</span></div>
       <p class="concept">Thirty-nine Vande Bharat trains now bill every passenger for food, eat or not &mdash; search your train, then see what the published GST-inclusive tariff adds up to</p>
       <dl>

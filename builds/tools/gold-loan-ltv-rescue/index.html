@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold-loan LTV rescue calculator — how much cash or gold you must add</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;
+  --surface:#fffdf9;
+  --surface-2:#f3eee4;
+  --rule:#e0d8c9;
+  --ink:#1f1b16;
+  --dim:#6d6558;
+  --accent:#c2410c;
+  --accent-soft:#f7e6db;
+  --safe:#4d7c0f;
+  --safe-soft:#eef4e2;
+  --warn:#a35a12;
+  --warn-soft:#f7ecda;
+  --bad:#9f1239;
+  --bad-soft:#fbe6ec;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#16140f;
+    --surface:#1e1b15;
+    --surface-2:#262218;
+    --rule:#3a3428;
+    --ink:#f0e9dc;
+    --dim:#a3988a;
+    --accent:#e08b5b;
+    --accent-soft:#33231a;
+    --safe:#a3c46a;
+    --safe-soft:#212a17;
+    --warn:#e0a860;
+    --warn-soft:#2e2517;
+    --bad:#e8798f;
+    --bad-soft:#2f1a20;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--accent-soft) 0%, transparent 60%),
+    linear-gradient(var(--bg),var(--bg));
+  color:var(--ink);
+  font:16px/1.6 var(--sans);
+  min-height:100vh;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+
+/* header */
+header{padding:44px 0 26px;border-bottom:1px solid var(--rule)}
+.kicker{
+  font:600 11px/1 var(--mono);letter-spacing:.19em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:9px
+}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.2vw,3.15rem);
+  line-height:1.05;margin:0 0 16px;letter-spacing:-.015em;max-width:20ch;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{max-width:62ch;color:var(--dim);font-size:1.03rem;margin:0}
+.stamp{
+  margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;
+  font:500 11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)
+}
+.stamp span{display:inline-flex;align-items:center;gap:7px}
+.stamp b{color:var(--ink);font-weight:600}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;margin-top:34px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 22px 24px;min-width:0;
+}
+.card--hero{box-shadow:0 14px 40px -28px rgba(31,27,22,.45)}
+.card--recessed{background:var(--surface-2);box-shadow:none}
+.card h2{
+  font:600 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 18px;display:flex;align-items:center;gap:10px
+}
+.card h2 .n{
+  font-family:var(--mono);font-size:10px;background:var(--accent);color:#fff;
+  width:17px;height:17px;border-radius:2px;display:grid;place-items:center;letter-spacing:0
+}
+@media (prefers-color-scheme:dark){.card h2 .n{color:#16140f}}
+
+/* form */
+.field{margin-bottom:17px}
+.field label{display:block;font-size:.83rem;font-weight:600;margin-bottom:6px;letter-spacing:.01em}
+.field .hint{display:block;font-size:.74rem;color:var(--dim);font-weight:400;margin-top:4px;line-height:1.45}
+.inputrow{display:flex;align-items:stretch;border:1px solid var(--rule);border-radius:3px;background:var(--bg);overflow:hidden;transition:border-color .15s}
+.inputrow:focus-within{border-color:var(--accent)}
+.inputrow .pre{
+  display:grid;place-items:center;padding:0 11px;background:var(--surface-2);
+  font:600 13px/1 var(--mono);color:var(--dim);border-right:1px solid var(--rule)
+}
+.inputrow input{
+  flex:1 1 auto;min-width:0;border:0;background:transparent;padding:11px 12px;
+  font:600 15px/1.2 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums
+}
+.inputrow input:focus{outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:.83rem;line-height:1.45;margin-top:4px}
+.check input{margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+
+/* verdict */
+.verdict{border-radius:4px;padding:16px 18px;margin-bottom:20px;border:1px solid var(--rule);background:var(--surface-2)}
+.verdict .tag{
+  font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  display:inline-block;padding:5px 8px;border-radius:2px;margin-bottom:10px
+}
+.verdict .headline{font:600 1.12rem/1.35 var(--sans);margin:0 0 6px}
+.verdict .sub{font-size:.85rem;color:var(--dim);margin:0}
+.v-ok{background:var(--safe-soft);border-color:var(--safe)}
+.v-ok .tag{background:var(--safe);color:#fff}
+.v-mild{background:var(--warn-soft);border-color:var(--warn)}
+.v-mild .tag{background:var(--warn);color:#fff}
+.v-bad{background:var(--bad-soft);border-color:var(--bad)}
+.v-bad .tag{background:var(--bad);color:#fff}
+@media (prefers-color-scheme:dark){
+  .v-ok .tag,.v-mild .tag,.v-bad .tag{color:#16140f}
+}
+
+/* outputs */
+.outs{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.out{background:var(--surface);padding:13px 15px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.out .k{font-size:.82rem;color:var(--dim);min-width:0}
+.out .k b{display:block;color:var(--ink);font-weight:600;font-size:.86rem}
+.out .v{font:600 1.05rem/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.out--big{background:var(--accent-soft)}
+.out--big .v{font-size:1.45rem;color:var(--accent)}
+.out--muted .v{color:var(--dim)}
+
+/* formula */
+.formula{
+  font:500 12.5px/1.85 var(--mono);background:var(--surface-2);border:1px solid var(--rule);
+  border-left:3px solid var(--accent);border-radius:2px;padding:14px 16px;overflow-x:auto;
+  white-space:pre;color:var(--ink);margin:0
+}
+.formula .c{color:var(--dim)}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--surface)}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);text-align:left;
+  font:600 10px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);
+  padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap
+}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* notes */
+.notes{display:grid;gap:14px;margin-top:34px}
+.note{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px 17px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;font-size:.88rem;color:var(--dim)}
+.note .mk{font:600 11px/1 var(--mono);color:var(--accent);padding-top:3px;letter-spacing:.1em}
+.note b{color:var(--ink);font-weight:600}
+.note--warn{border-left:3px solid var(--warn)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:.93rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent);font-weight:600;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;font-size:.87rem;color:var(--dim)}
+
+/* sources */
+.sources{font-size:.79rem;color:var(--dim);line-height:1.7;margin:0;padding-left:18px}
+.sources li{margin-bottom:5px;overflow-wrap:break-word}
+.sources a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.sources a:hover{border-bottom-color:var(--accent)}
+
+footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--rule);font:500 11px/1.8 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+section{margin-top:40px}
+h3.sec{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin:0 0 4px;letter-spacing:-.01em}
+.sec-sub{color:var(--dim);font-size:.88rem;margin:0 0 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · free tool</div>
+  <h1>Your gold is worth less. How much <em>cash or gold</em> does the bank want?</h1>
+  <p class="lede">Gold fell about 28% from its January 2026 peak. Loans pledged at the old price now sit above the RBI's loan-to-value cap. This page does the arithmetic your bank will do — and prints the two numbers nobody gives you: the cash to prepay, or the grams to add.</p>
+  <div class="stamp">
+    <span>Cap source <b>RBI gold &amp; silver collateral directions, 2025 · para 19</b></span>
+    <span>Rule in force <b>1 April 2026</b></span>
+    <span>Built <b>7 December 2026</b></span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- INPUT -->
+  <div class="card card--hero">
+    <h2><span class="n">1</span> Your loan</h2>
+
+    <div class="field">
+      <label for="outstanding">Amount outstanding today</label>
+      <div class="inputrow">
+        <span class="pre">₹</span>
+        <input id="outstanding" type="number" inputmode="numeric" value="200000" min="0" step="1000" aria-describedby="out-hint">
+      </div>
+      <span class="hint" id="out-hint">Principal still owed, before the bank's penalty or charges.</span>
+    </div>
+
+    <div class="field">
+      <label for="collateral">What the pledged gold is worth <em>today</em></label>
+      <div class="inputrow">
+        <span class="pre">₹</span>
+        <input id="collateral" type="number" inputmode="numeric" value="180000" min="0" step="1000">
+      </div>
+      <span class="hint">Use the bank's own valuation basis: intrinsic metal value only, no making charges, no stones. RBI requires lenders to publish their valuation method (para 22).</span>
+    </div>
+
+    <div class="field">
+      <label>Or work it out from grams and today's rate</label>
+      <div class="two">
+        <div class="inputrow">
+          <span class="pre">g</span>
+          <input id="grams" type="number" inputmode="decimal" placeholder="grams" min="0" step="0.1">
+        </div>
+        <div class="inputrow">
+          <span class="pre">₹/10g</span>
+          <input id="rate" type="number" inputmode="numeric" placeholder="126585" min="0" step="100">
+        </div>
+      </div>
+      <span class="hint">Filling both replaces the value above. Default rate is the domestic 24-carat benchmark of ₹1,26,585 per 10 g on 1 December 2026 — your bank values at the purity of your own jewellery, so adjust for 22 or 18 carat.</span>
+    </div>
+
+    <div class="check">
+      <input id="bullet" type="checkbox">
+      <label for="bullet" style="font-weight:400;margin:0">Bullet repayment loan — the cap applies to principal <em>plus</em> interest due at maturity, not to what I received (para 6(v)).</label>
+    </div>
+
+    <div class="field" id="bulletfield" style="display:none;margin-top:14px">
+      <label for="totalrepay">Total repayable at maturity</label>
+      <div class="inputrow">
+        <span class="pre">₹</span>
+        <input id="totalrepay" type="number" inputmode="numeric" value="206000" min="0" step="1000">
+      </div>
+      <span class="hint">Principal plus all interest to the end of the tenor.</span>
+    </div>
+  </div>
+
+  <!-- OUTPUT -->
+  <div class="card card--hero">
+    <h2><span class="n">2</span> What the bank will ask for</h2>
+
+    <div class="verdict v-ok" id="verdict">
+      <span class="tag" id="vtag">inside the cap</span>
+      <p class="headline" id="vhead">—</p>
+      <p class="sub" id="vsub">—</p>
+    </div>
+
+    <div class="outs">
+      <div class="out">
+        <div class="k"><b>Your LTV today</b>Loan ÷ value of the gold</div>
+        <div class="v" id="o-ltv">—</div>
+      </div>
+      <div class="out">
+        <div class="k"><b>Cap that applies</b><span id="o-band">—</span></div>
+        <div class="v" id="o-cap">—</div>
+      </div>
+      <div class="out out--big">
+        <div class="k"><b>Option A — prepay this much</b>Bring the loan down to the cap</div>
+        <div class="v" id="o-prepay">—</div>
+      </div>
+      <div class="out out--big">
+        <div class="k"><b>Option B — pledge this much more gold</b>Bring the collateral up to the cap</div>
+        <div class="v" id="o-extragold">—</div>
+      </div>
+      <div class="out out--muted">
+        <div class="k"><b>Collateral the cap requires</b>Loan ÷ cap</div>
+        <div class="v" id="o-req">—</div>
+      </div>
+      <div class="out out--muted">
+        <div class="k"><b>Extra gold in grams</b>At your rate per 10 g</div>
+        <div class="v" id="o-grams">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULA -->
+<section>
+  <h3 class="sec">The arithmetic, printed</h3>
+  <p class="sec-sub">Every figure above comes from these four lines. Nothing is hidden in the tool.</p>
+  <pre class="formula" id="formula">—</pre>
+  <div class="notes">
+    <div class="note note--warn">
+      <div class="mk">NOTE</div>
+      <div><b>RBI does not say what your lender must do when the cap is crossed.</b> Each lender's board-approved policy has to set out "the action to be taken in cases of breach of LTV ratio" (para 8). So the notice you get, its deadline and what it asks for come from your loan agreement — this page only tells you the size of the gap. On 4 December 2026 the RBI Governor said auctions should be "the last resort"; on 5 December 2026 the Finance Minister said banks "will have to give that little space".</div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDS -->
+<section>
+  <h3 class="sec">The cap depends on the loan size, not the borrower</h3>
+  <p class="sec-sub">One slab applies to the whole loan — not slice by slice. That distinction is where most summaries go wrong.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Total consumption loan against gold</th><th class="num">Maximum LTV</th><th>What that means in rupees</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Up to ₹2,50,000</td><td class="num">85%</td><td>₹2,50,000 of gold can carry a ₹2,12,500 loan</td></tr>
+        <tr><td>Above ₹2,50,000, up to ₹5,00,000</td><td class="num">80%</td><td>₹5,00,000 of gold can carry a ₹4,00,000 loan</td></tr>
+        <tr><td>Above ₹5,00,000</td><td class="num">75%</td><td>₹10,00,000 of gold can carry a ₹7,50,000 loan</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <div class="mk">SOURCE</div>
+      <div>Reserve Bank of India, <b>Lending Against Gold and Silver Collateral Directions, 2025</b> — para 19 (caps), para 20 (the ratio must hold "on an ongoing basis throughout the tenor"), para 6(v) (bullet loans count interest from day one), para 17 (valuation on IBJA or an exchange price). Compliance required by <b>1 April 2026</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <h3 class="sec">Questions people actually type</h3>
+  <p class="sec-sub">Short answers, no advice.</p>
+  <div class="card card--recessed">
+    <details open>
+      <summary>Does a fall in the gold price automatically mean my jewellery is auctioned?</summary>
+      <p>No. A price fall can push the ratio above the cap, and what happens next is set by your lender's policy and your loan agreement — a margin call, a part payment, extra collateral, or nothing at all if the lender chooses to wait. The RBI has told lenders to use auction only as a last resort (Governor's press conference, 4 December 2026).</p>
+    </details>
+    <details>
+      <summary>Why is my LTV above 100% when I never borrowed more?</summary>
+      <p>Because the ratio is loan ÷ today's value of the gold. If you borrowed ₹2,00,000 against gold then worth ₹2,50,000 you were at 80%. If that same gold is now worth ₹1,80,000, the loan is unchanged but the ratio is 111%.</p>
+    </details>
+    <details>
+      <summary>Which gold price does the bank use?</summary>
+      <p>RBI's directions require the lower of (a) the 30-day average closing price for that purity, or (b) the previous day's closing price, published by the IBJA or a SEBI-regulated commodity exchange (para 17). Only intrinsic metal value counts — stones, making charges and fastenings are excluded (para 18).</p>
+    </details>
+    <details>
+      <summary>Can I take a top-up instead?</summary>
+      <p>A top-up or renewal is allowed only on your request, after a fresh credit assessment, within the permissible ratio, and only if the loan is standard (para 11). While the ratio is above the cap, a top-up on the same jewellery is not available.</p>
+    </details>
+    <details>
+      <summary>Is prepaying or pledging more gold cheaper?</summary>
+      <p>This page does not answer that — it depends on your interest rate, your remaining tenor and what the gold is worth to you. It only tells you the size of each option in rupees and grams.</p>
+    </details>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section>
+  <h3 class="sec">Sources and dates</h3>
+  <p class="sec-sub">Every number on this page is traceable to one of these.</p>
+  <div class="card">
+    <ol class="sources">
+      <li>RBI, <em>Lending Against Gold and Silver Collateral Directions, 2025</em>, updated 29 September 2025 — LTV slabs, ongoing maintenance, bullet-loan definition, valuation basis. <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12859">rbi.org.in</a></li>
+      <li>Domestic 24-carat benchmark fell from about ₹1,75,340 per 10 g on 29 January 2026 to about ₹1,26,585 on 1 December 2026 — a fall of nearly 28%. Mint, 6 December 2026.</li>
+      <li>RBI Governor Sanjay Malhotra: no system-level stress in gold loans; auctions "should only be used as a last resort". Economic Times, 4 December 2026.</li>
+      <li>Finance Minister Nirmala Sitharaman: banks "will have to give that little space" for borrowers to redeem. Indian Express, 5 December 2026.</li>
+      <li>Gold loan market doubled to ₹23.3 trillion (about $251 billion) in two years; banks hold 75–80%. RBI, via Economic Times, 4 December 2026.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <span>SKM Studio · arithmetic only, not financial advice</span>
+  <span>No data leaves this page</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var fmtINR = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+  var el = function(id){return document.getElementById(id)};
+
+  function num(id){ var v = parseFloat(el(id).value); return isFinite(v) && v>0 ? v : 0; }
+
+  function capFor(loan){
+    if(loan <= 250000) return {cap:0.85, band:'Loan up to ₹2.5 lakh'};
+    if(loan <= 500000) return {cap:0.80, band:'Loan ₹2.5 lakh to ₹5 lakh'};
+    return {cap:0.75, band:'Loan above ₹5 lakh'};
+  }
+
+  function recalc(){
+    // grams + rate override the collateral value when both are filled
+    var g = num('grams'), r = num('rate');
+    if(g>0 && r>0){
+      el('collateral').value = Math.round(g/10*r);
+    }
+    var loan = num('outstanding');
+    var coll = num('collateral');
+    var bullet = el('bullet').checked;
+    el('bulletfield').style.display = bullet ? 'block' : 'none';
+
+    var basis = loan;
+    if(bullet){
+      var tr = num('totalrepay');
+      if(tr>0) basis = tr;
+    }
+
+    if(!loan || !coll){
+      el('o-ltv').textContent='—'; el('o-cap').textContent='—';
+      el('o-prepay').textContent='—'; el('o-extragold').textContent='—';
+      el('o-req').textContent='—'; el('o-grams').textContent='—';
+      el('formula').textContent='Enter the outstanding loan and what the pledged gold is worth today.';
+      return;
+    }
+
+    var c = capFor(loan);
+    var ltv = basis / coll;                 // ratio, 1.11 = 111%
+    var required = basis / c.cap;           // collateral the cap demands
+    var gap = required - coll;              // extra collateral needed
+    var prepay = basis - c.cap * coll;      // cash to bring the ratio to the cap
+    if(gap < 0) gap = 0;
+    if(prepay < 0) prepay = 0;
+
+    var perGram = (r>0) ? r/10 : (g>0 ? coll/g : 0);
+    var extraGrams = perGram>0 ? gap/perGram : 0;
+
+    el('o-ltv').textContent = (ltv*100).toFixed(1) + '%';
+    el('o-cap').textContent = (c.cap*100).toFixed(0) + '%';
+    el('o-band').textContent = c.band + (bullet ? ' · bullet, interest included' : '');
+    el('o-prepay').textContent = '₹' + fmtINR.format(Math.ceil(prepay));
+    el('o-extragold').textContent = '₹' + fmtINR.format(Math.ceil(gap));
+    el('o-req').textContent = '₹' + fmtINR.format(Math.ceil(required));
+    el('o-grams').textContent = perGram>0 ? (extraGrams>0 ? extraGrams.toFixed(2) + ' g' : '0 g') : '—';
+
+    var v = el('verdict'), tag = el('vtag'), head = el('vhead'), sub = el('vsub');
+    v.className = 'verdict';
+    if(ltv <= c.cap){
+      v.className += ' v-ok';
+      tag.textContent = 'inside the cap';
+      head.textContent = 'You are inside the ' + (c.cap*100).toFixed(0) + '% cap, with ' + ((c.cap - ltv)*100).toFixed(1) + ' percentage points of room.';
+      sub.textContent = 'Nothing is owed on the collateral today. The ratio must hold every day of the tenor, so re-check it if the price moves again.';
+    } else if(ltv <= c.cap + 0.10){
+      v.className += ' v-mild';
+      tag.textContent = 'just outside the cap';
+      head.textContent = 'You are ' + ((ltv - c.cap)*100).toFixed(1) + ' percentage points over the cap.';
+      sub.textContent = 'The gap is small: ₹' + fmtINR.format(Math.ceil(prepay)) + ' of prepayment, or ₹' + fmtINR.format(Math.ceil(gap)) + ' more gold, closes it.';
+    } else {
+      v.className += ' v-bad';
+      tag.textContent = 'well outside the cap';
+      head.textContent = 'Your loan is ' + (ltv*100).toFixed(0) + '% of the gold\'s value, against a ' + (c.cap*100).toFixed(0) + '% cap.';
+      sub.textContent = 'This is the size of the gap, not a notice. What your lender does next is set by its own policy — ask for that policy in writing before you act.';
+    }
+
+    var lines = [];
+    lines.push('cap for this loan size      = ' + (c.cap*100).toFixed(0) + '%        (' + c.band + ')');
+    lines.push('LTV today                   = ' + fmtINR.format(Math.round(basis)) + ' ÷ ' + fmtINR.format(Math.round(coll)) + ' = ' + (ltv*100).toFixed(1) + '%');
+    lines.push('');
+    lines.push('collateral the cap requires = ' + fmtINR.format(Math.round(basis)) + ' ÷ ' + c.cap.toFixed(2) + ' = ₹' + fmtINR.format(Math.round(required)));
+    lines.push('extra collateral needed     = ₹' + fmtINR.format(Math.round(required)) + ' − ₹' + fmtINR.format(Math.round(coll)) + ' = ₹' + fmtINR.format(Math.round(gap)));
+    lines.push('');
+    lines.push('prepayment alternative      = ' + fmtINR.format(Math.round(basis)) + ' − (' + c.cap.toFixed(2) + ' × ' + fmtINR.format(Math.round(coll)) + ') = ₹' + fmtINR.format(Math.round(prepay)));
+    if(perGram>0){
+      lines.push('extra gold in grams         = ₹' + fmtINR.format(Math.round(gap)) + ' ÷ ₹' + fmtINR.format(Math.round(perGram)) + '/g = ' + extraGrams.toFixed(2) + ' g');
+    }
+    el('formula').textContent = lines.join('\n');
+  }
+
+  ['outstanding','collateral','grams','rate','bullet','totalrepay'].forEach(function(id){
+    el(id).addEventListener('input', recalc);
+    el(id).addEventListener('change', recalc);
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>
