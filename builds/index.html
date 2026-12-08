@@ -716,6 +716,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>India-EU FTA Landed-Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">What the India-EU FTA is worth on one shipment (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/india-eu-fta-landed-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-31 &middot; refreshed 2026-12-08</dd></div>
+        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x rate; import VAT = (CIF + duty) x VAT; landed = CIF + duty + VAT; FTA case sets duty to 0; FOB headroom = (1 + old) / (1 + new) - 1</dd></div>
+        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, duty 12%, German VAT 19%. CIF Rs 11,00,000; duty Rs 1,32,000; VAT = 12,32,000 x 19% = Rs 2,34,080; landed Rs 14,66,080 (33.28% markup). At 0% duty: VAT Rs 2,09,000, landed Rs 13,09,000 (19.00%). Preference Rs 1,57,080 = 14.28% of CIF, of which Rs 25,080 is VAT on the duty. FOB headroom 12.00%.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-fta-landed-cost/">Open build</a>
+        <a href="/builds/tools/eu-fta-landed-cost/spec.md">Spec</a>
+        <a href="/builds/tools/eu-fta-landed-cost/draft.md">Draft</a>
+        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
       <p class="concept">17 or 25? US tariff landed-cost calculator for Indian exporters (NEW NICHE)</p>
       <dl>

@@ -1,0 +1,32 @@
+{
+  "slug": "eu-fta-landed-cost",
+  "title": "India-EU FTA Landed-Cost Calculator",
+  "concept": "What the India-EU FTA is worth on one shipment (NEW NICHE)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "NEW NICHE",
+  "target_url_path": "/india-eu-fta-landed-cost-calculator/",
+  "tier": "T2",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-08",
+  "publish_by": "2026-12-14",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://www.thehindu.com/news/the-hindu-morning-digest-december-8-2026/article71789054.ece",
+  "source_date": "2026-12-08",
+  "formula": "CIF = FOB + freight + insurance; duty = CIF x duty rate; import VAT = (CIF + duty) x VAT rate; landed = CIF + duty + VAT; FTA case sets duty rate to 0 and recomputes; FOB headroom = (1 + old rate) / (1 + new rate) - 1",
+  "sample_run": "FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, duty 12%, German VAT 19%. CIF Rs 11,00,000. Duty Rs 1,32,000. VAT = 12,32,000 x 19% = Rs 2,34,080. Landed Rs 14,66,080, a 33.28% markup on CIF. At 0% duty: VAT = 11,00,000 x 19% = Rs 2,09,000, landed Rs 13,09,000, a 19.00% markup. Duty preference Rs 1,57,080 = 14.28% of CIF, of which Rs 1,32,000 is duty and Rs 25,080 is VAT on that duty. FOB headroom to capture it instead = 1.12/1.00 - 1 = 12.00%.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Same path as the US calculator: stand up the export-tools domain (check availability at a registrar first; not verified), move index.html to /india-eu-fta-landed-cost-calculator/, drop the noindex meta, add datePublished and a Dataset wrapper around the duty table. Refresh on 16-17 December when the text is signed and again when the staging schedule publishes; the staging schedule is the follow-up page that keeps this alive.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "window": 45,
+  "refreshed": "2026-12-08",
+  "news_story": "https://www.thehindu.com/news/the-hindu-morning-digest-december-8-2026/article71789054.ece",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/eu-fta-landed-cost/"
+}
