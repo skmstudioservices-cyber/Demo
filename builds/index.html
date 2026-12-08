@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Your December drive has a stop budget &mdash; the highway rest-stop planner</h2><span class="pill">staging</span></div>
+      <p class="concept">Year-end rest-stop planner &mdash; December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>restareanearme</code> &rarr; <code>/plan/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>drive_min = km/speed&times;60; max_leg 120 (one driver) / 180 (two) / 90 (child under 5); stops_needed = max(0, ceil(drive_min/max_leg) &minus; 1); break 15 min base, 40 in a meal window, +10 at the 450 km fuel mark, +35 per EV charge mark; rest_deficit = 45&times;(1&minus;stops/needed) + 35&times;(1&minus;break/needed_break) + 20&times;min(1, longest_leg/max_leg &minus; 1)</dd></div>
+        <div><dt>Sample</dt><dd>Delhi&ndash;Jaipur, 280 km at 70 km/h, one driver, leaving 06:30, no stops &rarr; drive 240 min, needs 1 stop at 140 km / 08:30, priced 40 min in the breakfast window, arrival with it <b>11:10</b>. Non-stop arrival 10:30 and rest deficit 45+35+20 = <b>100/100</b>; one 15-min stop = <b>22/100</b>; one 40-min stop = <b>0/100</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rest-stop-planner/">Open build</a>
+        <a href="/builds/tools/rest-stop-planner/spec.md">Spec</a>
+        <a href="/builds/tools/rest-stop-planner/draft.md">Draft</a>
+        <a href="/builds/tools/rest-stop-planner/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The Geminids peak at 7:30 pm IST &mdash; your city's best 90 minutes</h2><span class="pill">staging</span></div>
       <p class="concept">Geminids 2026 &mdash; your city's best 90 minutes (issspotter)</p>
       <dl>

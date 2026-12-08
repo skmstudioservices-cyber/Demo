@@ -1,0 +1,28 @@
+{
+  "build_type": "tools",
+  "slug": "rest-stop-planner",
+  "title": "Your December drive has a stop budget — the highway rest-stop planner",
+  "concept": "Year-end rest-stop planner — December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)",
+  "status": "staging",
+  "target_site": "restareanearme",
+  "target_url_path": "/plan/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-08",
+  "publish_by": "2026-12-18",
+  "hard_stop": "2027-01-05",
+  "source_trend": "https://www.ndtvprofit.com/business/a-december-to-remember-for-hotel-industry-bookings-jump-30-40-profit-exclusive-12412767",
+  "source_date": "2026-12-03",
+  "formula": "drive_min = km / speed x 60; max_leg = 120 min (one driver) or 180 (two) or 90 (child under 5 aboard); stops_needed = max(0, ceil(drive_min / max_leg) - 1); break_needed = sum of stops at 15 min base, 40 min if the stop clock falls in 07:30-09:00 / 12:30-14:30 / 19:30-21:00, +10 min at the stop nearest a 450 km fuel mark (ICE) or +35 min at each (range - 40) km charge mark (EV); rest_deficit = 45 x (1 - min(1, planned_stops / stops_needed)) + 35 x (1 - min(1, planned_break_min / break_needed)) + 20 x min(1, max(0, longest_unbroken_leg / max_leg - 1)); arrival = departure + drive_min + planned_break_min",
+  "sample_run": "Delhi-Jaipur, 280 km at 70 km/h, one driver, leaving 06:30, no stops planned: drive_min = 240; max_leg 120; stops_needed = ceil(240/120) - 1 = 1; the stop falls at 120 min = 140 km = 08:30, inside the breakfast window, so it is priced 40 min and arrival with the needed stop is 06:30 + 240 + 40 = 11:10. Non-stop arrival is 10:30. Rest deficit for the non-stop plan = 45 x (1 - 0/1) + 35 x (1 - 0/40) + 20 x min(1, 240/120 - 1) = 45 + 35 + 20 = 100/100. One 15-minute stop instead = 45 x 0 + 35 x (1 - 15/40) + 20 x 0 = 21.9 -> 22/100. One 40-minute stop = 0/100, arrival 11:10.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html as restareanearme /plan/ in the site's own Astro layout, keep the computation client-side, server-render the default 280 km / 70 km/h answer as static text so the page has an output without JavaScript, add WebApplication + FAQPage + Dataset + BreadcrumbList schema, link every corridor page into it, and re-date the amenity counts each quarter.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

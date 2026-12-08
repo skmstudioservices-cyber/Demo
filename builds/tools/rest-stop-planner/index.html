@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rest Stop Planner for India's Highways | Plan Your December Drive Stops</title>
+<meta name="description" content="December bookings are up 40% year on year and India has 110-134 operational highway amenity centres. Enter your distance, your speed and your drivers, and get the stops your drive needs, the clock time of each one, and your arrival.">
+<style>
+:root{
+  --ground:#f4f1e9;
+  --ground-2:#eae5d9;
+  --card:#fffdf7;
+  --card-2:#f8f4ea;
+  --ink:#16181a;
+  --dim:#62655f;
+  --rule:#ded7c7;
+  --rule-2:#c9c0ab;
+  --mark:#b8620f;
+  --mark-soft:#f5e6d3;
+  --lane:#2f6b52;
+  --lane-soft:#e2ece5;
+  --warn:#a63a2a;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#111315; --ground-2:#171a1c; --card:#191c1f; --card-2:#1f2326;
+    --ink:#ece7dc; --dim:#95998f; --rule:#2a2f31; --rule-2:#3a4144;
+    --mark:#e08a3c; --mark-soft:#31231a; --lane:#6fae8e; --lane-soft:#1b2a23;
+    --warn:#d0755f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.62 var(--sans);
+  background:
+   repeating-linear-gradient(90deg,transparent 0 78px,rgba(184,98,15,.055) 78px 80px),
+   var(--ground);
+  background-attachment:fixed;}
+@media (prefers-color-scheme:dark){body{background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(224,138,60,.05) 78px 80px),var(--ground);background-attachment:fixed}}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--mark)}
+.kicker{font:700 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mark);margin:0 0 14px}
+header{padding:44px 0 24px;border-bottom:2px solid var(--ink)}
+h1{font-weight:800;font-size:clamp(1.9rem,4.8vw,3.1rem);line-height:1.03;letter-spacing:-.032em;margin:0 0 16px;max-width:24ch}
+h1 em{font-style:normal;color:var(--mark);box-shadow:inset 0 -.18em 0 var(--mark-soft)}
+.lede{color:var(--dim);max-width:68ch;margin:0;font-size:1.03rem}
+.lede b{color:var(--ink);font-weight:650}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 0}
+.facts div{background:var(--card);padding:14px 15px}
+.facts dt{font:700 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+.facts dd{margin:0;font:700 1.28rem/1.08 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts dd small{display:block;font:500 9px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);margin-top:6px;text-transform:none;letter-spacing:0}
+section{padding:36px 0 0}
+.slabel{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin:0 0 16px}
+.slabel::before{content:"";width:18px;height:2px;background:var(--mark);flex:none}
+h2{font-weight:750;font-size:1.5rem;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-weight:700;font-size:1.02rem;margin:22px 0 6px}
+p{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:0;border:1px solid var(--rule-2);border-top:3px solid var(--mark);background:var(--card)}
+.pane{padding:22px}
+.pane + .pane{border-left:1px solid var(--rule)}
+.field{margin:0 0 14px}
+.field label{display:block;font:700 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.field input[type=number],.field input[type=time],.field select{width:100%;font:600 .98rem/1 var(--mono);padding:10px 11px;background:var(--card-2);color:var(--ink);border:1px solid var(--rule-2);border-radius:0}
+.field input:focus,.field select:focus{outline:2px solid var(--mark);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;border:1px solid var(--rule-2)}
+.seg button{flex:1;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 6px;background:var(--card-2);color:var(--dim);border:0;border-right:1px solid var(--rule-2);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.check{display:flex;align-items:center;gap:9px;font-size:.9rem;color:var(--dim);margin:2px 0 14px}
+.check input{width:17px;height:17px;accent-color:var(--mark)}
+.clock{font:800 clamp(2.2rem,7vw,3.3rem)/1 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:0}
+.clock small{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px;letter-spacing:.12em}
+.verdict{font-weight:650;margin:14px 0 0;font-size:1rem;line-height:1.45}
+.scorebar{height:9px;background:var(--lane-soft);border:1px solid var(--rule);margin:14px 0 8px;position:relative;overflow:hidden}
+.scorebar i{display:block;height:100%;background:var(--lane);width:0;transition:width .18s}
+.scorebar.hot i{background:var(--warn)}
+.scoreline{display:flex;justify-content:space-between;font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.route{margin:18px 0 0}
+.rbar{position:relative;height:34px;border:1px solid var(--rule-2);background:linear-gradient(var(--card-2),var(--card-2))}
+.rbar .fill{position:absolute;left:0;top:50%;height:3px;background:var(--ink);transform:translateY(-50%)}
+.rbar .pin{position:absolute;top:50%;width:11px;height:11px;background:var(--mark);border:2px solid var(--card);border-radius:50%;transform:translate(-50%,-50%)}
+.rbar .pin.start,.rbar .pin.end{background:var(--ink);border-radius:1px;width:9px;height:15px}
+.rlabels{display:flex;justify-content:space-between;font:600 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 9px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2)}
+td.n{font:600 .88rem/1.4 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700}
+.method{background:var(--card-2);border:1px solid var(--rule);border-left:3px solid var(--lane);padding:18px 20px;margin-top:16px}
+.method pre{margin:0;font:500 12.3px/1.75 var(--mono);white-space:pre-wrap;color:var(--ink);overflow-wrap:break-word}
+.note{color:var(--dim);font-size:.86rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.faq details{border-bottom:1px solid var(--rule);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:650;font-size:.98rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";font:700 1rem/1 var(--mono);color:var(--mark);margin-right:10px;display:inline-block;width:12px}
+.faq details[open] summary::before{content:"\2212"}
+.faq p{margin:10px 0 0;color:var(--dim);font-size:.93rem}
+.cta{border:1px solid var(--ink);background:var(--card);padding:22px;margin-top:18px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{margin:0;max-width:52ch;font-size:.95rem;color:var(--dim)}
+.btn{display:inline-block;font:700 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;text-decoration:none;padding:13px 18px;background:var(--ink);color:var(--ground);white-space:nowrap}
+.btn:hover{background:var(--mark);color:#fff}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:20px;color:var(--dim);font-size:.82rem}
+footer h3{font:700 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+footer ul{margin:0;padding-left:18px}
+footer li{margin-bottom:6px}
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr}
+  .pane + .pane{border-left:0;border-top:1px solid var(--rule)}
+  .two-col{grid-template-columns:1fr;gap:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Rest area near me · December 2026</p>
+  <h1>Your December drive has a <em>stop budget</em>. Here is the arithmetic.</h1>
+  <p class="lede">India has <b>110</b> operational wayside amenity centres on its national highways and expressways — <b>134</b> by the last count in June — spaced, by policy, every <b>40 to 60 km</b>. Meanwhile December hotel bookings are running <b>30–40%</b> above last year, with drive-to destinations leading. The stop you plan is the stop you get. This page computes it.</p>
+  <dl class="facts">
+    <div><dt>Operational amenity centres</dt><dd>110<small>PIB, 30 Dec 2025 (510 awarded)</small></dd></div>
+    <div><dt>Policy spacing</dt><dd>40–60 km<small>NHLML / MoRTH, PPP model</small></dd></div>
+    <div><dt>Dec hotel bookings, YoY</dt><dd>+30–40%<small>ixigo, EaseMyTrip via NDTV Profit, 3 Dec 2026</small></dd></div>
+    <div><dt>"Rest area near me", monthly</dt><dd>1,502<small>Search Console, 1 Nov – 2 Dec 2026</small></dd></div>
+  </dl>
+</header>
+
+<section>
+  <p class="slabel">The planner</p>
+  <div class="grid">
+    <div class="pane">
+      <div class="two">
+        <div class="field"><label for="km">Distance (km)</label><input id="km" type="number" value="280" min="20" max="2000" step="5"></div>
+        <div class="field"><label for="speed">Average moving speed (km/h)</label><input id="speed" type="number" value="70" min="25" max="110" step="1"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="depart">Leaving at</label><input id="depart" type="time" value="06:30"></div>
+        <div class="field"><label for="drivers">Drivers</label>
+          <div class="seg" id="drivers"><button type="button" data-v="1" aria-pressed="true">One</button><button type="button" data-v="2" aria-pressed="false">Two</button></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="vehicle">Vehicle</label>
+          <select id="vehicle"><option value="ice">Petrol / diesel / CNG</option><option value="ev">Electric</option></select>
+        </div>
+        <div class="field" id="rangeWrap" style="display:none"><label for="range">Real-world range (km)</label><input id="range" type="number" value="280" min="80" max="700" step="10"></div>
+        <div class="field" id="spacer"></div>
+      </div>
+      <label class="check"><input id="child" type="checkbox"> A child under 5 on board</label>
+      <div class="two">
+        <div class="field"><label for="stops">Stops you actually plan</label><input id="stops" type="number" value="0" min="0" max="8" step="1"></div>
+        <div class="field"><label for="brk">Minutes per stop</label><input id="brk" type="number" value="0" min="0" max="120" step="5"></div>
+      </div>
+      <p class="note">Nothing leaves this page. No account, no request, no tracking.</p>
+    </div>
+    <div class="pane">
+      <p class="clock" id="arrival">10:45<small>Arrival if you stop as planned</small></p>
+      <p class="verdict" id="verdict">—</p>
+      <div class="scorebar" id="bar"><i></i></div>
+      <div class="scoreline"><span>Rest deficit <b id="score">0</b>/100</span><span id="scorer">0 · planned</span></div>
+      <div class="route">
+        <div class="rbar" id="rbar"><span class="fill"></span></div>
+        <div class="rlabels"><span id="lstart">Leave 06:30</span><span id="lend">Arrive 10:45</span></div>
+      </div>
+      <p class="note" style="margin-top:14px" id="sentence">—</p>
+    </div>
+  </div>
+
+  <h3>The stop plan the drive actually needs</h3>
+  <table>
+    <thead><tr><th>Stop</th><th>At km</th><th>Clock</th><th>What it is for</th><th>Minutes</th></tr></thead>
+    <tbody id="plan"></tbody>
+  </table>
+  <p class="note" id="planNote"></p>
+
+  <div class="method">
+    <p class="slabel" style="margin-bottom:12px">The method, with your numbers substituted</p>
+    <pre id="method">—</pre>
+  </div>
+</section>
+
+<section>
+  <p class="slabel">What the numbers say</p>
+  <div class="two-col">
+    <div>
+      <h2>The rest network is thinner than the road is long.</h2>
+      <p>MoRTH's own year-end review, published 30 December 2025, records <b>510 wayside amenity sites awarded</b> against more than 700 planned, of which <b>110 were operational</b>. By June 2026 a regional report put the operational count at <b>134</b>. Against roughly 146,000 km of national highway, that is one working amenity centre for well over a thousand kilometres of road — and the plan does not finish until FY2028-29.</p>
+      <p>Spacing is the policy, not the promise. NHLML's design intent is an amenity every 40–60 km. A drive that burns two hours between stops covers 120–140 km at highway speed, which means you can pass two planned sites before you pass one that exists.</p>
+    </div>
+    <div>
+      <h2>December moves the demand onto the road.</h2>
+      <p>Hotel bookings for December 2026 are tracking 30–40% above last year, according to data ixigo, EaseMyTrip and Bharat Hotels shared with NDTV Profit on 3 December 2026. ixigo's advance bookings for December check-ins are up 40% year on year; the Christmas-to-New Year window is up 28%, with average booked room rates 10% higher. EaseMyTrip's holiday-period bookings are up nearly 38%.</p>
+      <p>EaseMyTrip's chief executive named the pattern that matters here: short-haul leisure breaks and <em>drive-to</em> destinations are performing particularly well. A drive-to holiday is a rest-stop question wearing a hotel booking.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">Searches for "rest area near me" produced 1,502 impressions and 22 clicks at average position 4.9 on restareanearme.pages.dev between 1 November and 2 December 2026 (Search Console, first-party). "Rest stop near me" added 187 impressions and "next rest area near me" 56 in the same window.</p>
+</section>
+
+<section class="faq">
+  <p class="slabel">Questions the planner answers</p>
+  <details open><summary>How often should I stop on a long drive in India?</summary>
+    <p>The planner uses a 120-minute maximum leg for a single driver, 180 minutes with two drivers, and 90 minutes with a child under five aboard. Those are planning limits, not law: they are the point at which attention and reaction time degrade enough that a break pays for itself in arrival time. A 15-minute stop is the minimum; a stop that lands in a meal window gets 40.</p></details>
+  <details><summary>Why does the third stop take longer than the first?</summary>
+    <p>Because of the meal rule and the fuel rule. Any stop whose clock time falls inside 07:00–09:00, 12:30–14:30 or 19:30–21:00 is priced at 40 minutes rather than 15. A fuel stop is priced at +10 minutes and lands on the scheduled stop nearest the 450 km mark for a petrol, diesel or CNG car; an electric car charges every (range − 40) km at +35 minutes.</p></details>
+  <details><summary>What is the rest-deficit score?</summary>
+    <p>One number from 0 to 100 for how far your plan sits from the stop budget the drive needs. It is three weighted terms: 45 for the share of needed stops you skip, 35 for the share of needed break minutes you skip, and 20 for how far your longest unbroken leg runs past the limit. Zero means your plan already matches the arithmetic. A hundred means you are driving the whole way without stopping.</p></details>
+  <details><summary>Does the planner know where the amenity centres actually are?</summary>
+    <p>No, and it does not pretend to. It computes the km mark and clock time at which you will want a stop. Whether a working amenity sits at that mark is a separate question, answered per corridor on restareanearme's city and corridor pages, where every facility carries the date it was last checked.</p></details>
+  <details><summary>Is a 40–60 km amenity spacing actually delivered?</summary>
+    <p>Not yet. The spacing is the design intent for the 700-plus sites being awarded on PPP mode; 110 were operational at the end of 2025 out of 510 awarded. On corridors where the sites are still under construction, the practical spacing is whatever the fuel pumps and dhabas along the stretch provide.</p></details>
+</section>
+
+<section>
+  <div class="cta">
+    <p><b>Now find the stop, not just the minute.</b> restareanearme lists toilets, rest areas, fuel pumps and dhabas by corridor and city, each with the date it was last checked.</p>
+    <a class="btn" href="https://restareanearme.pages.dev/">Open rest areas near me</a>
+  </div>
+</section>
+
+<footer>
+  <h3>Sources, with dates</h3>
+  <ul>
+    <li>Ministry of Road Transport &amp; Highways, Year End Review 2025, PIB, 30 December 2025 — 700+ wayside amenities planned, 510 awarded to November 2025, 110 operational, 40–60 km spacing on PPP mode. https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2209837</li>
+    <li>PIB, 2 April 2025 — 501 awarded, 94 operational, completion targeted FY2028-29. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2117704</li>
+    <li>Patrika, 25 June 2026 — 700+ planned, 134 operational, 40–60 km intervals. https://www.patrika.com/en/alwar-news/nhai-wayside-amenity-centres-national-highways-india-20696296</li>
+    <li>ETAuto, 20 May 2026 — Supreme Court direction on lay-byes every 75 km; ~146,000 km of national highways. https://auto.economictimes.indiatimes.com/news/industry/indias-highways-need-smarter-freight-infrastructure-not-just-smarter-trucks/131227769</li>
+    <li>NDTV Profit, 3 December 2026 — December hotel bookings +30–40% YoY; ixigo December check-ins +40%, Christmas–New Year +28%, room rate +10%; EaseMyTrip holiday bookings +38%. https://www.ndtvprofit.com/business/a-december-to-remember-for-hotel-industry-bookings-jump-30-40-profit-exclusive-12412767</li>
+    <li>Google Search Console, property restareanearme.pages.dev, 1 November – 2 December 2026 — first-party impressions, clicks and positions.</li>
+  </ul>
+  <p style="margin-top:14px">Built 8 December 2026. The stop model is a planning heuristic, not a legal or medical instruction. Facility data on the linked site is OpenStreetMap-derived and carries a last-checked date.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { drivers: 1 };
+
+  function meal(clockMin){
+    var m = ((clockMin % 1440) + 1440) % 1440;
+    return (m >= 450 && m <= 540) || (m >= 750 && m <= 870) || (m >= 1170 && m <= 1260);
+  }
+  function hhmm(mins){
+    var m = Math.round(((mins % 1440) + 1440) % 1440);
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  function dur(mins){
+    var h = Math.floor(mins / 60), m = Math.round(mins % 60);
+    return (h ? h + "h " : "") + m + "m";
+  }
+
+  function plan(inp){
+    var driveMin = inp.km / inp.speed * 60;
+    var maxLeg = inp.drivers >= 2 ? 180 : 120;
+    if (inp.child) maxLeg = Math.min(maxLeg, 90);
+    var needed = Math.max(0, Math.ceil(driveMin / maxLeg) - 1);
+
+    var fuelEvery = inp.vehicle === "ev" ? Math.max(60, inp.range - 40) : 450;
+    var fuelCount = inp.km > fuelEvery ? Math.floor(inp.km / fuelEvery) : 0;
+    var fuelMarks = [];
+    for (var f = 1; f <= fuelCount; f++) fuelMarks.push(fuelEvery * f);
+
+    var stops = [];
+    for (var i = 1; i <= needed; i++){
+      var atMin = maxLeg * i;
+      var clock = inp.depart + atMin;
+      var isMeal = meal(clock);
+      stops.push({
+        km: atMin / 60 * inp.speed,
+        clock: clock,
+        mins: isMeal ? 40 : 15,
+        why: isMeal ? "Meal window — sit down, eat" : "Toilet, water, stretch"
+      });
+    }
+    fuelMarks.forEach(function(mark){
+      var best = -1, bestD = 1e9;
+      stops.forEach(function(s, idx){
+        var d = Math.abs(s.km - mark);
+        if (d < bestD){ bestD = d; best = idx; }
+      });
+      var add = inp.vehicle === "ev" ? 35 : 10;
+      var label = inp.vehicle === "ev" ? "Charge" : "Fuel";
+      if (best >= 0 && bestD <= 60){
+        stops[best].mins += add;
+        stops[best].why += " + " + label.toLowerCase();
+      } else {
+        stops.push({
+          km: mark,
+          clock: inp.depart + mark / inp.speed * 60,
+          mins: add + 15,
+          why: label + " stop — no scheduled break near this mark"
+        });
+      }
+    });
+    stops.sort(function(a, b){ return a.km - b.km; });
+
+    var breakSum = stops.reduce(function(t, s){ return t + s.mins; }, 0);
+    var neededBreak = breakSum;
+    var plannedBreakSum = inp.plannedStops * inp.plannedBreak;
+
+    var s1 = 0, s2 = 0, s3 = 0;
+    var longest = driveMin / (inp.plannedStops + 1);
+    if (needed > 0){
+      s1 = 45 * (1 - Math.min(1, inp.plannedStops / needed));
+      s2 = 35 * (1 - Math.min(1, plannedBreakSum / Math.max(1, neededBreak)));
+      s3 = 20 * Math.min(1, Math.max(0, longest / maxLeg - 1));
+    }
+    var score = Math.round(s1 + s2 + s3);
+
+    var arrival = inp.depart + driveMin + plannedBreakSum;
+    var arrivalIfPlanned = inp.depart + driveMin + breakSum;
+
+    return {
+      driveMin: driveMin, maxLeg: maxLeg, needed: needed, stops: stops,
+      breakSum: breakSum, neededBreak: neededBreak, plannedBreakSum: plannedBreakSum,
+      s1: s1, s2: s2, s3: s3, score: score, longest: longest,
+      arrival: arrival, arrivalIfPlanned: arrivalIfPlanned,
+      fuelEvery: fuelEvery, fuelCount: fuelCount
+    };
+  }
+
+  function read(){
+    var km = Math.max(1, +$("km").value || 0);
+    var speed = Math.min(110, Math.max(25, +$("speed").value || 70));
+    var parts = ($("depart").value || "06:30").split(":");
+    var depart = (+parts[0]) * 60 + (+parts[1]);
+    return {
+      km: km, speed: speed, depart: depart, drivers: state.drivers,
+      child: $("child").checked, vehicle: $("vehicle").value,
+      range: Math.max(80, +$("range").value || 280),
+      plannedStops: Math.max(0, Math.min(8, +$("stops").value || 0)),
+      plannedBreak: Math.max(0, +$("brk").value || 0)
+    };
+  }
+
+  function render(){
+    var inp = read();
+    var p = plan(inp);
+
+    $("arrival").innerHTML = hhmm(p.arrival) + "<small>Arrival if you stop as planned · " +
+      (p.plannedStops === 0 ? "non-stop" : p.plannedStops + " stop" + (p.plannedStops > 1 ? "s" : "") + " of " + inp.plannedBreak + " min") + "</small>";
+
+    var verdict;
+    if (p.needed === 0){
+      verdict = "This drive fits inside one leg. No stop is required by the arithmetic — " +
+        dur(p.driveMin) + " of driving at " + inp.speed + " km/h against a " + p.maxLeg + "-minute limit.";
+    } else if (p.score === 0){
+      verdict = "Your plan matches the budget: " + p.needed + " stop" + (p.needed > 1 ? "s" : "") +
+        ", " + p.breakSum + " minutes of break, longest unbroken leg " + Math.round(p.longest) +
+        " min against a " + p.maxLeg + "-min limit. Arrive " + hhmm(p.arrival) + ".";
+    } else if (p.score < 40){
+      verdict = "Close. The drive wants " + p.needed + " stop" + (p.needed > 1 ? "s" : "") + " and " + p.breakSum +
+        " minutes; you have " + p.plannedStops + " and " + p.plannedBreakSum + ". Add " +
+        Math.max(0, p.breakSum - p.plannedBreakSum) + " minutes of break to close the gap.";
+    } else {
+      verdict = "Under-planned. The drive wants " + p.needed + " stop" + (p.needed > 1 ? "s" : "") + " and " +
+        p.breakSum + " minutes of break; your plan has " + p.plannedStops + " and " + p.plannedBreakSum +
+        ". Longest unbroken leg: " + Math.round(p.longest) + " min against a " + p.maxLeg + "-min limit.";
+    }
+    $("verdict").textContent = verdict;
+
+    $("score").textContent = p.score;
+    $("scorer").textContent = p.score === 0 ? "0 · matches the budget" : p.score < 40 ? "0–39 · close" : p.score < 80 ? "40–79 · under-planned" : "80–100 · non-stop";
+    var bar = $("bar");
+    bar.querySelector("i").style.width = p.score + "%";
+    bar.className = "scorebar" + (p.score >= 40 ? " hot" : "");
+
+    // route strip
+    var total = p.arrivalIfPlanned - inp.depart;
+    var rbar = $("rbar");
+    rbar.innerHTML = '<span class="fill" style="width:100%"></span>';
+    var startPin = document.createElement("span");
+    startPin.className = "pin start"; startPin.style.left = "0%"; rbar.appendChild(startPin);
+    var endPin = document.createElement("span");
+    endPin.className = "pin end"; endPin.style.left = "100%"; rbar.appendChild(endPin);
+    p.stops.forEach(function(s){
+      var el = document.createElement("span");
+      el.className = "pin";
+      el.style.left = Math.max(2, Math.min(98, (s.clock + s.mins / 2 - inp.depart) / total * 100)) + "%";
+      el.title = "Stop at " + hhmm(s.clock) + " · " + Math.round(s.km) + " km";
+      rbar.appendChild(el);
+    });
+    $("lstart").textContent = "Leave " + hhmm(inp.depart);
+    $("lend").textContent = "Arrive " + hhmm(p.arrivalIfPlanned);
+
+    $("sentence").textContent = p.stops.length
+      ? "First stop at " + Math.round(p.stops[0].km) + " km (" + hhmm(p.stops[0].clock) + "). " +
+        "A corridor with amenity centres every 40–60 km puts " +
+        Math.max(1, Math.round(p.stops[0].km / 50)) + " planned sites before it."
+      : "No stop falls inside this drive, so the amenity spacing does not bind you.";
+
+    // plan table
+    var tb = $("plan");
+    tb.innerHTML = "";
+    if (!p.stops.length){
+      tb.innerHTML = '<tr><td colspan="5" class="note">No stop needed for this drive at these settings.</td></tr>';
+    } else {
+      p.stops.forEach(function(s, i){
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td class='n'>" + (i + 1) + "</td><td class='n'>" + Math.round(s.km) + "</td><td class='n'>" +
+          hhmm(s.clock) + "</td><td>" + s.why + "</td><td class='n'>" + s.mins + "</td>";
+        tb.appendChild(tr);
+      });
+      var tr = document.createElement("tr");
+      tr.className = "tot";
+      tr.innerHTML = "<td colspan='4'>Drive " + dur(p.driveMin) + " + break " + p.breakSum + " min</td><td class='n'>" +
+        hhmm(p.arrivalIfPlanned) + "</td>";
+      tb.appendChild(tr);
+    }
+    $("planNote").textContent = p.fuelCount
+      ? (inp.vehicle === "ev" ? "Charge stops every " : "Fuel stops every ") + p.fuelEvery + " km — " + p.fuelCount + " on this drive."
+      : "No " + (inp.vehicle === "ev" ? "charge" : "fuel") + " stop inside " + p.fuelEvery + " km at this distance.";
+
+    // method
+    var m = [];
+    m.push("drive_min      = " + inp.km + " km / " + inp.speed + " km/h x 60 = " + p.driveMin.toFixed(1) + " min (" + dur(p.driveMin) + ")");
+    m.push("max_leg        = " + (inp.child ? "90 min (child under 5)" : inp.drivers >= 2 ? "180 min (two drivers)" : "120 min (one driver)"));
+    m.push("stops_needed   = ceil(" + p.driveMin.toFixed(1) + " / " + p.maxLeg + ") - 1 = " + p.needed);
+    m.push("break_needed   = modelled break over those stops = " + p.neededBreak + " min (15 base, 40 in a meal window, +10 fuel / +35 charge)");
+    m.push("your_break     = " + inp.plannedStops + " stops x " + inp.plannedBreak + " min = " + p.plannedBreakSum + " min");
+    m.push("");
+    m.push("rest_deficit   = 45 x (1 - min(1, " + inp.plannedStops + "/" + Math.max(1, p.needed) + "))   = " + p.s1.toFixed(1));
+    m.push("               + 35 x (1 - min(1, " + p.plannedBreakSum + "/" + Math.max(1, p.neededBreak) + "))   = " + p.s2.toFixed(1));
+    m.push("               + 20 x min(1, max(0, " + p.longest.toFixed(0) + "/" + p.maxLeg + " - 1)) = " + p.s3.toFixed(1));
+    m.push("               = " + p.score + " / 100");
+    m.push("");
+    m.push("arrival        = " + hhmm(inp.depart) + " + " + p.driveMin.toFixed(1) + " + " + p.plannedBreakSum + " = " + hhmm(p.arrival));
+    m.push("if you stop as needed = " + hhmm(inp.depart) + " + " + p.driveMin.toFixed(1) + " + " + p.breakSum + " = " + hhmm(p.arrivalIfPlanned));
+    $("method").textContent = m.join("\n");
+  }
+
+  // segmented control
+  $("drivers").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    state.drivers = +b.dataset.v;
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("vehicle").addEventListener("change", function(){
+    $("rangeWrap").style.display = this.value === "ev" ? "" : "none";
+    render();
+  });
+
+  ["km","speed","depart","child","range","stops","brk"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
