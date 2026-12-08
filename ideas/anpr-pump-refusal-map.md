@@ -2,7 +2,7 @@
 
 **Verdict given:** WEAK · **Notion score:** 22/45 · **Revival score:** 0/10 — **kill**
 **Tier:** T2 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 180 days
-**Notion card:** created 8 December 2026, Draft, assigned to Big Boss
+**Notion card:** https://app.notion.com/p/430d732a925f816e88d2c7ec1058a7ee — Draft, assigned to Big Boss, created 8 December 2026
 
 ## Where it would live
 

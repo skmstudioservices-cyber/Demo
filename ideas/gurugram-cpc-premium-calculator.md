@@ -2,7 +2,7 @@
 
 **Verdict given:** PARK · **Notion score:** 30/45 · **Revival score:** 4/10
 **Tier:** T4 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 365 days
-**Notion card:** created 8 December 2026, Draft, assigned to Big Boss
+**Notion card:** https://app.notion.com/p/430d732a925f8113800dfea79ad2f20e — Draft, assigned to Big Boss, created 8 December 2026
 
 ## Where it would live
 
