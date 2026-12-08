@@ -161,28 +161,40 @@ footer li{margin-bottom:6px}
       <p class="note">Nothing leaves this page. No account, no request, no tracking.</p>
     </div>
     <div class="pane">
-      <p class="clock" id="arrival">10:45<small>Arrival if you stop as planned</small></p>
-      <p class="verdict" id="verdict">—</p>
-      <div class="scorebar" id="bar"><i></i></div>
-      <div class="scoreline"><span>Rest deficit <b id="score">0</b>/100</span><span id="scorer">0 · planned</span></div>
+      <p class="clock" id="arrival">10:30<small>Arrival if you stop as planned · non-stop</small></p>
+      <p class="verdict" id="verdict">Under-planned. The drive wants 1 stop and 40 minutes of break; your plan has 0 and 0. Longest unbroken leg: 240 min against a 120-min limit.</p>
+      <div class="scorebar hot" id="bar"><i style="width:100%"></i></div>
+      <div class="scoreline"><span>Rest deficit <b id="score">100</b>/100</span><span id="scorer">80–100 · non-stop</span></div>
       <div class="route">
-        <div class="rbar" id="rbar"><span class="fill"></span></div>
-        <div class="rlabels"><span id="lstart">Leave 06:30</span><span id="lend">Arrive 10:45</span></div>
+        <div class="rbar" id="rbar"><span class="fill" style="width:100%"></span><span class="pin start" style="left:0%"></span><span class="pin" style="left:50.0%"></span><span class="pin end" style="left:100%"></span></div>
+        <div class="rlabels"><span id="lstart">Leave 06:30</span><span id="lend">Arrive 11:10</span></div>
       </div>
-      <p class="note" style="margin-top:14px" id="sentence">—</p>
+      <p class="note" style="margin-top:14px" id="sentence">First stop at 140 km (08:30). A corridor with amenity centres every 40–60 km puts 3 planned sites before it.</p>
     </div>
   </div>
 
   <h3>The stop plan the drive actually needs</h3>
   <table>
     <thead><tr><th>Stop</th><th>At km</th><th>Clock</th><th>What it is for</th><th>Minutes</th></tr></thead>
-    <tbody id="plan"></tbody>
+    <tbody id="plan"><tr><td class='n'>1</td><td class='n'>140</td><td class='n'>08:30</td><td>Meal window — sit down, eat</td><td class='n'>40</td></tr><tr class='tot'><td colspan='4'>Drive 4h 0m + break 40 min</td><td class='n'>11:10</td></tr></tbody>
   </table>
-  <p class="note" id="planNote"></p>
+  <p class="note" id="planNote">No fuel stop inside 450 km at this distance.</p>
 
   <div class="method">
     <p class="slabel" style="margin-bottom:12px">The method, with your numbers substituted</p>
-    <pre id="method">—</pre>
+    <pre id="method">drive_min      = 280 km / 70 km/h x 60 = 240.0 min (4h 0m)
+max_leg        = 120 min (one driver)
+stops_needed   = ceil(240.0 / 120) - 1 = 1
+break_needed   = modelled break over those stops = 40 min (15 base, 40 in a meal window, +10 fuel / +35 charge)
+your_break     = 0 stops x 0 min = 0 min
+
+rest_deficit   = 45 x (1 - min(1, 0/1))   = 45.0
+               + 35 x (1 - min(1, 0/40))   = 35.0
+               + 20 x min(1, max(0, 240/120 - 1)) = 20.0
+               = 100 / 100
+
+arrival        = 06:30 + 240.0 + 0 = 10:30
+if you stop as needed = 06:30 + 240.0 + 40 = 11:10</pre>
   </div>
 </section>
 
@@ -208,7 +220,7 @@ footer li{margin-bottom:6px}
   <details open><summary>How often should I stop on a long drive in India?</summary>
     <p>The planner uses a 120-minute maximum leg for a single driver, 180 minutes with two drivers, and 90 minutes with a child under five aboard. Those are planning limits, not law: they are the point at which attention and reaction time degrade enough that a break pays for itself in arrival time. A 15-minute stop is the minimum; a stop that lands in a meal window gets 40.</p></details>
   <details><summary>Why does the third stop take longer than the first?</summary>
-    <p>Because of the meal rule and the fuel rule. Any stop whose clock time falls inside 07:00–09:00, 12:30–14:30 or 19:30–21:00 is priced at 40 minutes rather than 15. A fuel stop is priced at +10 minutes and lands on the scheduled stop nearest the 450 km mark for a petrol, diesel or CNG car; an electric car charges every (range − 40) km at +35 minutes.</p></details>
+    <p>Because of the meal rule and the fuel rule. Any stop whose clock time falls inside 07:30–09:00, 12:30–14:30 or 19:30–21:00 is priced at 40 minutes rather than 15. A fuel stop is priced at +10 minutes and lands on the scheduled stop nearest the 450 km mark for a petrol, diesel or CNG car; an electric car charges every (range − 40) km at +35 minutes.</p></details>
   <details><summary>What is the rest-deficit score?</summary>
     <p>One number from 0 to 100 for how far your plan sits from the stop budget the drive needs. It is three weighted terms: 45 for the share of needed stops you skip, 35 for the share of needed break minutes you skip, and 20 for how far your longest unbroken leg runs past the limit. Zero means your plan already matches the arithmetic. A hundred means you are driving the whole way without stopping.</p></details>
   <details><summary>Does the planner know where the amenity centres actually are?</summary>
