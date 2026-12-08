@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITI Near Me | Trades, Seats and Applicants per Seat</title>
+<style>
+:root{--ink:#12161c;--muted:#5b6572;--line:#e2e6ec;--bg:#f7f8fa;--accent:#0b5fff;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#0d1b2a;color:#fff;padding:28px 20px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h1{margin:0 0 6px;font-size:1.55rem;line-height:1.25}
+header p{margin:0;color:#b9c6d6;font-size:.95rem}
+.sample{background:#fff4e5;border:1px solid #f0c98a;color:#6b3f00;padding:10px 14px;border-radius:8px;font-size:.87rem;margin:18px 0}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0}
+label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+select{padding:8px 10px;border:1px solid #c9d1dc;border-radius:6px;font-size:.95rem;background:#fff;min-width:180px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .n{font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.card .l{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.93rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef2f7;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#e6ecf5;border-radius:4px;overflow:hidden;min-width:90px}
+.bar span{display:block;height:100%;background:var(--accent)}
+.hot span{background:#c2410c}
+.note{font-size:.86rem;color:var(--muted);margin:14px 0 34px}
+.method{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:26px 0 40px}
+.method h2{font-size:1.05rem;margin:0 0 8px}
+.method p{margin:0 0 10px;font-size:.92rem}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:.88em}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>ITI near me — seats per trade, and how many people applied for each seat</h1>
+  <p>A district-level finder for India's government Industrial Training Institutes. Prototype, 9 December 2026.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="sample"><strong>Sample data.</strong> These twelve institutes and their applicant counts are illustrative, not the live DGT/NCVT directory. The arithmetic below is real: it runs on whatever rows are in the table.</div>
+
+  <div class="controls">
+    <div><label for="state">State</label><select id="state"><option value="">All states</option></select></div>
+    <div><label for="trade">Trade</label><select id="trade"><option value="">All trades</option></select></div>
+    <div><label for="radius">Max distance from your district</label><select id="radius">
+      <option value="9999">Any</option><option value="25">25 km</option><option value="50">50 km</option><option value="100">100 km</option>
+    </select></div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="n" id="kSeats">–</div><div class="l">Seats in view</div></div>
+    <div class="card"><div class="n" id="kApps">–</div><div class="l">Applicants last cycle</div></div>
+    <div class="card"><div class="n" id="kRatio">–</div><div class="l">Applicants per seat</div></div>
+    <div class="card"><div class="n" id="kTight">–</div><div class="l">Tightest trade</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Institute</th><th>District</th><th>Trade</th><th class="num">Seats</th><th class="num">Applicants</th><th class="num">Per seat</th><th>Competition</th><th class="num">km</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">Sorted by applicants per seat, hardest first. “Per seat” = applicants ÷ seats for that trade in that institute.</p>
+
+  <div class="method">
+    <h2>Method</h2>
+    <p><strong>What is computed:</strong> <code>applicants per seat = applicants ÷ seats</code>, per trade per institute. The state and national figures are the sum of applicants ÷ sum of seats, not the average of the ratios, so a large institute cannot be outvoted by a small one.</p>
+    <p><strong>Worked example, Fitter, Pune:</strong> 240 seats and 1,860 applicants gives <code>1860 ÷ 240 = 7.75</code> applicants per seat. Electrician, Pune: <code>620 ÷ 120 = 5.17</code>. Same district, same admission cycle, and Fitter carries half again as much competition as Electrician.</p>
+    <p><strong>Live version:</strong> seats and trades from the DGT/NCVT ITI directory and each state's DGTI seat matrix; applicant counts from the state admission portal's closing statement; distance from the district centroid to the institute's OSM coordinates. Every number carries the cycle it belongs to, because a seat matrix is true for one admission year only.</p>
+  </div>
+</div>
+
+<script>
+const DATA = [
+ {name:"Govt ITI, Aundh", district:"Pune", state:"Maharashtra", trade:"Fitter", seats:240, applicants:1860, km:6},
+ {name:"Govt ITI, Aundh", district:"Pune", state:"Maharashtra", trade:"Electrician", seats:120, applicants:620, km:6},
+ {name:"Govt ITI, Aundh", district:"Pune", state:"Maharashtra", trade:"COPA", seats:180, applicants:410, km:6},
+ {name:"Govt ITI, Pimpri", district:"Pune", state:"Maharashtra", trade:"Welder", seats:60, applicants:355, km:14},
+ {name:"Govt ITI, Nashik Road", district:"Nashik", state:"Maharashtra", trade:"Fitter", seats:96, applicants:402, km:9},
+ {name:"Govt ITI, Nashik Road", district:"Nashik", state:"Maharashtra", trade:"Draughtsman Civil", seats:48, applicants:190, km:9},
+ {name:"Govt ITI, Guindy", district:"Chennai", state:"Tamil Nadu", trade:"Electrician", seats:144, applicants:910, km:5},
+ {name:"Govt ITI, Guindy", district:"Chennai", state:"Tamil Nadu", trade:"Fitter", seats:72, applicants:288, km:5},
+ {name:"Govt ITI, Ambattur", district:"Chennai", state:"Tamil Nadu", trade:"COPA", seats:120, applicants:540, km:17},
+ {name:"Govt ITI, Sector 14", district:"Gurugram", state:"Haryana", trade:"Welder", seats:52, applicants:130, km:4},
+ {name:"Govt ITI, Sector 14", district:"Gurugram", state:"Haryana", trade:"Electrician", seats:104, applicants:468, km:4},
+ {name:"Govt ITI, Lucknow", district:"Lucknow", state:"Uttar Pradesh", trade:"Fitter", seats:200, applicants:1120, km:8},
+ {name:"Govt ITI, Lucknow", district:"Lucknow", state:"Uttar Pradesh", trade:"COPA", seats:160, applicants:640, km:8},
+ {name:"Govt ITI, Kanpur", district:"Kanpur Nagar", state:"Uttar Pradesh", trade:"Draughtsman Mechanical", seats:64, applicants:224, km:11}
+];
+const el = id => document.getElementById(id);
+const uniq = k => [...new Set(DATA.map(d => d[k]))].sort();
+uniq("state").forEach(s => el("state").add(new Option(s, s)));
+uniq("trade").forEach(t => el("trade").add(new Option(t, t)));
+
+function render(){
+  const st = el("state").value, tr = el("trade").value, r = +el("radius").value;
+  const rows = DATA.filter(d => (!st || d.state === st) && (!tr || d.trade === tr) && d.km <= r)
+    .map(d => ({...d, ratio: d.applicants / d.seats}))
+    .sort((a,b) => b.ratio - a.ratio);
+
+  const seats = rows.reduce((a,d) => a + d.seats, 0);
+  const apps  = rows.reduce((a,d) => a + d.applicants, 0);
+  const ratio = seats ? apps / seats : 0;
+  const max = rows.length ? rows[0].ratio : 0;
+
+  el("kSeats").textContent = seats.toLocaleString("en-IN");
+  el("kApps").textContent  = apps.toLocaleString("en-IN");
+  el("kRatio").textContent = seats ? ratio.toFixed(2) : "–";
+  el("kTight").textContent = rows.length ? rows[0].trade : "–";
+
+  el("rows").innerHTML = rows.map(d => {
+    const w = max ? (d.ratio / max) * 100 : 0;
+    const hot = d.ratio >= 6 ? " hot" : "";
+    return `<tr>
+      <td>${d.name}</td><td>${d.district}</td><td>${d.trade}</td>
+      <td class="num">${d.seats}</td><td class="num">${d.applicants.toLocaleString("en-IN")}</td>
+      <td class="num"><strong>${d.ratio.toFixed(2)}</strong></td>
+      <td><div class="bar${hot}"><span style="width:${w}%"></span></div></td>
+      <td class="num">${d.km}</td></tr>`;
+  }).join("") || `<tr><td colspan="8">No institute matches those filters.</td></tr>`;
+}
+["state","trade","radius"].forEach(id => el(id).addEventListener("change", render));
+render();
+</script>
+</body>
+</html>
