@@ -48,7 +48,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 - **Data needed:** RVSF count and addresses from the Parivahan RVSF registry and Delhi Transport Department notices; throughput and waiting time are not published anywhere, which is the blocker.
 - **Risk line:** naming a centre implies endorsement — list only registry entries with the registry date. No claim about a centre's turnaround without a source. No allegation about the ₹430 crore outlay.
 - **Source trend:** https://www.zeebiz.com/india/news-delhi-cabinet-approves-vehicle-scrapping-policy-2026-up-to-rs-10000-for-scrapping-old-vehicles-406684
-- **Notion card:** https://app.notion.com/p/430d732a925f8178afd6d5bb5d05c993
+- **Notion card:** https://app.notion.com/p/430d732a925f81e19b3cef746cb10171
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
