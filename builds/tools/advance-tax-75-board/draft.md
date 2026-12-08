@@ -1,72 +1,83 @@
-# The 15 December board: 75%, not 30%
+# The 15 December board: your advance tax is 75% cumulative, not 30%
 
-**Your third advance-tax instalment is due on Tuesday 15 December 2026, and it is not 30% of your annual tax.** Under section 408 of the Income-tax Act, 2025, your total advance tax paid must reach 75% of your revised annual estimate by that date. The December payment is whatever closes the gap between 75% and what you have already paid.
+*Publish-ready draft for skmtools. Target 900–1,100 words. Every figure carries a source and a date.*
 
-This is the first December instalment governed by the new Act, and the cumulative test is the part most people get wrong. The old section 211 worked the same way, which is exactly why the mistake survives: the 15/45/75/100 schedule reads like four slices when it is really four checkpoints.
+---
 
-## The arithmetic, in one worked example
+On 6 December 2026 Mint ran a short explainer that a lot of people will read on the 14th: advance tax, third instalment, due 15 December. [Mint, 6 Dec 2026] The number that matters is not the date. It is that by then your total advance tax paid must reach **75% of your annual figure** — not 30% of it.
 
-Take an estimate of ₹4,00,000 of advance tax for tax year 2026-27, with ₹1,50,000 already paid across the June and September instalments.
+That single word, *cumulative*, is where the money goes wrong. In the last week before the deadline the internet fills with "pay 30% now" arithmetic. It works only for the taxpayer who was already exactly on schedule: pay 45% in September and the December cheque does happen to be 30% of the annual figure. For everyone else — the freelancer whose biggest invoice landed in October, the salaried reader with a fixed deposit maturing in November, the firm that revised its estimate upward — 30% is the wrong number, and the difference is charged at 1% a month.
 
-- Cumulative minimum by 15 December: 75% × ₹4,00,000 = **₹3,00,000**
-- Already paid: **₹1,50,000**
-- Due on 15 December: **₹1,50,000**
+## What the statute actually says
 
-Now compare that with the shortcut most people use — 30% of the annual figure, because December is the third of four instalments. 30% × ₹4,00,000 = ₹1,20,000. The shortcut is short by **₹30,000**.
+Section 408 of the Income-tax Act, 2025 sets four cumulative minimums for ordinary assessees: 15% by 15 June, 45% by 15 September, 75% by 15 December, 100% by 15 March. [s.408, Income-tax Act 2025, in force 1 April 2026] The Act replaced the 1961 Act on 1 April 2026, and the Income Tax Department's transition FAQ is explicit that the dates and quantums are unchanged — only the numbering and drafting moved. [Income Tax Department, FAQs on Interplay and Transition, Q2.14–Q2.15]
 
-The gap widens the moment your estimate moves. If the year went better than expected and the revised estimate is ₹6,00,000 with ₹1,80,000 already paid, the December instalment is ₹2,70,000, while the 30% shortcut suggests ₹1,80,000. A ₹90,000 gap, which at 1% a month for three months is ₹2,700 in interest under section 425.
+So the December cheque is not a quarter's slice. It is:
 
-## Why the December test bites hardest
+> 75% of your revised annual advance tax, minus everything you have already paid.
 
-The June and September tests are forgiving. Miss 15% by June and you have two more instalments to catch up inside the same year. Miss 75% by December and there is one instalment left, in March, by which time the interest has already run for a quarter.
+Taxguru's November 2026 note on this exact instalment puts it the same way and adds the point most summaries skip: if your estimate has changed, the payment is 75% of the *revised* annual liability, not 30% of the figure you used in September. [Taxguru, 19 Nov 2026]
 
-That is why the December instalment is the one to get right, and why it is the one where a revised estimate matters. Section 408 tests 75% of *your revised* annual figure, not 75% of whatever you told the portal in September. If you picked up a large consulting invoice in October, or sold property, or received a bigger dividend than you expected, the number that matters is the new one.
+## The arithmetic, on a real number
 
-## Who is actually caught by this
+Take an annual advance-tax figure of ₹5,00,000 with ₹2,00,000 already paid.
 
-Under section 404 of the 2025 Act, advance tax applies when the tax left after deducting TDS and TCS is ₹10,000 or more. The test is applied to the balance, not the gross liability.
+- 75% of ₹5,00,000 = **₹3,75,000** required in total by 15 December
+- Less ₹2,00,000 already paid = **₹1,75,000 payable**
+- The 30% shortcut would have said 30% of ₹5,00,000 = ₹1,50,000
+- Shortfall: **₹25,000**
+- Section 425 interest: 1% a month for three months = 3% × ₹25,000 = **₹750**
 
-In practice that means:
+₹750 is not a disaster. The same error on a ₹20,00,000 liability is ₹3,000 — and a reader who under-pays badly also walks into section 424, which charges 1% a month from 1 April 2027 on short-paid tax. [s.424, s.425] The instalment error is cheap; the habit is not.
 
-- **Salaried, single employer, nothing else:** usually outside it. Your employer's TDS covers the year.
-- **Freelancers and consultants:** almost always inside it, especially where clients deduct TDS at 10% against a higher slab.
-- **Business owners and professionals:** inside it, unless they are on a presumptive scheme.
-- **Landlords and anyone with interest or dividend income on top of a salary:** frequently inside it, because TDS on rent and interest is deducted at a flat rate that does not match the slab.
-- **Anyone who sold shares, mutual funds or property:** capital gains count in the estimate, and the TDS on them rarely matches the final liability.
-- **Presumptive taxpayers under section 58(2)** — the old 44AD and 44ADA — pay 100% by 15 March and have nothing due in December.
+## Who is actually caught
 
-A resident senior citizen with no business or professional income is exempt.
+Advance tax is payable when the year's tax, after TDS and TCS, is ₹10,000 or more — section 404, unchanged from the old threshold. [s.404; ITD transition FAQ Q2.18] It catches more people than any other line in the chapter:
 
-## What a shortfall actually costs
+- **Salaried readers with side income.** Employer TDS covers salary, not the deposit interest, the rent or the capital gain booked in November. If the gap is ₹10,000, advance tax is due on it.
+- **Freelancers and consultants.** A client deducting 194J does not remove the instalment obligation; it reduces the base you compute on.
+- **Anyone whose estimate moved.** Advance tax is on *current income*, estimated now. A raise, a bonus, a big invoice: each resets the number.
 
-Interest runs at 1% per month under sections 424 and 425 of the 2025 Act, the provisions that were sections 234B and 234C. On a December shortfall the clock runs for three months, so the effective cost is 3% of the gap. On ₹30,000 that is ₹900. On ₹90,000 it is ₹2,700.
+Two groups sit outside this schedule. Presumptive taxpayers under section 58(2) (Table Sl. No. 1 or 3) pay the whole amount by 15 March 2027 in one instalment [s.408(2)]; resident senior citizens aged 60 or above with no business or professional income are exempt from advance tax altogether. [Mint, 6 Dec 2026]
 
-The interest is not the real cost. The real cost is discovering in February that the year's liability is larger than the number you have been paying against, and having to find the whole difference in one payment.
+## Where the interest comes from — and the one relief worth knowing
 
-## How to pay
+Section 425(1) charges simple interest at 1% a month on the shortfall at each instalment date. A shortfall at 15 June, 15 September or 15 December runs three months, so it is charged at 3%; the 15 March shortfall runs one month, at 1%. [s.425(1)]
 
-Challan ITNS 280N, the replacement for ITNS 280 from tax year 2026-27, on the income-tax e-filing portal, under "Advance Tax (100)" for individuals and "Advance Tax" for companies. Pay by the morning of 15 December. A payment that clears after the bank's cut-off is a payment made in March as far as the interest calculation is concerned.
+Section 425(2) gives a harbour: no interest under 425(1) if you had paid at least 12% by 15 June and at least 36% by 15 September. That is why the page checks your September position before it congratulates you on December.
+
+Section 425(4) covers the case that ruins the arithmetic for honest people: if the shortfall is because you could not estimate capital gains, dividend income or first-time business income, no interest is charged — provided you pay the full tax on it in the remaining instalments or by 31 March. [s.425(4)] That relief depends on dates you cannot reconstruct later, so keep the records.
+
+## The part nobody prints: your own number
+
+Every article on this deadline prints the same three percentages. What a reader needs on the 14th is one rupee figure — the amount to put in the challan — and the interest avoided by putting it there.
+
+That is what the calculator on this page does. Three inputs: tax on your estimated total income for tax year 2026-27, the TDS and TCS you expect for the year, and what you have paid. It prints the December instalment line by line, the gap against the 30% shortcut, the s.425 interest on that gap, whether September cleared the 36% harbour, and the four-instalment ladder in your own figures.
+
+It runs in the browser, sends nothing anywhere, and shows its working. If you would rather have it filed than calculated, the CA handoff is below — those three numbers are all they will ask for.
 
 ## FAQ
 
 **Is the December instalment 30% of my annual tax?**
-No. It is 75% of your revised annual estimate minus what you have already paid. For a first-year filer who has paid nothing, that happens to be 75%. For anyone who has paid the September instalment, it is not 30%.
+No. The test is cumulative: 75% of the annual figure by 15 December. It equals 30% only if you paid exactly 45% in September.
 
-**What if my income fell and I have overpaid?**
-You can revise the estimate downward. The December test is 75% of the revised figure; if you have already paid more than that, nothing is due on 15 December and the excess is adjusted against the March instalment or refunded.
+**My income changed after September. Do I recompute?**
+Yes. Advance tax is on the current income you estimate now: revised annual figure × 75%, less what you have paid. [Taxguru, 19 Nov 2026]
 
 **Does TDS count towards the 75%?**
-Only tax actually deducted and credited counts, and the estimate itself is the balance after TDS and TCS. Do not count TDS you expect but which has not been deducted yet.
+TDS reduces the base, not the instalment. Compute advance tax after tax deducted at source on the income in your estimate, then apply 15/45/75/100 to what remains. [s.405]
 
-**I am on 44AD / 44ADA. Is anything due in December?**
-No. Under section 58(2) of the 2025 Act the entire advance tax is payable by 15 March 2027.
+**I sold shares in November. Is the gain in this instalment?**
+The tax is paid by 15 March; interest may be waived under s.425(4) if you could not estimate the gain and pay the full tax on it in the remaining instalments. [s.425(4)]
 
-**What happens if I pay on 16 December?**
-The shortfall runs for three months at 1% a month under section 425. The interest is computed on the shortfall, not the whole liability.
+**What if I pay nothing now and settle in March?**
+3% on the December shortfall under s.425(1), plus a possible 1% a month from 1 April 2027 under s.424. [s.424, s.425]
 
-**Is this tax advice?**
-No. This is arithmetic on figures you supply, under a statute. Your income, deductions and TDS credits are yours to state correctly, and a chartered accountant will state them better than a calculator.
+**Does the new Act change the dates?**
+No. Same four dates, same percentages, renumbered sections — 404 threshold, 408 instalments, 425 interest. [ITD transition FAQ Q2.14]
 
 ---
 
-*Sources: section 408 and the cumulative 15/45/75/100 schedule — Taxguru, 19 November 2026, and Taxmann, 4 December 2026. The ₹10,000 threshold under section 404 — CNBC-TV18, 1 December 2026. Interest under sections 424 and 425 — Taxmann, 4 December 2026. Challan ITNS 280N — Lawzer, worked 6 December 2026.*
+*This page does the arithmetic; it does not file anything and it is not tax advice. Surcharge, cess, reliefs and your regime all change the annual figure — get that from your own computation, then put it in the first box.*
+
+**Sources:** s.404, s.405, s.408, s.424, s.425, Income-tax Act 2025 (in force 1 April 2026) · Income Tax Department, *FAQs on Interplay and Transition*, Q2.14, Q2.15, Q2.18 · Taxguru, *15 December 2026 Advance-Tax Instalment: Income-tax Act, 2025 Computation & Payment Controls*, 19 Nov 2026 · Mint, *Advance tax payment due on December 15*, 6 Dec 2026.

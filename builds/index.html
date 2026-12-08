@@ -929,14 +929,14 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/redesigns/evchargers-nearme-redesign/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>The 15 December board</h2><span class="pill">staging</span></div>
-      <p class="concept">Advance tax is 75% cumulative, not 30% of your annual figure &mdash; three inputs and the exact instalment due on 15 December 2026</p>
+      <div class="card-head"><h2>The 15 December board &mdash; advance tax is 75% cumulative, not 30%</h2><span class="pill">staging</span></div>
+      <p class="concept">Three inputs and the exact instalment due on 15 December 2026, with the s.425 interest a shortfall costs (skmtools)</p>
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-75-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>cumulative = 0.75 &times; revised annual advance tax; instalment = max(0, cumulative &minus; already paid); shortcut = 0.30 &times; revised annual; gap = max(0, cumulative &minus; paid &minus; shortcut); interest = gap &times; 1% &times; 3 months under s.425; nothing is due below the Rs 10,000 threshold in s.404</dd></div>
-        <div><dt>Sample</dt><dd>Estimate Rs 4,00,000, paid Rs 1,50,000: cumulative Rs 3,00,000, December instalment Rs 1,50,000 against a Rs 1,20,000 shortcut &mdash; gap Rs 30,000, interest Rs 900. Revised estimate Rs 6,00,000 with Rs 1,80,000 paid: instalment Rs 2,70,000 against a Rs 1,80,000 shortcut, gap Rs 90,000, interest Rs 2,700.</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-15</dd></div>
+        <div><dt>Computes</dt><dd>annual = max(0, tax on estimated income &minus; TDS/TCS); cum75 = 0.75 &times; annual; december = max(0, cum75 &minus; paid); shortcut = 0.30 &times; annual; gap = december &minus; shortcut; interest = 0.03 &times; gap under s.425(1); nothing due when annual &lt; Rs 10,000 (s.404); september harbour at 0.36 &times; annual (s.425(2)); live countdown from the reader&rsquo;s clock</dd></div>
+        <div><dt>Sample</dt><dd>Tax Rs 5,00,000, TDS Rs 0, paid Rs 2,00,000 &rarr; annual Rs 5,00,000, cum75 Rs 3,75,000, <b>December instalment Rs 1,75,000</b> against a Rs 1,50,000 shortcut &mdash; gap Rs 25,000, s.425 interest Rs 750. September 40% &ge; 36% harbour, so no September charge; March still to pay Rs 1,25,000; clock 7 days.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/advance-tax-75-board/">Open build</a>
         <a href="/builds/tools/advance-tax-75-board/spec.md">Spec</a>
