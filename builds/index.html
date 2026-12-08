@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The PUCC validity clock &mdash; the date your certificate stops working at a Delhi pump</h2><span class="pill">staging</span></div>
+      <p class="concept">PUCC at the pump &mdash; the Delhi fuel-check checker (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/delhi/pucc/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-06-06</dd></div>
+        <div><dt>Computes</dt><dd>window = 12 months for BS-IV/BS-VI, 6 months older (CMVR 115(7)); expiry = issue + window &minus; 1 day; days_left = expiry &minus; as_of; score = 100 &times; [0.45&times;clamp(days_left/180) + 0.20&times;norm + 0.20&times;cover + 0.15&times;clamp(days_left/7)]</dd></div>
+        <div><dt>Sample</dt><dd>BS-VI car, registered 2021-05-20, certificate issued 2026-01-15, next fuel stop in 3 days, as of 2026-12-08 &rarr; expiry <b>2027-01-14</b>, <b>37 days</b> left; 45&times;0.2056 = <b>9.25</b> + 20 + 20 + 15 = <b>64/100</b>. Expired control: BS-III issued 2026-05-01 &rarr; expiry 2026-10-31, &minus;38 days, <b>7/100</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pucc-validity-clock/">Open build</a>
+        <a href="/builds/tools/pucc-validity-clock/spec.md">Spec</a>
+        <a href="/builds/tools/pucc-validity-clock/draft.md">Draft</a>
+        <a href="/builds/tools/pucc-validity-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Your December drive has a stop budget &mdash; the highway rest-stop planner</h2><span class="pill">staging</span></div>
       <p class="concept">Year-end rest-stop planner &mdash; December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)</p>
       <dl>

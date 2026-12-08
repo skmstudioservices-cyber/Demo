@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PUCC validity clock — does your certificate still work at the pump?</title>
+<style>
+:root{
+  --paper:#eff1ec; --card:#fbfcf8; --ink:#141a16; --dim:#5e6a62; --rule:#d5dbd3;
+  --blue:#1f4d78; --blue-soft:#e2eaf2; --green:#1d6b4a; --green-soft:#e0ece5;
+  --amber:#8f6410; --amber-soft:#f3ead3; --red:#97281c; --red-soft:#f4e2df;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101413; --card:#171d1a; --ink:#e9efe9; --dim:#97a399; --rule:#2a332d;
+    --blue:#7aa8d4; --blue-soft:#182530; --green:#6dbb92; --green-soft:#14251d;
+    --amber:#d8ab52; --amber-soft:#2a2113; --red:#e08376; --red-soft:#2b1a17;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-feature-settings:"tnum" 0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+header{padding:40px 0 24px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.kicker{font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--blue)}
+.deck{color:var(--dim);max-width:62ch;margin:0;font-size:1.02rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font:600 10px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600}
+
+/* hero */
+.hero{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:3px;padding:22px 24px;margin-bottom:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.hero .flag{display:inline-block;font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border-radius:2px;margin-bottom:12px}
+.flag.ok{background:var(--green-soft);color:var(--green)}
+.flag.warn{background:var(--amber-soft);color:var(--amber)}
+.flag.dead{background:var(--red-soft);color:var(--red)}
+.flag.free{background:var(--blue-soft);color:var(--blue)}
+.hero .big{font:800 clamp(2.6rem,7vw,4.2rem)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:0}
+.hero .big small{font:600 11px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-top:10px}
+.hero .side{text-align:right;border-left:1px solid var(--rule);padding-left:20px}
+.hero .side dt{font:600 9.5px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.hero .side dd{margin:2px 0 12px;font:600 1.05rem/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.hero .side dd:last-child{margin-bottom:0}
+
+/* calculator */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:20px 22px}
+.panel h2{font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+label{display:block;margin-bottom:14px}
+label span{display:block;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+input,select{width:100%;padding:9px 10px;font:15px/1.3 ui-monospace,monospace;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+button{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:10px 13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--ink);border-color:var(--ink)}
+
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.out div{background:var(--card);padding:12px 14px}
+.out dt{font:600 9.5px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.out dd{margin:3px 0 0;font:600 1.15rem/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.out dd.small{font-size:.95rem}
+.scorebox{margin-top:16px;padding:16px;background:var(--paper);border:1px solid var(--rule);border-radius:2px}
+.scorebox .n{font:800 2.6rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.scorebox .n small{font:600 12px/1 ui-monospace,monospace;color:var(--dim);letter-spacing:0}
+.scorebox .band{font:600 10.5px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.verdict{margin-top:14px;font-size:.93rem;line-height:1.55;color:var(--ink);border-top:1px dashed var(--rule);padding-top:12px}
+.verdict b{color:var(--blue)}
+
+/* bars */
+.bars{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:20px 22px;margin-bottom:24px}
+.bars h2{font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.bars p.note{color:var(--dim);font-size:.86rem;margin:0 0 18px}
+.bar{margin-bottom:16px}
+.bar:last-child{margin-bottom:0}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.bar .name{font-weight:600;font-size:.93rem}
+.bar .w{font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--paper);border:1px solid var(--rule);padding:4px 6px;border-radius:2px;white-space:nowrap}
+.bar .pts{font:600 12px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.track{height:9px;background:var(--paper);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.fill{height:100%;background:var(--blue);transition:width .18s ease}
+.fill.g{background:var(--green)} .fill.a{background:var(--amber)} .fill.r{background:var(--red)}
+.bar .why{color:var(--dim);font-size:.8rem;margin-top:5px}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--card);margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);padding:11px 13px;border-bottom:1px solid var(--rule);background:var(--paper);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.src{color:var(--dim);font-size:.82rem}
+
+/* moves */
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.move{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--blue);border-radius:3px;padding:18px}
+.move .n{font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.move h3{font-size:1rem;margin:0 0 8px;letter-spacing:-.01em;line-height:1.3}
+.move p{margin:0;font-size:.88rem;color:var(--dim);line-height:1.55}
+
+section h2.sec{font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+
+.method{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:20px 22px;margin-bottom:24px}
+.formula{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:14px 16px;font:13px/1.7 ui-monospace,monospace;overflow-x:auto;white-space:pre;color:var(--ink)}
+.method p{font-size:.88rem;color:var(--dim);line-height:1.6}
+
+details{border:1px solid var(--rule);border-radius:3px;background:var(--card);margin-bottom:10px;padding:0}
+details summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:600 15px/1 ui-monospace,monospace;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details .body{padding:0 18px 16px;font-size:.92rem;line-height:1.65;color:var(--ink)}
+details .body p{margin:0 0 10px}
+details .body p:last-child{margin-bottom:0}
+
+.cta{background:var(--ink);color:var(--paper);border-radius:3px;padding:26px 24px;margin:28px 0;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.cta h2{margin:0 0 6px;font-size:1.25rem;letter-spacing:-.02em;color:var(--paper)}
+.cta p{margin:0;color:#b9c4bb;font-size:.9rem;max-width:52ch}
+.cta a{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none;font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:12px 16px;border-radius:2px;white-space:nowrap}
+.cta a:hover{background:var(--blue);color:#fff}
+
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;color:var(--dim);font-size:.83rem;line-height:1.65}
+footer p{margin:0 0 8px}
+footer b{color:var(--ink)}
+.warnline{border-left:3px solid var(--amber);background:var(--amber-soft);padding:12px 14px;border-radius:2px;font-size:.86rem;color:var(--ink);margin:0 0 22px}
+
+@media (max-width:760px){
+  .grid2{grid-template-columns:1fr}
+  .moves{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .hero .side{text-align:left;border-left:0;border-top:1px solid var(--rule);padding-left:0;padding-top:14px;display:flex;gap:24px;flex-wrap:wrap}
+  .hero .side dd{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">PUCC validity · Delhi · checked 8 December 2026</div>
+  <h1>Does your PUCC still work <em>at the pump</em>?</h1>
+  <p class="deck">Delhi's pumps now sell fuel only to vehicles with a valid Pollution Under Control Certificate, and 500 of them read your number plate to check. This clock works out the date yours stops counting — from the rule, not from a guess.</p>
+  <div class="meta">
+    <span>Rule <b>CMVR 115(7)</b></span>
+    <span>Enforcement <b>500 pumps, ANPR, from 1 Oct 2026</b></span>
+    <span>Window <b>12 months BS-IV/BS-VI · 6 months older</b></span>
+    <span>Built <b>8 Dec 2026</b></span>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div>
+    <span class="flag ok" id="flag">Valid</span>
+    <p class="big"><span id="daysBig">37</span><small>days left on this certificate</small></p>
+  </div>
+  <dl class="side">
+    <div><dt>Expires</dt><dd id="expiryOut">14 Jan 2027</dd></div>
+    <div><dt>Window applied</dt><dd id="windowOut">12 months</dd></div>
+    <div><dt>Next test due</dt><dd id="nextOut">15 Jan 2027</dd></div>
+  </dl>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>Your vehicle</h2>
+    <label><span>First registration date</span><input type="date" id="reg" value="2021-05-20"></label>
+    <label><span>Emission norm (printed on the certificate)</span>
+      <select id="norm">
+        <option value="6">BS-VI — 12-month certificate</option>
+        <option value="4">BS-IV — 12-month certificate</option>
+        <option value="3">BS-III or older — 6-month certificate</option>
+      </select>
+    </label>
+    <label><span>Latest certificate issued on</span><input type="date" id="issue" value="2026-01-15"></label>
+    <label><span>Days until you next buy fuel</span><input type="number" id="trip" value="3" min="0" max="365" step="1"></label>
+    <label><span>As of (change it to test a future date)</span><input type="date" id="asof"></label>
+    <div class="btns">
+      <button class="primary" id="btnSample" type="button">Load the worked example</button>
+      <button id="btnToday" type="button">Reset to today</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>What the rule says for you</h2>
+    <div class="out">
+      <div><dt>Certificate expires</dt><dd id="oExpiry">14 Jan 2027</dd></div>
+      <div><dt>Days left</dt><dd id="oDays">37</dd></div>
+      <div><dt>Status</dt><dd class="small" id="oStatus">Valid</dd></div>
+      <div><dt>Tests per year</dt><dd id="oTests">1</dd></div>
+    </div>
+    <div class="scorebox">
+      <div class="n"><span id="scoreOut">64</span><small>/100</small></div>
+      <div class="band" id="bandOut">Covered, thin — renew inside three weeks</div>
+      <div class="verdict" id="verdictOut">You are legal today. With 37 days left you clear a fuel stop this week, but not a long trip at the end of January.</div>
+    </div>
+  </div>
+</div>
+
+<div class="bars">
+  <h2>The arithmetic behind the score</h2>
+  <p class="note">Four inputs, four weights, one number. Each bar shows the weight, the raw factor between 0 and 1, and the points it contributed.</p>
+
+  <div class="bar">
+    <div class="top"><span class="name">Days of validity left</span><span class="w">weight 45</span><span class="pts" id="p1">9.3 / 45</span></div>
+    <div class="track"><div class="fill" id="b1" style="width:20.6%"></div></div>
+    <div class="why" id="w1">37 days left ÷ 180 = 0.206. Full marks at 180 days or more — half the longest certificate a private car can hold.</div>
+  </div>
+
+  <div class="bar">
+    <div class="top"><span class="name">Norm resilience</span><span class="w">weight 20</span><span class="pts" id="p2">20.0 / 20</span></div>
+    <div class="track"><div class="fill g" id="b2" style="width:100%"></div></div>
+    <div class="why" id="w2">BS-VI scores 1.00, BS-IV 0.75, BS-III or older 0.35. Our judgement, not a legal penalty — older norms face more enforcement attention in Delhi.</div>
+  </div>
+
+  <div class="bar">
+    <div class="top"><span class="name">Cover for your next fuel stop</span><span class="w">weight 20</span><span class="pts" id="p3">20.0 / 20</span></div>
+    <div class="track"><div class="fill" id="b3" style="width:100%"></div></div>
+    <div class="why" id="w3">37 days left against 3 days until you next buy fuel — covered.</div>
+  </div>
+
+  <div class="bar">
+    <div class="top"><span class="name">Renewal buffer</span><span class="w">weight 15</span><span class="pts" id="p4">15.0 / 15</span></div>
+    <div class="track"><div class="fill" id="b4" style="width:100%"></div></div>
+    <div class="why" id="w4">37 days left ÷ 7 = 5.29, capped at 1. A week is the shortest gap that still lets you fix it without a special trip.</div>
+  </div>
+</div>
+
+<section style="margin-bottom:24px">
+<h2 class="sec">The rule, with its dates</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>What the rule says</th><th>Number</th><th>Source and date</th></tr></thead>
+<tbody>
+<tr><td>When a PUCC becomes compulsory</td><td class="num">1 year after first registration</td><td class="src">CMVR 1989, Rule 115(7), as reproduced by PIB, 22 Jul 2021</td></tr>
+<tr><td>Validity for a BS-IV or BS-VI vehicle</td><td class="num">12 months</td><td class="src">Proviso to Rule 115(7), GSR 889(E) w.e.f. 16 Sep 2016; restated by PIB, 22 Jul 2021</td></tr>
+<tr><td>Validity for BS-III or older</td><td class="num">6 months</td><td class="src">Rule 115(7); upheld by the Kerala High Court, 21 Nov 2023 (LiveLaw, 29 Nov 2023)</td></tr>
+<tr><td>Delhi: fuel sold only to PUCC-valid vehicles</td><td class="num">Year-round</td><td class="src">Delhi government announcement, Indian Express, 28 Sep 2026</td></tr>
+<tr><td>Delhi: ANPR enforcement at petrol pumps</td><td class="num">500 pumps, from 1 Oct 2026</td><td class="src">Indian Express, 28 Sep 2026 (updated 29 Sep 2026)</td></tr>
+<tr><td>One certificate is valid across states</td><td class="num">Whole of India</td><td class="src">Rule 115(8), CMVR 1989</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="moves">
+  <div class="move"><div class="n">Move 01</div><h3>Check the date on the certificate, not the sticker</h3><p>The "validity upto" date is the only date that counts. A 12-month certificate issued to a BS-III vehicle does not exist — if yours shows six months, that is the rule working, not a mistake by the centre.</p></div>
+  <div class="move"><div class="n">Move 02</div><h3>Renew before the gap, not after</h3><p>A lapsed certificate is not backdated. The new one runs from the day of the test, so every day you wait is a day you cannot buy fuel in Delhi without an argument.</p></div>
+  <div class="move"><div class="n">Move 03</div><h3>Keep the digital copy on the phone</h3><p>The certificate must be carried and produced on demand under Rule 115(7). A photograph of the certificate with the validity date legible is enough for a roadside check.</p></div>
+</div>
+
+<section class="method">
+<h2 class="sec">The formula, written out</h2>
+<div class="formula">window   = 12 months if norm is BS-IV or BS-VI, else 6 months
+expiry   = issue_date + window − 1 day
+days_left = expiry − as_of
+
+score = 100 × [ 0.45 × clamp(days_left / 180, 0, 1)
+             + 0.20 × norm_score            (BS-VI 1.00 · BS-IV 0.75 · BS-III+ 0.35)
+             + 0.20 × cover                (1 if days_left ≥ trip_days,
+                                            else max(0, 1 − (trip_days − days_left) / 30))
+             + 0.15 × clamp(days_left / 7, 0, 1) ]</div>
+<p style="margin-top:14px">The weights are ours, not the law's. The law sets the window and the dates; the 45/20/20/15 split is how this page ranks the risk of being caught at a pump. Any site that quotes the score must quote the split with it.</p>
+<p>Exempt vehicles: nothing is computed until the first anniversary of registration, because Rule 115(7) does not require a certificate before then. The page says so instead of printing a score.</p>
+</section>
+
+<section style="margin-bottom:24px">
+<h2 class="sec">Questions this page gets asked</h2>
+
+<details open>
+<summary>How long is a PUCC valid in Delhi?</summary>
+<div class="body"><p>Twelve months for a vehicle built to BS-IV or BS-VI norms, and six months for anything older. The window is set by Rule 115(7) of the Central Motor Vehicles Rules, 1989, and the twelve-month proviso was substituted by GSR 889(E) with effect from 16 September 2016. Delhi does not run a separate validity period; it enforces the central one year-round.</p></div>
+</details>
+
+<details>
+<summary>Do I need a PUCC in the first year after buying the vehicle?</summary>
+<div class="body"><p>No. Rule 115(7) applies "after the expiry of a period of one year from the date on which the motor vehicle was first registered". A new car or bike needs no certificate for its first twelve months, and the clock starts on the registration date, not the delivery date or the invoice date.</p></div>
+</details>
+
+<details>
+<summary>Is a PUCC from another state accepted in Delhi?</summary>
+<div class="body"><p>Yes. Rule 115(8) says a certificate issued under sub-rule (7) "shall, while it remains effective, be valid throughout India". A valid certificate issued in Haryana or Uttar Pradesh carries the same standing at a Delhi pump as one issued in Delhi, and the validity date on it is the date that matters.</p></div>
+</details>
+
+<details>
+<summary>What changed in Delhi on 1 October 2026?</summary>
+<div class="body"><p>The Delhi government announced that petrol, diesel and CNG pumps would sell fuel only to vehicles with a valid PUCC throughout the year, and separately began an enforcement drive against invalid certificates from 1 October 2026 across 500 petrol pumps equipped with Automatic Number Plate Recognition. Both measures were announced on 28 September 2026 and reported by The Indian Express the same day.</p></div>
+</details>
+
+<details>
+<summary>Does this page check my certificate for me?</summary>
+<div class="body"><p>No. It computes the date your certificate stops counting, from the issue date and the norm you enter. A live status lookup needs the certificate number or the registration number on the state transport portal, and this page deliberately does not collect either. Nothing you type here leaves your browser — there is no server call at all.</p></div>
+</details>
+
+<details>
+<summary>What happens if I am caught with an expired certificate?</summary>
+<div class="body"><p>That is a penalty question, not an arithmetic one, and the amount is set by the Motor Vehicles Act and the state's enforcement practice. This page does not quote a fine, because a fine quoted without a dated, official source is worse than no number. Ask the transport department or read the current Act schedule.</p></div>
+</details>
+</section>
+
+<div class="cta">
+  <div>
+    <h2>Find the pump that can test it</h2>
+    <p>The certificate has to be issued by an authorised centre, and most of them sit at a fuel pump. The Delhi pump map lists them by area, with opening hours.</p>
+  </div>
+  <a href="https://petrolpumpsnearme.pages.dev/delhi/">Open the Delhi pump map</a>
+</div>
+
+<footer>
+  <p><b>Sources.</b> Central Motor Vehicles Rules, 1989, Rule 115(7) and 115(8) — text as published by the Ministry of Road Transport and Highways and reproduced in PIB release of 22 July 2021; twelve-month proviso for BS-IV and BS-VI inserted by GSR 889(E), effective 16 September 2016; upheld by the Kerala High Court on 21 November 2023 (LiveLaw report, 29 November 2023). Delhi year-round PUCC requirement and the 500-pump ANPR enforcement drive from 1 October 2026 — The Indian Express, 28 September 2026, updated 29 September 2026.</p>
+  <p><b>Limits.</b> Validity windows are the central rule; a state may add its own enforcement practice, and Delhi's is the one described here. This page computes dates. It does not read your certificate, does not query VAHAN, and does not tell you whether a specific pump will refuse you fuel.</p>
+  <p><b>Not affiliated</b> with the Delhi Transport Department, the Ministry of Road Transport and Highways, or any fuel retailer. No data leaves this page.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MS = 86400000;
+  var $ = function(id){ return document.getElementById(id); };
+
+  function parseDate(v){
+    if(!v) return null;
+    var p = v.split("-");
+    if(p.length !== 3) return null;
+    var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addMonths(d, n){
+    var day = d.getUTCDate();
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n;
+    var first = new Date(Date.UTC(y, m, 1));
+    var dim = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth()+1, 0)).getUTCDate();
+    return new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), Math.min(day, dim)));
+  }
+  function days(a, b){ return Math.round((a.getTime() - b.getTime()) / MS); }
+  function fmt(d){
+    var mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return d.getUTCDate() + " " + mo[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function clamp(x){ return Math.max(0, Math.min(1, x)); }
+  function iso(d){
+    var m = ("0" + (d.getUTCMonth()+1)).slice(-2), dd = ("0" + d.getUTCDate()).slice(-2);
+    return d.getUTCFullYear() + "-" + m + "-" + dd;
+  }
+
+  var NORM = { "6": {label:"BS-VI", score:1.00, months:12},
+               "4": {label:"BS-IV", score:0.75, months:12},
+               "3": {label:"BS-III or older", score:0.35, months:6} };
+
+  function setBar(i, frac, pts, weight, why, tone){
+    $("b"+i).style.width = (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + "%";
+    $("b"+i).className = "fill" + (tone ? " " + tone : "");
+    $("p"+i).textContent = pts.toFixed(1) + " / " + weight;
+    $("w"+i).textContent = why;
+  }
+
+  function render(){
+    var reg = parseDate($("reg").value);
+    var issue = parseDate($("issue").value);
+    var asof = parseDate($("asof").value);
+    var trip = parseInt($("trip").value, 10);
+    if(isNaN(trip) || trip < 0) trip = 0;
+    var n = NORM[$("norm").value] || NORM["6"];
+
+    if(!asof) asof = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
+
+    if(!issue){
+      $("flag").className = "flag warn"; $("flag").textContent = "Enter a date";
+      $("daysBig").textContent = "—";
+      $("verdictOut").textContent = "Add the date your latest certificate was issued and the page will compute the rest.";
+      return;
+    }
+
+    // exemption: no certificate required for the first 12 months after first registration
+    var exemptUntil = reg ? addMonths(reg, 12) : null;
+    var isExempt = exemptUntil && days(exemptUntil, asof) > 0;
+
+    var expiry = new Date(addMonths(issue, n.months).getTime() - MS);
+    var left = days(expiry, asof);
+
+    $("expiryOut").textContent = fmt(expiry);
+    $("windowOut").textContent = n.months + " months";
+    $("nextOut").textContent = fmt(new Date(expiry.getTime() + MS));
+    $("oExpiry").textContent = fmt(expiry);
+    $("oDays").textContent = left;
+    $("oTests").textContent = (12 / n.months).toFixed(0);
+
+    var flag = $("flag");
+
+    if(isExempt){
+      flag.className = "flag free";
+      flag.textContent = "Exempt until " + fmt(exemptUntil);
+      $("daysBig").textContent = days(exemptUntil, asof);
+      $("oStatus").textContent = "Exempt";
+      $("scoreOut").textContent = "100";
+      $("bandOut").textContent = "No certificate needed yet";
+      $("verdictOut").innerHTML = "Rule 115(7) starts the requirement <b>one year after first registration</b>. That date is " + fmt(exemptUntil) + ", so nothing to renew yet.";
+      setBar(1,1,45,45,"Exempt — no certificate required, so nothing can lapse.","g");
+      setBar(2,n.score,20*n.score,20,n.label+" — scored "+n.score.toFixed(2)+" on the norm scale.","g");
+      setBar(3,1,20,20,"Nothing to cover yet — the exemption runs to "+fmt(exemptUntil)+".","g");
+      setBar(4,1,15,15,"No renewal to schedule.","g");
+      return;
+    }
+
+    var f1 = clamp(left / 180);
+    var f2 = n.score;
+    var f3 = (left >= trip) ? 1 : Math.max(0, 1 - (trip - left) / 30);
+    var f4 = clamp(left / 7);
+
+    var p1 = 45 * f1, p2 = 20 * f2, p3 = 20 * f3, p4 = 15 * f4;
+    var total = Math.round(p1 + p2 + p3 + p4);
+
+    $("scoreOut").textContent = total;
+
+    var tone1 = f1 > 0.5 ? "g" : (f1 > 0.2 ? "a" : "r");
+    var tone3 = f3 > 0.8 ? "g" : (f3 > 0.4 ? "a" : "r");
+    var tone4 = f4 > 0.8 ? "g" : (f4 > 0.4 ? "a" : "r");
+
+    setBar(1, f1, p1, 45, left + " days left ÷ 180 = " + f1.toFixed(3) + ". Full marks at 180 days or more — half the longest certificate a private car can hold.", tone1);
+    setBar(2, f2, p2, 20, n.label + " scores " + f2.toFixed(2) + " on the norm scale (BS-VI 1.00 · BS-IV 0.75 · BS-III+ 0.35). Our judgement, not a legal penalty.", f2 > 0.9 ? "g" : "a");
+    setBar(3, f3, p3, 20, (left >= trip)
+        ? left + " days left against " + trip + " days until you next buy fuel — covered."
+        : left + " days left against " + trip + " days until you next buy fuel — short by " + (trip - left) + " days.", tone3);
+    setBar(4, f4, p4, 15, left + " days left ÷ 7 = " + (left/7).toFixed(2) + ", capped at 1. A week is the shortest gap that still lets you fix it without a special trip.", tone4);
+
+    var status, cls, band, verdict;
+    if(left < 0){
+      status = "Expired " + Math.abs(left) + " days ago"; cls = "flag dead";
+      band = "Expired — no fuel in Delhi until you retest";
+      verdict = "The certificate lapsed on " + fmt(expiry) + ". Under Delhi's year-round rule, a pump selling you fuel is doing you a favour, and 500 pumps now read the number plate. Renew at an authorised centre; the new window starts on the test date, not on the old expiry.";
+      $("daysBig").textContent = left;
+    } else if(left <= 30){
+      status = "Expires in " + left + " days"; cls = "flag warn";
+      band = "Renew this week";
+      verdict = "Still legal, but only until " + fmt(expiry) + ". With " + left + " days on the clock and " + trip + " days until your next fuel stop, book the test now rather than on the way.";
+      $("daysBig").textContent = left;
+    } else if(total >= 80){
+      status = "Valid"; cls = "flag ok";
+      band = "Covered — comfortable margin";
+      verdict = "Legal, with " + left + " days of room. Nothing to do this month; the renewal date is " + fmt(expiry) + ".";
+      $("daysBig").textContent = left;
+    } else {
+      status = "Valid"; cls = "flag ok";
+      band = "Covered, thin — renew inside three weeks";
+      verdict = "You are legal today. With " + left + " days left you clear a fuel stop this week, but not a long trip at the end of the month.";
+      $("daysBig").textContent = left;
+    }
+
+    flag.className = cls; flag.textContent = status;
+    $("oStatus").textContent = left < 0 ? "Expired" : (left <= 30 ? "Expiring" : "Valid");
+    $("bandOut").textContent = band;
+    $("verdictOut").textContent = verdict;
+  }
+
+  // as-of default: today, in IST
+  function todayIST(){
+    var now = new Date(Date.now() + 5.5 * 3600000);
+    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  }
+  $("asof").value = iso(todayIST());
+
+  ["reg","norm","issue","trip","asof"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+
+  $("btnSample").addEventListener("click", function(){
+    $("reg").value = "2021-05-20";
+    $("norm").value = "6";
+    $("issue").value = "2026-01-15";
+    $("trip").value = "3";
+    $("asof").value = "2026-12-08";
+    render();
+  });
+
+  $("btnToday").addEventListener("click", function(){
+    $("asof").value = iso(todayIST());
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
