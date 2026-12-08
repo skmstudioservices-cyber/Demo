@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you lose WhatsApp on 1 January? The SIM-binding readiness check</title>
+<meta name="description" content="From 1 January 2027 messaging apps in India must check at least once every 24 hours that the SIM registered to your account is still in your phone. Ten questions, one verdict, and the exact rule behind each answer.">
+<style>
+:root{
+  --bg:#f6f4ef;--surface:#fffdf9;--surface-2:#efece4;--border:rgba(28,25,20,.11);
+  --text:#1b1a17;--dim:#6b645a;--faint:#9a9288;
+  --ink:#1f3d5c;--gold:#a8791f;--gold-soft:#f4ead2;
+  --sage:#3f6b46;--sage-soft:#e3ebe1;--amber:#8a6212;--amber-soft:#f6ecd4;--rose:#9a3a2e;--rose-soft:#f6e3de;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131211;--surface:#1b1a18;--surface-2:#242220;--border:rgba(255,248,235,.10);
+    --text:#f0eae0;--dim:#a69d90;--faint:#7c7367;
+    --ink:#a6c4e2;--gold:#d9b25c;--gold-soft:#2d2617;
+    --sage:#9cbb91;--sage-soft:#1f271c;--amber:#d9b25c;--amber-soft:#2b2418;--rose:#e08d7e;--rose-soft:#2d1c18;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.62}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 90px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:24px;height:1px;background:var(--gold)}
+header{padding:56px 0 32px;border-bottom:1px solid var(--border)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(31px,5.2vw,55px);line-height:1.06;letter-spacing:-.015em;margin:0 0 20px;max-width:21ch}
+h1 em{font-style:italic;color:var(--gold)}
+.dek{font-size:18px;color:var(--dim);max-width:60ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+.meta b{color:var(--dim);font-weight:400}
+section{padding:44px 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,3.1vw,32px);line-height:1.16;margin:0 0 8px}
+.sub{color:var(--dim);margin:0 0 24px;max-width:64ch;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 0}
+@media(max-width:680px){.facts{grid-template-columns:1fr}}
+.fact{background:var(--surface);border:1px solid var(--border);padding:16px}
+.fact .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:6px}
+.fact .v{font-family:var(--serif);font-size:27px;line-height:1.12}
+.q{background:var(--surface);border:1px solid var(--border);border-bottom:0;padding:16px 18px}
+.q:last-of-type{border-bottom:1px solid var(--border)}
+.q p{margin:0 0 10px;font-size:15.5px;font-weight:500}
+.q .hint{display:block;font-size:13px;color:var(--faint);font-weight:400;margin-top:3px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border:1px solid var(--border);padding:7px 11px;cursor:pointer;border-radius:2px;background:var(--bg)}
+.opts label:hover{border-color:var(--gold)}
+.opts input{accent-color:var(--gold);margin:0}
+.opts label.on{background:var(--gold-soft);border-color:var(--gold);color:var(--text)}
+.verdict{margin-top:26px;border:1px solid var(--border);background:var(--surface);overflow:hidden}
+.v-head{padding:11px 18px;background:var(--surface-2);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+.v-body{padding:20px 18px}
+.v-score{font-family:var(--serif);font-size:44px;line-height:1;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.v-band{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+.band-ok{color:var(--sage)} .band-watch{color:var(--amber)} .band-risk{color:var(--rose)}
+.v-say{margin:0 0 14px;font-size:16px}
+.v-list{margin:0;padding-left:20px;color:var(--dim);font-size:14.5px}
+.v-list li{margin-bottom:7px}
+.v-list strong{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--border);margin-top:8px}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.src{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.7}
+ul.plain{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
+ul.plain li{margin-bottom:9px}
+ul.plain strong{color:var(--text)}
+.warn{border-left:2px solid var(--rose);padding:12px 15px;background:var(--rose-soft);font-size:14.5px;margin-top:18px}
+footer{padding-top:26px;color:var(--faint);font-size:13px;font-family:var(--mono);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">skmtools · readiness check</p>
+  <h1>Will you lose WhatsApp on <em>1 January</em>? Ten questions, one answer.</h1>
+  <p class="dek">From 1 January 2027, messaging apps in India must check at least once every 24 hours that the SIM registered to your account is still in your phone. If it is missing, replaced or inactive, the app may log you out until it is back. This page scores your setup against the published rules — no account access, nothing sent anywhere.</p>
+  <div class="facts">
+    <div class="fact"><span class="k">Compliance deadline</span><span class="v">31 Dec 2026</span></div>
+    <div class="fact"><span class="k">Rules take effect</span><span class="v">1 Jan 2027</span></div>
+    <div class="fact"><span class="k">Check frequency required</span><span class="v">every 24 hours</span></div>
+  </div>
+  <div class="meta"><span><b>Built</b> 8 December 2026</span><span><b>Apps covered</b> eight named in the directions</span><span><b>Runs</b> in your browser only</span></div>
+</header>
+
+<section>
+  <h2>Your setup</h2>
+  <p class="sub">Answer as things stand today. Each question scores 1 if it is a risk to your account continuing to work, 0 if it is not.</p>
+  <div id="qs"></div>
+
+  <div class="verdict">
+    <div class="v-head"><span>Verdict</span><span id="v-count">0 of 10 risk factors</span></div>
+    <div class="v-body">
+      <p class="v-score" id="v-score">0<span style="font-size:20px;color:var(--faint)">/10</span></p>
+      <p class="v-band band-ok" id="v-band">No risk factors selected</p>
+      <p class="v-say" id="v-say">Tick the statements that describe your setup.</p>
+      <ul class="v-list" id="v-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What the rule actually says</h2>
+  <p class="sub">Reported facts, with the publication and date, so you can check each one yourself.</p>
+  <table>
+    <thead><tr><th>Point</th><th>What is established</th><th>Source and date</th></tr></thead>
+    <tbody>
+      <tr><td>Who must comply</td><td>Covered app-based communication services that use an Indian mobile number to identify users. Eight were named in the directions: WhatsApp, Telegram, Snapchat, Signal, Arattai, ShareChat, Josh and JioChat.</td><td>Gadgets360, 23 October 2026</td></tr>
+      <tr><td>What changes</td><td>The account must stay linked to the active SIM for the registered number. The app must not keep working on the device if that SIM is removed or inactive, and must re-verify at least once every 24 hours.</td><td>India Today, 7 December 2026</td></tr>
+      <tr><td>When</td><td>Platforms had until 31 December 2026 to comply; the requirement takes effect from 1 January 2027. The original directions were issued on 28 November 2025 under the Telecom Cyber Security Rules, 2024.</td><td>The Hindu, 8 December 2026</td></tr>
+      <tr><td>What was dropped</td><td>The blanket six-hour logout for web and desktop sessions was dropped in April 2026 and replaced with risk-based checks. No fixed logout interval applies to WhatsApp Web.</td><td>The Hindu, 3 April 2026</td></tr>
+      <tr><td>What was rejected</td><td>WhatsApp offered to apply the rule only to "high-risk" users, about 3-4% of its India base. A panel chaired by the Home Ministry rejected that, citing national security.</td><td>The Hindu, 8 December 2026</td></tr>
+      <tr><td>Travelling abroad</td><td>You can keep using the app overseas as long as the registered SIM is in the phone and international roaming is active. No particular network is required.</td><td>India Today, 7 December 2026</td></tr>
+      <tr><td>Deadline pressure</td><td>The government has asked WhatsApp and Telegram to demonstrate compliance, and indicated it is unlikely to extend the 31 December deadline.</td><td>Moneycontrol, 3 December 2026</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><strong>Read this before you panic.</strong> The rule requires the app to <em>check</em> once a day. It does not say every user is logged out every day. Headlines saying "WhatsApp will log you out daily" are a reading of the rule, not the rule's text. The directions themselves govern, and platform implementation will vary.</div>
+</section>
+
+<section>
+  <h2>If you score three or more</h2>
+  <ul class="plain">
+    <li><strong>Put the registered SIM back in the phone you use.</strong> That single act clears most of the risk in this list.</li>
+    <li><strong>Stop running a number on a SIM that lives in a drawer.</strong> A second number used on Wi-Fi only is the classic case the rule is aimed at.</li>
+    <li><strong>If you are changing phones, move the SIM with the account.</strong> A new device with the old SIM left behind is a logout waiting to happen.</li>
+    <li><strong>If you are moving abroad, keep the number on roaming</strong> — or accept that the account tied to it may stop working until you re-verify.</li>
+    <li><strong>Keep a second contact route</strong> for anything important — a bank, a school group, a business number — that currently reaches you only through one messaging account.</li>
+  </ul>
+  <p class="src">This is a reading of published reports on the Department of Telecommunications directions, not legal advice and not an official compliance tool. Where reports disagree, this page says so rather than picking the louder version.</p>
+</section>
+
+<footer>
+  skmtools · built 8 December 2026 · sources published 3 April 2026 to 8 December 2026<br>
+  Scoring: each selected statement adds 1. No answer is stored, transmitted or logged — the page runs entirely in your browser.
+</footer>
+
+</div>
+<script>
+(function(){
+  var QS = [
+    {t:"The SIM registered to my main messaging account is not inside the phone I use it on.",
+     h:"This is the exact condition the directions address.", risk:"Registered SIM not in the device"},
+    {t:"I use a messaging account on Wi-Fi only, on a number whose SIM I have removed.",
+     h:"An active Wi-Fi connection does not substitute for the SIM.", risk:"Wi-Fi-only use on a removed SIM"},
+    {t:"I changed phones recently and left the old SIM in the old phone, or never moved it.",
+     h:"The account follows the number, and the number follows the SIM.", risk:"Phone changed, SIM left behind"},
+    {t:"The number on my account has been deactivated, surrendered or disconnected by the operator.",
+     h:"An inactive number cannot be verified.", risk:"Registered number inactive"},
+    {t:"I swapped to a new SIM or did a SIM replacement on that number in the last few months.",
+     h:"A replaced SIM has to be re-verified against the account.", risk:"SIM replaced recently"},
+    {t:"I rely on WhatsApp Web or Desktop for work, with the phone often switched off or offline.",
+     h:"Web sessions are checked on a risk basis, and need the phone to stay verifiable.", risk:"Web sessions depend on an offline phone"},
+    {t:"I am outside India for long stretches and keep the Indian SIM out of the phone to avoid roaming.",
+     h:"Roaming keeps the account working; removing the SIM does not.", risk:"Abroad with the SIM removed"},
+    {t:"One of my main accounts is on Telegram, Signal, Snapchat, ShareChat, Josh, Arattai or JioChat rather than WhatsApp.",
+     h:"All eight were named in the directions, not just WhatsApp.", risk:"Account on another covered app"},
+    {t:"A business, shop or family group reaches me only through one messaging account, with no fallback number.",
+     h:"A logout then cuts the only route, not just a chat app.", risk:"Single channel for something important"},
+    {t:"I have not checked which number each of my messaging accounts is actually registered to.",
+     h:"People routinely forget which SIM a second account was opened on.", risk:"Registered numbers unknown"}
+  ];
+  var box=document.getElementById('qs');
+  QS.forEach(function(q,i){
+    var d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p>'+(i+1)+'. '+q.t+'<span class="hint">'+q.h+'</span></p>'+
+      '<div class="opts">'+
+      '<label data-v="1"><input type="radio" name="q'+i+'" value="1">Yes, that is me</label>'+
+      '<label data-v="0"><input type="radio" name="q'+i+'" value="0">No</label>'+
+      '</div>';
+    box.appendChild(d);
+    d.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        d.querySelectorAll('.opts label').forEach(function(l){ l.classList.remove('on'); });
+        inp.parentElement.classList.add('on');
+        run();
+      });
+    });
+  });
+
+  var elScore=document.getElementById('v-score'), elBand=document.getElementById('v-band'),
+      elSay=document.getElementById('v-say'), elList=document.getElementById('v-list'),
+      elCount=document.getElementById('v-count');
+
+  function run(){
+    var score=0, hits=[];
+    QS.forEach(function(q,i){
+      var sel=document.querySelector('input[name="q'+i+'"]:checked');
+      if(sel && sel.value==='1'){ score++; hits.push(q.risk); }
+    });
+    elScore.innerHTML=score+'<span style="font-size:20px;color:var(--faint)">/10</span>';
+    elCount.textContent=score+' of 10 risk factors';
+    var band, cls, say;
+    if(score===0){ band='Clear'; cls='band-ok';
+      say='Nothing you selected is a risk under the published rule. Keep the registered SIM in the phone and this changes nothing for you on 1 January.'; }
+    else if(score<=2){ band='Watch'; cls='band-watch';
+      say='Two or fewer risk factors. Each one is fixable in a few minutes, and fixing them removes the risk entirely.'; }
+    else { band='Act before 1 January'; cls='band-risk';
+      say='Three or more risk factors. Under the published rule the app may log you out until the registered SIM is back in the device and verified.'; }
+    elBand.textContent=band;
+    elBand.className='v-band '+cls;
+    elSay.textContent=say;
+    elList.innerHTML = hits.length
+      ? hits.map(function(h){ return '<li><strong>'+h+'</strong></li>'; }).join('')
+      : '<li>No risk factor selected.</li>';
+  }
+  run();
+})();
+</script>
+</body>
+</html>

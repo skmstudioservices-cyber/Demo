@@ -1,7 +1,7 @@
 # WhatsApp SIM binding - the trending term with no verified source
 
-**Verdict given:** WEAK · **Original score:** 19/45 · **Revival:** 2/10
-**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/42ed732a925f81caa517e9f767389d09
+**Verdict given:** WEAK · **Notion score:** 33/45 · **Revival score:** 8/10
+**Tier:** T1 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 14 days
 
 ## Where it would live
 
@@ -9,58 +9,51 @@ No site. The nearest, mobilerepairnearme, is a repair-shop locator, and a securi
 
 ## What it is
 
-'whatsapp sim binding' appeared in India's trending searches on 5 December 2026 (Trend Calendar India, 22:30 IST). No primary source has been read: not WhatsApp's help centre, not a dated report from a named outlet. The record exists so the keyword is not lost, and it must not be written from the trending term alone.
+The premise this record was filed on is dead: on 6 December the trend had no verified source, and on 8 December it has two. The Department of Telecommunications gave messaging apps until 31 December 2026 to comply, and the requirement takes effect on 1 January 2027. Apps must check at least once every 24 hours that the SIM registered to the account is still in the device, and may log a user out until it is back (India Today, 7 December 2026). The eight named apps are WhatsApp, Telegram, Snapchat, Signal, Arattai, ShareChat, Josh and JioChat. The blanket six-hour web logout was dropped in April 2026 in favour of risk-based checks, and the government has rejected WhatsApp's offer to apply the rule only to its 3-4% 'high-risk' users (The Hindu, 8 December 2026; The Hindu, 3 April 2026).
 
 ## How to build it
 
 Nothing until sourced. If a primary source appears, the asset is a five-step checklist with screenshots, which belongs inside an existing phone utility rather than on its own domain.
 
-## Effort
+**Effort:** about 2 hours.
 
-2 hours.
-
-## How it earns
+## How it makes money
 
 None.
 
 ## Pros
 
-- The keyword is measurably trending in India
-- If a real setting exists, a short checklist ranks quickly
+- Two independent national publications within 48 hours, one of them with the DoT press release quoted
+- A hard date 23 days out (1 January 2027) and a compliance deadline behind it (31 December 2026)
+- The question is binary and personal: will I lose WhatsApp, and what do I do about it
 
 ## Cons
 
-- The underlying claim is unverified
-- No phone-utility surface in the portfolio
-- A wrong how-to on account security is worse than no page
+- Still no host site - skmtools is a free-tool hub, not a telecom explainer, and the fit needs a stretch
+- Media accounts disagree on the daily-logout claim; publishing the stronger version would be wrong
+- Every large tech publisher will run the explainer in the last week of December
 
-## The fix
+## The fix — what would make it worth building
 
-A primary source, plus a phone-utility surface. Neither exists today.
+The fix line was 'get a verified source and a date'. Both now exist, so this is no longer a parked idea - it is the eight-apps SIM-binding checker already carded at 42ad732a-925f-8149-b2b2-d80268cb7250. Build that one page and let this record stand as its verified source file. The honest caveat to publish: the rules do not say every user is logged out daily; they say the app checks daily and may log out a user whose SIM is gone.
 
-## Reuse
+## As a reusable asset
 
-A checklist block inside a future phone-settings tool.
+**Reusable as:** A checklist block inside a future phone-settings tool.
 
-## Revisit after
+**Revisit after:** never as a parked idea - it is now a build decision, tracked on the Notion card. Re-check the DoT position on 2 January 2027 to see whether any app actually logged users out.
 
-2027-03-01 - or never, if no primary source is ever published.
+## Carried from the Notion card
 
-## Keywords
+- **Compact keywords:** sim binding whatsapp / whatsapp logout january 1 2027 / sim binding rules india / will whatsapp stop working without sim / whatsapp sim binding eight apps - demand evidence: 'From January 1, WhatsApp to automatically log out Indian users daily' was India Today's lead technology story on 7 December 2026 and The Hindu ran the explainer on 8 December 2026; no volume figure is published by either, and no portfolio property has Search Console data for the query set.
+- **Data needed:** DoT directions of 28 November 2025 under the Telecom Cyber Security Rules 2024, made public by PIB on 1 December 2025; compliance deadline extended to 31 December 2026; the eight named apps; the 24-hour check requirement; the April 2026 withdrawal of the six-hour web logout. All in India Today 7 December 2026 and The Hindu 8 December 2026.
+- **Risk line:** Report the rule, not a rumour. The 'daily logout' headline is a media reading; the DoT text requires a daily check and a risk-based logout. Say which is which, and do not tell readers their account is safe or unsafe.
+- **Source trend:** https://in.trend-calendar.com/
+- **Notion card:** https://app.notion.com/p/42ed732a925f81caa517e9f767389d09
 
-- whatsapp sim binding
-- whatsapp new sim binding setting
-- whatsapp account security india
-- whatsapp sim binding how to enable
+## Revival score
 
-## Data needed
+8/10, up from 2. The reason for the low score was 'no verified source'; that reason is gone. What remains is a host-site question, and skmtools can carry a ten-question checker without pretending to be a telecom desk.
 
-BLOCKED. Nothing can be written until WhatsApp's own help page or a dated report is in hand.
-
-## Risk
-
-High until sourced. Do not describe a security setting from a trending keyword alone.
-
-## Source trend
-
-https://in.trend-calendar.com/ (2026-12-05)
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
