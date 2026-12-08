@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>From 1 January 2027 Delhi will not register a new CNG auto &mdash; the five-year bill for both</h2><span class="pill">staging</span></div>
+      <p class="concept">The five-year bill &mdash; e-auto vs CNG auto at 120 km a day, with the line where the e-auto wins (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/e-auto-vs-cng-auto/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-01</dd></div>
+        <div><dt>Computes</dt><dd>km5 = km/day &times; days &times; 12 &times; 5; cng = on_road + km5 &times; (86.98/27 + 0.57548); ev = net_capex + km5 &times; (1.10 &times; tariff/17 + 0.28496) + battery in year 4; break_even = ((net_capex + battery) &minus; on_road_cng) / (cng_var &minus; ev_var), in km/day</dd></div>
+        <div><dt>Sample</dt><dd>120 km/day, 26 days, &#8377;8/unit, &#8377;50,000 + &#8377;25,000 incentives &rarr; 1,87,200 km; CNG <b>&#8377;9,40,459</b> vs EV <b>&#8377;5,58,626</b>, saving <b>&#8377;3,81,833</b>; fixed gap &#8377;1,78,710 / 2.9944 per km = 59,682 km = <b>38.3 km/day</b>. Public charging &#8377;28 &rarr; break-even <b>67.4 km/day</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/">Open build</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/spec.md">Spec</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/draft.md">Draft</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The PUCC validity clock &mdash; the date your certificate stops working at a Delhi pump</h2><span class="pill">staging</span></div>
       <p class="concept">PUCC at the pump &mdash; the Delhi fuel-check checker (petrolpumpsnearme)</p>
       <dl>

@@ -1,0 +1,28 @@
+{
+  "slug": "e-auto-vs-cng-auto-five-year-bill",
+  "title": "The five-year bill — e-auto vs CNG auto at 120 km a day",
+  "concept": "The five-year bill — e-auto vs CNG auto at 120 km a day, with the line where the e-auto wins (EVchargersnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/delhi/e-auto-vs-cng-auto/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-09",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-01-01",
+  "source_trend": "https://economictimes.indiatimes.com/industry/renewables/ev-push-threatens-indias-cng-business-as-delhis-new-rules-put-200000-kg-daily-igl-sales-at-risk/articleshow/136274626.cms",
+  "source_date": "2026-11-30",
+  "formula": "km_5 = km_day x days_month x 12 x 5; cng_total = on_road_cng + km_5 x (cng_price/km_per_kg + 0.57548) ; ev_total = (on_road_ev - incentive - scrapping) + km_5 x ((1+0.10) x tariff / km_per_kwh + 0.28496) + battery(91978, year 4); break_even_km = ((net_capex_ev + battery) - on_road_cng) / (cng_var_per_km - ev_var_per_km); break_even_day = break_even_km / (days_month x 12 x 5)",
+  "sample_run": "Delhi defaults, 120 km/day, 26 days/month, CNG Rs 86.98/kg, 27 km/kg, Rs 8/unit home charging, 17 km/kWh, 10% charging loss, e-auto on-road Rs 3,91,400 less Rs 50,000 incentive and Rs 25,000 scrapping, CNG auto on-road Rs 2,29,668, battery Rs 91,978 in year 4. km_5 = 120 x 26 x 12 x 5 = 1,87,200 km. CNG = 2,29,668 + 6,03,061 + 1,07,730 = Rs 9,40,459. EV = 3,16,400 + 96,904 + 53,345 + 91,978 = Rs 5,58,626. Saving Rs 3,81,833. Variable gap = 3.7970 - 0.8026 = 2.9944/km; fixed gap = (3,16,400 + 91,978) - 2,29,668 = Rs 1,78,710; break-even = 1,78,710 / 2.9944 = 59,682 km = 38.3 km/day. Public charging at Rs 28/unit: EV total Rs 8,00,885, saving Rs 1,39,574, break-even 67.4 km/day. No scrapping incentive: break-even 43.6 km/day.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to evchargersnearme.pages.dev/delhi/e-auto-vs-cng-auto/, drop the noindex meta, add the WebApplication + Dataset + FAQPage JSON-LD blocks from spec.md section 5, set the canonical, add the URL to sitemap.xml and llms.txt, wire the CTA to the /delhi/ city page and the installer enquiry form, and add the reciprocal link to the ET story and the NIUA guidebook. After 1 January 2027 rewrite the H1 as a record and keep the calculator.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

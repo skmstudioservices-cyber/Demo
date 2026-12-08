@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The five-year bill — e-auto vs CNG auto at 120 km a day | SKM Studio staging</title>
+<meta name="description" content="From 1 January 2027 Delhi registers only electric three-wheelers. This calculator prices both autos over five years at your daily kilometres, and finds the km/day where the e-auto stops winning.">
+<style>
+:root{
+  --paper:#f3f1ec; --card:#fffefb; --ink:#14181a; --dim:#626b6b; --rule:#dcd8ce;
+  --ev:#0f5f56; --ev-soft:#dfeae6; --cng:#a44a22; --cng-soft:#f6e6dd;
+  --slate:#3c4750; --slate-soft:#e6e9ea; --warn:#8a5a0b;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101413; --card:#171c1b; --ink:#e9eeec; --dim:#94a09c; --rule:#2a3230;
+    --ev:#5fc0ac; --ev-soft:#16302b; --cng:#e08a5c; --cng-soft:#33211a;
+    --slate:#a9b6bf; --slate-soft:#222a2e; --warn:#d5a44a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 88px;background-position:0 -1px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.kicker{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--dim)}
+h1,h2,h3{margin:0;letter-spacing:-.028em;line-height:1.08}
+h1{font-size:clamp(1.85rem,4.6vw,3.05rem);font-weight:800}
+h2{font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:800}
+h3{font-size:1rem;font-weight:750;letter-spacing:-.01em}
+p{margin:0 0 12px}
+a{color:var(--ev)}
+
+/* ---------- masthead ---------- */
+header{padding:34px 0 22px;border-bottom:2px solid var(--ink)}
+.mast{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:26px}
+.brand{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.brand b{color:var(--ev)}
+.hero{display:grid;grid-template-columns:1.55fr .95fr;gap:34px;align-items:end}
+.hero p.lede{margin:16px 0 0;font-size:1.06rem;color:var(--slate);max-width:56ch}
+.rule{font-weight:750;color:var(--cng)}
+.clock{border-left:1px solid var(--rule);padding-left:24px}
+.clock .n{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;
+  font-size:clamp(3rem,8vw,4.6rem);font-weight:600;letter-spacing:-.05em;line-height:.9;display:block}
+.clock .n small{font-size:.3em;letter-spacing:.02em;font-weight:500;color:var(--dim);display:block;margin-top:10px}
+.clock .lbl{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.facts{margin:16px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--slate)}
+.facts li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--rule)}
+.facts b{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- verdict band ---------- */
+.verdict{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:30px 0 0;border:1px solid var(--rule);background:var(--card)}
+.vbox{padding:20px 22px}
+.vbox .who{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.vbox .big{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:clamp(1.5rem,3.6vw,2.2rem);font-weight:600;letter-spacing:-.035em;display:block;line-height:1}
+.vbox .sub{font-size:.8rem;color:var(--dim);margin-top:8px}
+.vbox.ev{border-left:3px solid var(--ev)} .vbox.ev .who{color:var(--ev)}
+.vbox.cng{border-left:3px solid var(--cng)} .vbox.cng .who{color:var(--cng)}
+.vmid{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 22px;border-left:1px solid var(--rule);border-right:1px solid var(--rule);min-width:150px}
+.vmid .save{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:600;color:var(--ev);letter-spacing:-.03em}
+.vmid .cap{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);text-align:center;margin-top:6px}
+
+/* ---------- layout blocks ---------- */
+section{margin:38px 0 0}
+.sechead{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.sechead .num{font-family:ui-monospace,monospace;font-size:11px;color:var(--dim);letter-spacing:.1em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--rule);padding:20px}
+.panel h3{margin-bottom:14px}
+.field{display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.86rem;color:var(--slate)}
+.field label small{display:block;color:var(--dim);font-size:.72rem;line-height:1.3;margin-top:2px}
+.field input[type=number]{width:100%;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:.92rem;
+  padding:7px 9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;text-align:right}
+.field input[type=number]:focus{outline:2px solid var(--ev);outline-offset:1px}
+.check{display:flex;gap:9px;align-items:flex-start;padding:10px 0 2px;font-size:.85rem;color:var(--slate)}
+.check input{margin-top:3px;accent-color:var(--ev)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{font-family:ui-monospace,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:9px 13px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+button:hover{background:var(--ink);color:var(--paper)}
+button.primary{background:var(--ev);border-color:var(--ev);color:#fff}
+button.primary:hover{background:var(--ink);border-color:var(--ink)}
+
+/* running total rows */
+.rows{margin:0;padding:0;list-style:none;font-size:.88rem}
+.rows li{display:grid;grid-template-columns:62px 1fr 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--rule);align-items:baseline}
+.rows li:first-child{border-top:0;font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding-bottom:6px}
+.rows .yr{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--dim)}
+.rows .v{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;text-align:right}
+.rows .v.ev{color:var(--ev)} .rows .v.cng{color:var(--cng)}
+.rows li.total{border-top:2px solid var(--ink);font-weight:700}
+.note{font-size:.78rem;color:var(--dim);margin-top:12px;line-height:1.45}
+
+/* break-even scale */
+.scale{position:relative;height:76px;margin:22px 0 6px}
+.scale .track{position:absolute;top:26px;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--cng-soft),var(--ev-soft));border:1px solid var(--rule)}
+.scale .mk{position:absolute;top:6px;width:2px;height:28px;background:var(--ink)}
+.scale .mk span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.scale .mk.you{background:var(--ev)} .scale .mk.you span{color:var(--ev)}
+.scale .end{position:absolute;bottom:0;font-family:ui-monospace,monospace;font-size:10px;color:var(--dim)}
+.scale .end.l{left:0} .scale .end.r{right:0}
+
+/* method + sources */
+pre{margin:0;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--slate);padding:18px 20px;
+  overflow-x:auto;font-family:ui-monospace,monospace;font-size:12.4px;line-height:1.72;color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word}
+table{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--card);border:1px solid var(--rule)}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:ui-monospace,monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);font-weight:600;background:var(--paper)}
+td.n{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td a{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--rule)}
+td a:hover{color:var(--ev);border-color:var(--ev)}
+details{background:var(--card);border:1px solid var(--rule);padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:ui-monospace,monospace;color:var(--ev)}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;font-size:.88rem;color:var(--slate)}
+.callout{border-left:3px solid var(--warn);background:var(--card);padding:14px 18px;font-size:.86rem;color:var(--slate);margin:16px 0 0}
+footer{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;font-size:.8rem;color:var(--dim)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .clock{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+  .verdict{grid-template-columns:1fr}
+  .vmid{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 22px;min-width:0}
+  .split{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .vbox .big,.clock .n{transition:color .2s}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mast">
+    <div class="brand">SKM Studio &middot; <b>staging build</b> &middot; evchargersnearme</div>
+    <div class="kicker">Three-wheeler economics &middot; Delhi NCT</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>From 1 January 2027, Delhi will not register a new CNG auto.</h1>
+      <p class="lede">Only electric three-wheelers get a fresh registration in the capital from that date, under the Delhi Electric Vehicles Policy 2026. So the question stops being <em>should I switch</em> and becomes <em>what does five years cost on each side</em>. Here is that bill, at your kilometres, with the line where the e-auto stops winning.</p>
+    </div>
+    <div class="clock">
+      <span class="lbl">Days to the registration rule</span>
+      <span class="n" id="clock-n">23<small>1 January 2027</small></span>
+      <ul class="facts">
+        <li><span>CNG, Delhi</span><b>&#8377;86.98 / kg</b></li>
+        <li><span>CNG auto, ARAI</span><b>27 km / kg</b></li>
+        <li><span>Home charging</span><b>&#8377;8 / unit</b></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="vbox ev">
+    <div class="who">Electric L5 auto &mdash; 5 years</div>
+    <span class="big" id="out-ev">&#8377;5,58,626</span>
+    <div class="sub" id="out-ev-sub">&#8377;2.98 / km &middot; &#8377;9,310 / month</div>
+  </div>
+  <div class="vmid">
+    <span class="save" id="out-save">&#8377;3,81,833</span>
+    <div class="cap" id="out-save-cap">cheaper over five years</div>
+  </div>
+  <div class="vbox cng">
+    <div class="who">CNG auto &mdash; 5 years</div>
+    <span class="big" id="out-cng">&#8377;9,40,459</span>
+    <div class="sub" id="out-cng-sub">&#8377;5.02 / km &middot; &#8377;15,674 / month</div>
+  </div>
+</div>
+
+<section>
+  <div class="sechead"><span class="num">01</span><h2>Set your own numbers</h2></div>
+  <div class="split">
+    <div class="panel">
+      <h3>What you drive, and what you pay</h3>
+      <div class="field"><label for="km">Kilometres a day<small>A Delhi auto runs 100&ndash;150 km on a full shift</small></label><input type="number" id="km" value="120" min="1" max="400" step="1"></div>
+      <div class="field"><label for="days">Working days a month<small>26 leaves room for a weekly off</small></label><input type="number" id="days" value="26" min="10" max="31" step="1"></div>
+      <div class="field"><label for="cngp">CNG price, &#8377;/kg<small>Delhi, 8 Dec 2026</small></label><input type="number" id="cngp" value="86.98" min="30" max="200" step="0.01"></div>
+      <div class="field"><label for="kmkg">CNG auto mileage, km/kg<small>ARAI 27 for the Bajaj RE</small></label><input type="number" id="kmkg" value="27" min="10" max="50" step="0.1"></div>
+      <div class="field"><label for="tariff">Electricity, &#8377;/unit<small>8 home, 28 at a public charger</small></label><input type="number" id="tariff" value="8" min="2" max="40" step="0.5"></div>
+      <div class="field"><label for="eff">E-auto efficiency, km/kWh<small>17 measured, 18 for a good L5</small></label><input type="number" id="eff" value="17" min="6" max="30" step="0.1"></div>
+      <div class="field"><label for="eonroad">E-auto on-road, &#8377;<small>Reep L5, Delhi, Dec 2026</small></label><input type="number" id="eonroad" value="391400" min="100000" max="900000" step="1000"></div>
+      <div class="field"><label for="conroad">CNG auto on-road, &#8377;<small>Bajaj RE CNG, Delhi, Dec 2026</small></label><input type="number" id="conroad" value="229668" min="100000" max="600000" step="1000"></div>
+      <div class="field"><label for="inc">Delhi EV incentive, &#8377;<small>&#8377;50,000 in policy year 1</small></label><input type="number" id="inc" value="50000" min="0" max="100000" step="1000"></div>
+      <div class="check"><input type="checkbox" id="scrap" checked><label for="scrap">I am scrapping a BS-IV or older auto &mdash; adds the &#8377;25,000 scrapping incentive</label></div>
+      <div class="btnrow">
+        <button class="primary" id="btn-home">Home charging</button>
+        <button id="btn-public">Public charging &#8377;28</button>
+        <button id="btn-reset">Reset to Delhi defaults</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>The five-year bill, year by year</h3>
+      <ul class="rows" id="rows">
+        <li><span class="yr">Year</span><span class="v ev">Electric, running</span><span class="v cng">CNG, running</span></li>
+      </ul>
+      <p class="note" id="rows-note">Cumulative spend including the vehicle, energy, servicing and one battery replacement in year 4. Resale value is left out of both sides, because a five-year-old auto's resale is a guess and a guess on one side only is not a comparison.</p>
+      <div class="callout" id="callout">At 120 km a day the e-auto is ahead from year one and never gives the lead back. The gap widens every month you drive.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">02</span><h2>Where the e-auto stops winning</h2></div>
+  <p style="max-width:66ch;color:var(--slate);font-size:.95rem">The e-auto costs more to buy and less to run. Below a certain daily distance the extra purchase price never comes back; above it, it comes back faster every year. That distance is not a matter of opinion &mdash; it falls out of the two price lists.</p>
+  <div class="scale">
+    <div class="track"></div>
+    <div class="mk" id="mk-be" style="left:32%"><span id="mk-be-l">Break-even 38 km</span></div>
+    <div class="mk you" id="mk-you" style="left:100%"><span id="mk-you-l">You: 120 km</span></div>
+    <div class="end l">0 km/day</div>
+    <div class="end r">120+ km/day</div>
+  </div>
+  <p class="note" id="be-note">At the Delhi defaults the line sits at <b>38 km a day</b>. Switch to a public charger at &#8377;28 a unit and the same line moves to <b>67 km a day</b> &mdash; still inside a normal shift, but no longer comfortable.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">03</span><h2>The arithmetic, so you can check it</h2></div>
+  <pre id="method">Loading the working&hellip;</pre>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">04</span><h2>Every number and where it comes from</h2></div>
+  <table>
+    <thead><tr><th style="width:38%">Number</th><th class="n">Value used</th><th style="width:30%">Source and date</th></tr></thead>
+    <tbody>
+      <tr><td>CNG price, Delhi</td><td class="n">&#8377;86.98/kg</td><td>Times of India fuel page, 8 Dec 2026 &mdash; <a href="https://timesofindia.indiatimes.com/business/fuel-price/cng-price/cng-price-in-new-delhi">timesofindia.indiatimes.com</a></td></tr>
+      <tr><td>Bajaj RE CNG mileage (ARAI)</td><td class="n">27 km/kg</td><td>CarDekho Trucks listing, RE 3-Seater/CNG, accessed 9 Dec 2026 &mdash; <a href="https://trucks.cardekho.com/en/trucks/bajaj/compact-4s/3-seatercng">trucks.cardekho.com</a></td></tr>
+      <tr><td>Bajaj RE CNG on-road, Delhi</td><td class="n">&#8377;2,29,668</td><td>VahanView price break-up (&#8377;2,22,202 + &#8377;600 + &#8377;200 + &#8377;6,666), accessed 9 Dec 2026 &mdash; <a href="https://vahanview.com/three-wheelers/bajaj/re/bajaj-re/">vahanview.com</a></td></tr>
+      <tr><td>Reep L5 e-auto on-road, Delhi</td><td class="n">&#8377;3,91,400</td><td>VahanView price break-up, &#8377;3.80 lakh ex-showroom + insurance, accessed 9 Dec 2026 &mdash; <a href="https://vahanview.com/three-wheelers/reep/l5-passenger/reep-l5-passenger/">vahanview.com</a></td></tr>
+      <tr><td>L5 purchase incentive, year 1</td><td class="n">&#8377;50,000</td><td>Delhi EV Policy 2026, notified 30 Jun 2026 &mdash; ET Auto explainer, 21 Jul 2026 &mdash; <a href="https://auto.economictimes.indiatimes.com/news/industry/delhis-ev-policy-2026-a-regulatory-turning-point/132536280">auto.economictimes.indiatimes.com</a></td></tr>
+      <tr><td>Scrapping incentive, L5</td><td class="n">&#8377;25,000</td><td>Same policy, same explainer &mdash; replacement of a BS-IV or older vehicle</td></tr>
+      <tr><td>Home vs public charging</td><td class="n">&#8377;8 vs &#8377;28</td><td>Abhilesh Gupta, CEO, Think Gas, to ET, 30 Nov 2026 &mdash; <a href="https://economictimes.indiatimes.com/industry/renewables/ev-push-threatens-indias-cng-business-as-delhis-new-rules-put-200000-kg-daily-igl-sales-at-risk/articleshow/136274626.cms">economictimes.indiatimes.com</a></td></tr>
+      <tr><td>E-auto efficiency</td><td class="n">17 km/kWh</td><td>ITDP / WRI India, Status of Electric IPT in India, June 2022 &mdash; <a href="https://www.itdp.in/wp-content/uploads/2022/10/Status-of-e-IPT-in-India.pdf">itdp.in</a></td></tr>
+      <tr><td>Charging loss</td><td class="n">10%</td><td>Maxvolt Energy, 19 Aug 2026 &mdash; wall energy exceeds stored energy by about a tenth</td></tr>
+      <tr><td>Servicing, e-auto / CNG</td><td class="n">&#8377;0.285 / &#8377;0.575 per km</td><td>NIUA&ndash;CITIIS E-Auto Guidebook, Oct 2023: &#8377;10,401 vs &#8377;21,005 a year at 100 km a day (36,500 km)</td></tr>
+      <tr><td>Battery replacement</td><td class="n">&#8377;91,978 once</td><td>Same guidebook: &#8377;1,83,956 for two replacements over ten years</td></tr>
+      <tr><td>The registration rule</td><td class="n">1 Jan 2027</td><td>Delhi EV Policy 2026 &mdash; only electric L5 three-wheelers newly registered &mdash; <a href="https://www.moneycontrol.com/city/delhi-ev-policy-2026-approved-no-hybrid-incentives-petrol-bikes-phased-out-from-april-2028-article-13961616.html">Moneycontrol, 29 Jun 2026</a></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Two of these are older than the rest and are labelled as such: the 17 km/kWh efficiency is a 2022 measurement, and the servicing figures are a 2023 guidebook. Both are inputs you can overwrite with your own logbook &mdash; the calculator recomputes as you type.</p>
+</section>
+
+<section>
+  <div class="sechead"><span class="num">05</span><h2>Questions this page gets asked</h2></div>
+  <details open><summary>Can I still register a CNG auto in Delhi after 1 January 2027?</summary><p>Not a new one. The Delhi Electric Vehicles Policy 2026, notified on 30 June 2026 and in force from 1 July 2026, restricts new three-wheeler registrations in the capital to electric L5 vehicles from 1 January 2027. A CNG auto already registered keeps running &mdash; the rule is about fresh registration, not about scrapping what is on the road.</p></details>
+  <details><summary>What is the e-auto actually cheaper at, per kilometre?</summary><p>At the Delhi defaults, energy and servicing together cost about &#8377;0.80 a km on the e-auto against &#8377;3.80 on the CNG auto. That is the whole story: the e-auto loses about &#8377;1.6 lakh at the showroom and wins it back by roughly 38 km a day of driving.</p></details>
+  <details><summary>Does the &#8377;50,000 incentive still apply?</summary><p>The policy pays L5 buyers &#8377;50,000 in year 1, &#8377;40,000 in year 2 and &#8377;30,000 in year 3, counted from notification on 30 June 2026, so December 2026 sits in year 1. It requires purchase and registration in Delhi and an empanelled model, and it is capped by Delhi's overall auto permit limit. Treat the payment as an application, not a discount at the counter.</p></details>
+  <details><summary>Why is public charging in the calculation at all?</summary><p>Because a driver without a home meter pays it. Public charging at about &#8377;28 a unit against &#8377;8 at home triples the energy line and pushes break-even from 38 km a day to 67. If your parking has a plug, you are on the good side of that gap.</p></details>
+  <details><summary>What is left out?</summary><p>Resale value, permits, insurance differences after year one, loan interest, and the value of the driver's own time spent charging. Each moves the answer; none of them is free of guesswork. The page prices what is published.</p></details>
+</section>
+
+<footer>
+  Staging build for <b>evchargersnearme</b> &mdash; not indexed. Built 9 December 2026. Prices and policy move; every figure above carries its date so you can tell when this page went stale. This is arithmetic, not advice: no recommendation to buy either vehicle.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var EV_M = 0.28496, CNG_M = 0.57548, LOSS = 0.10, BATTERY = 91978, BATTERY_YEAR = 4, YEARS = 5;
+  var RULE_DATE = Date.UTC(2027,0,1);
+
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+  function inr(n){ return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+  function inr2(n){ return '\u20B9' + n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+  function model(){
+    var km = num('km'), days = num('days'), cngp = num('cngp'), kmkg = num('kmkg');
+    var tariff = num('tariff'), eff = num('eff'), eor = num('eonroad'), cor = num('conroad');
+    var inc = num('inc'), scrap = document.getElementById('scrap').checked ? 25000 : 0;
+    var kmY = km * days * 12;
+    var varC = (kmkg > 0 ? cngp / kmkg : 0) + CNG_M;
+    var varE = (eff > 0 ? (1 + LOSS) * tariff / eff : 0) + EV_M;
+    var capE = Math.max(0, eor - inc - scrap);
+    var cng = [], ev = [], cc = cor, ce = capE;
+    for (var y = 1; y <= YEARS; y++){
+      cc += kmY * varC;
+      ce += kmY * varE + (y === BATTERY_YEAR ? BATTERY : 0);
+      cng.push(cc); ev.push(ce);
+    }
+    var fixed = (capE + BATTERY) - cor;
+    var beKm = (varC - varE) > 0 ? fixed / (varC - varE) : Infinity;
+    var beDay = beKm / (days * 12 * YEARS);
+    return {km:km,days:days,kmY:kmY,varC:varC,varE:varE,capE:capE,cor:cor,cng:cng,ev:ev,
+            cngT:cng[YEARS-1], evT:ev[YEARS-1], fixed:fixed, beDay:beDay, beKm:beKm};
+  }
+
+  function render(){
+    var m = model();
+    var save = m.cngT - m.evT;
+    document.getElementById('out-ev').innerHTML = inr(m.evT);
+    document.getElementById('out-cng').innerHTML = inr(m.cngT);
+    document.getElementById('out-ev-sub').innerHTML = inr2(m.evT / (m.kmY * YEARS)) + ' / km &middot; ' + inr(m.evT / (YEARS * 12)) + ' / month';
+    document.getElementById('out-cng-sub').innerHTML = inr2(m.cngT / (m.kmY * YEARS)) + ' / km &middot; ' + inr(m.cngT / (YEARS * 12)) + ' / month';
+    var sEl = document.getElementById('out-save'), capEl = document.getElementById('out-save-cap');
+    if (save >= 0){
+      sEl.textContent = inr(save); sEl.style.color = 'var(--ev)';
+      capEl.textContent = 'e-auto cheaper over five years';
+    } else {
+      sEl.textContent = inr(-save); sEl.style.color = 'var(--cng)';
+      capEl.textContent = 'CNG auto cheaper over five years';
+    }
+
+    var html = '<li><span class="yr">Year</span><span class="v ev">Electric, running</span><span class="v cng">CNG, running</span></li>';
+    for (var i = 0; i < YEARS; i++){
+      html += '<li><span class="yr">Y' + (i+1) + '</span><span class="v ev">' + inr(m.ev[i]) + '</span><span class="v cng">' + inr(m.cng[i]) + '</span></li>';
+    }
+    html += '<li class="total"><span class="yr">5 yr</span><span class="v ev">' + inr(m.evT) + '</span><span class="v cng">' + inr(m.cngT) + '</span></li>';
+    document.getElementById('rows').innerHTML = html;
+
+    // break-even scale, 0..120 km/day
+    var scaleMax = 120;
+    var bePct = Math.max(0, Math.min(100, (m.beDay / scaleMax) * 100));
+    var youPct = Math.max(0, Math.min(100, (m.km / scaleMax) * 100));
+    document.getElementById('mk-be').style.left = bePct + '%';
+    document.getElementById('mk-you').style.left = youPct + '%';
+    document.getElementById('mk-be-l').textContent = (m.beDay < 200 ? 'Break-even ' + m.beDay.toFixed(0) + ' km' : 'Break-even above 200 km');
+    document.getElementById('mk-you-l').textContent = 'You: ' + m.km + ' km';
+
+    var beNote = document.getElementById('be-note');
+    var gap = m.km - m.beDay;
+    if (gap >= 0){
+      beNote.innerHTML = 'At ' + m.km + ' km a day you are <b>' + gap.toFixed(0) + ' km past the line</b>, so the e-auto is cheaper on a five-year bill by ' + inr(save) + '.';
+    } else {
+      beNote.innerHTML = 'At ' + m.km + ' km a day you are <b>' + Math.abs(gap).toFixed(0) + ' km short of the line</b>: the e-auto costs ' + inr(-save) + ' more over five years, because the extra purchase price never gets driven back.';
+    }
+
+    var callout = document.getElementById('callout');
+    if (m.kmY * YEARS > 0){
+      callout.innerHTML = 'Over five years this auto covers <b>' + Math.round(m.kmY * YEARS).toLocaleString('en-IN') + ' km</b>. Energy and servicing cost ' + inr2(m.varE) + ' a km electric against ' + inr2(m.varC) + ' a km on CNG &mdash; a gap of ' + inr2(m.varC - m.varE) + ' for every kilometre driven.';
+    }
+
+    var tariff = num('tariff'), kmkg = num('kmkg'), cngp = num('cngp'), eff = num('eff');
+    document.getElementById('method').textContent =
+'km_per_year   = ' + m.km + ' km/day x ' + m.days + ' days x 12 = ' + Math.round(m.kmY).toLocaleString('en-IN') + ' km\n' +
+'km_5_years    = ' + Math.round(m.kmY).toLocaleString('en-IN') + ' x 5 = ' + Math.round(m.kmY*5).toLocaleString('en-IN') + ' km\n\n' +
+'CNG  fuel     = km_5_years / ' + kmkg + ' km/kg x ' + cngp + '/kg\n' +
+'CNG  service  = km_5_years x 0.57548\n' +
+'CNG  total    = on_road ' + inr(m.cor) + ' + fuel + service = ' + inr(m.cngT) + '\n\n' +
+'EV   energy   = km_5_years / ' + eff + ' km/kWh x (1 + 0.10) x ' + tariff + '/unit\n' +
+'EV   service  = km_5_years x 0.28496\n' +
+'EV   battery  = one replacement, year ' + BATTERY_YEAR + ' = ' + inr(BATTERY) + '\n' +
+'EV   total    = net_on_road ' + inr(m.capE) + ' + energy + service + battery = ' + inr(m.evT) + '\n\n' +
+'BREAK-EVEN\n' +
+'  fixed_gap   = (net_on_road_EV + battery) - on_road_CNG\n' +
+'              = (' + inr(m.capE) + ' + ' + inr(BATTERY) + ') - ' + inr(m.cor) + ' = ' + inr(m.fixed) + '\n' +
+'  per_km_gap  = (' + (cngp/kmkg).toFixed(4) + ' fuel + 0.57548 service) - (' + ((1+LOSS)*tariff/eff).toFixed(4) + ' energy + 0.28496 service)\n' +
+'              = ' + m.varC.toFixed(4) + ' - ' + m.varE.toFixed(4) + ' = ' + (m.varC - m.varE).toFixed(4) + ' per km\n' +
+'  break_even  = ' + inr(m.fixed) + ' / ' + (m.varC - m.varE).toFixed(4) + ' = ' + Math.round(m.beKm).toLocaleString('en-IN') + ' km over five years\n' +
+'              = ' + Math.round(m.beKm).toLocaleString('en-IN') + ' / (' + m.days + ' x 12 x 5) days = ' + m.beDay.toFixed(1) + ' km/day';
+  }
+
+  var ids = ['km','days','cngp','kmkg','tariff','eff','eonroad','conroad','inc'];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  document.getElementById('scrap').addEventListener('change', render);
+
+  document.getElementById('btn-home').addEventListener('click', function(){
+    document.getElementById('tariff').value = 8; render();
+  });
+  document.getElementById('btn-public').addEventListener('click', function(){
+    document.getElementById('tariff').value = 28; render();
+  });
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    var d = {km:120,days:26,cngp:86.98,kmkg:27,tariff:8,eff:17,eonroad:391400,conroad:229668,inc:50000};
+    Object.keys(d).forEach(function(k){ document.getElementById(k).value = d[k]; });
+    document.getElementById('scrap').checked = true;
+    render();
+  });
+
+  // countdown to the registration rule, by local calendar days
+  var now = new Date();
+  var todayUTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((RULE_DATE - todayUTC) / 86400000);
+  if (days > 0) document.getElementById('clock-n').innerHTML = days + '<small>1 January 2027</small>';
+  else document.getElementById('clock-n').innerHTML = 'In force<small>since 1 January 2027</small>';
+
+  render();
+})();
+</script>
+</body>
+</html>
