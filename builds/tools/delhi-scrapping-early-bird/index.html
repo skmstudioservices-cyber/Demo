@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi Vehicle Scrapping Policy 2026 incentive calculator | How much will you get</title>
+<meta name="description" content="Delhi's Vehicle Scrapping Policy 2026 pays Rs 5,000 to Rs 11,000 per vehicle. Enter your vehicle type to see the base incentive, the 28 February 2027 early-bird top-up and what you must carry to an authorised scrapping centre.">
+<style>
+:root{--ink:#12161c;--muted:#5b6674;--line:#dde3ea;--bg:#f6f8fa;--card:#fff;--accent:#0b6b3a;--warn:#8a4b00;--bad:#a11b1b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#0e1b12;color:#eaf3ec;padding:28px 20px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 8px}
+header p{margin:0;color:#b9cbbf;font-size:.95rem}
+main{padding:22px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+h2{font-size:1.1rem;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+select,input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+.hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.out{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.big{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:#f0f4f7;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.flag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700}
+.ok{background:#e5f4ea;color:var(--accent)}
+.no{background:#fdeaea;color:var(--bad)}
+.maybe{background:#fdf1e0;color:var(--warn)}
+ul{margin:8px 0 0 18px;padding:0}
+li{margin:4px 0}
+.note{background:#fbfaf3;border-left:3px solid #d8c98a;padding:12px 14px;font-size:.9rem;border-radius:0 8px 8px 0}
+footer{color:var(--muted);font-size:.82rem;padding:0 20px 40px}
+a{color:#0b5cad}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.kpi div{background:#f0f4f7;border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem}
+.kpi span{font-size:.78rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Delhi Vehicle Scrapping Policy 2026: what your old vehicle is worth</h1>
+  <p>Approved by the Delhi Cabinet on 8 December 2026. Base incentive Rs 5,000 to Rs 10,000, plus 10% if the Certificate of Deposit is issued by 28 February 2027.</p>
+</div></header>
+
+<main class="wrap">
+
+<section class="card">
+  <h2>1. Your vehicle</h2>
+  <div class="row">
+    <div>
+      <label for="cat">Vehicle category</label>
+      <select id="cat">
+        <option value="2w">Two-wheeler</option>
+        <option value="3w">Goods three-wheeler (L5N)</option>
+        <option value="4w">Four-wheeler (private car or passenger transport)</option>
+      </select>
+    </div>
+    <div>
+      <label for="norm">Emission standard on the RC</label>
+      <select id="norm">
+        <option value="pre">Pre-BS / BS-I / BS-II</option>
+        <option value="bs3" selected>BS-III</option>
+        <option value="bs4">BS-IV</option>
+        <option value="bs6">BS-VI</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="year">Year of registration</label>
+      <input id="year" type="number" min="1980" max="2026" step="1" value="2012">
+    </div>
+    <div>
+      <label for="resale">What a dealer would pay you for it today (optional)</label>
+      <input id="resale" type="number" min="0" step="500" placeholder="e.g. 25000">
+      <p class="hint">Used only for the comparison line. Nothing is sent anywhere; the page runs offline.</p>
+    </div>
+  </div>
+  <label for="early" style="display:flex;gap:10px;align-items:center;font-weight:600">
+    <input id="early" type="checkbox" checked style="width:18px;height:18px">
+    I can get the Certificate of Deposit by 28 February 2027 (adds the 10% early top-up)
+  </label>
+  <div class="out" id="out" aria-live="polite"></div>
+</section>
+
+<section class="card">
+  <h2>2. The three slabs, and the cap behind each one</h2>
+  <table>
+    <thead><tr><th>Category</th><th class="n">Base</th><th class="n">By 28 Feb 2027</th><th class="n">Vehicles funded</th><th class="n">Pool</th></tr></thead>
+    <tbody>
+      <tr><td>Two-wheeler</td><td class="n">Rs 5,000</td><td class="n">Rs 5,500</td><td class="n">5,00,000</td><td class="n">Rs 250 crore</td></tr>
+      <tr><td>Goods 3W (L5N)</td><td class="n">Rs 7,500</td><td class="n">Rs 8,250</td><td class="n">40,000</td><td class="n">Rs 30 crore</td></tr>
+      <tr><td>Four-wheeler</td><td class="n">Rs 10,000</td><td class="n">Rs 11,000</td><td class="n">1,50,000</td><td class="n">Rs 150 crore</td></tr>
+    </tbody>
+  </table>
+  <div class="note" style="margin-top:14px">
+    <strong>Our arithmetic, not the government's:</strong> the three base pools add to exactly Rs 430 crore, the outlay announced on 8 December 2026. The 10% early top-up (Rs 43 crore if every slot were filled at the higher rate) is therefore not visibly inside that Rs 430 crore. Ask the Transport Department where the top-up is funded before you count on it. Slabs and dates: NDTV Profit, 8 December 2026.
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Before you go to the centre</h2>
+  <ul>
+    <li>Vehicle must be <strong>registered in Delhi</strong> and meet BS-III or older, or have been registered before 1 April 2010.</li>
+    <li>Scrapping must happen at an <strong>authorised Registered Vehicle Scrapping Facility (RVSF) in Delhi</strong>. A private kabadiwala does not generate the Certificate of Deposit.</li>
+    <li>Money arrives by <strong>DBT</strong> to the owner's bank account, so the RC name and the account name must match.</li>
+    <li>The policy runs from the date it is <strong>notified</strong> until 31 March 2030. Until the notification is published, no centre can promise the payment.</li>
+    <li>Keep the Certificate of Deposit: it is what the 10% top-up turns on, and it is the document a new-vehicle registration discount is claimed against.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>4. The numbers behind the page</h2>
+  <div class="kpi">
+    <div><b>6.9 lakh</b><span>vehicles the policy aims to scrap</span></div>
+    <div><b>5 lakh</b><span>of those are two-wheelers</span></div>
+    <div><b>Rs 430 crore</b><span>budgetary outlay</span></div>
+  </div>
+  <p class="hint" style="margin-top:12px">Source: Delhi Cabinet decision of 8 December 2026, as reported by NDTV Profit and The Statesman on the same day. Policy in force to 31 March 2030.</p>
+</section>
+
+</main>
+<footer class="wrap">
+  Built by SKM Studio. Incentive slabs and eligibility as announced on 8 December 2026; the policy takes effect on notification, so re-check the Delhi Transport Department notice before you act. This page does arithmetic, not legal or financial advice.
+</footer>
+
+<script>
+(function(){
+  var SLAB = {
+    "2w": {base:5000, cap:500000, label:"two-wheeler"},
+    "3w": {base:7500, cap:40000,  label:"goods three-wheeler (L5N)"},
+    "4w": {base:10000,cap:150000, label:"four-wheeler"}
+  };
+  var el = function(id){ return document.getElementById(id); };
+  var inr = function(n){ return "Rs " + Math.round(n).toLocaleString("en-IN"); };
+
+  function eligibility(norm, year){
+    if (norm === "bs3" || norm === "pre") return {ok:true, why:"BS-III or older, registered in Delhi: eligible under the policy as announced."};
+    if (year && year < 2010) return {ok:true, why:"Registered before 1 April 2010: covered subject to the policy's conditions."};
+    return {ok:false, why:"BS-IV or newer and registered after 1 April 2010: not eligible on the slabs announced. Check again if the notified rules add categories."};
+  }
+
+  function render(){
+    var cat = el("cat").value, norm = el("norm").value;
+    var year = parseInt(el("year").value, 10);
+    var early = el("early").checked;
+    var resaleRaw = el("resale").value;
+    var resale = resaleRaw === "" ? null : Math.max(0, parseFloat(resaleRaw));
+
+    var s = SLAB[cat];
+    var bonus = early ? s.base * 0.10 : 0;
+    var total = s.base + bonus;
+    var e = eligibility(norm, year);
+
+    var html = "";
+    html += '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">';
+    html += '<div><div class="big">' + inr(total) + '</div><div class="hint">incentive for your ' + s.label + (early ? ", including the 10% early top-up" : ", base rate only") + '</div></div>';
+    html += '<div><span class="flag ' + (e.ok ? "ok" : "no") + '">' + (e.ok ? "Likely eligible" : "Not eligible as announced") + '</span></div>';
+    html += '</div>';
+
+    html += '<p class="hint" style="margin-top:10px">' + e.why + '</p>';
+
+    html += '<table style="margin-top:12px"><tbody>';
+    html += '<tr><td>Base incentive (' + s.label + ')</td><td class="n">' + inr(s.base) + '</td></tr>';
+    html += '<tr><td>Early top-up, Certificate of Deposit by 28 Feb 2027</td><td class="n">' + (early ? "+" + inr(bonus) : "not claimed") + '</td></tr>';
+    html += '<tr><td><strong>Total payable by DBT</strong></td><td class="n"><strong>' + inr(total) + '</strong></td></tr>';
+    if (resale !== null) {
+      var gap = total - resale;
+      html += '<tr><td>Your resale estimate</td><td class="n">' + inr(resale) + '</td></tr>';
+      html += '<tr><td><strong>The policy pays you ' + (gap >= 0 ? "more" : "less") + ' than the dealer by</strong></td><td class="n"><strong>' + inr(Math.abs(gap)) + '</strong></td></tr>';
+    }
+    html += '</tbody></table>';
+
+    html += '<p class="hint" style="margin-top:10px">Slots are first-come: the ' + s.label + ' slab covers ' + s.cap.toLocaleString("en-IN") + ' vehicles at this rate. Once that pool is used, the announced rate has nothing left to pay from.</p>';
+
+    el("out").innerHTML = html;
+  }
+
+  ["cat","norm","year","early","resale"].forEach(function(id){
+    el(id).addEventListener("input", render);
+    el(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
