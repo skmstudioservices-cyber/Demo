@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The 50-km promise — what a highway charging stop costs you | SKM Studio</title>
+<meta name="description" content="271 airport-like charging hubs are planned every 50 km across 5,500 km of Indian highway. Work out what one charging stop costs your trip today, on the charger you will actually find.">
+<style>
+:root{
+  --bg:#efede8; --surface:#fbfaf7; --surface-2:#e6e2da; --well:#f4f2ed;
+  --ink:#17191c; --dim:#6a6a66; --rule:#d5d0c6; --rule-strong:#b9b3a7;
+  --yellow:#e8b21c; --green:#16624a; --red:#b23a2f;
+  --plate-ink:#141414;
+  --shadow:0 1px 0 rgba(23,25,28,.06), 0 6px 18px -12px rgba(23,25,28,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14161a; --surface:#1b1e23; --surface-2:#23272d; --well:#1f2328;
+    --ink:#ece8e0; --dim:#9a978f; --rule:#2e333a; --rule-strong:#414852;
+    --yellow:#f0c04a; --green:#4fb894; --red:#e0796a;
+    --plate-ink:#141414;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 8px 22px -14px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 "Avenir Next",Avenir,"Segoe UI","Helvetica Neue",sans-serif;
+  background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(23,25,28,.035) 78px 79px);
+}
+@media (prefers-color-scheme:dark){ body{background-image:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.028) 78px 79px)} }
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:"Avenir Next",Avenir,"Segoe UI",ui-sans-serif,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* masthead */
+header{padding:44px 0 0}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+@media (prefers-color-scheme:dark){.kicker{color:var(--green)}}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.02;max-width:20ch;margin-bottom:18px}
+.standfirst{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0 0 26px}
+.standfirst b{color:var(--ink);font-weight:600}
+.metastrip{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 0;margin-bottom:34px}
+.metastrip span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);padding:0 18px;border-right:1px solid var(--rule)}
+.metastrip span:first-child{padding-left:0}
+.metastrip span:last-child{border-right:0}
+.metastrip span b{color:var(--ink);font-weight:600}
+
+/* milestone plate — an NH kilometre stone */
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 40px}
+.plate{background:var(--yellow);color:var(--plate-ink);border:2px solid var(--plate-ink);border-radius:3px;padding:14px 16px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.plate::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:var(--plate-ink)}
+.plate .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.03em;display:block}
+.plate .num small{font-size:.82rem;letter-spacing:0;font-weight:600;margin-left:3px}
+.plate .lab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:9px;display:block;opacity:.82}
+.plate .src{font-size:10.5px;line-height:1.4;margin-top:6px;opacity:.72;display:block}
+
+/* section heads */
+.sechead{display:flex;align-items:baseline;gap:12px;margin:44px 0 18px;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.sechead .sq{width:8px;height:8px;background:var(--yellow);border:1.5px solid var(--ink);flex:0 0 auto;transform:translateY(-2px)}
+.sechead h2{font-size:1.22rem;letter-spacing:-.015em}
+.sechead .n{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-left:auto}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;border:1px solid var(--rule-strong);background:var(--surface);box-shadow:var(--shadow);border-radius:4px;overflow:hidden}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.inputs{padding:22px 22px 24px;border-right:1px solid var(--rule);min-width:0}
+@media (max-width:820px){.inputs{border-right:0;border-bottom:1px solid var(--rule)}}
+.results{padding:22px 22px 24px;background:var(--surface-2);min-width:0}
+.calchead{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.presets button{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.04em;background:var(--surface);border:1px solid var(--rule-strong);color:var(--ink);padding:6px 9px;border-radius:2px;cursor:pointer}
+.presets button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink);color:var(--plate-ink);font-weight:700}
+.field{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.855rem;line-height:1.3;min-width:0}
+.field label i{display:block;font-style:normal;font-size:.74rem;color:var(--dim);margin-top:1px}
+.field input{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;font-variant-numeric:tabular-nums;text-align:right;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--well);color:var(--ink)}
+.field input:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--ink)}
+.field .unit{position:absolute;right:0;pointer-events:none}
+
+/* the answer */
+.answer{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.answer .big{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(3rem,9vw,4.6rem);line-height:.9;font-weight:700;letter-spacing:-.05em;color:var(--ink)}
+.answer .big em{font-style:normal;font-size:.26em;letter-spacing:0;color:var(--dim);margin-left:6px;font-weight:600}
+.answer .cap{font-size:.86rem;color:var(--dim);line-height:1.35;padding-bottom:6px;max-width:22ch}
+.verdict{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:2px;margin:10px 0 18px;background:var(--green);color:#fff;border:1px solid transparent}
+.verdict.warn{background:var(--red);color:#fff}
+.verdict.ok{background:var(--surface);color:var(--ink);border-color:var(--rule-strong)}
+@media (prefers-color-scheme:dark){.verdict{color:#0e1116}.verdict.warn{color:#160c0a}.verdict.ok{color:var(--ink)}}
+
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--surface-2);padding:10px 12px;min-width:0}
+.kpi dt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+.kpi dd{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.02rem;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* corridor ruler */
+.corridor{margin:14px 0 0;padding:14px 0 4px}
+.corridor .head{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.rail{position:relative;height:34px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 100%);background-size:calc(100%/12) 9px;background-repeat:repeat-x;background-position:0 22px;border-bottom:2px solid var(--ink)}
+.rail .fill{position:absolute;left:0;bottom:0;height:8px;background:var(--ink);opacity:.13}
+.rail .stop{position:absolute;bottom:0;width:2px;height:26px;background:var(--red)}
+.rail .stop b{position:absolute;left:4px;bottom:26px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;font-weight:700;color:var(--red);white-space:nowrap;letter-spacing:.02em}
+.rail .start{position:absolute;left:0;bottom:0;width:2px;height:20px;background:var(--green)}
+.rail .end{position:absolute;right:0;bottom:0;width:2px;height:20px;background:var(--ink)}
+.scale{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;color:var(--dim);margin-top:4px}
+
+/* tier comparison */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:8px}
+.tier{border:1px solid var(--rule-strong);background:var(--surface);border-radius:3px;padding:15px 16px;min-width:0}
+.tier.now{border-left:5px solid var(--red)}
+.tier.hub{border-left:5px solid var(--green)}
+.tier.mid{border-left:5px solid var(--yellow)}
+.tier h3{font-size:.94rem;margin-bottom:2px}
+.tier .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:11px}
+.tier .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.75rem;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.tier .v em{font-style:normal;font-size:.42em;font-weight:600;color:var(--dim);letter-spacing:0;margin-left:4px}
+.tier p{font-size:.79rem;color:var(--dim);margin:9px 0 0;line-height:1.45}
+
+/* ledger table */
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+caption{text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:9px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong);font-weight:600}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.n{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--surface-2);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+tbody tr:last-child td{border-bottom:2px solid var(--ink);font-weight:700}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-strong);background:var(--surface);border-radius:3px}
+
+/* charger mix bar */
+.mix{margin:6px 0 0}
+.mixbar{display:flex;height:38px;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
+.mixbar div{display:flex;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;font-weight:700;color:#141414;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 16px;margin-top:11px;font-size:.78rem;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:7px;min-width:0}
+.legend i{width:9px;height:9px;flex:0 0 auto;border:1px solid var(--ink);border-radius:1px}
+
+/* prose + sources */
+.prose{max-width:68ch;font-size:.95rem}
+.prose p{margin:0 0 14px}
+.prose h3{font-size:1rem;margin:22px 0 8px}
+ol.srcs{list-style:none;padding:0;margin:0;font-size:.82rem;color:var(--dim)}
+ol.srcs li{padding:9px 0;border-bottom:1px dotted var(--rule);line-height:1.5}
+ol.srcs li b{color:var(--ink);font-weight:600}
+ol.srcs a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--rule-strong);overflow-wrap:anywhere}
+ol.srcs a:hover{border-bottom-color:var(--green)}
+
+.cta{border:2px solid var(--ink);background:var(--surface);border-radius:4px;padding:22px 24px;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+@media (max-width:680px){.cta{grid-template-columns:minmax(0,1fr)}}
+.cta h3{font-size:1.1rem;margin-bottom:6px}
+.cta p{margin:0;font-size:.88rem;color:var(--dim);max-width:52ch}
+.cta a{display:inline-block;background:var(--yellow);color:var(--plate-ink);border:2px solid var(--ink);border-radius:2px;padding:12px 20px;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.cta a:hover{background:var(--ink);color:var(--bg)}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--rule);font-size:.78rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.note{font-size:.78rem;color:var(--dim);margin-top:10px}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">NHEV 3G network · 271 hubs · announced 1–4 December 2026</div>
+  <h1>The 50-km promise, priced in minutes</h1>
+  <p class="standfirst">India plans <b>271 airport-like charging hubs every 50 km</b> across 5,500 km of highway. This page works out what a charging stop actually costs you on the trip you are taking — and how much of that cost comes from the charger you find, not the car you drive.</p>
+  <div class="metastrip">
+    <span>Source <b>The Hindu BusinessLine</b> 4 Dec 2026</span>
+    <span>Data <b>Rubix / Vayana</b> 7 Aug 2026</span>
+    <span>Built <b>9 Dec 2026</b></span>
+    <span>Runs offline</span>
+  </div>
+</header>
+
+<div class="plates">
+  <div class="plate"><span class="num">271</span><span class="lab">3G energy stations</span><span class="src">EoDB / NHEV plan, announced 1 Dec 2026</span></div>
+  <div class="plate"><span class="num">5,500<small>km</small></span><span class="lab">E-Highway network</span><span class="src">27 cities, 14 states — BusinessLine, 4 Dec 2026</span></div>
+  <div class="plate"><span class="num">₹12,900<small>cr</small></span><span class="lab">Project cost</span><span class="src">≈ $1.381 bn — NamasteCar, 1 Dec 2026</span></div>
+  <div class="plate"><span class="num">50<small>km</small></span><span class="lab">Planned hub spacing</span><span class="src">Golden Quadrilateral routes — HT, 4 Dec 2026</span></div>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>Your stop, in minutes</h2><span class="n">Live arithmetic</span></div>
+
+<div class="calc">
+  <div class="inputs">
+    <div class="calchead">Inputs — edit any field</div>
+    <div class="presets" id="presets">
+      <button type="button" data-d="225" aria-pressed="false">Delhi–Agra 225</button>
+      <button type="button" data-d="272" aria-pressed="true">Delhi–Jaipur 272</button>
+      <button type="button" data-d="332" aria-pressed="false">Chennai–Trichy 332</button>
+    </div>
+
+    <div class="field"><label for="D">Trip distance<i>The three trial corridors are NHEV's own</i></label><input id="D" type="number" value="272" min="1" max="6000" step="1"></div>
+    <div class="field"><label for="R">Real highway range on a full battery (km)<i>Not the ARAI figure — allow 20–30% less</i></label><input id="R" type="number" value="300" min="40" max="900" step="1"></div>
+    <div class="field"><label for="B">Usable battery (kWh)</label><input id="B" type="number" value="40" min="5" max="200" step="0.5"></div>
+    <div class="field"><label for="s">Start charge (%)</label><input id="s" type="number" value="100" min="20" max="100" step="1"></div>
+    <div class="field"><label for="r">Reserve you will not go below (%)<i>Your own range-anxiety floor</i></label><input id="r" type="number" value="15" min="0" max="60" step="1"></div>
+    <div class="field"><label for="t">Charge up to (%)<i>Above 80% the charger tapers</i></label><input id="t" type="number" value="80" min="20" max="100" step="1"></div>
+    <div class="field"><label for="P">Charger power you find (kW)<i>73% of India's chargers are under 30 kW</i></label><input id="P" type="number" value="60" min="3" max="350" step="1"></div>
+    <div class="field"><label for="eta">Charging efficiency (0–1)<i>Cable, converter and thermal losses</i></label><input id="eta" type="number" value="0.9" min="0.5" max="1" step="0.01"></div>
+    <div class="field"><label for="d">Detour to the charger, round trip (km)<i>0 on a corridor hub; 6–15 km off it</i></label><input id="d" type="number" value="8" min="0" max="60" step="1"></div>
+    <div class="field"><label for="o">Fixed overhead per stop (min)<i>Plug in, pay, unplug, walk back</i></label><input id="o" type="number" value="6" min="0" max="40" step="1"></div>
+    <div class="field"><label for="v">Highway average speed (km/h)</label><input id="v" type="number" value="80" min="30" max="120" step="1"></div>
+  </div>
+
+  <div class="results">
+    <div class="calchead">Result</div>
+    <div class="answer">
+      <div class="big mono"><span id="o_stop">46.9</span><em>min</em></div>
+      <div class="cap">added to your trip by the charging stops — <span id="o_stopcount">1</span> stop<span id="o_plural">s</span> of this length</div>
+    </div>
+    <div class="verdict ok" id="o_verdict">A coffee stop</div>
+
+    <div class="corridor">
+      <div class="head"><span>Corridor</span><span id="o_corridorlab">0 → 272 km</span></div>
+      <div class="rail" id="rail">
+        <div class="fill" id="railfill"></div>
+        <div class="start"></div>
+        <div class="end"></div>
+        <div class="stop" id="railstop" style="left:0"><b id="railstoplab">stop</b></div>
+      </div>
+      <div class="scale"><span>0</span><span id="o_mid">136</span><span id="o_end">272 km</span></div>
+    </div>
+
+    <dl class="kpis" style="margin-top:16px">
+      <div class="kpi"><dt>Minutes per 100 km</dt><dd id="o_per100">17.2</dd></div>
+      <div class="kpi"><dt>Total journey</dt><dd id="o_total">4 h 11 m</dd></div>
+      <div class="kpi"><dt>Energy per stop</dt><dd id="o_energy">26.0 kWh</dd></div>
+      <div class="kpi"><dt>Charge time</dt><dd id="o_charge">28.9 min</dd></div>
+      <div class="kpi"><dt>Detour</dt><dd id="o_detour">12.0 min</dd></div>
+      <div class="kpi"><dt>First leg possible</dt><dd id="o_leg1">255 km</dd></div>
+    </dl>
+    <p class="note" id="o_guard"></p>
+  </div>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>The same 26 kWh, three chargers</h2><span class="n">Power is the variable</span></div>
+
+<div class="tiers">
+  <div class="tier now">
+    <h3>What you will find</h3><span class="tag">15 kW · 73% of the installed base</span>
+    <div class="v mono" id="t15">133.6<em>min</em></div>
+    <p>Same stop, same 26 kWh, on a sub-30 kW point. 48,709 of India's 66,518 non-swap chargers are rated under 30 kW (Rubix, 7 Aug 2026).</p>
+  </div>
+  <div class="tier mid">
+    <h3>A decent DC unit</h3><span class="tag">60 kW · 24% of the base</span>
+    <div class="v mono" id="t60">46.9<em>min</em></div>
+    <p>Your input above, unchanged. 15,753 chargers sit in the 30–60 kW band — the tier most highway cars actually meet.</p>
+  </div>
+  <div class="tier hub">
+    <h3>What a 3G hub should be</h3><span class="tag">120 kW · on the corridor, 0 km detour</span>
+    <div class="v mono" id="t120">20.4<em>min</em></div>
+    <p>NHEV has not published hub power. This is the arithmetic if a hub is a 120 kW DC unit sitting on the carriageway, which is what "airport-like" implies.</p>
+  </div>
+</div>
+<p class="note">The gap between the first and last plate is <b id="o_gap">113.1 minutes</b> on one stop — more than the difference between a 40 kWh and a 100 kWh battery would buy you.</p>
+
+<div class="sechead"><span class="sq"></span><h2>Where the minutes come from</h2><span class="n">Step by step</span></div>
+
+<div class="tblwrap">
+  <table id="ledger">
+    <caption>Every line recomputed from the fields above. Sample input shown.</caption>
+    <thead><tr><th style="width:44%">Step</th><th>Formula</th><th class="n">Value</th></tr></thead>
+    <tbody>
+      <tr><td>First leg before any stop</td><td><code>R × (s − r) / 100</code></td><td class="n" id="l_leg1">255.0 km</td></tr>
+      <tr><td>Each leg after a charge</td><td><code>R × (t − r) / 100</code></td><td class="n" id="l_legN">195.0 km</td></tr>
+      <tr><td>Stops required</td><td><code>ceil((D − leg1) / legN)</code></td><td class="n" id="l_stops">1</td></tr>
+      <tr><td>Energy added per stop</td><td><code>B × (t − r) / 100</code></td><td class="n" id="l_energy">26.0 kWh</td></tr>
+      <tr><td>Minutes at the plug</td><td><code>energy ÷ (P × η) × 60</code></td><td class="n" id="l_charge">28.9 min</td></tr>
+      <tr><td>Detour minutes</td><td><code>d ÷ 40 km/h × 60</code></td><td class="n" id="l_detour">12.0 min</td></tr>
+      <tr><td>Minutes per stop</td><td><code>charge + overhead + detour</code></td><td class="n" id="l_stop">46.9 min</td></tr>
+      <tr><td>Driving minutes</td><td><code>D ÷ v × 60</code></td><td class="n" id="l_drive">204.0 min</td></tr>
+      <tr><td>Total journey</td><td><code>drive + stops × minutes per stop</code></td><td class="n" id="l_total">250.9 min</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>The other half of the promise</h2><span class="n">What the network arithmetic says</span></div>
+
+<div class="prose">
+  <p>271 hubs across 5,500 km averages <b>one every 20.3 km</b>, not every 50 km. Both numbers come from the same announcement: the 50-km figure is the spacing rule on the Golden Quadrilateral, so the remaining hubs have to sit on branches off it. The page you are reading cannot tell you which branches — the plan names 27 cities and 14 states, not the route sheet.</p>
+  <p>₹12,900 crore over 271 hubs is <b>₹47.6 crore per hub</b>, which sits inside the ₹28–66 crore per-asset range EoDB quoted. 271 hubs across 27 cities is 10.0 hubs a city on average.</p>
+  <p>Against that, the installed base today: 52,718 public charging stations on the BHEL portal as of 21 July 2026, of which 16,561 (31.4%) have a fast charger for a car. By power rating, 73.2% of the 66,518 non-swap chargers counted on 7 August 2026 are under 30 kW, and only 3.1% are above 60 kW.</p>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>Where India's chargers actually sit</h2><span class="n">66,518 chargers · 7 Aug 2026</span></div>
+<div class="mix">
+  <div class="mixbar">
+    <div style="width:73.2%;background:#b23a2f">73.2% under 30 kW</div>
+    <div style="width:23.7%;background:#e8b21c">23.7%</div>
+    <div style="width:2.3%;background:#7fa88a"></div>
+    <div style="width:0.8%;background:#16624a"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#b23a2f"></i>Under 30 kW — 48,709</span>
+    <span><i style="background:#e8b21c"></i>30–60 kW — 15,753</span>
+    <span><i style="background:#7fa88a"></i>61–120 kW — 1,513</span>
+    <span><i style="background:#16624a"></i>121–240 kW — 534</span>
+    <span><i style="background:#0f3d2c"></i>Above 240 kW — 9</span>
+  </div>
+  <p class="note">Source: Rubix Sectoral Insights, EV charge-point operators, Vayana, August 2026 — 66,518 non-battery-swap chargers counted on 7 August 2026, out of 67,657 including 1,139 battery-swap chargers. Third-party compilation of BHEL-portal and Ministry of Heavy Industries figures.</p>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>Method</h2><span class="n">Read before quoting</span></div>
+<div class="prose">
+  <p>Everything here is arithmetic on numbers you can see, plus a stated assumption for each one. The two assumptions that move the answer most are the charger power you will actually meet and the detour off the corridor. Change those first.</p>
+  <p>The page does not forecast hub power, hub siting, tariffs or completion dates. NHEV has published none of them. It also does not model traffic, queues, or a charger that is offline on the day — the last is the failure mode operators themselves name most often, and no public dataset counts it.</p>
+  <p>The three preset distances are the corridors NHEV ran its own trials on: Delhi–Agra 225 km (2020), Delhi–Jaipur 272 km (2022) and Chennai–Trichy 332 km (2024), 829 km in total.</p>
+</div>
+
+<div class="sechead"><span class="sq"></span><h2>Sources</h2><span class="n">Every figure, dated</span></div>
+<ol class="srcs">
+  <li><b>The Hindu BusinessLine, 4 Dec 2026.</b> 271 3G stations, 5,500 km, 27 cities, 14 states, ₹12,900 crore, one hub every 50 km on the Golden Quadrilateral, ₹28–66 crore per station, JLL as real-estate adviser. <a href="https://www.thehindubusinessline.com/economy/logistics/nhev-to-set-up-271-charging-stations-across-5500-km-of-national-highways/article71776304.ece">thehindubusinessline.com</a></li>
+  <li><b>Hindustan Times, 4 Dec 2026.</b> 27 cities, 14 states, one hub every 50 km, ₹12,900 crore, JLL DBOT mandate. <a href="https://www.hindustantimes.com/car-bike/271-ev-charging-hubs-to-come-up-across-golden-quadrilateral-under-new-rs-12-900-crore-plan-101796376003643.html">hindustantimes.com</a></li>
+  <li><b>NamasteCar, 1 Dec 2026.</b> ₹12,900 crore ≈ $1.381 bn; 12,000 km of E-highway at ₹1 crore/km in PPP annuity; trial table Delhi–Agra 225 km (2020), Delhi–Jaipur 272 km (2022), Chennai–Trichy 332 km (2024), 829 km total; 16 highway sites announced. <a href="https://namastecar.com/2026/12/01/india-to-get-271-airport-like-ev-charging-hubs-across-5500-km-of-highways/">namastecar.com</a></li>
+  <li><b>BW Auto World, 1 Dec 2026.</b> 271 stations, 5,500 km, 27 cities, 14 states, ~50 km spacing, ₹28–66 crore per station, ₹12,900 crore total. <a href="https://bwautoworld.com/article/eodb-plans-rs-12-900-crore-project-to-develop-271-airport-like-nhev-3g-charging-stations-across-5-500-km-of-e-highways-636035">bwautoworld.com</a></li>
+  <li><b>PIB, Ministry of Heavy Industries, 21 Jul 2026.</b> 52,718 public charging stations on the BHEL portal, of which 16,561 have fast chargers for cars. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287125">pib.gov.in</a></li>
+  <li><b>Rubix Sectoral Insights (Vayana), Aug 2026.</b> 67,657 EV chargers as of 7 Aug 2026 including 1,139 battery-swap; 66,518 non-swap, of which 48,709 under 30 kW, 15,753 at 30–60 kW, 1,513 at 61–120 kW, 534 at 121–240 kW, 9 above 240 kW. <a href="https://www.vayana.com/wp-content/uploads/2026/09/Rubix-Sectoral-Insights-EV-Charge-Point-Operator-Sep-2026.pdf">vayana.com</a></li>
+  <li><b>Lok Sabha Unstarred Question 1956, 30 Jul 2026.</b> 52,718 EV charging stations as on 31 Mar 2026 (BHEL portal); NHAI/NHLML wayside amenities at 40–60 km intervals. <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1956_NQ8q4A.pdf">sansad.in</a></li>
+</ol>
+
+<div class="cta">
+  <div>
+    <h3>Planning the trip itself?</h3>
+    <p>The arithmetic above tells you what a stop costs. The charger list tells you where it is — city by city, with the connector type and the opening hours, from the open map data.</p>
+  </div>
+  <a href="https://evchargersnearme.pages.dev/">Find chargers near you</a>
+</div>
+
+<footer>
+  <span>SKM Studio · built 9 Dec 2026 · staging prototype, not indexed</span>
+  <span>Arithmetic only. No forecasts, no advice.</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var ids=["D","R","B","s","r","t","P","eta","d","o","v"];
+  var el={}; ids.forEach(function(k){ el[k]=document.getElementById(k); });
+  var out={};
+  ["o_stop","o_stopcount","o_plural","o_verdict","o_per100","o_total","o_energy","o_charge","o_detour","o_leg1","o_guard",
+   "o_corridorlab","o_mid","o_end","o_gap","t15","t60","t120",
+   "railfill","railstop","railstoplab",
+   "l_leg1","l_legN","l_stops","l_energy","l_charge","l_detour","l_stop","l_drive","l_total"
+  ].forEach(function(k){ out[k]=document.getElementById(k); });
+
+  function num(k,def){ var v=parseFloat(el[k].value); return isFinite(v)?v:def; }
+  function hm(m){ var h=Math.floor(m/60), r=Math.round(m-h*60); if(r===60){h++;r=0;} return h+" h "+r+" m"; }
+  function f1(x){ return (Math.round(x*10)/10).toFixed(1); }
+
+  function compute(D,R,B,s,r,t,P,eta,d,o,v){
+    var leg1=R*(s-r)/100, legN=R*(t-r)/100;
+    var stops = D>leg1 ? Math.ceil((D-leg1)/legN) : 0;
+    var energy=B*(t-r)/100;
+    var charge=energy/(P*eta)*60;
+    var detour=d/40*60;
+    var stop=charge+o+detour;
+    var drive=D/v*60;
+    var total=drive+stops*stop;
+    return {leg1:leg1,legN:legN,stops:stops,energy:energy,charge:charge,detour:detour,stop:stop,drive:drive,total:total};
+  }
+
+  function render(){
+    var D=Math.max(1,num("D",272)), R=Math.max(40,num("R",300)), B=Math.max(5,num("B",40));
+    var s=Math.min(100,Math.max(0,num("s",100))), r=Math.min(60,Math.max(0,num("r",15)));
+    var t=Math.min(100,Math.max(0,num("t",80))), P=Math.max(3,num("P",60));
+    var eta=Math.min(1,Math.max(0.5,num("eta",0.9))), d=Math.max(0,num("d",8));
+    var o=Math.max(0,num("o",6)), v=Math.max(30,num("v",80));
+    var guard="";
+    if(t<=r){ guard="Charge-up target must be above your reserve — the car cannot add energy it has no room for. Showing the reserve + 5% case."; t=r+5; el.t.value=t; }
+    var x=compute(D,R,B,s,r,t,P,eta,d,o,v);
+
+    out.o_stop.textContent=f1(x.stop);
+    out.o_stopcount.textContent=x.stops;
+    out.o_plural.textContent = x.stops===1?"":"s";
+    out.o_per100.textContent=D>0?f1(x.stops*x.stop/D*100):"0.0";
+    out.o_total.textContent=hm(x.total);
+    out.o_energy.textContent=f1(x.energy)+" kWh";
+    out.o_charge.textContent=f1(x.charge)+" min";
+    out.o_detour.textContent=f1(x.detour)+" min";
+    out.o_leg1.textContent=f1(x.leg1)+" km";
+    out.o_corridorlab.textContent="0 \u2192 "+Math.round(D)+" km";
+    out.o_mid.textContent=Math.round(D/2);
+    out.o_end.textContent=Math.round(D)+" km";
+    out.o_guard.textContent=guard;
+
+    var vd=out.o_verdict;
+    if(x.stops===0){ vd.textContent="One charge covers it"; vd.className="verdict"; }
+    else if(x.stop<30){ vd.textContent="Shorter than a coffee queue"; vd.className="verdict"; }
+    else if(x.stop<60){ vd.textContent="A coffee stop"; vd.className="verdict ok"; }
+    else if(x.stop<100){ vd.textContent="A sit-down meal"; vd.className="verdict warn"; }
+    else { vd.textContent="Half a working day, per stop"; vd.className="verdict warn"; }
+
+    out.l_leg1.textContent=f1(x.leg1)+" km";
+    out.l_legN.textContent=f1(x.legN)+" km";
+    out.l_stops.textContent=x.stops;
+    out.l_energy.textContent=f1(x.energy)+" kWh";
+    out.l_charge.textContent=f1(x.charge)+" min";
+    out.l_detour.textContent=f1(x.detour)+" min";
+    out.l_stop.textContent=f1(x.stop)+" min";
+    out.l_drive.textContent=f1(x.drive)+" min";
+    out.l_total.textContent=f1(x.total)+" min";
+
+    var a=compute(D,R,B,s,r,t,15,eta,d,o,v);
+    var b=compute(D,R,B,s,r,t,60,eta,d,o,v);
+    var c=compute(D,R,B,s,r,t,120,eta,0,o,v);
+    out.t15.textContent=f1(a.stop);
+    out.t60.textContent=f1(b.stop);
+    out.t120.textContent=f1(c.stop);
+    out.o_gap.textContent=f1(a.stop-c.stop)+" minutes";
+
+    var rail=document.getElementById("rail");
+    var w=rail.clientWidth||600;
+    var fill=Math.min(1,(x.leg1/D));
+    out.railfill.style.width=(fill*100)+"%";
+    var pos = x.stops===0 ? 1 : Math.min(1, x.leg1/D);
+    out.railstop.style.left=Math.max(0,Math.min(99.4,pos*100))+"%";
+    out.railstoplab.textContent = x.stops===0 ? "no stop needed" : ("stop 1 at "+Math.round(x.leg1)+" km");
+  }
+
+  ids.forEach(function(k){
+    el[k].addEventListener("input",function(){
+      document.querySelectorAll("#presets button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      render();
+    });
+  });
+  document.querySelectorAll("#presets button").forEach(function(b){
+    b.addEventListener("click",function(){
+      el.D.value=b.getAttribute("data-d");
+      document.querySelectorAll("#presets button").forEach(function(o){ o.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+  });
+  window.addEventListener("resize",render);
+  render();
+})();
+</script>
+</body>
+</html>

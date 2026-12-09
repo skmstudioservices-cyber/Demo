@@ -1,0 +1,28 @@
+{
+  "slug": "highway-charge-stop-cost",
+  "title": "The 50-km promise, priced in minutes — what one highway EV charging stop costs",
+  "concept": "271 airport-like charging hubs on 5,500 km — the corridor map before a single one opens (EVchargersnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/highway-charge-stop/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-09",
+  "publish_by": "2026-12-15",
+  "hard_stop": "2026-12-22",
+  "source_trend": "https://www.thehindubusinessline.com/economy/logistics/nhev-to-set-up-271-charging-stations-across-5500-km-of-national-highways/article71776304.ece",
+  "source_date": "2026-12-04",
+  "formula": "leg1 = R*(s-r)/100; legN = R*(t-r)/100; stops = ceil((D-leg1)/legN) if D>leg1 else 0; energy = B*(t-r)/100; charge = energy/(P*eta)*60; detour = d/40*60; stop = charge + o + detour; drive = D/v*60; total = drive + stops*stop; per100 = stops*stop/D*100",
+  "sample_run": "Delhi-Jaipur D=272 km, R=300 km, B=40 kWh, s=100%, r=15%, t=80%, P=60 kW, eta=0.90, d=8 km, o=6 min, v=80 km/h. leg1 = 300*(100-15)/100 = 255.0 km. legN = 300*(80-15)/100 = 195.0 km. stops = ceil((272-255)/195) = ceil(0.0872) = 1. energy = 40*(80-15)/100 = 26.0 kWh. charge = 26/(60*0.90)*60 = 28.889 min. detour = 8/40*60 = 12.0 min. stop = 28.889+6+12 = 46.889 min. drive = 272/80*60 = 204.0 min. total = 204 + 1*46.889 = 250.889 min (4 h 10.9 m). per100 = 46.889/272*100 = 17.24 min per 100 km. At 15 kW: charge = 26/(15*0.90)*60 = 115.556 min, stop = 133.556 min, total = 337.556 min - 86.667 min (1 h 26.7 m) more. At 120 kW on the corridor (d=0): charge = 14.444 min, stop = 20.444 min, total = 224.444 min. Spread worst-to-best on one stop: 133.556 - 20.444 = 113.1 min.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to EVchargersnearme as /highway-charge-stop/, drop the noindex meta, add the WebApplication + Dataset + FAQPage JSON-LD from spec.md section 7, add the URL to sitemap.xml and llms.txt, repoint the primary CTA inward at the city charger pages, and keep the sources block verbatim.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Every hub figure is 'announced', never 'live' - no hub is built."
+}

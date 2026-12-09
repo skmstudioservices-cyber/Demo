@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The 50-km promise, priced in minutes &mdash; what one highway EV charging stop costs</h2><span class="pill">staging</span></div>
+      <p class="concept">271 airport-like charging hubs on 5,500 km &mdash; the corridor map before a single one opens (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/highway-charge-stop/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-22</dd></div>
+        <div><dt>Computes</dt><dd>leg1 = R&times;(s&minus;r)/100; legN = R&times;(t&minus;r)/100; stops = ceil((D&minus;leg1)/legN); energy = B&times;(t&minus;r)/100; charge = energy/(P&times;&eta;)&times;60; detour = d/40&times;60; stop = charge + overhead + detour; total = drive + stops&times;stop</dd></div>
+        <div><dt>Sample</dt><dd>Delhi&ndash;Jaipur 272 km, 300 km range, 40 kWh, 100%&rarr;15%, charge to 80%, 60 kW, &eta; 0.90, 8 km detour, 6 min overhead &rarr; 255 km first leg, 26.0 kWh, charge 28.9 min, stop <b>46.9 min</b>, total <b>4 h 11 m</b>. At 15 kW the same stop is <b>133.6 min</b> &mdash; 86.7 min more. Spread worst-to-best <b>113.1 min</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/highway-charge-stop-cost/">Open build</a>
+        <a href="/builds/tools/highway-charge-stop-cost/spec.md">Spec</a>
+        <a href="/builds/tools/highway-charge-stop-cost/draft.md">Draft</a>
+        <a href="/builds/tools/highway-charge-stop-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>From 1 January 2027 Delhi will not register a new CNG auto &mdash; the five-year bill for both</h2><span class="pill">staging</span></div>
       <p class="concept">The five-year bill &mdash; e-auto vs CNG auto at 120 km a day, with the line where the e-auto wins (EVchargersnearme)</p>
       <dl>
