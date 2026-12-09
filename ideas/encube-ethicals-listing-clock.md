@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 2 days
 
-**Notion card:** https://app.notion.com/p/431d732a925f8157945efa7863a0a157
+**Notion card:** https://app.notion.com/p/431d732a925f81028c03e79fe7393f9b
 
 **Source trend:** https://www.moneycontrol.com/news/business/ipo/encube-ethicals-ipo-allotment-today-check-status-on-bse-nse-and-registrar-14098518.html (2026-12-08)
 

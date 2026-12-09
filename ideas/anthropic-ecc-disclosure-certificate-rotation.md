@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 5/10 · **Tier:** T0 · **Window:** 5 days
 
-**Notion card:** https://app.notion.com/p/431d732a925f81f88005f44aea76a856
+**Notion card:** https://app.notion.com/p/431d732a925f8129b1e2d03e58ace6b3
 
 **Source trend:** https://news.ycombinator.com/front?day=2026-12-09 (2026-12-09)
 

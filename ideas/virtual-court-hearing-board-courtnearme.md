@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 27/45 · **Revival:** 5/10 · **Tier:** T0 · **Window:** no expiry
 
-**Notion card:** https://app.notion.com/p/431d732a925f81148945ff3434aaf2f9
+**Notion card:** https://app.notion.com/p/431d732a925f81989214d1cf6fc6a824
 
 **Source trend:** https://tallyrake.com/trending/ (2026-12-09)
 

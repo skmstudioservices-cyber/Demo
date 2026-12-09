@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T4 · **Window:** no expiry
 
-**Notion card:** https://app.notion.com/p/431d732a925f8166a32ef8d96a4e9efe
+**Notion card:** https://app.notion.com/p/431d732a925f81cf9dcfd07d9983f74c
 
 **Source trend:** https://timesofindia.indiatimes.com/technology/tech-news/google-year-in-search-2026-from-ipl-and-diljit-dosanjh-to-ai-tools-and-viral-memes-heres-what-india-searched-for/articleshow/136585572.cms (2026-12-09)
 

@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 180 days
 
-**Notion card:** https://app.notion.com/p/431d732a925f81a7ba77d5011dd61b25
+**Notion card:** https://app.notion.com/p/431d732a925f810dad35e5999229c886
 
 **Source trend:** https://digital-markets-act.ec.europa.eu/ (2026-12-09)
 

@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 2/10 · **Tier:** T0 · **Window:** 10 days
 
-**Notion card:** https://app.notion.com/p/431d732a925f816cbfe8d1cfebc991f0
+**Notion card:** https://app.notion.com/p/431d732a925f81c9bd0cc952f0f1020c
 
 **Source trend:** https://www.uniindia.com/national/uni-news-digest-at-1400-hrs-on-december-9-2026/271325 (2026-12-09)
 
