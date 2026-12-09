@@ -65,3 +65,7 @@ https://www.48hrstrends.com/India (2026-12-06)
 ## Pipeline
 
 Notion card: https://app.notion.com/p/42ed732a925f818aac06c60754900710
+
+## Re-score — 9 December 2026 (12:05 IST run)
+
+**22/45 to 24/45, still WEAK.** 'sabarimala' and 'sabarimala booking' both sat inside India's Google Trends top 50 on 9 December 2026 (in.trend-calendar.com, 11:45 IST). The score moves only because the trend evidence is now dated rather than inferred. The cons are unchanged and decisive: no portfolio site owns the Kerala Devaswom booking system, and the strongest version of this idea is already a separate card — Sabarimala 41-day clock at BUILD NEXT 36/45 — which is the one to build.

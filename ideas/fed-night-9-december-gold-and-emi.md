@@ -55,3 +55,7 @@ Drop the Fed framing and keep the arithmetic: publish it as 'what a 25bp move do
 - **Risk:** Financial-advice adjacency. Never predict a rate or a gold price; present arithmetic under a stated assumption.
 - **Source trend:** https://www.thehindubusinessline.com/markets/sensex-nifty-open-higher-as-it-stocks-lead-fed-meet-in-focus/article71785717.ece (2026-12-07)
 - **Notion:** https://app.notion.com/p/42fd732a925f8121ae78ff6e0f22af08
+
+## Re-score — 9 December 2026 (12:05 IST run)
+
+Refreshed on the day the decision lands. **28/45 to 29/45, still PARK.** The Fed decision is due tonight and the asset cannot be live before it, so the window has closed rather than opened. What changed: "fed meeting interest rates" was #3 on India's Google Trends at a 2,000 traffic score on 9 December 2026 (glyphsignal.com/google-trends/in; stanrunge.dev Google Trends IN), and gold was flat at Rs 13,102/24K with dealers explicitly waiting on the Fed and on wedding-season demand (Good Returns, 9 December 2026). Verdict unchanged: the durable version is the next Fed date, 27 January 2027, which already has its own card at BUILD NEXT 30/45.

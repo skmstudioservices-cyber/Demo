@@ -54,3 +54,7 @@ Never a standalone page. Fold it into the EMI calculator as a 'what the RBI deci
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Re-score — 9 December 2026 (12:05 IST run)
+
+**20/45 to 22/45, still WEAK.** The RBI's own resolution of 4 December 2026 already publishes the vote: five members for 50 bps, Dr Nagesh Kumar for 25 bps, Prof. Ram Singh holding a neutral stance. The minutes on 18 December therefore add the reasoning, not the split — so a "dissent map" is a third of an asset before it is even published. The two competing cards on the same 18 December minutes both remain WEAK. Nothing here gets stronger by waiting.
