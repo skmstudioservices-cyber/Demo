@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Gold rate today: does your jeweller's quote sit inside the band? — quote checker</title>
+<meta name="description" content="On 9 December 2026, seven Indian publishers put Delhi 24K gold between ₹1,31,040 and ₹1,31,690 per 10 g — ₹650 apart. Enter your jeweller's quote and see the full bill, the effective per-gram rate and where the quote sits in today's band.">
+<style>
+  :root{
+    --bone:#f2f2ed;
+    --slip:#fdfdf9;
+    --recess:#e9e9e2;
+    --ink:#17181a;
+    --ink-2:#3f4348;
+    --dim:#6d7176;
+    --rule:#d6d6cc;
+    --rule-2:#bfbfb2;
+    --verd:#2f6f63;
+    --verd-soft:#dfeae6;
+    --clay:#a5432a;
+    --clay-soft:#f4e2dc;
+    --sage:#4a7a52;
+    --sage-soft:#e2ecdf;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Optima","Candara","Segoe UI",Candara,sans-serif;
+    --shadow:0 1px 1px rgba(23,24,26,.05),0 12px 28px -18px rgba(23,24,26,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bone:#131413;--slip:#1a1b1a;--recess:#212322;--ink:#eceae3;--ink-2:#c3c2ba;
+      --dim:#8f938f;--rule:#2e312f;--rule-2:#3d403d;--verd:#7cb8a8;--verd-soft:#1e2b28;
+      --clay:#e08a72;--clay-soft:#2e201c;--sage:#8fbe95;--sage-soft:#1e2a20;
+      --shadow:0 1px 1px rgba(0,0,0,.5),0 14px 30px -18px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bone);color:var(--ink);
+    font:16px/1.65 var(--sans);
+    background-image:radial-gradient(circle at 1px 1px,var(--rule) 1px,transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 72px}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  a{color:var(--verd)}
+
+  /* ---------- header ---------- */
+  header{padding:44px 0 22px}
+  .kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--verd);margin-bottom:14px}
+  h1{font-size:clamp(1.65rem,4.4vw,2.6rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;max-width:20ch;font-weight:600}
+  .standfirst{font-size:1.05rem;color:var(--ink-2);max-width:62ch;margin:0 0 18px}
+  .stamprow{display:flex;gap:8px;flex-wrap:wrap;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+  .stamprow span{border:1px solid var(--rule-2);padding:7px 9px;border-radius:2px;background:var(--slip);color:var(--dim)}
+  .stamprow span b{color:var(--ink)}
+
+  /* ---------- panels ---------- */
+  section{margin:30px 0 0}
+  .slip{background:var(--slip);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow)}
+  .slip-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--recess);border-radius:3px 3px 0 0}
+  .slip-head h2{margin:0;font-size:1rem;letter-spacing:-.01em;font-weight:600}
+  .slip-head .no{font:600 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.14em}
+  .slip-head .note{margin-left:auto;font:500 11px/1.3 var(--mono);color:var(--dim)}
+  .slip-body{padding:18px}
+
+  /* ---------- band ruler ---------- */
+  .band-wrap{padding:6px 4px 2px}
+  .ruler{position:relative;height:96px;margin:26px 0 8px}
+  .ruler .track{position:absolute;left:0;right:0;top:44px;height:2px;background:var(--rule-2)}
+  .ruler .zone{position:absolute;top:36px;height:18px;background:var(--verd-soft);border-left:1px solid var(--verd);border-right:1px solid var(--verd)}
+  .ruler .tick{position:absolute;top:34px;width:1px;height:22px;background:var(--rule-2)}
+  .ruler .tick.big{top:28px;height:34px;background:var(--ink-2)}
+  .ruler .lab{position:absolute;top:62px;transform:translateX(-50%);font:500 9.5px/1.2 var(--mono);color:var(--dim);white-space:nowrap;text-align:center}
+  .ruler .lab.top{top:2px;color:var(--ink-2)}
+  .needle{position:absolute;top:14px;width:2px;height:56px;background:var(--clay);transition:left .18s ease}
+  .needle::after{content:"";position:absolute;left:-4px;top:-6px;width:10px;height:10px;background:var(--clay);border-radius:50%}
+  .needle .tag{position:absolute;left:8px;top:-2px;font:600 10px/1 var(--mono);color:var(--clay);white-space:nowrap;background:var(--slip);padding:2px 4px}
+  .scale-ends{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim);margin-top:2px}
+
+  /* ---------- tables ---------- */
+  .tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:2px}
+  table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:640px}
+  thead th{background:var(--recess);text-align:left;font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0}
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:color-mix(in srgb,var(--recess) 45%,transparent)}
+  tbody tr.hi{box-shadow:inset 3px 0 0 var(--clay)}
+  tbody tr.lo{box-shadow:inset 3px 0 0 var(--sage)}
+  td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .src{font-size:.78rem;color:var(--dim)}
+  .src a{text-decoration:none;border-bottom:1px dotted var(--rule-2)}
+
+  /* ---------- calculator ---------- */
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .field{display:grid;gap:4px;margin-bottom:12px}
+  .field label{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .field .hint{font:400 11px/1.35 var(--mono);color:var(--dim)}
+  input,select{font:500 15px/1.4 var(--mono);color:var(--ink);background:var(--bone);border:1px solid var(--rule-2);border-radius:2px;padding:9px 10px;width:100%;min-width:0}
+  input:focus,select:focus{outline:2px solid var(--verd);outline-offset:-1px;border-color:var(--verd)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ledger{font-family:var(--mono);font-size:.9rem;width:100%;border-collapse:collapse;min-width:0}
+  .ledger td{padding:7px 0;border-bottom:1px dotted var(--rule-2);font-variant-numeric:tabular-nums}
+  .ledger td:last-child{text-align:right}
+  .ledger tr.sum td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;font-size:1.02rem;padding-top:10px}
+  .ledger tr.sub td{color:var(--dim);font-size:.78rem;padding-top:2px}
+  .verdict{margin-top:14px;padding:12px 14px;border-radius:2px;border:1px solid var(--rule-2);background:var(--recess);font-size:.88rem}
+  .verdict b{display:block;font:600 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  .verdict.lo{background:var(--sage-soft);border-color:var(--sage)}
+  .verdict.mid{background:var(--verd-soft);border-color:var(--verd)}
+  .verdict.hi{background:var(--clay-soft);border-color:var(--clay)}
+  .verdict .big{font:600 1rem/1.3 var(--mono)}
+  .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  @media (max-width:600px){.kpi{grid-template-columns:1fr}}
+  .kpi div{border:1px solid var(--rule);border-radius:2px;padding:10px 12px;background:var(--bone)}
+  .kpi .k{font:600 9.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .kpi .v{font:600 1.15rem/1.25 var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- prose bits ---------- */
+  .pull{margin:26px 0;padding:18px 20px;border-left:3px solid var(--verd);background:var(--slip);font-size:1.05rem;line-height:1.55}
+  .pull b{font-family:var(--mono)}
+  .cols{columns:2;column-gap:34px}
+  @media (max-width:720px){.cols{columns:1}}
+  h3{font-size:1rem;margin:22px 0 8px;letter-spacing:-.01em}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin-bottom:6px}
+  details{border-top:1px solid var(--rule);padding:11px 0}
+  details:last-child{border-bottom:1px solid var(--rule)}
+  summary{cursor:pointer;font-weight:600;font-size:.95rem}
+  summary::marker{color:var(--verd)}
+  details p{margin:8px 0 0;color:var(--ink-2);font-size:.92rem}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:.82rem}
+  footer a{color:var(--verd);text-decoration:none}
+  .tiny{font-size:.78rem;color:var(--dim)}
+  .flag{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:2px;background:var(--recess);color:var(--dim);border:1px solid var(--rule-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · gold quote band checker</div>
+  <h1>Same morning, seven prices. Does your jeweller's quote sit inside the band?</h1>
+  <p class="standfirst">On 9 December 2026 seven Indian publishers quoted Delhi 24-carat gold between <span class="num">₹1,31,040</span> and <span class="num">₹1,31,690</span> per 10&nbsp;g. That is <span class="num">₹650</span> — 0.50% — for the same metal, in the same city, on the same day. The bigger number is the one nobody prints: <span class="num">₹1,340</span>, or 1.03%, separates the retail rate from the bullion rate. Enter your jeweller's quote and this page does the arithmetic.</p>
+  <div class="stamprow">
+    <span>Captured <b>9 Dec 2026</b></span>
+    <span>Seven publishers <b>Delhi 24K</b></span>
+    <span>Band <b class="num">₹1,31,040 – ₹1,31,690</b></span>
+    <span>Runs <b>offline</b></span>
+  </div>
+</header>
+
+<!-- ============ 1. THE BAND ============ -->
+<section class="slip">
+  <div class="slip-head"><span class="no">01</span><h2>Today's band</h2><span class="note" id="bandNote">Delhi · 7 publishers · ₹ per 10 g · 9 Dec 2026</span></div>
+  <div class="slip-body">
+    <div class="band-wrap">
+      <p class="tiny" id="bandCaption" style="margin:0 0 2px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:10px">Showing the 22K band — 5 publishers</p>
+      <div class="ruler" id="ruler">
+        <div class="track"></div>
+        <div class="zone" id="zone"></div>
+        <div class="needle" id="needle" style="left:50%"><span class="tag" id="needleTag">your quote</span></div>
+      </div>
+      <div class="scale-ends"><span id="scaleLo" class="num">₹1,30,900</span><span id="scaleHi" class="num">₹1,31,800</span></div>
+    </div>
+
+    <div class="tblwrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Publisher</th><th class="r">24K / 10 g</th><th class="r">22K / 10 g</th><th>As stamped on the page</th></tr></thead>
+        <tbody id="bandRows"></tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin:12px 0 0">Every row is a publisher's own Delhi retail figure, read on 9 December 2026. The band is <b class="num">₹650</b> wide — 0.50% of the lowest figure. None of these publishers is wrong; they are seven measurements, and only some of them tell you the hour.</p>
+  </div>
+</section>
+
+<!-- ============ 2. BILL CHECKER ============ -->
+<section class="slip">
+  <div class="slip-head"><span class="no">02</span><h2>Check the quote you were given</h2><span class="note">3% GST on metal · 5% GST on making</span></div>
+  <div class="slip-body">
+    <div class="grid2">
+      <div>
+        <div class="field">
+          <label for="rate">Jeweller's rate, ₹ per 10 g</label>
+          <input id="rate" type="number" inputmode="decimal" value="120250" min="0" step="10">
+          <span class="hint" id="rateHint">Band is ₹1,31,040 – ₹1,31,690</span>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="grams">Weight, grams</label>
+            <input id="grams" type="number" inputmode="decimal" value="10" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="purity">Purity</label>
+            <select id="purity">
+              <option value="24">24K · 999</option>
+              <option value="22" selected>22K · 916</option>
+              <option value="18">18K · 750</option>
+            </select>
+          </div>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="making">Making charge, %</label>
+            <input id="making" type="number" inputmode="decimal" value="12" min="0" max="60" step="0.5">
+          </div>
+          <div class="field">
+            <label for="wastage">Wastage, %</label>
+            <input id="wastage" type="number" inputmode="decimal" value="0" min="0" max="25" step="0.5">
+          </div>
+        </div>
+        <div class="field">
+          <label for="hallmark">Hallmarking fee, ₹ per article</label>
+          <input id="hallmark" type="number" inputmode="decimal" value="45" min="0" step="5">
+          <span class="hint">A flat charge, not a percentage. Set it to 0 if the shop folds it into making.</span>
+        </div>
+        <p class="tiny" id="purityNote" style="margin:0"></p>
+      </div>
+
+      <div>
+        <table class="ledger">
+          <tbody>
+            <tr><td>Metal value</td><td id="o_metal">—</td></tr>
+            <tr class="sub"><td id="o_metal_formula">rate × grams ÷ 10</td><td></td></tr>
+            <tr><td>Wastage</td><td id="o_wast">—</td></tr>
+            <tr><td>Making charge</td><td id="o_make">—</td></tr>
+            <tr class="sub"><td id="o_make_formula">(metal + wastage) × making%</td><td></td></tr>
+            <tr><td>GST 3% on metal + wastage</td><td id="o_gst1">—</td></tr>
+            <tr><td>GST 5% on making</td><td id="o_gst2">—</td></tr>
+            <tr><td>Hallmarking</td><td id="o_hall">—</td></tr>
+            <tr class="sum"><td>You pay</td><td id="o_total">—</td></tr>
+            <tr class="sub"><td>Effective rate per gram</td><td id="o_eff">—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="kpi">
+          <div><div class="k">Metal, ₹/g</div><div class="v" id="k_metal">—</div></div>
+          <div><div class="k">Load over metal</div><div class="v" id="k_load">—</div></div>
+          <div><div class="k">Vs band median</div><div class="v" id="k_vs">—</div></div>
+        </div>
+
+        <div class="verdict" id="verdict">
+          <b>Where the quote sits</b>
+          <span class="big" id="verdictBig">—</span>
+          <div id="verdictText" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. TWO BASES ============ -->
+<section class="slip">
+  <div class="slip-head"><span class="no">03</span><h2>The second band nobody labels</h2><span class="note">Bullion basis · ₹ per 10 g · 9 Dec 2026</span></div>
+  <div class="slip-body">
+    <p>Seven retail pages cluster inside ₹650. Seven <em>bullion</em> quotes — MCX futures, All India Bullion, the NDTV Bullions board — cluster lower, inside ₹430. The two clusters are not competing measurements of one number. They are two different objects with one shared name.</p>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Bullion-basis quote</th><th class="r">24K / 10 g</th><th>Stamp</th></tr></thead>
+        <tbody id="benchRows"></tbody>
+      </table>
+    </div>
+    <div class="pull">
+      Retail median <b class="num">₹1,31,180</b> minus NDTV Bullions' national figure <b class="num">₹1,29,840</b> = <b class="num">₹1,340</b> per 10&nbsp;g, or <b>1.03%</b>. On 100&nbsp;g that is <b class="num">₹13,400</b> — the price of reading the wrong page, before a single making charge.
+    </div>
+    <div class="cols">
+      <p><b>The futures price.</b> MCX February gold opened at <span class="num">₹1,29,888</span> per 10 g on 9 December, up ₹131 (NDTV Profit, 9 Dec 2026). A contract for February delivery is not a chain you can walk out with.</p>
+      <p><b>The landed metal price.</b> Spot gold at <span class="num">$3,781.69</span> an ounce, converted at <span class="num">₹92.67</span> to the dollar, plus India's 15% import duty, in force since 13 May 2026 (AajKaGoldRate's stated method, 9 Dec 2026). This is the closest thing to a national reference.</p>
+      <p><b>The retail board.</b> What a shop in your city charges, including duty, local levies and its own margin. This is what a jeweller's rate board is quoting, and it is the band in section 01.</p>
+      <p><b>The published page.</b> A news site's snapshot, refreshed at an hour it may or may not print. A page stamped 09:45 and read at 17:00 is a different number from the market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. OLD GOLD ============ -->
+<section class="slip">
+  <div class="slip-head"><span class="no">04</span><h2>What your old gold fetches</h2><span class="note">Exchange value, after the shop's deduction</span></div>
+  <div class="slip-body">
+    <div class="grid2">
+      <div>
+        <div class="field">
+          <label for="og_rate">Rate the shop is using, ₹ per 10 g</label>
+          <input id="og_rate" type="number" inputmode="decimal" value="131180" min="0" step="10">
+          <span class="hint">Default is today's band median.</span>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="og_grams">Weight, grams</label>
+            <input id="og_grams" type="number" inputmode="decimal" value="8" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="og_purity">Purity of the piece</label>
+            <select id="og_purity">
+              <option value="1" selected>24K · 999</option>
+              <option value="0.916">22K · 916</option>
+              <option value="0.75">18K · 750</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="og_ded">Shop's buy-back deduction, %</label>
+          <input id="og_ded" type="number" inputmode="decimal" value="2" min="0" max="20" step="0.25">
+          <span class="hint">Enter the figure you were quoted. Deductions range widely; this page does not assume one.</span>
+        </div>
+      </div>
+      <div>
+        <table class="ledger">
+          <tbody>
+            <tr><td>Gross metal value</td><td id="og_gross">—</td></tr>
+            <tr class="sub"><td>rate × grams ÷ 10 × purity factor</td><td></td></tr>
+            <tr><td>Deduction</td><td id="og_dedv">—</td></tr>
+            <tr class="sum"><td>You receive</td><td id="og_net">—</td></tr>
+            <tr class="sub"><td>Per gram received</td><td id="og_pg">—</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict mid" id="og_note">
+          <b>What this is not</b>
+          <div style="margin-top:6px">Not a valuation, not an offer, not advice. It is the arithmetic of the number you were quoted, so you can see what the deduction costs you in rupees.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. FAQ ============ -->
+<section class="slip">
+  <div class="slip-head"><span class="no">05</span><h2>Six questions the band answers</h2><span class="note">Two sentences each</span></div>
+  <div class="slip-body" id="faq">
+    <details open><summary>Why do seven websites give seven prices for the same gold?</summary>
+      <p>Because they are sampling different things at different hours. Four are retail Delhi boards, one is duty-inclusive arithmetic on the international price, and the timestamps range from 09:10 to end of day. None is a lie; only some print the hour.</p></details>
+    <details><summary>Is ₹650 the real spread, or did I misread the pages?</summary>
+      <p>₹650 is the full range across the seven Delhi retail figures captured on 9 December 2026 — ₹1,31,040 to ₹1,31,690. The wider ₹1,340 gap is between the retail band's median and the bullion basis, which is a different measurement rather than a disagreement.</p></details>
+    <details><summary>Why does the making charge attract 5% GST when the metal attracts 3%?</summary>
+      <p>Gold attracts 3% GST on the value of the metal and jewellery making charges attract 5%, as Business Today's 9 December 2026 explainer sets out. A calculator that applies a flat 3% to the whole bill understates the total — on a 10 g 22K chain with 12% making, by about ₹334.</p></details>
+    <details><summary>My jeweller's rate is above every number on this page. Is that cheating?</summary>
+      <p>Not necessarily — it may include making charges already, or be a yesterday rate, or a different purity. Ask which basis and which hour, then compare like with like. What you can do is refuse to negotiate the metal and the making charge as one lump.</p></details>
+    <details><summary>What is wastage, and should it be on the bill at all?</summary>
+      <p>Wastage is a percentage added for metal lost in crafting. It is negotiable and it should be printed as a number rather than folded into the rate — at 10 g and ₹1,20,720 per 10 g, one percentage point of wastage adds ₹1,395.52 to the bill.</p></details>
+    <details><summary>Can I use this page to decide whether to buy today?</summary>
+      <p>No. This page does arithmetic on reference prices and prints its own formula; it does not forecast, recommend or value your jewellery. For a decision about money at this size, speak to someone qualified and see the shop's own printed rate.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p><b>Sources, all read 9 December 2026.</b> Retail Delhi 24K/22K: AajKaGoldRate daily update; HDFC Sky quoting Goodreturns, 10:16 IST; Kotak Neo Central Delhi; Business Today Delhi page, last updated 09:45:01; NDTV Profit Delhi; Technosports, end of day 15:41 IST; India Today Delhi Shahdara. Bullion basis: NDTV Profit live blog (09:10–17:35 IST) and its south-India board; Mint quoting All India Bullion, 09:34 IST; Business Today city table, 10:17 IST; MCX February futures at open, via NDTV Profit. Duty: 15%, in force since 13 May 2026, per AajKaGoldRate's published method. GST split: Business Today, 9 December 2026. Trend: Google's India Year in Search 2026, published 9 December 2026, ranks "gold rate today" the country's number-one trending search of the year.</p>
+  <p>Reference prices, not investment advice. Rates move through the day and differ by shop. This page computes; it does not advise, forecast or value your jewellery. <span class="flag">noindex · staging</span></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var BAND = [
+    {p:"AajKaGoldRate",            r24:131690, r22:120720, t:"Daily market update, 9 Dec 2026"},
+    {p:"HDFC Sky (via Goodreturns)",r24:131170, r22:120250, t:"10:16 IST, 9 Dec 2026"},
+    {p:"Kotak Neo · Central Delhi", r24:131180, r22:120260, t:"As on 9 Dec 2026"},
+    {p:"Business Today · Delhi",    r24:131180, r22:null,   t:"09:45:01, 09/12/2026"},
+    {p:"NDTV Profit · Delhi",       r24:131040, r22:120140, t:"Updated 9 Dec 2026"},
+    {p:"Technosports · Delhi",      r24:131110, r22:120100, t:"End of day, 15:41 IST"},
+    {p:"India Today · Shahdara",    r24:131180, r22:null,   t:"Last updated 09/12/2026"}
+  ];
+  var BENCH = [
+    {p:"MCX February futures (open)", r:129888, t:"09:00 IST — NDTV Profit"},
+    {p:"All India Bullion, Bengaluru", r:129800, t:"09:34 IST — Mint"},
+    {p:"NDTV Bullions, national",      r:129840, t:"9 Dec 2026 — NDTV Profit"},
+    {p:"NDTV Bullions, Mumbai",        r:129600, t:"08:55 IST — NDTV Profit"},
+    {p:"NDTV Bullions, Chennai",       r:129980, t:"09:20 IST — NDTV Profit"},
+    {p:"NDTV Bullions, Bengaluru",     r:129550, t:"13:16 IST — NDTV Profit"},
+    {p:"Business Today city table, Delhi", r:129650, t:"10:17 IST — Business Today"}
+  ];
+
+  var inr = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+  var inr2 = new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function rs(n){ return '₹' + inr.format(Math.round(n)); }
+  function rs2(n){ return '₹' + inr2.format(n); }
+
+  /* ---------- bands, one per purity ---------- */
+  function bandFor(purity){
+    var key = purity === '22' ? 'r22' : (purity === '18' ? null : 'r24');
+    if(!key) return null;
+    var vs = BAND.map(function(x){return x[key];}).filter(function(v){return typeof v === 'number';})
+                  .sort(function(a,b){return a-b;});
+    if(vs.length < 3) return null;
+    var mn = vs[0], mx = vs[vs.length-1], med = vs[Math.floor(vs.length/2)];
+    var pad = Math.round((mx-mn)*0.55);
+    return {vals:vs, min:mn, max:mx, med:med, spread:mx-mn, n:vs.length,
+            slo:mn-pad, shi:mx+pad, key:key};
+  }
+  var BANDS = {'24': bandFor('24'), '22': bandFor('22'), '18': null};
+
+  /* ---------- render band table ---------- */
+  var tb = document.getElementById('bandRows');
+  BAND.slice().sort(function(a,b){return b.r24-a.r24;}).forEach(function(x){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+x.p+'</td>'+
+      '<td class="r">'+inr.format(x.r24)+'</td>'+
+      '<td class="r">'+(x.r22?inr.format(x.r22):'—')+'</td>'+
+      '<td class="src">'+x.t+'</td>';
+    tb.appendChild(tr);
+  });
+
+  /* ---------- render bullion table ---------- */
+  var bb = document.getElementById('benchRows');
+  BENCH.forEach(function(x){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>'+x.p+'</td><td class="r">'+inr.format(x.r)+'</td><td class="src">'+x.t+'</td>';
+    bb.appendChild(tr);
+  });
+
+  /* ---------- ruler ---------- */
+  var ruler = document.getElementById('ruler');
+  function renderRuler(band){
+    Array.prototype.slice.call(ruler.querySelectorAll('.tick,.lab')).forEach(function(n){ n.remove(); });
+    var zone = document.getElementById('zone');
+    var needle = document.getElementById('needle');
+    if(!band){
+      zone.style.display = 'none'; needle.style.display = 'none';
+      document.getElementById('scaleLo').textContent = '';
+      document.getElementById('scaleHi').textContent = '';
+      return;
+    }
+    zone.style.display = ''; needle.style.display = '';
+    function pct(v){ return (v - band.slo)/(band.shi - band.slo)*100; }
+    zone.style.left = pct(band.min)+'%';
+    zone.style.width = (pct(band.max)-pct(band.min))+'%';
+    band.vals.forEach(function(v){
+      var d = document.createElement('div');
+      d.className = 'tick'; d.style.left = pct(v)+'%';
+      ruler.appendChild(d);
+    });
+    [[band.min,'low '],[band.med,'median '],[band.max,'high ']].forEach(function(pair,i){
+      var d = document.createElement('div');
+      d.className = 'tick big'; d.style.left = pct(pair[0])+'%';
+      ruler.appendChild(d);
+      var l = document.createElement('div');
+      l.className = 'lab' + (i===1?' top':'');
+      if(i===1) l.id = 'labMedian';
+      l.style.left = pct(pair[0])+'%';
+      l.textContent = pair[1] + inr.format(pair[0]);
+      ruler.appendChild(l);
+    });
+    document.getElementById('scaleLo').textContent = rs(band.slo);
+    document.getElementById('scaleHi').textContent = rs(band.shi);
+  }
+
+  /* ---------- bill ---------- */
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v)&&v>=0 ? v : 0; }
+  var GST_METAL = 0.03, GST_MAKING = 0.05;
+
+  function bill(){
+    var r = num('rate'), g = num('grams'), m = num('making')/100, w = num('wastage')/100, h = num('hallmark');
+    var metal = r*g/10;
+    var wast  = metal*w;
+    var make  = (metal+wast)*m;
+    var gst1  = (metal+wast)*GST_METAL;
+    var gst2  = make*GST_MAKING;
+    var total = metal+wast+make+gst1+gst2+h;
+    var eff   = g>0 ? total/g : 0;
+    return {r:r,g:g,metal:metal,wast:wast,make:make,gst1:gst1,gst2:gst2,h:h,total:total,eff:eff};
+  }
+
+  function verdictFor(r, band){
+    if(!band) return {k:'mid', big:'No 18K band captured', txt:'On 9 December 2026 only two of the seven Delhi publishers posted an 18K figure, which is too thin to call a band. The ledger above still computes your 18K bill exactly; the comparison needs a wider 18K sample, which is the first thing a promoted version of this page should collect.'};
+    var pos = (r - band.min)/(band.max - band.min);
+    if(r < band.min) return {k:'lo', big:'Below the band', txt:'Your quote is under every published Delhi '+band.key.slice(1)+'K figure from this morning ('+rs(band.min)+'). Check two things before you celebrate: the purity stamp on the piece, and whether the quote already includes making charges. A rate below the band usually means a different basis, not a bargain.'};
+    if(r > band.max) return {k:'hi', big:'Above the band', txt:'Your quote is above every published Delhi '+band.key.slice(1)+'K figure from this morning ('+rs(band.max)+'). Ask which rate the shop is working from and whether it is yesterday\'s. If it already includes making charges, compare that total with the ledger on this page instead of comparing rates.'};
+    if(pos <= 0.25) return {k:'lo', big:'Bottom quarter of the band', txt:'The metal is priced at the low end of this morning\'s range. The negotiation left is the making charge and the wastage line, not the rate.'};
+    if(pos >= 0.75) return {k:'hi', big:'Top quarter of the band', txt:'The metal is priced at the high end of this morning\'s range. Ask for the hour the shop\'s rate was set — the band was '+rs(band.spread)+' wide, and you are at the top of it.'};
+    return {k:'mid', big:'Mid-band', txt:'The metal is priced inside the middle of this morning\'s range. Nothing here is unusual; the variable that will decide your bill is the making charge.'};
+  }
+
+  function paint(){
+    var b = bill();
+    var band = BANDS[document.getElementById('purity').value] || null;
+    document.getElementById('o_metal').textContent = rs2(b.metal);
+    document.getElementById('o_wast').textContent  = rs2(b.wast);
+    document.getElementById('o_make').textContent  = rs2(b.make);
+    document.getElementById('o_gst1').textContent  = rs2(b.gst1);
+    document.getElementById('o_gst2').textContent  = rs2(b.gst2);
+    document.getElementById('o_hall').textContent  = rs2(b.h);
+    document.getElementById('o_total').textContent = rs2(b.total);
+    document.getElementById('o_eff').textContent   = rs2(b.eff) + ' / g';
+
+    document.getElementById('k_metal').textContent = b.g>0 ? rs(b.metal/b.g) : '—';
+    document.getElementById('k_load').textContent  = b.metal>0 ? ('+' + ((b.total-b.metal)/b.metal*100).toFixed(1) + '%') : '—';
+    var vsMed = (band && b.g>0) ? (b.r - band.med)*b.g/10 : 0;
+    document.getElementById('k_vs').textContent = !band ? '—' : (vsMed>=0?'+':'−') + rs(Math.abs(vsMed));
+
+    document.getElementById('purityNote').textContent =
+      'Purity changes what the metal is worth, not the rate you were quoted. ' +
+      'At ' + document.getElementById('purity').value + 'K, 1 g of this rate carries ' +
+      (b.g>0 ? rs2(b.metal/b.g) : '—') + ' of metal.';
+
+    var v = verdictFor(b.r, band);
+    var box = document.getElementById('verdict');
+    box.className = 'verdict ' + v.k;
+    document.getElementById('verdictBig').textContent = v.big;
+    document.getElementById('verdictText').textContent = v.txt;
+
+    /* needle */
+    renderRuler(band);
+    if(band){
+      var p = Math.max(0, Math.min(100, (b.r - band.slo)/(band.shi - band.slo)*100));
+      document.getElementById('needle').style.left = p + '%';
+      document.getElementById('needleTag').textContent = inr.format(Math.round(b.r));
+      var med = document.getElementById('labMedian');
+      if(med) med.style.display = (Math.abs(p - (band.med - band.slo)/(band.shi - band.slo)*100) < 15) ? 'none' : '';
+      var tag = document.getElementById('needleTag');
+      if(p > 82){ tag.style.left = '-10px'; tag.style.transform = 'translateX(-100%)'; }
+      else { tag.style.left = '8px'; tag.style.transform = 'none'; }
+    }
+    document.getElementById('bandCaption').textContent = band
+      ? ('Showing the ' + document.getElementById('purity').value + 'K band — ' + band.n + ' publishers')
+      : ('No 18K band captured on 9 Dec 2026 — the ledger still computes');
+    document.getElementById('bandNote').textContent = band
+      ? ('Delhi · ' + document.getElementById('purity').value + 'K · ₹ per 10 g · 9 Dec 2026')
+      : ('Delhi · ₹ per 10 g · 9 Dec 2026');
+    document.getElementById('rateHint').textContent = band
+      ? ('Band is ' + rs(band.min) + ' – ' + rs(band.max) + ' · median ' + rs(band.med) + ' · ' + band.n + ' publishers')
+      : 'No 18K band captured on 9 Dec 2026 — the bill still computes.';
+  }
+
+  ['rate','grams','making','wastage','hallmark','purity'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', paint);
+    el.addEventListener('change', paint);
+  });
+
+  /* ---------- old gold ---------- */
+  function oldGold(){
+    var r = num('og_rate'), g = num('og_grams'), k = parseFloat(document.getElementById('og_purity').value), d = num('og_ded')/100;
+    var gross = r*g/10*k;
+    var ded = gross*d;
+    var net = gross - ded;
+    document.getElementById('og_gross').textContent = rs2(gross);
+    document.getElementById('og_dedv').textContent  = '− ' + rs2(ded);
+    document.getElementById('og_net').textContent   = rs2(net);
+    document.getElementById('og_pg').textContent    = g>0 ? rs2(net/g) + ' / g' : '—';
+  }
+  ['og_rate','og_grams','og_ded','og_purity'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', oldGold);
+    el.addEventListener('change', oldGold);
+  });
+
+  paint();
+  oldGold();
+})();
+</script>
+</body>
+</html>

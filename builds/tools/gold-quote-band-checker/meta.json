@@ -1,0 +1,28 @@
+{
+  "slug": "gold-quote-band-checker",
+  "title": "Same morning, seven prices — does your jeweller's quote sit inside the band?",
+  "concept": "Same day, seven prices — the gold-rate spread board (NEW NICHE, winner)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "NEW NICHE",
+  "target_url_path": "/gold-rate-today/",
+  "tier": "T4",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-09",
+  "publish_by": "2026-12-12",
+  "hard_stop": "none — structural, re-captures daily",
+  "source_trend": "https://www.moneycontrol.com/technology/google-year-in-search-2026-gold-rate-ipl-and-claude-among-india-s-top-trending-searches-article-14099839.html",
+  "source_date": "2026-12-09",
+  "formula": "metal = rate_per_10g * grams / 10; wastage = metal * wastage_pct; making = (metal + wastage) * making_pct; gst = (metal + wastage) * 0.03 + making * 0.05; total = metal + wastage + making + gst + hallmark_fee; effective_per_gram = total / grams; band_pos = (quote - band_low) / (band_high - band_low), where band_low/band_high/median are computed from the seven published Delhi 24K figures captured 9 Dec 2026 (low 131040, median 131180, high 131690, spread 650 = 0.4960%).",
+  "sample_run": "10 g, 22K, quote Rs 1,20,720 per 10 g, making 12%, wastage 0%, hallmark Rs 45: metal = 120720.00; wastage = 0.00; making = 120720 * 0.12 = 14486.40; GST = 120720 * 0.03 (3621.60) + 14486.40 * 0.05 (724.32) = 4345.92; total = 120720.00 + 0.00 + 14486.40 + 4345.92 + 45 = Rs 1,39,597.32; effective Rs 13,959.73/g. Band for 22K (5 publishers: 120100, 120140, 120250, 120260, 120720) gives low 120100 / median 120250 / high 120720, so the quote sits at (120720-120100)/(120720-120100) = 100% -> top quarter, +Rs 470 against the median on 10 g. Sensitivities at the sample: +Rs 1 on the quote = +Rs 1.16; +1pp making = +Rs 1,267.56; +1pp wastage = +Rs 1,395.52; +1 g = +Rs 13,955.23.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Host on a new gold-rate property, or on mapsnearme's Astro city template (it already carries jeweller listings) for a first version inside a week. Replace the static capture with a daily cron writing one row per publisher per city per day into D1; keep the seven-publisher reconciliation as a weekly block. Add 18K and silver captures, then city pages (Delhi, Mumbai, Chennai, Bengaluru, Hyderabad, Kolkata) each linking down to this checker. Take title, meta and the three JSON-LD blocks from spec.md, add the URL to sitemap.xml and llms.txt, and keep the 'reference prices, not investment advice' line above the fold.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
