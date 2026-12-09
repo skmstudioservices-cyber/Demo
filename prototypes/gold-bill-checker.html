@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold bill checker | Does your jeweller's rate sit inside today's published band?</title>
+<meta name="description" content="Enter the rate your jeweller quoted and see whether it sits inside the band seven Indian publishers printed on the same morning. Metal value, making charge, wastage and 3% GST worked out line by line.">
+<style>
+:root{
+  --ink:#14161a; --muted:#5b6472; --line:#e3e6ec; --bg:#f6f7f9; --card:#fff;
+  --gold:#a9803a; --gold-soft:#fbf6ec; --good:#12734a; --warn:#9a5b00; --bad:#a32020;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:64ch;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:700}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#2b313b}
+label:first-of-type{margin-top:0}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.total td{border-top:2px solid var(--ink);border-bottom:none;font-weight:700;font-size:16px;padding-top:12px}
+.verdict{margin-top:18px;padding:14px 16px;border-radius:11px;background:var(--gold-soft);border:1px solid #e8dcc4}
+.verdict .big{font-size:19px;font-weight:700;letter-spacing:-.01em;display:block;margin-bottom:4px}
+.verdict.good{background:#eef8f2;border-color:#cfe9db}
+.verdict.bad{background:#fdf0f0;border-color:#f2d4d4}
+.verdict .big.good{color:var(--good)} .verdict .big.bad{color:var(--bad)} .verdict .big.warn{color:var(--warn)}
+.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#d9e8e0,#f3ecd9,#f0d5d5);position:relative;margin:16px 0 6px}
+.pin{position:absolute;top:-5px;width:3px;height:20px;background:var(--ink);border-radius:2px}
+.barlab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.sources{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.6}
+.sources b{color:#2b313b}
+.note{background:#fffdf6;border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 9px 9px 0;font-size:13px;color:#4a4235;margin-top:18px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+ padding:3px 8px;border-radius:20px;background:#eef1f5;color:var(--muted)}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Gold bill checker &middot; sample data, 9 December 2026</div>
+  <h1>Same morning, seven prices. Does your jeweller's rate sit inside the band?</h1>
+  <p class="lede">On 9 December 2026 the 24-carat rate per 10 grams quoted by Indian publishers for Delhi ranged from
+  <strong>&#8377;1,28,310</strong> to <strong>&#8377;1,31,690</strong> &mdash; a spread of <strong>&#8377;3,380</strong>, or 2.6%.
+  Enter the rate you were quoted and this page works out the bill line by line and tells you where your quote sits.</p>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <h2>Your quote</h2>
+    <div class="row">
+      <div>
+        <label for="city">City</label>
+        <select id="city"></select>
+      </div>
+      <div>
+        <label for="carat">Purity</label>
+        <select id="carat">
+          <option value="24">24K (999)</option>
+          <option value="22" selected>22K (916)</option>
+          <option value="18">18K (750)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="grams">Weight (grams)</label>
+        <input id="grams" type="number" min="0" step="0.1" value="10">
+      </div>
+      <div>
+        <label for="rate">Quoted rate per 10 g (&#8377;)</label>
+        <input id="rate" type="number" min="0" step="10">
+      </div>
+    </div>
+    <p class="hint" id="rateHint"></p>
+    <div class="row">
+      <div>
+        <label for="making">Making charge (%)</label>
+        <input id="making" type="number" min="0" step="0.5" value="12">
+      </div>
+      <div>
+        <label for="wastage">Wastage (%)</label>
+        <input id="wastage" type="number" min="0" step="0.5" value="0">
+      </div>
+    </div>
+    <label for="gst">GST on the bill</label>
+    <select id="gst">
+      <option value="3" selected>3% (gold jewellery)</option>
+      <option value="5">5% (making charge, if billed separately)</option>
+      <option value="0">0% (none quoted)</option>
+    </select>
+    <p class="hint">Rates are per 10 grams, before GST and making charges, as the publishers print them.</p>
+  </section>
+
+  <section class="card">
+    <h2>The bill, line by line</h2>
+    <table>
+      <tbody>
+        <tr><td>Metal value at the quoted rate</td><td class="n" id="oMetal">&#8377;0</td></tr>
+        <tr><td>Wastage</td><td class="n" id="oWaste">&#8377;0</td></tr>
+        <tr><td>Making charge</td><td class="n" id="oMake">&#8377;0</td></tr>
+        <tr><td>GST</td><td class="n" id="oGst">&#8377;0</td></tr>
+        <tr class="total"><td>Total you pay</td><td class="n" id="oTotal">&#8377;0</td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:16px">
+      <tbody>
+        <tr><td>Effective rate per gram</td><td class="n" id="oPerG">&#8377;0</td></tr>
+        <tr><td>Metal value at the day's lowest published rate</td><td class="n" id="oLow">&#8377;0</td></tr>
+        <tr><td>Metal value at the day's highest published rate</td><td class="n" id="oHigh">&#8377;0</td></tr>
+        <tr><td>Difference from the lowest published rate</td><td class="n" id="oDelta">&#8377;0</td></tr>
+      </tbody>
+    </table>
+
+    <div class="bar"><div class="pin" id="pin"></div></div>
+    <div class="barlab"><span id="labLow"></span><span id="labHigh"></span></div>
+
+    <div class="verdict" id="verdict">
+      <span class="big" id="vBig">&nbsp;</span>
+      <span id="vSmall"></span>
+    </div>
+  </section>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h2>The band on 9 December 2026 &mdash; 24K, per 10 grams</h2>
+  <table>
+    <thead><tr><th>Publisher</th><th>City / basis</th><th class="n">24K per 10 g</th><th class="n">22K per 10 g</th></tr></thead>
+    <tbody id="bandBody"></tbody>
+  </table>
+  <p class="note"><b>Read the 22K column carefully.</b> ET Markets' 22K figure implies &#8377;12,215 a gram, about 2% above every other
+  publisher on the same morning, while its 24K figure sits mid-band. That is either a different basis or a stale quote; the page
+  keeps it in the table and flags it rather than silently dropping it.</p>
+  <p class="sources" id="sources"></p>
+</div>
+
+<footer>
+  Arithmetic only. This page does not forecast, recommend or value your jewellery. Rates are third-party reference prices recorded on
+  9 December 2026 and they change daily &mdash; replace them before you publish. Jewellers add making charges, wastage and GST on top of
+  the metal rate, and the final bill is the jeweller's to issue.
+</footer>
+</div>
+
+<script>
+/* ---- Sample data, all recorded 9 December 2026 -------------------------- */
+const BAND = [
+  {pub:"NDTV Profit",            city:"India (national)",        k24:128310, k22:117510},
+  {pub:"Mint",                   city:"Delhi",                   k24:129420, k22:118635},
+  {pub:"NDTV Profit / Bullions", city:"India (national)",        k24:129840, k22:null},
+  {pub:"Indian Express / Good Returns", city:"Delhi",            k24:131170, k22:120250},
+  {pub:"Business Today",         city:"Delhi",                   k24:131180, k22:null},
+  {pub:"ET Markets",             city:"India (national)",        k24:131400, k22:122150},
+  {pub:"AajKaGoldRate",          city:"Delhi",                   k24:131690, k22:120720}
+];
+
+const CITY = {
+  "Delhi":     {k24:131690, k22:120720, k18:98660},
+  "Mumbai":    {k24:131550, k22:120590, k18:98660},
+  "Kolkata":   {k24:131550, k22:120590, k18:98660},
+  "Chennai":   {k24:131550, k22:120590, k18:98660},
+  "Bengaluru": {k24:131550, k22:120590, k18:98660},
+  "Hyderabad": {k24:131550, k22:120590, k18:98660},
+  "Pune":      {k24:131550, k22:120590, k18:98660},
+  "Ahmedabad": {k24:131600, k22:120630, k18:98700},
+  "Jaipur":    {k24:131690, k22:120720, k18:98660},
+  "Lucknow":   {k24:131690, k22:120720, k18:98660}
+};
+
+const $ = id => document.getElementById(id);
+const inr = n => "\u20B9" + Math.round(n).toLocaleString("en-IN");
+
+/* ---- populate ---------------------------------------------------------- */
+const citySel = $("city");
+Object.keys(CITY).forEach(c => {
+  const o = document.createElement("option"); o.value = c; o.textContent = c; citySel.appendChild(o);
+});
+
+const bandBody = $("bandBody");
+BAND.forEach(b => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = "<td>" + b.pub + "</td><td>" + b.city + "</td>" +
+    "<td class='n'>" + inr(b.k24) + "</td>" +
+    "<td class='n'>" + (b.k22 === null ? "&mdash;" : inr(b.k22)) + "</td>";
+  bandBody.appendChild(tr);
+});
+
+$("sources").innerHTML = "<b>Sources, all read on 9 December 2026:</b> NDTV Profit gold-rate page; Mint, 09:22 IST; " +
+  "NDTV Profit / Bullions; Indian Express via Good Returns, 10:12 IST; Business Today, 09:45 IST; ET Markets; " +
+  "AajKaGoldRate daily update, 04:30 UTC. City table from AajKaGoldRate's 9 December city list. " +
+  "MCX February futures stood at &#8377;1,29,720 per 10 g at 09:13 IST (Mint) &mdash; a futures price, not a retail one, " +
+  "which is one reason the retail band is wide.";
+
+/* ---- the arithmetic ---------------------------------------------------- */
+function purityFactor(carat){
+  // 24K is the reference; 22K and 18K are scaled by the standard fineness ratios.
+  return carat === 24 ? 1 : carat === 22 ? 916/999 : 750/999;
+}
+
+function compute(){
+  const city  = citySel.value;
+  const carat = parseInt($("carat").value, 10);
+  const grams = parseFloat($("grams").value) || 0;
+  const rate  = parseFloat($("rate").value) || 0;
+  const mk    = parseFloat($("making").value) || 0;
+  const wa    = parseFloat($("wastage").value) || 0;
+  const gst   = parseFloat($("gst").value) || 0;
+
+  const metal = rate / 10 * grams;
+  const waste = metal * wa / 100;
+  const make  = metal * mk / 100;
+  const base  = metal + waste + make;
+  const tax   = base * gst / 100;
+  const total = base + tax;
+
+  // Day's band, restated for this city and this purity.
+  const day24 = CITY[city].k24;
+  const f     = purityFactor(carat);
+  const implied = day24 * f;                       // what 10 g of this purity should cost today
+  const bandLo = Math.min(...BAND.map(b => b.k24)) * f;
+  const bandHi = Math.max(...BAND.map(b => b.k24)) * f;
+
+  $("oMetal").textContent = inr(metal);
+  $("oWaste").textContent = inr(waste);
+  $("oMake").textContent  = inr(make);
+  $("oGst").textContent   = inr(tax);
+  $("oTotal").textContent = inr(total);
+  $("oPerG").textContent  = inr(grams ? total / grams : 0);
+  $("oLow").textContent   = inr(bandLo / 10 * grams);
+  $("oHigh").textContent  = inr(bandHi / 10 * grams);
+  $("oDelta").textContent = inr(metal - bandLo / 10 * grams);
+
+  $("rateHint").textContent = city + ", " + carat + "K on 9 Dec 2026: publishers printed " +
+    inr(implied) + " per 10 g. The full band across publishers is " + inr(bandLo) + " to " + inr(bandHi) + ".";
+
+  $("labLow").textContent  = "lowest published " + inr(bandLo);
+  $("labHigh").textContent = "highest published " + inr(bandHi);
+
+  // Where does the quote sit inside the band?
+  const pos = bandHi === bandLo ? 0.5 : Math.min(1, Math.max(0, (rate - bandLo) / (bandHi - bandLo)));
+  $("pin").style.left = (pos * 100) + "%";
+
+  const overPct = bandLo ? (rate - bandLo) / bandLo * 100 : 0;
+  const v = $("verdict"), big = $("vBig"), small = $("vSmall");
+  v.className = "verdict";
+  if (rate === 0){
+    big.className = "big"; big.textContent = "Enter a rate to compare";
+    small.textContent = "The band above is what publishers printed this morning.";
+  } else if (rate < bandLo * 0.995){
+    big.className = "big bad"; big.textContent = "Below every published rate";
+    small.textContent = "A rate under the day's lowest published figure is unusual in retail. Check the purity stamp and whether the " +
+      "quote is for the metal alone or already includes making charges.";
+  } else if (rate > bandHi * 1.005){
+    big.className = "big bad"; big.textContent = "Above every published rate";
+    small.textContent = "You are being quoted " + overPct.toFixed(1) + "% over the day's lowest published rate, before making " +
+      "charges and GST are added. Ask which rate the shop is working from and whether it is yesterday's.";
+  } else if (rate > implied * 1.01){
+    big.className = "big warn"; big.textContent = "Inside the band, at the top end";
+    small.textContent = "That is " + overPct.toFixed(1) + "% above the day's lowest published rate. Legitimate if the shop is " +
+      "working from a later or city-specific quote &mdash; ask which one, in writing.";
+  } else {
+    v.className = "verdict good";
+    big.className = "big good"; big.textContent = "Inside the band, at or below the city rate";
+    small.textContent = "That is " + overPct.toFixed(1) + "% above the day's lowest published rate. The remaining number to " +
+      "negotiate is the making charge, not the metal.";
+  }
+}
+
+["city","carat","grams","rate","making","wastage","gst"].forEach(id => {
+  $(id).addEventListener("input", compute);
+  $(id).addEventListener("change", compute);
+});
+
+citySel.addEventListener("change", () => {
+  const c = CITY[citySel.value], carat = parseInt($("carat").value, 10);
+  $("rate").value = Math.round(c[carat === 24 ? "k24" : carat === 22 ? "k22" : "k18"]);
+  compute();
+});
+$("carat").addEventListener("change", () => {
+  const c = CITY[citySel.value], carat = parseInt($("carat").value, 10);
+  $("rate").value = Math.round(c[carat === 24 ? "k24" : carat === 22 ? "k22" : "k18"]);
+  compute();
+});
+
+/* ---- first paint ------------------------------------------------------- */
+$("rate").value = CITY["Delhi"].k22;
+compute();
+</script>
+</body>
+</html>
