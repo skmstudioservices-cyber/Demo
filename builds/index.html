@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Your DigiPIN is not your PIN code plus four characters &mdash; the converter that proves it</h2><span class="pill">staging</span></div>
+      <p class="concept">Ten characters of latitude, decoded back to a 3.8 m cell and checked against India Post's own two published examples (digipincode-india)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/digipin/converter/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; no hard stop, structural</dd></div>
+        <div><dt>Computes</dt><dd>ten levels; dla=(maxLat&minus;minLat)/4, dlo=(maxLon&minus;minLon)/4; row=&lfloor;(maxLat&minus;lat)/dla&rfloor;, col=&lfloor;(lon&minus;minLon)/dlo&rfloor;; symbol=L[row][col] with L=[[F,C,9,8],[J,3,2,7],[K,4,5,6],[L,M,P,T]]; bounds narrow to that row and column; repeat. Each character = 2 bits latitude + 2 bits longitude, so 10 characters = 40 bits = 16<sup>10</sup> = 1,099,511,627,776 cells</dd></div>
+        <div><dt>Sample</dt><dd>India Gate 28.6129 N / 77.2295 E &rarr; row 1 col 1 = <b>3</b>, then 9 J 4 2 9 L 4 T K &rarr; <b>39J-429L-4TK</b>. Decoded back: cell 28.612888&ndash;28.612923 N, 77.229477&ndash;77.229511 E, centre 28.612906 / 77.229494, <b>3.82 m &times; 3.36 m</b>, input 0.61 m from centre. India Post's own vectors reproduced: 13.11179621, 80.20264269 &rarr; <b>4T396F42L7</b>; 4P3JK852C9 &rarr; <b>12.971601, 77.594584</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/digipin-code-converter/">Open build</a>
+        <a href="/builds/tools/digipin-code-converter/spec.md">Spec</a>
+        <a href="/builds/tools/digipin-code-converter/draft.md">Draft</a>
+        <a href="/builds/tools/digipin-code-converter/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The 50-km promise, priced in minutes &mdash; what one highway EV charging stop costs</h2><span class="pill">staging</span></div>
       <p class="concept">271 airport-like charging hubs on 5,500 km &mdash; the corridor map before a single one opens (EVchargersnearme)</p>
       <dl>

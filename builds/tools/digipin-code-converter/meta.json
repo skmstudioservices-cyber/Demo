@@ -1,0 +1,42 @@
+{
+  "slug": "digipin-code-converter",
+  "build_type": "tools",
+  "title": "The DigiPIN converter — ten characters of latitude, not a PIN code with a suffix",
+  "concept": "DigiPIN converter — decode the ten characters back to a 3.8 m cell and prove the PIN-code myth wrong (digipincode-india)",
+  "status": "staging",
+  "target_site": "digipincode-india",
+  "target_url_path": "/digipin/converter/",
+  "tier": "T4",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "window_days": 365,
+  "built": "2026-12-09",
+  "publish_by": "2026-12-20",
+  "hard_stop": "none — structural, refresh on every Department of Posts release",
+  "source_trend": "https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf",
+  "source_date": "2025-03-31",
+  "formula": "ten levels; at each level dla=(maxLat-minLat)/4 and dlo=(maxLon-minLon)/4; row=floor((maxLat-lat)/dla) clamped 0-3, col=floor((lon-minLon)/dlo) clamped 0-3; symbol=L[row][col] with L=[[F,C,9,8],[J,3,2,7],[K,4,5,6],[L,M,P,T]]; bounds narrow to that row and column; repeat 10 times. Decode reverses it: each character selects one of 4 rows and one of 4 columns, so each character carries 2 bits of latitude + 2 bits of longitude = 4 bits, and 10 characters = 40 bits = 16^10 = 1,099,511,627,776 cells",
+  "sample_run": "India Gate, 28.6129 N / 77.2295 E -> level 1: lat band 1 of 4 (29.5-38.5, 20.5-29.5, ...) = row 1, lon band 63.5-72.5, 72.5-81.5 = col 1 -> L[1][1] = 3; level 2 row 0 col 2 -> 9; level 3 row 1 col 0 -> J; then 4, 2, 9, L, 4, T, K. Code 39J-429L-4TK (continuous 39J429L4TK). Decoding it back gives the cell 28.612888-28.612923 N, 77.229477-77.229511 E, centre 28.612906 N / 77.229494 E, sized 3.82 m north-south x 3.36 m east-west; the input point sits 0.61 m from the centre north-south and 0.59 m east-west. Test vectors from India Post's own repository: encode(13.11179621, 80.20264269) = 4T396F42L7 and decode(4P3JK852C9) = 12.971601, 77.594584 — both reproduced exactly",
+  "verified_against": "the page's own <script> executed in a node DOM stub on 9 Dec 2026: self-test strip printed 'match' on both India Post vectors; panel 01 on the default input printed 39J-429L-4TK, cell 28.612888-28.612923 N / 77.229477-77.229511 E, 3.82 m x 3.36 m, ladder 1001.88 km down to 4 m; panel 03 printed A 39J-429L-4TK vs B 39J-49KT-LCF, 2,263.8 m apart, first 3 characters identical, first 6 different",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "sources": [
+    "https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf — Department of Posts, final version, March 2025 (bounding box, 16 symbols, label grid, grid-size table)",
+    "https://github.com/INDIAPOST-gov/digipin — official open-source implementation and published API examples, read 9 December 2026",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206480 — PIB, 19 December 2025 (launch 7 March 2025; portal 27 May 2025)",
+    "https://transclew.com/stories/pin-code-digipin-india-post/ — 7 November 2026 (May 2026 revision; not a replacement for PIN; privacy reading)",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197163 — PIB, 1 December 2025, DHRUVA draft amendment",
+    "https://www.thehindu.com/news/national/postal-department-mulls-system-for-upi-like-labels-for-physical-addresses/article70358112.ece — 4 December 2025",
+    "https://www.onmanorama.com/news/business/2026/05/09/india-post-digital-ids-precision-delivery.html — 9 May 2026 (pilot, ~30 users, five states)",
+    "https://www.indiatoday.in/information/story/digipin-vs-pin-code-india-digital-address-system-maps-exact-locations-2986870-2026-09-04 — 4 September 2026 (the PIN+4 framing this page corrects)"
+  ],
+  "design": "designs/layouts/digipin-code-converter/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/digipin-code-converter/",
+  "promote": "copy index.html into digipincode-india as /digipin/converter/, replace the staging noindex with the site's robots policy, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, link from the /digipin/ hub and the 12 largest district pages, and wire the mapsnearme address-verification handoff. Keep the two India Post test vectors as the regression suite and re-run them after any department release.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

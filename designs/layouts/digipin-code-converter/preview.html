@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DigiPIN Converter | Latitude &amp; Longitude to the 10-Character Code, With the Arithmetic</title>
+<meta name="description" content="Encode latitude and longitude into an India Post DigiPIN and decode one back to a 3.8-metre cell. Checked against the Department of Posts' own published example. Runs offline in your browser.">
+<style>
+:root{
+  --paper:#f6f2e8;
+  --paper-2:#efe9db;
+  --card:#fffdf7;
+  --ink:#191a16;
+  --ink-2:#3d3f38;
+  --dim:#6d6f64;
+  --rule:#d8d1bf;
+  --rule-2:#c3b9a2;
+  --saffron:#b0521a;
+  --saffron-soft:#f3e2d3;
+  --postal:#1f6b45;
+  --postal-soft:#e2ede5;
+  --flag:#8d2f22;
+  --flag-soft:#f6e0da;
+  --sans:"Optima","Candara","Gill Sans","Segoe UI",Calibri,sans-serif;
+  --serif:"Iowan Old Style",Charter,"Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --grid-line:rgba(31,107,69,.09);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14150f; --paper-2:#191b14; --card:#1e201a; --ink:#eeeade; --ink-2:#cfcbba;
+    --dim:#9a9b8d; --rule:#33362b; --rule-2:#454839;
+    --saffron:#e08a4c; --saffron-soft:#33241a; --postal:#7fb894; --postal-soft:#1b2a22;
+    --flag:#d3877a; --flag-soft:#31201c; --grid-line:rgba(127,184,148,.08);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--sans);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/28px 100%,
+    radial-gradient(900px 420px at 88% -6%, rgba(176,82,26,.09), transparent 62%),
+    var(--paper);
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--saffron)}
+code,kbd{font-family:var(--mono)}
+/* masthead */
+header{padding:38px 0 22px}
+.stamp{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--saffron)}
+.stamp .bar{flex:1;height:1px;background:var(--rule-2)}
+h1{font:400 clamp(1.72rem,4.4vw,2.62rem)/1.08 var(--serif);letter-spacing:-.02em;margin:16px 0 14px;max-width:22ch}
+h1 em{font-style:italic;color:var(--saffron)}
+.dek{font-size:1.06rem;color:var(--ink-2);max-width:62ch;margin:0}
+.dek b{color:var(--ink)}
+/* verification strip */
+.verify{margin-top:22px;background:var(--postal-soft);border:1px solid var(--postal);border-left:4px solid var(--postal);border-radius:2px;padding:13px 16px}
+.verify .lab{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--postal);margin-bottom:7px}
+.verify p{margin:0;font:12.5px/1.65 var(--mono);color:var(--ink-2)}
+.verify .pass{color:var(--postal);font-weight:700}
+.verify .fail{color:var(--flag);font-weight:700}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 22px 20px;margin:20px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.panel--hero{border-color:var(--rule-2);box-shadow:0 2px 0 var(--rule),0 14px 34px -26px rgba(0,0,0,.45)}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.ph .num{font:700 10px/1 var(--mono);letter-spacing:.14em;color:var(--card);background:var(--ink);padding:5px 7px;border-radius:2px}
+.ph h2{font:400 1.32rem/1.2 var(--serif);margin:0;letter-spacing:-.01em}
+.pnote{color:var(--dim);font-size:.9rem;margin:6px 0 18px;max-width:66ch}
+/* fields */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+label{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=text],input[type=number]{
+  width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:2px;background:var(--paper-2);
+  color:var(--ink);font:15px/1.2 var(--mono);letter-spacing:.03em
+}
+input:focus{outline:2px solid var(--saffron);outline-offset:1px;background:var(--card)}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+button.preset,.btn{
+  font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 11px;border-radius:2px;
+  border:1px solid var(--rule-2);background:var(--paper-2);color:var(--ink-2);cursor:pointer
+}
+button.preset:hover,.btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn--primary{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.btn--primary:hover{background:var(--ink);border-color:var(--ink)}
+/* output */
+.out{margin-top:20px;border-top:1px dashed var(--rule-2);padding-top:18px}
+.code-big{font:700 clamp(1.5rem,5.2vw,2.3rem)/1.1 var(--mono);letter-spacing:.12em;color:var(--ink);word-break:break-all}
+.code-big .sep{color:var(--rule-2)}
+.code-meta{font:11.5px/1.7 var(--mono);color:var(--dim);margin-top:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font:12.5px/1.7 var(--mono);margin-top:14px}
+.kv dt{color:var(--dim)}
+.kv dd{margin:0;color:var(--ink);font-weight:600}
+.warn{margin-top:16px;border-left:3px solid var(--flag);background:var(--flag-soft);padding:11px 14px;font-size:.9rem;color:var(--ink-2);border-radius:2px}
+.ok{margin-top:16px;border-left:3px solid var(--postal);background:var(--postal-soft);padding:11px 14px;font-size:.9rem;color:var(--ink-2);border-radius:2px}
+/* tables */
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--paper-2)}
+td.m,th.m{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+tbody tr:hover{background:var(--paper-2)}
+caption{caption-side:bottom;text-align:left;font-size:.78rem;color:var(--dim);padding-top:9px;line-height:1.55}
+/* grid figure */
+figure{margin:18px 0 4px}
+.figwrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:700px){.figwrap{grid-template-columns:1fr}}
+figcaption{font-size:.83rem;color:var(--dim);margin-top:10px;line-height:1.6}
+/* prose blocks */
+.section{margin:34px 0 0}
+.section h2{font:400 1.5rem/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 10px}
+.section p{max-width:68ch;color:var(--ink-2)}
+.section p b{color:var(--ink)}
+.pull{font:400 1.16rem/1.45 var(--serif);font-style:italic;color:var(--ink);border-left:3px solid var(--saffron);padding:6px 0 6px 18px;margin:22px 0;max-width:58ch}
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:.96rem}
+details summary::marker{color:var(--saffron)}
+details p{margin:9px 0 0;font-size:.92rem;color:var(--ink-2);max-width:68ch}
+footer{border-top:1px solid var(--rule-2);margin-top:42px;padding-top:18px;font:10.5px/1.75 var(--mono);letter-spacing:.05em;color:var(--dim)}
+footer b{color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;font-size:9.5px}
+.srcs{list-style:none;padding:0;margin:8px 0 14px}
+.srcs li{padding:3px 0}
+.mono-sm{font:11.5px/1.7 var(--mono);color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="stamp"><span>DIGIPIN · field sheet</span><span class="bar"></span><span>9 Dec 2026</span></div>
+  <h1>Your DigiPIN is <em>not</em> your PIN code plus four characters.</h1>
+  <p class="dek">It is ten characters of pure latitude and longitude on a fixed national grid. Type a coordinate and this page computes the code exactly as the Department of Posts does — then decodes it back and shows you the error in metres. <b>Nothing leaves the browser.</b></p>
+
+  <div class="verify" id="verify">
+    <div class="lab">Self-test against India Post's own published example</div>
+    <p id="verify-text">running…</p>
+  </div>
+</header>
+
+<section class="panel panel--hero">
+  <div class="ph"><span class="num">01</span><h2>Coordinate → DigiPIN</h2></div>
+  <p class="pnote">Enter a latitude and longitude anywhere inside India's DigiPIN bounding box (latitude 2.5–38.5° N, longitude 63.5–99.5° E). Five decimal places give you the 3.8 m cell; fewer places give you the cell that contains your rounded point.</p>
+
+  <div class="row">
+    <div>
+      <label for="lat">Latitude (decimal degrees, N positive)</label>
+      <input id="lat" type="text" inputmode="decimal" value="28.6129" autocomplete="off">
+    </div>
+    <div>
+      <label for="lon">Longitude (decimal degrees, E positive)</label>
+      <input id="lon" type="text" inputmode="decimal" value="77.2295" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="presets">
+    <button class="preset" data-lat="28.6129" data-lon="77.2295">India Gate, Delhi</button>
+    <button class="preset" data-lat="12.9716" data-lon="77.5946">Bengaluru GPO</button>
+    <button class="preset" data-lat="13.11179621" data-lon="80.20264269">India Post's test point</button>
+    <button class="preset" data-lat="19.0760" data-lon="72.8777">Mumbai, CSMT</button>
+    <button class="preset" data-lat="26.8467" data-lon="80.9462">Lucknow</button>
+  </div>
+
+  <div class="out">
+    <div class="code-big" id="code-out">—</div>
+    <div class="code-meta" id="code-meta"></div>
+    <dl class="kv" id="code-kv"></dl>
+    <div id="code-flag"></div>
+  </div>
+
+  <table id="ladder">
+    <thead><tr><th>Level</th><th>Prefix</th><th class="m">Cell width</th><th class="m">North–south</th><th class="m">East–west here</th><th>What it pins down</th></tr></thead>
+    <tbody></tbody>
+    <caption>Each level divides the previous cell into a 4 × 4 grid, so every added character cuts the cell to a sixteenth. Distances are this page's arithmetic: degrees × 111,320 m, and east–west × cos(latitude) at the coordinate above. Level sizes match the Department of Posts technical document (March 2025), table 1.</caption>
+  </table>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">02</span><h2>DigiPIN → the cell it names</h2></div>
+  <p class="pnote">Paste a ten-character code, with or without the 3-4-3 display spaces. This decodes to the cell's centre and its four edges — the same thing anyone holding your code can work out.</p>
+
+  <div class="row">
+    <div>
+      <label for="codein">DigiPIN</label>
+      <input id="codein" type="text" value="39J-429L-4TK" autocomplete="off" spellcheck="false">
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:8px">
+      <button class="btn btn--primary" id="decode-btn">Decode</button>
+      <button class="btn" id="swap-btn">Use in panel 01</button>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="code-big" id="dec-out">—</div>
+    <div class="code-meta" id="dec-meta"></div>
+    <dl class="kv" id="dec-kv"></dl>
+    <div id="dec-flag"></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">03</span><h2>The PIN-code myth, checked</h2></div>
+  <p class="pnote">Most write-ups describe a DigiPIN as a PIN code with four extra characters. It is not: the code is a function of latitude and longitude only, and the PIN code never enters the arithmetic. Two points a couple of kilometres apart prove it — their prefixes split, and neither one contains a PIN code.</p>
+
+  <div class="row">
+    <div>
+      <label for="latA">Point A latitude</label>
+      <input id="latA" type="text" value="28.6129" autocomplete="off">
+    </div>
+    <div>
+      <label for="lonA">Point A longitude</label>
+      <input id="lonA" type="text" value="77.2295" autocomplete="off">
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div>
+      <label for="latB">Point B latitude</label>
+      <input id="latB" type="text" value="28.6304" autocomplete="off">
+    </div>
+    <div>
+      <label for="lonB">Point B longitude</label>
+      <input id="lonB" type="text" value="77.2177" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="out">
+    <dl class="kv" id="myth-kv"></dl>
+    <div id="myth-flag"></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>What the ten characters actually encode</h2>
+  <p>Every DigiPIN is built the same way. A bounding box is drawn around India — longitude 63.5° E to 99.5° E, latitude 2.5° N to 38.5° N, a 36° × 36° square. That box is cut into a 4 × 4 grid of sixteen cells. Each cell is labelled with one of sixteen symbols: <code>2 3 4 5 6 7 8 9 C F J K L M P T</code>. The label of the cell your point falls in becomes the first character. The cell is then cut into sixteen again, and the second character is that label. Ten times over.</p>
+  <p>So the code is a path down a quad-tree: <b>16<sup>10</sup> possible cells, which is 1,09,95,11,62,77,776</b> — about 1.1 trillion squares, each roughly 3.8 metres across, covering the whole country plus its maritime economic zone. The symbols are chosen so no two are confusable by eye or by OCR: no I, no O, no 0, no 1, no S, no B, no G.</p>
+
+  <figure>
+    <div class="figwrap">
+      <div>
+        <svg viewBox="0 0 300 300" width="100%" role="img" aria-label="The 4 by 4 label grid used at every one of the ten levels. Top row: F C 9 8. Second row: J 3 2 7. Third row: K 4 5 6. Bottom row: L M P T.">
+          <rect x="1" y="1" width="298" height="298" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+          <g font-family="ui-monospace,Menlo,monospace" font-size="26" font-weight="700" text-anchor="middle" fill="currentColor">
+            <g>
+              <rect x="1" y="1" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="38" y="49">F</text>
+              <rect x="75" y="1" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="112" y="49">C</text>
+              <rect x="149" y="1" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="186" y="49">9</text>
+              <rect x="223" y="1" width="76" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="261" y="49">8</text>
+              <rect x="1" y="75" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="38" y="123">J</text>
+              <rect x="75" y="75" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="112" y="123">3</text>
+              <rect x="149" y="75" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="186" y="123">2</text>
+              <rect x="223" y="75" width="76" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="261" y="123">7</text>
+              <rect x="1" y="149" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="38" y="197">K</text>
+              <rect x="75" y="149" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="112" y="197">4</text>
+              <rect x="149" y="149" width="74" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="186" y="197">5</text>
+              <rect x="223" y="149" width="76" height="74" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="261" y="197">6</text>
+              <rect x="1" y="223" width="74" height="76" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="38" y="271">L</text>
+              <rect x="75" y="223" width="74" height="76" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="112" y="271">M</text>
+              <rect x="149" y="223" width="74" height="76" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="186" y="271">P</text>
+              <rect x="223" y="223" width="76" height="76" fill="none" stroke="currentColor" stroke-opacity=".22"/><text x="261" y="271">T</text>
+            </g>
+          </g>
+          <g stroke="currentColor" stroke-opacity=".6" fill="none" stroke-width="1.4">
+            <path d="M150 14 L150 0 M150 0 L145 8 M150 0 L155 8"/>
+          </g>
+          <text x="150" y="24" font-family="ui-monospace,monospace" font-size="10" text-anchor="middle" fill="currentColor" fill-opacity=".6">N</text>
+        </svg>
+      </div>
+      <div>
+        <p style="margin-top:0"><b>The same sixteen labels, at every level.</b> The symbol is assigned anticlockwise, spiralling outward from the grid, so neighbours stay neighbours: <code>6</code> sits next to <code>7</code>, and a one-character typo usually moves you a few hundred metres rather than across the country.</p>
+        <p>North is up. Row one is the northern band of the cell being divided, column one the western band. That is the whole specification — there is no lookup table, no registry and no PIN code in it.</p>
+      </div>
+    </div>
+    <figcaption>Label grid as published in the Department of Posts technical document, "Digital Postal Index Number (DIGIPIN): National Level Addressing Grid", final version, March 2025, section 3.3. Redrawn here.</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2>How much of the grid India actually needs</h2>
+  <p>India's land area is 32,87,263 km². A level-10 cell is about 3.82 m on each side, so about 14.6 m². Divide one by the other and the country needs roughly <b>22,506 crore cells</b> — about <b>20.5%</b> of the 1,09,951 crore the ten characters can hold. The rest of the space covers the maritime economic zone, the sea, and neighbouring territory inside the same bounding box. That slack is why the grid could be extended to eleven characters later without reissuing a single existing code: the first ten would still point at the same 3.8 m square.</p>
+  <p class="mono-sm">Method, shown so you can check it: 3,287,263 km² = 3.287263 × 10¹² m²; cell 3.82187 m × 3.82187 m = 14.607 m²; 3.287263 × 10¹² ÷ 14.607 = 2.2506 × 10¹¹ cells; ÷ 10⁷ = 22,506 crore. 16¹⁰ ÷ 10⁷ = 1,09,951 crore. 22,506 ÷ 1,09,951 = 20.5%. The cell area is taken at the equator's 111,320 m per degree; at 28.6° N the same cell is 3.36 m wide east–west, so the true count is slightly higher.</p>
+</section>
+
+<section class="section">
+  <h2>What a DigiPIN gives away</h2>
+  <p>A PIN code says which post office serves you. A DigiPIN says where your door is, to within about four metres, and it does that without asking India Post: the arithmetic on this page runs in either direction, offline, for anyone who has the code. Written on a parcel next to a name, it is a precise address. Posted in a public forum, it is a precise address.</p>
+  <p>The Department of Posts has said the code is an additional address attribute, not a replacement for the PIN code, and that post is still sorted by the six digits. It has also proposed a consent layer, DHRUVA, under which a courier would receive your written address and DigiPIN only with your permission and only for as long as you allow. That framework was circulated as a draft amendment to the Post Office Act, 2023 on 1 December 2025; it is still a draft.</p>
+  <p class="pull">Treat a DigiPIN the way you treat a door number, not the way you treat a PIN code. One of them is a neighbourhood. The other one is your house.</p>
+</section>
+
+<section class="section">
+  <h2>Questions this page gets asked</h2>
+
+  <details open>
+    <summary>Is a DigiPIN the same as a PIN code with four characters added?</summary>
+    <p>No. The ten characters are ten levels of a 4 × 4 grid over a fixed bounding box, computed from latitude and longitude alone. Panel 03 encodes two points that share a PIN code and shows the first six characters diverging. There is no field in the code reserved for the PIN.</p>
+  </details>
+
+  <details>
+    <summary>Then why do some examples look like a PIN code with a suffix?</summary>
+    <p>Coincidence of symbol set. Digits 2–9 are among the sixteen symbols, so a code can begin with six digits. A code that starts <code>110001</code> is not Delhi's PIN code; it is a cell in the level-6 grid that happens to land on those labels. Decode it in panel 02 and you will see the latitude and longitude it actually names.</p>
+  </details>
+
+  <details>
+    <summary>How precise is a ten-character code?</summary>
+    <p>About 3.8 m north–south, and between 3.2 m and 3.8 m east–west depending on latitude, because lines of longitude converge. At 28.6° N (Delhi) the cell is 3.82 m × 3.36 m. The table in panel 01 shows the size at each of the ten levels for the coordinate you entered.</p>
+  </details>
+
+  <details>
+    <summary>Can I get a DigiPIN without a GPS reading?</summary>
+    <p>You need coordinates to about five decimal places for the full ten characters. A phone's location, a map pin, or a surveyed point all work. India Post's own "Know Your DIGIPIN" web application, launched 27 May 2025, does the same conversion; this page exists to show the arithmetic and to work offline.</p>
+  </details>
+
+  <details>
+    <summary>Does this page send my coordinates anywhere?</summary>
+    <p>No. There is no network request in this file — no fonts, no analytics, no map tiles. Open it with the network disconnected and every number still computes. Nothing you type is stored.</p>
+  </details>
+
+  <details>
+    <summary>Is the code permanent if my address changes?</summary>
+    <p>The code names a point, not a person or a household. If the point stays the same, the code stays the same. If you move, you get the code of the new point. Nothing about the code carries over, which is why India Post describes it as a location attribute rather than an identity.</p>
+  </details>
+</section>
+
+<footer>
+  <b>Sources</b>
+  <ul class="srcs">
+    <li>Department of Posts, <i>Digital Postal Index Number (DIGIPIN): National Level Addressing Grid</i>, technical document, final version, March 2025 — bounding box, 16-symbol set, label grid, grid-size table.</li>
+    <li>India Post open-source repository <code>INDIAPOST-gov/digipin</code>, read 9 December 2026 — published API examples used as this page's test vectors.</li>
+    <li>Press Information Bureau, release of 19 December 2025 — DIGIPIN launched 7 March 2025; "Know Your DIGIPIN" web application launched 27 May 2025.</li>
+    <li>Transclew, "Your PIN code finds your post office; DIGIPIN aims to find your door", 7 November 2026 — revised standard in May 2026; what DIGIPIN does not change; privacy reading.</li>
+    <li>Press Information Bureau, 1 December 2025, and The Hindu, 4 December 2025 — DHRUVA draft amendment to the Post Office Act, 2023.</li>
+    <li>Onmanorama and Firstpost, 9 May 2026 — Speed Post trial with about 30 users across five states; rollout described as roughly eighteen months away.</li>
+  </ul>
+  Computed in your browser · no network requests · staging copy, not indexed · built 9 December 2026
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var L=[["F","C","9","8"],["J","3","2","7"],["K","4","5","6"],["L","M","P","T"]];
+  var MINLAT=2.5,MAXLAT=38.5,MINLON=63.5,MAXLON=99.5;
+  var SYMS="23456789C FJK LMPT".replace(/ /g,"");
+  var M_PER_DEG=111320;
+
+  function encode(lat,lon){
+    if(!(lat>=MINLAT&&lat<=MAXLAT)||!(lon>=MINLON&&lon<=MAXLON))return null;
+    var mnla=MINLAT,mxla=MAXLAT,mnlo=MINLON,mxlo=MAXLON,out="";
+    for(var lvl=0;lvl<10;lvl++){
+      var dla=(mxla-mnla)/4,dlo=(mxlo-mnlo)/4,row=-1,col=-1,hi=mxla;
+      for(var x=0;x<4;x++){var lo=hi-dla;if(lat>=lo&&lat<hi){row=x;break;}hi=lo;}
+      if(row<0)row=3;
+      var l=mnlo;
+      for(var c=0;c<4;c++){var h=l+dlo;if(lon>=l&&lon<h){col=c;break;}l=h;}
+      if(col<0)col=3;
+      out+=L[row][col];
+      var nmnla=mxla-(row+1)*dla,nmxla=mxla-row*dla;
+      var nmnlo=mnlo+col*dlo,nmxlo=nmnlo+dlo;
+      mnla=nmnla;mxla=nmxla;mnlo=nmnlo;mxlo=nmxlo;
+    }
+    return out;
+  }
+
+  function decode(raw){
+    var code=String(raw||"").toUpperCase().replace(/[^0-9A-Z]/g,"");
+    if(code.length!==10)return {error:"A DigiPIN is exactly 10 characters; this one has "+code.length+"."};
+    for(var i=0;i<10;i++){if(SYMS.indexOf(code.charAt(i))<0)return {error:"\u201c"+code.charAt(i)+"\u201d is not a DigiPIN symbol. Only 2 3 4 5 6 7 8 9 C F J K L M P T are used."};}
+    var mnla=MINLAT,mxla=MAXLAT,mnlo=MINLON,mxlo=MAXLON,path=[];
+    for(var k=0;k<10;k++){
+      var ch=code.charAt(k),row=-1,col=-1;
+      for(var r=0;r<4;r++)for(var c2=0;c2<4;c2++){if(L[r][c2]===ch){row=r;col=c2;}}
+      var dla=(mxla-mnla)/4,dlo=(mxlo-mnlo)/4;
+      var nmxla=mxla-row*dla,nmnla=nmxla-dla;
+      var nmnlo=mnlo+col*dlo,nmxlo=nmnlo+dlo;
+      path.push({lvl:k+1,ch:ch,row:row,col:col,n:nmxla,s:nmnla,w:nmnlo,e:nmxlo});
+      mnla=nmnla;mxla=nmxla;mnlo=nmnlo;mxlo=nmxlo;
+    }
+    return {code:code,s:mnla,n:mxla,w:mnlo,e:mxlo,path:path,
+      clat:(mnla+mxla)/2,clon:(mnlo+mxlo)/2};
+  }
+
+  function group(code){return code.slice(0,3)+"-"+code.slice(3,7)+"-"+code.slice(7);}
+  function fnum(v,d){return Number(v).toFixed(d===undefined?6:d);}
+  function mstr(v){return Number(v).toLocaleString("en-IN",{maximumFractionDigits:1})+" m";}
+  function ewMetres(lat,deg){return deg*M_PER_DEG*Math.cos(lat*Math.PI/180);}
+  function el(id){return document.getElementById(id);}
+
+  /* ---------- self test ---------- */
+  (function selfTest(){
+    var enc=encode(13.11179621,80.20264269);
+    var dec=decode("4P3JK852C9");
+    var encOK=(enc==="4T396F42L7");
+    var decOK=dec && !dec.error && Math.abs(dec.clat-12.971601)<0.000001 && Math.abs(dec.clon-77.594584)<0.000001;
+    var t=el("verify-text");
+    t.innerHTML=
+      'encode(13.11179621, 80.20264269) → <b>'+enc+'</b> · India Post publishes <b>4T396F42L7</b> · '+(encOK?'<span class="pass">match</span>':'<span class="fail">MISMATCH</span>')+'<br>'+
+      'decode(4P3JK852C9) → <b>'+(dec.error?"error":fnum(dec.clat)+", "+fnum(dec.clon))+'</b> · India Post publishes <b>12.971601, 77.594584</b> · '+(decOK?'<span class="pass">match</span>':'<span class="fail">MISMATCH</span>');
+  })();
+
+  /* ---------- panel 01 ---------- */
+  var LEVEL_NOTE=["continent","large state","state","district","taluk","town / 1 km","street","building block","compound","your door (3.8 m)"];
+  function renderEncode(){
+    var lat=parseFloat(el("lat").value),lon=parseFloat(el("lon").value);
+    var out=el("code-out"),meta=el("code-meta"),kv=el("code-kv"),flag=el("code-flag"),tb=el("ladder").tBodies[0];
+    kv.innerHTML="";flag.innerHTML="";tb.innerHTML="";
+    if(isNaN(lat)||isNaN(lon)){
+      out.textContent="—";meta.textContent="Enter a numeric latitude and longitude.";
+      return;
+    }
+    var code=encode(lat,lon);
+    if(!code){
+      out.textContent="Outside the grid";
+      meta.textContent="DigiPIN covers latitude 2.5–38.5° N and longitude 63.5–99.5° E. "+lat+", "+lon+" falls outside it, and the Department of Posts returns no code for that point.";
+      flag.innerHTML='<div class="warn">No code exists for this point. The bounding box is fixed; it is not a global system.</div>';
+      return;
+    }
+    out.innerHTML=group(code).replace(/-/g,'<span class="sep">-</span>');
+    meta.textContent="continuous form "+code+" · ten characters, level 10 cell";
+    var rows=[];
+    for(var i=1;i<=10;i++){
+      var pre=code.slice(0,i);
+      var w=36/Math.pow(4,i);
+      rows.push({i:i,pre:pre,w:w,ns:w*M_PER_DEG,ew:ewMetres(lat,w)});
+    }
+    var last=rows[9];
+    /* compute cell bounds by decoding */
+    var d=decode(code);
+    kv.innerHTML=
+      '<dt>Cell centre</dt><dd>'+fnum(d.clat)+'° N, '+fnum(d.clon)+'° E</dd>'+
+      '<dt>Cell edges</dt><dd>'+fnum(d.s)+'–'+fnum(d.n)+'° N · '+fnum(d.w)+'–'+fnum(d.e)+'° E</dd>'+
+      '<dt>Cell size</dt><dd>'+fnum(last.ns,2)+' m north–south × '+fnum(last.ew,2)+' m east–west</dd>'+
+      '<dt>Your input sits</dt><dd>'+fnum(Math.abs(lat-d.clat)*M_PER_DEG,2)+' m from the centre, north–south</dd>';
+    flag.innerHTML='<div class="ok">Every line above is recomputed from your input on each keystroke. The ten characters are the ten prefixes in the table.</div>';
+    var html="";
+    for(var j=0;j<rows.length;j++){
+      var r=rows[j];
+      html+='<tr><td>'+r.i+'</td><td><code>'+r.pre+'</code></td><td class="m">'+
+        (r.w>=0.01?fnum(r.w,5)+"°":(r.w*3600).toFixed(2)+"″")+'</td><td class="m">'+
+        (r.ns>=1000?(r.ns/1000).toFixed(2)+" km":r.ns.toFixed(0)+" m")+'</td><td class="m">'+
+        (r.ew>=1000?(r.ew/1000).toFixed(2)+" km":r.ew.toFixed(1)+" m")+'</td><td>'+LEVEL_NOTE[j]+'</td></tr>';
+    }
+    tb.innerHTML=html;
+  }
+
+  /* ---------- panel 02 ---------- */
+  function renderDecode(){
+    var raw=el("codein").value,d=decode(raw),out=el("dec-out"),meta=el("dec-meta"),kv=el("dec-kv"),flag=el("dec-flag");
+    kv.innerHTML="";flag.innerHTML="";
+    if(d.error){
+      out.textContent="—";meta.textContent="";flag.innerHTML='<div class="warn">'+d.error+'</div>';
+      return;
+    }
+    out.innerHTML=group(d.code).replace(/-/g,'<span class="sep">-</span>');
+    var dla=(d.n-d.s),dlo=(d.e-d.w);
+    meta.textContent="continuous form "+d.code;
+    kv.innerHTML=
+      '<dt>Centre</dt><dd>'+fnum(d.clat)+'° N, '+fnum(d.clon)+'° E</dd>'+
+      '<dt>Cell</dt><dd>'+fnum(d.s)+'–'+fnum(d.n)+'° N · '+fnum(d.w)+'–'+fnum(d.e)+'° E</dd>'+
+      '<dt>Size</dt><dd>'+mstr(dla*M_PER_DEG)+' north–south × '+mstr(ewMetres(d.clat,dlo))+' east–west</dd>'+
+      '<dt>Six-char prefix</dt><dd>'+d.code.slice(0,6)+' — a '+
+        ((36/Math.pow(4,6))*M_PER_DEG>=1000?((36/Math.pow(4,6))*M_PER_DEG/1000).toFixed(1)+" km":"1 km")+
+        ' square, not a PIN code</dd>'+
+      '<dt>Decoded levels</dt><dd>'+d.path.length+' of 10 used</dd>';
+    flag.innerHTML='<div class="warn">Anyone holding this code can reproduce the latitude and longitude above, offline, with this page. Share it the way you share a door number.</div>';
+  }
+
+  /* ---------- panel 03 ---------- */
+  function renderMyth(){
+    var la=parseFloat(el("latA").value),lo=parseFloat(el("lonA").value);
+    var lb=parseFloat(el("latB").value),lb2=parseFloat(el("lonB").value);
+    var kv=el("myth-kv"),flag=el("myth-flag");
+    if([la,lo,lb,lb2].some(isNaN)){
+      kv.innerHTML='<dt>Status</dt><dd>Enter four numbers.</dd>';flag.innerHTML="";return;
+    }
+    var ca=encode(la,lo),cb=encode(lb,lb2);
+    if(!ca||!cb){
+      kv.innerHTML='<dt>Status</dt><dd>One of the points is outside the grid.</dd>';flag.innerHTML="";return;
+    }
+    var same3=ca.slice(0,3)===cb.slice(0,3);
+    var same6=ca.slice(0,6)===cb.slice(0,6);
+    var dy=(lb-la)*M_PER_DEG,dx=(lb2-lo)*M_PER_DEG*Math.cos(la*Math.PI/180);
+    var dist=Math.sqrt(dx*dx+dy*dy);
+    kv.innerHTML=
+      '<dt>Point A</dt><dd>'+group(ca)+'</dd>'+
+      '<dt>Point B</dt><dd>'+group(cb)+'</dd>'+
+      '<dt>Distance apart</dt><dd>'+mstr(dist)+'</dd>'+
+      '<dt>First 3 characters</dt><dd>'+(same3?'identical — same 62.5 km cell':'different — already a different 62.5 km cell')+'</dd>'+
+      '<dt>First 6 characters</dt><dd>'+(same6?'identical — same 1 km cell':'different — the prefixes split')+'</dd>';
+    flag.innerHTML='<div class="ok">Neither code contains a PIN code anywhere in it. The six-character prefixes are '+
+      (same6?'identical only because these two points sit inside the same one-kilometre cell':'different, which is what a grid does when the points move')+
+      '. Move either point half a kilometre and the sixth character can change while the PIN code does not.</div>';
+  }
+
+  /* ---------- wiring ---------- */
+  var presetBtns=document.querySelectorAll("button.preset");
+  for(var i=0;i<presetBtns.length;i++){
+    presetBtns[i].addEventListener("click",function(){
+      el("lat").value=this.getAttribute("data-lat");
+      el("lon").value=this.getAttribute("data-lon");
+      renderEncode();
+    });
+  }
+  el("lat").addEventListener("input",renderEncode);
+  el("lon").addEventListener("input",renderEncode);
+  el("decode-btn").addEventListener("click",renderDecode);
+  el("codein").addEventListener("input",renderDecode);
+  el("swap-btn").addEventListener("click",function(){
+    var d=decode(el("codein").value);
+    if(!d.error){el("lat").value=fnum(d.clat,6);el("lon").value=fnum(d.clon,6);renderEncode();}
+  });
+  ["latA","lonA","latB","lonB"].forEach(function(id){el(id).addEventListener("input",renderMyth);});
+
+  renderEncode();renderDecode();renderMyth();
+})();
+</script>
+</body>
+</html>
