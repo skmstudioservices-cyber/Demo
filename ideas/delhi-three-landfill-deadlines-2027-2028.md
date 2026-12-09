@@ -54,7 +54,7 @@ Give it a host with civic standing, or fold the three deadlines into a broader "
 - **Data needed:** the three site deadlines and their original dates (MHA review statement, 8 Dec 2026); 79 lakh tonnes across three sites as of 10 Nov 2026 (Delhi status report cited by Hindustan Times, 8 Dec 2026); Bhalswa's move from Dec 2026 to Apr 2027 and Okhla's to Jan 2027 (The Hindu via reports, 8 Dec 2026); the 30 June 2028 zero-untreated-waste cut-off (MHA via reports, 8 Dec 2026).
 - **Risk line:** Report the deadlines as the Ministry stated them, with dates. Do not characterise any official's intent, and do not turn a missed deadline into an accusation — a moved deadline is a fact, not a scandal.
 - **Source trend:** https://realfeed.in/hourly-brief-wed-9-dec-5-45-am-ist/
-- **Notion card:** (see Newsjack Pipeline, created 9 December 2026)
+- **Notion card:** https://app.notion.com/p/431d732a925f81a2ba26e52067b9bb21
 
 ## Revival score
 
