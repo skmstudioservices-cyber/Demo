@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>FD rate ladder: what a 25 or 50 bps hike adds to a ₹5 lakh deposit — calculator</title>
+<meta name="description" content="The RBI took the repo rate to 6.00% on 4 December 2026 and seven banks moved their deposit rates within five days. Enter your principal and tenure to see what each move is actually worth at maturity — quarterly compounding, every rate dated and sourced.">
+<style>
+  :root{
+    --paper:#e8ece2;
+    --page:#fbfcf5;
+    --page-2:#f2f5ea;
+    --ink:#17251f;
+    --ink-2:#384a41;
+    --dim:#5e6d64;
+    --rule:#d2dbcb;
+    --rule-2:#b6c3b0;
+    --green:#14503c;
+    --green-2:#1d6a4f;
+    --green-soft:#dbe8e0;
+    --stamp:#a3311f;
+    --stamp-soft:#f4ddd6;
+    --gold:#8a6a1f;
+    --gold-soft:#f0e8d2;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:"Palatino Linotype",Palatino,"Book Antiqua","Iowan Old Style",Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0f1512;
+      --page:#161d19;
+      --page-2:#1b241f;
+      --ink:#e9efe6;
+      --ink-2:#c2cec6;
+      --dim:#93a29a;
+      --rule:#2a352e;
+      --rule-2:#3b4a41;
+      --green:#8fd3b4;
+      --green-2:#6fc3a0;
+      --green-soft:#1d2e27;
+      --stamp:#e98f78;
+      --stamp-soft:#33211c;
+      --gold:#d9b768;
+      --gold-soft:#2b2415;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.62 var(--sans);
+    background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+  a{color:var(--green-2)}
+
+  /* ---------- masthead ---------- */
+  header.top{padding:44px 0 0}
+  .kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);margin-bottom:14px}
+  h1{font:400 clamp(1.9rem,4.4vw,3rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 16px;max-width:22ch}
+  h1 em{font-style:italic;color:var(--green)}
+  .lede{font-size:1.06rem;color:var(--ink-2);max-width:62ch;margin:0 0 22px}
+  .stamps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .stamp{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule-2);background:var(--page);padding:8px 11px;border-radius:2px;color:var(--ink-2)}
+  .stamp.hot{border-color:var(--stamp);color:var(--stamp);background:var(--stamp-soft);transform:rotate(-1.2deg)}
+
+  /* ---------- hero verdict ---------- */
+  .verdict{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;
+    border:1px solid var(--rule-2);background:var(--page);border-radius:3px;overflow:hidden;margin-bottom:34px;
+  }
+  .verdict-l{padding:26px 26px 24px;border-right:1px solid var(--rule)}
+  .verdict-l .lbl{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .bignum{font:600 clamp(2.2rem,6vw,3.5rem)/1 var(--mono);letter-spacing:-.03em;color:var(--green)}
+  .bignum small{font-size:.4em;letter-spacing:0;color:var(--dim);display:block;margin-top:8px;font-weight:400}
+  .verdict-r{padding:26px;background:var(--page-2)}
+  .verdict-r p{margin:0 0 10px;font-size:.97rem}
+  .verdict-r p:last-child{margin-bottom:0}
+  .verdict-r strong{font-family:var(--mono);font-weight:600}
+
+  /* ---------- section heads ---------- */
+  h2{font:400 1.5rem/1.2 var(--serif);margin:40px 0 6px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+  h2 .n{font:600 10.5px/1 var(--mono);color:var(--stamp);letter-spacing:.12em;border:1px solid var(--stamp);padding:5px 7px;border-radius:2px;transform:translateY(-3px)}
+  .sub{color:var(--dim);font-size:.93rem;margin:0 0 18px;max-width:70ch}
+
+  /* ---------- calculator ---------- */
+  .calc{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+  .calc-in{padding:22px 22px 22px 0}
+  .calc-out{padding:22px 0 22px 26px;border-left:1px solid var(--rule)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .field input,.field select{
+    width:100%;font:600 1.05rem/1.2 var(--mono);color:var(--ink);background:var(--page);
+    border:1px solid var(--rule-2);border-radius:2px;padding:10px 11px;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hint{font-size:.78rem;color:var(--dim);margin:6px 0 0;font-family:var(--mono);letter-spacing:.02em}
+  .ledger{width:100%;border-collapse:collapse;font-size:.9rem}
+  .ledger tr{border-bottom:1px dotted var(--rule-2)}
+  .ledger tr:last-child{border-bottom:0}
+  .ledger th{text-align:left;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 0 8px;font-weight:600}
+  .ledger td{padding:7px 0;vertical-align:baseline}
+  .ledger td.v{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ledger tr.total td{border-top:1px solid var(--rule-2);padding-top:10px;font-weight:600}
+  .ledger tr.total td.v{color:var(--green);font-size:1.08rem}
+  .ledger .k{color:var(--ink-2)}
+  .ledger small{color:var(--dim);font-size:.75rem;font-family:var(--mono)}
+
+  /* ---------- tables ---------- */
+  .tw{overflow-x:auto;border:1px solid var(--rule-2);border-radius:3px;background:var(--page);margin-bottom:10px}
+  table.data{width:100%;border-collapse:collapse;font-size:.88rem;min-width:620px}
+  table.data thead th{
+    position:sticky;top:0;background:var(--page-2);text-align:left;padding:10px 12px;
+    font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border-bottom:1px solid var(--rule-2);white-space:nowrap;
+  }
+  table.data td{padding:9px 12px;border-bottom:1px dotted var(--rule);vertical-align:top}
+  table.data tbody tr:nth-child(even){background:rgba(20,80,60,.028)}
+  table.data tbody tr:hover{background:var(--gold-soft)}
+  table.data td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.data td.num.hi{color:var(--green);font-weight:600}
+  table.data td small{display:block;color:var(--dim);font-size:.75rem;font-family:var(--mono);letter-spacing:.01em}
+  table.data tr.zero td{color:var(--dim)}
+  .cap{font-size:.79rem;color:var(--dim);margin:0 0 26px;font-family:var(--mono);letter-spacing:.01em}
+
+  /* ---------- formula ---------- */
+  .formula{border:1px solid var(--gold);background:var(--gold-soft);border-radius:3px;padding:18px 20px;margin:14px 0 10px;overflow-x:auto}
+  .formula code{font:500 13.5px/1.9 var(--mono);color:var(--ink);white-space:pre;display:block}
+  .formula .note{font-size:.8rem;color:var(--ink-2);margin:10px 0 0;font-family:var(--sans)}
+
+  /* ---------- sources ---------- */
+  ol.src{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.src li{counter-increment:s;border-bottom:1px dotted var(--rule);padding:11px 0;font-size:.9rem;display:grid;grid-template-columns:34px 1fr;gap:10px}
+  ol.src li::before{content:counter(s,decimal-leading-zero);font:600 10.5px/1.8 var(--mono);color:var(--stamp);letter-spacing:.06em}
+  ol.src .d{display:block;font:600 10px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+
+  /* ---------- faq ---------- */
+  details{border-bottom:1px dotted var(--rule-2);padding:2px 0}
+  details summary{cursor:pointer;padding:13px 26px 13px 0;font-weight:600;list-style:none;position:relative;font-size:.97rem}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";position:absolute;right:4px;top:12px;font:600 15px/1 var(--mono);color:var(--stamp)}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 14px;color:var(--ink-2);font-size:.93rem;max-width:72ch}
+
+  footer{border-top:1px solid var(--rule-2);margin-top:44px;padding-top:16px;font-size:.8rem;color:var(--dim);font-family:var(--mono);letter-spacing:.01em}
+  footer a{color:var(--green-2)}
+
+  @media (max-width:760px){
+    .verdict,.calc{grid-template-columns:1fr}
+    .verdict-l{border-right:0;border-bottom:1px solid var(--rule)}
+    .calc-in{padding:20px 0}
+    .calc-out{border-left:0;border-top:1px solid var(--rule);padding:20px 0}
+    .two{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">FD rate ladder · built 10 December 2026 · staging</div>
+  <h1>Seven banks moved their deposit rates in five days. <em>Here is what the move is worth.</em></h1>
+  <p class="lede">The RBI raised the repo rate by 50 bps to 6.00% on 4 December 2026. Between the Paisabazaar snapshots of 2 December and 9 December, seven banks' highest advertised fixed-deposit rates changed — one by 125 bps. A basis point sounds small until you compound it. Enter your own deposit and see the rupee difference at maturity.</p>
+  <div class="stamps">
+    <span class="stamp hot">Repo 6.00% · 4 Dec 2026</span>
+    <span class="stamp">7 banks moved</span>
+    <span class="stamp">Quarterly compounding</span>
+    <span class="stamp">No bank is obliged to pass it on</span>
+  </div>
+</header>
+
+<section class="verdict" aria-label="The headline number">
+  <div class="verdict-l">
+    <div class="lbl">Federal Bank, 18 months, ₹5 lakh</div>
+    <div class="bignum" id="heroDelta">₹2,043</div>
+    <small>extra at maturity, 6.80% → 7.05%</small>
+  </div>
+  <div class="verdict-r">
+    <p>At <strong>6.80%</strong> for 18 months, ₹5,00,000 matures at <strong id="heroA">₹5,53,217</strong>. At <strong>7.05%</strong> it matures at <strong id="heroB">₹5,55,260</strong>.</p>
+    <p>That is <strong id="heroBps">₹81.60</strong> for every single basis point of the move — and the same +25 bps is worth <strong id="hero5y">₹8,660</strong> if you stay for five years instead.</p>
+    <p>The bank's own card also quotes up to 7.15% for general customers and 7.75% for senior citizens on the same 18-month tenure. Both figures are reported; they are not the same rate.</p>
+  </div>
+</section>
+
+<h2><span class="n">01</span> Your deposit, in the ladder</h2>
+<p class="sub">All arithmetic is done in the browser on the numbers you type. Quarterly compounding, the way Indian banks compute a term deposit: the rate is divided by four and applied once a quarter.</p>
+
+<div class="calc">
+  <div class="calc-in">
+    <div class="field">
+      <label for="p">Principal (₹)</label>
+      <input id="p" type="number" value="500000" min="1000" step="1000" inputmode="numeric">
+      <p class="hint">Card rate, before TDS. Senior-citizen rates are 50–60 bps higher at most banks.</p>
+    </div>
+    <div class="two">
+      <div class="field">
+        <label for="m">Tenure (months)</label>
+        <select id="m">
+          <option value="6">6 months</option>
+          <option value="12">12 months</option>
+          <option value="18" selected>18 months</option>
+          <option value="24">24 months</option>
+          <option value="36">36 months</option>
+          <option value="60">60 months</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="r0">Rate before (%, p.a.)</label>
+        <input id="r0" type="number" value="6.80" min="0" max="15" step="0.01" inputmode="decimal">
+      </div>
+    </div>
+    <div class="field">
+      <label for="r1">Rate now (%, p.a.)</label>
+      <input id="r1" type="number" value="7.05" min="0" max="15" step="0.01" inputmode="decimal">
+      <p class="hint" id="bpsLine">That is a move of +25 bps.</p>
+    </div>
+  </div>
+
+  <div class="calc-out">
+    <table class="ledger">
+      <thead><tr><th scope="col">Passbook line</th><th scope="col" style="text-align:right">Amount</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Principal</td><td class="v" id="oP">₹5,00,000</td></tr>
+        <tr><td class="k">Maturity at the old rate</td><td class="v" id="oA">₹5,53,217</td></tr>
+        <tr><td class="k">Maturity at the new rate</td><td class="v" id="oB">₹5,55,260</td></tr>
+        <tr><td class="k">Interest at the old rate</td><td class="v" id="oIa">₹53,217</td></tr>
+        <tr><td class="k">Interest at the new rate</td><td class="v" id="oIb">₹55,260</td></tr>
+        <tr class="total"><td class="k">The move is worth</td><td class="v" id="oD">₹2,043</td></tr>
+        <tr><td class="k">Value of 1 bps <small>at this tenure</small></td><td class="v" id="oBps">₹81.60</td></tr>
+        <tr><td class="k">Effective annual yield <small>new rate</small></td><td class="v" id="oEff">7.24%</td></tr>
+        <tr><td class="k">Monthly-equivalent gain</td><td class="v" id="oMo">₹113.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2><span class="n">02</span> The ladder: what 25, 40 and 50 bps are worth</h2>
+<p class="sub">Same principal as above, base rate held at the “before” figure you typed. Read down a column to see how the same rate move grows with tenure — compounding is the only thing that changes.</p>
+<div class="tw">
+  <table class="data" id="ladderTable">
+    <thead>
+      <tr>
+        <th scope="col">Tenure</th>
+        <th scope="col" style="text-align:right">Maturity at base</th>
+        <th scope="col" style="text-align:right">+25 bps</th>
+        <th scope="col" style="text-align:right">+40 bps</th>
+        <th scope="col" style="text-align:right">+50 bps</th>
+        <th scope="col" style="text-align:right">Value of 1 bps</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p class="cap">Delta = maturity at the higher rate minus maturity at the base rate, both quarterly-compounded. Figures update with the principal you type.</p>
+
+<h2><span class="n">03</span> The seven banks, on your principal</h2>
+<p class="sub">Every rate below is the one its source published, with the effective date. Where two sources report different figures for the same tenure, both are shown and neither is called correct.</p>
+<div class="tw">
+  <table class="data" id="bankTable">
+    <thead>
+      <tr>
+        <th scope="col">Bank</th>
+        <th scope="col">Tenure</th>
+        <th scope="col" style="text-align:right">Before</th>
+        <th scope="col" style="text-align:right">After</th>
+        <th scope="col" style="text-align:right">Move</th>
+        <th scope="col" style="text-align:right">Worth on your principal</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p class="cap" id="bankCap">Worth = quarterly-compounded maturity at the new rate minus maturity at the old rate, on the principal in box 01. Bank of Maharashtra's 5-year move dominates the table because 125 bps over five years compounds hardest — not because it is the best deposit.</p>
+
+<h2><span class="n">04</span> The formula, so you can check it</h2>
+<div class="formula">
+  <code>M = P × (1 + r / 400) ^ (months / 3)
+
+where   M      = maturity value
+        P      = principal
+        r      = annual rate in per cent (so 7.05, not 0.0705)
+        400    = 4 quarters × 100, because the rate is per cent and per annum
+        months / 3 = number of quarters
+
+delta  = M(r + bps/100) − M(r)
+per bps = M(r + 0.01) − M(r)</code>
+  <p class="note">Simple interest — P × r × months/1200 — understates the difference. At ₹5 lakh, 18 months and +25 bps it gives ₹1,875 against the compounded ₹2,043, a gap of ₹168.</p>
+</div>
+
+<h2><span class="n">05</span> Sources</h2>
+<ol class="src">
+  <li>The repo rate was raised 50 bps to 6.00% on 4 December 2026. <span class="d">The Indian Express, 8 Dec 2026 · Business Today, 8 Dec 2026</span></li>
+  <li>Paisabazaar comparison of 2 December and 9 December 2026: CSB Bank 7.10→7.50 (+40 bps), Federal Bank 6.80→7.05 (+25), SBM Bank India 7.30→7.75 (+45), South Indian Bank 6.80→7.20 (+40), Tamilnad Mercantile 7.25→7.30 (+5), Bank of Maharashtra 6.65→6.85 (+20), Canara Bank 6.75→6.95 (+20). Bank of Maharashtra's 5-year rate 5.00→6.25 (+125). <span class="d">Financial Express, 9 Dec 2026 16:52 IST · third-party platform data, not bank cards</span></li>
+  <li>South Indian Bank: 18-month callable 7.20% general / 7.70% senior from 8 Dec 2026, up from 6.60% and 7.10%. Federal Bank 18-month 7.05% from 6.80%. <span class="d">The Hindu BusinessLine, 8 Dec 2026 20:33 IST</span></li>
+  <li>South Indian Bank: 400-day 7.00/7.50; 18-month non-callable ₹1–3 crore 7.40/7.90. Federal Bank up to 7.15% general, 7.75% senior, 18 months, below ₹3 crore, effective 8 Dec 2026. <span class="d">Upstox News, 9 Dec 2026 · Business Today, 8 Dec 2026</span></li>
+  <li>CSB Bank, effective 3 Dec 2026: 6–9 months 5.25→7.00 (+175 bps), 9–12 months 7.25%, 18 months 7.10%, 24 months 7.00→7.50. <span class="d">ETBFSI, 9 Dec 2026 · Mint, 9 Dec 2026 · The Indian Express, 8 Dec 2026</span></li>
+  <li>South Indian Bank one-year 6.25→6.45 (+20 bps) and five-year 5.70→6.00 (+30); its two-year 5.85→6.15 (+30). Paisabazaar separately lists a three-year cut from 6.20 to 6.15. <span class="d">The Indian Express, 8 Dec 2026 · Financial Express, 9 Dec 2026 — the two-year and three-year rows are reported differently by the two sources</span></li>
+</ol>
+
+<h2><span class="n">06</span> Questions this page gets asked</h2>
+<details>
+  <summary>Does a repo hike force banks to raise FD rates?</summary>
+  <p>No. Deposit rates respond to a bank's need to raise funds, its liquidity and competition for savings, not to the policy rate mechanically. The Financial Express comparison says so explicitly: it does not establish that every bank revised its rates, or that each change was a direct response to the RBI decision. Between 2 and 9 December, seven banks showed a change in the listed data and many others did not.</p>
+</details>
+<details>
+  <summary>Why is the bank's “up to 7.75%” not what I will earn?</summary>
+  <p>An advertised maximum is tied to one tenure, one customer category and sometimes one deposit slab. CSB Bank's 7.75% is the senior-citizen rate on a 24-month deposit; a general customer gets 7.50% there. Federal Bank's 7.75% is a senior-citizen figure on 18 months, against 7.15% for general customers and 7.05% in the Paisabazaar listing. Read the tenure and the category before comparing.</p>
+</details>
+<details>
+  <summary>Is the difference between 6.80% and 7.05% worth moving a deposit for?</summary>
+  <p>On ₹5 lakh for 18 months it is ₹2,043 before tax, or ₹113 a month. On the same principal for five years the same 25 bps is worth ₹8,660. If breaking an existing deposit costs a penalty of 0.5–1% of the interest earned, the move usually costs more than it gains. Do that subtraction before you break anything.</p>
+</details>
+<details>
+  <summary>Why does this page compound quarterly rather than annually?</summary>
+  <p>Because that is what most Indian bank term deposits do, and the difference is real: ₹5 lakh at 7.05% for 18 months pays ₹55,260 compounded quarterly against ₹55,072 on simple interest. A calculator that ignores the compounding understates the deposit by about ₹190 at this size.</p>
+</details>
+<details>
+  <summary>What does 1 basis point mean here?</summary>
+  <p>One hundredth of a percentage point: 6.80% to 6.81%. On ₹5 lakh over 18 months one basis point is worth ₹81.60 at maturity, which is why a 40 bps revision is a ₹3,272 difference and a 5 bps revision is ₹410.</p>
+</details>
+<details>
+  <summary>Are the rates on this page live?</summary>
+  <p>No. They are the rates published between 2 and 9 December 2026 by the sources listed above, frozen into the page on 10 December 2026. Check the bank's own rate card before you deposit — a comparison platform's listing is not a rate card.</p>
+</details>
+
+<footer>
+  Staging build · SKM Studio pre-deploy hub · arithmetic runs in this page, no network calls, no fonts, no trackers.<br>
+  Rates as published 2–9 December 2026. Not investment advice: no bank is recommended here and no return is promised.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = new Intl.NumberFormat('en-IN', {maximumFractionDigits:0});
+  function rs(n){ return '₹' + fmt.format(Math.round(n)); }
+  function rs2(n){ return '₹' + new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n); }
+
+  function mat(P, rate, months){
+    return P * Math.pow(1 + rate/400, months/3);
+  }
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+
+  var BANKS = [
+    {n:'CSB Bank',            t:'24 months',        t0:'24 months',  a:7.00, b:7.50, s:'Paisabazaar 2→9 Dec; rate card eff. 3 Dec 2026'},
+    {n:'Bank of Maharashtra', t:'5 years',          t0:'60 months',  a:5.00, b:6.25, s:'Paisabazaar 2→9 Dec 2026, +125 bps'},
+    {n:'SBM Bank India',      t:'highest listed',   t0:'24 months',  a:7.30, b:7.75, s:'Paisabazaar 2→9 Dec 2026'},
+    {n:'South Indian Bank',   t:'18 months',        t0:'18 months',  a:6.60, b:7.20, s:'BusinessLine 8 Dec 2026, callable'},
+    {n:'Federal Bank',        t:'18 months',        t0:'18 months',  a:6.80, b:7.05, s:'Paisabazaar 2→9 Dec; BusinessLine 8 Dec 2026'},
+    {n:'Canara Bank',         t:'highest listed',   t0:'36 months',  a:6.75, b:6.95, s:'Paisabazaar 2→9 Dec 2026'},
+    {n:'Tamilnad Mercantile', t:'highest listed',   t0:'18 months',  a:7.25, b:7.30, s:'Paisabazaar 2→9 Dec 2026, +5 bps'}
+  ];
+
+  function paint(){
+    var P = num('p'), m = parseFloat(document.getElementById('m').value) || 18;
+    var r0 = num('r0'), r1 = num('r1');
+    var A = mat(P, r0, m), B = mat(P, r1, m);
+    var d = B - A;
+    var bps = Math.round((r1 - r0) * 100);
+    var perBps = mat(P, r0 + 0.01, m) - A;
+    var eff = (Math.pow(B / P, 12/m) - 1) * 100;
+
+    document.getElementById('oP').textContent = rs(P);
+    document.getElementById('oA').textContent = rs2(A);
+    document.getElementById('oB').textContent = rs2(B);
+    document.getElementById('oIa').textContent = rs2(A - P);
+    document.getElementById('oIb').textContent = rs2(B - P);
+    document.getElementById('oD').textContent = (d < 0 ? '− ' : '') + rs2(Math.abs(d));
+    document.getElementById('oBps').textContent = rs2(perBps);
+    document.getElementById('oEff').textContent = eff.toFixed(2) + '%';
+    document.getElementById('oMo').textContent = rs2(d / m);
+    document.getElementById('bpsLine').textContent = 'That is a move of ' + (bps >= 0 ? '+' : '−') + Math.abs(bps) + ' bps.';
+
+    /* hero */
+    document.getElementById('heroDelta').textContent = rs(d);
+    document.getElementById('heroA').textContent = rs(A);
+    document.getElementById('heroB').textContent = rs(B);
+    document.getElementById('heroBps').textContent = rs2(perBps);
+    var five = mat(P, r1, 60) - mat(P, r0, 60);
+    document.getElementById('hero5y').textContent = rs(five);
+
+    /* ladder */
+    var rows = [12, 18, 24, 36, 60];
+    var body = document.querySelector('#ladderTable tbody');
+    body.innerHTML = '';
+    rows.forEach(function(mo){
+      var base = mat(P, r0, mo);
+      var tr = document.createElement('tr');
+      if (mo === m) { tr.style.outline = '2px solid var(--gold)'; tr.style.outlineOffset = '-2px'; }
+      var cells = [
+        '<td>' + (mo % 12 === 0 ? (mo/12) + (mo === 12 ? ' year' : ' years') : mo + ' months') + '</td>',
+        '<td class="num">' + rs2(base) + '</td>',
+        '<td class="num">' + rs2(mat(P, r0 + 0.25, mo) - base) + '</td>',
+        '<td class="num">' + rs2(mat(P, r0 + 0.40, mo) - base) + '</td>',
+        '<td class="num hi">' + rs2(mat(P, r0 + 0.50, mo) - base) + '</td>',
+        '<td class="num">' + rs2(mat(P, r0 + 0.01, mo) - base) + '</td>'
+      ];
+      tr.innerHTML = cells.join('');
+      body.appendChild(tr);
+    });
+
+    /* banks */
+    var bt = document.querySelector('#bankTable tbody');
+    bt.innerHTML = '';
+    BANKS.forEach(function(b){
+      var mo = parseInt(b.t0, 10);
+      var diff = mat(P, b.b, mo) - mat(P, b.a, mo);
+      var bpsMove = Math.round((b.b - b.a) * 100);
+      var tr = document.createElement('tr');
+      if (bpsMove <= 10) tr.className = 'zero';
+      tr.innerHTML =
+        '<td><strong>' + b.n + '</strong><small>' + b.s + '</small></td>' +
+        '<td>' + b.t + '</td>' +
+        '<td class="num">' + b.a.toFixed(2) + '%</td>' +
+        '<td class="num">' + b.b.toFixed(2) + '%</td>' +
+        '<td class="num">+' + bpsMove + ' bps</td>' +
+        '<td class="num hi">' + rs2(diff) + '</td>';
+      bt.appendChild(tr);
+    });
+
+    document.getElementById('bankCap').textContent =
+      'Worth = quarterly-compounded maturity at the new rate minus maturity at the old rate, on ₹' +
+      fmt.format(Math.round(P)) + ' over each bank’s own listed tenure. Bank of Maharashtra’s 5-year move ' +
+      'dominates because 125 bps over five years compounds hardest — not because it is the best deposit. ' +
+      'Senior-citizen and non-callable rates are higher and are not in this table.';
+  }
+
+  ['p','r0','r1'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', paint);
+    el.addEventListener('change', paint);
+  });
+  document.getElementById('m').addEventListener('change', paint);
+  paint();
+})();
+</script>
+</body>
+</html>

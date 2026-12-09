@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Seven banks moved their deposit rates in five days &mdash; here is what the move is worth</h2><span class="pill">staging</span></div>
+      <p class="concept">The repo went to 6.00% on 4 December and a 125 bps outlier appeared within the week. What 25, 40 or 50 bps actually adds to a deposit, in rupees, at every tenure (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-rate-ladder/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18 &middot; 30-day trend, evergreen after</dd></div>
+        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>months/3</sup> (quarterly compounding); delta = M(r + bps/100) &minus; M(r); value of 1 bps = M(r + 0.01) &minus; M(r); effective yield = (M/P)<sup>12/months</sup> &minus; 1</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;5,00,000, 18 months, 6.80% &rarr; 7.05% (Federal Bank, +25 bps) &rarr; &#8377;5,53,217.26 to &#8377;5,55,260.28 = <b>&#8377;2,043.02</b>; one bps = <b>&#8377;81.60</b>; effective yield 7.24%. Same 25 bps over 60 months = &#8377;8,659.95. Simple interest gives &#8377;1,875, so compounding adds &#8377;168</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fd-rate-ladder/">Open build</a>
+        <a href="/builds/tools/fd-rate-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/fd-rate-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/fd-rate-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Same morning, seven prices &mdash; does your jeweller's quote sit inside the band?</h2><span class="pill">staging</span></div>
       <p class="concept">Seven publishers, one Delhi morning, a &#8377;650 band &mdash; and a &#8377;1,340 gap between the retail rate and the bullion rate nobody labels (NEW NICHE)</p>
       <dl>

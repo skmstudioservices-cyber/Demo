@@ -1,0 +1,28 @@
+{
+  "slug": "fd-rate-ladder",
+  "title": "Seven banks moved their deposit rates in five days — here is what the move is worth",
+  "concept": "The FD rate ladder after 4 December — what a 25 or 50 bps repo move adds to a ₹5 lakh deposit",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "banksnearme",
+  "target_url_path": "/fd-rate-ladder/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-10",
+  "publish_by": "2026-12-11",
+  "hard_stop": "2026-12-18",
+  "source_trend": "https://www.financialexpress.com/money/bank-fd-rates-change-after-rbi-hike-7-lenders-revise-rates-one-raises-it-by-125-bps-4405361/",
+  "source_date": "2026-12-09",
+  "formula": "M = P x (1 + r/400)^(months/3), quarterly compounding, r in per cent per annum; delta = M(r + bps/100) - M(r); value of one bps = M(r + 0.01) - M(r); effective annual yield = (M/P)^(12/months) - 1; monthly-equivalent gain = delta / months",
+  "sample_run": "P = Rs 5,00,000, 18 months, 6.80% -> 7.05% (+25 bps). M(6.80) = 5,00,000 x 1.017^6 = Rs 5,53,217.26; M(7.05) = 5,00,000 x 1.017625^6 = Rs 5,55,260.28; delta = Rs 2,043.02; value of one bps = M(6.81) - M(6.80) = Rs 81.60; effective annual yield = (5,55,260.28/5,00,000)^(12/18) - 1 = 7.24%; monthly-equivalent gain = 2,043.02/18 = Rs 113.50. Same 25 bps over 60 months = Rs 8,659.95. Cross-check: simple interest P x 0.0025 x 1.5 = Rs 1,875, so compounding adds Rs 168 to the delta.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html in banksnearme's own Astro stack at /fd-rate-ladder/, remove the noindex meta and the staging footer, add the site header, analytics and the JSON-LD graph from spec.md section 4. Link it from every bank page and city page with the anchor 'what the new rate is worth'. Refresh the bank table at each MPC (next: February 2027) and replace Paisabazaar platform figures with each bank's own rate card as they are collected.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

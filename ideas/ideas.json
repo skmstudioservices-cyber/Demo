@@ -19159,5 +19159,42 @@
   "source_date": "2026-12-09",
   "notion": "https://app.notion.com/p/431d732a925f814984b9c92e8ad930bc",
   "revival_reason": "5/10. The demand is genuine and the buyer is close to spending, but the portfolio has no automotive standing and every number in the story is second-hand speculation. It revives only with a vertical decision, not with a date."
+ },
+ {
+  "slug": "fd-maturity-board-skmtools",
+  "title": "Six banks raised FD rates in five days - the maturity board that duplicates the ladder (skmtools) (PARK)",
+  "verdict": "PARK",
+  "notion_score": 36,
+  "revival": 5,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "skmtools - the tools hub that answers one question and prints its arithmetic. Right host for a calculator, wrong week: the FD rate ladder already answers this trend on banksnearme.",
+  "how_works": "A board of six banks' FD rates, general and senior, each with an effective date, plus a maturity calculator that returns the value of a deposit at each bank's published rate. South Indian Bank 18-month callable 7.20% general / 7.70% senior from 8 December 2026 (The Hindu BusinessLine, 8 December 2026); Federal Bank 18 months 7.05% in the Paisabazaar file, up to 7.15% general and 7.75% senior in other reports (Business Today, 8 December 2026); CSB Bank 24 months 7.50% general / 7.75% senior effective 3 December 2026 (ETBFSI, 9 December 2026); SBM Bank India 7.75% highest listed; Canara Bank 6.95%; Tamilnad Mercantile 7.30% (Paisabazaar comparison via Financial Express, 9 December 2026).",
+  "build": "The same quarterly-compounding function the ladder uses - M = P(1 + r/400)^(months/3) - with a six-row rate table instead of a two-rate delta. Three hours, most of it checking each bank's own card against the platform listing.",
+  "build_hours": 3,
+  "money": "skmtools audit enquiry form. No affiliate path: no Indian bank pays a deposit referral at a scale worth chasing.",
+  "pros": [
+   "The arithmetic is already written and verified in builds/tools/fd-rate-ladder/",
+   "A maturity board is durable - it survives the news cycle that produced it",
+   "skmtools is on-brand for a free calculator that prints its own working"
+  ],
+  "cons": [
+   "Same story as the ladder, second site, same week - two pages competing for one query set, which is the washroomsnearme/toiletsnearme mistake repeated",
+   "skmtools returned 1 impression in 30 days for its own brand query (Search Console, 4 Nov - 2 Dec 2026): create-demand, not harvest",
+   "'Best FD rates' is owned by BankBazaar, Paisabazaar and every bank's own comparison page",
+   "Two FD pages in one pipeline dilutes an already short outreach list"
+  ],
+  "fix": "Do not build it as a second page. When the ladder has impressions, add the maturity column to it as a second tab on banksnearme. Keep skmtools for business-visibility tools where it has a money path.",
+  "reuse_as": "A single maturity table - six banks, tenure, general rate, senior rate, effective date, maturity on Rs 5 lakh - appended to builds/tools/fd-rate-ladder/ as a second tab.",
+  "revisit_after": "2027-02-10",
+  "keywords": "fd interest rates december 2026 | best fd rates 2026 | federal bank fd rates | south indian bank fd rates senior citizen | fd rates after repo rate hike. Demand evidence: 'banks increase fd interest rates' in Google Trends India's 2,000+ band on 9 Dec 2026 (third-party estimate, GlyphSignal mirror).",
+  "data_needed": "Six banks' own rate cards with effective dates - general, senior and super-senior columns, tenure slabs, minimum deposit per slab. Platform listings are a starting point, not the card.",
+  "risk": "Arithmetic only, never advice. Show the rate each bank publishes with its effective date and compute the maturity value. No ranking language, no 'best FD' claim. Where two sources disagree on the same tenure, show both.",
+  "source_trend": "https://upstox.com/news/personal-finance/investing/fixed-deposit-interest-rates-december-2026-6-banks-hike-fd-rates-after-rbi-s-repo-rate-increase-full-list/article-204694/",
+  "source_date": "2026-12-09",
+  "notion": "https://app.notion.com/p/431d732a925f81e183c2d4ba43f14f37",
+  "revival_reason": "5/10. Good data, dated and arithmetic already built, but it splits one trend across two sites in the same week. Revives when the ladder has impressions, or at the February 2027 MPC if a second FD page is still wanted."
  }
 ]
