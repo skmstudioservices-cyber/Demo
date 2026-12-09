@@ -169,7 +169,15 @@
     <div class="tblwrap" style="margin-top:16px">
       <table>
         <thead><tr><th>Publisher</th><th class="r">24K / 10 g</th><th class="r">22K / 10 g</th><th>As stamped on the page</th></tr></thead>
-        <tbody id="bandRows"></tbody>
+        <tbody id="bandRows">
+        <tr><td>AajKaGoldRate</td><td class="r">1,31,690</td><td class="r">1,20,720</td><td class="src">Daily market update, 9 Dec 2026</td></tr>
+        <tr><td>Kotak Neo · Central Delhi</td><td class="r">1,31,180</td><td class="r">1,20,260</td><td class="src">As on 9 Dec 2026</td></tr>
+        <tr><td>Business Today · Delhi</td><td class="r">1,31,180</td><td class="r">—</td><td class="src">09:45:01, 09/12/2026</td></tr>
+        <tr><td>India Today · Shahdara</td><td class="r">1,31,180</td><td class="r">—</td><td class="src">Last updated 09/12/2026</td></tr>
+        <tr><td>HDFC Sky (via Goodreturns)</td><td class="r">1,31,170</td><td class="r">1,20,250</td><td class="src">10:16 IST, 9 Dec 2026</td></tr>
+        <tr><td>Technosports · Delhi</td><td class="r">1,31,110</td><td class="r">1,20,100</td><td class="src">End of day, 15:41 IST</td></tr>
+        <tr><td>NDTV Profit · Delhi</td><td class="r">1,31,040</td><td class="r">1,20,140</td><td class="src">Updated 9 Dec 2026</td></tr>
+        </tbody>
       </table>
     </div>
     <p class="tiny" style="margin:12px 0 0">Every row is a publisher's own Delhi retail figure, read on 9 December 2026. The band is <b class="num">₹650</b> wide — 0.50% of the lowest figure. None of these publishers is wrong; they are seven measurements, and only some of them tell you the hour.</p>
@@ -184,8 +192,8 @@
       <div>
         <div class="field">
           <label for="rate">Jeweller's rate, ₹ per 10 g</label>
-          <input id="rate" type="number" inputmode="decimal" value="120250" min="0" step="10">
-          <span class="hint" id="rateHint">Band is ₹1,31,040 – ₹1,31,690</span>
+          <input id="rate" type="number" inputmode="decimal" value="120400" min="0" step="10">
+          <span class="hint" id="rateHint">Band is ₹1,20,100 – ₹1,20,720 · median ₹1,20,250 · 5 publishers</span>
         </div>
         <div class="pair">
           <div class="field">
@@ -222,29 +230,29 @@
       <div>
         <table class="ledger">
           <tbody>
-            <tr><td>Metal value</td><td id="o_metal">—</td></tr>
+            <tr><td>Metal value</td><td id="o_metal">₹1,20,400.00</td></tr>
             <tr class="sub"><td id="o_metal_formula">rate × grams ÷ 10</td><td></td></tr>
-            <tr><td>Wastage</td><td id="o_wast">—</td></tr>
-            <tr><td>Making charge</td><td id="o_make">—</td></tr>
+            <tr><td>Wastage</td><td id="o_wast">₹0.00</td></tr>
+            <tr><td>Making charge</td><td id="o_make">₹14,448.00</td></tr>
             <tr class="sub"><td id="o_make_formula">(metal + wastage) × making%</td><td></td></tr>
-            <tr><td>GST 3% on metal + wastage</td><td id="o_gst1">—</td></tr>
-            <tr><td>GST 5% on making</td><td id="o_gst2">—</td></tr>
-            <tr><td>Hallmarking</td><td id="o_hall">—</td></tr>
-            <tr class="sum"><td>You pay</td><td id="o_total">—</td></tr>
-            <tr class="sub"><td>Effective rate per gram</td><td id="o_eff">—</td></tr>
+            <tr><td>GST 3% on metal + wastage</td><td id="o_gst1">₹3,612.00</td></tr>
+            <tr><td>GST 5% on making</td><td id="o_gst2">₹722.40</td></tr>
+            <tr><td>Hallmarking</td><td id="o_hall">₹45.00</td></tr>
+            <tr class="sum"><td>You pay</td><td id="o_total">₹1,39,227.40</td></tr>
+            <tr class="sub"><td>Effective rate per gram</td><td id="o_eff">₹13,922.74 / g</td></tr>
           </tbody>
         </table>
 
         <div class="kpi">
-          <div><div class="k">Metal, ₹/g</div><div class="v" id="k_metal">—</div></div>
-          <div><div class="k">Load over metal</div><div class="v" id="k_load">—</div></div>
-          <div><div class="k">Vs band median</div><div class="v" id="k_vs">—</div></div>
+          <div><div class="k">Metal, ₹/g</div><div class="v" id="k_metal">₹12,040</div></div>
+          <div><div class="k">Load over metal</div><div class="v" id="k_load">+15.6%</div></div>
+          <div><div class="k">Vs band median</div><div class="v" id="k_vs">+₹150</div></div>
         </div>
 
         <div class="verdict" id="verdict">
           <b>Where the quote sits</b>
-          <span class="big" id="verdictBig">—</span>
-          <div id="verdictText" style="margin-top:6px"></div>
+          <span class="big" id="verdictBig">Mid-band</span>
+          <div id="verdictText" style="margin-top:6px">The metal is priced inside the middle of this morning's range. Nothing here is unusual; the variable that will decide your bill is the making charge.</div>
         </div>
       </div>
     </div>
@@ -259,7 +267,15 @@
     <div class="tblwrap">
       <table>
         <thead><tr><th>Bullion-basis quote</th><th class="r">24K / 10 g</th><th>Stamp</th></tr></thead>
-        <tbody id="benchRows"></tbody>
+        <tbody id="benchRows">
+        <tr><td>MCX February futures (open)</td><td class="r">1,29,888</td><td class="src">09:00 IST — NDTV Profit</td></tr>
+        <tr><td>All India Bullion, Bengaluru</td><td class="r">1,29,800</td><td class="src">09:34 IST — Mint</td></tr>
+        <tr><td>NDTV Bullions, national</td><td class="r">1,29,840</td><td class="src">9 Dec 2026 — NDTV Profit</td></tr>
+        <tr><td>NDTV Bullions, Mumbai</td><td class="r">1,29,600</td><td class="src">08:55 IST — NDTV Profit</td></tr>
+        <tr><td>NDTV Bullions, Chennai</td><td class="r">1,29,980</td><td class="src">09:20 IST — NDTV Profit</td></tr>
+        <tr><td>NDTV Bullions, Bengaluru</td><td class="r">1,29,550</td><td class="src">13:16 IST — NDTV Profit</td></tr>
+        <tr><td>Business Today city table, Delhi</td><td class="r">1,29,650</td><td class="src">10:17 IST — Business Today</td></tr>
+        </tbody>
       </table>
     </div>
     <div class="pull">
@@ -390,24 +406,8 @@
   }
   var BANDS = {'24': bandFor('24'), '22': bandFor('22'), '18': null};
 
-  /* ---------- render band table ---------- */
-  var tb = document.getElementById('bandRows');
-  BAND.slice().sort(function(a,b){return b.r24-a.r24;}).forEach(function(x){
-    var tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+x.p+'</td>'+
-      '<td class="r">'+inr.format(x.r24)+'</td>'+
-      '<td class="r">'+(x.r22?inr.format(x.r22):'—')+'</td>'+
-      '<td class="src">'+x.t+'</td>';
-    tb.appendChild(tr);
-  });
-
-  /* ---------- render bullion table ---------- */
-  var bb = document.getElementById('benchRows');
-  BENCH.forEach(function(x){
-    var tr = document.createElement('tr');
-    tr.innerHTML = '<td>'+x.p+'</td><td class="r">'+inr.format(x.r)+'</td><td class="src">'+x.t+'</td>';
-    bb.appendChild(tr);
-  });
+  /* Both tables are static HTML so the page reads without JS; the data arrays above
+     stay the single source for the band maths and the ruler. */
 
   /* ---------- ruler ---------- */
   var ruler = document.getElementById('ruler');
