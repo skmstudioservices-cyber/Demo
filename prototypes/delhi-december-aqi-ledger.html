@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi December AQI Ledger 2015-2026 | airqualitynearme</title>
+<meta name="description" content="Delhi recorded AQI 130 on 8 December 2026, the lowest December reading since 2015. The year-by-year December table, an AQI band checker, and a ventilation-index test.">
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6672; --line:#dfe4ea; --bg:#f6f8fa; --card:#fff;
+    --mod:#0a7d4f; --warn:#a55a00; --bad:#a3231f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:14px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;font-size:15px}
+  .lede{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ink);
+    padding:16px 18px;margin:22px 0 26px;border-radius:4px}
+  .lede b{font-variant-numeric:tabular-nums}
+  h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:20px 0 6px}
+  p{margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin:14px 0}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px}
+  input[type=number]{width:100%;max-width:240px;padding:10px 12px;font-size:17px;
+    border:1px solid #c3ccd6;border-radius:5px;font-variant-numeric:tabular-nums;background:#fff}
+  input[type=number]:focus{outline:2px solid #1b6fd6;outline-offset:1px}
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .row>div{flex:1 1 200px}
+  .out{margin-top:16px;padding:14px 16px;border-radius:5px;background:#eef2f6;border:1px solid var(--line)}
+  .band{font-size:22px;font-weight:700;display:block;margin-bottom:4px}
+  .band.mod{color:var(--mod)} .band.mid{color:var(--warn)} .band.bad{color:var(--bad)}
+  .arith{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:14px;background:var(--card)}
+  caption{text-align:left;font-size:13px;color:var(--muted);padding:0 0 8px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:#eef2f6;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  td.n{font-variant-numeric:tabular-nums;font-weight:600}
+  tr.pending td{color:#8a939c;font-style:italic}
+  .pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);background:#fff}
+  .note{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:8px}
+  ul{padding-left:20px;margin:0 0 12px} li{margin-bottom:6px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+  footer p{margin:0 0 5px}
+  .src{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kicker">airqualitynearme &middot; Delhi &middot; 9 December 2026</p>
+  <h1>Delhi's December air, 2015 to 2026</h1>
+  <p class="sub">Every December's cleanest day, the wind behind the 2026 record, and the six days that reverse it.</p>
+</header>
+
+<div class="lede">
+  <p style="margin:0">On <b>8 December 2026</b> Delhi's 24-hour average AQI was <b>130</b> &mdash; the lowest December reading since CPCB records begin in 2015. The previous low was <b>139</b>, on 28 December 2024. That is <b>9 points</b> lower, about <b>6.5%</b>.</p>
+</div>
+
+<h2>1. The ledger</h2>
+<table>
+  <caption>December days at "moderate" AQI or better (101-200 band), by year. Unfilled cells are marked, not estimated.</caption>
+  <thead>
+    <tr><th scope="col">December</th><th scope="col">Moderate days</th><th scope="col">Lowest AQI</th><th scope="col">Date of low</th></tr>
+  </thead>
+  <tbody id="ledger">
+    <tr class="pending"><td>2015</td><td>&mdash;</td><td>178 / 166 / 140 on 24-26 Dec</td><td class="src">HT, 9 Dec 2026</td></tr>
+    <tr class="pending"><td>2016-2020</td><td>filling from CPCB archive</td><td>&mdash;</td><td class="src">Data Collector</td></tr>
+    <tr><td>2021</td><td class="n">0</td><td>&mdash;</td><td class="src">CPCB via IE, 8 Dec 2026</td></tr>
+    <tr class="pending"><td>2022</td><td>filling from CPCB archive</td><td>&mdash;</td><td class="src">Data Collector</td></tr>
+    <tr><td>2023</td><td class="n">0</td><td>&mdash;</td><td class="src">CPCB via IE, 8 Dec 2026</td></tr>
+    <tr><td>2024</td><td class="n">8</td><td class="n">139</td><td class="src">28 Dec &middot; CPCB via PTI</td></tr>
+    <tr><td>2025</td><td class="n">0</td><td>&mdash;</td><td class="src">CPCB via IE, 8 Dec 2026</td></tr>
+    <tr><td><b>2026 to 8 Dec</b></td><td class="n">2 <span class="pill">of 9 days</span></td><td class="n">130</td><td class="src">8 Dec &middot; CPCB via PTI</td></tr>
+  </tbody>
+</table>
+<p class="note">In three of the last five Decembers &mdash; 2021, 2023 and 2025 &mdash; Delhi did not record a single day at moderate AQI or better. Source: CPCB records reported by The Indian Express, 8 December 2026.</p>
+
+<h2>2. Check any AQI against the band</h2>
+<div class="card">
+  <label for="aqi">AQI value (CPCB 24-hour average)</label>
+  <input id="aqi" type="number" inputmode="numeric" min="0" max="500" value="130">
+  <div class="out" id="aqiOut" aria-live="polite"></div>
+  <p class="note" style="margin-top:14px">CPCB bands: good 0-50 &middot; satisfactory 51-100 &middot; moderate 101-200 &middot; poor 201-300 &middot; very poor 301-400 &middot; severe 401-500.</p>
+</div>
+
+<h2>3. Will the air clear or settle? The ventilation test</h2>
+<div class="card">
+  <div class="row">
+    <div>
+      <label for="vi">Ventilation index (m&sup2;/s)</label>
+      <input id="vi" type="number" min="0" max="60000" step="100" value="4500">
+    </div>
+    <div>
+      <label for="wind">Mean wind speed (kmph)</label>
+      <input id="wind" type="number" min="0" max="80" step="0.1" value="8">
+    </div>
+  </div>
+  <div class="out" id="viOut" aria-live="polite"></div>
+  <p class="note" style="margin-top:14px">Rule as used by Delhi's Air Quality Early Warning System reporting: a ventilation index below 6,000 m&sup2;/s together with an average wind speed below 10 kmph is unfavourable for dispersion.</p>
+</div>
+
+<h2>4. The six days that undo it</h2>
+<p>AQEWS forecasts Delhi back in the <b>poor</b> band (201-300) from <b>9 to 11 December 2026</b>, and poor through the following six days. The ventilation index was forecast at 7,000 m&sup2;/s on 8 December, 7,500 on 9 December, then <b>4,500 m&sup2;/s on 10 and 11 December</b>, with mixing depth around 1,000 m. (Business Standard, 8 December 2026.)</p>
+<table>
+  <caption>What actually changed on 7-8 December, in four numbers.</caption>
+  <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><td>Citywide AQI, 6 Dec &rarr; 7 Dec</td><td class="n">344 &rarr; 194</td><td class="src">CPCB via IE, 8 Dec</td></tr>
+    <tr><td>Citywide AQI, 8 Dec</td><td class="n">130</td><td class="src">CPCB via PTI, 8 Dec</td></tr>
+    <tr><td>PM2.5, Sunday &rarr; Monday</td><td class="n">~180 &rarr; ~60 &micro;g/m&sup3;</td><td class="src">Envirocatalysts via HT, 9 Dec</td></tr>
+    <tr><td>Delhi Airport mean wind, 7 Dec</td><td class="n">14.1 kmph</td><td class="src">Navdeep Dahiya via HT, 9 Dec</td></tr>
+    <tr><td>Ventilation index, 7 Dec</td><td class="n">17,500 m&sup2;/s</td><td class="src">AQEWS via IE, 8 Dec</td></tr>
+  </tbody>
+</table>
+<p>14.1 kmph was the highest daily mean wind at Delhi Airport for the first eight days of December across the last 11 years. This was a weather-driven clean-out, not a fall in emissions.</p>
+
+<footer>
+  <p><b>Sources.</b> CPCB daily bulletin via PTI, 8 December 2026. Hindustan Times, 9 December 2026. Business Standard, 8 December 2026. The Indian Express, 8 December 2026.</p>
+  <p>All AQI figures are 24-hour citywide averages unless stated. The December ledger is being completed from CPCB's daily bulletin archive; unfilled cells are marked, never estimated. No health advice is given on this page.</p>
+  <p>Built 9 December 2026 for airqualitynearme.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var bands = [
+    {max:50,  name:"Good",         cls:"mod", say:"Air quality is satisfactory and poses little or no risk."},
+    {max:100, name:"Satisfactory", cls:"mod", say:"Acceptable, with minor breathing discomfort for sensitive people."},
+    {max:200, name:"Moderate",     cls:"mid", say:"Acceptable for most people. Sensitive groups may feel discomfort on sustained exposure."},
+    {max:300, name:"Poor",         cls:"bad", say:"Breathing discomfort on prolonged exposure for most people."},
+    {max:400, name:"Very Poor",    cls:"bad", say:"Respiratory illness on prolonged exposure. This is Delhi's usual December band."},
+    {max:500, name:"Severe",       cls:"bad", say:"Affects healthy people and seriously impacts those with existing disease."}
+  ];
+  var aqi = document.getElementById("aqi"), out = document.getElementById("aqiOut");
+  function renderAqi(){
+    var v = parseFloat(aqi.value);
+    if (isNaN(v) || v < 0) { out.innerHTML = "Enter a number between 0 and 500."; return; }
+    v = Math.min(v, 500);
+    var b = bands[0];
+    for (var i=0;i<bands.length;i++){ if (v <= bands[i].max) { b = bands[i]; break; } }
+    var lo = 0;
+    for (var j=0;j<bands.length;j++){ if (bands[j] === b) break; lo = bands[j].max + 1; }
+    var pct = ((v - lo) / (b.max - lo) * 100);
+    if (pct < 0) pct = 0; if (pct > 100) pct = 100;
+    out.innerHTML =
+      '<span class="band ' + b.cls + '">AQI ' + v + ' &mdash; ' + b.name + '</span>' +
+      '<div>' + b.say + '</div>' +
+      '<div class="arith">band ' + lo + '-' + b.max + ' &middot; ' +
+      (v - lo) + ' above the floor &middot; ' + pct.toFixed(0) + '% through the band</div>';
+  }
+  aqi.addEventListener("input", renderAqi);
+  renderAqi();
+
+  var vi = document.getElementById("vi"), wind = document.getElementById("wind"), vout = document.getElementById("viOut");
+  function renderVi(){
+    var a = parseFloat(vi.value), w = parseFloat(wind.value);
+    if (isNaN(a) || isNaN(w)) { vout.innerHTML = "Enter both numbers."; return; }
+    var viOk = a >= 6000, windOk = w >= 10;
+    var verdict, cls, why;
+    if (viOk && windOk) { verdict = "Dispersive"; cls = "mod";
+      why = "Ventilation index is at or above 6,000 m\u00b2/s and wind is at or above 10 kmph. Pollution is being carried away."; }
+    else if (!viOk && !windOk) { verdict = "Unfavourable"; cls = "bad";
+      why = "Both tests fail: ventilation index below 6,000 m\u00b2/s and wind below 10 kmph. This is the combination AQEWS treats as unfavourable."; }
+    else { verdict = "Marginal"; cls = "mid";
+      why = (viOk ? "Ventilation is adequate but wind is under 10 kmph. " : "Wind is adequate but the ventilation index is under 6,000 m\u00b2/s. ") + "One of the two tests fails."; }
+    var head = (viOk ? "VI " + a.toLocaleString() + " \u2265 6,000" : "VI " + a.toLocaleString() + " &lt; 6,000") +
+               " &middot; wind " + w + " kmph " + (windOk ? "\u2265 10" : "&lt; 10");
+    vout.innerHTML = '<span class="band ' + cls + '">' + verdict + '</span><div>' + why + '</div>' +
+                     '<div class="arith">' + head + '</div>';
+  }
+  vi.addEventListener("input", renderVi);
+  wind.addEventListener("input", renderVi);
+  renderVi();
+})();
+</script>
+</body>
+</html>
