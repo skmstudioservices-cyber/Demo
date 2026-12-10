@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Gold rate today: the round-trip loss — what a 22K chain costs and what you get back</title>
+<meta name="description" content="On 10 December 2026 gold rate today is India's most-searched term of the year. Enter today's rate, weight and making charges: this page prices the whole bill and then prices the buyback, so you can see the money that does not come back.">
+<style>
+  :root{
+    --paper:#f7f1e4;
+    --slip:#fffdf7;
+    --recess:#efe6d4;
+    --ink:#171310;
+    --ink2:#453b30;
+    --dim:#7a6d5c;
+    --rule:#ddd0b8;
+    --rule2:#c9b995;
+    --gold:#8a6414;
+    --gold-soft:#f0e3c4;
+    --loss:#9c1f1f;
+    --loss-soft:#f6dedb;
+    --keep:#2f6350;
+    --keep-soft:#dfe9e3;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#15120e; --slip:#1c1813; --recess:#241f18;
+      --ink:#f3ebdd; --ink2:#cfc3ae; --dim:#9b8e7b;
+      --rule:#332b21; --rule2:#4a3f31;
+      --gold:#d5a44a; --gold-soft:#2e2517;
+      --loss:#e88b80; --loss-soft:#3a2220;
+      --keep:#8ec7ae; --keep-soft:#1e2f28;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.62 var(--sans);
+    background-image:linear-gradient(180deg, rgba(138,100,20,.06), transparent 340px);
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+  .kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  header{padding:44px 0 26px;border-bottom:2px solid var(--ink);margin-bottom:0}
+  h1{font:400 clamp(1.9rem,4.6vw,3.05rem)/1.06 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:24ch}
+  h1 em{font-style:italic;color:var(--gold)}
+  .standfirst{color:var(--ink2);max-width:60ch;margin:0 0 22px;font-size:1.03rem}
+  .stamp{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:12px}
+  .stamp b{color:var(--ink);font-weight:600}
+
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid var(--rule2);border-top:none;background:var(--slip);margin-bottom:34px}
+  .hero > div{padding:24px 26px}
+  .hero .right{border-left:1px dashed var(--rule2);background:var(--recess)}
+  .hl{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+  .bignum{font:400 clamp(2.2rem,5vw,3.2rem)/1 var(--serif);letter-spacing:-.02em;margin:0 0 6px;font-variant-numeric:tabular-nums}
+  .bignum.loss{color:var(--loss)}
+  .sub{color:var(--dim);font-size:.88rem;margin:0}
+  .hero .rate{font:400 1.6rem/1.2 var(--serif);margin:0 0 4px;font-variant-numeric:tabular-nums}
+
+  h2{font:400 clamp(1.35rem,2.6vw,1.75rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 8px}
+  .seclabel{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  .seclabel::before{content:"";width:22px;height:1px;background:var(--gold)}
+  section{margin:0 0 40px}
+  .lede{color:var(--ink2);max-width:66ch;margin:0 0 20px}
+
+  .panel{border:1px solid var(--rule2);background:var(--slip);padding:22px 24px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  .grid2 > *{min-width:0}
+
+  .field{margin-bottom:13px}
+  .field label{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .field input,.field select{
+    width:100%;padding:9px 10px;font:15px/1.3 var(--mono);
+    color:var(--ink);background:var(--paper);border:1px solid var(--rule2);border-radius:2px;
+    font-variant-numeric:tabular-nums;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .field .hint{font:11.5px/1.4 var(--sans);color:var(--dim);margin-top:4px}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:right;padding:8px 9px;border-bottom:1px solid var(--rule)}
+  th{font:600 10px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule2)}
+  th:first-child,td:first-child{text-align:left}
+  td{font-variant-numeric:tabular-nums}
+  tr.total td{font-weight:600;border-top:2px solid var(--ink);border-bottom:none;padding-top:10px}
+  tr.minus td{color:var(--loss)}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tbl-scroll table{min-width:520px}
+
+  .note{border-left:3px solid var(--gold);background:var(--gold-soft);padding:14px 16px;font-size:.92rem;margin:18px 0 0}
+  .note strong{color:var(--gold)}
+  .note.alert{border-left-color:var(--loss);background:var(--loss-soft)}
+  .note.alert strong{color:var(--loss)}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin:0}
+
+  .bar{height:9px;display:flex;border:1px solid var(--rule2);margin:14px 0 6px;border-radius:1px;overflow:hidden}
+  .bar span{display:block;height:100%}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font:11px/1.4 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.07em}
+  .legend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+
+  details{border-bottom:1px solid var(--rule);padding:12px 0}
+  details summary{cursor:pointer;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font:400 1.1rem/1 var(--mono);color:var(--gold)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 2px;color:var(--ink2);font-size:.93rem}
+
+  .src{font-size:.85rem;color:var(--dim)}
+  .src a{color:var(--gold)}
+  footer{border-top:1px solid var(--rule2);margin-top:12px;padding-top:18px;font-size:.83rem;color:var(--dim)}
+  .disclaim{background:var(--recess);border:1px solid var(--rule2);padding:14px 16px;font-size:.86rem;color:var(--ink2);margin-top:18px}
+  .pill{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--rule2)}
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr}
+    .hero .right{border-left:none;border-top:1px dashed var(--rule2)}
+    .grid2{grid-template-columns:1fr;gap:20px}
+    .wrap{padding:0 15px 56px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · gold rate today · 10 December 2026</div>
+  <h1>Gold rate today, and <em>the money that does not come back</em></h1>
+  <p class="standfirst">India's most-searched term of 2026 is a price check. The price on the board is not what you pay, and what you pay is not what you get back. This page prices both sides of one purchase, in one city, on one morning.</p>
+  <div class="stamp">
+    <span>Rates captured <b>10 Dec 2026, 06:10 IST</b></span>
+    <span>Board source <b>Bullion.co.in via NDTV Profit</b></span>
+    <span>Hallmark fee <b>₹75 per article, BIS, 14 Sep 2026</b></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="left">
+    <div class="hl">22K gold, Delhi, per 10 g</div>
+    <p class="rate">₹1,18,938</p>
+    <p class="sub">Metal only. No making charge, no wastage, no GST, no hallmarking.</p>
+  </div>
+  <div class="right">
+    <div class="hl">A 10 g chain, bought and sold back the same day</div>
+    <p class="bignum loss" id="heroLoss">₹28,323</p>
+    <p class="sub" id="heroLossSub">19.71% of the bill never comes back. Gold has to rise 24.55% before selling back breaks even.</p>
+  </div>
+</div>
+
+<section>
+  <p class="seclabel">01 · The bill</p>
+  <h2>Six lines, and only one of them is gold</h2>
+  <p class="lede">A jeweller's invoice for a plain 22K chain has six components. Four of them exist because the metal was worked on, one is a tax, and one is a fee the jeweller pays to a hallmarking centre and passes on. Set the inputs to match a quote you have been given.</p>
+
+  <div class="panel">
+    <div class="grid2">
+      <div>
+        <div class="field">
+          <label for="city">City (sets today's rate)</label>
+          <select id="city">
+            <option value="Delhi" selected>Delhi — ₹1,18,938 / 10 g (22K)</option>
+            <option value="Mumbai">Mumbai — ₹1,19,148 / 10 g (22K)</option>
+            <option value="Chennai">Chennai — ₹1,19,488 / 10 g (22K)</option>
+            <option value="Kolkata">Kolkata — ₹1,18,983 / 10 g (22K)</option>
+            <option value="Bengaluru">Bengaluru — ₹1,19,240 / 10 g (22K)</option>
+            <option value="Hyderabad">Hyderabad — ₹1,19,332 / 10 g (22K)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="purity">Purity</label>
+          <select id="purity">
+            <option value="22" selected>22K (916)</option>
+            <option value="24">24K (999)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="grams">Net gold weight (grams)</label>
+          <input id="grams" type="number" min="0.5" max="2000" step="0.5" value="10">
+        </div>
+        <div class="field">
+          <label for="rate">Rate per 10 g (₹, editable)</label>
+          <input id="rate" type="number" min="1" step="1" value="118938">
+          <div class="hint">Overwrite this with the rate your jeweller quoted. Everything below recomputes.</div>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="making">Making charge (% of metal value)</label>
+          <input id="making" type="number" min="0" max="60" step="0.5" value="12">
+          <div class="hint">Published 2026 ranges: plain chain 6–10%, standard necklace 10–14%, bridal 15–25%.</div>
+        </div>
+        <div class="field">
+          <label for="wastage">Wastage (% of metal value)</label>
+          <input id="wastage" type="number" min="0" max="30" step="0.5" value="5">
+          <div class="hint">916 gold is usually billed 3–7%. Some jewellers fold it into making.</div>
+        </div>
+        <div class="field">
+          <label for="hall">Hallmarking fee (₹ per article)</label>
+          <input id="hall" type="number" min="0" max="500" step="5" value="75">
+          <div class="hint">₹75 since 14 Sep 2026. Most calculators online still use ₹45.</div>
+        </div>
+        <div class="field">
+          <label for="ded">Buyback deduction (% of metal value)</label>
+          <input id="ded" type="number" min="0" max="20" step="0.5" value="3">
+          <div class="hint">Published policies on 10 Dec 2026 range from 0% to 5% of the gold value.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="grid2">
+      <div>
+        <table>
+          <tbody>
+            <tr><td>Metal value</td><td id="o-metal">—</td></tr>
+            <tr><td>Wastage</td><td id="o-waste">—</td></tr>
+            <tr><td>Making charge</td><td id="o-make">—</td></tr>
+            <tr><td>GST 3% on metal + wastage</td><td id="o-gst1">—</td></tr>
+            <tr><td>GST 5% on making charge</td><td id="o-gst2">—</td></tr>
+            <tr><td>Hallmarking fee</td><td id="o-hall">—</td></tr>
+            <tr class="total"><td>Bill you pay</td><td id="o-bill">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <tbody>
+            <tr><td>What the jeweller pays back</td><td id="o-back">—</td></tr>
+            <tr class="minus"><td>Round-trip loss</td><td id="o-loss">—</td></tr>
+            <tr class="minus"><td>Loss as % of the bill</td><td id="o-losspct">—</td></tr>
+            <tr><td>Effective cost per gram paid</td><td id="o-perg">—</td></tr>
+            <tr><td>Rate rise needed to break even</td><td id="o-breakeven">—</td></tr>
+            <tr><td>Break-even 22K rate / 10 g</td><td id="o-berate">—</td></tr>
+          </tbody>
+        </table>
+        <div class="bar" id="bar" aria-hidden="true"></div>
+        <div class="legend">
+          <span><i style="background:var(--keep)"></i>comes back</span>
+          <span><i style="background:var(--loss)"></i>does not</span>
+        </div>
+      </div>
+    </div>
+    <div class="note" id="verdictNote"><p><strong>Read the second column as a fact, not a warning.</strong> Making, wastage, GST and the hallmark fee are charges for a service and a tax. No published buyback policy in India refunds them.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="seclabel">02 · The board</p>
+  <h2>The same chain, six cities, one morning</h2>
+  <p class="lede">Same weight, same making charge, same fee — only the city rate changes. The rupee loss moves with the rate. The percentage does not: it is set by the charges, not by the gold price.</p>
+  <div class="tbl-scroll">
+    <table id="board">
+      <thead>
+        <tr><th>City</th><th>24K / 10 g</th><th>22K / 10 g</th><th>vs cheapest</th><th>Bill</th><th>Buyback</th><th>Loss</th><th>Loss %</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="src" style="margin-top:10px">Rates: Bullion.co.in, published by NDTV Profit, 10 December 2026, 06:10 IST. Cheapest 22K city on this morning: Delhi, ₹1,18,938 per 10 g. Chennai is ₹550 per 10 g dearer on the metal — ₹5,500 on 100 g, before making, wastage and GST.</p>
+</section>
+
+<section>
+  <p class="seclabel">03 · The fee that changed</p>
+  <h2>₹45 became ₹75 on 14 September 2026</h2>
+  <p class="lede">The Bureau of Indian Standards raised the hallmarking fee for a gold article from ₹45 to ₹75 under the BIS (Hallmarking) Amendment Regulations, 2026, in force from 14 September 2026. The minimum fee for a consignment stayed at ₹200. The silver fee stayed at ₹35.</p>
+  <div class="note alert">
+    <p><strong>Most gold calculators on the Indian web still use ₹45.</strong> On a single article that understates the bill by ₹30 — small, but it is the kind of line that makes a reader distrust the rest of the page. This build uses ₹75 and shows the change date next to it.</p>
+  </div>
+  <p class="src" style="margin-top:12px">Sources: BIS Hallmarking FAQs, bis.gov.in (₹45 per article, ₹200 minimum consignment); Economic Times, 16 September 2026, reporting the Amendment Regulations, 2026 raising the fee to ₹75 per gold article from 14 September 2026.</p>
+</section>
+
+<section>
+  <p class="seclabel">04 · Method</p>
+  <h2>Every line, in arithmetic you can re-run</h2>
+  <div class="panel">
+    <p style="margin:0 0 14px;font-family:var(--mono);font-size:.86rem;line-height:1.9;overflow-wrap:break-word">
+      metal = rate × grams ÷ 10<br>
+      wastage = metal × w<br>
+      making = metal × m<br>
+      GST = 0.03 × (metal + wastage) + 0.05 × making<br>
+      bill = metal + wastage + making + GST + hallmark<br>
+      buyback = metal × (1 − d)<br>
+      loss = bill − buyback<br>
+      break-even rise = bill ÷ (1 − d) ÷ (rate × grams ÷ 10) − 1
+    </p>
+    <p class="src" style="margin:0">GST split: 3% on the metal and 3% on wastage, 5% on the making charge as a service. Some jewellers bill a flat 3% on the whole bill instead — if your invoice shows one GST line, divide it by your subtotal before trusting the total.</p>
+  </div>
+</section>
+
+<section>
+  <p class="seclabel">05 · Questions</p>
+  <h2>What people actually ask</h2>
+  <details open>
+    <summary>Why is the buyback so much lower than the price I paid?</summary>
+    <p>Because four of the six lines are not gold. Making, wastage, GST and the hallmarking fee pay for labour, metal lost in fabrication, tax and a BIS fee. A buyback prices the metal only. At today's Delhi rate with a 12% making charge and 5% wastage, ₹28,323 of a ₹1,43,693 bill — 19.71% — does not come back.</p>
+  </details>
+  <details>
+    <summary>Does buying in a cheaper city actually save money?</summary>
+    <p>Only the metal part changes. On 10 December 2026 the 22K spread between the cheapest and dearest of these six cities was ₹550 per 10 g — ₹4,298 on 100 g at the same making charge. Travel and courier costs usually exceed that on small purchases, and the spread moves daily.</p>
+  </details>
+  <details>
+    <summary>What is the hallmarking fee now?</summary>
+    <p>₹75 per gold article, in force from 14 September 2026 under the BIS (Hallmarking) Amendment Regulations, 2026, up from ₹45. The minimum per consignment remains ₹200. For silver articles it is ₹35 per article.</p>
+  </details>
+  <details>
+    <summary>How much does gold have to rise before I break even?</summary>
+    <p>With a 12% making charge, 5% wastage and a 3% buyback deduction, the metal rate has to rise about 24.55% before the buyback equals what you paid. That figure falls sharply if you negotiate the making charge down: at 8% making and 3% wastage it is about 18.10%.</p>
+  </details>
+  <details>
+    <summary>Is this investment advice?</summary>
+    <p>No. This page does arithmetic on a published retail rate and a stated set of charges. It does not forecast a price, and it should not be used as one.</p>
+  </details>
+</section>
+
+<section>
+  <p class="seclabel">06 · Sources</p>
+  <h2>Every number, with its date</h2>
+  <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>Figure</th><th style="text-align:left">Source</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td style="text-align:left">City 24K / 22K rates</td><td style="text-align:left">Bullion.co.in via NDTV Profit, "Gold Rate Today … On December 10"</td><td>10 Dec 2026, 06:10 IST</td></tr>
+        <tr><td style="text-align:left">"Gold rate today" No.1 trending search in India</td><td style="text-align:left">Google Year in Search 2026, India edition; Economic Times, 9 Dec 2026</td><td>9 Dec 2026</td></tr>
+        <tr><td style="text-align:left">Making charge ranges</td><td style="text-align:left">DigiRake making-charge table; Aditya Birla Capital, 14 Oct 2024</td><td>2026 / 2024</td></tr>
+        <tr><td style="text-align:left">Wastage 3–7% for 916 gold</td><td style="text-align:left">IIFL Finance, "Gold Jewellery Making Charges &amp; Wastage"</td><td>24 May 2024</td></tr>
+        <tr><td style="text-align:left">GST 3% on metal, 5% on making</td><td style="text-align:left">Aditya Birla Capital, "Making Charges on Gold"</td><td>14 Oct 2024</td></tr>
+        <tr><td style="text-align:left">Hallmarking ₹75 per gold article from 14 Sep 2026</td><td style="text-align:left">Economic Times, BIS (Hallmarking) Amendment Regulations, 2026</td><td>16 Sep 2026</td></tr>
+        <tr><td style="text-align:left">Buyback 97% of gold value; making, wastage, GST not refunded</td><td style="text-align:left">PCJ Jeweller buyback policy; Talla Jewellers buyback policy</td><td>accessed 10 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="disclaim">
+    <strong>Reference arithmetic, not advice.</strong> Rates are a single published capture from one morning and one publisher. Your jeweller's rate, making charge and buyback terms will differ; enter them above and the page will price your case instead of this one. This page does not predict gold prices.
+  </div>
+</section>
+
+<footer>
+  Built 10 December 2026 by SKM Studio · staging build, not indexed · rates captured, not live · <span class="pill">staging</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CITY = {
+    Delhi:      {r24:129750, r22:118938},
+    Mumbai:     {r24:129980, r22:119148},
+    Chennai:    {r24:130350, r22:119488},
+    Kolkata:    {r24:129800, r22:118983},
+    Bengaluru:  {r24:130080, r22:119240},
+    Hyderabad:  {r24:130180, r22:119332}
+  };
+  var GST_METAL = 0.03, GST_MAKING = 0.05;
+
+  function inr(n){
+    var v = Math.round(n);
+    return "₹" + v.toLocaleString("en-IN");
+  }
+  function inr2(n){
+    return "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function pct(n){ return n.toFixed(2) + "%"; }
+
+  function calc(rate10, grams, mkPct, waPct, hall, dedPct){
+    var metal = rate10 * grams / 10;
+    var waste = metal * waPct / 100;
+    var make  = metal * mkPct / 100;
+    var gst1  = (metal + waste) * GST_METAL;
+    var gst2  = make * GST_MAKING;
+    var bill  = metal + waste + make + gst1 + gst2 + hall;
+    var back  = metal * (1 - dedPct / 100);
+    var loss  = bill - back;
+    return {
+      metal:metal, waste:waste, make:make, gst1:gst1, gst2:gst2, hall:hall,
+      bill:bill, back:back, loss:loss,
+      lossPct: bill > 0 ? loss / bill * 100 : 0,
+      perGram: grams > 0 ? bill / grams : 0,
+      breakEvenRise: metal > 0 ? (bill / (1 - dedPct / 100)) / metal * 100 - 100 : 0,
+      breakEvenRate: (1 - dedPct / 100) > 0 ? bill / (1 - dedPct / 100) : 0
+    };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cityEl=$("city"), purityEl=$("purity"), gramsEl=$("grams"), rateEl=$("rate"),
+      mkEl=$("making"), waEl=$("wastage"), hallEl=$("hall"), dedEl=$("ded");
+
+  function num(el, dflt){
+    var v = parseFloat(el.value);
+    return isFinite(v) ? v : dflt;
+  }
+
+  function syncRate(){
+    var c = CITY[cityEl.value];
+    if(!c) return;
+    rateEl.value = purityEl.value === "24" ? c.r24 : c.r22;
+  }
+
+  function render(){
+    var rate10 = num(rateEl, 118938);
+    var grams  = num(gramsEl, 10);
+    var mk     = num(mkEl, 12);
+    var wa     = num(waEl, 5);
+    var hall   = num(hallEl, 75);
+    var ded    = num(dedEl, 3);
+
+    var r = calc(rate10, grams, mk, wa, hall, ded);
+
+    $("o-metal").textContent = inr2(r.metal);
+    $("o-waste").textContent = inr2(r.waste);
+    $("o-make").textContent  = inr2(r.make);
+    $("o-gst1").textContent  = inr2(r.gst1);
+    $("o-gst2").textContent  = inr2(r.gst2);
+    $("o-hall").textContent  = inr2(r.hall);
+    $("o-bill").textContent  = inr2(r.bill);
+    $("o-back").textContent  = inr2(r.back);
+    $("o-loss").textContent  = "−" + inr2(r.loss);
+    $("o-losspct").textContent = pct(r.lossPct);
+    $("o-perg").textContent  = inr2(r.perGram);
+    $("o-breakeven").textContent = "+" + pct(r.breakEvenRise);
+    $("o-berate").textContent = inr(r.breakEvenRate);
+
+    $("heroLoss").textContent = inr(r.loss);
+    $("heroLossSub").textContent =
+      pct(r.lossPct) + " of the bill never comes back. Gold has to rise " +
+      pct(r.breakEvenRise) + " before selling back breaks even.";
+
+    var keepPct = r.bill > 0 ? Math.max(0, Math.min(100, r.back / r.bill * 100)) : 0;
+    $("bar").innerHTML =
+      '<span style="width:' + keepPct.toFixed(2) + '%;background:var(--keep)"></span>' +
+      '<span style="width:' + (100 - keepPct).toFixed(2) + '%;background:var(--loss)"></span>';
+
+    var cheapest = Infinity, i;
+    for(i in CITY){ if(CITY[i].r22 < cheapest) cheapest = CITY[i].r22; }
+
+    var rows = "", order = ["Delhi","Mumbai","Chennai","Kolkata","Bengaluru","Hyderabad"];
+    for(i = 0; i < order.length; i++){
+      var name = order[i], c = CITY[name];
+      var cityRate = purityEl.value === "24" ? c.r24 : c.r22;
+      var cr = calc(cityRate, grams, mk, wa, hall, ded);
+      var prem = c.r22 - cheapest;
+      rows += "<tr>" +
+        "<td>" + name + "</td>" +
+        "<td>" + inr(c.r24) + "</td>" +
+        "<td>" + inr(c.r22) + "</td>" +
+        "<td>" + (prem === 0 ? "—" : "+" + inr(prem)) + "</td>" +
+        "<td>" + inr(cr.bill) + "</td>" +
+        "<td>" + inr(cr.back) + "</td>" +
+        "<td style=\"color:var(--loss)\">" + inr(cr.loss) + "</td>" +
+        "<td>" + pct(cr.lossPct) + "</td>" +
+      "</tr>";
+    }
+    document.querySelector("#board tbody").innerHTML = rows;
+
+    var note = $("verdictNote");
+    if(mk + wa === 0){
+      note.className = "note";
+      note.innerHTML = "<p><strong>Making and wastage are both zero.</strong> You are still paying GST on the metal and the hallmarking fee, so the round trip is not free — check the loss line.</p>";
+    } else if(mk + wa > 25){
+      note.className = "note alert";
+      note.innerHTML = "<p><strong>That is a heavy charge stack.</strong> Making plus wastage above 25% is bridal or hand-set territory. On a plain chain, ask for the per-gram rate instead of a percentage — the two are not the same number.</p>";
+    } else {
+      note.className = "note";
+      note.innerHTML = "<p><strong>Read the second column as a fact, not a warning.</strong> Making, wastage, GST and the hallmark fee are charges for a service and a tax. No published buyback policy in India refunds them.</p>";
+    }
+  }
+
+  cityEl.addEventListener("change", function(){ syncRate(); render(); });
+  purityEl.addEventListener("change", function(){ syncRate(); render(); });
+  [gramsEl, rateEl, mkEl, waEl, hallEl, dedEl].forEach(function(el){
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

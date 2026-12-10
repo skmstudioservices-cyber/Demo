@@ -1,0 +1,28 @@
+{
+  "slug": "gold-rate-today",
+  "title": "Gold rate today: the round-trip loss",
+  "concept": "Gold rate today - the 2M-a-day India search the portfolio does not own (NEW NICHE)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "NEW NICHE",
+  "target_url_path": "/gold-rate-today/",
+  "tier": "T1",
+  "score": 41,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-10",
+  "publish_by": "2026-12-12",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://blog.google/intl/en-in/products/indias-year-in-search-2026-moments-looks-and-memes-that-trended-this-year/",
+  "source_date": "2026-12-09",
+  "formula": "metal = rate_per_10g * grams / 10; wastage = metal * w; making = metal * m; gst = 0.03 * (metal + wastage) + 0.05 * making; bill = metal + wastage + making + gst + hallmark; buyback = metal * (1 - d); loss = bill - buyback; loss_pct = loss / bill; break_even_rise = bill / (1 - d) / metal - 1",
+  "sample_run": "Delhi, 10 g, 22K at Rs 1,18,938 per 10 g (Bullion.co.in via NDTV Profit, 10 Dec 2026, 06:10 IST), making 12%, wastage 5%, hallmark Rs 75 (BIS, 14 Sep 2026), buyback deduction 3%: metal = 118938.00; wastage = 118938 x 0.05 = 5946.90; making = 118938 x 0.12 = 14272.56; GST = 0.03 x 124884.90 (3746.55) + 0.05 x 14272.56 (713.63) = 4460.18; bill = 118938.00 + 5946.90 + 14272.56 + 4460.18 + 75 = Rs 1,43,692.63; buyback = 118938 x 0.97 = Rs 1,15,369.86; loss = Rs 28,322.77 = 19.71% of the bill; break-even rate = 143692.63 / 0.97 = Rs 1,48,136.74 per 10 g = +24.55%.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on the host site's own stack - mapsnearme's Astro city template is the fastest host because it already carries jeweller listings - and merge it with the existing gold-quote-band-checker block on the same /gold-rate-today/ path, retiring that build's stale Rs 45 hallmarking fee. Wire a daily cron: one row per city per publisher per day into D1, with the capture timestamp stored and printed. Keep the round-trip calculator client-side so the page needs no API to answer. Take the SEO title, meta description and the three JSON-LD blocks (WebApplication, FAQPage, Dataset) from spec.md, add the URL to sitemap.xml and llms.txt, and keep the not-advice line above the fold. Re-capture the city board every morning before 09:00 IST or the page is wrong by lunchtime.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

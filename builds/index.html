@@ -476,6 +476,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/gold-loan-ltv-rescue/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Gold rate today: the round-trip loss</h2><span class="pill">staging</span></div>
+      <p class="concept">Gold rate today - the 2M-a-day India search the portfolio does not own (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-today/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>metal = rate_per_10g * grams / 10; wastage = metal * w; making = metal * m; gst = 0.03 * (metal + wastage) + 0.05 * making; bill = metal + wastage + making + gst + hallmark; buyback = metal * (1 - d); loss = bill - buyback; loss_pct = loss / bill; break_even_rise = bill / (1 - d) / metal - 1</dd></div>
+        <div><dt>Sample</dt><dd>Delhi, 10 g, 22K at Rs 1,18,938 per 10 g (Bullion.co.in via NDTV Profit, 10 Dec 2026, 06:10 IST), making 12%, wastage 5%, hallmark Rs 75, buyback deduction 3%: metal = 118938.00; wastage = 5946.90; making = 14272.56; GST = 0.03 x 124884.90 (3746.55) + 0.05 x 14272.56 (713.63) = 4460.18; bill = Rs 1,43,692.63; buyback = 118938 x 0.97 = Rs 1,15,369.86; loss = Rs 28,322.77 = 19.71% of the bill; break-even rate = 143692.63 / 0.97 = Rs 1,48,136.74 per 10 g = +24.55%.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-rate-today/">Open build</a>
+        <a href="/builds/tools/gold-rate-today/spec.md">Spec</a>
+        <a href="/builds/tools/gold-rate-today/draft.md">Draft</a>
+        <a href="/builds/tools/gold-rate-today/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Same morning, seven prices — does your jeweller's quote sit inside the band?</h2><span class="pill">staging</span></div>
       <p class="concept">Same day, seven prices — the gold-rate spread board (NEW NICHE, winner)</p>
       <dl>
