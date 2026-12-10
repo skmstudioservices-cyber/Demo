@@ -59,3 +59,7 @@ Drop the Fed framing and keep the arithmetic: publish it as 'what a 25bp move do
 ## Re-score — 9 December 2026 (12:05 IST run)
 
 Refreshed on the day the decision lands. **28/45 to 29/45, still PARK.** The Fed decision is due tonight and the asset cannot be live before it, so the window has closed rather than opened. What changed: "fed meeting interest rates" was #3 on India's Google Trends at a 2,000 traffic score on 9 December 2026 (glyphsignal.com/google-trends/in; stanrunge.dev Google Trends IN), and gold was flat at Rs 13,102/24K with dealers explicitly waiting on the Fed and on wedding-season demand (Good Returns, 9 December 2026). Verdict unchanged: the durable version is the next Fed date, 27 January 2027, which already has its own card at BUILD NEXT 30/45.
+
+## Re-score — 10 December 2026 (09:15 IST run)
+
+Refreshed the morning after the decision. **29/45 to 30/45, still PARK.** The Fed raised 25 bps to 4.00-4.25% on 9 December 2026, announced 12:30 am IST on 10 December, as widely expected (Mathrubhumi English, 10 December 2026). The pre-decision levels a page would have needed: IBJA 999 gold Rs 1,29,053 per 10g on 8 December excluding GST, MCX February gold Rs 1,30,192 on 8 December, spot gold $3,743.83/oz on 9 December, USD/INR close 92.5350 on 8 December (Moneycontrol, 9 December 2026; Mint, 8 December 2026). The window closed rather than opened: a pre-decision explainer was worthless by 10 December. The durable version is the 27 January 2027 card, which already exists at BUILD NEXT 30/45.
