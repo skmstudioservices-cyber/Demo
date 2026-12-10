@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SETU Scoreboard — score your firm against RBI's quantum survey</title>
+<meta name="description" content="RBI's SETU framework wants full post-quantum migration across BFSI by December 2029. Seven questions, a score out of 100, and the six survey numbers behind it.">
+<style>
+  :root{
+    --ink:#12161c; --muted:#5b6672; --line:#dfe4ea; --bg:#f6f7f9; --card:#ffffff;
+    --accent:#0b5cd5; --accent-soft:#e8f0fd; --warn:#b4341c; --good:#0d6b3f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 72px}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  h1{font-size:30px;line-height:1.22;margin:0 0 12px;letter-spacing:-.01em}
+  .lede{font-size:17px;color:#2b333d;margin:0 0 14px;max-width:62ch}
+  .stamp{display:inline-block;font-size:12px;background:var(--accent-soft);color:#0b3f8f;
+    border:1px solid #c9dcfa;border-radius:999px;padding:3px 10px}
+  h2{font-size:19px;margin:34px 0 10px}
+  p{margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 20px 6px;margin:16px 0}
+  .q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eef1f5}
+  .q:last-child{border-bottom:0}
+  .q .txt{flex:1}
+  .q .lb{font-weight:600;display:block}
+  .q .why{font-size:14px;color:var(--muted);margin:2px 0 0}
+  .q .w{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
+  .sw{display:flex;gap:6px;margin-top:8px}
+  .sw button{font:inherit;font-size:14px;padding:5px 14px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);cursor:pointer}
+  .sw button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .out{background:#0f1720;color:#eef2f7;border-radius:12px;padding:22px;margin:18px 0}
+  .out .big{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .out .of{font-size:15px;color:#9fb0c2}
+  .band{font-size:15px;margin-top:10px;color:#cfe0f5}
+  .work{margin-top:14px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:#a8bbcf;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 16px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar{height:8px;background:#e6ebf1;border-radius:4px;overflow:hidden;min-width:80px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .note{font-size:14px;color:var(--muted)}
+  ul.tl{list-style:none;padding:0;margin:6px 0 14px}
+  ul.tl li{border-left:3px solid var(--accent);padding:2px 0 12px 14px;margin-left:4px}
+  ul.tl strong{display:block;font-size:15px}
+  details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 4px;color:#2b333d}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer a{color:var(--accent)}
+  @media (max-width:520px){h1{font-size:25px}.out .big{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">SETU Scoreboard · skmtools prototype</p>
+  <h1>RBI says two-thirds of Indian financial firms cannot list their own encryption. Can you?</h1>
+  <p class="lede">RBI's Q-SAFE expert committee released <strong>SETU</strong> on 9 December 2026: 21 recommendations, and full post-quantum cryptography adoption across banks, NBFCs and payment operators by <strong>December 2029</strong>. Answer seven questions to see where you sit against the survey of 80 firms it is built on.</p>
+  <p class="stamp">Prototype · not an audit · scores are ours, not RBI's</p>
+</header>
+
+<h2>1. The seven questions</h2>
+<p class="note">Each answer is worth a fixed number of points. The weights are ours — they are not RBI's — and they are printed next to every question so you can disagree with them.</p>
+
+<div class="card" id="qs"></div>
+
+<div class="out" aria-live="polite">
+  <div><span class="big" id="score">0</span> <span class="of">/ 100</span></div>
+  <div class="band" id="band">Not started — no inventory, no owner, no policy.</div>
+  <div class="work" id="work"></div>
+</div>
+
+<h2>2. How the score is built</h2>
+<p>Score = the sum of the weights of every question you answered <em>yes</em>. Seven questions, weights 15 + 10 + 20 + 15 + 10 + 15 + 15 = <strong>100</strong>.</p>
+<table>
+  <thead><tr><th>Band</th><th class="num">Score</th><th>What it means against the 2029 deadline</th></tr></thead>
+  <tbody>
+    <tr><td>Not started</td><td class="num">0–39</td><td>You are in the 56% of firms RBI surveyed that had not begun PQC adoption.</td></tr>
+    <tr><td>Inventory phase</td><td class="num">40–69</td><td>You can name some of your cryptography. SETU's short-term actions run to December 2027.</td></tr>
+    <tr><td>Migration-ready</td><td class="num">70–89</td><td>You have evaluated algorithms and can plan a cutover. Medium-term actions run to December 2028.</td></tr>
+    <tr><td>Ahead of the deadline</td><td class="num">90–100</td><td>You are in the minority. Long-term actions close at December 2029.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. The six numbers you are being scored against</h2>
+<p>All six are from RBI's survey of 80 financial-sector entities, published in the Q-SAFE report on 9 December 2026. The bar shows the share of firms that <em>fail</em> the test.</p>
+<table>
+  <thead><tr><th>Test</th><th style="width:130px">Share failing</th><th class="num">Figure</th></tr></thead>
+  <tbody>
+    <tr><td>No inventory of cryptography inside third-party apps, vendor products and cloud</td><td><div class="bar"><i style="width:84%"></i></div></td><td class="num">84%</td></tr>
+    <tr><td>Have not started PQC adoption</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="num">56%</td></tr>
+    <tr><td>Review their crypto inventory only occasionally or never</td><td><div class="bar"><i style="width:58%"></i></div></td><td class="num">58%</td></tr>
+    <tr><td>Have not assessed the coverage of their inventory</td><td><div class="bar"><i style="width:51%"></i></div></td><td class="num">&gt;50%</td></tr>
+    <tr><td>Have no cryptographic inventory at all</td><td><div class="bar"><i style="width:21%"></i></div></td><td class="num">21%</td></tr>
+    <tr><td>Have a cryptographic inventory in place</td><td><div class="bar"><i style="width:33%;background:#0d6b3f"></i></div></td><td class="num">33%</td></tr>
+  </tbody>
+</table>
+<p class="note">Source: RBI Q-SAFE expert committee report on quantum readiness, released 9 December 2026 (figure 3.3.6&ndash;3.3.10 of the report); cross-checked against ETBFSI's report of 10 December 2026. The survey covered 80 financial-sector entities. The report does not name them.</p>
+
+<h2>4. What SETU actually asks for</h2>
+<ul class="tl">
+  <li><strong>By December 2027 — foundations</strong>Board-approved quantum policy, a named senior executive accountable, and a complete inventory of cryptographic assets with priority systems identified.</li>
+  <li><strong>By December 2028 — migrate what matters</strong>Priority migration across critical payment systems, digital banking channels, customer authentication, interbank communication and market infrastructure, including cloud and vendor dependencies.</li>
+  <li><strong>By December 2029 — full adoption</strong>Post-quantum cryptography across BFSI, tested end to end at representative transaction volumes, with a financial-sector Quantum Readiness Index published across governance, inventory, risk, migration, vendor readiness, testing and workforce.</li>
+</ul>
+<p>Two constraints RBI's own respondents named: system and technology readiness (88%) and skilled manpower (83%). Vendor support was third at 76%.</p>
+
+<h2>5. Questions people ask</h2>
+<details><summary>Does SETU apply to a small NBFC?</summary><p>The committee recommended that implementation be proportionate to the size, complexity, criticality and risk profile of each institution. That is a principle, not a threshold — no size cut-off has been published.</p></details>
+<details><summary>What counts as a cryptographic asset?</summary><p>Anything that relies on a key or a certificate: TLS on your own domains, signing keys, HSM key stores, encrypted database columns, VPN and SSH keys, tokenisation services, and the cryptography baked into vendor products you do not control. The last of those is where 84% of surveyed firms had no inventory.</p></details>
+<details><summary>Is the Quantum Readiness Index mandatory?</summary><p>It is proposed, not notified. SETU is a committee framework. Treat the 2029 date as the national roadmap target, not a rule with a penalty attached — yet.</p></details>
+<details><summary>Is this score an audit?</summary><p>No. It is seven yes/no questions with published weights. An audit looks at actual key material, certificate chains and vendor contracts.</p></details>
+
+<footer>
+  <p>Built by SKM Studio as a prototype for skmtools. Formula and weights are ours; the six survey figures and the three milestone dates are RBI's, from the Q-SAFE report released 9 December 2026. Not legal, security or compliance advice.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var QUESTIONS = [
+    {id:"policy",  w:15, label:"A board-approved quantum or cryptography policy exists",
+     why:"SETU's first short-term action. A policy is the cheapest of the seven and the one a board can sign this quarter."},
+    {id:"owner",   w:10, label:"A named senior executive is accountable for quantum readiness",
+     why:"SETU asks for a senior executive to oversee preparedness, not a working group."},
+    {id:"inv",     w:20, label:"You hold a cryptographic inventory of your own systems",
+     why:"33% of the 80 firms RBI surveyed had one; 21% had none at all. The heaviest weight, because every later step depends on it."},
+    {id:"third",   w:15, label:"That inventory covers cryptography inside vendor products and cloud services",
+     why:"84% of surveyed firms did not. This is the gap that makes a migration plan look complete when it is not."},
+    {id:"review",  w:10, label:"The inventory is reviewed at least quarterly",
+     why:"58% of surveyed firms review theirs only occasionally or never."},
+    {id:"pqc",     w:15, label:"You have evaluated at least one post-quantum algorithm",
+     why:"About three-quarters of surveyed firms had evaluated none."},
+    {id:"test",    w:15, label:"You have a test plan at representative transaction volumes",
+     why:"SETU warns that larger keys and heavier computation can raise latency and strain HSMs, switches, POS terminals and handsets."}
+  ];
+
+  var state = {};
+  var host = document.getElementById("qs");
+  var scoreEl = document.getElementById("score");
+  var bandEl = document.getElementById("band");
+  var workEl = document.getElementById("work");
+
+  function band(s){
+    if(s >= 90) return ["Ahead of the deadline — you are in the minority.", "good"];
+    if(s >= 70) return ["Migration-ready — you can plan a cutover.", "good"];
+    if(s >= 40) return ["Inventory phase — you can name some of your cryptography.", ""];
+    return ["Not started — no inventory, no owner, no policy.", "warn"];
+  }
+
+  function render(){
+    var total = 0, yes = [], no = [];
+    QUESTIONS.forEach(function(q){
+      var on = state[q.id] === true;
+      if(on){ total += q.w; yes.push(q.id); } else { no.push(q.id); }
+    });
+    scoreEl.textContent = total;
+    var b = band(total);
+    bandEl.textContent = b[0];
+    bandEl.style.color = (b[1] === "good") ? "#8fe0b0" : (b[1] === "warn" ? "#f3a08c" : "#cfe0f5");
+
+    var parts = [];
+    QUESTIONS.forEach(function(q){
+      if(state[q.id] === true) parts.push(q.w);
+    });
+    workEl.textContent =
+      "sum of yes weights = " + (parts.length ? parts.join(" + ") : "0") +
+      " = " + total + " / 100\n" +
+      "answered yes: " + yes.length + " of 7   ·   still open: " + no.length;
+  }
+
+  QUESTIONS.forEach(function(q){
+    var row = document.createElement("div");
+    row.className = "q";
+    row.innerHTML =
+      '<div class="txt"><span class="lb">' + q.label + '</span>' +
+      '<p class="why">' + q.why + '</p>' +
+      '<div class="sw" role="group" aria-label="' + q.id + '">' +
+        '<button type="button" data-q="' + q.id + '" data-v="yes" aria-pressed="false">Yes</button>' +
+        '<button type="button" data-q="' + q.id + '" data-v="no" aria-pressed="false">No</button>' +
+      '</div></div>' +
+      '<div class="w">' + q.w + ' pts</div>';
+    host.appendChild(row);
+  });
+
+  host.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-q]");
+    if(!btn) return;
+    var id = btn.getAttribute("data-q");
+    var v = btn.getAttribute("data-v") === "yes";
+    state[id] = v;
+    var group = host.querySelectorAll('button[data-q="' + id + '"]');
+    for(var i=0;i<group.length;i++){
+      group[i].setAttribute("aria-pressed", group[i] === btn ? "true" : "false");
+    }
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
