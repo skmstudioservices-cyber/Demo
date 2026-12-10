@@ -20608,5 +20608,43 @@
   "source_date": "2026-12-10",
   "notion": "https://app.notion.com/p/432d732a925f8134b21fc287a4e96178",
   "revival_reason": "Revival 3: the licence-comparison table underneath it is evergreen and does not need the bill, but it still has no host site. Reopen if a dev-tools surface starts."
+ },
+ {
+  "slug": "stayed-results-register",
+  "title": "The stayed-results register - every Indian exam result a court has frozen, and the next hearing date",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 6,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "examstatus - /delayed-results/. The one property whose whole job is answering 'is this result out yet', and a court freeze is the hardest version of that question.",
+  "how_works": "A single table of Indian recruitment and entrance results currently frozen by a court order: exam, conducting body, order date, bench, next listed hearing, and what the order permits in the meantime. The UPPSC stay of 7 December 2026 is the first row; one frozen result is a news page, six in one table is a reference.",
+  "build": "One row per frozen result, a today banner (how many frozen, nearest hearing), a per-row date checker reusing the time-weight-70 / court-gate-30 arithmetic from the UPPSC build with anchors read from the row, a last-checked stamp per row, and a weekly cron on examstatus's Workers + D1 stack that flags hearing dates that have passed without an update. 9 hours, most of it the first six rows.",
+  "build_hours": 9,
+  "money": "examstatus result pages, then the alert list. Register row -> that exam's result page -> 'alert me when an official notice appears' -> job-alert list.",
+  "pros": [
+   "Every row is a dated public order, so nothing is modelled or defended",
+   "The only page shape in the portfolio that gets more valuable when the news is bad",
+   "Coaching institutes would check it daily - the audience that pays for an alert",
+   "The checker already exists in the UPPSC build and only needs anchors from a table"
+  ],
+  "cons": [
+   "Six live court matters is six brand-safety exposures, not one",
+   "Several freezes are reservation disputes, which the brand-safety list treats as communal and political controversy",
+   "Rows decay: a hearing date passes and the register is wrong until updated",
+   "examstatus had zero query impressions in the 1 Nov - 2 Dec 2026 window, so there is no traffic to defend yet"
+  ],
+  "fix": "Include only rows where the order is purely procedural and the dispute is not about reservation, religion or caste. Publish the date and the order, never the merits. If a row cannot be written that way, it does not go in.",
+  "reuse_as": "a free 'is my result frozen?' checker any coaching site can embed, plus a one-line widget for the examstatus homepage",
+  "revisit_after": "2027-01-15",
+  "keywords": "uppsc result stayed high court; which exam results are stayed; bpsc result court stay; exam result frozen court order; next hearing date uppsc result. Demand evidence: none on file - no Search Console property serves this query set and no third-party volume figure was obtained, so none is printed.",
+  "data_needed": "Per row: exam, conducting body, order date, bench, next listed hearing, what the order permits. From each High Court's own cause list and the reports carrying the order, never an aggregator.",
+  "risk": "Medium to high. Every row is a live court matter: procedural order only, attributed to the bench and the report, no view on merits, and no matter whose dispute is communal, caste or religious.",
+  "source_trend": "https://www.thehindu.com/news/national/uttar-pradesh/allahabad-high-court-stays-single-bench-orders-cancelling-three-uppsc-recruitment-results/article71787197.ece",
+  "source_date": "2026-12-07",
+  "notion": "https://app.notion.com/p/431d732a925f811bb6c1e22afd735d0b",
+  "revival_reason": "Revival 6: the natural second page after the 10 December build and the only shape in the portfolio that compounds, held back because the traffic is not there yet and six court rows is six chances to get a legal fact wrong. Re-score to 8 on 16 December if the UPPSC hearing produces a clean procedural order."
  }
 ]

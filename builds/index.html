@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>No UPPSC result can be declared until 15 December &mdash; check any date you were told</h2><span class="pill">staging</span></div>
+      <p class="concept">A Division Bench barred the Commission from declaring any further result and listed day-to-day hearings from 15 December. Type the PCS 2026 result date you saw online and this page scores it out of 100 against that bar and UPPSC&rsquo;s own three-to-four month evaluation estimate &mdash; and prints the working (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-2026/result-date-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-16 &middot; the 15 December hearing is the only dated event ahead</dd></div>
+        <div><dt>Computes</dt><dd>credibility = round(70 &times; min(1, (claim &minus; 2026-12-06)/120) + 30 &times; (claim &gt; 2026-12-15 ? 1 : 0)); time weight 70, court gate 30; bands by date &mdash; on or before 15 Dec blocked, before 6 Mar ahead of the estimate, 6 Mar&ndash;5 Apr inside it, after 5 Apr later than it</dd></div>
+        <div><dt>Sample</dt><dd>Claim <em>15 Jan 2027</em>: 40 days after the exam &rarr; 70 &times; (40/120) = 23.33, gate open + 30 = 53.33 &rarr; <b>53/100</b> &ldquo;ahead of the estimate&rdquo;. Claim <em>6 Mar 2027</em>: 70 &times; (90/120) = 52.50 + 30 = 82.50 &rarr; <b>83/100</b>, the first date inside the estimate. Claim <em>15 Dec 2026</em>: 5.25 + 0 (gate shut) = <b>5/100</b>, blocked by the order</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/uppsc-result-date-checker/">Open build</a>
+        <a href="/builds/tools/uppsc-result-date-checker/spec.md">Spec</a>
+        <a href="/builds/tools/uppsc-result-date-checker/draft.md">Draft</a>
+        <a href="/builds/tools/uppsc-result-date-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>RBI says two-thirds of Indian financial firms cannot list their own encryption &mdash; can you?</h2><span class="pill">staging</span></div>
       <p class="concept">RBI's Q-SAFE committee released SETU on 9 December 2026: 21 recommendations, full post-quantum adoption by December 2029 &mdash; and a survey of 80 firms where only 33% could produce a cryptographic inventory and 84% had none for vendor and cloud crypto. Seven questions, a score out of 100, and the arithmetic printed (skmtools)</p>
       <dl>

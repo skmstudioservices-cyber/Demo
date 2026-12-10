@@ -1,0 +1,28 @@
+{
+  "slug": "uppsc-result-date-checker",
+  "title": "No UPPSC result can be declared until 15 December — check any date you were told",
+  "concept": "UPPSC PCS Prelims 2026 result is stayed — the 15 December hearing clock (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/uppsc-pcs-2026/result-date-checker/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-10",
+  "publish_by": "2026-12-12",
+  "hard_stop": "2026-12-16",
+  "source_trend": "https://www.thehindu.com/news/national/uttar-pradesh/allahabad-high-court-stays-single-bench-orders-cancelling-three-uppsc-recruitment-results/article71787197.ece",
+  "source_date": "2026-12-07",
+  "formula": "credibility = round(70 * min(1, (claim - 2026-12-06)/120) + 30 * (claim > 2026-12-15 ? 1 : 0)); bands by date: <= 2026-12-15 blocked by the order, < 2027-03-06 ahead of UPPSC's 3-month estimate, 2027-03-06..2027-04-05 inside the estimate, > 2027-04-05 later than the estimate",
+  "sample_run": "Claim 15 January 2027: days from the 6 Dec 2026 exam = 40; time weight 70 x (40/120) = 23.33; court gate 30 x 1 (claim is after the 15 Dec hearing) = 30.00; total 53.33, rounded 53/100, band 'ahead of the estimate'. Claim 6 Mar 2027: 70 x (90/120) = 52.50 + 30 = 82.50 -> 83/100, first date inside the estimate. Claim 15 Dec 2026: 70 x (9/120) = 5.25 + 0 (gate closed) = 5/100, blocked by the order.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild the checker as a route on examstatus's Workers + D1 stack at /uppsc-pcs-2026/result-date-checker/, reading the anchors (exam date, next hearing date, evaluation bounds) from a D1 table so the 15 December ruling is a row update and not a redeploy. Keep the verdict bands and the printed arithmetic. Add the three JSON-LD blocks from spec.md section 6, put the alert signup immediately under the verdict, and add the URL to the sitemap and to llms.txt. On 15 December, replace the order box with the actual order and re-date the page in the same hour.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

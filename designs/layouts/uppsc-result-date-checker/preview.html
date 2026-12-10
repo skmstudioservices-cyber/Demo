@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UPPSC result date checker — is the date you were told even possible?</title>
+<meta name="description" content="The Allahabad High Court barred UPPSC from declaring any result until further orders, with day-to-day hearings from 15 December 2026. Type the result date you saw online and this page tells you whether it can exist yet.">
+<style>
+  :root{
+    --paper:#f4f3ee; --paper-2:#eae7de; --card:#fbfaf6;
+    --ink:#1a1a17; --dim:#6b6558; --rule:#ddd6c8; --rule-2:#c7bda9;
+    --stamp:#7a1f2b; --stamp-soft:#f0e2e3;
+    --ok:#4a5a2a; --ok-soft:#e8ecd9;
+    --wait:#8a5a00; --wait-soft:#f4e9d4;
+    --slate:#33465c; --slate-soft:#e3e8ee;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+    --sans:"Segoe UI",Candara,Optima,"Gill Sans",system-ui,sans-serif;
+    --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14140f; --paper-2:#1c1c16; --card:#1f1f19;
+      --ink:#efeade; --dim:#a09a89; --rule:#332f26; --rule-2:#4a4538;
+      --stamp:#e08a90; --stamp-soft:#2e1c1e;
+      --ok:#b3c47f; --ok-soft:#232a18;
+      --wait:#e0b060; --wait-soft:#2c2314;
+      --slate:#9db3cb; --slate-soft:#1c242e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans);
+    background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(0,0,0,.028) 27px 28px);
+  }
+  @media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.03) 27px 28px)}}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 72px}
+  .kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--stamp)}
+  header.mast{padding:44px 0 0}
+  .regline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule-2);padding-bottom:10px;margin-bottom:26px;font:600 10px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.75rem,4.6vw,2.85rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 16px;max-width:22ch}
+  .standfirst{font-size:1.075rem;color:var(--dim);max-width:62ch;margin:0 0 26px}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  .order{border:1px solid var(--rule-2);background:var(--card);border-left:5px solid var(--stamp);padding:20px 22px;margin:0 0 34px;position:relative}
+  .order .tag{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);margin-bottom:10px;display:block}
+  .order p{margin:0 0 10px;font-family:var(--serif);font-size:1.05rem;line-height:1.5}
+  .order p:last-child{margin:0}
+  .order cite{display:block;margin-top:12px;font:400 11.5px/1.5 var(--mono);color:var(--dim);font-style:normal}
+
+  h2{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+  section{margin:0 0 40px}
+
+  .clocks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:34px}
+  @media (max-width:620px){.clocks{grid-template-columns:1fr}}
+  .clock{background:var(--card);border:1px solid var(--rule);padding:16px 16px 18px}
+  .clock .lab{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;min-height:2.6em}
+  .clock .num{font-family:var(--serif);font-size:2.5rem;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+  .clock .num small{font-family:var(--sans);font-size:.42em;letter-spacing:.02em;color:var(--dim);margin-left:4px}
+  .clock .note{font-size:.82rem;color:var(--dim);margin:0}
+  .clock.stay{border-top:3px solid var(--stamp)}
+  .clock.stay .num{color:var(--stamp)}
+
+  /* checker */
+  .checker{background:var(--card);border:1px solid var(--rule-2);padding:22px}
+  .checker .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+  @media (max-width:620px){.checker .row{grid-template-columns:1fr}}
+  label{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  input[type=date]{
+    width:100%;padding:12px 12px;font:500 15px/1.2 var(--mono);color:var(--ink);
+    background:var(--paper-2);border:1px solid var(--rule-2);border-radius:0;
+  }
+  input[type=date]:focus{outline:2px solid var(--stamp);outline-offset:1px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .chips button{
+    font:600 10.5px/1 var(--mono);letter-spacing:.06em;padding:9px 11px;cursor:pointer;
+    background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-2);border-radius:0;
+  }
+  .chips button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .verdict{margin-top:22px;border-top:1px solid var(--rule);padding-top:20px}
+  .vhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .vhead .date{font:600 15px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+  .badge{font:700 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:7px 9px;border:1px solid currentColor}
+  .b-block{color:var(--stamp);background:var(--stamp-soft)}
+  .b-early{color:var(--wait);background:var(--wait-soft)}
+  .b-in{color:var(--ok);background:var(--ok-soft)}
+  .b-late{color:var(--slate);background:var(--slate-soft)}
+  .vline{font-size:1rem;margin:8px 0 0;max-width:64ch}
+  .scorewrap{display:flex;align-items:center;gap:16px;margin:18px 0 0;flex-wrap:wrap}
+  .scorebig{font-family:var(--serif);font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+  .scorebig small{font-family:var(--sans);font-size:.34em;color:var(--dim)}
+  .bar{flex:1;min-width:180px;height:9px;background:var(--paper-2);border:1px solid var(--rule-2);position:relative}
+  .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width .25s ease}
+  .working{margin-top:18px;background:var(--paper-2);border:1px solid var(--rule);padding:14px 16px;font:400 12.5px/1.75 var(--mono);color:var(--ink);overflow-x:auto}
+  .working span{color:var(--dim)}
+  .working b{font-weight:700}
+  @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+  /* timeline */
+  .rail{position:relative;margin:8px 0 0;padding:0;list-style:none}
+  .rail:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--rule-2)}
+  .rail li{position:relative;padding:0 0 20px 34px}
+  .rail li:before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;background:var(--paper);border:1px solid var(--rule-2);border-radius:50%}
+  .rail li.done:before{background:var(--ink);border-color:var(--ink)}
+  .rail li.now:before{background:var(--stamp);border-color:var(--stamp)}
+  .rail .d{font:600 11px/1.5 var(--mono);letter-spacing:.08em;color:var(--dim);display:block}
+  .rail .t{font-family:var(--serif);font-size:1.06rem;line-height:1.4;margin:2px 0 0}
+  .rail .s{font-size:.85rem;color:var(--dim);margin:3px 0 0}
+
+  /* ledger */
+  .scroll{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.875rem}
+  thead th{text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);background:var(--paper-2);padding:11px 13px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+  tbody td{padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--paper-2)}
+  td.date{font:500 12.5px/1.5 var(--mono);white-space:nowrap;color:var(--dim)}
+  td.src{font-size:.82rem;color:var(--dim)}
+  td.src a{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--rule-2);overflow-wrap:anywhere}
+  td.src a:hover{color:var(--ink);border-color:var(--ink)}
+
+  .note-box{border-left:3px solid var(--wait);background:var(--wait-soft);padding:15px 18px;font-size:.94rem}
+  .note-box b{font-weight:600}
+  ul.plain{margin:0;padding-left:18px}
+  ul.plain li{margin-bottom:9px}
+
+  footer{border-top:1px solid var(--rule-2);margin-top:44px;padding-top:20px;font-size:.85rem;color:var(--dim)}
+  footer a{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+  footer a:hover{color:var(--ink)}
+  .sig{font:600 10px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:16px}
+  .print-only{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="regline">
+    <span>examstatus · result clock</span>
+    <span>Built 10 Dec 2026 · rates and orders dated</span>
+  </div>
+  <span class="kicker">UPPSC · PCS Prelims 2026</span>
+  <h1>No UPPSC result can be declared until 15 December. Check any date you were told.</h1>
+  <p class="standfirst">The Allahabad High Court stayed three orders that had cancelled UPPSC results, and told the Commission not to declare <b>any</b> further result until further orders. Day-to-day hearings start <b>15 December 2026</b>. If a website gave you a result date, type it below and this page will tell you whether it can exist yet — and print the arithmetic.</p>
+</header>
+
+<section aria-label="The order">
+  <div class="order">
+    <span class="tag">The order, 7 December 2026</span>
+    <p>“Accordingly, pending the final hearing, operation and effect of the impugned judgments and orders shall remain stayed. In the meantime, the Commission shall not declare any further results. However, examination already scheduled may be conducted, as before.”</p>
+    <p>“As jointly prayed, put up as fresh on 15.12.2026. It is clearly understood that the hearing will proceed, day to day.”</p>
+    <cite>Division Bench of Justices Saumitra Dayal Singh and Swarupama Chaturvedi, Allahabad High Court, 7 December 2026 — as reported by the Indian Express (8 December 2026) and Hindustan Times (8 December 2026).</cite>
+  </div>
+</section>
+
+<div class="clocks">
+  <div class="clock stay">
+    <span class="lab">Days to the next listed hearing</span>
+    <div class="num" id="c-hear">—<small>days</small></div>
+    <p class="note">15 December 2026, day-to-day from there.</p>
+  </div>
+  <div class="clock">
+    <span class="lab">Days since the PCS Prelims exam</span>
+    <div class="num" id="c-exam">—<small>days</small></div>
+    <p class="note">Held 6 December 2026, 1,978 centres, 75 districts.</p>
+  </div>
+  <div class="clock">
+    <span class="lab">Official result dates published by UPPSC</span>
+    <div class="num" id="c-off">0<small>none</small></div>
+    <p class="note">No date exists. Not one, as of 10 December 2026.</p>
+  </div>
+</div>
+
+<section aria-label="Date checker">
+  <h2>The checker</h2>
+  <div class="checker">
+    <div class="row">
+      <div>
+        <label for="claim">The result date you were told</label>
+        <input type="date" id="claim" value="2027-01-15" min="2026-12-06" max="2028-12-31">
+      </div>
+      <div>
+        <label>Try one</label>
+        <div class="chips">
+          <button type="button" data-d="2026-12-20">20 Dec 2026</button>
+          <button type="button" data-d="2027-03-06">6 Mar 2027</button>
+          <button type="button" data-d="2027-04-05">5 Apr 2027</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="vhead">
+        <span class="date" id="v-date">15 January 2027</span>
+        <span class="badge b-early" id="v-badge">Ahead of the estimate</span>
+      </div>
+      <p class="vline" id="v-line"></p>
+      <div class="scorewrap">
+        <div class="scorebig" id="v-score">53<small>/100</small></div>
+        <div class="bar"><i id="v-bar"></i></div>
+      </div>
+      <div class="working" id="v-work"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Timeline">
+  <h2>What is actually dated</h2>
+  <ul class="rail">
+    <li class="done">
+      <span class="d">6 Dec 2026</span>
+      <p class="t">PCS Prelims 2026 held</p>
+      <p class="s">1,978 centres across all 75 districts of Uttar Pradesh, two shifts. 37.33% of registered candidates appeared — the lowest turnout in a decade. (Hindustan Times, 8 December 2026)</p>
+    </li>
+    <li class="done">
+      <span class="d">7 Dec 2026</span>
+      <p class="t">Division Bench stays the three single-judge orders</p>
+      <p class="s">The orders of 25 November (APO-2025 prelims), 27 November (PCS-2025 prelims) and 30 November (PCS-2024 final) are stayed. UPPSC may hold scheduled exams; it may not declare results. (The Hindu, 7 December 2026)</p>
+    </li>
+    <li class="now">
+      <span class="d">15 Dec 2026</span>
+      <p class="t">Day-to-day hearing begins</p>
+      <p class="s">The single dated event ahead. Until the court rules, the bar on results stands. (Indian Express, 8 December 2026)</p>
+    </li>
+    <li>
+      <span class="d">6 Mar 2027</span>
+      <p class="t">Fastest end of UPPSC's own estimate</p>
+      <p class="s">UPPSC told the court its post-exam evaluation takes “around three to four months”. Three months from 6 December 2026 is 6 March 2027.</p>
+    </li>
+    <li>
+      <span class="d">5 Apr 2027</span>
+      <p class="t">Slowest end of that estimate</p>
+      <p class="s">Four months from 6 December 2026. Anything published after this is a delay, not a date.</p>
+    </li>
+  </ul>
+</section>
+
+<section aria-label="Sources">
+  <h2>Every number on this page, and where it came from</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Fact</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date">6 Dec 2026</td>
+          <td>PCS Prelims 2026 conducted at 1,978 centres in all 75 districts, in two shifts.</td>
+          <td class="src">Devdiscourse, 7 December 2026 — <a href="https://www.devdiscourse.com/article/politics/4017881-uppsc-face-off-continues-as-hc-fixes-dec-15-hearing-political-row-intensifies">devdiscourse.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">8 Dec 2026</td>
+          <td>37.33% of registered candidates appeared — lowest turnout for the exam in a decade.</td>
+          <td class="src">Hindustan Times, 8 December 2026 — <a href="https://www.hindustantimes.com/cities/lucknow-news/allahabad-high-court-stays-orders-quashing-up-services-exam-results-101796691547328.html">hindustantimes.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">7 Dec 2026</td>
+          <td>Division Bench of Justices Saumitra Dayal Singh and Swarupama Chaturvedi stayed the three single-judge orders and barred any further result declaration.</td>
+          <td class="src">The Hindu, 7 December 2026 — <a href="https://www.thehindu.com/news/national/uttar-pradesh/allahabad-high-court-stays-single-bench-orders-cancelling-three-uppsc-recruitment-results/article71787197.ece">thehindu.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">7 Dec 2026</td>
+          <td>The three stayed orders: 25 November (APO-2025 prelims), 27 November (PCS-2025 prelims), 30 November (PCS-2024 final).</td>
+          <td class="src">Indian Express, 8 December 2026 — <a href="https://indianexpress.com/article/cities/lucknow/allahabad-high-court-stays-uppsc-exam-result-orders-10995932/">indianexpress.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">7 Dec 2026</td>
+          <td>Hearing listed for 15 December 2026, to proceed day to day.</td>
+          <td class="src">News On AIR, 7 December 2026 — <a href="https://newsonair.gov.in/allahabad-hc-stays-orders-quashing-pcs-2024-pcs-2025-and-apo-2025-results/">newsonair.gov.in</a></td>
+        </tr>
+        <tr>
+          <td class="date">8 Dec 2026</td>
+          <td>UPPSC told the court its post-examination evaluation process takes around three to four months.</td>
+          <td class="src">Hindustan Times, 8 December 2026 — <a href="https://www.hindustantimes.com/cities/lucknow-news/allahabad-high-court-stays-orders-quashing-up-services-exam-results-101796691547328.html">hindustantimes.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">8 Dec 2026</td>
+          <td>Candidates selected in PCS-2024 continue in service; the stay does not disturb them.</td>
+          <td class="src">The Hindu, 7 December 2026 — <a href="https://www.thehindu.com/news/national/uttar-pradesh/allahabad-high-court-stays-single-bench-orders-cancelling-three-uppsc-recruitment-results/article71787197.ece">thehindu.com</a></td>
+        </tr>
+        <tr>
+          <td class="date">9 Dec 2026</td>
+          <td>UPPSC applied to the Chief Justice to transfer the Lucknow Bench matters to Prayagraj, citing the 15 December day-to-day listing of the lead appeal.</td>
+          <td class="src">LiveLaw, 9 December 2026 — <a href="https://www.livelaw.in/high-court/allahabad-high-court/uppsc-seeks-transfer-reservation-dispute-cases-lucknow-prayagraj-561798">livelaw.in</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-label="What would change this">
+  <h2>What would change the answer</h2>
+  <div class="note-box">
+    <p style="margin:0 0 10px"><b>On or after 15 December,</b> if the court vacates the stay or allows a result, the bar lifts and the earliest credible date collapses to “whatever the Commission then announces”. This page computes against two published anchors only — the 15 December listing and UPPSC's own three-to-four month estimate — and it does not predict a verdict.</p>
+    <p style="margin:0"><b>This page does not cover the dispute itself.</b> It publishes no view on the merits, no category-wise numbers and no cutoff analysis. It answers one question: does the date you were given exist yet?</p>
+  </div>
+</section>
+
+<section aria-label="How it is calculated">
+  <h2>How the score is calculated</h2>
+  <ul class="plain">
+    <li><b>Time weight, 70 of 100.</b> How far your date sits along UPPSC's own 120-day evaluation window, counted from 6 December 2026. A date 40 days after the exam scores 70 × (40/120) = 23.3.</li>
+    <li><b>Court gate, 30 of 100.</b> Full 30 only if your date falls after the 15 December hearing. A date on or before it scores 0 on this weight, because no result may be declared before the court sits.</li>
+    <li><b>The bands.</b> 0–49: do not trust it. 50–79: possible, but unsourced. 80–100: inside the published window, and still worth nothing until an official notice exists.</li>
+    <li><b>What it is not.</b> This is SKM Studio's arithmetic, not an official figure, not a probability, and not a forecast of the verdict.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Built by <a href="https://skm-lab.pages.dev/">SKM Studio</a> for <b>examstatus</b>, the portfolio's exam-result tracker. Staged at <a href="https://skm-lab.pages.dev/builds/tools/uppsc-result-date-checker/">skm-lab.pages.dev/builds/tools/uppsc-result-date-checker/</a>.</p>
+  <p>Every fact carries its publication date and a link. Where this page and an official UPPSC notice disagree, the notice wins — and this page is wrong until it is corrected.</p>
+  <p class="sig">Sources dated 6–9 December 2026 · page checked 10 December 2026</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var EXAM   = Date.UTC(2026,11,6);   // 6 Dec 2026
+  var HEAR   = Date.UTC(2026,11,15);  // 15 Dec 2026, first day-to-day hearing
+  var FAST   = 90;                    // UPPSC: evaluation "around three to four months"
+  var SLOW   = 120;
+  var W_TIME = 70, W_GATE = 30;       // weights, total 100
+  var DAY = 86400000;
+
+  var EARLIEST = EXAM + FAST*DAY;     // 2027-03-06
+  var LATEST   = EXAM + SLOW*DAY;     // 2027-04-05
+
+  var elClaim = document.getElementById('claim');
+  var elDate  = document.getElementById('v-date');
+  var elBadge = document.getElementById('v-badge');
+  var elLine  = document.getElementById('v-line');
+  var elScore = document.getElementById('v-score');
+  var elBar   = document.getElementById('v-bar');
+  var elWork  = document.getElementById('v-work');
+
+  function fmt(ms){
+    return new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  }
+  function short(ms){
+    return new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }
+  function utcToday(){
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  // clock cards
+  var today = utcToday();
+  var toHear = Math.round((HEAR - today)/DAY);
+  var sinceExam = Math.round((today - EXAM)/DAY);
+  document.getElementById('c-hear').innerHTML =
+    (toHear >= 0 ? toHear : 0) + '<small>days</small>';
+  document.getElementById('c-exam').innerHTML =
+    (sinceExam >= 0 ? sinceExam : 0) + '<small>days</small>';
+
+  function compute(){
+    var v = elClaim.value;
+    if(!v){ return; }
+    var parts = v.split('-');
+    var claim = Date.UTC(+parts[0], +parts[1]-1, +parts[2]);
+
+    var daysClaim = Math.round((claim - EXAM)/DAY);
+    if(daysClaim < 0){ daysClaim = 0; }
+
+    var ratio = Math.min(1, daysClaim / SLOW);
+    var timePoints = W_TIME * ratio;
+    var gate = claim > HEAR ? 1 : 0;
+    var gatePoints = W_GATE * gate;
+    var score = Math.round(timePoints + gatePoints);
+
+    var badge, cls, line;
+    if(claim <= HEAR){
+      badge = 'Blocked by the order'; cls = 'b-block';
+      line = 'This date falls on or before the 15 December hearing. The court has barred UPPSC from declaring any result until further orders, so no result can be published on this date — whoever told you it could be is guessing.';
+    } else if(claim < EARLIEST){
+      var short_ = Math.round((EARLIEST - claim)/DAY);
+      badge = 'Ahead of the estimate'; cls = 'b-early';
+      line = 'This date is after the hearing but ' + short_ + ' day' + (short_===1?'':'s') + ' short of the fastest end of UPPSC\'s own three-to-four month evaluation estimate. It could only happen if the court rules quickly and the Commission moves faster than it told the court it would. Treat it as unsourced.';
+    } else if(claim <= LATEST){
+      badge = 'Inside the window'; cls = 'b-in';
+      line = 'This date sits inside UPPSC\'s own three-to-four month estimate (6 March to 5 April 2027). It is the first kind of date that is even possible — but it is still not an announcement, and the court must have lifted the bar first.';
+    } else {
+      var late = Math.round((claim - LATEST)/DAY);
+      badge = 'Later than the estimate'; cls = 'b-late';
+      line = 'This date is ' + late + ' day' + (late===1?'':'s') + ' past the slowest end of the Commission\'s own estimate. That makes it a description of a delay, not a result date — nobody can know it yet.';
+    }
+
+    elDate.textContent = fmt(claim);
+    elBadge.textContent = badge;
+    elBadge.className = 'badge ' + cls;
+    elLine.textContent = line;
+    elScore.innerHTML = score + '<small>/100</small>';
+    elBar.style.width = Math.max(2, score) + '%';
+
+    var r3 = Math.round(ratio*1000)/1000;
+    elWork.innerHTML =
+      '<span>days from exam to claim</span>  ' + short(EXAM) + ' → ' + short(claim) + ' = <b>' + daysClaim + '</b><br>' +
+      '<span>time weight (70)</span>  70 × min(1, ' + daysClaim + '/120) = 70 × ' + r3.toFixed(3) + ' = <b>' + timePoints.toFixed(2) + '</b><br>' +
+      '<span>court gate (30)</span>   claim ' + (gate ? '&gt;' : '≤') + ' 15 Dec 2026 → ' + (gate ? '1' : '0') + ' × 30 = <b>' + gatePoints.toFixed(2) + '</b><br>' +
+      '<span>score</span>  ' + timePoints.toFixed(2) + ' + ' + gatePoints.toFixed(2) + ' = <b>' + (timePoints+gatePoints).toFixed(2) + '</b> → rounded <b>' + score + '/100</b>';
+  }
+
+  elClaim.addEventListener('change', compute);
+  elClaim.addEventListener('input', compute);
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function(b){
+    b.addEventListener('click', function(){
+      elClaim.value = b.getAttribute('data-d');
+      compute();
+    });
+  });
+  compute();
+})();
+</script>
+</body>
+</html>
