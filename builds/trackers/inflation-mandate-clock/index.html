@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inflation Mandate Clock | SKM Studio</title>
+<meta name="description" content="The RBI's own 4 December 2026 forecasts put the three-quarter CPI average at 6.07% against a 6.00% ceiling. Test any three quarters against the mandate here.">
+<style>
+:root{
+  --paper:#f4f0e6; --paper-2:#ebe4d3; --card:#fffdf7; --ink:#16171a; --ink-2:#43464b;
+  --dim:#7b7566; --rule:#dbd2bd; --ox:#8c2f39; --ox-soft:#f3dfe0; --teal:#0d5f57; --teal-soft:#dfeae6;
+  --shadow:0 1px 0 rgba(22,23,26,.04), 0 10px 28px -18px rgba(22,23,26,.45);
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --mono:'SFMono-Regular',ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#121311; --paper-2:#1b1c19; --card:#1a1b18; --ink:#f2ecdf; --ink-2:#c8c2b4;
+    --dim:#948d7d; --rule:#302f28; --ox:#e28a84; --ox-soft:#33211f; --teal:#7cc4b6; --teal-soft:#1a2b28;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 12px 30px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:17px/1.62 var(--serif);
+  background-image:radial-gradient(60% 50% at 12% -8%, rgba(140,47,57,.07), transparent 70%),
+                   radial-gradient(50% 40% at 96% 4%, rgba(13,95,87,.06), transparent 70%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+a{color:inherit}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
+h1{font-size:clamp(2rem,5.2vw,3.15rem);line-height:1.03;letter-spacing:-.022em;margin:14px 0 0;font-weight:600}
+h1 em{font-style:italic;color:var(--ox)}
+.standfirst{font-size:1.08rem;color:var(--ink-2);max-width:60ch;margin:16px 0 0}
+header.top{padding:44px 0 30px;border-bottom:1px solid var(--rule)}
+.byline{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font:11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.byline b{color:var(--ink);font-weight:600}
+h2{font-size:1.32rem;margin:0 0 6px;letter-spacing:-.012em;font-weight:600}
+.sec{padding-top:38px}
+.seclabel{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.seclabel::before{content:"";width:7px;height:7px;background:var(--ox);border-radius:50%;flex:none}
+.sec p{margin:10px 0;color:var(--ink-2);max-width:70ch}
+
+/* HERO BOARD */
+.board{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:34px;box-shadow:var(--shadow)}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+.cell{background:var(--card);padding:20px 22px 22px}
+.cell.lead{background:var(--ox-soft)}
+.cell .lab{font:600 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cell .big{font:600 clamp(2.5rem,7vw,3.5rem)/1 var(--mono);letter-spacing:-.045em;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.cell.lead .big{color:var(--ox)}
+.cell .sub{font-size:.86rem;color:var(--ink-2);font-family:var(--mono);line-height:1.5}
+.verdict{margin-top:22px;border-left:3px solid var(--ox);background:var(--card);padding:16px 20px;box-shadow:var(--shadow)}
+.verdict .tag{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ox);display:block;margin-bottom:8px}
+.verdict p{margin:0;font-size:1.02rem;color:var(--ink)}
+.verdict .arith{font-family:var(--mono);font-size:.88rem;color:var(--ink-2);margin-top:8px;display:block;word-break:break-word}
+
+/* TABLES */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card);margin-top:16px;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th{font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--paper-2);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--paper-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{font-family:var(--mono);white-space:nowrap;font-size:.86rem}
+.badge{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:2px;white-space:nowrap;display:inline-block}
+.b-fail{background:var(--ox-soft);color:var(--ox)}
+.b-pass{background:var(--teal-soft);color:var(--teal)}
+.b-proj{background:var(--paper-2);color:var(--dim)}
+.b-act{background:var(--teal-soft);color:var(--teal)}
+
+/* CALCULATOR */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px;box-shadow:var(--shadow)}
+@media(max-width:720px){.calc{grid-template-columns:1fr}}
+.calc-in,.calc-out{background:var(--card);padding:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field .row{display:flex;align-items:center;gap:10px}
+input[type=number]{width:96px;padding:9px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 17px/1 var(--mono);border-radius:2px;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:0;accent-color:var(--ox)}
+.field .hint{font:11px/1.5 var(--mono);color:var(--dim);margin-top:5px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 13px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+button.primary{background:var(--ink);color:var(--paper)}
+button.primary:hover{background:var(--ox);border-color:var(--ox);color:#fff}
+.out-verdict{font:600 1.9rem/1 var(--mono);letter-spacing:-.03em;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.out-verdict.fail{color:var(--ox)}
+.out-verdict.pass{color:var(--teal)}
+.out-line{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:9px 0;font-size:.9rem}
+.out-line span:first-child{color:var(--ink-2)}
+.out-line span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.out-line.hi span:last-child{font-weight:700}
+
+/* CALENDAR */
+.cal{margin-top:16px;border-left:2px solid var(--rule);padding-left:0;list-style:none}
+.cal li{position:relative;padding:0 0 20px 24px}
+.cal li::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--rule)}
+.cal li.next::before{background:var(--ox);border-color:var(--ox)}
+.cal .d{font:600 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.cal .t{font-size:1rem;margin-top:3px}
+.cal .n{font-family:var(--mono);font-size:.82rem;color:var(--dim);margin-top:3px}
+.method{background:var(--card);border:1px solid var(--rule);padding:20px 22px;margin-top:16px;font-size:.92rem;box-shadow:var(--shadow)}
+.method ol{margin:10px 0 0;padding-left:20px;color:var(--ink-2)}
+.method li{margin-bottom:7px}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--paper-2);padding:12px 14px;border-radius:2px;margin-top:12px;overflow-x:auto;white-space:nowrap}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:1rem}
+details p{margin:10px 0 0;color:var(--ink-2);font-size:.94rem}
+.srcs{font-size:.84rem;color:var(--dim);line-height:1.7}
+.srcs li{margin-bottom:8px;word-break:break-word}
+footer{border-top:1px solid var(--rule);margin-top:44px;padding-top:20px;font:11px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+footer a{color:var(--ox);text-decoration:none}
+.fade{animation:fu .5s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">SKM Studio · live macro board · staging</div>
+  <h1>The inflation-mandate clock: <em>6.07%</em> against a 6.00% ceiling</h1>
+  <p class="standfirst">India's inflation target is 4% with a 2–6% band. Three consecutive quarters averaging above 6% is, by notification, a failure — and it triggers a written report from the RBI to the Central Government. On the RBI's own forecasts of 4 December 2026, the three quarters from October 2026 average 6.07%. This page does that arithmetic and dates the moment it becomes fact.</p>
+  <div class="byline">
+    <span>As of <b>11 December 2026</b></span>
+    <span>Latest actual: <b>October 2026, 6.09%</b></span>
+    <span>Verdict lands: <b>12 July 2027</b></span>
+  </div>
+</header>
+
+<div class="board fade">
+  <div class="cell lead">
+    <div class="lab">Three-quarter average · Q3 FY27–Q1 FY28</div>
+    <div class="big" id="heroAvg">6.07%</div>
+    <div class="sub">Ceiling 6.00% · over by 0.07 pp<br>on RBI forecasts of 4 Dec 2026</div>
+  </div>
+  <div class="cell">
+    <div class="lab">Days to the verdict print</div>
+    <div class="big" id="heroDays">213</div>
+    <div class="sub">June 2027 CPI, due<br>12 July 2027 (Mon)</div>
+  </div>
+  <div class="cell">
+    <div class="lab">Headroom left for Q1 FY28</div>
+    <div class="big" id="heroHead">5.60%</div>
+    <div class="sub">RBI projects 5.80%<br>0.20 pp above the ceiling</div>
+  </div>
+</div>
+
+<div class="verdict fade">
+  <span class="tag">What the arithmetic says — a forecast, not a finding</span>
+  <p>If the RBI's December 2026 projections hold, the average CPI for October 2026–June 2027 is above the upper tolerance level, and the failure condition notified on 27 June 2016 is met. That is arithmetic on published forecasts. It is not a claim that the RBI has breached its mandate: the test is settled by actual prints, and the last of them is not published until July 2027.</p>
+  <span class="arith">(6.30 + 6.10 + 5.80) ÷ 3 = 18.20 ÷ 3 = 6.0667% → 6.07%</span>
+</div>
+
+<section class="sec">
+  <div class="seclabel">01 · The three quarters</div>
+  <h2>One actual, two projections, one ceiling</h2>
+  <p>The mandate test uses the <b>average</b> CPI for a quarter, not any single month. Each quarter carries equal weight: one third. The window that decides the first test of this tightening cycle runs from October 2026 to June 2027.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Quarter</th><th>Months</th><th class="num">CPI used</th><th>Basis</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td class="q">Q3 FY27</td><td>Oct–Dec 2026</td><td class="num">6.30%</td><td><span class="badge b-proj">Projection</span></td><td>RBI MPC statement, 4 Dec 2026</td></tr>
+        <tr><td class="q">Q4 FY27</td><td>Jan–Mar 2027</td><td class="num">6.10%</td><td><span class="badge b-proj">Projection</span></td><td>RBI MPC statement, 4 Dec 2026</td></tr>
+        <tr><td class="q">Q1 FY28</td><td>Apr–Jun 2027</td><td class="num">5.80%</td><td><span class="badge b-proj">Projection</span></td><td>RBI MPC statement, 4 Dec 2026</td></tr>
+        <tr><td class="q">Q3 FY27 so far</td><td>October 2026</td><td class="num">6.09%</td><td><span class="badge b-act">Actual</span></td><td>MoSPI CPI press release, 12 Nov 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px">October's actual print came in 0.21 pp below the quarter's 6.30% projection. For the quarter to land on forecast, November and December have to average <b id="novDec">6.405%</b> — that is (3 × 6.30 − 6.09) ÷ 2.</p>
+</section>
+
+<section class="sec">
+  <div class="seclabel">02 · Test your own three quarters</div>
+  <h2>Put any three quarterly averages against the band</h2>
+  <p>Type the three quarter averages, or drag the sliders. Each quarter weighs exactly one third. The page returns the window average, the verdict against 6.00%, and the highest value the third quarter could have taken without breaching the ceiling.</p>
+  <div class="calc">
+    <div class="calc-in">
+      <div class="field">
+        <label for="q1">Quarter 1 <span id="q1lab">(Q3 FY27)</span></label>
+        <div class="row"><input type="number" id="q1" value="6.3" step="0.01" min="0" max="15" aria-label="Quarter 1 average CPI"><input type="range" id="q1r" value="6.3" step="0.01" min="0" max="15" aria-label="Quarter 1 slider"></div>
+      </div>
+      <div class="field">
+        <label for="q2">Quarter 2 <span id="q2lab">(Q4 FY27)</span></label>
+        <div class="row"><input type="number" id="q2" value="6.1" step="0.01" min="0" max="15" aria-label="Quarter 2 average CPI"><input type="range" id="q2r" value="6.1" step="0.01" min="0" max="15" aria-label="Quarter 2 slider"></div>
+      </div>
+      <div class="field">
+        <label for="q3">Quarter 3 <span id="q3lab">(Q1 FY28)</span></label>
+        <div class="row"><input type="number" id="q3" value="5.8" step="0.01" min="0" max="15" aria-label="Quarter 3 average CPI"><input type="range" id="q3r" value="5.8" step="0.01" min="0" max="15" aria-label="Quarter 3 slider"></div>
+        <div class="hint">0 = deflation, 15 = a 1990s-style spiral. Nothing outside that range is plausible for India today.</div>
+      </div>
+      <div class="btns">
+        <button class="primary" id="presetRbi">RBI 4 Dec 2026</button>
+        <button id="presetActual">October repeated &times;3</button>
+        <button id="presetNext">Next window</button>
+      </div>
+    </div>
+    <div class="calc-out">
+      <div class="lab" style="font:600 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)">Window average</div>
+      <div class="out-verdict fail" id="outAvg">6.07%</div>
+      <div id="outVerdict" style="font:600 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin-bottom:14px">Above the 6.00% ceiling</div>
+      <div class="out-line"><span>Sum of the three quarters</span><span id="outSum">18.20</span></div>
+      <div class="out-line"><span>Weight per quarter</span><span>1 ÷ 3 = 33.33%</span></div>
+      <div class="out-line"><span>Distance from 6.00%</span><span id="outGap">+0.07 pp</span></div>
+      <div class="out-line hi"><span>Highest Q3 that still passes</span><span id="outCeil">5.60%</span></div>
+      <div class="out-line"><span>Q3 entered vs that ceiling</span><span id="outVs">+0.20 pp</span></div>
+      <div class="out-line"><span>Verdict under the notification</span><span id="outRule">Failure condition met</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="seclabel">03 · Every window in the forecast path</div>
+  <h2>The breach is one window wide, then it closes</h2>
+  <p>Slide the three-quarter window along the RBI's published path and the picture sharpens: the October 2026–June 2027 window breaches, and the very next one — January 2027 to September 2027 — sits comfortably inside the band. That is what "transitory" means in arithmetic rather than in a press conference.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Window</th><th class="num">Q1</th><th class="num">Q2</th><th class="num">Q3</th><th class="num">Average</th><th>Verdict</th></tr></thead>
+      <tbody id="windowBody"></tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px">Q2 FY28 at 5.30% is the RBI's own projection in the same 4 December 2026 statement. All four quarterly figures carry the same date and the same source.</p>
+</section>
+
+<section class="sec">
+  <div class="seclabel">04 · The calendar</div>
+  <h2>When each number lands</h2>
+  <p>MoSPI publishes CPI at 4:00 pm on the 12th of the following month, or the next working day when the 12th is a holiday. The RBI's own committee meets on the dates below. Days are counted from today.</p>
+  <ul class="cal" id="calList"></ul>
+</section>
+
+<section class="sec">
+  <div class="seclabel">05 · Method</div>
+  <h2>How the test is written, and what this page does not do</h2>
+  <div class="method">
+    <ol>
+      <li><b>The target.</b> 4% CPI, with an upper tolerance level of 6% and a lower tolerance level of 2%. The Central Government retained the target and band for 1 April 2026 to 31 March 2031 in its second review on 25 March 2026.</li>
+      <li><b>The failure test.</b> Notified on 27 June 2016 under section 45ZN of the RBI Act: failure is the average inflation being above 6%, or below 2%, for any three consecutive quarters.</li>
+      <li><b>The consequence.</b> Section 45ZN requires a report to the Central Government setting out the reasons for the failure, the remedial actions proposed, and an estimate of the time period within which the target will be achieved. The section sets the trigger and the contents of the report; it sets no publication date, so this page dates the arithmetic, not a press release.</li>
+      <li><b>What is computed.</b> The average of three quarterly CPI averages, each weighted one third. The "highest Q3 that still passes" is 18.00 minus the first two quarters.</li>
+      <li><b>What is not computed.</b> Nothing here forecasts. Every number on the page is either a MoSPI print or an RBI projection, and each is labelled with its date. A breach of the ceiling in one quarter is not a breach of the mandate; only the three-quarter average is.</li>
+    </ol>
+    <div class="formula">avg = (cpi_q1 + cpi_q2 + cpi_q3) / 3 &nbsp;·&nbsp; pass if avg ≤ 6.00 &nbsp;·&nbsp; max_q3 = 18.00 − (cpi_q1 + cpi_q2)</div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="seclabel">06 · Questions</div>
+  <h2>What people ask when the ceiling is crossed</h2>
+  <details open><summary>Does one month above 6% mean the RBI has failed?</summary><p>No. The notified test uses the average for three consecutive quarters, not a single month or a single quarter. October 2026 at 6.09% was the first month above the ceiling in two years, per the RBI's 4 December 2026 statement, but it is one data point inside a three-quarter window.</p></details>
+  <details><summary>What actually happens if the three-quarter average crosses 6%?</summary><p>Under section 45ZN the RBI submits a report to the Central Government with the reasons for the failure, the remedial actions it proposes, and an estimate of how long it will take to return inflation to target. The MPC also holds an additional meeting to discuss the report and its contents.</p></details>
+  <details><summary>When would we know?</summary><p>The window runs to June 2027. The June 2027 CPI print is due on 12 July 2027 under MoSPI's 12th-of-month rule, and that print settles the third quarter. So the arithmetic becomes fact on 12 July 2027, subject to the usual revisions of provisional figures.</p></details>
+  <details><summary>How much would the RBI have to undershoot to keep the window clean?</summary><p>With Q3 FY27 at 6.30% and Q4 FY27 at 6.10% on the RBI's own projections, Q1 FY28 would have to average 5.60% or lower. The RBI projects 5.80%. The gap is 0.20 percentage points.</p></details>
+  <details><summary>Is this a prediction that the RBI will fail?</summary><p>It is the RBI's own published arithmetic, run to its conclusion. The committee raised the repo rate by 50 basis points to 6.00% on 4 December 2026 and said it would "endeavour to progressively align inflation with its target". A forecast path above 6% is exactly why it acted.</p></details>
+</section>
+
+<section class="sec">
+  <div class="seclabel">07 · Sources</div>
+  <h2>Every number, dated</h2>
+  <ul class="srcs">
+    <li>Reserve Bank of India, <i>Monetary Policy Statement, 2026-27 — Resolution of the Monetary Policy Committee, December 2 to 4, 2026</i>, 4 December 2026. Repo rate, stance, CPI and GDP projections. rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116</li>
+    <li>Reserve Bank of India, <i>The Monetary Policy Framework</i> — 4% target, 2–6% band, 27 June 2016 notification of the failure factors, target retained 1 April 2026 to 31 March 2031. rbi.org.in/Scripts/FS_Overview.aspx?fn=2752</li>
+    <li>Reserve Bank of India Act, 1934, section 45ZN — the report to the Central Government. indiacode.nic.in</li>
+    <li>Ministry of Statistics and Programme Implementation, <i>Press Release of Consumer Price Index on base 2024=100 for October 2026</i>, 12 November 2026 — 6.09% provisional, September 5.54% final, and the November release date of 14 December 2026.</li>
+    <li>Reserve Bank of India, <i>Meeting Schedule of the Monetary Policy Committee for 2026-27</i>, 23 March 2026 — 3, 4 and 5 February 2027.</li>
+  </ul>
+  <p style="font-size:.85rem;color:var(--dim);margin-top:16px">Built 11 December 2026. Staging copy on the SKM Studio pre-deploy hub; not indexed. Promotes to the bharatlive macro board.</p>
+</section>
+
+<footer>
+  SKM Studio · inflation-mandate clock · staging build ·
+  <a href="spec.md">spec</a> · <a href="draft.md">draft</a> · <a href="meta.json">meta</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CEIL = 6.00, TARGET_SUM = 18.00;
+
+  function fmt(x, dp){ return x.toFixed(dp === undefined ? 2 : dp); }
+  function signed(x){ return (x >= 0 ? "+" : "\u2212") + Math.abs(x).toFixed(2) + " pp"; }
+
+  /* ---------- calculator ---------- */
+  var q1 = document.getElementById("q1"), q2 = document.getElementById("q2"), q3 = document.getElementById("q3");
+  var q1r = document.getElementById("q1r"), q2r = document.getElementById("q2r"), q3r = document.getElementById("q3r");
+  var pairs = [[q1,q1r],[q2,q2r],[q3,q3r]];
+
+  function readVal(el){
+    var v = parseFloat(el.value);
+    if (isNaN(v)) v = 0;
+    if (v < 0) v = 0;
+    if (v > 15) v = 15;
+    return v;
+  }
+
+  function compute(){
+    var a = readVal(q1), b = readVal(q2), c = readVal(q3);
+    var sum = a + b + c;
+    var avg = sum / 3;
+    var fails = avg > CEIL + 1e-9;
+    var maxQ3 = TARGET_SUM - (a + b);
+    var gap = avg - CEIL;
+
+    var outAvg = document.getElementById("outAvg");
+    outAvg.textContent = fmt(avg) + "%";
+    outAvg.className = "out-verdict " + (fails ? "fail" : "pass");
+
+    var ov = document.getElementById("outVerdict");
+    ov.textContent = fails ? "Above the 6.00% ceiling" : "Inside the 2–6% band";
+    ov.style.color = fails ? "var(--ox)" : "var(--teal)";
+
+    document.getElementById("outSum").textContent = fmt(sum);
+    document.getElementById("outGap").textContent = signed(gap);
+    document.getElementById("outCeil").textContent = fmt(maxQ3) + "%";
+    document.getElementById("outVs").textContent = signed(c - maxQ3);
+    document.getElementById("outRule").textContent = fails ? "Failure condition met" : "Failure condition not met";
+
+    /* hero cells follow the calculator */
+    document.getElementById("heroAvg").textContent = fmt(avg) + "%";
+    document.getElementById("heroHead").textContent = fmt(maxQ3) + "%";
+    return {avg:avg, sum:sum, maxQ3:maxQ3, gap:gap, fails:fails};
+  }
+
+  pairs.forEach(function(p){
+    p[0].addEventListener("input", function(){ p[1].value = p[0].value; compute(); });
+    p[1].addEventListener("input", function(){ p[0].value = p[1].value; compute(); });
+  });
+
+  function preset(a, b, c){
+    q1.value = q1r.value = a; q2.value = q2r.value = b; q3.value = q3r.value = c; compute();
+  }
+  document.getElementById("presetRbi").addEventListener("click", function(){ preset(6.30, 6.10, 5.80); });
+  document.getElementById("presetActual").addEventListener("click", function(){ preset(6.09, 6.09, 6.09); });
+  document.getElementById("presetNext").addEventListener("click", function(){ preset(6.10, 5.80, 5.30); });
+
+  /* ---------- rolling windows ---------- */
+  var path = [
+    {q:"Q3 FY27", v:6.30, months:"Oct–Dec 2026"},
+    {q:"Q4 FY27", v:6.10, months:"Jan–Mar 2027"},
+    {q:"Q1 FY28", v:5.80, months:"Apr–Jun 2027"},
+    {q:"Q2 FY28", v:5.30, months:"Jul–Sep 2027"}
+  ];
+  var body = document.getElementById("windowBody");
+  var rows = "";
+  for (var i = 0; i + 2 < path.length; i++){
+    var w = [path[i], path[i+1], path[i+2]];
+    var avg = (w[0].v + w[1].v + w[2].v) / 3;
+    var fails = avg > CEIL + 1e-9;
+    rows += "<tr><td class='q'>" + w[0].months.split("–")[0] + " → " + w[2].months.split("–")[1] + "</td>" +
+      "<td class='num'>" + fmt(w[0].v) + "</td><td class='num'>" + fmt(w[1].v) + "</td><td class='num'>" + fmt(w[2].v) + "</td>" +
+      "<td class='num'><b>" + fmt(avg) + "%</b></td>" +
+      "<td><span class='badge " + (fails ? "b-fail" : "b-pass") + "'>" + (fails ? "Fails" : "Passes") + " · " + signed(avg - CEIL) + "</span></td></tr>";
+  }
+  body.innerHTML = rows;
+
+  /* ---------- calendar, days from today ---------- */
+  var events = [
+    {d:"2026-12-14", t:"November 2026 CPI", n:"MoSPI, 4:00 pm — the first print inside the window"},
+    {d:"2027-01-12", t:"December 2026 CPI", n:"Closes Q3 FY27; the quarter average becomes computable"},
+    {d:"2027-02-03", t:"MPC meeting, 3–5 February 2027", n:"RBI schedule of 23 March 2026; decision on 5 February"},
+    {d:"2027-04-12", t:"March 2027 CPI", n:"Closes Q4 FY27 — two quarters of three are then known"},
+    {d:"2027-07-12", t:"June 2027 CPI — the verdict print", n:"Closes Q1 FY28 and settles the three-quarter average"}
+  ];
+  var today = new Date();
+  today.setHours(0,0,0,0);
+  var list = document.getElementById("calList");
+  var html = "", firstFuture = true, nextDays = null;
+  events.forEach(function(e){
+    var parts = e.d.split("-");
+    var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var days = Math.round((d - today) / 86400000);
+    var cls = "", note;
+    if (days < 0){ note = "passed " + Math.abs(days) + " days ago"; }
+    else if (days === 0){ note = "today"; }
+    else { note = "in " + days + " days"; }
+    if (days >= 0 && firstFuture){ cls = "next"; firstFuture = false; if (e.d === "2027-07-12") nextDays = days; }
+    html += "<li class='" + cls + "'><div class='d'>" + e.d + " · " + note + "</div><div class='t'>" + e.t + "</div><div class='n'>" + e.n + "</div></li>";
+  });
+  list.innerHTML = html;
+
+  /* hero days-to-verdict, from the live date */
+  var verdictDate = new Date(2027, 6, 12);
+  var vd = Math.round((verdictDate - today) / 86400000);
+  document.getElementById("heroDays").textContent = vd > 0 ? vd : "0";
+
+  compute();
+})();
+</script>
+</body>
+</html>

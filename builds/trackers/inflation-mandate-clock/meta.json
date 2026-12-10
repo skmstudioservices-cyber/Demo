@@ -1,0 +1,28 @@
+{
+  "slug": "inflation-mandate-clock",
+  "title": "The inflation-mandate clock — 6.07% against a 6.00% ceiling",
+  "concept": "The inflation-mandate clock — on the RBI's own 4 December forecasts three quarters average 6.07%, and the first failure report falls due after the July 2027 CPI print (bharatlive)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "bharatlive",
+  "target_url_path": "/macro/inflation-mandate-clock/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-11",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-08-31",
+  "source_trend": "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64116",
+  "source_date": "2026-12-04",
+  "formula": "window_avg = (cpi_q1 + cpi_q2 + cpi_q3) / 3, each quarter weighted 1/3; verdict = failure condition met when window_avg > 6.00 (or < 2.00) for three consecutive quarters; max_q3 = 18.00 - (cpi_q1 + cpi_q2)",
+  "sample_run": "RBI path of 4 Dec 2026: Q3 FY27 6.30, Q4 FY27 6.10, Q1 FY28 5.80 -> 6.30+6.10+5.80 = 18.20; 18.20/3 = 6.0667 -> 6.07% against a 6.00% ceiling, over by 0.0667 pp. Max Q3 that still passes = 18.00-12.40 = 5.60%, so the 5.80% projection sits 0.20 pp above it. Next window (6.10, 5.80, 5.30) = 17.20/3 = 5.73%, 0.27 pp inside the band. October 2026 actual 6.09% implies November+December must average (3x6.30-6.09)/2 = 6.405% for Q3 to land on the 6.30% projection.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on bharatlive's own stack as /macro/inflation-mandate-clock/. Keep the three-cell hero board and the calculator; wire the three quarter inputs to a D1 row so the page updates from MoSPI prints instead of a hardcoded projection path. Add the Article, FAQPage and Dataset JSON-LD from spec.md section 6, add the URL to sitemap.xml and llms.txt, and set a rebuild alarm for 12 July 2027 (June 2027 CPI, the verdict print). Re-title from Search Console once the bharatlive macro pages have four weeks of impressions.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
