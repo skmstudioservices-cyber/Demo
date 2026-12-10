@@ -1,56 +1,62 @@
-# 7 December closing auction clock — the 10-minute window that no longer sets the price
+# 7 December closing auction clock - the 10-minute window that no longer sets the price
 
-**Verdict given:** PARK · **Notion score:** 39/45 · **Revival score:** 6/10
+**Verdict given:** PARK · **Notion score:** 32/45 · **Revival score:** 3/10
 **Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 30 days
 
 ## Where it would live
 
-NEW NICHE — an Indian markets or trading-education property. Nothing in the portfolio holds market data: the near-me cluster answers place questions, digipincode answers paperwork, examstatus answers exams, skmtools answers website visibility. The forced-connection sentence cannot be written without a clause of justification.
+NEW NICHE - an Indian markets or trading-education property. Nothing in the portfolio holds market data: near-me answers place questions, digipincode answers paperwork, examstatus answers exams, skmtools answers website visibility. The forced-connection sentence cannot be written without a clause of justification.
 
 ## What it is
 
-A clock and a table for the 7 December 2026 change to the closing auction session: what the ten-minute window is for, what it is not for, and the arithmetic of how a market order placed at 15:29 is priced after the change.
+The closing auction session changed on 7 December 2026: what the ten-minute window is for, what it is not for, and how a market order placed at 15:29 is priced afterwards. A session-window calculator: pick a time, get the session, the price basis and the minutes left, plus a dated table of boundaries before and after the change.
 
 ## How to build it
 
-A time-window calculator: pick a time of day, get the session you are in, the price basis that session uses, and the minutes left. Plus a dated table of the session boundaries before and after the change. About 5 hours.
+A time-window calculator driven by a table of session start and end times, with a dated before/after boundary table. About 5 hours, all of it table entry.
 
 **Effort:** about 5 hours.
 
 ## How it makes money
 
-Nothing on the current portfolio. On a markets site it earns display revenue and broker affiliate. There is no markets site, no broker account and no finance audience.
+Nothing on the current portfolio. On a markets site it earns display revenue and broker affiliate; there is no markets site, no broker account and no finance audience.
 
 ## Pros
 
-- The trend is live today, so the search intent is at its peak right now
-- A session-window calculator is deterministic arithmetic — nothing to source, nothing to go stale
-- The same component ports to any exchange's session change
+- Live today, so search intent is at its peak
+- Deterministic arithmetic - nothing to source and nothing to go stale
+- The component ports to any exchange's session change
 
 ## Cons
 
-- No host site, and no plausible one inside the current portfolio
-- The window closes today: the change is effective 7 December 2026, so a page published on the 9th is a history lesson
-- Indian market-timing content sits one edit away from investment advice, which the portfolio must not give
-- NSE and BSE both publish the session table; the page competes with the primary source
+- No host site, and none plausible inside the current portfolio
+- The window closes the day the change takes effect
+- Market-timing content sits one edit away from investment advice
+- NSE and BSE publish the session table; the page competes with the primary source
+- Refreshed 10 December 2026: SEBI is reportedly reversing the change for derivatives after market pushback, going back to the last-30-minute volume-weighted average price. A reported reversal is not a reversal - nothing should be published until the circular is out.
+- Refreshed 10 December 2026: SEBI is reportedly reversing the change for derivatives after market pushback, going back to the last-30-minute volume-weighted average price. A reported reversal is not a reversal - nothing should be published until the circular is out.
 
 ## The fix — what would make it worth building
 
-Nothing short of a markets property. If one ever exists, build it the day the next session change is notified, not the day it takes effect — the countdown is the asset, and a countdown has to start early.
+Nothing short of a markets property. If one exists, build it the day the next session change is notified, not the day it takes effect - the countdown is the asset.
 
 ## As a reusable asset
 
-A "which session am I in" time-window component, driven by a table of start and end times. It ports unchanged to any exchange, any auction, any cut-off clock — including the tax and exam cut-offs the portfolio already publishes.
+What this becomes instead of a page: A session-window calculator component for any dated cut-off - trading session, tax window, application deadline..
 
-**Reusable as:** a session-window calculator component for any dated cut-off — trading session, tax window, application deadline.
+**Reusable as:** A session-window calculator component for any dated cut-off - trading session, tax window, application deadline.
 
-**Revisit after:** 2027-01-15 — only if a markets property exists by then.
+**Revisit after:** 2027-01-15 - only if a markets property exists by then.
+
+## Revival score
+
+**3/10** — 3 - SEBI is reportedly set to partially reverse the change and return to the last-30-minute VWAP for derivatives settlement. The clock asset would have described a rule that no longer exists by the time it ranked. Wait for the circular; if it lands, the only asset worth writing is a 'what changed and what changed back' note.
 
 ## Carried from the Notion card
 
-- **Compact keywords:** closing auction session 7 december; what is the 10 minute closing session; nse closing price change december 2026; closing auction market order price; bse closing session timing. **Demand evidence: none obtained** — no keyword tool was run and no portfolio property could serve the query. No volume figure is claimed.
-- **Money page:** none on the current portfolio.
-- **Data needed:** NSE and BSE circulars on the closing auction session change (dated), the pre-change and post-change session boundary tables, and the price-basis rule for each session.
-- **Risk:** investment-adjacent. A page about session timing must not become a page about when to trade. Present the session table and the arithmetic, never a recommendation.
-- **Source trend:** NSE/BSE closing auction session change, effective 7 December 2026.
+- **Compact keywords:** ['closing auction session 7 december', 'what is the 10 minute closing session', 'nse closing price change december 2026', 'closing auction market order price', 'bse closing session timing']
+- **Money page:** Nothing on the current portfolio. On a markets site it earns display revenue and broker affiliate; there is no markets site, no broker account and no finance audience.
+- **Data needed:** NSE and BSE circulars on the closing auction session change (dated); pre-change and post-change session boundary tables; the price-basis rule for each session. Demand: none obtained - no keyword tool run, no portfolio property could serve the query; no volume figure claimed.
+- **Risk:** Investment-adjacent. Present the session table and the arithmetic, never a recommendation.
+- **Source trend:** https://www.nseindia.com/ (2026-12-07)
 - **Notion:** https://app.notion.com/p/42ed732a925f81b3b7c7cc8017c6d6f3

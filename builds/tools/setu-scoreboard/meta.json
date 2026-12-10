@@ -1,0 +1,28 @@
+{
+  "slug": "setu-scoreboard",
+  "title": "RBI says two-thirds of Indian financial firms cannot list their own encryption",
+  "concept": "The SETU scoreboard — RBI's own 80-firm survey says only 33% of Indian financial firms can list their encryption",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/setu-scoreboard/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-10",
+  "publish_by": "2026-12-13",
+  "hard_stop": "2026-12-24",
+  "source_trend": "https://bfsi.economictimes.indiatimes.com/articles/rbi-panel-proposes-quantum-readiness-framework-for-financial-sector-targets-full-adoption-by-2029/136603553",
+  "source_date": "2026-12-10",
+  "formula": "score = sum of weights of questions answered yes; weights = policy 15 + owner 10 + own-inventory 20 + third-party-inventory 15 + quarterly-review 10 + pqc-evaluated 15 + test-plan 15 = 100; bands: 0-39 not started, 40-69 inventory phase, 70-89 migration-ready, 90-100 ahead of deadline",
+  "sample_run": "Answers: yes to policy (15) and own-inventory (20), no to the other five. score = 15 + 20 = 35 / 100 -> band 0-39 = 'Not started'. Cross-check against RBI's survey: 35 is below the 40 line because the firm has no vendor inventory (the 84% failure), has evaluated no PQC algorithm (the ~75% failure) and has no test plan — which is exactly the profile of the 56% that had not started PQC adoption.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html in skmtools' own Workers stack at /setu-scoreboard/, remove the noindex meta and the staging footer, add the site header, analytics and the JSON-LD graph from spec.md section 5. Link it from the AI-visibility checker and from the post-quantum deadline board. Refresh when RBI notifies the Quantum Readiness Index or names the testing laboratory, and again in December 2027 for the first milestone.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The seven questions and weights are SKM Studio's own and must be labelled as such wherever the score appears."
+}
