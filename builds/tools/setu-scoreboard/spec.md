@@ -5,13 +5,15 @@
 **Target path:** `/setu-scoreboard/`
 **Tier:** T0 · **Window:** 14 days · **Score:** 40/45 · **Verdict:** SHIP NOW
 **Notion card:** https://app.notion.com/p/432d732a925f813ab6c3e620451ecea5
+**Primary source:** RBI, *Report of the Expert Committee on Quantum Security (Q-SAFE) — SETU framework*, released 9 December 2026 — https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/RBIQSAFE09122026F8E3E1F3F509A461081AC08F6341AD723.PDF
+**Coverage source:** ETBFSI, 10 December 2026 — https://bfsi.economictimes.indiatimes.com/articles/rbi-panel-proposes-quantum-readiness-framework-for-financial-sector-targets-full-adoption-by-2029/136603553
 **Built:** 10 December 2026 · **Publish by:** 13 December 2026
 
 ---
 
 ## 1. Why this page, this week
 
-RBI's expert committee on quantum security published SETU on 10 December 2026: a 21-recommendation framework for banks, NBFCs, payment operators and other financial-sector entities, with full post-quantum cryptography adoption targeted for **December 2029**. The framework is dense and the coverage so far is news-shaped: what it recommends, who it applies to.
+RBI's Q-SAFE expert committee released SETU on 9 December 2026: a 21-recommendation framework for banks, NBFCs, payment operators and other financial-sector entities, with full post-quantum cryptography adoption targeted for **December 2029**. The framework is dense and the coverage so far is news-shaped: what it recommends, who it applies to.
 
 Nobody has built the thing a compliance lead actually needs, which is a way to answer "are we behind?" in under two minutes. The survey RBI published alongside the framework gives us the benchmark for free: six failure rates from 80 firms. The page turns those into a score.
 
@@ -34,19 +36,19 @@ The forced-connection sentence: **skmtools can credibly claim this because it al
 
 | Column | Values | Source | Date |
 |---|---|---|---|
-| Have a cryptographic inventory | 33% | RBI survey of 80 entities, via ETBFSI | 10 Dec 2026 |
-| Inventory in development | 46% | same | 10 Dec 2026 |
-| No inventory at all | 21% | same | 10 Dec 2026 |
-| No third-party / vendor / cloud crypto inventory | 84% | same | 10 Dec 2026 |
-| Review inventory occasionally or never | 58% | same | 10 Dec 2026 |
-| Not assessed inventory coverage | more than half | same | 10 Dec 2026 |
-| Not started PQC adoption | 56% | same | 10 Dec 2026 |
-| Evaluated no PQC algorithm | about three-quarters | same | 10 Dec 2026 |
-| Constraint: system and technology readiness | 88% | same | 10 Dec 2026 |
-| Constraint: skilled manpower | 83% | same | 10 Dec 2026 |
-| Constraint: vendor support | 76% | same | 10 Dec 2026 |
-| Milestones | Dec 2027 / Dec 2028 / Dec 2029 | SETU framework, via ETBFSI | 10 Dec 2026 |
-| Recommendations | 21 | same | 10 Dec 2026 |
+| Have a cryptographic inventory | 33% (26 of 80) | Q-SAFE report §3.3.6 | 9 Dec 2026 |
+| Inventory in development | 46% (37 of 80) | Q-SAFE report §3.3.6 | 9 Dec 2026 |
+| No inventory at all | 21% (17 of 80) | Q-SAFE report §3.3.6 | 9 Dec 2026 |
+| No third-party / vendor / cloud crypto inventory | 84% (67 of 80) | Q-SAFE report §3.3.7 | 9 Dec 2026 |
+| Review inventory ad hoc or never | 58% (46 of 80) | Q-SAFE report §3.3.7 | 9 Dec 2026 |
+| Not assessed inventory coverage | 55% (44 of 80) | Q-SAFE report §3.3.7 | 9 Dec 2026 |
+| Not started PQC adoption | 56% (44 of 80) | Q-SAFE report §3.3.9 | 9 Dec 2026 |
+| Evaluated no PQC algorithm | about three-quarters | Q-SAFE report §3.3.9 | 9 Dec 2026 |
+| Constraint: system and technology readiness | 88% (70 of 80) | Q-SAFE report §3.3.10 | 9 Dec 2026 |
+| Constraint: skilled manpower | 83% (66 of 80) | Q-SAFE report §3.3.10 | 9 Dec 2026 |
+| Constraint: vendor support | 76% (61 of 80) | Q-SAFE report §3.3.10 | 9 Dec 2026 |
+| Milestones | Dec 2027 / Dec 2028 / Dec 2029 | Q-SAFE report §4.3.4 | 9 Dec 2026 |
+| Recommendations | 21 | RBI press release, 9 Dec 2026 | 9 Dec 2026 |
 
 The seven questions and their weights are **ours**. Label them as ours on the page, in the section heading, not only in a footnote.
 
@@ -54,7 +56,7 @@ The seven questions and their weights are **ours**. Label them as ours on the pa
 
 **Headline:** RBI says two-thirds of Indian financial firms cannot list their own encryption. Can you?
 
-**Subhead:** RBI's expert committee published SETU on 10 December 2026: 21 recommendations, and full post-quantum cryptography adoption across banks, NBFCs and payment operators by December 2029. Answer seven questions to see where you sit against the survey of 80 firms it is built on.
+**Subhead:** RBI's Q-SAFE expert committee released SETU on 9 December 2026: 21 recommendations, and full post-quantum cryptography adoption across banks, NBFCs and payment operators by December 2029. Answer seven questions to see where you sit against the survey of 80 firms it is built on.
 
 **The quotable line:** "33% of the 80 entities RBI surveyed had a cryptographic inventory. 84% had no inventory of the cryptography inside their own vendors' products."
 
@@ -68,7 +70,7 @@ The seven questions and their weights are **ours**. Label them as ours on the pa
 
 - `FAQPage` on section 7, all five questions verbatim.
 - `HowTo` on the seven-question scorer, each question a `HowToStep`.
-- `Dataset` on the benchmark table: name, description, temporalCoverage "2026-12", creator "Reserve Bank of India expert committee on quantum security (as reported by ETBFSI)", variableMeasured for each row.
+- `Dataset` on the benchmark table: name, description, temporalCoverage "2026-12", creator "Reserve Bank of India, Expert Committee on Quantum Security (Q-SAFE)", variableMeasured for each row.
 - `WebPage` with `datePublished` 2026-12-10 and `dateModified` on each refresh.
 
 ## 6. Internal links
@@ -82,7 +84,7 @@ The seven questions and their weights are **ours**. Label them as ours on the pa
 
 | Who | Why they would cite it | How |
 |---|---|---|
-| ETBFSI | Carried the SETU survey; a scorer is a natural follow-up link | Reply to the reporter with the score bands, not the page |
+| ETBFSI (bfsi.economictimes.indiatimes.com) | Carried the SETU survey on 10 December; a scorer is a natural follow-up link | Reply to the reporter with the score bands, not the page |
 | Moneycontrol fintech desk | Covers RBI frameworks weekly | Send the benchmark table as a one-image asset |
 | Medianama | Policy-literate, will link a tool over an explainer | Pitch the "84% have no vendor inventory" line |
 | Vinod Kothari Consultants | Publishes compliance notes on RBI directions | Offer the scorer as a free embed |

@@ -13,7 +13,8 @@
   "publish_by": "2026-12-13",
   "hard_stop": "2026-12-24",
   "source_trend": "https://bfsi.economictimes.indiatimes.com/articles/rbi-panel-proposes-quantum-readiness-framework-for-financial-sector-targets-full-adoption-by-2029/136603553",
-  "source_date": "2026-12-10",
+  "source_date": "2026-12-09",
+  "primary_source": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/RBIQSAFE09122026F8E3E1F3F509A461081AC08F6341AD723.PDF",
   "formula": "score = sum of weights of questions answered yes; weights = policy 15 + owner 10 + own-inventory 20 + third-party-inventory 15 + quarterly-review 10 + pqc-evaluated 15 + test-plan 15 = 100; bands: 0-39 not started, 40-69 inventory phase, 70-89 migration-ready, 90-100 ahead of deadline",
   "sample_run": "Answers: yes to policy (15) and own-inventory (20), no to the other five. score = 15 + 20 = 35 / 100 -> band 0-39 = 'Not started'. Cross-check against RBI's survey: 35 is below the 40 line because the firm has no vendor inventory (the 84% failure), has evaluated no PQC algorithm (the ~75% failure) and has no test plan — which is exactly the profile of the 56% that had not started PQC adoption.",
   "self_contained": true,
@@ -24,5 +25,7 @@
     "draft": "draft.md"
   },
   "promote": "Rebuild index.html in skmtools' own Workers stack at /setu-scoreboard/, remove the noindex meta and the staging footer, add the site header, analytics and the JSON-LD graph from spec.md section 5. Link it from the AI-visibility checker and from the post-quantum deadline board. Refresh when RBI notifies the Quantum Readiness Index or names the testing laboratory, and again in December 2027 for the first milestone.",
-  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The seven questions and weights are SKM Studio's own and must be labelled as such wherever the score appears."
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The seven questions and weights are SKM Studio's own and must be labelled as such wherever the score appears.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/setu-scoreboard/",
+  "notion_card": "https://app.notion.com/p/432d732a925f813ab6c3e620451ecea5"
 }

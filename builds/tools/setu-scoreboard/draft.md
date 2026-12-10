@@ -1,6 +1,6 @@
 # RBI says two-thirds of Indian financial firms cannot list their own encryption. Can you?
 
-On 10 December 2026, RBI's expert committee on quantum security published **SETU** — 21 recommendations for banks, non-banking finance companies, payment operators and the rest of the financial sector, with a phased migration to post-quantum cryptography and **full adoption targeted for December 2029**.
+On 9 December 2026, RBI's Q-SAFE expert committee released **SETU** — 21 recommendations for banks, non-banking finance companies, payment operators and the rest of the financial sector, with a phased migration to post-quantum cryptography and **full adoption targeted for December 2029**.
 
 The framework is thorough. The number underneath it is not comfortable.
 
@@ -18,7 +18,7 @@ Three more numbers from the same survey:
 
 - **56%** had not started post-quantum adoption at all.
 - About **three-quarters** had not evaluated a single PQC algorithm.
-- **58%** review their crypto inventory only occasionally or never, and more than half have not assessed how complete it is.
+- **58%** review their crypto inventory only ad hoc or never, and more than half have not assessed how complete it is.
 
 ## Why 2029 and not 2035
 
@@ -85,4 +85,4 @@ Because the same skill — turning a published index into a score someone can ch
 
 ---
 
-*Sources: RBI expert committee on quantum security, SETU framework, and the survey of 80 financial-sector entities, as reported by ETBFSI on 10 December 2026. The seven questions, their weights and the four bands are SKM Studio's own and are not RBI's. Not legal, security or compliance advice.*
+*Sources: RBI, Report of the Expert Committee on Quantum Security (Q-SAFE) — SETU framework, released 9 December 2026; the survey of 80 financial-sector entities in §3.3 of the same report; ETBFSI's coverage of 10 December 2026. The seven questions, their weights and the four bands are SKM Studio's own and are not RBI's. Not legal, security or compliance advice.*

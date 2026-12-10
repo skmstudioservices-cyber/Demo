@@ -28,7 +28,7 @@
   .q{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eef1f5}
   .q:last-child{border-bottom:0}
   .q .txt{flex:1}
-  .q label{font-weight:600;display:block;cursor:pointer}
+  .q .lb{font-weight:600;display:block}
   .q .why{font-size:14px;color:var(--muted);margin:2px 0 0}
   .q .w{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:3px}
   .sw{display:flex;gap:6px;margin-top:8px}
@@ -65,7 +65,7 @@
 <header class="top">
   <p class="kicker">SETU Scoreboard · skmtools prototype</p>
   <h1>RBI says two-thirds of Indian financial firms cannot list their own encryption. Can you?</h1>
-  <p class="lede">RBI's expert committee published <strong>SETU</strong> on 10 December 2026: 21 recommendations, and full post-quantum cryptography adoption across banks, NBFCs and payment operators by <strong>December 2029</strong>. Answer seven questions to see where you sit against the survey of 80 firms it is built on.</p>
+  <p class="lede">RBI's Q-SAFE expert committee released <strong>SETU</strong> on 9 December 2026: 21 recommendations, and full post-quantum cryptography adoption across banks, NBFCs and payment operators by <strong>December 2029</strong>. Answer seven questions to see where you sit against the survey of 80 firms it is built on.</p>
   <p class="stamp">Prototype · not an audit · scores are ours, not RBI's</p>
 </header>
 
@@ -93,7 +93,7 @@
 </table>
 
 <h2>3. The six numbers you are being scored against</h2>
-<p>All six are from RBI's survey of 80 financial-sector entities, reported on 10 December 2026. The bar shows the share of firms that <em>fail</em> the test.</p>
+<p>All six are from RBI's survey of 80 financial-sector entities, published in the Q-SAFE report on 9 December 2026. The bar shows the share of firms that <em>fail</em> the test.</p>
 <table>
   <thead><tr><th>Test</th><th style="width:130px">Share failing</th><th class="num">Figure</th></tr></thead>
   <tbody>
@@ -105,7 +105,7 @@
     <tr><td>Have a cryptographic inventory in place</td><td><div class="bar"><i style="width:33%;background:#0d6b3f"></i></div></td><td class="num">33%</td></tr>
   </tbody>
 </table>
-<p class="note">Source: RBI expert committee on quantum security, SETU framework, reported by ETBFSI on 10 December 2026. Survey covered 80 financial-sector entities. The report does not name them.</p>
+<p class="note">Source: RBI Q-SAFE expert committee report on quantum readiness, released 9 December 2026 (figure 3.3.6&ndash;3.3.10 of the report); cross-checked against ETBFSI's report of 10 December 2026. The survey covered 80 financial-sector entities. The report does not name them.</p>
 
 <h2>4. What SETU actually asks for</h2>
 <ul class="tl">
@@ -122,7 +122,7 @@
 <details><summary>Is this score an audit?</summary><p>No. It is seven yes/no questions with published weights. An audit looks at actual key material, certificate chains and vendor contracts.</p></details>
 
 <footer>
-  <p>Built by SKM Studio as a prototype for skmtools. Formula and weights are ours; the six survey figures and the three milestone dates are RBI's, as reported on 10 December 2026. Not legal, security or compliance advice.</p>
+  <p>Built by SKM Studio as a prototype for skmtools. Formula and weights are ours; the six survey figures and the three milestone dates are RBI's, from the Q-SAFE report released 9 December 2026. Not legal, security or compliance advice.</p>
 </footer>
 
 </div>
@@ -184,7 +184,7 @@
     var row = document.createElement("div");
     row.className = "q";
     row.innerHTML =
-      '<div class="txt"><label for="' + q.id + '">' + q.label + '</label>' +
+      '<div class="txt"><span class="lb">' + q.label + '</span>' +
       '<p class="why">' + q.why + '</p>' +
       '<div class="sw" role="group" aria-label="' + q.id + '">' +
         '<button type="button" data-q="' + q.id + '" data-v="yes" aria-pressed="false">Yes</button>' +
