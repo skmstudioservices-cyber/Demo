@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank SMS alerts from January 2027: will you be told about a ₹500 payment? | banksnearme</title>
+<meta name="description" content="HDFC stops SMS for UPI payments of ₹500 or less on 1 January 2027, ICICI on 7 January. Check any amount, any bank — and see the five-day fraud-reporting clock that runs from the transaction, not the alert.">
+<style>
+  :root{--ink:#12211c;--muted:#5a6b64;--line:#dfe6e2;--bg:#f6f8f7;--acc:#0d6b4f;--warn:#a13a1e;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+  header h1{font-size:1.72rem;line-height:1.25;margin:.2em 0 .4em}
+  .kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);font-weight:700}
+  .lede{font-size:1.02rem;color:#2b3d36;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;padding:10px 11px;border:1px solid #c9d5cf;border-radius:9px;font-size:1rem;background:#fff;color:var(--ink)}
+  .out{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+  .verdict{font-size:1.16rem;font-weight:700;margin:0 0 10px}
+  .verdict.no{color:var(--warn)}
+  .verdict.yes{color:var(--acc)}
+  table{width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .math{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;background:#f0f5f2;border-radius:9px;padding:12px;color:#243b32;white-space:pre-wrap;line-height:1.5}
+  .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#e6f1ec;color:var(--acc);letter-spacing:.03em}
+  .pill.warn{background:#fbeae4;color:var(--warn)}
+  h2{font-size:1.14rem;margin:30px 0 8px}
+  .src{font-size:.8rem;color:var(--muted)}
+  .note{font-size:.86rem;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+  ul{padding-left:20px}
+  .foot{margin-top:34px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">banksnearme · the alert clock</div>
+  <h1>Will your bank text you about a ₹500 UPI payment from January 2027?</h1>
+  <p class="lede">HDFC Bank stops SMS alerts for UPI payments of ₹500 or less on 1 January 2027, ICICI Bank on 7 January, and Canara Bank keeps texting only above ₹200 (debit) and ₹500 (credit). Check any payment — and see the five-day clock that runs from the transaction, not the alert.</p>
+</header>
+
+<section class="card">
+  <div class="grid">
+    <div>
+      <label for="bank">Bank</label>
+      <select id="bank">
+        <option value="HDFC">HDFC Bank</option>
+        <option value="ICICI">ICICI Bank</option>
+        <option value="CANARA">Canara Bank</option>
+        <option value="INDUSIND">IndusInd Bank</option>
+        <option value="OTHER">Any other bank</option>
+      </select>
+    </div>
+    <div>
+      <label for="amt">Amount (₹)</label>
+      <input id="amt" type="number" min="1" step="1" value="350">
+    </div>
+    <div>
+      <label for="dir">Direction</label>
+      <select id="dir">
+        <option value="debit">Money leaving the account</option>
+        <option value="credit">Money coming in</option>
+      </select>
+    </div>
+    <div>
+      <label for="txn">Transaction date</label>
+      <input id="txn" type="date" value="2026-12-08">
+    </div>
+    <div>
+      <label for="today">Today</label>
+      <input id="today" type="date" value="2026-12-10">
+    </div>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+</section>
+
+<h2>The four banks that have published, and the floor under all of them</h2>
+<table>
+  <thead><tr><th>Bank</th><th>No SMS at or below</th><th>Applies to</th><th>From</th></tr></thead>
+  <tbody>
+    <tr><td>HDFC Bank</td><td>₹500</td><td>UPI payments</td><td>1 January 2027</td></tr>
+    <tr><td>ICICI Bank</td><td>₹500</td><td>All electronic banking transactions</td><td>7 January 2027</td></tr>
+    <tr><td>Canara Bank</td><td>₹200 debit / ₹500 credit</td><td>Debit and credit, separately</td><td>1 January 2027</td></tr>
+    <tr><td>IndusInd Bank</td><td>₹500</td><td>Electronic banking (email only)</td><td>Date not published</td></tr>
+    <tr><td><strong>RBI floor, all banks</strong></td><td>None — SMS mandatory <em>above</em> ₹500</td><td>Every electronic banking transaction</td><td>1 January 2027</td></tr>
+  </tbody>
+</table>
+<p class="src">Sources: RBI (Commercial Banks – Responsible Business Conduct) Third Amendment Directions, 2026, issued 24 June 2026; The Indian Express, 7 December 2026; Business Standard, 9 December 2026; The Economic Times, 8 December 2026.</p>
+
+<h2>The five-day clock</h2>
+<p>Paragraph 76M gives zero liability and a reversal where a fraudulent transaction results from a third-party breach, <strong>if it is reported to the bank within five calendar days from the date it occurred</strong>. Paragraph 76T makes the same five days a condition for small-value compensation, and requires the report to go to the bank <em>and</em> to the National Cyber Crime Reporting Portal or the 1930 helpline.</p>
+<p class="note">Both clocks run from the transaction. Not from the alert — which, from January, may never arrive.</p>
+
+<h2>What the directions do not say</h2>
+<p>The directions never name UPI. They apply to an "electronic funds transfer" as defined in section 2(c) of the Payment and Settlement Systems Act, 2007, which includes card-present and card-not-present transactions. HDFC and the press apply the ₹500 line to UPI, which is consistent with that definition, but the circular itself does not say so.</p>
+
+<h2>Frequently asked</h2>
+<ul>
+  <li><strong>Will I get an email for a ₹100 payment?</strong> Yes, if your email is registered. Paragraph 76E requires an email alert for every transaction.</li>
+  <li><strong>Is ₹500 the same at every bank?</strong> Above ₹500 an SMS is mandatory everywhere. At or below ₹500 each bank decides.</li>
+  <li><strong>When does the five days start?</strong> On the transaction date.</li>
+  <li><strong>What happens on day six?</strong> Liability falls to the bank's own policy, and 76T compensation is no longer available.</li>
+</ul>
+
+<p class="foot">This page states the rule and prints the arithmetic. It is not legal or financial advice. For a specific dispute, the bank's grievance officer and the RBI Ombudsman are the route. Built as a lab prototype on the SKM Studio hub.</p>
+</div>
+
+<script>
+const BANKS = {
+  HDFC:    {name:"HDFC Bank",     cut:500, scope:"UPI payments",                        from:"2027-01-01", split:false, src:"HDFC customer notice, reported 7 Dec 2026"},
+  ICICI:   {name:"ICICI Bank",    cut:500, scope:"all electronic banking transactions", from:"2027-01-07", split:false, src:"ICICI customer notice, reported 7 Dec 2026"},
+  CANARA:  {name:"Canara Bank",   cut:500, scope:"credits; debits above ₹200 only",     from:"2027-01-01", split:true,  src:"Business Standard, 9 Dec 2026"},
+  INDUSIND:{name:"IndusInd Bank", cut:500, scope:"electronic banking (email only)",      from:null,         split:false, src:"Business Standard, 9 Dec 2026"},
+  OTHER:   {name:"your bank",     cut:null,scope:"no published threshold",              from:null,         split:false, src:"no published notice found this run"}
+};
+const inr = n => "₹" + n.toLocaleString("en-IN");
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(Date.UTC(y, m-1, d)); };
+const fmt = d => d.toISOString().slice(0,10).split("-").reverse().join("-");
+const dayDiff = (a,b) => Math.round((b - a) / 86400000);
+
+function render(){
+  const b = BANKS[document.getElementById("bank").value];
+  const amt = Math.max(0, Number(document.getElementById("amt").value) || 0);
+  const dir = document.getElementById("dir").value;
+  const txnS = document.getElementById("txn").value, todayS = document.getElementById("today").value;
+  const out = document.getElementById("out");
+  if(!txnS || !todayS){ out.innerHTML = '<p class="verdict">Enter both dates to run the clock.</p>'; return; }
+  const txn = parse(txnS), today = parse(todayS);
+
+  // 1. Is an SMS mandatory? RBI para 76D: mandatory above ₹500, bank policy at or below.
+  const mandatory = amt > 500;
+  // 2. Bank's own threshold, where published.
+  let cut = b.cut;
+  if (b.split) cut = (dir === "debit") ? 200 : 500;
+  const afterRule = b.from ? (today >= parse(b.from)) : false;
+  let smsNow, smsAfter, ruleLine;
+  if (mandatory) {
+    smsNow = true; smsAfter = true;
+    ruleLine = `${inr(amt)} > ₹500 → SMS mandatory under para 76D at every bank`;
+  } else if (cut === null) {
+    smsNow = true; smsAfter = null;
+    ruleLine = `${inr(amt)} ≤ ₹500 → bank's own policy; ${b.name} has published no threshold, so ask the branch`;
+  } else if (amt <= cut) {
+    smsNow = true; smsAfter = false;
+    ruleLine = `${inr(amt)} ≤ ${inr(cut)} → no SMS from ${b.from ? fmt(parse(b.from)) : "an unpublished date"} (${b.scope})`;
+  } else {
+    smsNow = true; smsAfter = true;
+    ruleLine = `${inr(amt)} > ${inr(cut)} → SMS continues (${b.scope})`;
+  }
+  const effective = smsAfter === null ? "unknown" : (afterRule ? smsAfter : smsNow);
+
+  // 3. The five-day clock, para 76M / 76T.
+  const deadline = new Date(txn.getTime() + 5*86400000);
+  const used = dayDiff(txn, today);
+  const left = dayDiff(today, deadline);
+
+  const verdictText = effective === null
+    ? "Your bank has not published a threshold — assume an SMS, do not rely on it."
+    : (effective ? "An SMS should arrive for this payment." : "No SMS will arrive for this payment.");
+  const verdictClass = (effective === false) ? "no" : "yes";
+  const clockText = left >= 0
+    ? `${left} of 5 days left — the deadline is ${fmt(deadline)}.`
+    : `The five-day window closed ${-left} day${-left===1?"":"s"} ago, on ${fmt(deadline)}.`;
+
+  out.innerHTML = `
+    <p class="verdict ${verdictClass}">${verdictText}</p>
+    <table>
+      <tr><th>Was an SMS ever mandatory?</th><td>${mandatory ? "Yes — amount above ₹500 (para 76D)" : "No — at or below ₹500 the bank decides (para 76D)"}</td></tr>
+      <tr><th>Bank rule</th><td>${ruleLine}</td></tr>
+      <tr><th>Email alert</th><td>Still sent for every amount, if an email is on record (para 76E)</td></tr>
+      <tr><th>Zero-liability deadline</th><td>${fmt(deadline)} — report to the bank <em>and</em> to 1930 / cybercrime.gov.in</td></tr>
+      <tr><th>Clock</th><td><span class="pill ${left<0?"warn":""}">${clockText}</span></td></tr>
+    </table>
+    <div class="math">deadline = txn date + 5 calendar days = ${txnS} + 5 = ${fmt(deadline)}
+days since transaction = ${todayS} − ${txnS} = ${used} day${used===1?"":"s"}
+days left = deadline − today = ${fmt(deadline)} − ${todayS} = ${left}
+mandatory test: ${inr(amt)} ${amt>500?">":"≤"} ₹500 → ${mandatory?"mandatory":"bank policy"}
+threshold test: ${inr(amt)} ${cut!==null && amt<=cut?"≤":">"} ${cut===null?"(none published)":inr(cut)} → ${cut!==null && amt<=cut?"no SMS after the rule":"SMS continues"}</div>
+    <p class="src">Rule source: ${b.src}. Five-day clock: RBI Third Amendment Directions, 2026, paras 76M and 76T.</p>`;
+}
+["bank","amt","dir","txn","today"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>

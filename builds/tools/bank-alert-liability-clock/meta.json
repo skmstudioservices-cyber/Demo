@@ -1,0 +1,28 @@
+{
+  "slug": "bank-alert-liability-clock",
+  "title": "The ₹500 silence — will your bank text you, and how many days you have left to claim",
+  "concept": "The bank SMS goes quiet — HDFC, ICICI, Canara and IndusInd from January 2027, the bank-wise table plus the five-day clock (banksnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "banksnearme",
+  "target_url_path": "/bank-sms-alerts-2027/",
+  "tier": "T2",
+  "score": 32,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-10",
+  "publish_by": "2026-12-29",
+  "hard_stop": "none — news value ends 7 January 2027, the page stays evergreen",
+  "source_trend": "https://www.business-standard.com/finance/news/banks-stop-sms-alerts-transactions-500-or-less-january-2027-rbi-notice-126120900222_1.html",
+  "source_date": "2026-12-09",
+  "formula": "mandatory = amount > 500 (RBI para 76D); cut = bank threshold, with Canara split as debit 200 / credit 500; sms_after = amount <= cut ? false : true, only once today >= effective date; deadline = txn_date + 5 calendar days (para 76M / 76T); days_left = deadline - today; email always sent where an address is on record (para 76E).",
+  "sample_run": "HDFC Bank, ₹350 debit, transaction 2026-12-08, today 2026-12-10: 350 ≤ 500 so no SMS is mandatory and HDFC's ₹500 cut applies — but the rule starts 2027-01-01, so today an SMS still arrives. Deadline = 2026-12-08 + 5 = 2026-12-13. Days since = 2. Days left = 3. Verified in Node against the page's own script.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish on banksnearme as /bank-sms-alerts-2027/ with the four-row table and the checker above the fold. Add the city pages' bank directory as the internal link target, put the URL in sitemap.xml and llms.txt, and set a cron reminder for 8 January 2027 to flip the copy from future to present tense.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

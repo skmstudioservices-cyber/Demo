@@ -41,247 +41,6 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
-      <div class="card-head"><h2>No UPPSC result can be declared until 15 December &mdash; check any date you were told</h2><span class="pill">staging</span></div>
-      <p class="concept">A Division Bench barred the Commission from declaring any further result and listed day-to-day hearings from 15 December. Type the PCS 2026 result date you saw online and this page scores it out of 100 against that bar and UPPSC&rsquo;s own three-to-four month evaluation estimate &mdash; and prints the working (examstatus)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-2026/result-date-checker/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-16 &middot; the 15 December hearing is the only dated event ahead</dd></div>
-        <div><dt>Computes</dt><dd>credibility = round(70 &times; min(1, (claim &minus; 2026-12-06)/120) + 30 &times; (claim &gt; 2026-12-15 ? 1 : 0)); time weight 70, court gate 30; bands by date &mdash; on or before 15 Dec blocked, before 6 Mar ahead of the estimate, 6 Mar&ndash;5 Apr inside it, after 5 Apr later than it</dd></div>
-        <div><dt>Sample</dt><dd>Claim <em>15 Jan 2027</em>: 40 days after the exam &rarr; 70 &times; (40/120) = 23.33, gate open + 30 = 53.33 &rarr; <b>53/100</b> &ldquo;ahead of the estimate&rdquo;. Claim <em>6 Mar 2027</em>: 70 &times; (90/120) = 52.50 + 30 = 82.50 &rarr; <b>83/100</b>, the first date inside the estimate. Claim <em>15 Dec 2026</em>: 5.25 + 0 (gate shut) = <b>5/100</b>, blocked by the order</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/uppsc-result-date-checker/">Open build</a>
-        <a href="/builds/tools/uppsc-result-date-checker/spec.md">Spec</a>
-        <a href="/builds/tools/uppsc-result-date-checker/draft.md">Draft</a>
-        <a href="/builds/tools/uppsc-result-date-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>RBI says two-thirds of Indian financial firms cannot list their own encryption &mdash; can you?</h2><span class="pill">staging</span></div>
-      <p class="concept">RBI's Q-SAFE committee released SETU on 9 December 2026: 21 recommendations, full post-quantum adoption by December 2029 &mdash; and a survey of 80 firms where only 33% could produce a cryptographic inventory and 84% had none for vendor and cloud crypto. Seven questions, a score out of 100, and the arithmetic printed (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/setu-scoreboard/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2026-12-24 &middot; 14-day trend, evergreen as a yearly checkpoint after</dd></div>
-        <div><dt>Computes</dt><dd>score = &Sigma; weights of the questions answered yes; weights = policy 15 + named owner 10 + own CBOM 20 + vendor/cloud CBOM 15 + quarterly review 10 + any PQC algorithm evaluated 15 + test plan 15 = 100; bands 0&ndash;39 not started, 40&ndash;69 inventory phase, 70&ndash;89 migration-ready, 90&ndash;100 ahead</dd></div>
-        <div><dt>Sample</dt><dd>Yes to <em>policy</em> (15) and <em>own CBOM</em> (20), no to the other five &rarr; 15 + 20 = <b>35 / 100</b> &rarr; band 0&ndash;39 &ldquo;Not started&rdquo;. All seven yes = 15+10+20+15+10+15+15 = 100. The weights are SKM Studio's, not RBI's, and are printed beside every question.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/setu-scoreboard/">Open build</a>
-        <a href="/builds/tools/setu-scoreboard/spec.md">Spec</a>
-        <a href="/builds/tools/setu-scoreboard/draft.md">Draft</a>
-        <a href="/builds/tools/setu-scoreboard/meta.json">meta.json</a></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head"><h2>Seven banks moved their deposit rates in five days &mdash; here is what the move is worth</h2><span class="pill">staging</span></div>
-      <p class="concept">The repo went to 6.00% on 4 December and a 125 bps outlier appeared within the week. What 25, 40 or 50 bps actually adds to a deposit, in rupees, at every tenure (banksnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-rate-ladder/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18 &middot; 30-day trend, evergreen after</dd></div>
-        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>months/3</sup> (quarterly compounding); delta = M(r + bps/100) &minus; M(r); value of 1 bps = M(r + 0.01) &minus; M(r); effective yield = (M/P)<sup>12/months</sup> &minus; 1</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;5,00,000, 18 months, 6.80% &rarr; 7.05% (Federal Bank, +25 bps) &rarr; &#8377;5,53,217.26 to &#8377;5,55,260.28 = <b>&#8377;2,043.02</b>; one bps = <b>&#8377;81.60</b>; effective yield 7.24%. Same 25 bps over 60 months = &#8377;8,659.95. Simple interest gives &#8377;1,875, so compounding adds &#8377;168</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/fd-rate-ladder/">Open build</a>
-        <a href="/builds/tools/fd-rate-ladder/spec.md">Spec</a>
-        <a href="/builds/tools/fd-rate-ladder/draft.md">Draft</a>
-        <a href="/builds/tools/fd-rate-ladder/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Same morning, seven prices &mdash; does your jeweller's quote sit inside the band?</h2><span class="pill">staging</span></div>
-      <p class="concept">Seven publishers, one Delhi morning, a &#8377;650 band &mdash; and a &#8377;1,340 gap between the retail rate and the bullion rate nobody labels (NEW NICHE)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW &middot; 41/45</dd></div>
-        <div><dt>Target</dt><dd>NEW NICHE &rarr; <code>/gold-rate-today/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; structural, re-captures daily</dd></div>
-        <div><dt>Computes</dt><dd>metal = rate &times; grams &divide; 10; wastage = metal &times; w; making = (metal + wastage) &times; m; GST = (metal + wastage) &times; 3% + making &times; 5%; total = metal + wastage + making + GST + hallmark; effective = total &divide; grams; band position = (quote &minus; low) &divide; (high &minus; low) against the seven published Delhi 24K figures (low 1,31,040 / median 1,31,180 / high 1,31,690)</dd></div>
-        <div><dt>Sample</dt><dd>10 g, 22K, quote &#8377;1,20,720/10 g, making 12%, wastage 0%, hallmark &#8377;45 &rarr; metal &#8377;1,20,720 + making &#8377;14,486.40 + GST &#8377;3,621.60 (3% on metal) + &#8377;724.32 (5% on making) + &#8377;45 = <b>&#8377;1,39,597.32</b>, effective <b>&#8377;13,959.73/g</b>. 22K band 1,20,100&ndash;1,20,720 (5 publishers) &rarr; <b>top quarter</b>, +&#8377;470 vs median. Weights: +&#8377;1 on the quote = +&#8377;1.16; +1 pp making = +&#8377;1,267.56; +1 pp wastage = +&#8377;1,395.52; +1 g = +&#8377;13,955.23</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/gold-quote-band-checker/">Open build</a>
-        <a href="/builds/tools/gold-quote-band-checker/spec.md">Spec</a>
-        <a href="/builds/tools/gold-quote-band-checker/draft.md">Draft</a>
-        <a href="/builds/tools/gold-quote-band-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Your DigiPIN is not your PIN code plus four characters &mdash; the converter that proves it</h2><span class="pill">staging</span></div>
-      <p class="concept">Ten characters of latitude, decoded back to a 3.8 m cell and checked against India Post's own two published examples (digipincode-india)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/digipin/converter/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; no hard stop, structural</dd></div>
-        <div><dt>Computes</dt><dd>ten levels; dla=(maxLat&minus;minLat)/4, dlo=(maxLon&minus;minLon)/4; row=&lfloor;(maxLat&minus;lat)/dla&rfloor;, col=&lfloor;(lon&minus;minLon)/dlo&rfloor;; symbol=L[row][col] with L=[[F,C,9,8],[J,3,2,7],[K,4,5,6],[L,M,P,T]]; bounds narrow to that row and column; repeat. Each character = 2 bits latitude + 2 bits longitude, so 10 characters = 40 bits = 16<sup>10</sup> = 1,099,511,627,776 cells</dd></div>
-        <div><dt>Sample</dt><dd>India Gate 28.6129 N / 77.2295 E &rarr; row 1 col 1 = <b>3</b>, then 9 J 4 2 9 L 4 T K &rarr; <b>39J-429L-4TK</b>. Decoded back: cell 28.612888&ndash;28.612923 N, 77.229477&ndash;77.229511 E, centre 28.612906 / 77.229494, <b>3.82 m &times; 3.36 m</b>, input 0.61 m from centre. India Post's own vectors reproduced: 13.11179621, 80.20264269 &rarr; <b>4T396F42L7</b>; 4P3JK852C9 &rarr; <b>12.971601, 77.594584</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/digipin-code-converter/">Open build</a>
-        <a href="/builds/tools/digipin-code-converter/spec.md">Spec</a>
-        <a href="/builds/tools/digipin-code-converter/draft.md">Draft</a>
-        <a href="/builds/tools/digipin-code-converter/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The 50-km promise, priced in minutes &mdash; what one highway EV charging stop costs</h2><span class="pill">staging</span></div>
-      <p class="concept">271 airport-like charging hubs on 5,500 km &mdash; the corridor map before a single one opens (EVchargersnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/highway-charge-stop/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-22</dd></div>
-        <div><dt>Computes</dt><dd>leg1 = R&times;(s&minus;r)/100; legN = R&times;(t&minus;r)/100; stops = ceil((D&minus;leg1)/legN); energy = B&times;(t&minus;r)/100; charge = energy/(P&times;&eta;)&times;60; detour = d/40&times;60; stop = charge + overhead + detour; total = drive + stops&times;stop</dd></div>
-        <div><dt>Sample</dt><dd>Delhi&ndash;Jaipur 272 km, 300 km range, 40 kWh, 100%&rarr;15%, charge to 80%, 60 kW, &eta; 0.90, 8 km detour, 6 min overhead &rarr; 255 km first leg, 26.0 kWh, charge 28.9 min, stop <b>46.9 min</b>, total <b>4 h 11 m</b>. At 15 kW the same stop is <b>133.6 min</b> &mdash; 86.7 min more. Spread worst-to-best <b>113.1 min</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/highway-charge-stop-cost/">Open build</a>
-        <a href="/builds/tools/highway-charge-stop-cost/spec.md">Spec</a>
-        <a href="/builds/tools/highway-charge-stop-cost/draft.md">Draft</a>
-        <a href="/builds/tools/highway-charge-stop-cost/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>From 1 January 2027 Delhi will not register a new CNG auto &mdash; the five-year bill for both</h2><span class="pill">staging</span></div>
-      <p class="concept">The five-year bill &mdash; e-auto vs CNG auto at 120 km a day, with the line where the e-auto wins (EVchargersnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/e-auto-vs-cng-auto/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-01</dd></div>
-        <div><dt>Computes</dt><dd>km5 = km/day &times; days &times; 12 &times; 5; cng = on_road + km5 &times; (86.98/27 + 0.57548); ev = net_capex + km5 &times; (1.10 &times; tariff/17 + 0.28496) + battery in year 4; break_even = ((net_capex + battery) &minus; on_road_cng) / (cng_var &minus; ev_var), in km/day</dd></div>
-        <div><dt>Sample</dt><dd>120 km/day, 26 days, &#8377;8/unit, &#8377;50,000 + &#8377;25,000 incentives &rarr; 1,87,200 km; CNG <b>&#8377;9,40,459</b> vs EV <b>&#8377;5,58,626</b>, saving <b>&#8377;3,81,833</b>; fixed gap &#8377;1,78,710 / 2.9944 per km = 59,682 km = <b>38.3 km/day</b>. Public charging &#8377;28 &rarr; break-even <b>67.4 km/day</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/">Open build</a>
-        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/spec.md">Spec</a>
-        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/draft.md">Draft</a>
-        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The PUCC validity clock &mdash; the date your certificate stops working at a Delhi pump</h2><span class="pill">staging</span></div>
-      <p class="concept">PUCC at the pump &mdash; the Delhi fuel-check checker (petrolpumpsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/delhi/pucc/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-06-06</dd></div>
-        <div><dt>Computes</dt><dd>window = 12 months for BS-IV/BS-VI, 6 months older (CMVR 115(7)); expiry = issue + window &minus; 1 day; days_left = expiry &minus; as_of; score = 100 &times; [0.45&times;clamp(days_left/180) + 0.20&times;norm + 0.20&times;cover + 0.15&times;clamp(days_left/7)]</dd></div>
-        <div><dt>Sample</dt><dd>BS-VI car, registered 2021-05-20, certificate issued 2026-01-15, next fuel stop in 3 days, as of 2026-12-08 &rarr; expiry <b>2027-01-14</b>, <b>37 days</b> left; 45&times;0.2056 = <b>9.25</b> + 20 + 20 + 15 = <b>64/100</b>. Expired control: BS-III issued 2026-05-01 &rarr; expiry 2026-10-31, &minus;38 days, <b>7/100</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/pucc-validity-clock/">Open build</a>
-        <a href="/builds/tools/pucc-validity-clock/spec.md">Spec</a>
-        <a href="/builds/tools/pucc-validity-clock/draft.md">Draft</a>
-        <a href="/builds/tools/pucc-validity-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Your December drive has a stop budget &mdash; the highway rest-stop planner</h2><span class="pill">staging</span></div>
-      <p class="concept">Year-end rest-stop planner &mdash; December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>restareanearme</code> &rarr; <code>/plan/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-05</dd></div>
-        <div><dt>Computes</dt><dd>drive_min = km/speed&times;60; max_leg 120 (one driver) / 180 (two) / 90 (child under 5); stops_needed = max(0, ceil(drive_min/max_leg) &minus; 1); break 15 min base, 40 in a meal window, +10 at the 450 km fuel mark, +35 per EV charge mark; rest_deficit = 45&times;(1&minus;stops/needed) + 35&times;(1&minus;break/needed_break) + 20&times;min(1, longest_leg/max_leg &minus; 1)</dd></div>
-        <div><dt>Sample</dt><dd>Delhi&ndash;Jaipur, 280 km at 70 km/h, one driver, leaving 06:30, no stops &rarr; drive 240 min, needs 1 stop at 140 km / 08:30, priced 40 min in the breakfast window, arrival with it <b>11:10</b>. Non-stop arrival 10:30 and rest deficit 45+35+20 = <b>100/100</b>; one 15-min stop = <b>22/100</b>; one 40-min stop = <b>0/100</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/rest-stop-planner/">Open build</a>
-        <a href="/builds/tools/rest-stop-planner/spec.md">Spec</a>
-        <a href="/builds/tools/rest-stop-planner/draft.md">Draft</a>
-        <a href="/builds/tools/rest-stop-planner/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The Geminids peak at 7:30 pm IST &mdash; your city's best 90 minutes</h2><span class="pill">staging</span></div>
-      <p class="concept">Geminids 2026 &mdash; your city's best 90 minutes (issspotter)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>issspotter</code> &rarr; <code>/sky/geminids-2026/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2026-12-20</dd></div>
-        <div><dt>Computes</dt><dd>rate = ZHR(t) &times; sin(radiant altitude) &times; 2.6<sup>(LM_eff &minus; 6.5)</sup>; ZHR 150 within &plusmn;6 h of the 14 Dec 14:00 UT peak, then linear to 0 at &plusmn;24 h; moon costs up to 1.3 mag; best 90-minute block = max mean rate over fully dark slots</dd></div>
-        <div><dt>Sample</dt><dd>Delhi, night of 14&ndash;15 Dec, leaving after 21:00, 90 min, dark rural LM 6.0 &rarr; <b>00:50&ndash;02:20 IST</b>, radiant 81.3&deg;, moon 45&deg; down, ZHR 149 &rarr; 149 &times; 0.988 &times; 0.6196 = <b>91.1 meteors/hour</b>, <b>135 in the window</b>. Moonset 22:04 vs 22:02&ndash;22:04 published</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/geminids-90-minute-window/">Open build</a>
-        <a href="/builds/tools/geminids-90-minute-window/spec.md">Spec</a>
-        <a href="/builds/tools/geminids-90-minute-window/draft.md">Draft</a>
-        <a href="/builds/tools/geminids-90-minute-window/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The Square-Off Clock &mdash; your last minute to exit an intraday trade, broker by broker</h2><span class="pill">staging</span></div>
-      <p class="concept">Broker square-off clock after SEBI's 7 December 2026 market-timing change (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/square-off-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>minutes_left = cutoff &minus; (IST hour&times;60 + IST minute), floored at 0; band normal &gt;15 min, amber 1&ndash;15, red at 0; fee_avoided = square_off_charge &times; 1.18 (18% GST)</dd></div>
-        <div><dt>Sample</dt><dd>Zerodha, intraday equity in an F&amp;O stock, at 15:08 IST &rarr; cut-off 3:25 pm, <b>17 minutes left</b>, fee avoided &yen;50 &times; 1.18 = <b>&#8377;59.00</b>. At 15:10 &rarr; 15 minutes, amber. Upstox same position &rarr; 3:10 pm, &#8377;88.50</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/square-off-clock/">Open build</a>
-        <a href="/builds/tools/square-off-clock/spec.md">Spec</a>
-        <a href="/builds/tools/square-off-clock/draft.md">Draft</a>
-        <a href="/builds/tools/square-off-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>India's post-quantum readiness board &mdash; six inputs, one score, and the date that binds you</h2><span class="pill">staging</span></div>
-      <p class="concept">India's post-quantum readiness board &mdash; how many of the country's top domains pass a PQ handshake (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-readiness-india/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-15</dd></div>
-        <div><dt>Computes</dt><dd>score = 30&times;(keyAgreement/3) + 20&times;(certificateChain/3) + 15&times;(inventory/3) + 15&times;(timeline/3) + 10&times;(vendorTerms/3) + 10&times;(agility/3), each input 0&ndash;3, weights sum to 100; plus daysTo(iso) = ceil((Date.parse(iso) &minus; now) / 86,400,000)</dd></div>
-        <div><dt>Sample</dt><dd>Key agreement 3, cert chain 0, inventory 2, timeline 3, vendor 1, agility 0 &rarr; 30.00 + 0.00 + 10.00 + 15.00 + 3.33 + 0.00 = 58.33 &rarr; <b>58/100, IN FLIGHT</b>. Clock on 7 Dec 2026: 78 days to Windows P-256 root removal, 98 to Chrome's CA trust change, 1,120 to TEC's 2029 CII milestone</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/india-pq-readiness/">Open build</a>
-        <a href="/builds/tools/india-pq-readiness/spec.md">Spec</a>
-        <a href="/builds/tools/india-pq-readiness/draft.md">Draft</a>
-        <a href="/builds/tools/india-pq-readiness/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>India Biennale '26 &mdash; 22 venues, 108 days, and how many fit in one day</h2><span class="pill">staging</span></div>
-      <p class="concept">India Biennale 2026 &mdash; the 23-venue "what's near each venue" board (mapsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/india-biennale-2026-venues/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-03-21</dd></div>
-        <div><dt>Computes</dt><dd>haversine between venue coordinates (R = 6,371.0088 km) &times; detour factor K (1.35 car, 1.20 auto, 1.45 metro+walk) = road km; hop min = road km &divide; V &times; 60 + O (V = 18/20/14 km/h, O = 8/4/2 min); greedy nearest-neighbour while clock + hop + dwell &le; hours &times; 60; days needed = ceil(22 &divide; covered)</dd></div>
-        <div><dt>Sample</dt><dd>Purana Qila, car, 45 min a venue, 7 hours: 7 of 22 venues, 6.82 road km, 70.7 min in transit, 385.7 of 420 min used, 4 days for all 22, Rs 14.29 a venue on the Rs 100 day pass. Metro+walk reaches 8 venues over 9.61 km</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/india-biennale-2026/">Open build</a>
-        <a href="/builds/tools/india-biennale-2026/spec.md">Spec</a>
-        <a href="/builds/tools/india-biennale-2026/draft.md">Draft</a>
-        <a href="/builds/tools/india-biennale-2026/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Gold-loan LTV rescue calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">The gold-loan LTV rescue calculator — how much gold or cash you must add before the bank auctions (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gold-loan-ltv-rescue/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-01-20</dd></div>
-        <div><dt>Computes</dt><dd>cap = 85% up to Rs 2.5 lakh, 80% to Rs 5 lakh, 75% above (RBI gold collateral directions 2025, para 19). ltv = basis / collateral; required_collateral = basis / cap; extra_collateral = required - collateral; prepayment = basis - (cap x collateral); extra_grams = extra_collateral / (rate per 10g / 10)</dd></div>
-        <div><dt>Sample</dt><dd>Rs 2,00,000 outstanding against gold now worth Rs 1,80,000 at the 85% cap: LTV 111.1%, required collateral Rs 2,35,294, gap Rs 55,294, prepayment Rs 47,000, or 4.37 g more gold at Rs 12,658.50 a gram</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/gold-loan-ltv-rescue/">Open build</a>
-        <a href="/builds/tools/gold-loan-ltv-rescue/spec.md">Spec</a>
-        <a href="/builds/tools/gold-loan-ltv-rescue/draft.md">Draft</a>
-        <a href="/builds/tools/gold-loan-ltv-rescue/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Vande Bharat 39-train meal board</h2><span class="pill">staging</span></div>
-      <p class="concept">Thirty-nine Vande Bharat trains now bill every passenger for food, eat or not &mdash; search your train, then see what the published GST-inclusive tariff adds up to</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/vande-bharat-meal-charges/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; trial ends 2028-12-03</dd></div>
-        <div><dt>Computes</dt><dd>bill = sum of the ticked services at the published GST-inclusive tariff; full service day = 15 + 104 + 240 + 48 = 407 (Chair Car) and 15 + 139 + 260 + 89 = 503 (Executive Chair Car); weekly = bill x 52; EC delta = bill(EC) - bill(CC)</dd></div>
-        <div><dt>Sample</dt><dd>Chair Car, all four services: 15 + 104 + 240 + 48 = Rs 407 one way, Rs 21,164 if made weekly. Executive Chair Car: Rs 503, a delta of Rs 96. Search &quot;22303&quot; returns Howrah&ndash;GAYA; search &quot;Khajuraho&quot; returns two services.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/vande-bharat-meal-board/">Open build</a>
-        <a href="/builds/tools/vande-bharat-meal-board/spec.md">Spec</a>
-        <a href="/builds/tools/vande-bharat-meal-board/draft.md">Draft</a>
-        <a href="/builds/tools/vande-bharat-meal-board/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>PCS Prelims 2026 score board</h2><span class="pill">staging</span></div>
-      <p class="concept">PCS Prelims 2026 &mdash; the answer key, the 1-in-1,208 number and the cutoff clock (examstatus)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-prelims-2026-score/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2027-02-28</dd></div>
-        <div><dt>Computes</dt><dd>Paper I = (correct &times; 4/3) &minus; (wrong &times; 4/9) out of 200; Paper II = (correct &times; 2) &minus; (wrong &times; 2/3), qualifying at 66; guess EV = 0.0000; break-even accuracy 25%; required accuracy p = (9S/A + 4)/16</dd></div>
-        <div><dt>Sample</dt><dd>92 correct, 34 wrong, 24 blank &rarr; 122.6667 &minus; 15.1111 = <b>107.56 of 200</b>; CSAT 58/21 &rarr; 102.00, clears 66; accuracy 73.0% against the 78.6% a 120 needed; field 3,28,240 &divide; 8,79,234 = 37.33% turnout, 451 per seat</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/pcs-prelims-score-board/">Open build</a>
-        <a href="/builds/tools/pcs-prelims-score-board/spec.md">Spec</a>
-        <a href="/builds/tools/pcs-prelims-score-board/draft.md">Draft</a>
-        <a href="/builds/tools/pcs-prelims-score-board/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Aadhaar Fee Clock - which update is still free, and until when</p>
       <dl>
@@ -295,6 +54,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
         <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
         <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The 15 December board — advance tax, 75% cumulative</h2><span class="pill">staging</span></div>
+      <p class="concept">The 15 December board — advance tax is 75% cumulative, not 30% (skmtools → mapsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-75-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-15</dd></div>
+        <div><dt>Computes</dt><dd>annual = max(0, tax_on_estimated_income - tds_tcs); cum75 = 0.75 x annual; december = max(0, cum75 - paid); shortcut = 0.30 x annual; gap = max(0, december - shortcut); interest = 0.03 x gap (s.425(1), 1% a month for the three months a December shortfall runs); nothing due when annual &lt; 10000 (s.404); sept_int = 0 unless paid &lt; 0.36 x annual, then 0.03 x max(0, 0.45 x annual - paid) (s.425(2))</dd></div>
+        <div><dt>Sample</dt><dd>tax 5,00,000, TDS 0, paid 2,00,000 -&gt; annual 5,00,000; cum75 0.75 x 5,00,000 = 3,75,000; December 3,75,000 - 2,00,000 = 1,75,000; shortcut 0.30 x 5,00,000 = 1,50,000; gap 25,000; interest 0.03 x 25,000 = 750. September: 0.45 x 5,00,000 = 2,25,000 required, 2,00,000 paid = 40% &gt;= the 36% harbour, so no September interest. March still to pay 1,25,000.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/advance-tax-75-board/">Open build</a>
+        <a href="/builds/tools/advance-tax-75-board/spec.md">Spec</a>
+        <a href="/builds/tools/advance-tax-75-board/draft.md">Draft</a>
+        <a href="/builds/tools/advance-tax-75-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>AFCAT 01/2027 Submission Clock</h2><span class="pill">staging</span></div>
@@ -402,6 +176,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/aqi-scale-checker/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The ₹500 silence — will your bank text you, and how many days you have left to claim</h2><span class="pill">staging</span></div>
+      <p class="concept">The bank SMS goes quiet — HDFC, ICICI, Canara and IndusInd from January 2027, the bank-wise table plus the five-day clock (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/bank-sms-alerts-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop none — news value ends 7 January 2027, the page stays evergreen</dd></div>
+        <div><dt>Computes</dt><dd>mandatory = amount &gt; 500 (RBI para 76D); cut = bank threshold, with Canara split as debit 200 / credit 500; sms_after = amount &lt;= cut ? false : true, only once today &gt;= effective date; deadline = txn_date + 5 calendar days (para 76M / 76T); days_left = deadline - today; email always sent where an address is on record (para 76E).</dd></div>
+        <div><dt>Sample</dt><dd>HDFC Bank, ₹350 debit, transaction 2026-12-08, today 2026-12-10: 350 ≤ 500 so no SMS is mandatory and HDFC's ₹500 cut applies — but the rule starts 2027-01-01, so today an SMS still arrives. Deadline = 2026-12-08 + 5 = 2026-12-13. Days since = 2. Days left = 3. Verified in Node against the page's own script.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/bank-alert-liability-clock/">Open build</a>
+        <a href="/builds/tools/bank-alert-liability-clock/spec.md">Spec</a>
+        <a href="/builds/tools/bank-alert-liability-clock/draft.md">Draft</a>
+        <a href="/builds/tools/bank-alert-liability-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Bank holiday checker — is the branch open on 3 December?</h2><span class="pill">staging</span></div>
       <p class="concept">December 2026 bank holiday calendar — the state-wise board (banksnearme)</p>
       <dl>
@@ -507,6 +296,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/dgca-cancelled-flight-refund/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The DigiPIN converter — ten characters of latitude, not a PIN code with a suffix</h2><span class="pill">staging</span></div>
+      <p class="concept">DigiPIN converter — decode the ten characters back to a 3.8 m cell and prove the PIN-code myth wrong (digipincode-india)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/digipin/converter/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop none — structural, refresh on every Department of Posts release</dd></div>
+        <div><dt>Computes</dt><dd>ten levels; at each level dla=(maxLat-minLat)/4 and dlo=(maxLon-minLon)/4; row=floor((maxLat-lat)/dla) clamped 0-3, col=floor((lon-minLon)/dlo) clamped 0-3; symbol=L[row][col] with L=[[F,C,9,8],[J,3,2,7],[K,4,5,6],[L,M,P,T]]; bounds narrow to that row and column; repeat 10 times. Decode reverses it: each character selects one of 4 rows and one of 4 columns, so each character carries 2 bits of latitude + 2 bits of longitude = 4 bits, and 10 characters = 40 bits = 16^10 = 1,099,511,627,776 cells</dd></div>
+        <div><dt>Sample</dt><dd>India Gate, 28.6129 N / 77.2295 E -&gt; level 1: lat band 1 of 4 (29.5-38.5, 20.5-29.5, ...) = row 1, lon band 63.5-72.5, 72.5-81.5 = col 1 -&gt; L[1][1] = 3; level 2 row 0 col 2 -&gt; 9; level 3 row 1 col 0 -&gt; J; then 4, 2, 9, L, 4, T, K. Code 39J-429L-4TK (continuous 39J429L4TK). Decoding it back gives the cell 28.612888-28.612923 N, 77.229477-77.229511 E, centre 28.612906 N / 77.229494 E, sized 3.82 m north-south x 3.36 m east-west; the input point sits 0.61 m from the centre north-south and 0.59 m east-west. Test vectors from India Post's own repository: encode(13.11179621, 80.20264269) = 4T396F42L7 and decode(4P3JK852C9) = 12.971601, 77.594584 — both reproduced exactly</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/digipin-code-converter/">Open build</a>
+        <a href="/builds/tools/digipin-code-converter/spec.md">Spec</a>
+        <a href="/builds/tools/digipin-code-converter/draft.md">Draft</a>
+        <a href="/builds/tools/digipin-code-converter/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The five-year bill — e-auto vs CNG auto at 120 km a day</h2><span class="pill">staging</span></div>
+      <p class="concept">The five-year bill — e-auto vs CNG auto at 120 km a day, with the line where the e-auto wins (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/delhi/e-auto-vs-cng-auto/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-01</dd></div>
+        <div><dt>Computes</dt><dd>km_5 = km_day x days_month x 12 x 5; cng_total = on_road_cng + km_5 x (cng_price/km_per_kg + 0.57548) ; ev_total = (on_road_ev - incentive - scrapping) + km_5 x ((1+0.10) x tariff / km_per_kwh + 0.28496) + battery(91978, year 4); break_even_km = ((net_capex_ev + battery) - on_road_cng) / (cng_var_per_km - ev_var_per_km); break_even_day = break_even_km / (days_month x 12 x 5)</dd></div>
+        <div><dt>Sample</dt><dd>Delhi defaults, 120 km/day, 26 days/month, CNG Rs 86.98/kg, 27 km/kg, Rs 8/unit home charging, 17 km/kWh, 10% charging loss, e-auto on-road Rs 3,91,400 less Rs 50,000 incentive and Rs 25,000 scrapping, CNG auto on-road Rs 2,29,668, battery Rs 91,978 in year 4. km_5 = 120 x 26 x 12 x 5 = 1,87,200 km. CNG = 2,29,668 + 6,03,061 + 1,07,730 = Rs 9,40,459. EV = 3,16,400 + 96,904 + 53,345 + 91,978 = Rs 5,58,626. Saving Rs 3,81,833. Variable gap = 3.7970 - 0.8026 = 2.9944/km; fixed gap = (3,16,400 + 91,978) - 2,29,668 = Rs 1,78,710; break-even = 1,78,710 / 2.9944 = 59,682 km = 38.3 km/day. Public charging at Rs 28/unit: EV total Rs 8,00,885, saving Rs 1,39,574, break-even 67.4 km/day. No scrapping incentive: break-even 43.6 km/day.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/">Open build</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/spec.md">Spec</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/draft.md">Draft</a>
+        <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The EMI Repricing Clock</h2><span class="pill">staging</span></div>
       <p class="concept">The repricing calendar — which banks move your EMI on 5 December, and which wait until April (banksnearme)</p>
       <dl>
@@ -520,6 +339,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/emi-repricing-clock/spec.md">Spec</a>
         <a href="/builds/tools/emi-repricing-clock/draft.md">Draft</a>
         <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>India-EU FTA Landed-Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">What the India-EU FTA is worth on one shipment (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/india-eu-fta-landed-cost-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x duty rate; import VAT = (CIF + duty) x VAT rate; landed = CIF + duty + VAT; FTA case sets duty rate to 0 and recomputes; FOB headroom = (1 + old rate) / (1 + new rate) - 1</dd></div>
+        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, duty 12%, German VAT 19%. CIF Rs 11,00,000. Duty Rs 1,32,000. VAT = 12,32,000 x 19% = Rs 2,34,080. Landed Rs 14,66,080, a 33.28% markup on CIF. At 0% duty: VAT = 11,00,000 x 19% = Rs 2,09,000, landed Rs 13,09,000, a 19.00% markup. Duty preference Rs 1,57,080 = 14.28% of CIF, of which Rs 1,32,000 is duty and Rs 25,080 is VAT on that duty. FOB headroom to capture it instead = 1.12/1.00 - 1 = 12.00%.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-fta-landed-cost/">Open build</a>
+        <a href="/builds/tools/eu-fta-landed-cost/spec.md">Spec</a>
+        <a href="/builds/tools/eu-fta-landed-cost/draft.md">Draft</a>
+        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>EV charger capacity index — how many of India's chargers can actually charge a car</h2><span class="pill">staging</span></div>
@@ -552,6 +386,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/fastag-local-pass-calculator/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Seven banks moved their deposit rates in five days — here is what the move is worth</h2><span class="pill">staging</span></div>
+      <p class="concept">The FD rate ladder after 4 December — what a 25 or 50 bps repo move adds to a ₹5 lakh deposit</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-rate-ladder/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-18</dd></div>
+        <div><dt>Computes</dt><dd>M = P x (1 + r/400)^(months/3), quarterly compounding, r in per cent per annum; delta = M(r + bps/100) - M(r); value of one bps = M(r + 0.01) - M(r); effective annual yield = (M/P)^(12/months) - 1; monthly-equivalent gain = delta / months</dd></div>
+        <div><dt>Sample</dt><dd>P = Rs 5,00,000, 18 months, 6.80% -&gt; 7.05% (+25 bps). M(6.80) = 5,00,000 x 1.017^6 = Rs 5,53,217.26; M(7.05) = 5,00,000 x 1.017625^6 = Rs 5,55,260.28; delta = Rs 2,043.02; value of one bps = M(6.81) - M(6.80) = Rs 81.60; effective annual yield = (5,55,260.28/5,00,000)^(12/18) - 1 = 7.24%; monthly-equivalent gain = 2,043.02/18 = Rs 113.50. Same 25 bps over 60 months = Rs 8,659.95. Cross-check: simple interest P x 0.0025 x 1.5 = Rs 1,875, so compounding adds Rs 168 to the delta.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fd-rate-ladder/">Open build</a>
+        <a href="/builds/tools/fd-rate-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/fd-rate-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/fd-rate-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Fog timetable board — is your train on the 46-service cut list?</h2><span class="pill">staging</span></div>
       <p class="concept">The fog timetable — 46 trains cut from 1 December and the ones only trimmed (railwaystationnearme)</p>
       <dl>
@@ -582,6 +431,96 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Gangasagar Mela 2027 — the leave-by board</h2><span class="pill">staging</span></div>
+      <p class="concept">Gangasagar Mela 2027 — the near-me board: toilets, camps and the nearest railhead (toiletsnearme + railwaystationnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>toiletsnearme.pages.dev (host) + railwaystationnearme.pages.dev (access half)</code> &rarr; <code>/gangasagar-mela-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-07 &middot; hard stop 2027-01-17</dd></div>
+        <div><dt>Computes</dt><dd>leave_by = target_arrival - (Sealdah→Kakdwip 180 + station→Lot8 20 + ferry 45 + Kachuberia→Ashram 60 + buffer 30) minutes</dd></div>
+        <div><dt>Sample</dt><dd>Target 15 Jan 2027 06:00 IST; legs 180+20+45+60+30 = 335 min; 06:00 - 5h35m = leave Sealdah by 00:25 IST (the page flags that no Sealdah South local normally runs at that hour, which is why pilgrims travel the night before)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gangasagar-mela-2027/">Open build</a>
+        <a href="/builds/tools/gangasagar-mela-2027/spec.md">Spec</a>
+        <a href="/builds/tools/gangasagar-mela-2027/draft.md">Draft</a>
+        <a href="/builds/tools/gangasagar-mela-2027/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The Geminids peak at 7:30 pm IST — your city's best 90 minutes</h2><span class="pill">staging</span></div>
+      <p class="concept">Geminids 2026 — your city's best 90 minutes (issspotter)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>issspotter</code> &rarr; <code>/sky/geminids-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2026-12-20</dd></div>
+        <div><dt>Computes</dt><dd>rate = ZHR(t) x sin(h) x 2.6^(LM_eff - 6.5); ZHR 150 within +/-6h of the 14 Dec 2026 14:00 UT peak then linear to 0 at +/-24h; LM_eff = sky LM (6.0/5.0/4.0) minus up to 1.3 mag of moon extinction scaled by illuminated fraction and altitude; best 90-minute block = max mean rate over fully-dark slots</dd></div>
+        <div><dt>Sample</dt><dd>Delhi (28.6139N, 77.2090E), night of 14-15 Dec 2026, can leave after 21:00 IST, 90 minutes, dark rural site LM 6.0 -&gt; window 00:50-02:20 IST; radiant 81.3 deg, sin h = 0.988; moon 45 deg below horizon so no penalty, LM_eff 6.00; ZHR 149; rate = 149 x 0.988 x 2.6^(6.00-6.5) = 149 x 0.988 x 0.6196 = 91.1 meteors/hour; in 90 min = 91.1 x 1.5 = 135 meteors. Cross-check: moonset 22:04 IST and radiant maximum 86 deg at 02:16 IST match published Indian city tables (22:02-22:04, 86 deg at 02:14-02:15) within 3 minutes and 1 degree.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/geminids-90-minute-window/">Open build</a>
+        <a href="/builds/tools/geminids-90-minute-window/spec.md">Spec</a>
+        <a href="/builds/tools/geminids-90-minute-window/draft.md">Draft</a>
+        <a href="/builds/tools/geminids-90-minute-window/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Gold-loan LTV rescue calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">The gold-loan LTV rescue calculator - how much gold or cash you must add before the bank auctions (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gold-loan-ltv-rescue/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-01-20</dd></div>
+        <div><dt>Computes</dt><dd>cap = 0.85 if loan &lt;= 250000, 0.80 if loan &lt;= 500000, else 0.75 (RBI para 19, one slab for the whole loan). basis = outstanding loan, or total repayable at maturity for a bullet loan (para 6(v)). ltv = basis / collateral_value. required_collateral = basis / cap. extra_collateral = required_collateral - collateral_value. prepayment = basis - (cap x collateral_value). extra_grams = extra_collateral / (rate_per_10g / 10). Every input enters at weight 1.0; no scaling, no scoring, no weighting.</dd></div>
+        <div><dt>Sample</dt><dd>Outstanding 200000, collateral today 180000, cap 85%: ltv = 200000/180000 = 111.1%; required = 200000/0.85 = 235294; extra collateral = 235294-180000 = 55294; prepayment = 200000-(0.85x180000) = 47000; extra gold at 12658.50/g = 55294/12658.50 = 4.37 g</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-loan-ltv-rescue/">Open build</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/spec.md">Spec</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/draft.md">Draft</a>
+        <a href="/builds/tools/gold-loan-ltv-rescue/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Same morning, seven prices — does your jeweller's quote sit inside the band?</h2><span class="pill">staging</span></div>
+      <p class="concept">Same day, seven prices — the gold-rate spread board (NEW NICHE, winner)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-today/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop none — structural, re-captures daily</dd></div>
+        <div><dt>Computes</dt><dd>metal = rate_per_10g * grams / 10; wastage = metal * wastage_pct; making = (metal + wastage) * making_pct; gst = (metal + wastage) * 0.03 + making * 0.05; total = metal + wastage + making + gst + hallmark_fee; effective_per_gram = total / grams; band_pos = (quote - band_low) / (band_high - band_low), where band_low/band_high/median are computed from the seven published Delhi 24K figures captured 9 Dec 2026 (low 131040, median 131180, high 131690, spread 650 = 0.4960%).</dd></div>
+        <div><dt>Sample</dt><dd>10 g, 22K, quote Rs 1,20,720 per 10 g, making 12%, wastage 0%, hallmark Rs 45: metal = 120720.00; wastage = 0.00; making = 120720 * 0.12 = 14486.40; GST = 120720 * 0.03 (3621.60) + 14486.40 * 0.05 (724.32) = 4345.92; total = 120720.00 + 0.00 + 14486.40 + 4345.92 + 45 = Rs 1,39,597.32; effective Rs 13,959.73/g. Band for 22K (5 publishers: 120100, 120140, 120250, 120260, 120720) gives low 120100 / median 120250 / high 120720, so the quote sits at (120720-120100)/(120720-120100) = 100% -&gt; top quarter, +Rs 470 against the median on 10 g. Sensitivities at the sample: +Rs 1 on the quote = +Rs 1.16; +1pp making = +Rs 1,267.56; +1pp wastage = +Rs 1,395.52; +1 g = +Rs 13,955.23.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-quote-band-checker/">Open build</a>
+        <a href="/builds/tools/gold-quote-band-checker/spec.md">Spec</a>
+        <a href="/builds/tools/gold-quote-band-checker/draft.md">Draft</a>
+        <a href="/builds/tools/gold-quote-band-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The 50-km promise, priced in minutes — what one highway EV charging stop costs</h2><span class="pill">staging</span></div>
+      <p class="concept">271 airport-like charging hubs on 5,500 km — the corridor map before a single one opens (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/highway-charge-stop/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-22</dd></div>
+        <div><dt>Computes</dt><dd>leg1 = R*(s-r)/100; legN = R*(t-r)/100; stops = ceil((D-leg1)/legN) if D&gt;leg1 else 0; energy = B*(t-r)/100; charge = energy/(P*eta)*60; detour = d/40*60; stop = charge + o + detour; drive = D/v*60; total = drive + stops*stop; per100 = stops*stop/D*100</dd></div>
+        <div><dt>Sample</dt><dd>Delhi-Jaipur D=272 km, R=300 km, B=40 kWh, s=100%, r=15%, t=80%, P=60 kW, eta=0.90, d=8 km, o=6 min, v=80 km/h. leg1 = 300*(100-15)/100 = 255.0 km. legN = 300*(80-15)/100 = 195.0 km. stops = ceil((272-255)/195) = ceil(0.0872) = 1. energy = 40*(80-15)/100 = 26.0 kWh. charge = 26/(60*0.90)*60 = 28.889 min. detour = 8/40*60 = 12.0 min. stop = 28.889+6+12 = 46.889 min. drive = 272/80*60 = 204.0 min. total = 204 + 1*46.889 = 250.889 min (4 h 10.9 m). per100 = 46.889/272*100 = 17.24 min per 100 km. At 15 kW: charge = 26/(15*0.90)*60 = 115.556 min, stop = 133.556 min, total = 337.556 min - 86.667 min (1 h 26.7 m) more. At 120 kW on the corridor (d=0): charge = 14.444 min, stop = 20.444 min, total = 224.444 min. Spread worst-to-best on one stop: 133.556 - 20.444 = 113.1 min.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/highway-charge-stop-cost/">Open build</a>
+        <a href="/builds/tools/highway-charge-stop-cost/spec.md">Spec</a>
+        <a href="/builds/tools/highway-charge-stop-cost/draft.md">Draft</a>
+        <a href="/builds/tools/highway-charge-stop-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>IBPS attempt budget — the 20% line</h2><span class="pill">staging</span></div>
+      <p class="concept">IBPS December double - RRB prelims 6-13 December and Clerk Mains 27 December</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/ibps-attempt-budget/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2027-01-30</dd></div>
+        <div><dt>Computes</dt><dd>net = A * (1.25*p - 0.25), where A = questions attempted and p = accuracy on attempted questions as a fraction; correct = +1.00 mark, wrong = -0.25 mark, blank = 0.00. Break-even accuracy = 0.20. Attempts needed for a target net N at accuracy p: A = N / (1.25*p - 0.25). Marginal marks per extra attempt = 1.25*p - 0.25.</dd></div>
+        <div><dt>Sample</dt><dd>A = 80 attempted, p = 0.62: correct 80 x 0.62 = 49.60; wrong 80 x 0.38 = 30.40; net = 49.60 - 0.25 x 30.40 = 49.60 - 7.60 = 42.00 marks. Per attempt = 1.25 x 0.62 - 0.25 = 0.5250. Reverse solve for 40 marks at 62%: 40 / 0.5250 = 76.19, rounded up to 77 of 80 questions. Same paper at 55%: net = 80 x (1.25 x 0.55 - 0.25) = 80 x 0.4375 = 35.00 marks, so a target of 40 needs 91.43 attempts and is out of reach.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ibps-december-attempt-budget/">Open build</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/spec.md">Spec</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/draft.md">Draft</a>
+        <a href="/builds/tools/ibps-december-attempt-budget/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>IIT 6,000-seat ladder — how many of the new seats reach your course, category and year</h2><span class="pill">staging</span></div>
       <p class="concept">6,000 new IIT seats in Robotics, Physical AI and Space - the 2027 seat map (examstatus)</p>
       <dl>
@@ -597,19 +536,34 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/iit-6000-seat-ladder/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>IBPS attempt budget — the 20% line</h2><span class="pill">staging</span></div>
-      <p class="concept">IBPS December double - RRB prelims 6-13 December and Clerk Mains 27 December</p>
+      <div class="card-head"><h2>India Biennale '26 — 22 venues, 108 days, and how many fit in one day</h2><span class="pill">staging</span></div>
+      <p class="concept">India Biennale 2026 — the 23-venue "what's near each venue" board (mapsnearme)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/ibps-attempt-budget/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2027-01-30</dd></div>
-        <div><dt>Computes</dt><dd>net = A &times; (1.25p &minus; 0.25), where A = questions attempted and p = accuracy on attempted questions as a fraction; correct +1.00 mark, wrong &minus;0.25 mark, blank 0.00. Break-even accuracy = 0.20. Attempts needed for a target net N: A = N / (1.25p &minus; 0.25). Marginal marks per extra attempt = 1.25p &minus; 0.25.</dd></div>
-        <div><dt>Sample</dt><dd>A = 80 attempted at 62% accuracy: correct 80 &times; 0.62 = 49.60, wrong 80 &times; 0.38 = 30.40, net = 49.60 &minus; 0.25 &times; 30.40 = 49.60 &minus; 7.60 = 42.00 marks; per attempt 1.25 &times; 0.62 &minus; 0.25 = 0.5250. Reverse solve for 40 marks: 40 / 0.5250 = 76.19 &rarr; 77 of 80 questions. Same paper at 55%: 80 &times; 0.4375 = 35.00 marks, so a target of 40 needs 91.43 attempts and is out of reach.</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/india-biennale-2026-venues/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-03-21</dd></div>
+        <div><dt>Computes</dt><dd>straight_km = 2R*asin(sqrt(sin2(dlat/2)+cos(lat1)cos(lat2)sin2(dlon/2))), R=6371.0088; road_km = straight_km*K (K=1.35 car, 1.20 auto, 1.45 metro+walk); hop_min = road_km/V*60 + O (V=18/20/14 km/h, O=8/4/2 min); clock = sum(hop_min) + n*dwell; take the nearest unvisited venue while clock + hop_min + dwell &lt;= hours*60; days_needed = ceil(22/covered); pass_per_venue = 100/covered</dd></div>
+        <div><dt>Sample</dt><dd>Start Purana Qila, car, 45 min per venue, 7-hour day (420 min): Purana Qila -&gt; NGMA 1.29 km/12.3 min -&gt; National Museum 2.01/14.7 -&gt; Agrasen ki Baoli 2.28/15.6 -&gt; Lalit Kala Akademi 0.84/10.8 -&gt; Sangeet Natak Akademi 0.00/8.0 -&gt; National School of Drama 0.40/9.3. 7 of 22 venues, 6.82 road km, 70.7 min in transit, 385.7 of 420 min used, 34.3 min left, 14 venues skipped, 4 days for all 22, Rs 14.29 a venue on the Rs 100 day pass. Same day on metro+walk: 8 venues over 9.61 km, 415.2 min used. Day clock: 7 Dec 2026 = day 4 of 108, 104 days left.</dd></div>
       </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ibps-december-attempt-budget/">Open build</a>
-        <a href="/builds/tools/ibps-december-attempt-budget/spec.md">Spec</a>
-        <a href="/builds/tools/ibps-december-attempt-budget/draft.md">Draft</a>
-        <a href="/builds/tools/ibps-december-attempt-budget/meta.json">meta.json</a></p>
+      <p class="links"><a class="primary" href="/builds/tools/india-biennale-2026/">Open build</a>
+        <a href="/builds/tools/india-biennale-2026/spec.md">Spec</a>
+        <a href="/builds/tools/india-biennale-2026/draft.md">Draft</a>
+        <a href="/builds/tools/india-biennale-2026/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>India's post-quantum readiness board — six inputs, one score, and the date that binds you</h2><span class="pill">staging</span></div>
+      <p class="concept">India's post-quantum readiness board — how many of the country's top domains pass a PQ handshake</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-readiness-india/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>score = 30*(keyAgreement/3) + 20*(certificateChain/3) + 15*(inventory/3) + 15*(timeline/3) + 10*(vendorTerms/3) + 10*(agility/3); each input scored 0 (absent), 1 (partial), 2 (in progress), 3 (done); weights sum to 100 so a perfect 3 on every row returns exactly 100; rounded to the nearest integer for display. daysTo(iso) = ceil((Date.parse(iso+'T00:00:00Z') - Date.now()) / 86400000).</dd></div>
+        <div><dt>Sample</dt><dd>Default state on the page: key agreement 3, certificate chain 0, inventory 2, timeline 3, vendor terms 1, agility 0. 30*(3/3)=30.00 + 20*(0/3)=0.00 + 15*(2/3)=10.00 + 15*(3/3)=15.00 + 10*(1/3)=3.3333 + 10*(0/3)=0.00 = 58.3333, which rounds to 58/100, band IN FLIGHT. Clock on 7 Dec 2026: 78 days to 2027-02-23, 98 days to 2027-03-15, 1,120 days to 2029-12-31.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/india-pq-readiness/">Open build</a>
+        <a href="/builds/tools/india-pq-readiness/spec.md">Spec</a>
+        <a href="/builds/tools/india-pq-readiness/draft.md">Draft</a>
+        <a href="/builds/tools/india-pq-readiness/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Leaflet map kit</h2><span class="pill">staging</span></div>
@@ -702,21 +656,6 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/one-day-trip-near-me/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Is your SSH key on the list?</h2><span class="pill">staging</span></div>
-      <p class="concept">Paste an OpenSSH public key and it decodes the blob, counts the bits and checks it against the NSA's 2 December 2026 inventory list</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-key-checker/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2027-03-15</dd></div>
-        <div><dt>Computes</dt><dd>blob = base64(field 2); keyType = readStr(0); RSA bits = (modulus_bytes - leading_zeros - 1) x 8 + bit_length(first_significant_byte); ECDSA bits = curve name mapped to 256/384/521; Ed25519 = 32 bytes x 8; verdict = lookup against the advisory list; days to 2027-03-15 = ceil((Date.UTC(2027,2,15) - now) / 86400000)</dd></div>
-        <div><dt>Sample</dt><dd>ssh-ed25519 32-byte key: type read from the blob is <code>ssh-ed25519</code>, bits = 32 x 8 = 256, EdDSA is on the inventory list = NOT ON LIST. ecdsa-sha2-nistp384: curve name <code>nistp384</code> = 384 bits = APPROVED INTERIM. ssh-rsa with a 257-byte modulus field (leading 0x00, then 0xDA = 8 significant bits): (257-1-1) x 8 + 8 = 2048 bits = LEGACY ONLY. ssh-rsa with a 513-byte modulus: (513-1-1) x 8 + 8 = 4096 = APPROVED INTERIM. Node run of the page's own functions gave bad / bad / ok / warn / ok; an independent Python decode of the same blobs gave 256 / 256 / 384 / 2048 / 4096.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/pq-key-checker/">Open build</a>
-        <a href="/builds/tools/pq-key-checker/spec.md">Spec</a>
-        <a href="/builds/tools/pq-key-checker/draft.md">Draft</a>
-        <a href="/builds/tools/pq-key-checker/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>P-256 Certificate Clock</h2><span class="pill">staging</span></div>
       <p class="concept">The 15 March 2027 certificate clock — Chrome stops trusting ECDSA P-256 CAs and Indian small-business sites have 100 days</p>
       <dl>
@@ -730,21 +669,6 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/p256-certificate-clock/spec.md">Spec</a>
         <a href="/builds/tools/p256-certificate-clock/draft.md">Draft</a>
         <a href="/builds/tools/p256-certificate-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Gangasagar Mela 2027 — the leave-by board</h2><span class="pill">staging</span></div>
-      <p class="concept">Mela runs 10&ndash;17 January 2027 with one peak: the Sankranti moment at 9:14 pm on 14 January. The nearest railhead is Kakdwip, and the board computes the hour to leave Sealdah (toiletsnearme + railwaystationnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>toiletsnearme</code> &rarr; <code>/gangasagar-mela-2027/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2027-01-07 &middot; hard stop 2027-01-17</dd></div>
-        <div><dt>Computes</dt><dd>leave_by = target_arrival - (Sealdah&rarr;Kakdwip 180 + station&rarr;Lot8 20 + ferry 45 + Kachuberia&rarr;Ashram 60 + buffer 30) minutes; window = which of five bands the arrival hour falls in, measured as an offset in hours from the Sankranti moment at 2027-01-14 21:14 IST</dd></div>
-        <div><dt>Sample</dt><dd>Target 15 Jan 2027 06:00 IST, legs 180+20+45+60+30 = 335 min: 06:00 minus 5 h 35 m = leave Sealdah by 00:25 IST. The board flags that no Sealdah South local normally runs then, which is why pilgrims travel the previous evening. Arrival 15 Jan 06:45 lands in Maha Punya Kaal (06:19&ndash;08:08), offset +9.5 h from the Sankranti moment.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/gangasagar-mela-2027/">Open build</a>
-        <a href="/builds/tools/gangasagar-mela-2027/spec.md">Spec</a>
-        <a href="/builds/tools/gangasagar-mela-2027/draft.md">Draft</a>
-        <a href="/builds/tools/gangasagar-mela-2027/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>PCS 6 December — the leave-by clock</h2><span class="pill">staging</span></div>
@@ -762,6 +686,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/pcs-dec6-leave-by/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>PCS Prelims 2026 score board</h2><span class="pill">staging</span></div>
+      <p class="concept">PCS Prelims 2026 — the answer key, the 1-in-1,208 number and the cutoff clock (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-prelims-2026-score/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-09 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>Paper I score = (correct x 4/3) - (wrong x 4/9), out of 200. Paper II = (correct x 2) - (wrong x 2/3), qualifying at 66. Guess EV = 0.25 x (4/3) - 0.75 x (4/9) = 0. Break-even accuracy p = 0.25. Required accuracy for target S from A attempts: p = (9S/A + 4)/16. Turnout = appeared / registered; appeared per seat = appeared / posts.</dd></div>
+        <div><dt>Sample</dt><dd>Paper I 92 correct, 34 wrong (24 blank): 92 x 4/3 = 122.6667; 34 x 4/9 = 15.1111; score 107.5556 -&gt; 107.56 of 200. Paper II 58 correct, 21 wrong: 116 - 14 = 102.00 of 200, clears the 66 bar. Accuracy on attempts 92/126 = 73.0%. Target 120 from 126 attempts needs (9x120/126 + 4)/16 = (8.5714 + 4)/16 = 0.7857 = 78.6% -&gt; verdict 'short of target accuracy'. Blanks worth 24 x 4/3 = 32.00 marks. Guess EV = 0.0000. Field: 328240/879234 = 37.33% turnout; 879234/728 = 1207.7 registered per post; 328240/728 = 450.9 appeared per post.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pcs-prelims-score-board/">Open build</a>
+        <a href="/builds/tools/pcs-prelims-score-board/spec.md">Spec</a>
+        <a href="/builds/tools/pcs-prelims-score-board/draft.md">Draft</a>
+        <a href="/builds/tools/pcs-prelims-score-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Is your SSH key on the list?</h2><span class="pill">staging</span></div>
+      <p class="concept">Is your SSH key on the list? — the post-quantum key decoder (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-key-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>blob = base64_decode(second whitespace field of the first line); readStr(o) = n = uint32_be(blob[o..o+4]), bytes = blob[o+4..o+4+n], next = o+4+n; keyType = readStr(0).bytes; ssh-rsa -&gt; bits = (len(modulus) - leadingZeroBytes - 1) * 8 + bit_length(firstSignificantByte); ssh-ed25519 -&gt; 256; ecdsa-sha2-* -&gt; curve map {nistp256:256, nistp384:384, nistp521:521}; ssh-dss -&gt; bit_length(p); verdict = rule table against the NSA advisory inventory list (mldsa = target state, EdDSA = not on list, ECDSA P-384/P-521 = approved interim, other curves = not on list, RSA &gt;= 3072 = approved interim, RSA &lt; 3072 = legacy only); days_to_20270315 = ceil((Date.UTC(2027,2,15) - now) / 86400000). No weighted score: the verdict is a precedence-ordered rule table, not a sum.</dd></div>
+        <div><dt>Sample</dt><dd>Sample ssh-rsa key: modulus field is 257 bytes, first byte 0x00, next byte 0xDA = 11011010 (8 significant bits). bits = (257 - 1 - 1) * 8 + 8 = 2048, below the 3072 floor, so LEGACY ONLY. Other samples through the same decode: ssh-ed25519 -&gt; 32 * 8 = 256 -&gt; NOT ON LIST; ecdsa-sha2-nistp256 -&gt; curve nistp256 -&gt; 256 -&gt; NOT ON LIST; ecdsa-sha2-nistp384 -&gt; 384 -&gt; APPROVED INTERIM; ssh-rsa with a 513-byte modulus (leading 0x00) -&gt; (513 - 1 - 1) * 8 + 8 = 4096 -&gt; APPROVED INTERIM. An independent Python decode of the same five blobs returns 256 / 256 / 384 / 2048 / 4096.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pq-key-checker/">Open build</a>
+        <a href="/builds/tools/pq-key-checker/spec.md">Spec</a>
+        <a href="/builds/tools/pq-key-checker/draft.md">Draft</a>
+        <a href="/builds/tools/pq-key-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Public Toilet Gap Index</h2><span class="pill">staging</span></div>
       <p class="concept">Public Toilet Gap Index — one functional toilet for every 63,636 people (toiletsnearme)</p>
       <dl>
@@ -777,6 +731,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/public-toilet-gap-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The PUCC validity clock — the date your certificate stops working at a Delhi pump</h2><span class="pill">staging</span></div>
+      <p class="concept">PUCC at the pump — the Delhi fuel-check checker (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/delhi/pucc/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-10 &middot; hard stop 2027-06-06</dd></div>
+        <div><dt>Computes</dt><dd>window = 12 months if norm is BS-IV or BS-VI else 6 months; expiry = issue_date + window - 1 day; days_left = expiry - as_of; score = 100 x [0.45 x clamp(days_left/180,0,1) + 0.20 x norm_score(BS-VI 1.00, BS-IV 0.75, BS-III+ 0.35) + 0.20 x cover(1 if days_left &gt;= trip_days else max(0,1-(trip_days-days_left)/30)) + 0.15 x clamp(days_left/7,0,1)]</dd></div>
+        <div><dt>Sample</dt><dd>BS-VI car, first registered 2021-05-20, certificate issued 2026-01-15, next fuel stop in 3 days, as of 2026-12-08. expiry = 2026-01-15 + 12 months - 1 day = 2027-01-14; days_left = 37. Points: 45 x (37/180 = 0.20556) = 9.25; 20 x 1.00 = 20; 20 x 1 = 20 (37 &gt;= 3); 15 x clamp(37/7 = 5.29 -&gt; 1) = 15. Total 64.25 -&gt; 64/100, band 'Covered, thin'. Expired control: BS-III issued 2026-05-01 -&gt; expiry 2026-10-31, days_left -38, points 0 + 7 + 0 + 0 = 7/100.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pucc-validity-clock/">Open build</a>
+        <a href="/builds/tools/pucc-validity-clock/spec.md">Spec</a>
+        <a href="/builds/tools/pucc-validity-clock/draft.md">Draft</a>
+        <a href="/builds/tools/pucc-validity-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
       <p class="concept">Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder (rationcardofficernearme)</p>
       <dl>
@@ -790,6 +759,51 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ration-ekyc-throughput/spec.md">Spec</a>
         <a href="/builds/tools/ration-ekyc-throughput/draft.md">Draft</a>
         <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Your December drive has a stop budget — the highway rest-stop planner</h2><span class="pill">staging</span></div>
+      <p class="concept">Year-end rest-stop planner — December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>restareanearme</code> &rarr; <code>/plan/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>drive_min = km / speed x 60; max_leg = 120 min (one driver) or 180 (two) or 90 (child under 5 aboard); stops_needed = max(0, ceil(drive_min / max_leg) - 1); break_needed = sum of stops at 15 min base, 40 min if the stop clock falls in 07:30-09:00 / 12:30-14:30 / 19:30-21:00, +10 min at the stop nearest a 450 km fuel mark (ICE) or +35 min at each (range - 40) km charge mark (EV); rest_deficit = 45 x (1 - min(1, planned_stops / stops_needed)) + 35 x (1 - min(1, planned_break_min / break_needed)) + 20 x min(1, max(0, longest_unbroken_leg / max_leg - 1)); arrival = departure + drive_min + planned_break_min</dd></div>
+        <div><dt>Sample</dt><dd>Delhi-Jaipur, 280 km at 70 km/h, one driver, leaving 06:30, no stops planned: drive_min = 240; max_leg 120; stops_needed = ceil(240/120) - 1 = 1; the stop falls at 120 min = 140 km = 08:30, inside the breakfast window, so it is priced 40 min and arrival with the needed stop is 06:30 + 240 + 40 = 11:10. Non-stop arrival is 10:30. Rest deficit for the non-stop plan = 45 x (1 - 0/1) + 35 x (1 - 0/40) + 20 x min(1, 240/120 - 1) = 45 + 35 + 20 = 100/100. One 15-minute stop instead = 45 x 0 + 35 x (1 - 15/40) + 20 x 0 = 21.9 -&gt; 22/100. One 40-minute stop = 0/100, arrival 11:10.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rest-stop-planner/">Open build</a>
+        <a href="/builds/tools/rest-stop-planner/spec.md">Spec</a>
+        <a href="/builds/tools/rest-stop-planner/draft.md">Draft</a>
+        <a href="/builds/tools/rest-stop-planner/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>RBI says two-thirds of Indian financial firms cannot list their own encryption</h2><span class="pill">staging</span></div>
+      <p class="concept">The SETU scoreboard — RBI's own 80-firm survey says only 33% of Indian financial firms can list their encryption</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/setu-scoreboard/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2026-12-24</dd></div>
+        <div><dt>Computes</dt><dd>score = sum of weights of questions answered yes; weights = policy 15 + owner 10 + own-inventory 20 + third-party-inventory 15 + quarterly-review 10 + pqc-evaluated 15 + test-plan 15 = 100; bands: 0-39 not started, 40-69 inventory phase, 70-89 migration-ready, 90-100 ahead of deadline</dd></div>
+        <div><dt>Sample</dt><dd>Answers: yes to policy (15) and own-inventory (20), no to the other five. score = 15 + 20 = 35 / 100 -&gt; band 0-39 = 'Not started'. Cross-check against RBI's survey: 35 is below the 40 line because the firm has no vendor inventory (the 84% failure), has evaluated no PQC algorithm (the ~75% failure) and has no test plan — which is exactly the profile of the 56% that had not started PQC adoption.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/setu-scoreboard/">Open build</a>
+        <a href="/builds/tools/setu-scoreboard/spec.md">Spec</a>
+        <a href="/builds/tools/setu-scoreboard/draft.md">Draft</a>
+        <a href="/builds/tools/setu-scoreboard/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The Square-Off Clock — your last minute to exit an intraday trade, broker by broker</h2><span class="pill">staging</span></div>
+      <p class="concept">Broker square-off clock after SEBI's 7 December 2026 market-timing change (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/square-off-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>cutoff = the broker's published square-off minute for that position type; minutes_left = cutoff - (IST hours*60 + IST minutes), floored at 0; band = normal if minutes_left &gt; 15, amber if 1-15, red at 0; fee_avoided = broker_square_off_charge * 1.18 (18% GST), or 0 where the broker charges normal brokerage only.</dd></div>
+        <div><dt>Sample</dt><dd>Zerodha, intraday equity in a stock that has F&amp;O. cutoff = 925 minutes (3:25 pm). At 15:08 IST, now = 908, minutes_left = 17, band normal. At 15:10 IST, now = 910, minutes_left = 15, band amber. At 15:25 IST, minutes_left = 0, band red. fee_avoided = 50 * 1.18 = 59.00. Upstox same position: cutoff 910, fee 75 * 1.18 = 88.50. Groww: cutoff 905, fee 59.00. Angel One: cutoff 910, fee 0.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/square-off-clock/">Open build</a>
+        <a href="/builds/tools/square-off-clock/spec.md">Spec</a>
+        <a href="/builds/tools/square-off-clock/draft.md">Draft</a>
+        <a href="/builds/tools/square-off-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Stadium to bed — stay overnight or drive back? Khelo India 2026 district venues</h2><span class="pill">staging</span></div>
@@ -837,34 +851,49 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/uppsc-pcs-2025-reset-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>India-EU FTA Landed-Cost Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">What the India-EU FTA is worth on one shipment (NEW NICHE)</p>
+      <div class="card-head"><h2>No UPPSC result can be declared until 15 December — check any date you were told</h2><span class="pill">staging</span></div>
+      <p class="concept">UPPSC PCS Prelims 2026 result is stayed — the 15 December hearing clock (examstatus)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/india-eu-fta-landed-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-31 &middot; refreshed 2026-12-08</dd></div>
-        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x rate; import VAT = (CIF + duty) x VAT; landed = CIF + duty + VAT; FTA case sets duty to 0; FOB headroom = (1 + old) / (1 + new) - 1</dd></div>
-        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, duty 12%, German VAT 19%. CIF Rs 11,00,000; duty Rs 1,32,000; VAT = 12,32,000 x 19% = Rs 2,34,080; landed Rs 14,66,080 (33.28% markup). At 0% duty: VAT Rs 2,09,000, landed Rs 13,09,000 (19.00%). Preference Rs 1,57,080 = 14.28% of CIF, of which Rs 25,080 is VAT on the duty. FOB headroom 12.00%.</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/uppsc-pcs-2026/result-date-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-16</dd></div>
+        <div><dt>Computes</dt><dd>credibility = round(70 * min(1, (claim - 2026-12-06)/120) + 30 * (claim &gt; 2026-12-15 ? 1 : 0)); bands by date: &lt;= 2026-12-15 blocked by the order, &lt; 2027-03-06 ahead of UPPSC's 3-month estimate, 2027-03-06..2027-04-05 inside the estimate, &gt; 2027-04-05 later than the estimate</dd></div>
+        <div><dt>Sample</dt><dd>Claim 15 January 2027: days from the 6 Dec 2026 exam = 40; time weight 70 x (40/120) = 23.33; court gate 30 x 1 (claim is after the 15 Dec hearing) = 30.00; total 53.33, rounded 53/100, band 'ahead of the estimate'. Claim 6 Mar 2027: 70 x (90/120) = 52.50 + 30 = 82.50 -&gt; 83/100, first date inside the estimate. Claim 15 Dec 2026: 70 x (9/120) = 5.25 + 0 (gate closed) = 5/100, blocked by the order.</dd></div>
       </dl>
-      <p class="links"><a class="primary" href="/builds/tools/eu-fta-landed-cost/">Open build</a>
-        <a href="/builds/tools/eu-fta-landed-cost/spec.md">Spec</a>
-        <a href="/builds/tools/eu-fta-landed-cost/draft.md">Draft</a>
-        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a></p>
+      <p class="links"><a class="primary" href="/builds/tools/uppsc-result-date-checker/">Open build</a>
+        <a href="/builds/tools/uppsc-result-date-checker/spec.md">Spec</a>
+        <a href="/builds/tools/uppsc-result-date-checker/draft.md">Draft</a>
+        <a href="/builds/tools/uppsc-result-date-checker/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>US Tariff Landed-Cost Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">17 or 25? US tariff landed-cost calculator for Indian exporters (NEW NICHE)</p>
+      <p class="concept">US tariff at 25% or 17% — the landed-cost calculator (NEW NICHE)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/us-tariff-landed-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02 &middot; refreshed 2026-12-06</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-06 &middot; hard stop 2027-01-02</dd></div>
         <div><dt>Computes</dt><dd>duty = rate x FOB; landed = FOB + freight + insurance + duty; per unit = landed / units; vs today = (rate - 10%) x FOB; cut to hold buyer flat = 1 - 1.10 / (1 + rate); margin vs a rival = (rival rate - rate) x FOB</dd></div>
-        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly. Margin on the same FOB: 17% vs an 18% rival = +$1,000; 25% vs 18% = -$7,000.</dd></div>
+        <div><dt>Sample</dt><dd>FOB $100,000, freight $4,200, insurance $600, 1,000 units. At 25%: duty = 0.25 x 100,000 = $25,000; landed = 100,000 + 4,200 + 600 + 25,000 = $129,800; per unit $129.80; +$15,000 over today's 10%. At 17%: $121,800 ($121.80/unit, +$7,000). At 10%: $114,800 ($114.80/unit). Cut to hold the buyer's landed cost flat at 25% = 1 - 1.10/1.25 = 12.00%, new FOB $88,000, duty $22,000, landed $114,800 exactly; at 17% the cut is 1 - 1.10/1.17 = 5.98%. Margin on the same FOB: 17% vs an 18% rival = +$1,000 (1.0 pt), vs 20% = +$3,000 (3.0 pts); 25% vs 18% = -$7,000 (-7.0 pts), vs 20% = -$5,000 (-5.0 pts).</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/us-tariff-landed-cost/">Open build</a>
         <a href="/builds/tools/us-tariff-landed-cost/spec.md">Spec</a>
         <a href="/builds/tools/us-tariff-landed-cost/draft.md">Draft</a>
         <a href="/builds/tools/us-tariff-landed-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Vande Bharat 39-train meal board</h2><span class="pill">staging</span></div>
+      <p class="concept">Thirty-nine Vande Bharat trains now bill every passenger for food, eat or not — check your train and what the published tariff adds up to</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/vande-bharat-meal-charges/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2028-12-03</dd></div>
+        <div><dt>Computes</dt><dd>bill = sum of the ticked services at the published GST-inclusive tariff; full service day = 15 + 104 + 240 + 48 = 407 for Chair Car and 15 + 139 + 260 + 89 = 503 for Executive Chair Car; weekly = bill x 52; EC delta = bill(EC) - bill(CC)</dd></div>
+        <div><dt>Sample</dt><dd>Chair Car with all four services ticked: 15 + 104 + 240 + 48 = Rs 407 a one-way journey, Rs 407 x 52 = Rs 21,164 if the trip is made weekly. Executive Chair Car: 15 + 139 + 260 + 89 = Rs 503, a delta of Rs 96 over CC. Search '22303' returns one row, Howrah-GAYA Vande Bharat Exp. Search 'Khajuraho' returns two rows, 26305-06 (26421-22) and 22469-70.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/vande-bharat-meal-board/">Open build</a>
+        <a href="/builds/tools/vande-bharat-meal-board/spec.md">Spec</a>
+        <a href="/builds/tools/vande-bharat-meal-board/draft.md">Draft</a>
+        <a href="/builds/tools/vande-bharat-meal-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Wedding Tailoring Deadline Calculator</h2><span class="pill">staging</span></div>
@@ -898,51 +927,6 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
-      <div class="card-head"><h2>The post-quantum deadline board &mdash; 0 of 5 Indian regulators have published a date</h2><span class="pill">staging</span></div>
-      <p class="concept">The post-quantum deadline board &mdash; OpenAI and Anthropic pulled their own migration to H1 2027, and Indian regulators still have not published (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-deadline-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-26</dd></div>
-        <div><dt>Computes</dt><dd>days(x) = round((Date.parse(x+&#39;T00:00:00Z&#39;) &minus; Date.parse(asof+&#39;T00:00:00Z&#39;)) / 86400000); nearest = min(days) over rows applying to your sector; centre = &Sigma;(weight &times; days) / &Sigma;(weight), with binding 1.0, browser 0.9, roadmap 0.6, voluntary 0.3; gap = days(full adoption) &minus; days(2027-03-15); windows = floor(nearest/90); exposure = retention &minus; days(full adoption)/365.25</dd></div>
-        <div><dt>Sample</dt><dd>As-of 2026-12-08, CII track, 12-year retention, P-256 in chain: nearest <b>97 days</b>; centre (0.9&times;97 + 0.6&times;388 + 0.6&times;754 + 0.6&times;1119)/2.7 = 1443.9/2.7 = <b>534.78</b>; gap 1119 &minus; 97 = <b>1,022 days</b>; windows floor(97/90) = <b>1</b>; exposure 12 &minus; 3.0637 = <b>+8.94 years</b>. A 90-day certificate issued 2026-12-15 expires <b>2027-03-15</b>, the cliff day itself.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/pq-deadline-board/">Open build</a>
-        <a href="/builds/trackers/pq-deadline-board/spec.md">Spec</a>
-        <a href="/builds/trackers/pq-deadline-board/draft.md">Draft</a>
-        <a href="/builds/trackers/pq-deadline-board/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Delhi's average says Stage I, the order says Stage II</h2><span class="pill">staging</span></div>
-      <p class="concept">The GRAP stage-vs-number board &mdash; Delhi's city average and the stage actually in force, kept side by side (airqualitynearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi-grap-stage/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-07 &middot; hard stop 2027-02-28</dd></div>
-        <div><dt>Computes</dt><dd>stage(a) = 0 if a &le; 200; 1 if 201&ndash;300; 2 if 301&ndash;400; 3 if 401&ndash;450; 4 if &ge; 451. gap = stage_in_force &minus; stage(aqi). stations_above_city = count of monitors whose stage exceeds the city average's stage</dd></div>
-        <div><dt>Sample</dt><dd>aqi 277 &rarr; 'Poor' &rarr; stage 1; stage in force 2 (DPCC, 6 Dec 2026); gap = 2 &minus; 1 = +1. Sirifort 382 &rarr; stage 2 &rarr; gap 0. Burari 186 &rarr; stage 0 &rarr; gap +2. Station split 7 Dec 2026 07:00 IST: 14 'Very Poor' + 40 'Poor' + 3 'Moderate' = 57 working monitors; 14 above the city average = 24.6% of 57; spread 196 points between Sirifort 382 and Burari 186.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/grap-stage-gap/">Open build</a>
-        <a href="/builds/trackers/grap-stage-gap/spec.md">Spec</a>
-        <a href="/builds/trackers/grap-stage-gap/draft.md">Draft</a>
-        <a href="/builds/trackers/grap-stage-gap/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The Consensus Miss Index — who called the 4 December repo decision</h2><span class="pill">staging</span></div>
-      <p class="concept">Who called 4 December right - the repo-rate forecaster scoreboard</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/repo-rate-scoreboard/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-07 &middot; hard stop 2026-12-17</dd></div>
-        <div><dt>Computes</dt><dd>Brier index B = (1/N) &Sigma; (p_i &minus; o)&sup2;, p_i = each poll's share on 25 bps, o = 0 because 25 bps did not happen, N = 6 polls at 1/6 each; EMI E = P&middot;r&middot;(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), r = (spread + pass-through &times; 0.50) / 12, n = years &times; 12</dd></div>
-        <div><dt>Sample</dt><dd>Polls 91.80 / 81.82 / 70.00 / 60.00 / 50.00 / 90.00% on 25 bps &rarr; mean 73.94%, Brier 0.5704 (a coin flip scores 0.25). EMI on &#8377;40,00,000 at a 3.00% spread over 25 years: 8.50% &rarr; &#8377;32,209.08; 9.00% &rarr; &#8377;33,567.85; gap &#8377;1,358.77 a month, &#8377;4,07,631 over 300 months. At 50% pass-through: 8.75%, &#8377;32,885.75, gap &#8377;676.66. At 26 years the gap is &#8377;1,373.74; at a 4.00% spread it is &#8377;1,236.23.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/repo-rate-forecaster-scoreboard/">Open build</a>
-        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/spec.md">Spec</a>
-        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/draft.md">Draft</a>
-        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
       <p class="concept">The November EV ledger — 3,44,725 registrations, and the charger count behind them</p>
       <dl>
@@ -971,6 +955,51 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/gold-rate-near-me/spec.md">Spec</a>
         <a href="/builds/trackers/gold-rate-near-me/draft.md">Draft</a>
         <a href="/builds/trackers/gold-rate-near-me/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Delhi's average says Stage I, the order says Stage II</h2><span class="pill">staging</span></div>
+      <p class="concept">The GRAP stage-vs-number board — Delhi's city average and the stage actually in force, kept side by side (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi-grap-stage/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-07 &middot; hard stop 2027-02-28</dd></div>
+        <div><dt>Computes</dt><dd>stage(a) = 0 if a &lt;= 200; 1 if 201 &lt;= a &lt;= 300; 2 if 301 &lt;= a &lt;= 400; 3 if 401 &lt;= a &lt;= 450; 4 if a &gt;= 451. gap = stage_in_force - stage(aqi). stations_above_city = count(s for s in stations if stage(s.aqi) &gt; stage(city_avg)). band percentages are counts over the 57 working monitors of 59 installed.</dd></div>
+        <div><dt>Sample</dt><dd>aqi = 277 -&gt; band 'Poor' -&gt; stage 1; stage in force = 2 (DPCC, 6 Dec 2026); gap = 2 - 1 = +1. aqi = 382 (Sirifort) -&gt; 'Very Poor' -&gt; stage 2 -&gt; gap 0. aqi = 186 (Burari) -&gt; 'Moderate' -&gt; stage 0 -&gt; gap +2. Station split on 7 Dec 2026 07:00 IST: 14 'Very Poor' (301-400) + 40 'Poor' (201-300) + 3 'Moderate' (101-200) = 57 working monitors; stations_above_city = 14, which is 24.6% of 57. Highest Sirifort 382, lowest Burari 186; spread 196 points inside one city average of 277.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/grap-stage-gap/">Open build</a>
+        <a href="/builds/trackers/grap-stage-gap/spec.md">Spec</a>
+        <a href="/builds/trackers/grap-stage-gap/draft.md">Draft</a>
+        <a href="/builds/trackers/grap-stage-gap/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The post-quantum deadline board — 0 of 5 Indian regulators have published a date</h2><span class="pill">staging</span></div>
+      <p class="concept">The post-quantum deadline board — OpenAI and Anthropic pulled their own migration to H1 2027, and Indian regulators still have not published (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/pq-deadline-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-11 &middot; hard stop 2026-12-26</dd></div>
+        <div><dt>Computes</dt><dd>days(x) = round((Date.parse(x+'T00:00:00Z') - Date.parse(asof+'T00:00:00Z')) / 86400000); nearest = min(days) over board rows applying to the chosen sector; centre = sum(weight_i * days_i) / sum(weight_i) with binding 1.0, browser 0.9, roadmap 0.6, voluntary 0.3; gap = days(full-adoption milestone) - days(2027-03-15); windows = floor(nearest/90); exposure = retention_years - days(full-adoption)/365.25; dies_on = min(asof + 90, 2027-03-15)</dd></div>
+        <div><dt>Sample</dt><dd>Sample input: as-of 2026-12-08, CII track, 12-year retention, P-256 CA in chain. days(2027-03-15) = 97. centre = (0.9x97 + 0.6x388 + 0.6x754 + 0.6x1119) / 2.7 = 1443.9 / 2.7 = 534.78. gap = 1119 - 97 = 1,022. windows = floor(97/90) = 1. years to full adoption = 1119/365.25 = 3.0637; exposure = 12 - 3.0637 = +8.94 years. A 90-day certificate issued 2026-12-15 expires 2027-03-15, the cliff day itself. Cross-check: non-CII track, 8-year retention gives nearest 97, centre 1103.00, gap 2,483, exposure +0.94.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/pq-deadline-board/">Open build</a>
+        <a href="/builds/trackers/pq-deadline-board/spec.md">Spec</a>
+        <a href="/builds/trackers/pq-deadline-board/draft.md">Draft</a>
+        <a href="/builds/trackers/pq-deadline-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The Consensus Miss Index — who called the 4 December repo decision</h2><span class="pill">staging</span></div>
+      <p class="concept">Who called 4 December right - the repo-rate forecaster scoreboard</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/repo-rate-scoreboard/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-07 &middot; hard stop 2026-12-17</dd></div>
+        <div><dt>Computes</dt><dd>Brier index B = (1/N) * sum over polls of (p_i - o)^2 with p_i = share of that poll on 25 bps and o = 0 because 25 bps did not happen, N = 6 polls weighted equally; EMI E = P*r*(1+r)^n / ((1+r)^n - 1) with r = (spread + pass-through * 0.50)/12 and n = tenure years * 12</dd></div>
+        <div><dt>Sample</dt><dd>Polls 91.80 / 81.82 / 70.00 / 60.00 / 50.00 / 90.00 % on 25 bps -&gt; mean 73.94%, Brier 0.5704 (coin flip = 0.25). EMI on 40,00,000 at a 3.00% spread over 25 years: rate 8.50% -&gt; EMI 32,209.08; at 9.00% -&gt; 33,567.85; gap 1,358.77 a month, 4,07,631 over 300 months. At 50% pass-through: 8.75%, EMI 32,885.75, gap 676.66.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/repo-rate-forecaster-scoreboard/">Open build</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/spec.md">Spec</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/draft.md">Draft</a>
+        <a href="/builds/trackers/repo-rate-forecaster-scoreboard/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Vaikuntha Dwara Darshan Ticket Clock</h2><span class="pill">staging</span></div>
@@ -1048,21 +1077,6 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/redesigns/evchargers-nearme-redesign/spec.md">Spec</a>
         <a href="/builds/redesigns/evchargers-nearme-redesign/draft.md">Draft</a>
         <a href="/builds/redesigns/evchargers-nearme-redesign/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The 15 December board &mdash; advance tax is 75% cumulative, not 30%</h2><span class="pill">staging</span></div>
-      <p class="concept">Three inputs and the exact instalment due on 15 December 2026, with the s.425 interest a shortfall costs (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-75-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-15</dd></div>
-        <div><dt>Computes</dt><dd>annual = max(0, tax on estimated income &minus; TDS/TCS); cum75 = 0.75 &times; annual; december = max(0, cum75 &minus; paid); shortcut = 0.30 &times; annual; gap = december &minus; shortcut; interest = 0.03 &times; gap under s.425(1); nothing due when annual &lt; Rs 10,000 (s.404); september harbour at 0.36 &times; annual (s.425(2)); live countdown from the reader&rsquo;s clock</dd></div>
-        <div><dt>Sample</dt><dd>Tax Rs 5,00,000, TDS Rs 0, paid Rs 2,00,000 &rarr; annual Rs 5,00,000, cum75 Rs 3,75,000, <b>December instalment Rs 1,75,000</b> against a Rs 1,50,000 shortcut &mdash; gap Rs 25,000, s.425 interest Rs 750. September 40% &ge; 36% harbour, so no September charge; March still to pay Rs 1,25,000; clock 7 days.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/advance-tax-75-board/">Open build</a>
-        <a href="/builds/tools/advance-tax-75-board/spec.md">Spec</a>
-        <a href="/builds/tools/advance-tax-75-board/draft.md">Draft</a>
-        <a href="/builds/tools/advance-tax-75-board/meta.json">meta.json</a></p>
     </article>
 <footer>Convention: <a href="/builds/README.md">builds/README.md</a> · new build template: <a href="/builds/_template/">_template/</a>. The old <code>/prototypes/</code> URL redirects here.</footer>
 </div></body></html>
