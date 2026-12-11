@@ -1,6 +1,8 @@
 # The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city
 
-**Verdict given:** BUILD NEXT · **Original score:** 39/45 · **Revival:** 7/10
+> **Built 12 December 2026** — the concept stopped being parked. Hub build: https://skm-lab.pages.dev/builds/trackers/gold-drawdown-clock/ · design frozen at `designs/layouts/gold-drawdown-clock/`. This record stays in the library as the reasoning that led to the build, not as a live alternative. The city table is the one block still missing; it is routed to Data Collector and the page ships without it rather than with half-filled rows.
+
+**Verdict given:** BUILD NEXT · **Original score:** 39/45 · **Revival:** 9/10 (raised from 7 on 12 Dec 2026, when it was built)
 **Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81e998ecd03cf34459c2
 
 ## Where it would live
@@ -45,7 +47,7 @@ A drawdown column inside the existing gold card's city table, and a one-line 'go
 
 ## Revisit
 
-2026-12-18 — the window closes about a week after the fall; if the card has not shipped by then, park it until the next 3%+ single-day move
+2026-12-19 — hard stop for the trend hook. The tracker itself survives it: the drawdown number is worth publishing on any day gold sits below its peak.
 
 ## Keywords
 
@@ -53,7 +55,7 @@ gold rate today; gold price fall today; silver rate today; gold rate 22 carat to
 
 ## Data needed
 
-9, 10 and 11 December 2026 closes for 24K/22K/18K per 10g and silver 999 per kg, city by city, each with the vendor it came from (allindiabullion.com; NDTV Profit citing Bullion.co.in; IBJA via rozbhav.in). Spot gold and silver moves and the MCX settlement prices for 10 December. Peak-to-date drawdown from the 16 October 2026 high of ₹1,46,514 (IBJA).
+9, 10 and 11 December 2026 closes for 24K/22K/18K per 10g and silver 999 per kg, city by city, each with the vendor it came from (allindiabullion.com; NDTV Profit citing Bullion.co.in; IBJA via rozbhav.in). Spot gold and silver moves and the MCX settlement prices for 10 December. Peak-to-date drawdown from the 16 October 2026 high of ₹1,46,514 (IBJA). **Resolved at build:** the year peak used is ₹1,75,340 per 10 g on 29 January 2026 (Mint, 6 Dec 2026, which calls the fall from it about 28% — 27.81% by subtraction). The ₹1,46,514 IBJA figure is a different vendor's series and a local high, not the year peak; the two are never mixed in one cell.
 
 ## Risk
 

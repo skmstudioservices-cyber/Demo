@@ -1,0 +1,28 @@
+{
+  "slug": "gold-drawdown-clock",
+  "title": "The gold drawdown clock — 26.73% below the January peak, in rupees",
+  "concept": "The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city (NEW NICHE)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "NEW NICHE",
+  "target_url_path": "/gold-drawdown-clock/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-12",
+  "publish_by": "2026-12-14",
+  "hard_stop": "2026-12-19",
+  "source_trend": "https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-fall-rs-1100/10-gram-silver-dips-rs-1700/kg-after-3-day-rally-as-fed-rate-hike-bets-loom-time-to-sell/articleshow/136313667.cms",
+  "source_date": "2026-12-11",
+  "formula": "drawdown_pct = (peak_per_10g - today_per_10g) / peak_per_10g x 100; fall_per_gram = (peak - today) / 10; loss_on_weight = grams x fall_per_gram; grams_today = order / (today / 10); grams_at_peak = order / (peak / 10); extra_grams = grams_today - grams_at_peak; recovery_pct = (peak - today) / today x 100; k22 = today x 22/24; k18 = today x 18/24",
+  "sample_run": "peak Rs 1,75,340 per 10 g (29 Jan 2026), today Rs 1,28,470 per 10 g (11 Dec 2026): 46,870 / 1,75,340 = 26.73% drawdown; fall per gram = 4,687; 8 g sovereign loses 8 x 4,687 = Rs 37,496 (peak value 1,40,272, today 1,02,776); Rs 3,00,000 buys 23.352 g today against 17.110 g at the peak, so +6.242 g; recovery = 46,870 / 1,28,470 = 36.48%; 22K = 1,28,470 x 22/24 = Rs 1,17,764 (published Rs 1,17,764), 18K = Rs 96,353 (published Rs 96,353).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "No portfolio property monetises bullion, so the page promotes in one of three ways: host it on skmtools as a free tool with the visibility audit as the money page; stand it up as a new niche with an email alert ('the morning number') as the owned asset; or attach it to mapsnearme as a 'jewellers near you' block once Dev confirms that category exists. Whichever host wins, re-read the 24K board on go-live morning and replace the 11 December values (search for 128470), add the four source URLs as live links, insert the Article + FAQPage + Dataset JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, then drop the noindex. The city table ships only when Data Collector has one row per city per vendor per timestamp; never blend two vendors in one cell.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

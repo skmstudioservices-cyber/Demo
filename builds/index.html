@@ -972,6 +972,21 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>The gold drawdown clock — 26.73% below the January peak, in rupees</h2><span class="pill">staging</span></div>
+      <p class="concept">The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-drawdown-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2026-12-19</dd></div>
+        <div><dt>Computes</dt><dd>drawdown_pct = (peak - today) / peak x 100; fall_per_gram = (peak - today) / 10; loss_on_weight = grams x fall_per_gram; grams_today = order / (today / 10); grams_at_peak = order / (peak / 10); extra_grams = the difference; recovery_pct = (peak - today) / today x 100; k22 = today x 22/24; k18 = today x 18/24</dd></div>
+        <div><dt>Sample</dt><dd>Peak Rs 1,75,340 per 10 g (29 Jan 2026), today Rs 1,28,470 (11 Dec 2026): 46,870 / 1,75,340 = 26.73%; fall per gram 4,687; 8 g sovereign loses 8 x 4,687 = Rs 37,496 (peak 1,40,272, today 1,02,776); Rs 3,00,000 buys 23.352 g today against 17.110 g at the peak, +6.242 g; recovery 46,870 / 1,28,470 = 36.48%; 22K = 1,28,470 x 22/24 = Rs 1,17,764 against a published Rs 1,17,764, 18K = Rs 96,353 against Rs 96,353.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/gold-drawdown-clock/">Open build</a>
+        <a href="/builds/trackers/gold-drawdown-clock/spec.md">Spec</a>
+        <a href="/builds/trackers/gold-drawdown-clock/draft.md">Draft</a>
+        <a href="/builds/trackers/gold-drawdown-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The inflation-mandate clock — 6.07% against a 6.00% ceiling</h2><span class="pill">staging</span></div>
       <p class="concept">The inflation-mandate clock — on the RBI's own 4 December forecasts three quarters average 6.07%, and the first failure report falls due after the July 2027 CPI print</p>
       <dl>
