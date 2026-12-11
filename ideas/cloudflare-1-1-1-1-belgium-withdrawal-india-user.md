@@ -1,7 +1,7 @@
 # Cloudflare pulls 1.1.1.1 out of Belgium on 2 January - a resolver-choice table with no site to host it (WEAK)
 
-**Verdict given:** WEAK · **Notion score:** 23/45 · **Revival score:** 3/10
-**Tier:** T1 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 22 days
+**Verdict given:** PARK · **Notion score:** 28/45 · **Revival score:** 4/10
+**Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 22 days
 
 ## Where it would live
 
@@ -59,3 +59,7 @@ Revival 3: the table is genuinely useful and the 2 January date is real, but no 
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Refresh log
+
+**11 December 2026 - re-scored 23 to 28, WEAK to PARK, revival 3 to 4.** The story hardened into a date: Cloudflare stops serving 1.1.1.1 to Belgian IP addresses on 2 January 2027, after a Brussels court ordered DNS blocking of alleged piracy sites under a EUR 100,000-per-day penalty, and the item reached 1,079 points and 657 comments on the Hacker News front page on 10 December 2026. It is now a future-dated event rather than a policy note, which is worth a window and a revisit date. It stays parked for the same reason as before: a country-block check needs probe infrastructure the portfolio does not have. Revisit 28 December 2026, five days before the date.

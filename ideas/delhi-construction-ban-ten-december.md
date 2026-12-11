@@ -1,7 +1,7 @@
 # Delhi's construction ban started on 10 December and runs to 20 January - a fixed-calendar page with no host
 
-**Verdict given:** PARK · **Original score:** 30/45 · **Revival:** 5/10
-**Tier:** T2 · **Window:** 41 days · **Type:** New niche · **Notion:** https://app.notion.com/p/428d732a925f810f86e9db14253aa9a4
+**Verdict given:** PARK · **Original score:** 27/45 · **Revival:** 5/10
+**Tier:** T1 · **Window:** 41 days · **Type:** New niche · **Notion:** https://app.notion.com/p/428d732a925f810f86e9db14253aa9a4
 
 ## Where it would live
 
@@ -63,3 +63,7 @@ one dated row plus a precedence note inside the GRAP stage tracker - not a stand
 ## Source trend
 
 https://www.thehindu.com/news/cities/Delhi/delhi-enforces-complete-construction-ban-till-january-20-aqi-remains-poor/article71798783.ece
+
+## Refresh log
+
+**11 December 2026 - re-scored 30 to 27, tier T2 to T1.** Two things changed. First, the ban is now live: it started on 10 December and runs to 20 January 2027, and Delhi's AQI read 217 at 9 a.m. on day one (CPCB, via The Hindu, 10 December 2026). Second, the precedence question got sharper, not softer: IITM's Early Warning System put Delhi at 'Poor - GRAP 1' on 11 December 2026, so the city's own notification is now the stricter clock while GRAP sits a stage below it. The score fell because airqualitynearme still has no measurable Search Console footprint, so the only credible host is the weakest converter in the portfolio. Revisit 5 January 2027.
