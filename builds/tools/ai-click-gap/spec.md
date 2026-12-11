@@ -56,12 +56,13 @@ The portfolio already has live cards for the RBI decision, the frozen petrol pri
 - **Title tag:** `AI Overviews click loss calculator | How many clicks did AI answers take?`
 - **Meta description:** `Enter your Search Console impressions, clicks and AI-answer share. See the clicks you would have had without AI Overviews, and what they were worth. Free, no signup.`
 - **H1:** as above. **Slug:** `/ai-click-gap/`.
-- **Schema:** `WebApplication` (name, applicationCategory `BusinessApplication`, offers price 0), `FAQPage` (the four questions below), `BreadcrumbList`.
+- **Schema:** `WebApplication` (name, applicationCategory `BusinessApplication`, offers price 0), `FAQPage` (the five questions below), `BreadcrumbList`.
 - **FAQ block:**
   1. *How many clicks do AI Overviews take?* About 40% of the clicks on searches that show one — 0.37 against 0.62 clicks per search in a randomised experiment (Agarwal & Sen, 2026).
   2. *Does Search Console show AI clicks now?* Yes, from 1 December 2026, globally: clicks and CTR from AI Overviews and AI Mode, alongside impressions, plus Query Groups.
   3. *Why can't the calculator tell me my AI-answer share?* Because Google does not publish it per site, and any blanket figure would be an invention.
   4. *Is this a Google number?* No. It is your Search Console numbers plus one measured constant.
+  5. *What is a click worth if I run AdSense?* Revenue per click from AdSense; for a service business, cost per lead × conversion rate.
 - **Internal links:** `/ai-visibility-check/` (is your page even eligible to be cited), `/audit/` (the paid tier), the "near me is AI-proof" memo.
 - **llms.txt:** add a line pointing to `/ai-click-gap/` with the one-line method, because the method paragraph is what an AI answer would quote.
 
