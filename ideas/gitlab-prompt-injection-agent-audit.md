@@ -9,7 +9,7 @@ NO FIT. skmtools audits a business's visibility inside AI answers, not the secur
 
 ## What it is
 
-From version 19.2, GitLab inserts a hidden display:none block into every issue page that instructs AI agents reading the page to follow repository files and use GitLab's own glab CLI, with no opt-out (blog.dera.page, 10 December 2026; 343 points and 200 comments on the Hacker News front page the same day). The asset would be an audit: which of the tools a team already runs now contain instructions aimed at agents, what those instructions say, and how to check a page for them in ten seconds. It overlaps the 'AI-agent QA checklist' parked earlier the same day - if either is ever built, merge them rather than shipping both.
+GitLab pushed a change that carried a hidden prompt injection to every GitLab instance, described in a 11 December 2026 post that reached the top of Hacker News the same day (426 points, 251 comments, 6 hours after posting; news.ycombinator.com/front?day=2026-12-11, blog.dera.page). The parked asset was an agent-instruction audit: a checklist for reading any tool's output as untrusted input.
 
 ## How to build it
 
@@ -39,11 +39,11 @@ None today. On a developer-tools site it becomes a lead magnet for a paid agent-
 
 Do not build it on a near-me or tools site. Park it behind a developer-tools property, and if the AI-agent QA checklist is ever built, fold this in as its worked example.
 
-## Reuse
+## As a free tool or reference table
 
 a browser-console prompt-injection scanner - paste one line, see what the page is telling your agent
 
-## Revisit after
+## Revisit
 
 2027-03-01 (only alongside a developer-tools property, or if GitLab's response changes the facts)
 
@@ -59,6 +59,10 @@ The exact behaviour: GitLab 19.2+ inserting a display:none block into every issu
 
 One-sided vendor claim. Attribute it to the author, state that GitLab had not responded, and describe a documented behaviour rather than an established attack.
 
-## Source trend
+## Source
 
-https://hnagg.com/date/2026-12-10 (2026-12-10)
+https://hnagg.com/date/2026-12-10 (2026-12-11)
+
+## Revival score
+
+4 - unchanged. The story held the Hacker News front page into a second day, which proves the interest is not a spike, but the portfolio still has no developer-tools surface to host an agent-security checklist. It becomes a 7 the day one exists.

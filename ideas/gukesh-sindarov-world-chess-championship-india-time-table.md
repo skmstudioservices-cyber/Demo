@@ -1,7 +1,7 @@
 # Gukesh vs Sindarov World Chess Championship — the India-time viewing table
 
 **Verdict given:** WEAK · **Original score:** 18/45 · **Revival:** 0/10
-**Tier:** T1 · **Window:** 14 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81278cebee715e84bb39?pvs=204
+**Tier:** T1 · **Window:** 0 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81278cebee715e84bb39
 
 ## Where it would live
 
@@ -9,7 +9,7 @@ NO FIT. No chess or sports property in the portfolio.
 
 ## What it is
 
-One table: every round of the FIDE World Chess Championship 2026 with the date, the venue and the start time converted to IST, plus the result once the game ends. 'Gukesh Sindarov world chess championship' was on Google Trends India at 2,000+ searches on 1 December 2026.
+Javokhir Sindarov beat D Gukesh to become the undisputed world chess champion, reported on 11 December 2026 (Indian Opinion, 'Today in India: 11 December 2026', 00:31 IST). The parked idea was an India-time viewing table for the match; the match is over, so the table has no fixture left to serve.
 
 ## How to build it
 
@@ -38,6 +38,14 @@ None. Chess display ads only; no purchase intent anywhere in the query set.
 
 Do not build as a page. If anything, the IST-conversion table is a pattern worth stealing for the portfolio's dated properties, not a property in itself.
 
+## As a free tool or reference table
+
+Nothing standalone. The reusable part is the pattern: a dated event table with the times converted to IST and a result column that fills in as the event runs.
+
+## Revisit
+
+never
+
 ## Keywords
 
 gukesh sindarov world chess championship; world chess championship schedule ist; gukesh next game time india. Demand evidence: 'gukesh sindarov world chess championship' appeared on Google Trends India at 2,000+ searches on 1 Dec 2026 (third-party estimate, Stan Runge / Google Trends, 1 Dec 2026).
@@ -50,14 +58,10 @@ FIDE World Chess Championship 2026 match schedule with round dates, start times 
 
 Low. No result claims before FIDE publishes them; no commentary on either player as a person.
 
-## Reuse as
+## Source
 
-Nothing standalone. The reusable part is the pattern: a dated event table with the times converted to IST and a result column that fills in as the event runs.
+https://indianopinion.org/today-in-india-11-december-2026/ (2026-12-11)
 
-## Revisit after
+## Revival score
 
-never — Killed: no site, a 14-day window, and no purchase intent. The one transferable asset is the IST-conversion table pattern, already logged.
-
-## Source trend
-
-https://stanrunge.dev/stats/ind/trends
+0 - the fixture the table existed for has been played. Do not re-propose a viewing table for a finished match; a 'next world championship' table is a new idea with a new date, not a revival of this one.

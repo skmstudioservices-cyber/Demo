@@ -1,7 +1,7 @@
 # The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city
 
-**Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 4/10
-**Tier:** T0 · **Window:** 10 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81e998ecd03cf34459c2
+**Verdict given:** BUILD NEXT · **Original score:** 39/45 · **Revival:** 7/10
+**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81e998ecd03cf34459c2
 
 ## Where it would live
 
@@ -9,7 +9,7 @@ NO FIT. There is no gold, bullion or jewellery property in the portfolio. The ne
 
 ## What it is
 
-A single page that answers the question a falling gold price actually creates: how far is a sovereign (8g) and a 10g bar down from the 2026 peak, in rupees, in six cities. The page is a drawdown table, not a price ticker — the peak value is fixed once, and every city row is that peak minus today's rate, with the percentage beside it.
+Gold fell 3%+ on 10 December 2026, its biggest single-day fall since September, and spot silver fell 6.6%, its steepest one-day drop since May, as a hawkish US Fed (25 bps to 4.00-4.25% on 9 December, 12-0) and a stronger dollar hit bullion (NDTV Profit live blog, 11 December 2026, 08:43 IST, citing Bullion.co.in). India 24K went from ₹1,34,206 to ₹1,30,823 per 10g between the 9 and 10 December readings, and to ₹1,28,470 on 11 December; silver 999 fell ₹7,800 per kg in one day (allindiabullion.com daily table, read 11 December 2026). The asset is the rupee value of that fall on a real order size, by city and by karat.
 
 ## How to build it
 
@@ -39,30 +39,30 @@ None. No bullion property, no affiliate route, no lead buyer. The page would ear
 
 Do not build it as a new URL. Fold the six-city drawdown table into the table on the existing 'Gold rate today — the 2M-search query no site in the portfolio can answer' card, so there is one gold page with the drawdown column added, not two competing ones. Revisit only if a bullion or jewellery property is ever registered.
 
+## As a free tool or reference table
+
+A drawdown column inside the existing gold card's city table, and a one-line 'gold is down X% from its peak' stat in the bharatlive-style board.
+
+## Revisit
+
+2026-12-18 — the window closes about a week after the fall; if the card has not shipped by then, park it until the next 3%+ single-day move
+
 ## Keywords
 
-gold rate today; gold price drop; sovereign gold rate today; 10 gram gold price today; gold rate 1 december 2026; gold price fall reason. Demand evidence: 'india gold price drop' entered Google Trends IN on 1 Dec 2026 in the 5k+ band (Google Trends IN via the Stan Runge India snapshot, 1 Dec 2026 — third-party estimate). No keyword-volume tool is connected and no GSC rows exist for a gold query.
+gold rate today; gold price fall today; silver rate today; gold rate 22 carat today; gold rate tomorrow prediction. Demand evidence: 'gold rate today' was India's No.1 trending search of 2026 and 'silver rate today' No.6 (Google India Year in Search 2026, published 9 December 2026). Google publishes a rank, not a volume; no volume figure is printed.
 
 ## Data needed
 
-1) MCX December gold ₹1,22,940 per 10g, down ₹1,100; silver ₹1,48,520/kg, down ₹1,710 (Economic Times, 1 Dec 2026). 2) Retail 24K ₹1,24,930 per 10g, down ₹1,110 (The Hindu BusinessLine, 1 Dec 2026). 3) Six-city table for Mumbai, Delhi, Chennai, Kolkata, Bengaluru and Hyderabad (Hindu BusinessLine, 1 Dec 2026). 4) November was the steepest monthly fall since 2016 and the third consecutive monthly loss (Rediff/PTI, 1 Dec 2026). 5) The 2026 peak value — must be sourced from a dated print, never inferred from a chart.
+9, 10 and 11 December 2026 closes for 24K/22K/18K per 10g and silver 999 per kg, city by city, each with the vendor it came from (allindiabullion.com; NDTV Profit citing Bullion.co.in; IBJA via rozbhav.in). Spot gold and silver moves and the MCX settlement prices for 10 December. Peak-to-date drawdown from the 16 October 2026 high of ₹1,46,514 (IBJA).
 
 ## Risk
 
 Medium. Two outlets quote different retail prices for the same day, so every figure needs its own source name and timestamp or the page is simply wrong. No buy, sell or 'is this the bottom' framing — that is investment advice.
 
-## Reuse as
+## Source
 
-A drawdown column inside the existing gold card's city table, and a one-line 'gold is down X% from its peak' stat in the bharatlive-style board.
-
-## Revisit after
-
-2027-01-15 — revisit only if a bullion or jewellery property is registered, or if the existing gold card ships and shows it can rank for the drawdown query
+https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-fall-rs-1100/10-gram-silver-dips-rs-1700/kg-after-3-day-rally-as-fed-rate-hike-bets-loom-time-to-sell/articleshow/136313667.cms (2026-12-11)
 
 ## Revival score
 
-4/10 — clean public data and real demand, but there is no host site and no money page. The idea is worth four, the placement is worth zero.
-
-## Source trend
-
-https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-fall-rs-1100/10-gram-silver-dips-rs-1700/kg-after-3-day-rally-as-fed-rate-hike-bets-loom-time-to-sell/articleshow/136313667.cms
+7 - the fall on 10 December gave the drawdown a live news hook for the first time, and the query is India's No.1 trending search of the year. The card is now BUILD NEXT at 39/45. Revival stays below 9 only because the price vendors disagree by ₹1,000-3,000 per 10g and every row has to name its source.
