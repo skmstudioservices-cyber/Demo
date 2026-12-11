@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chennai water clock — days of reservoir left, and which day is yours</title>
+<meta name="description" content="At the 8 December 2026 drawdown of 47.34 mcft a day, Chennai's 4,684 mcft of reservoir storage lasts 98.9 days. Change any input and see the date move.">
+<style>
+:root{
+  --paper:#f7f4ec; --surface:#fffdf7; --surface-2:#f1ece0;
+  --ink:#17211f; --dim:#5d6b66; --rule:#ddd6c4; --rule-strong:#c8bfa8;
+  --teal:#0f4c4a; --teal-soft:#e4ece8; --rust:#a83a1c; --rust-soft:#f6e6df;
+  --gold:#8d7026; --gold-soft:#f0e8cf;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 0 rgba(23,33,31,.04),0 8px 24px -18px rgba(23,33,31,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101614; --surface:#17201d; --surface-2:#1d2724;
+    --ink:#eae7dc; --dim:#9aa8a2; --rule:#2b3733; --rule-strong:#3a4843;
+    --teal:#6fb3ad; --teal-soft:#1a2b28; --rust:#d9764a; --rust-soft:#2e1f18;
+    --gold:#c3a45c; --gold-soft:#2a2418;
+    --shadow:0 1px 0 rgba(0,0,0,.2),0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.62 var(--serif);
+  background-image:linear-gradient(var(--paper),var(--paper));
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60rem 30rem at 78% -8%,rgba(15,76,74,.055),transparent 70%),
+    radial-gradient(40rem 24rem at 4% 102%,rgba(168,58,28,.045),transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-width:1010px;margin:0 auto;padding:0 22px 72px}
+
+/* ---------- masthead ---------- */
+.masthead{padding:34px 0 0;border-bottom:2px solid var(--ink);margin-bottom:0}
+.kicker{
+  font:600 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--rust);display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.kicker .sep{color:var(--rule-strong)}
+h1{
+  font:400 clamp(1.85rem,4.4vw,3.05rem)/1.06 var(--serif);
+  letter-spacing:-.022em;margin:16px 0 0;max-width:20ch;
+}
+h1 em{font-style:italic;color:var(--teal)}
+.standfirst{
+  font-size:1.06rem;line-height:1.6;color:var(--dim);max-width:60ch;margin:16px 0 0;
+}
+.standfirst strong{color:var(--ink);font-weight:600}
+.rule-double{height:5px;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);margin:26px 0 0}
+
+/* ---------- headline metrics ---------- */
+.strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-bottom:1px solid var(--rule-strong);
+}
+.metric{padding:22px 20px 22px 0;border-right:1px dotted var(--rule-strong)}
+.metric:last-child{border-right:0}
+.metric .label{
+  font:600 9.5px/1.35 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);display:block;margin-bottom:10px;
+}
+.metric .num{
+  font:600 clamp(1.7rem,4.6vw,2.6rem)/1 var(--mono);
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em;display:block;color:var(--ink);
+}
+.metric .num.rust{color:var(--rust)}
+.metric .num.teal{color:var(--teal)}
+.metric .note{font-size:.83rem;color:var(--dim);display:block;margin-top:7px;line-height:1.4}
+
+/* ---------- panels ---------- */
+.panel{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:var(--shadow);margin:30px 0 0;overflow:hidden;
+}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:16px 22px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+}
+.panel-head h2{
+  font:600 11px/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;margin:0;color:var(--ink);
+}
+.panel-head .tag{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.panel-body{padding:22px}
+
+/* ---------- forms ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.field .hint{font-size:.78rem;color:var(--dim);line-height:1.35}
+.field input{
+  font:600 1.02rem/1 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--rule-strong);
+  padding:8px 2px;width:100%;border-radius:0;
+}
+.field input:focus{outline:0;border-bottom-color:var(--teal);background:var(--teal-soft)}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.chip{
+  font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);
+  border-radius:2px;padding:6px 9px;cursor:pointer;
+}
+.chip:hover{background:var(--gold);color:var(--surface)}
+.chip.reset{background:transparent;color:var(--dim);border-color:var(--rule-strong)}
+.chip.reset:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+
+/* ---------- ledger output ---------- */
+.ledger{margin:24px 0 0;border-top:1px solid var(--rule-strong)}
+.ledger-row{
+  display:flex;align-items:baseline;gap:9px;
+  padding:9px 0;border-bottom:1px dotted var(--rule-strong);
+}
+.ledger-row .k{font-size:.94rem;color:var(--dim);flex:0 1 auto}
+.ledger-row .lead{flex:1 1 20px;border-bottom:1px dotted var(--rule-strong);transform:translateY(-4px);min-width:14px}
+.ledger-row .v{
+  font:600 1.02rem/1.2 var(--mono);font-variant-numeric:tabular-nums;
+  text-align:right;flex:0 0 auto;letter-spacing:-.01em;
+}
+.ledger-row.big .v{font-size:1.28rem;color:var(--teal)}
+.ledger-row.big.rust .v{color:var(--rust)}
+.ledger-row .u{font-size:.8rem;color:var(--dim);font-family:var(--mono);flex:0 0 auto}
+
+/* ---------- fill bar ---------- */
+.bar{margin:22px 0 0}
+.bar-track{position:relative;height:30px;background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);transition:width .35s ease}
+.bar-mark{position:absolute;top:0;bottom:0;width:1px;background:var(--rust)}
+.bar-mark span{position:absolute;top:-1px;left:4px;font:600 9px/1 var(--mono);letter-spacing:.08em;color:var(--rust);white-space:nowrap;padding-top:3px}
+.bar-scale{display:flex;justify-content:space-between;font:600 9px/1 var(--mono);color:var(--dim);margin-top:6px;letter-spacing:.06em}
+
+/* ---------- day checker ---------- */
+.dayout{
+  display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:22px;
+  padding-top:22px;border-top:1px solid var(--rule-strong);
+}
+.badge{
+  width:104px;height:104px;border-radius:50%;border:2px solid var(--teal);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--teal-soft);flex:0 0 auto;
+}
+.badge .d{font:600 2rem/1 var(--mono);color:var(--teal);font-variant-numeric:tabular-nums}
+.badge .t{font:600 8.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.badge.two{border-color:var(--gold);background:var(--gold-soft)}
+.badge.two .d,.badge.two .t{color:var(--gold)}
+.next-dates{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.next-dates b{
+  font:600 .84rem/1 var(--mono);font-variant-numeric:tabular-nums;
+  border:1px solid var(--rule-strong);border-radius:2px;padding:6px 8px;background:var(--surface-2);
+  color:var(--ink);font-weight:600;
+}
+.next-dates b:first-child{background:var(--teal);color:var(--surface);border-color:var(--teal)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;margin:0 -22px;padding:0 22px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+caption{
+  text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);padding-bottom:12px;
+}
+th{
+  text-align:left;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);border-bottom:1.5px solid var(--rule-strong);padding:8px 10px 8px 0;vertical-align:bottom;
+}
+td{padding:9px 10px 9px 0;border-bottom:1px dotted var(--rule-strong);vertical-align:top;line-height:1.45}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:600}
+td .src{display:block;font-size:.76rem;color:var(--dim);line-height:1.35;margin-top:2px}
+tbody tr:hover{background:var(--surface-2)}
+
+/* ---------- prose blocks ---------- */
+.section{margin:44px 0 0}
+.section h2{
+  font:400 clamp(1.3rem,2.6vw,1.62rem)/1.2 var(--serif);letter-spacing:-.01em;
+  margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong);
+}
+.section h3{font:600 .78rem/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:26px 0 8px}
+.section p{max-width:66ch;margin:14px 0}
+.section ul{max-width:66ch;padding-left:20px;margin:14px 0}
+.section li{margin:7px 0}
+.method{
+  background:var(--teal-soft);border-left:3px solid var(--teal);
+  padding:18px 20px;margin:22px 0;border-radius:0 3px 3px 0;
+}
+.method p{margin:0;font-size:.96rem;max-width:64ch}
+.method p+p{margin-top:10px}
+.pull{
+  font:400 clamp(1.15rem,2.6vw,1.42rem)/1.4 var(--serif);font-style:italic;
+  color:var(--teal);max-width:44ch;margin:26px 0;padding-left:18px;border-left:2px solid var(--gold);
+}
+details{border-bottom:1px dotted var(--rule-strong);padding:12px 0}
+details summary{
+  cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:baseline;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font:600 1rem/1 var(--mono);color:var(--teal);flex:0 0 auto}
+details[open] summary::before{content:"−"}
+details p{margin:10px 0 0 20px;color:var(--dim);font-size:.95rem}
+.warn{
+  background:var(--rust-soft);border:1px solid var(--rust);border-radius:3px;
+  padding:14px 16px;margin:22px 0;font-size:.93rem;color:var(--ink);
+}
+.warn b{color:var(--rust)}
+footer{
+  margin-top:52px;padding-top:20px;border-top:2px solid var(--ink);
+  font-size:.84rem;color:var(--dim);
+}
+footer a{color:var(--teal)}
+footer ol{padding-left:18px;margin:10px 0 0}
+footer li{margin:5px 0;line-height:1.5;overflow-wrap:anywhere}
+.eyebrow{font:600 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .strip{grid-template-columns:1fr}
+  .metric{border-right:0;border-bottom:1px dotted var(--rule-strong);padding:16px 0}
+  .metric:last-child{border-bottom:0}
+  .grid-2{grid-template-columns:1fr}
+  .dayout{grid-template-columns:1fr;gap:18px}
+  .table-wrap{margin:0;padding:0}
+  .panel-body{padding:18px}
+  .wrap{padding:0 16px 56px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">
+    <span>The Chennai water ledger</span><span class="sep">/</span>
+    <span>Built 11 Dec 2026</span><span class="sep">/</span>
+    <span>Every number dated</span>
+  </div>
+  <h1>Chennai's reservoirs hold <em>98.9 days</em> of water. Here is the date, and your day.</h1>
+  <p class="standfirst">
+    On 8 December 2026 the five reservoirs held <strong>4,684 mcft</strong> against 13,222 mcft of capacity
+    and were draining at <strong>47.34 mcft a day</strong>. At that rate storage runs out on
+    <strong>16 March 2027</strong> — 77 days before the monsoon the board is waiting for.
+    From 10 December the city gets piped water every second day. This page does the arithmetic in
+    front of you and tells you which day is yours.
+  </p>
+  <div class="rule-double"></div>
+</header>
+
+<section class="strip" aria-label="Headline figures">
+  <div class="metric">
+    <span class="label">Days of storage at the 8 Dec drawdown</span>
+    <span class="num rust" id="m-days">98.9</span>
+    <span class="note" id="m-days-note">4,684 ÷ 47.34 mcft a day</span>
+  </div>
+  <div class="metric">
+    <span class="label">Storage reaches zero on</span>
+    <span class="num" id="m-date">16 Mar 2027</span>
+    <span class="note" id="m-date-note">99 days after the 8 Dec reading</span>
+  </div>
+  <div class="metric">
+    <span class="label">Further supply days per household</span>
+    <span class="num teal" id="m-supply">49</span>
+    <span class="note" id="m-supply-note">one delivery every second day</span>
+  </div>
+</section>
+
+<!-- ================= PANEL A ================= -->
+<section class="panel">
+  <div class="panel-head">
+    <h2>01 — Reservoir runway</h2>
+    <span class="tag">Live arithmetic</span>
+  </div>
+  <div class="panel-body">
+    <div class="grid-2">
+      <div class="field">
+        <label for="storage">Storage now (mcft)</label>
+        <input type="number" id="storage" value="4684" step="1" min="0" inputmode="decimal">
+        <span class="hint">CMWSSB release 84/2026, 8 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="capacity">Combined capacity (mcft)</label>
+        <input type="number" id="capacity" value="13222" step="1" min="1" inputmode="decimal">
+        <span class="hint">Poondi, Cholavaram, Red Hills, Chembarambakkam, Kannankottai–Thervoykandigai</span>
+      </div>
+      <div class="field">
+        <label for="burn">Drawdown (mcft / day)</label>
+        <input type="number" id="burn" value="47.34" step="0.01" min="0.01" inputmode="decimal">
+        <span class="hint">Average daily loss including evaporation, 8 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="offset">Offset from other sources (mcft / day)</label>
+        <input type="number" id="offset" value="0" step="0.01" min="0" inputmode="decimal">
+        <span class="hint">0 by default: the board has not said how much of the planned 215 MLD is flowing</span>
+      </div>
+      <div class="field">
+        <label for="reading">Reading date</label>
+        <input type="date" id="reading" value="2026-12-08">
+        <span class="hint">Date the storage figure was measured</span>
+      </div>
+      <div class="field">
+        <label for="onset">Assumed monsoon onset</label>
+        <input type="date" id="onset" value="2027-06-01">
+        <span class="hint">An assumption. The board has said only “June 2027”</span>
+      </div>
+    </div>
+
+    <div class="chip-row">
+      <button class="chip" id="btn-alt" type="button">If the full 215 MLD flows → +7.59 mcft/day</button>
+      <button class="chip reset" id="btn-reset" type="button">Reset to published figures</button>
+    </div>
+
+    <div class="bar" aria-hidden="true">
+      <div class="bar-track">
+        <div class="bar-fill" id="bar-fill" style="width:35.43%"></div>
+        <div class="bar-mark" id="bar-mark" style="left:35.43%"><span>8 Dec</span></div>
+      </div>
+      <div class="bar-scale"><span>0 mcft</span><span id="bar-cap">13,222 mcft capacity</span></div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <span class="k">Storage as a share of capacity</span><span class="lead"></span>
+        <span class="v" id="o-fill">35.43</span><span class="u">%</span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">Net drawdown after the offset</span><span class="lead"></span>
+        <span class="v" id="o-net">47.34</span><span class="u">mcft/day</span>
+      </div>
+      <div class="ledger-row big rust">
+        <span class="k">Days of storage left from the reading</span><span class="lead"></span>
+        <span class="v" id="o-run">98.9</span><span class="u">days</span>
+      </div>
+      <div class="ledger-row big">
+        <span class="k">Storage reaches zero on</span><span class="lead"></span>
+        <span class="v" id="o-date">16 Mar 2027</span><span class="u"></span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">Days left counting from today</span><span class="lead"></span>
+        <span class="v" id="o-left">95</span><span class="u">days</span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">Further supply days per household</span><span class="lead"></span>
+        <span class="v" id="o-supply">49</span><span class="u">deliveries</span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">Gap between zero and the assumed monsoon</span><span class="lead"></span>
+        <span class="v" id="o-gap">77</span><span class="u">days</span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">Rain needed to refill to capacity</span><span class="lead"></span>
+        <span class="v" id="o-rain">8,538</span><span class="u">mcft</span>
+      </div>
+    </div>
+
+    <div class="warn">
+      <b>What this is not.</b> The 47.34 mcft a day was measured <em>before</em> the cut. Alternate-day supply and
+      the extra 215 MLD both slow the drain, so 16 March 2027 is the date if nothing changes — a floor, not a forecast.
+      It is also arithmetic on a 8 December reading, not an announcement by anyone.
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANEL B ================= -->
+<section class="panel">
+  <div class="panel-head">
+    <h2>02 — Which day is yours</h2>
+    <span class="tag">Parity checker</span>
+  </div>
+  <div class="panel-body">
+    <div class="grid-2">
+      <div class="field">
+        <label for="checkdate">Pick a date</label>
+        <input type="date" id="checkdate" value="2026-12-11">
+        <span class="hint">Day 1 is 10 December 2026, Day 2 is 11 December. They alternate.</span>
+      </div>
+      <div class="field">
+        <label for="myday">Your supply day</label>
+        <select id="myday" style="font:600 1.02rem/1 var(--mono);color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--rule-strong);padding:9px 2px;width:100%;border-radius:0">
+          <option value="1">Day 1 — morning and evening slots</option>
+          <option value="2">Day 2 — morning and evening slots</option>
+        </select>
+        <span class="hint">If your area gets water on 10 December, you are Day 1</span>
+      </div>
+    </div>
+
+    <div class="dayout">
+      <div class="badge" id="badge">
+        <span class="t">That date is</span>
+        <span class="d" id="badge-day">2</span>
+      </div>
+      <div>
+        <p style="margin:0;font-size:.95rem;color:var(--dim)" id="day-sentence">
+          11 December 2026 is a Day 2. Your next Day 2 after today is 11 Dec 2026.
+        </p>
+        <div class="next-dates" id="next-dates"></div>
+        <p style="margin:12px 0 0;font-size:.82rem;color:var(--dim)">
+          This tells you <em>which day</em>, not the hour. Your ward's window inside that day is in the
+          CMWSSB zone-wise table (press release 84/2026, 8 Dec 2026) — hours run 1.5 to 4.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PANEL C ================= -->
+<section class="panel">
+  <div class="panel-head">
+    <h2>03 — The tanker equivalent</h2>
+    <span class="tag">Context, not advice</span>
+  </div>
+  <div class="panel-body">
+    <div class="grid-2">
+      <div class="field">
+        <label for="normal">Normal supply (MLD)</label>
+        <input type="number" id="normal" value="1240" step="1" min="1" inputmode="decimal">
+        <span class="hint">The board's usual figure, 8 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="today">Supply on 10 Dec 2026 (MLD)</label>
+        <input type="number" id="today" value="943.68" step="0.01" min="0" inputmode="decimal">
+        <span class="hint">The Hindu, 10 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="tanker">Lorry tanker size (litres)</label>
+        <input type="number" id="tanker" value="6000" step="500" min="500" inputmode="decimal">
+        <span class="hint">An assumption — change it to your supplier's size</span>
+      </div>
+      <div class="field">
+        <label for="mld">One MLD in mcft per day</label>
+        <input type="number" id="mld" value="28.3168" step="0.0001" min="0.0001" inputmode="decimal">
+        <span class="hint">1 mcft = 28.3168 million litres. Fixed conversion.</span>
+      </div>
+    </div>
+    <div class="ledger">
+      <div class="ledger-row">
+        <span class="k">Shortfall against normal supply</span><span class="lead"></span>
+        <span class="v" id="t-short">296.32</span><span class="u">MLD</span>
+      </div>
+      <div class="ledger-row big">
+        <span class="k">Tanker loads a day to replace it</span><span class="lead"></span>
+        <span class="v" id="t-tank">49,387</span><span class="u">tankers</span>
+      </div>
+      <div class="ledger-row">
+        <span class="k">The same shortfall in reservoir terms</span><span class="lead"></span>
+        <span class="v" id="t-mcft">10.46</span><span class="u">mcft/day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SENSITIVITY ================= -->
+<section class="section">
+  <h2>How much each input moves the date</h2>
+  <p>
+    The runway is one division — storage divided by net drawdown — so each input has a fixed weight.
+    These are the partial derivatives at the published figures, and they are what you should read if
+    you are arguing about whether the number is right.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Sensitivity at 4,684 mcft and 47.34 mcft a day</caption>
+      <thead>
+        <tr><th scope="col">Input</th><th scope="col">Weight on the runway</th><th scope="col">Read it as</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Storage, per mcft</td>
+          <td class="num">+0.0211 days</td>
+          <td>47 mcft more storage buys one more day</td>
+        </tr>
+        <tr>
+          <td>Drawdown, per mcft/day</td>
+          <td class="num">−2.090 days</td>
+          <td>One mcft/day of extra drain costs two days</td>
+        </tr>
+        <tr>
+          <td>Offset, per mcft/day</td>
+          <td class="num">+2.090 days</td>
+          <td>The full 215 MLD is worth +7.59 mcft/day → +18.9 days</td>
+        </tr>
+        <tr>
+          <td>Capacity</td>
+          <td class="num">0 days</td>
+          <td>Capacity sets the fill percentage, never the runway</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.86rem;color:var(--dim)">
+    Derivatives: ∂runway/∂storage = 1/47.34 = 0.02112; ∂runway/∂drawdown = −4,684/47.34² = −2.0901.
+    The offset term is the same magnitude with the opposite sign because the denominator is (drawdown − offset).
+  </p>
+</section>
+
+<!-- ================= DATA TABLE ================= -->
+<section class="section">
+  <h2>Every number on this page, with its source and date</h2>
+  <p>
+    Nothing here is estimated unless the row says so. Where a figure is arithmetic done by this page,
+    the row says so and shows the working.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Published figures, December 2026</caption>
+      <thead>
+        <tr><th scope="col">Figure</th><th scope="col">Value</th><th scope="col">Source and date</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Combined reservoir storage</td><td class="num">4,684 mcft</td><td>CMWSSB press release 84/2026, 8 Dec 2026<span class="src">cmwssb.tn.gov.in — press release PDF</span></td></tr>
+        <tr><td>Combined reservoir capacity</td><td class="num">13,222 mcft</td><td>CMWSSB release 84/2026, 8 Dec 2026; restated by The New Indian Express, 10 Dec 2026</td></tr>
+        <tr><td>Storage as a share of capacity</td><td class="num">35.42%</td><td>CMWSSB release, 8 Dec 2026 (the release prints 35.42%; 4,684 ÷ 13,222 = 35.43%)</td></tr>
+        <tr><td>Average daily loss incl. evaporation</td><td class="num">47.34 mcft</td><td>CMWSSB release 84/2026, 8 Dec 2026</td></tr>
+        <tr><td>Supply on 10 Dec 2026</td><td class="num">943.68 MLD</td><td>The Hindu, 10 Dec 2026</td></tr>
+        <tr><td>Supply on 8 Dec 2026</td><td class="num">986.95 MLD</td><td>Metro Water data via The New Indian Express, 10 Dec 2026</td></tr>
+        <tr><td>Usual supply before the cut</td><td class="num">1,240 MLD</td><td>The Hindu, 8 Dec 2026</td></tr>
+        <tr><td>Planned extra from other sources</td><td class="num">215 MLD</td><td>CMWSSB release 84/2026, 8 Dec 2026</td></tr>
+        <tr><td>Northeast monsoon rainfall deficit</td><td class="num">34%</td><td>The New Indian Express, 10 Dec 2026</td></tr>
+        <tr><td>Storage on 8 Dec 2025</td><td class="num">&gt;11,000 mcft</td><td>News18, 10 Dec 2026</td></tr>
+        <tr><td>Zones on alternate-day supply</td><td class="num">15 zones, 200 wards</td><td>The Times of India, 8 Dec 2026; The Hindu, 10 Dec 2026</td></tr>
+        <tr><td>Supply window per ward</td><td class="num">1.5 to 4 hours</td><td>The Hindu, 10 Dec 2026, quoting the press release</td></tr>
+        <tr><td>Day 1 / Day 2 reference</td><td class="num">10 / 11 Dec 2026</td><td>DT Next, 10 Dec 2026, quoting the zone-wise schedule</td></tr>
+        <tr><td>Expected end of the arrangement</td><td class="num">onset of SW monsoon, June 2027</td><td>The Times of India, 8 Dec 2026; The Hindu, 8 Dec 2026</td></tr>
+        <tr><td>Days of runway</td><td class="num">98.9 days</td><td>Arithmetic on this page: 4,684 ÷ 47.34</td></tr>
+        <tr><td>Storage-zero date</td><td class="num">16 Mar 2027</td><td>Arithmetic on this page: 8 Dec 2026 + 98 days</td></tr>
+        <tr><td>Tanker loads a day</td><td class="num">49,387</td><td>Arithmetic on this page: (1,240 − 943.68) × 10⁶ ÷ 6,000. Tanker size is an assumption</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section class="section">
+  <h2>Method — the paragraph to quote</h2>
+  <div class="method">
+    <p>
+      Chennai's five drinking-water reservoirs held 4,684 million cubic feet on 8 December 2026, against
+      13,222 mcft of capacity, and were losing an average of 47.34 mcft a day including evaporation
+      (Chennai Metro Water press release 84/2026, 8 December 2026). Dividing the storage by the daily loss
+      gives 98.9 days, which puts the reservoirs at zero on 16 March 2027 if nothing changes. The board
+      says the alternate-day supply will run until the southwest monsoon, which it places in June 2027
+      (The Times of India, 8 December 2026) — about 77 days after that date.
+    </p>
+    <p>
+      The 47.34 mcft figure was measured before the cut took effect. Alternate-day distribution and the
+      215 MLD the board plans to draw from quarries, wells and decentralised plants both reduce the
+      drawdown, so 16 March is a floor. If the full 215 MLD flows — 7.59 mcft a day — the runway stretches
+      to 117.8 days and the date moves to 4 April 2027.
+    </p>
+  </div>
+  <p class="pull">
+    Every day of storage is worth 0.0211 days of runway. Every mcft a day of extra drain costs 2.09 days.
+  </p>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section">
+  <h2>Questions people are actually typing</h2>
+
+  <details open>
+    <summary>Which day will I get water — Day 1 or Day 2?</summary>
+    <p>
+      Day 1 is 10 December 2026 and Day 2 is 11 December; they alternate from there
+      (DT Next, 10 December 2026, quoting the board's zone-wise schedule). If your taps ran on
+      10 December you are Day 1, so your days are 12, 14, 16 December and so on. Use the checker above
+      to get any date's label. Your ward's hours inside that day are in the CMWSSB zone-wise table, and
+      they range from 1.5 to 4 hours (The Hindu, 10 December 2026).
+    </p>
+  </details>
+
+  <details>
+    <summary>How many days of water does Chennai actually have left?</summary>
+    <p>
+      98.9 days from the 8 December 2026 reading, at the 47.34 mcft a day the board measured. That is
+      16 March 2027. It is a floor, not a forecast: the drawdown was measured before the supply cut, and
+      the board is adding 215 MLD from other sources to slow it.
+    </p>
+  </details>
+
+  <details>
+    <summary>Why 35.42% and not 35.43%?</summary>
+    <p>
+      4,684 ÷ 13,222 = 0.354258, which is 35.43% to two decimal places. The press release prints 35.42%,
+      which is the same number truncated rather than rounded. Both are right; this page computes 35.43%
+      and quotes 35.42% when citing the release.
+    </p>
+  </details>
+
+  <details>
+    <summary>Is 47.34 mcft a day the same as the city's supply?</summary>
+    <p>
+      No. It is what the reservoirs lose — evaporation plus what is drawn out of them. The city's total
+      supply is 943.68 MLD on 10 December 2026 (The Hindu) and includes groundwater and desalination, which
+      do not come out of these five reservoirs. The two numbers are not interchangeable, and adding them
+      is a common error.
+    </p>
+  </details>
+
+  <details>
+    <summary>How much rain would refill the reservoirs?</summary>
+    <p>
+      8,538 mcft — the gap between 4,684 mcft held and 13,222 mcft of capacity. Whether a given rainfall
+      event delivers that depends on catchment yield, which this page does not model and does not claim to.
+    </p>
+  </details>
+
+  <details>
+    <summary>How does this compare with last year?</summary>
+    <p>
+      On 8 December 2025 the same reservoirs held more than 11,000 mcft (News18, 10 December 2026). Storage
+      is roughly 42% of what it was a year earlier, on the same calendar date.
+    </p>
+  </details>
+
+  <details>
+    <summary>Who publishes the official figures?</summary>
+    <p>
+      Chennai Metro Water Supply and Sewerage Board (CMWSSB), at cmwssb.tn.gov.in/press-release. The
+      8 December 2026 release is PR 84/2026. Storage is published per reservoir; this page uses the
+      combined figure the board states.
+    </p>
+  </details>
+</section>
+
+<footer>
+  <p style="margin:0 0 10px"><strong>Sources.</strong> Every figure above, in one place.</p>
+  <ol>
+    <li>CMWSSB, press release 84/2026, 8 December 2026 — storage 4,684 mcft, capacity 13,222 mcft, drawdown 47.34 mcft/day, 215 MLD plan. cmwssb.tn.gov.in/sites/default/files/2026-12/PR.%20Reg%20-%20Water%20Supply%20in%20Alternative%20days..pdf</li>
+    <li>The Hindu, “Chennai Metrowater to switch to alternate day supply from December 10”, 8 December 2026.</li>
+    <li>The Hindu, “Metrowater implements alternate-day water supply with revised distribution hours”, 10 December 2026 — 943.68 MLD, 1.5 to 4 hour windows.</li>
+    <li>The New Indian Express, “Chennai's water supply slashed below 1,000 MLD”, 10 December 2026 — 986.95 MLD, 34% rainfall deficit, 35.42%.</li>
+    <li>The Times of India, “Chennaiites to get metro water only once in two days starting Dec 10”, 8 December 2026 — 1,240 MLD, 200 wards, June 2027.</li>
+    <li>DT Next, “Metro Water shifts to alternate-day drinking water supply across 15 zones from today”, 10 December 2026 — Day 1 = 10 Dec, Day 2 = 11 Dec, zone-wise schedule.</li>
+    <li>News18, “Chennai's Water Supply To Be Restricted From December 10”, 10 December 2026 — 2025 comparison, 548 cusecs.</li>
+  </ol>
+  <p style="margin-top:16px">
+    This is arithmetic on published figures, not a forecast, not official guidance and not health advice.
+    For your ward's schedule, use the CMWSSB release. Staging build — noindex.
+  </p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var DAY1 = Date.UTC(2026,11,10);          // Day 1 reference, 10 Dec 2026
+  var MS = 86400000;
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function utcOf(str){
+    var p = String(str||"").split("-");
+    if(p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if(!y || !m || !d) return null;
+    return Date.UTC(y, m-1, d);
+  }
+  function fmtShort(ms){
+    var d = new Date(ms);
+    return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function fmtLong(ms){
+    var d = new Date(ms);
+    return d.getUTCDate() + " " + FULL[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function num(v, dp){
+    if(!isFinite(v)) return "—";
+    return v.toLocaleString("en-IN", {minimumFractionDigits: dp, maximumFractionDigits: dp});
+  }
+  function todayUTC(){
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function dayLabel(ms){
+    var diff = Math.round((ms - DAY1) / MS);
+    var p = ((diff % 2) + 2) % 2;   // handles dates before the reference
+    return p === 0 ? 1 : 2;
+  }
+
+  var A = { storage: $("storage"), capacity: $("capacity"), burn: $("burn"),
+            offset: $("offset"), reading: $("reading"), onset: $("onset") };
+  var C = { checkdate: $("checkdate"), myday: $("myday") };
+  var T = { normal: $("normal"), today: $("today"), tanker: $("tanker"), mld: $("mld") };
+
+  function readRunway(){
+    var s  = parseFloat(A.storage.value);
+    var c  = parseFloat(A.capacity.value);
+    var b  = parseFloat(A.burn.value);
+    var o  = parseFloat(A.offset.value) || 0;
+    if(!isFinite(s) || s < 0) s = 0;
+    if(!isFinite(c) || c <= 0) c = 1;
+    if(!isFinite(b) || b <= 0) b = 0.01;
+    var net = b - o;
+    if(net <= 0.0001) net = 0.0001;   // a zero or negative net burn has no runway
+    var run = s / net;
+    return { s:s, c:c, b:b, o:o, net:net, run:run,
+             fill: s / c * 100,
+             deplete: utcOf(A.reading.value) + Math.floor(run) * MS };
+  }
+
+  function renderRunway(){
+    var r = readRunway();
+    var today = todayUTC();
+    var left = Math.max(0, Math.round((r.deplete - today) / MS));
+    var supply = Math.floor(r.run / 2);
+    var onset = utcOf(A.onset.value);
+    var gap = onset === null ? null : Math.round((onset - r.deplete) / MS);
+    var rain = Math.max(0, r.c - r.s);
+
+    $("o-fill").textContent  = num(r.fill, 2);
+    $("o-net").textContent   = num(r.net, 2);
+    $("o-run").textContent   = num(r.run, 1);
+    $("o-date").textContent  = fmtShort(r.deplete);
+    $("o-left").textContent  = num(left, 0);
+    $("o-supply").textContent= num(supply, 0);
+    $("o-gap").textContent   = gap === null ? "—" : num(Math.abs(gap), 0) + (gap < 0 ? " past" : "");
+    $("o-rain").textContent  = num(rain, 0);
+
+    $("m-days").textContent = num(r.run, 1);
+    $("m-days-note").textContent = num(r.s, 0) + " ÷ " + num(r.net, 2) + " mcft a day";
+    $("m-date").textContent = fmtShort(r.deplete);
+    $("m-date-note").textContent = num(Math.floor(r.run), 0) + " days after the " +
+      (A.reading.value ? fmtShort(utcOf(A.reading.value)) : "reading");
+    $("m-supply").textContent = num(supply, 0);
+    $("m-supply-note").textContent = "one delivery every second day, over " + num(r.run, 1) + " days";
+
+    var pct = Math.max(0, Math.min(100, r.fill));
+    $("bar-fill").style.width = pct + "%";
+    $("bar-mark").style.left = pct + "%";
+    $("bar-cap").textContent = num(r.c, 0) + " mcft capacity";
+  }
+
+  function renderDay(){
+    var ms = utcOf(C.checkdate.value);
+    if(ms === null){ return; }
+    var lab = dayLabel(ms);
+    var badge = $("badge");
+    badge.className = "badge" + (lab === 2 ? " two" : "");
+    $("badge-day").textContent = lab;
+
+    // next six dates of the chosen parity, starting today or the picked date, whichever is later
+    var start = Math.max(todayUTC(), ms);
+    var want = parseInt(C.myday.value, 10) || 1;
+    var cursor = start;
+    if(dayLabel(cursor) !== want){ cursor += MS; }
+    var chips = [];
+    for(var i = 0; i < 6; i++){
+      chips.push("<b>" + fmtShort(cursor) + "</b>");
+      cursor += 2 * MS;
+    }
+    $("next-dates").innerHTML = chips.join("");
+
+    var r = readRunway();
+    var supplyLeft = Math.floor(r.run / 2);
+    $("day-sentence").innerHTML = fmtLong(ms) + " is a <strong>Day " + lab + "</strong>. " +
+      "At the current drawdown the reservoirs hold about <strong>" + num(r.run, 1) + " days</strong> of water, " +
+      "which is roughly <strong>" + num(supplyLeft, 0) + " more delivery days</strong> for a household on a two-day cycle.";
+  }
+
+  function renderTanker(){
+    var n = parseFloat(T.normal.value) || 0;
+    var t = parseFloat(T.today.value) || 0;
+    var size = parseFloat(T.tanker.value) || 6000;
+    var mld = parseFloat(T.mld.value) || 28.3168;
+    var shortfall = Math.max(0, n - t);
+    $("t-short").textContent = num(shortfall, 2);
+    $("t-tank").textContent  = num(shortfall * 1e6 / size, 0);
+    $("t-mcft").textContent  = num(shortfall / mld, 2);
+  }
+
+  function renderAll(){ renderRunway(); renderDay(); renderTanker(); }
+
+  Object.keys(A).forEach(function(k){ A[k].addEventListener("input", renderAll); });
+  Object.keys(C).forEach(function(k){ C[k].addEventListener("input", renderDay); });
+  Object.keys(T).forEach(function(k){ T[k].addEventListener("input", renderTanker); });
+
+  $("btn-alt").addEventListener("click", function(){
+    A.offset.value = "7.59";
+    renderAll();
+  });
+  $("btn-reset").addEventListener("click", function(){
+    A.storage.value = "4684"; A.capacity.value = "13222"; A.burn.value = "47.34";
+    A.offset.value = "0"; A.reading.value = "2026-12-08"; A.onset.value = "2027-06-01";
+    T.normal.value = "1240"; T.today.value = "943.68"; T.tanker.value = "6000"; T.mld.value = "28.3168";
+    C.myday.value = "2";
+    renderAll();
+  });
+
+  // default the day checker to today, so the first thing shown is the user's own date
+  (function(){
+    var n = new Date();
+    var iso = n.getFullYear() + "-" + String(n.getMonth()+1).padStart(2,"0") + "-" + String(n.getDate()).padStart(2,"0");
+    if(utcOf(iso) !== null){ C.checkdate.value = iso; }
+    C.myday.value = String(dayLabel(utcOf(iso)));
+  })();
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "slug": "chennai-water-clock",
+  "title": "Chennai Water Clock",
+  "concept": "Chennai's 99-day water clock — the zone-day checker and reservoir countdown (bharatlive)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "bharatlive",
+  "target_url_path": "/chennai-water/",
+  "secondary_site": "mapsnearme",
+  "secondary_url_path": "/chennai/water-tanker-suppliers/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-11",
+  "publish_by": "2026-12-13",
+  "hard_stop": "2027-06-30",
+  "source_trend": "https://cmwssb.tn.gov.in/sites/default/files/2026-12/PR.%20Reg%20-%20Water%20Supply%20in%20Alternative%20days..pdf",
+  "source_date": "2026-12-08",
+  "source_corroboration": [
+    "https://www.thehindu.com/news/cities/chennai/metrowater-implements-alternate-day-water-supply-in-chennai-with-revised-distribution-hours/article71799523.ece",
+    "https://www.newindianexpress.com/cities/chennai/2026/Dec/10/chennais-water-supply-slashed-below-1000-mld",
+    "https://www.dtnext.in/news/chennai/chennai-metro-water-shifts-to-alternate-day-drinking-water-supply-across-15-zones-from-today",
+    "https://timesofindia.indiatimes.com/city/chennai/deficient-northeast-monsoon-rain-chennaiites-to-get-metro-water-only-once-in-two-days-starting-dec-10/articleshow/136558435.cms"
+  ],
+  "formula": "runway_days = storage_mcft / (drawdown_mcft_per_day - offset_mcft_per_day); zero_date = reading_date + floor(runway_days); supply_days_left = floor(runway_days / 2); day_label = (((date - 2026-12-10) mod 2) + 2) mod 2 == 0 ? 1 : 2; tankers_per_day = (normal_mld - today_mld) * 1000000 / tanker_litres",
+  "input_weights": {
+    "storage_mcft": "+0.0211 days per mcft (1/47.34)",
+    "drawdown_mcft_per_day": "-2.090 days per mcft/day (-4684/47.34^2)",
+    "offset_mcft_per_day": "+2.090 days per mcft/day",
+    "capacity_mcft": "0 days - sets the fill percentage only",
+    "reading_date": "0 days on the zero date - shifts both ends equally"
+  },
+  "sample_run": "Input: storage 4,684 mcft, capacity 13,222 mcft, drawdown 47.34 mcft/day, offset 0, reading 2026-12-08, today 2026-12-11. Fill 4,684/13,222 = 35.43% (release prints 35.42%). Net 47.34. Runway 4,684/47.34 = 98.9 days. Zero date 8 Dec 2026 + 98 days = 16 Mar 2027. Days left from today = 95. Supply days floor(98.94/2) = 49. Gap to 1 Jun 2027 = 77 days. Rain to refill = 8,538 mcft. Shortfall 1,240 - 943.68 = 296.32 MLD = 49,387 tankers at 6,000 L. Counterfactual: offset 7.59 (the 215 MLD) -> net 39.75 -> 117.8 days -> 4 Apr 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "robots": "noindex, nofollow",
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/chennai-water-clock/",
+  "promote": "Rebuild in Astro on bharatlive at /chennai-water/. Keep the client-side calculator as-is; wire storage_mcft and drawdown to a weekly cron reading the CMWSSB press-release page. Ship both schema blocks (WebApplication + FAQPage) from spec.md. Link the primary CTA to the mapsnearme Chennai water-tanker category, creating that category if it does not exist. Remove the noindex tag on promotion. If CMWSSB revises the Day 1 reference, ship the runway panel alone and drop the parity panel the same day.",
+  "kill_condition": "CMWSSB revises the 2026-12-10 Day 1 reference, or ends alternate-day supply before promotion - then the parity panel comes out and the page ships as the runway calculator.",
+  "risk": "Drought story. Never headline 'Day Zero'; no countdown widget. Every view carries 'arithmetic on published figures, not official guidance'. No health, rationing or water-quality advice. No blame attributed to any person, party or agency. monsoon_onset and tanker_litres are labelled assumptions in the UI.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
