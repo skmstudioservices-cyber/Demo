@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The CNG price ladder</h2><span class="pill">staging</span></div>
+      <p class="concept">The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>cngpumpsnearme</code> &rarr; <code>/cng-price-hike-december-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-29</dd></div>
+        <div><dt>Computes</dt><dd>cng_per_km = cng_price / cng_km_per_kg; petrol_per_km = petrol_price / petrol_km_per_l; saving_per_km = the difference; monthly_saving = saving_per_km x km_per_month; hike_cost = hike_per_kg x (km_per_month / cng_km_per_kg); break_even_km = cng_premium / saving_per_km</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai, CNG 91.50/kg, petrol 111.21/l, 25 km/kg, 18 km/l, 1,200 km a month, hike 1.50/kg, premium 85,000 -&gt; 3.6600 and 6.1783 per km, gap 2.5183 x 1,200 = 3,022 a month; 48.0 kg a month so the hike costs 72 a month and 864 a year (1.64% of the bill); break-even 85,000 / 2.5183 = 33,752 km, 28.1 months.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/cng-price-ladder/">Open build</a>
+        <a href="/builds/tools/cng-price-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/cng-price-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/cng-price-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Aadhaar Fee Clock - which update is still free, and until when</p>
       <dl>

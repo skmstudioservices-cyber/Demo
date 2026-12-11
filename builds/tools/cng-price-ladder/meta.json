@@ -1,0 +1,28 @@
+{
+  "slug": "cng-price-ladder",
+  "title": "The CNG price ladder — what 1 December costs you a month",
+  "concept": "The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "cngpumpsnearme",
+  "target_url_path": "/cng-price-hike-december-2026/",
+  "tier": "T3",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-11",
+  "publish_by": "2026-12-14",
+  "hard_stop": "2027-01-29",
+  "source_trend": "https://www.goodreturns.in/news/cng-png-prices-hike-today-december-1-latest-png-cng-prices-in-delhi-mumbai-lucknow-chennai-cities-1550621.html",
+  "source_date": "2026-12-01",
+  "formula": "cost_per_km = price / efficiency; saving_per_km = petrol_price/petrol_km_per_l - cng_price/cng_km_per_kg; monthly_saving = saving_per_km x km_per_month; hike_cost = hike_per_kg x (km_per_month / cng_km_per_kg); break_even_km = cng_premium / saving_per_km",
+  "sample_run": "Mumbai, CNG Rs 91.50/kg, petrol Rs 111.21/l, 25 km/kg, 18 km/l, 1200 km a month, hike Rs 1.50/kg, premium Rs 85,000: CNG 91.50/25 = 3.6600 Rs/km; petrol 111.21/18 = 6.1783 Rs/km; gap 2.5183 x 1200 = Rs 3,022 a month; 1200/25 = 48.0 kg, so the hike costs 1.50 x 48.0 = Rs 72 a month and Rs 864 a year, 1.64% of the CNG bill; break-even 85,000/2.5183 = 33,752 km, 28.1 months.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to cngpumpsnearme /cng-price-hike-december-2026/, drop the noindex meta, add the four JSON-LD blocks (WebApplication, Dataset, FAQPage, BreadcrumbList) from spec.md section 5, add the eight city-page links, add the URL to sitemap.xml and llms.txt, and set a monthly cron for the ladder refresh because this is a T3 recurring asset.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

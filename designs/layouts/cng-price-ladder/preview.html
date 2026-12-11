@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The CNG price ladder — what 1 December costs you per month</title>
+<meta name="description" content="Every published CNG rate after the 1 December 2026 revision, in one ladder, plus a calculator that turns your city's rate into rupees per kilometre, rupees a month, and the kilometres it takes to pay back a CNG premium.">
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffdf8; --ink:#1c1a16; --dim:#6b6357;
+  --rule:#e2dacb; --rule-strong:#c9bda7;
+  --rust:#a33a1f; --rust-soft:#f6e6dd;
+  --olive:#4f6340; --olive-soft:#e9eddf;
+  --amber:#9a6d13; --amber-soft:#f7ecd4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","Noto Sans","DejaVu Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14120f; --card:#1b1815; --ink:#f1eade; --dim:#9d9384;
+    --rule:#332d26; --rule-strong:#4b4238;
+    --rust:#e2794f; --rust-soft:#38221a;
+    --olive:#96b87e; --olive-soft:#222a1c;
+    --amber:#d9ae55; --amber-soft:#332a15;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--serif);
+  background-image:radial-gradient(circle at 18% -10%,rgba(163,58,31,.06),transparent 55%);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--rust)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.masthead{padding:38px 0 20px;border-bottom:3px double var(--rule-strong);margin-bottom:0}
+.masthead h1{font-size:clamp(1.9rem,5vw,3.05rem);line-height:1.02;letter-spacing:-.024em;margin:12px 0 14px;max-width:22ch;font-weight:600}
+.dek{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0}
+.dateline{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;
+  font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.dateline span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rust);display:inline-block}
+
+section{padding:30px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:20px}
+.sec-num{font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--rust)}
+.sec-head h2{font-size:1.22rem;margin:0;letter-spacing:-.012em;font-weight:600}
+.sec-note{margin-left:auto;font:500 10.5px/1.3 var(--mono);color:var(--dim);text-align:right}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:26px;align-items:stretch}
+.hero-main{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--rust);padding:24px 26px 22px}
+.hero-num{font:600 clamp(2.5rem,7vw,3.9rem)/1 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.hero-num small{font-size:.34em;letter-spacing:.02em;font-weight:500;color:var(--dim);margin-left:8px}
+.hero-sub{color:var(--dim);font-size:.96rem;margin:10px 0 0}
+.hero-side{display:grid;gap:10px;align-content:start}
+.mini{background:var(--card);border:1px solid var(--rule);padding:13px 15px}
+.mini .lab{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mini .val{font:600 1.28rem/1.2 var(--mono);font-variant-numeric:tabular-nums;margin-top:5px}
+.mini .val.rust{color:var(--rust)}
+.mini .val.olive{color:var(--olive)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--rule);padding:20px}
+.field{margin-bottom:15px}
+.field:last-child{margin-bottom:0}
+label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number],input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;
+  background:var(--paper);color:var(--ink);font:600 .95rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--rust);margin:4px 0 0}
+.range-row{display:flex;justify-content:space-between;align-items:baseline}
+.range-row output{font:600 .95rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.hint{font:400 .74rem/1.45 var(--sans);color:var(--dim);margin-top:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.results{display:grid;gap:12px;align-content:start}
+.res-hero{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--olive);padding:18px 20px}
+.res-hero .big{font:600 clamp(1.9rem,4.6vw,2.6rem)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.res-hero .cap{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cell{background:var(--card);padding:12px 14px}
+.cell .lab{font:600 9px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cell .val{font:600 1.12rem/1.25 var(--mono);font-variant-numeric:tabular-nums;margin-top:5px}
+.bars{background:var(--card);border:1px solid var(--rule);padding:16px 18px}
+.bar-row{display:grid;grid-template-columns:64px 1fr 76px;gap:10px;align-items:center;margin-bottom:9px}
+.bar-row:last-child{margin-bottom:0}
+.bar-lab{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.bar-track{height:12px;background:var(--paper);border:1px solid var(--rule);position:relative;overflow:hidden}
+.bar-fill{height:100%;transition:width .35s ease}
+.bar-cng{background:var(--olive)}
+.bar-pet{background:var(--rust)}
+.bar-val{font:600 .82rem/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.arith{font:400 .82rem/1.65 var(--mono);color:var(--dim);background:var(--rust-soft);border:1px solid var(--rule);
+  padding:12px 14px;overflow-wrap:break-word}
+.arith b{color:var(--ink);font-weight:600}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+thead th{position:sticky;top:0;background:var(--card);text-align:left;font:600 9.5px/1.3 var(--mono);
+  letter-spacing:.11em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.022)}}
+tbody tr:hover{background:var(--rust-soft)}
+td.num{font:600 .9rem/1.4 var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.city{font-weight:600}
+td .sup{display:block;font:400 .74rem/1.4 var(--sans);color:var(--dim)}
+.up{color:var(--rust);font-weight:600}
+.flat{color:var(--dim)}
+.tag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 6px;border-radius:2px;background:var(--rust-soft);color:var(--rust)}
+.tag.flat{background:var(--olive-soft);color:var(--olive)}
+
+/* method + notes */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.formula{background:var(--card);border:1px solid var(--rule);padding:18px 20px;font:400 .88rem/1.85 var(--mono)}
+.formula .line{display:block;margin-bottom:4px}
+.formula b{color:var(--rust);font-weight:600}
+.prose{max-width:66ch}
+.prose p{margin:0 0 14px}
+.prose h3{font-size:1rem;margin:20px 0 8px;letter-spacing:-.01em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:14px 16px;font-size:.94rem;margin:18px 0 0}
+.note b{font-weight:600}
+.faq{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:600 1rem/1 var(--mono);color:var(--rust);margin-right:10px;display:inline-block}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0 22px;color:var(--dim);font-size:.95rem;max-width:68ch}
+footer{margin-top:40px;border-top:3px double var(--rule-strong);padding-top:18px;font-size:.86rem;color:var(--dim)}
+footer h3{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+footer ul{margin:0 0 16px;padding-left:18px}
+footer li{margin-bottom:5px;overflow-wrap:break-word}
+.stamp{font:600 9.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">The fuel rate card · CNG, December 2026</div>
+  <h1>Every CNG hike since 1 November, in one ladder</h1>
+  <p class="dek">Seventeen cities re-priced their compressed natural gas on or before 1 December 2026. In Jaipur that was the third hike in two months; in Vadodara the second in a month. This page turns your city's rate into the only number that decides anything: rupees per kilometre.</p>
+  <div class="dateline">
+    <span><i class="dot"></i>Rates as published 1–11 Dec 2026</span>
+    <span>Sources: Goodreturns, Jagran Josh, PPAC, India Today, Gujarat News</span>
+    <span>Free · no signup</span>
+  </div>
+</header>
+
+<!-- 01 hero -->
+<section aria-labelledby="h-result">
+  <div class="sec-head"><span class="sec-num">01</span><h2 id="h-result">The answer, before the calculator</h2>
+    <span class="sec-note">Mumbai · 1,200 km a month<br>25 km/kg CNG · 18 km/l petrol</span></div>
+  <div class="hero">
+    <div class="hero-main">
+      <div class="kicker">Saving per kilometre, CNG against petrol</div>
+      <div class="hero-num" id="heroNum">₹2.52<small>per km</small></div>
+      <p class="hero-sub" id="heroSub">₹3.66 a kilometre on CNG at ₹91.50/kg, against ₹6.18 on petrol at ₹111.21 a litre. That is 40.8% of the petrol bill removed — ₹3,022 a month at 1,200 km.</p>
+    </div>
+    <div class="hero-side">
+      <div class="mini"><div class="lab">The 1 December hike, per month</div><div class="val rust" id="heroHike">₹72</div></div>
+      <div class="mini"><div class="lab">Same hike over a year</div><div class="val rust" id="heroHikeYr">₹864</div></div>
+      <div class="mini"><div class="lab">Kilometres to repay a ₹85,000 CNG premium</div><div class="val olive" id="heroBE">33,752 km</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 calculator -->
+<section aria-labelledby="h-calc">
+  <div class="sec-head"><span class="sec-num">02</span><h2 id="h-calc">Put your own numbers in</h2>
+    <span class="sec-note">Runs offline · nothing leaves the page</span></div>
+  <div class="calc">
+    <div class="panel">
+      <div class="field">
+        <label for="city">City</label>
+        <select id="city"></select>
+        <div class="hint" id="cityHint">Rates below are filled from the city you pick. Edit any of them.</div>
+      </div>
+      <div class="field pair">
+        <div><label for="cngPrice">CNG ₹/kg</label><input id="cngPrice" type="number" step="0.01" min="0" value="91.50"></div>
+        <div><label for="petrolPrice">Petrol ₹/l</label><input id="petrolPrice" type="number" step="0.01" min="0" value="111.21"></div>
+      </div>
+      <div class="field">
+        <div class="range-row"><label for="km">Distance a month</label><output id="kmOut">1,200 km</output></div>
+        <input id="km" type="range" min="200" max="5000" step="50" value="1200">
+      </div>
+      <div class="field pair">
+        <div><label for="cngEff">CNG km/kg</label><input id="cngEff" type="number" step="0.5" min="1" value="25"></div>
+        <div><label for="petrolEff">Petrol km/l</label><input id="petrolEff" type="number" step="0.5" min="1" value="18"></div>
+        <div class="hint" style="grid-column:1/-1">Use the figure your own car reports, not a brochure number.</div>
+      </div>
+      <div class="field pair">
+        <div><label for="delta">Hike ₹/kg</label><input id="delta" type="number" step="0.05" value="1.50"></div>
+        <div><label for="premium">CNG premium ₹</label><input id="premium" type="number" step="1000" min="0" value="85000"></div>
+        <div class="hint" style="grid-column:1/-1">The hike is the change on 1 December for your city. The premium is the price gap between the CNG and petrol versions of the car you are considering — an example figure, not a market rate.</div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res-hero">
+        <div class="cap">Monthly saving at your distance</div>
+        <div class="big" id="resSave">₹3,022</div>
+      </div>
+      <div class="grid4">
+        <div class="cell"><div class="lab">CNG ₹/km</div><div class="val" id="resCngKm">3.66</div></div>
+        <div class="cell"><div class="lab">Petrol ₹/km</div><div class="val" id="resPetKm">6.18</div></div>
+        <div class="cell"><div class="lab">CNG bill / month</div><div class="val" id="resCngMo">₹4,392</div></div>
+        <div class="cell"><div class="lab">Petrol bill / month</div><div class="val" id="resPetMo">₹7,414</div></div>
+        <div class="cell"><div class="lab">Hike cost / month</div><div class="val" id="resHikeMo">₹72</div></div>
+        <div class="cell"><div class="lab">Hike cost / year</div><div class="val" id="resHikeYr">₹864</div></div>
+        <div class="cell"><div class="lab">Hike as % of CNG bill</div><div class="val" id="resShare">1.64%</div></div>
+        <div class="cell"><div class="lab">Break-even</div><div class="val" id="resBE">33,752 km</div></div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span class="bar-lab">CNG</span>
+          <span class="bar-track"><span class="bar-fill bar-cng" id="barCng" style="width:59%"></span></span>
+          <span class="bar-val" id="barCngV">₹3.66</span></div>
+        <div class="bar-row"><span class="bar-lab">Petrol</span>
+          <span class="bar-track"><span class="bar-fill bar-pet" id="barPet" style="width:100%"></span></span>
+          <span class="bar-val" id="barPetV">₹6.18</span></div>
+      </div>
+      <div class="arith" id="arith"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 ladder -->
+<section aria-labelledby="h-ladder">
+  <div class="sec-head"><span class="sec-num">03</span><h2 id="h-ladder">The ladder, lowest rate first</h2>
+    <span class="sec-note">17 cities · supplier named<br>change measured against the 1 Dec revision</span></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>City</th><th>Supplier</th><th style="text-align:right">CNG ₹/kg</th>
+        <th style="text-align:right">Change on 1 Dec</th><th style="text-align:right">Petrol ₹/l</th><th>As published</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="city">Delhi</td><td>Indraprastha Gas<span class="sup">NCR at the same rate</span></td><td class="num">86.98</td><td class="num flat">0.00</td><td class="num">102.12</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Mumbai</td><td>Mahanagar Gas<span class="sup">MMR at the same rate</span></td><td class="num">91.50</td><td class="num up">+1.50</td><td class="num">111.21</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Vadodara</td><td>Vadodara Gas<span class="sup">second VGL hike in a month</span></td><td class="num">92.50</td><td class="num up">+2.00</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Rewari</td><td>—</td><td class="num">93.59</td><td class="num flat">0.00</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Vadodara</td><td>Gujarat Energy<span class="sup">up ₹5 in mid-November</span></td><td class="num">93.76</td><td class="num flat">—</td><td class="num">—</td><td>mid-Nov 2026</td></tr>
+        <tr><td class="city">Ahmedabad</td><td>Adani Total Gas</td><td class="num">98.47</td><td class="num flat">—</td><td class="num">102.15</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Vadodara</td><td>Adani Total Gas<span class="sup">private supplier in the same city</span></td><td class="num">98.95</td><td class="num flat">—</td><td class="num">—</td><td>5 Nov 2026</td></tr>
+        <tr><td class="city">Pune</td><td>MNGL<span class="sup">Pimpri-Chinchwad, Chakan, Talegaon, Hinjewadi too</span></td><td class="num">99.00</td><td class="num up">+1.25</td><td class="num">113.17</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Jalandhar</td><td>Adani Total Gas</td><td class="num">100.00</td><td class="num flat">—</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Chennai</td><td>—</td><td class="num">101.50</td><td class="num up">+2.00</td><td class="num">107.77</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Faridabad / Haryana</td><td>Adani Total Gas</td><td class="num">102.60</td><td class="num flat">—</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Jaipur</td><td>Torrent Gas<span class="sup">third hike in two months</span></td><td class="num">103.50</td><td class="num up">+2.00</td><td class="num">112.49</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Mathura</td><td>—</td><td class="num">106.00</td><td class="num up">+2.00</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Unnao</td><td>Green Gas</td><td class="num">107.00</td><td class="num up">+2.00</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Ayodhya / Sultanpur</td><td>Green Gas</td><td class="num">108.00</td><td class="num up">+2.00</td><td class="num">—</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Lucknow / Agra</td><td>Green Gas</td><td class="num">110.00</td><td class="num up">+2.00</td><td class="num">102.23</td><td>1 Dec 2026</td></tr>
+        <tr><td class="city">Hyderabad</td><td>—</td><td class="num">115.00</td><td class="num flat">0.00</td><td class="num">116.15</td><td>11 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>One city, three prices.</b> Vadodara shows what a single CNG number hides: Vadodara Gas at ₹92.50, Gujarat Energy at ₹93.76 and Adani Total Gas at ₹98.95 — a ₹6.45 spread inside one city on the same day. If your city has more than one supplier, the pump you use matters more than the state you live in.</div>
+</section>
+
+<!-- 04 method -->
+<section aria-labelledby="h-method">
+  <div class="sec-head"><span class="sec-num">04</span><h2 id="h-method">The arithmetic, written out</h2>
+    <span class="sec-note">Four multiplications and one division<br>nothing hidden</span></div>
+  <div class="method">
+    <div class="formula">
+      <span class="line"><b>cost per km</b> = price ÷ efficiency</span>
+      <span class="line">CNG: 91.50 ÷ 25 = 3.6600</span>
+      <span class="line">Petrol: 111.21 ÷ 18 = 6.1783</span>
+      <span class="line"><b>saving per km</b> = 6.1783 − 3.6600 = 2.5183</span>
+      <span class="line"><b>monthly saving</b> = 2.5183 × 1200 = 3,022.00</span>
+      <span class="line"><b>kg a month</b> = 1200 ÷ 25 = 48.0</span>
+      <span class="line"><b>hike cost</b> = 1.50 × 48.0 = 72.00</span>
+      <span class="line"><b>break-even km</b> = 85,000 ÷ 2.5183 = 33,752</span>
+    </div>
+    <div class="prose">
+      <p>There is no model here and no forecast. The page multiplies a published price by a distance, and divides a premium by a saving. If you change one input, the change in the answer is exactly proportional to it — a ₹1 rise in the CNG rate costs you 48 rupees a month at 1,200 km and 25 km/kg, and nothing else moves.</p>
+      <h3>Why the hike is smaller than it reads</h3>
+      <p>₹1.50 on ₹91.50 is a 1.64% rise, and it lands on 48 kg — ₹72 a month. Against a ₹3,022 monthly saving it is 2.38%. The hike is real and it is small; the gap between the two fuels is what pays for the car.</p>
+      <h3>What the page does not do</h3>
+      <p>It does not price the kit, the service interval, the cylinder's boot space, or the resale value of a CNG variant. Those are the reasons people choose petrol, and no arithmetic on this page settles them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FAQ -->
+<section aria-labelledby="h-faq">
+  <div class="sec-head"><span class="sec-num">05</span><h2 id="h-faq">Questions the ladder raises</h2></div>
+  <div class="faq">
+    <details open><summary>Why did CNG go up in December 2026?</summary>
+      <p>City gas distributors passed on the cost of costlier imported gas. Vadodara Gas said its allocation of lower-priced domestic gas was cut, so it is buying more regasified LNG, and that the landed price of RLNG rose about 26% in a year (Gujarat News, 3 Dec 2026). Mahanagar Gas has raised Mumbai's rate eight times in 11 months, by ₹11 in total, from ₹80.50/kg in January 2026 (Goodreturns, 1 Dec 2026).</p></details>
+    <details><summary>Delhi did not move. Does that mean Delhi is cheap?</summary>
+      <p>Delhi's rate has been ₹86.98/kg on every day from 1 to 11 December 2026 (India Today, 11 Dec 2026), the lowest of the cities on this ladder. One report said Delhi was spared a ₹2 increase ahead of elections (InvestSights, 3 Dec 2026, citing The Economic Times). Treat the reason as reported, not established.</p></details>
+    <details><summary>Is CNG still cheaper than petrol after these hikes?</summary>
+      <p>In every city on the ladder where both prices are published, yes — but by very different amounts. At 25 km/kg and 18 km/l, the saving runs from ₹1.28 a kilometre in Lucknow to ₹2.52 in Mumbai. Hyderabad is the tightest large-city case: ₹115.00/kg CNG against ₹116.15/l petrol leaves ₹1.85 a kilometre.</p></details>
+    <details><summary>How many kilometres before a CNG car pays for itself?</summary>
+      <p>Divide the price gap between the CNG and petrol versions by the saving per kilometre. At ₹85,000 and ₹2.5183 a kilometre that is 33,752 km, or about 28 months at 1,200 km a month. Change the premium in the calculator to the real gap you were quoted.</p></details>
+    <details><summary>Which price should I trust when two sites disagree?</summary>
+      <p>The government's. Petrol on this page uses the Petroleum Planning and Analysis Cell's metro table; CNG uses the distributor's own revision as reported on the day. Where aggregators differ — Mumbai petrol was ₹111.21 on PPAC and ₹113.18 on one aggregator on 11 December — the PPAC figure is used and the difference is left visible rather than averaged away.</p></details>
+  </div>
+</section>
+
+<footer>
+  <h3>Sources, with dates</h3>
+  <ul>
+    <li>Goodreturns, "CNG, PNG Prices Hike Today, December 1" — 1 Dec 2026. https://www.goodreturns.in/news/cng-png-prices-hike-today-december-1-latest-png-cng-prices-in-delhi-mumbai-lucknow-chennai-cities-1550621.html</li>
+    <li>Goodreturns, "CNG Price in India Today (11th Dec, 2026)" — 11 Dec 2026. https://www.goodreturns.in/cng-price.html</li>
+    <li>Jagran Josh, "CNG, PNG, LPG Cylinder Prices Hiked From Today, December 1" — 1 Dec 2026. https://www.jagranjosh.com/general-knowledge/cng-png-lpg-cylinder-price-hiked-from-today-december-1-2026-delhi-mumbai-chennai-city-wise-new-rates-indane-bharat-gas-1820014318-1</li>
+    <li>Gujarat News, "Vadodara CNG Up Rs 2 to Rs 92.50, Second VGL Hike in a Month" — 3 Dec 2026. https://news.gujarat.in/vadodara-gas-vgl-cng-92-50-second-hike-december-2026/</li>
+    <li>India Today, CNG price pages for Delhi and Vadodara — 11 Dec 2026. https://www.indiatoday.in/fuel-price/cng-price-in-delhi-today</li>
+    <li>PPAC, Retail Selling Price of Petrol and Diesel, metro table — 7 Dec 2026. https://ppac.gov.in/uploads/page-images/1796622569_PP_9_a_DailyPriceMSHSD_Metro_07.12.2026.pdf</li>
+    <li>India Today, petrol price pages — 11 Dec 2026. https://www.indiatoday.in/fuel-price/petrol-price-in-hyderabad-today</li>
+    <li>InvestSights, "CNG prices rise by Rs 2 per kg in Mumbai and other cities; Delhi spared" — 3 Dec 2026. https://investsights.in/news/74468</li>
+  </ul>
+  <p class="stamp">Built 11 December 2026 · staging copy, not indexed · every figure is a published rate with the date it was published · no forecast, no advice</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CITIES = [
+    {n:"Mumbai", cng:91.50, delta:1.50, petrol:111.21, sup:"Mahanagar Gas, 1 Dec 2026"},
+    {n:"Delhi / NCR", cng:86.98, delta:0.00, petrol:102.12, sup:"Indraprastha Gas, 1 Dec 2026"},
+    {n:"Chennai", cng:101.50, delta:2.00, petrol:107.77, sup:"1 Dec 2026"},
+    {n:"Pune", cng:99.00, delta:1.25, petrol:113.17, sup:"MNGL, 1 Dec 2026"},
+    {n:"Jaipur", cng:103.50, delta:2.00, petrol:112.49, sup:"Torrent Gas, 1 Dec 2026"},
+    {n:"Hyderabad", cng:115.00, delta:0.00, petrol:116.15, sup:"11 Dec 2026"},
+    {n:"Ahmedabad", cng:98.47, delta:0.00, petrol:102.15, sup:"Adani Total Gas, 1 Dec 2026"},
+    {n:"Lucknow", cng:110.00, delta:2.00, petrol:102.23, sup:"Green Gas, 1 Dec 2026"},
+    {n:"Vadodara (VGL)", cng:92.50, delta:2.00, petrol:0, sup:"Vadodara Gas, 1 Dec 2026"}
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var inr = function(v, d){
+    if(!isFinite(v)) return "—";
+    var n = Math.abs(v).toLocaleString("en-IN", {minimumFractionDigits:d===undefined?2:d, maximumFractionDigits:d===undefined?2:d});
+    return (v<0?"−":"") + n;
+  };
+  var city = $("city");
+  CITIES.forEach(function(c,i){
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = c.n;
+    city.appendChild(o);
+  });
+  var custom = document.createElement("option");
+  custom.value = "custom"; custom.textContent = "Your city — type your own";
+  city.appendChild(custom);
+  city.value = "0";
+
+  var ids = ["cngPrice","petrolPrice","km","cngEff","petrolEff","delta","premium"];
+  function read(){
+    var o = {};
+    ids.forEach(function(k){ o[k] = parseFloat($(k).value); });
+    return o;
+  }
+  function applyCity(){
+    if(city.value === "custom"){
+      $("cityHint").textContent = "Type your city's CNG and petrol rates, then your hike.";
+      return;
+    }
+    var c = CITIES[parseInt(city.value,10)];
+    $("cngPrice").value = c.cng.toFixed(2);
+    $("petrolPrice").value = c.petrol ? c.petrol.toFixed(2) : "";
+    $("delta").value = c.delta.toFixed(2);
+    $("cityHint").textContent = "Rates from " + c.sup + ". Edit any of them.";
+  }
+
+  function compute(){
+    var v = read();
+    var cngPk = v.cngPrice / v.cngEff;
+    var petPk = v.petrolPrice / v.petrolEff;
+    var savePk = petPk - cngPk;
+    var cngMo = cngPk * v.km;
+    var petMo = petPk * v.km;
+    var saveMo = savePk * v.km;
+    var kg = v.km / v.cngEff;
+    var hikeMo = v.delta * kg;
+    var hikeYr = hikeMo * 12;
+    var share = cngMo > 0 ? (hikeMo / cngMo) * 100 : 0;
+    var beKm = savePk > 0 ? v.premium / savePk : Infinity;
+    var beMo = savePk > 0 && v.km > 0 ? beKm / v.km : Infinity;
+    return {v:v, cngPk:cngPk, petPk:petPk, savePk:savePk, cngMo:cngMo, petMo:petMo,
+            saveMo:saveMo, kg:kg, hikeMo:hikeMo, hikeYr:hikeYr, share:share, beKm:beKm, beMo:beMo};
+  }
+
+  function render(){
+    var r = compute(), v = r.v;
+    $("kmOut").textContent = inr(v.km, 0) + " km";
+
+    $("resSave").textContent = "₹" + inr(r.saveMo, 0);
+    $("resCngKm").textContent = inr(r.cngPk);
+    $("resPetKm").textContent = inr(r.petPk);
+    $("resCngMo").textContent = "₹" + inr(r.cngMo, 0);
+    $("resPetMo").textContent = "₹" + inr(r.petMo, 0);
+    $("resHikeMo").textContent = "₹" + inr(r.hikeMo, 0);
+    $("resHikeYr").textContent = "₹" + inr(r.hikeYr, 0);
+    $("resShare").textContent = inr(r.share) + "%";
+    $("resBE").textContent = isFinite(r.beKm) ? inr(r.beKm, 0) + " km" : "never";
+
+    var max = Math.max(r.cngPk, r.petPk, 0.0001);
+    $("barCng").style.width = Math.max(2, (r.cngPk / max) * 100) + "%";
+    $("barPet").style.width = Math.max(2, (r.petPk / max) * 100) + "%";
+    $("barCngV").textContent = "₹" + inr(r.cngPk);
+    $("barPetV").textContent = "₹" + inr(r.petPk);
+
+    $("heroNum").innerHTML = "₹" + inr(r.savePk) + "<small>per km</small>";
+    $("heroHike").textContent = "₹" + inr(r.hikeMo, 0);
+    $("heroHikeYr").textContent = "₹" + inr(r.hikeYr, 0);
+    $("heroBE").textContent = isFinite(r.beKm) ? inr(r.beKm, 0) + " km" : "never";
+    var pct = r.petPk > 0 ? (r.savePk / r.petPk) * 100 : 0;
+    $("heroSub").textContent = "₹" + inr(r.cngPk) + " a kilometre on CNG at ₹" + inr(v.cngPrice) +
+      "/kg, against ₹" + inr(r.petPk) + " on petrol at ₹" + inr(v.petrolPrice) + " a litre. That is " +
+      inr(pct,1) + "% of the petrol bill removed — ₹" + inr(r.saveMo, 0) + " a month at " + inr(v.km,0) + " km.";
+
+    $("arith").innerHTML =
+      "CNG " + inr(v.cngPrice) + " ÷ " + inr(v.cngEff,1) + " = <b>" + inr(r.cngPk,4) + "</b> ₹/km · " +
+      "Petrol " + inr(v.petrolPrice) + " ÷ " + inr(v.petrolEff,1) + " = <b>" + inr(r.petPk,4) + "</b> ₹/km · " +
+      "gap " + inr(r.savePk,4) + " × " + inr(v.km,0) + " km = <b>₹" + inr(r.saveMo,0) + "</b> a month<br>" +
+      "hike " + inr(v.delta) + " × (" + inr(v.km,0) + " ÷ " + inr(v.cngEff,1) + " = " + inr(r.kg,1) + " kg) = <b>₹" +
+      inr(r.hikeMo,0) + "</b> a month · break-even ₹" + inr(v.premium,0) + " ÷ " + inr(r.savePk,4) + " = <b>" +
+      (isFinite(r.beKm) ? inr(r.beKm,0) + " km" : "never") + "</b>" +
+      (isFinite(r.beMo) ? " (" + inr(r.beMo,1) + " months)" : "");
+  }
+
+  city.addEventListener("change", function(){ applyCity(); render(); });
+  ids.forEach(function(k){
+    $(k).addEventListener("input", render);
+    $(k).addEventListener("change", render);
+  });
+  applyCity(); render();
+})();
+</script>
+</body>
+</html>
