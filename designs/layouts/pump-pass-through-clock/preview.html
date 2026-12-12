@@ -256,7 +256,28 @@ footer li{margin-bottom:5px;overflow-wrap:break-word}
   <div class="tablewrap">
     <table>
       <thead><tr><th>City</th><th>Petrol ₹/l</th><th>Diesel ₹/l</th><th>Revised on 12 Dec?</th></tr></thead>
-      <tbody id="cityTable"></tbody>
+      <tbody id="cityTable">
+        <tr><td class="city">Delhi</td><td class="num">102.12</td><td class="num">95.20</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Mumbai</td><td class="num">111.21</td><td class="num">97.83</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Kolkata</td><td class="num">113.51</td><td class="num">99.82</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Chennai</td><td class="num">107.76</td><td class="num">99.55</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Bengaluru</td><td class="num">111.68</td><td class="num">99.56</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Hyderabad</td><td class="num">116.15</td><td class="num">104.23</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Gurugram</td><td class="num">102.77</td><td class="num">95.64</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Noida</td><td class="num">101.96</td><td class="num">95.44</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Chandigarh</td><td class="num">101.54</td><td class="num">89.47</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Jaipur</td><td class="num">113.19</td><td class="num">98.25</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Lucknow</td><td class="num">102.23</td><td class="num">95.71</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Bhopal</td><td class="num">114.54</td><td class="num">99.64</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Patna</td><td class="num">113.37</td><td class="num">99.36</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Ahmedabad</td><td class="num">101.83</td><td class="num">97.92</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Dehradun</td><td class="num">100.51</td><td class="num">95.90</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Guwahati</td><td class="num">105.73</td><td class="num">97.23</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Thiruvananthapuram</td><td class="num">115.49</td><td class="num">104.40</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Pune</td><td class="num">111.52</td><td class="num">98.15</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Nagpur</td><td class="num">111.72</td><td class="num">98.38</td><td><span class="tag">No</span></td></tr>
+        <tr><td class="city">Coimbatore</td><td class="num">108.23</td><td class="num">100.06</td><td><span class="tag">No</span></td></tr>
+      </tbody>
     </table>
   </div>
   <p class="hint" style="margin-top:10px">City rates as published on 11 December 2026; Delhi, Mumbai, Kolkata and Chennai were re-checked on 12 December 2026 and were unchanged. Fuel prices vary by city because of state VAT, local levies and freight.</p>
@@ -351,16 +372,6 @@ footer li{margin-bottom:5px;overflow-wrap:break-word}
     {name:"Custom", vat:19.40, fixed:0, note:"type your own rate"}
   ];
 
-  var CITIES = [
-    ["Delhi",102.12,95.20],["Mumbai",111.21,97.83],["Kolkata",113.51,99.82],
-    ["Chennai",107.76,99.55],["Bengaluru",111.68,99.56],["Hyderabad",116.15,104.23],
-    ["Gurugram",102.77,95.64],["Noida",101.96,95.44],["Chandigarh",101.54,89.47],
-    ["Jaipur",113.19,98.25],["Lucknow",102.23,95.71],["Bhopal",114.54,99.64],
-    ["Patna",113.37,99.36],["Ahmedabad",101.83,97.92],["Dehradun",100.51,95.90],
-    ["Guwahati",105.73,97.23],["Thiruvananthapuram",115.49,104.40],["Pune",111.52,98.15],
-    ["Nagpur",111.72,98.38],["Coimbatore",108.23,100.06]
-  ];
-
   var $ = function(id){ return document.getElementById(id); };
   var nf = function(v,d){ d = (d===undefined)?2:d; return v.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}); };
   var money = function(v){ return "₹" + Math.round(v).toLocaleString("en-IN"); };
@@ -379,17 +390,6 @@ footer li{margin-bottom:5px;overflow-wrap:break-word}
       ? "Maharashtra adds a fixed ₹5.12 a litre, which does not move with crude — the calculation below applies the ad valorem 25% only."
       : "Rate from PPAC's state VAT table dated 12 August 2026. Edit the percentage if your state has changed it.";
     compute();
-  });
-
-  // city table
-  var tbody = $("cityTable");
-  CITIES.forEach(function(c){
-    var tr = document.createElement("tr");
-    tr.innerHTML = '<td class="city">' + c[0] + '</td>' +
-      '<td class="num">' + nf(c[1]) + '</td>' +
-      '<td class="num">' + nf(c[2]) + '</td>' +
-      '<td><span class="tag">No</span></td>';
-    tbody.appendChild(tr);
   });
 
   function compute(){
