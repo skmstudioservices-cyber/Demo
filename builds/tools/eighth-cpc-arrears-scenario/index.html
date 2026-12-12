@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8th Pay Commission arrears calculator | Your basic pay at 30% and 40%, with the 18-month lump sum</title>
+<meta name="description" content="Enter your basic pay. See the revised basic, the monthly increase and the arrears lump sum at ICRA's 30% and 40% scenarios and 18 months of arrears. Arithmetic only, no forecast.">
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#12161c;--muted:#5a6472;--line:#e3e7ee;--bg:#f7f8fa;--card:#fff;--accent:#0b5fff;--warn:#8a5a00;--warnbg:#fff8e6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:940px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;letter-spacing:-.4px}
+.sub{color:var(--muted);margin:0 0 22px;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input[type=number],select{width:100%;padding:11px 12px;font-size:16px;border:1px solid #ccd3de;border-radius:9px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.6px;margin:2px 0 0}
+.k{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+tr.hl td{background:#eef4ff;font-weight:600}
+.note{background:var(--warnbg);border:1px solid #f0dca8;color:#4a3400;border-radius:12px;padding:14px 16px;font-size:14.5px}
+.note b{color:var(--warn)}
+.small{font-size:13.5px;color:var(--muted)}
+.src{font-size:12.5px;color:var(--muted);margin-top:6px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:13px}
+h2{font-size:20px;margin:26px 0 10px}
+ul{padding-left:20px}
+li{margin:5px 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#eef4ff;color:#0b5fff;padding:3px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Arithmetic, not a forecast</span>
+  <h1>The 8th Pay Commission arrears calculator</h1>
+  <p class="sub">Enter your basic pay. See the revised basic, the monthly increase, and the lump sum at 18 months of arrears — at the 30% and 40% scenarios ICRA modelled on 10 December 2026.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="basic">Your current basic pay (₹ per month, 7th CPC)</label>
+        <input id="basic" type="number" min="0" step="100" value="44900" inputmode="numeric">
+      </div>
+      <div>
+        <label for="months">Months of arrears</label>
+        <select id="months">
+          <option value="18" selected>18 months (ICRA's assumption)</option>
+          <option value="6">6 months (what the 7th CPC actually paid)</option>
+          <option value="32">32 months (what the 6th CPC paid)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="k">Arrears lump sum at 30%</div>
+      <div class="big" id="arr30">₹2,42,460</div>
+      <div class="small" id="line30">₹44,900 × 30% = ₹13,470 a month × 18 months</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>Line</th><th>At 30%</th><th>At 40%</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Current basic pay</td><td id="t-basic-30">₹44,900</td><td id="t-basic-40">₹44,900</td></tr>
+        <tr><td>Revised basic pay</td><td id="t-new-30">₹58,370</td><td id="t-new-40">₹62,860</td></tr>
+        <tr><td>Increase per month</td><td id="t-inc-30">₹13,470</td><td id="t-inc-40">₹17,960</td></tr>
+        <tr class="hl"><td>Arrears lump sum</td><td id="t-arr-30">₹2,42,460</td><td id="t-arr-40">₹3,23,280</td></tr>
+        <tr><td>Increase per year</td><td id="t-yr-30">₹1,61,640</td><td id="t-yr-40">₹2,15,520</td></tr>
+      </tbody>
+    </table>
+    <div class="src">Computed from your input. Percentages are ICRA's whole-bill growth assumptions for FY28, published 10 December 2026 — they are not a notified fitment factor.</div>
+  </div>
+
+  <div class="note">
+    <b>What this page does not do.</b> No fitment factor has been notified. The 8th CPC's report is expected in mid-2027 and its recommendations would apply from 1 January 2026 once accepted, which is where ICRA's <b>at least 18 months</b> of arrears comes from. The 30% and 40% figures are ICRA's two scenarios for the growth in the Centre's whole salary and pension bill — not a promise to any individual. Arrears in practice are worked out on basic pay plus dearness allowance, not on basic pay alone, so treat every number here as a lower bound on the shape of the change.
+  </div>
+
+  <h2>The macro numbers behind the scenarios</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Measure</th><th>Figure</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Gross fiscal impact, FY28</td><td>0.4–0.6% of GDP</td><td>ICRA, 10 Dec 2026</td></tr>
+        <tr><td>Salary and pension bill, FY27 (budgeted)</td><td>₹8.4 trillion (2.2% of GDP)</td><td>ICRA, 10 Dec 2026</td></tr>
+        <tr><td>Bill at 30% growth</td><td>₹10.9 trillion, +₹1.9 trillion (0.45% of GDP)</td><td>Mint, 10 Dec 2026</td></tr>
+        <tr><td>Bill at 40% growth</td><td>₹11.7 trillion, +₹2.8 trillion (0.64% of GDP)</td><td>Mint, 10 Dec 2026</td></tr>
+        <tr><td>Arrears this time vs 7th CPC</td><td>At least 18 months vs 6 months</td><td>ICRA, 10 Dec 2026</td></tr>
+        <tr><td>What the 7th CPC did to the bill</td><td>+24.1% in FY17, vs ~8% in non-CPC years</td><td>ICRA, 10 Dec 2026</td></tr>
+        <tr><td>Central government workforce (civilian, excl. armed forces)</td><td>~3.62 million in FY27</td><td>ICRA, 10 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How the arithmetic works</h2>
+  <div class="card">
+    <p class="small" style="margin-top:0">Three multiplications, printed in full so you can check them on a calculator:</p>
+    <p><code>revised basic = basic × (1 + r)</code><br>
+    <code>monthly increase = basic × r</code><br>
+    <code>arrears = basic × r × months</code></p>
+    <details>
+      <summary>Worked example at ₹44,900 basic, 30%, 18 months</summary>
+      <p class="small">₹44,900 × 1.30 = ₹58,370 revised basic.<br>
+      ₹44,900 × 0.30 = ₹13,470 a month.<br>
+      ₹13,470 × 18 = <b>₹2,42,460</b>.<br>
+      At 40%: ₹44,900 × 1.40 = ₹62,860; ₹17,960 a month; × 18 = <b>₹3,23,280</b>.</p>
+    </details>
+  </div>
+
+  <p class="small">Built 13 December 2026 by SKM Studio. Sources: ICRA thematic report, 10 December 2026 (icra.in); Mint, 10 December 2026; Times of India, 12 December 2026. Not affiliated with the Government of India, the 8th Central Pay Commission or ICRA. No data leaves this page — every figure is computed in your browser.</p>
+</div>
+
+<script>
+(function(){
+  var fmt = function(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); };
+  var basic = document.getElementById('basic');
+  var months = document.getElementById('months');
+
+  function compute(){
+    var b = parseFloat(basic.value) || 0;
+    var m = parseFloat(months.value) || 18;
+    var r30 = 0.30, r40 = 0.40;
+    var inc30 = b * r30, inc40 = b * r40;
+    var arr30 = inc30 * m, arr40 = inc40 * m;
+
+    document.getElementById('arr30').textContent = fmt(arr30);
+    document.getElementById('line30').textContent =
+      fmt(b) + ' × 30% = ' + fmt(inc30) + ' a month × ' + m + ' months';
+
+    document.getElementById('t-basic-30').textContent = fmt(b);
+    document.getElementById('t-basic-40').textContent = fmt(b);
+    document.getElementById('t-new-30').textContent = fmt(b * (1 + r30));
+    document.getElementById('t-new-40').textContent = fmt(b * (1 + r40));
+    document.getElementById('t-inc-30').textContent = fmt(inc30);
+    document.getElementById('t-inc-40').textContent = fmt(inc40);
+    document.getElementById('t-arr-30').textContent = fmt(arr30);
+    document.getElementById('t-arr-40').textContent = fmt(arr40);
+    document.getElementById('t-yr-30').textContent = fmt(inc30 * 12);
+    document.getElementById('t-yr-40').textContent = fmt(inc40 * 12);
+  }
+
+  basic.addEventListener('input', compute);
+  months.addEventListener('change', compute);
+  compute();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "slug": "eighth-cpc-arrears-scenario",
+  "title": "The 8th Pay Commission arrears table — 18 months at 30% and 40%",
+  "concept": "The 8th CPC arrears table — what 18 months of arrears looks like at 30% and 40% (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/eighth-cpc-arrears/",
+  "tier": "T1",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-13",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://www.icra.in/Research/ViewResearchReport/8th-cpc-could-impose-cost-of-0-4-0-6-of-gdp-in-fy2028-dip-in-subsidy-bill-expenditure-compression-may-help-contain-fiscal-deficit-at-4-4-4-5/7248",
+  "source_date": "2026-12-10",
+  "formula": "revised basic = basic x (1+r); monthly increase = basic x r; arrears = basic x r x months, at r = 0.30 and 0.40 and months = 18",
+  "sample_run": "basic 44900, r=0.30: revised 58370, monthly 13470, arrears 13470 x 18 = 242460. r=0.40: revised 62860, monthly 17960, arrears 17960 x 18 = 323280.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into skmtools at /tools/eighth-cpc-arrears/, add FAQPage schema, add to tools index and llms.txt, then link from the EMI repricing clock page.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
