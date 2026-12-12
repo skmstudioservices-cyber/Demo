@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The pump pass-through clock — what Brent's 6% slide is worth per litre</title>
+<meta name="description" content="Brent settled at $84.77 on 11 December 2026, its lowest since August. Indian pump prices did not move. This page computes what a full pass-through would be worth — per litre, per tank, per month — from the published price build-up, and times how long the pass-through window has been open.">
+<style>
+:root{
+  --paper:#fbf8f1; --card:#fffdf8; --ink:#1c1a16; --dim:#6b6357;
+  --rule:#e2dacb; --rule-strong:#c9bda7;
+  --rust:#a33a1f; --rust-soft:#f6e6dd;
+  --olive:#4f6340; --olive-soft:#e9eddf;
+  --amber:#9a6d13; --amber-soft:#f7ecd4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","Noto Sans","DejaVu Sans",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14120f; --card:#1b1815; --ink:#f1eade; --dim:#9d9384;
+    --rule:#332d26; --rule-strong:#4b4238;
+    --rust:#e2794f; --rust-soft:#38221a;
+    --olive:#96b87e; --olive-soft:#222a1c;
+    --amber:#d9ae55; --amber-soft:#332a15;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--serif);
+  background-image:radial-gradient(circle at 18% -10%,rgba(163,58,31,.06),transparent 55%);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--rust)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.masthead{padding:38px 0 20px;border-bottom:3px double var(--rule-strong);margin-bottom:0}
+.masthead h1{font-size:clamp(1.9rem,5vw,3.05rem);line-height:1.02;letter-spacing:-.024em;margin:12px 0 14px;max-width:24ch;font-weight:600}
+.dek{font-size:1.06rem;color:var(--dim);max-width:64ch;margin:0}
+.dateline{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:16px;
+  font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.dateline span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--rust);display:inline-block}
+
+section{padding:30px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:20px}
+.sec-num{font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--rust)}
+.sec-head h2{font-size:1.22rem;margin:0;letter-spacing:-.012em;font-weight:600}
+.sec-note{margin-left:auto;font:500 10.5px/1.3 var(--mono);color:var(--dim);text-align:right}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:26px;align-items:stretch}
+.hero-main{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--rust);padding:24px 26px 22px}
+.hero-num{font:600 clamp(2.5rem,7vw,3.9rem)/1 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.hero-num small{font-size:.34em;letter-spacing:.02em;font-weight:500;color:var(--dim);margin-left:8px}
+.hero-sub{color:var(--dim);font-size:.96rem;margin:10px 0 0}
+.hero-side{display:grid;gap:10px;align-content:start}
+.mini{background:var(--card);border:1px solid var(--rule);padding:13px 15px}
+.mini .lab{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mini .val{font:600 1.28rem/1.2 var(--mono);font-variant-numeric:tabular-nums;margin-top:5px}
+.mini .val.rust{color:var(--rust)}
+.mini .val.olive{color:var(--olive)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:22px}
+.panel{background:var(--card);border:1px solid var(--rule);padding:20px}
+.field{margin-bottom:15px}
+.field:last-child{margin-bottom:0}
+label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number],input[type=text],input[type=date]{width:100%;padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;
+  background:var(--paper);color:var(--ink);font:600 .95rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.hint{font:400 .74rem/1.45 var(--sans);color:var(--dim);margin-top:5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .hint{grid-column:1/-1}
+
+.results{display:grid;gap:12px;align-content:start}
+.res-hero{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--olive);padding:18px 20px}
+.res-hero .big{font:600 clamp(1.9rem,4.6vw,2.6rem)/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.res-hero .cap{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cell{background:var(--card);padding:12px 14px}
+.cell .lab{font:600 9px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cell .val{font:600 1.12rem/1.25 var(--mono);font-variant-numeric:tabular-nums;margin-top:5px}
+.bars{background:var(--card);border:1px solid var(--rule);padding:16px 18px}
+.bar-row{display:grid;grid-template-columns:70px 1fr 82px;gap:10px;align-items:center;margin-bottom:9px}
+.bar-row:last-child{margin-bottom:0}
+.bar-lab{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.bar-track{height:12px;background:var(--paper);border:1px solid var(--rule);position:relative;overflow:hidden}
+.bar-fill{height:100%;transition:width .35s ease}
+.bar-crude{background:var(--olive)}
+.bar-tax{background:var(--rust)}
+.bar-val{font:600 .82rem/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.arith{font:400 .82rem/1.7 var(--mono);color:var(--dim);background:var(--rust-soft);border:1px solid var(--rule);
+  padding:12px 14px;overflow-wrap:break-word}
+.arith b{color:var(--ink);font-weight:600}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+thead th{position:sticky;top:0;background:var(--card);text-align:left;font:600 9.5px/1.3 var(--mono);
+  letter-spacing:.11em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.022)}}
+tbody tr:hover{background:var(--rust-soft)}
+td.num{font:600 .9rem/1.4 var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.city{font-weight:600}
+td .sup{display:block;font:400 .74rem/1.4 var(--sans);color:var(--dim)}
+.tag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 6px;border-radius:2px;background:var(--rust-soft);color:var(--rust)}
+.tag.flat{background:var(--olive-soft);color:var(--olive)}
+
+/* method + notes */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.formula{background:var(--card);border:1px solid var(--rule);padding:18px 20px;font:400 .88rem/1.85 var(--mono)}
+.formula .line{display:block;margin-bottom:4px}
+.formula b{color:var(--rust);font-weight:600}
+.prose{max-width:66ch}
+.prose p{margin:0 0 14px}
+.prose h3{font-size:1rem;margin:20px 0 8px;letter-spacing:-.01em}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:14px 16px;font-size:.94rem;margin:18px 0 0}
+.note b{font-weight:600}
+.faq{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:600 1rem/1 var(--mono);color:var(--rust);margin-right:10px;display:inline-block}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0 22px;color:var(--dim);font-size:.95rem;max-width:68ch}
+footer{margin-top:40px;border-top:3px double var(--rule-strong);padding-top:18px;font-size:.86rem;color:var(--dim)}
+footer h3{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+footer ul{margin:0 0 16px;padding-left:18px}
+footer li{margin-bottom:5px;overflow-wrap:break-word}
+.stamp{font:600 9.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .calc{grid-template-columns:1fr}
+  .method{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">The pass-through clock · fuel, December 2026</div>
+  <h1>Brent fell 6% on Friday. The pump price did not move. Here is what a full pass-through is worth.</h1>
+  <p class="dek">Brent for February settled at $84.77 a barrel on 11 December 2026, down $5.41 on the day and the lowest close since 7 August. Every Indian oil marketing company held its retail price on 12 December. This page prices the gap: what the fall is worth per litre once VAT compounds it, per tank, and per month — and how many days of the pass-through window have run.</p>
+  <div class="dateline">
+    <span><i class="dot"></i>Crude: 11 Dec 2026 settle</span>
+    <span>Pump prices: unchanged, 12 Dec 2026</span>
+    <span>Free · no signup · runs offline</span>
+  </div>
+</header>
+
+<!-- 01 -->
+<section aria-labelledby="h-result">
+  <div class="sec-head"><span class="sec-num">01</span><h2 id="h-result">The answer, before the calculator</h2>
+    <span class="sec-note">Delhi · VAT 19.40%<br>Brent $90.18 → $84.77</span></div>
+  <div class="hero">
+    <div class="hero-main">
+      <div class="kicker">A full pass-through, per litre of petrol</div>
+      <div class="hero-num" id="heroNum">₹3.77<small>per litre</small></div>
+      <p class="hero-sub" id="heroSub">Brent's one-day fall of $5.41 is worth ₹3.15 a litre before tax. Delhi charges 19.40% VAT on a base that already includes excise, so the same fall is worth ₹3.77 at the nozzle — and Delhi's price has stood at ₹102.12 since 25 May 2026.</p>
+    </div>
+    <div class="hero-side">
+      <div class="mini"><div class="lab">One 45-litre tank</div><div class="val rust" id="heroTank">₹169</div></div>
+      <div class="mini"><div class="lab">Four tanks a month</div><div class="val rust" id="heroMonth">₹678</div></div>
+      <div class="mini"><div class="lab">Pass-through window</div><div class="val olive" id="heroClock">Day 1 of 15</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section aria-labelledby="h-calc">
+  <div class="sec-head"><span class="sec-num">02</span><h2 id="h-calc">Put your own numbers in</h2>
+    <span class="sec-note">Runs offline · nothing leaves the page</span></div>
+  <div class="calc">
+    <div class="panel">
+      <div class="field">
+        <label for="state">State VAT on petrol</label>
+        <select id="state"></select>
+        <div class="hint" id="stateHint">Rates from PPAC's state VAT table dated 12 August 2026. Edit the percentage below if your state has changed it.</div>
+      </div>
+      <div class="field pair">
+        <div><label for="brentRef">Brent then, $/bbl</label><input id="brentRef" type="number" step="0.01" min="1" value="90.18"></div>
+        <div><label for="brentNow">Brent now, $/bbl</label><input id="brentNow" type="number" step="0.01" min="1" value="84.77"></div>
+        <div class="hint">$90.18 was the 10 December settle; $84.77 the 11 December settle. Change either to price a different move.</div>
+      </div>
+      <div class="field pair">
+        <div><label for="fx">USD/INR</label><input id="fx" type="number" step="0.0001" min="1" value="92.7024"></div>
+        <div><label for="vat">VAT %</label><input id="vat" type="number" step="0.01" min="0" value="19.40"></div>
+        <div class="hint">₹92.7024 is the FBIL reference rate for 11 December 2026.</div>
+      </div>
+      <div class="field pair">
+        <div><label for="tank">Tank, litres</label><input id="tank" type="number" step="1" min="1" value="45"></div>
+        <div><label for="fills">Fills a month</label><input id="fills" type="number" step="1" min="0" value="4"></div>
+      </div>
+      <div class="field pair">
+        <div><label for="rsp">Pump price now, ₹/l</label><input id="rsp" type="number" step="0.01" min="1" value="102.12"></div>
+        <div><label for="asof">Date today</label><input id="asof" type="date" value="2026-12-12"></div>
+        <div class="hint">Pump price for your city — the table in section 04 has 20 of them.</div>
+      </div>
+    </div>
+
+    <div class="results">
+      <div class="res-hero">
+        <div class="cap">A full pass-through would cut the pump price by</div>
+        <div class="big" id="resPerLitre">₹3.77</div>
+      </div>
+      <div class="grid4">
+        <div class="cell"><div class="lab">Before tax, ₹/l</div><div class="val" id="resPreTax">3.15</div></div>
+        <div class="cell"><div class="lab">VAT adds, ₹/l</div><div class="val" id="resVat">0.61</div></div>
+        <div class="cell"><div class="lab">One tank</div><div class="val" id="resTank">₹169</div></div>
+        <div class="cell"><div class="lab">A month</div><div class="val" id="resMonth">₹678</div></div>
+        <div class="cell"><div class="lab">A year</div><div class="val" id="resYear">₹8,135</div></div>
+        <div class="cell"><div class="lab">New price if passed</div><div class="val" id="resNewRsp">₹98.35</div></div>
+        <div class="cell"><div class="lab">Crude in a litre now</div><div class="val" id="resCrudeL">₹49.43</div></div>
+        <div class="cell"><div class="lab">Crude share of pump price</div><div class="val" id="resCrudeShare">48.4%</div></div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span class="bar-lab">Crude</span>
+          <span class="bar-track"><span class="bar-fill bar-crude" id="barCrude" style="width:48%"></span></span>
+          <span class="bar-val" id="barCrudeV">₹49.43</span></div>
+        <div class="bar-row"><span class="bar-lab">Tax + comm.</span>
+          <span class="bar-track"><span class="bar-fill bar-tax" id="barTax" style="width:52%"></span></span>
+          <span class="bar-val" id="barTaxV">₹52.69</span></div>
+      </div>
+      <div class="arith" id="arith"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section aria-labelledby="h-vat">
+  <div class="sec-head"><span class="sec-num">03</span><h2 id="h-vat">The same crude fall, four different cheques</h2>
+    <span class="sec-note">VAT % from PPAC, 12 Aug 2026<br>₹/litre at the pump</span></div>
+  <div class="tablewrap">
+    <table>
+      <caption class="stamp" style="caption-side:bottom;text-align:left;padding:10px 12px">A $5.41 fall in Brent, priced at ₹92.7024 a dollar, through each state's VAT rate. Ad valorem only; the fixed ₹5.12 a litre that Maharashtra adds does not move with crude, so it is excluded from the Maharashtra figure.</caption>
+      <thead><tr><th>State</th><th>VAT on petrol</th><th>Before tax ₹/l</th><th>At the pump ₹/l</th><th>One 45-litre tank</th></tr></thead>
+      <tbody>
+        <tr><td class="city">Delhi</td><td class="num">19.40%</td><td class="num">3.15</td><td class="num">3.77</td><td class="num">₹169</td></tr>
+        <tr><td class="city">Maharashtra</td><td class="num">25% + ₹5.12/l</td><td class="num">3.15</td><td class="num">3.94</td><td class="num">₹177</td></tr>
+        <tr><td class="city">Karnataka</td><td class="num">29.84%</td><td class="num">3.15</td><td class="num">4.10</td><td class="num">₹184</td></tr>
+        <tr><td class="city">Telangana</td><td class="num">35.20%</td><td class="num">3.15</td><td class="num">4.27</td><td class="num">₹192</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 04 -->
+<section aria-labelledby="h-cities">
+  <div class="sec-head"><span class="sec-num">04</span><h2 id="h-cities">Twenty pumps, twenty prices, one unchanged price</h2>
+    <span class="sec-note">Rates published 11 Dec 2026<br>re-checked 12 Dec 2026</span></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>City</th><th>Petrol ₹/l</th><th>Diesel ₹/l</th><th>Revised on 12 Dec?</th></tr></thead>
+      <tbody id="cityTable"></tbody>
+    </table>
+  </div>
+  <p class="hint" style="margin-top:10px">City rates as published on 11 December 2026; Delhi, Mumbai, Kolkata and Chennai were re-checked on 12 December 2026 and were unchanged. Fuel prices vary by city because of state VAT, local levies and freight.</p>
+</section>
+
+<!-- 05 -->
+<section aria-labelledby="h-method">
+  <div class="sec-head"><span class="sec-num">05</span><h2 id="h-method">The method, in full</h2>
+    <span class="sec-note">Every input, every weight</span></div>
+  <div class="method">
+    <div class="formula">
+      <span class="line"><b>barrel_to_litre</b> = 158.987294928</span>
+      <span class="line"><b>crude_₹/l</b> = brent_usd / barrel_to_litre × usd_inr</span>
+      <span class="line"><b>fall_₹/l pre-tax</b> = (brent_then − brent_now) / barrel_to_litre × usd_inr</span>
+      <span class="line"><b>fall_₹/l at pump</b> = fall_pre_tax × (1 + vat / 100)</span>
+      <span class="line"><b>tank</b> = fall_at_pump × litres</span>
+      <span class="line"><b>month</b> = tank × fills</span>
+      <span class="line"><b>new_rsp</b> = rsp − fall_at_pump</span>
+      <span class="line"><b>day</b> = date_today − 2026-12-11</span>
+    </div>
+    <div class="prose">
+      <p>The multiplier <b>1 + VAT</b> is the whole trick. Central excise is a fixed ₹11.90 a litre on petrol and the dealer's commission a fixed ₹4.41, so neither moves when crude moves. Delhi's 19.40% VAT is charged on a base that already includes the excise, so every rupee that comes off the pre-tax price takes 19.4 paise of VAT with it.</p>
+      <p>The weights, for the 11 December move:</p>
+      <p>· Every <b>$1 a barrel</b> of Brent is ₹0.5831 a litre before tax at ₹92.7024 a dollar, and ₹0.6962 at a Delhi nozzle.<br>
+         · Every <b>₹1 on the dollar</b> is ₹0.0340 a litre on a $5.41 move, ₹0.0406 at the nozzle.<br>
+         · Every <b>1 percentage point of VAT</b> is ₹0.0315 a litre on this move — Telangana's 35.20% is worth ₹0.50 a litre more than Delhi's 19.40%.</p>
+      <p>What the arithmetic leaves out: ocean freight, insurance and port costs between the barrel and the refinery gate; refining cost and the oil companies' own margin; and any change in excise. All four are real and none of them is published daily, so this page prices the crude input only.</p>
+    </div>
+  </div>
+  <div class="note"><b>This is arithmetic, not a forecast.</b> It does not say prices will fall. It says what the fall in the input is worth if it is passed on — and the record shows it has not been passed on since 25 May 2026, when Delhi petrol last moved, to ₹102.12 from ₹99.51.</div>
+</section>
+
+<!-- 06 -->
+<section aria-labelledby="h-clock">
+  <div class="sec-head"><span class="sec-num">06</span><h2 id="h-clock">What the clock is counting</h2>
+    <span class="sec-note">Three things that would break this page</span></div>
+  <div class="prose">
+    <p><b>1. The rupee.</b> Crude is bought in dollars. The rupee was ₹92.7024 on 11 December and ₹92.7148 the day before — 12 paise, which is worth four paise a litre on this move. A 2% slide in the rupee would cancel roughly a third of a $5 move.</p>
+    <p><b>2. The oil companies' own margin.</b> The three state-run refiners buy at a lag and sell at a fixed retail price. When crude falls they can rebuild margin instead of cutting the price, and that is what has happened for the last seven months. The price build-up is public; the decision to pass it on is not.</p>
+    <p><b>3. Excise and VAT.</b> Both governments have changed rates mid-fall before. A change in either moves the pump price by more than crude did, in the opposite direction.</p>
+    <p>The 15-day window this page counts from 11 December closes on <b>26 December 2026</b>. If the pump price has not moved by then, the story is no longer the fall — it is the margin.</p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section aria-labelledby="h-faq">
+  <div class="sec-head"><span class="sec-num">07</span><h2 id="h-faq">Questions people ask when crude falls</h2></div>
+  <div class="faq">
+    <details open><summary>Why has the petrol price not fallen if crude fell 6%?</summary>
+      <p>Because the retail price is set by the oil marketing companies, not by the crude market. Crude is one input; excise, VAT, freight and the refiners' margin are the others. Prices have been unchanged since 25 May 2026, when four increases added ₹7.35 to a litre of petrol in Delhi.</p></details>
+    <details><summary>How much of a litre is crude, actually?</summary>
+      <p>At $84.77 and ₹92.7024, the crude in a litre costs ₹49.43. Delhi's pump price is ₹102.12, so crude is about 48% of it. The rest is ₹11.90 of central excise, ₹4.41 of dealer commission and ₹16.59 of VAT, plus the refiner's cost and margin.</p></details>
+    <details><summary>Why does the same fall give Karnataka more than Delhi?</summary>
+      <p>VAT is a percentage, and it is charged on a base that includes excise. Karnataka charges 29.84% against Delhi's 19.40%, so the same pre-tax fall is grossed up more. A percentage tax takes more when the price is high and gives back more when it falls.</p></details>
+    <details><summary>Does diesel work the same way?</summary>
+      <p>The mechanism is identical, the numbers are not. Diesel carries ₹7.80 of central excise, ₹2.99 of dealer commission and ₹13.91 of VAT in Delhi, and it sells at ₹95.20. Some states charge a different VAT rate on diesel than on petrol, so run the calculator with your state's diesel rate.</p></details>
+    <details><summary>Is 158.987 litres the right number for a barrel?</summary>
+      <p>Yes — a barrel is 42 US gallons and a US gallon is 3.785411784 litres, which gives 158.987294928 litres. It is a unit conversion, not an assumption.</p></details>
+    <details><summary>Will the price fall before 26 December?</summary>
+      <p>I don't know, and this page does not predict it. What it does is price the gap, so that when a revision does come you can check it against the arithmetic instead of against a headline.</p></details>
+  </div>
+</section>
+
+<footer>
+  <h3>Sources</h3>
+  <ul>
+    <li>Brent February settle $84.77 on 11 Dec 2026, −$5.41 (−6.00%), lowest since 7 Aug: Reuters via Business Standard, 12 Dec 2026; Investing.com, 11 Dec 2026; FinanceFeeds, 12 Dec 2026 (settle series: $90.18 on 10 Dec, $91.63 on 4 Dec).</li>
+    <li>WTI January settle $77.20, −5.75%: Reuters, 11 Dec 2026.</li>
+    <li>No revision in Indian pump prices on 12 Dec 2026; Delhi ₹102.12 / diesel ₹95.20: All India News Network, 12 Dec 2026; Live Hindustan, 12 Dec 2026.</li>
+    <li>City-wise rates, 11 Dec 2026: India Employment News, 11 Dec 2026.</li>
+    <li>Delhi price build-up — ₹81.12 charged to dealers (incl. ₹11.90 excise), ₹4.41 dealer commission, ₹16.59 VAT, RSP ₹102.12: PPAC via Lok Sabha Unstarred Question 3010, answered 6 Aug 2026; IOCL price build-up for Delhi effective 1 Aug 2026.</li>
+    <li>State VAT on petrol — Delhi 19.40%, Maharashtra 25% + ₹5.12/l, Karnataka 29.84%, Telangana 35.20%: PPAC state VAT table dated 12 Aug 2026, as reported by The Realigned, 27 Oct 2026.</li>
+    <li>Delhi price history — ₹94.77 until 14 May 2026, four increases to ₹102.12 on 25 May 2026: PPAC daily retail price table, as reported by The Realigned, 27 Oct 2026.</li>
+    <li>USD/INR ₹92.7024 (11 Dec 2026), ₹92.7148 (10 Dec 2026): FBIL reference rate published by RBI, 11 Dec 2026.</li>
+  </ul>
+  <p class="stamp">Built 12 December 2026 · arithmetic only, not a forecast, not advice · SKM Studio staging</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var BARREL = 158.987294928;
+  var DROP_DATE = new Date("2026-12-11T00:00:00Z");
+  var WINDOW_DAYS = 15;
+
+  var STATES = [
+    {name:"Delhi", vat:19.40, fixed:0, note:"19.40% ad valorem"},
+    {name:"Maharashtra", vat:25.00, fixed:5.12, note:"25% + ₹5.12 a litre"},
+    {name:"Karnataka", vat:29.84, fixed:0, note:"29.84% ad valorem"},
+    {name:"Telangana", vat:35.20, fixed:0, note:"35.20% ad valorem"},
+    {name:"Custom", vat:19.40, fixed:0, note:"type your own rate"}
+  ];
+
+  var CITIES = [
+    ["Delhi",102.12,95.20],["Mumbai",111.21,97.83],["Kolkata",113.51,99.82],
+    ["Chennai",107.76,99.55],["Bengaluru",111.68,99.56],["Hyderabad",116.15,104.23],
+    ["Gurugram",102.77,95.64],["Noida",101.96,95.44],["Chandigarh",101.54,89.47],
+    ["Jaipur",113.19,98.25],["Lucknow",102.23,95.71],["Bhopal",114.54,99.64],
+    ["Patna",113.37,99.36],["Ahmedabad",101.83,97.92],["Dehradun",100.51,95.90],
+    ["Guwahati",105.73,97.23],["Thiruvananthapuram",115.49,104.40],["Pune",111.52,98.15],
+    ["Nagpur",111.72,98.38],["Coimbatore",108.23,100.06]
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = function(v,d){ d = (d===undefined)?2:d; return v.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}); };
+  var money = function(v){ return "₹" + Math.round(v).toLocaleString("en-IN"); };
+
+  // state select
+  var sel = $("state");
+  STATES.forEach(function(s,i){
+    var o = document.createElement("option");
+    o.value = i; o.textContent = s.name + " — " + s.note;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change", function(){
+    var s = STATES[+sel.value];
+    $("vat").value = s.vat.toFixed(2);
+    $("stateHint").textContent = s.fixed
+      ? "Maharashtra adds a fixed ₹5.12 a litre, which does not move with crude — the calculation below applies the ad valorem 25% only."
+      : "Rate from PPAC's state VAT table dated 12 August 2026. Edit the percentage if your state has changed it.";
+    compute();
+  });
+
+  // city table
+  var tbody = $("cityTable");
+  CITIES.forEach(function(c){
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td class="city">' + c[0] + '</td>' +
+      '<td class="num">' + nf(c[1]) + '</td>' +
+      '<td class="num">' + nf(c[2]) + '</td>' +
+      '<td><span class="tag">No</span></td>';
+    tbody.appendChild(tr);
+  });
+
+  function compute(){
+    var bRef = parseFloat($("brentRef").value) || 0;
+    var bNow = parseFloat($("brentNow").value) || 0;
+    var fx = parseFloat($("fx").value) || 0;
+    var vat = parseFloat($("vat").value) || 0;
+    var tank = parseFloat($("tank").value) || 0;
+    var fills = parseFloat($("fills").value) || 0;
+    var rsp = parseFloat($("rsp").value) || 0;
+
+    var preTax = (bRef - bNow) / BARREL * fx;          // ₹/litre, before VAT
+    var atPump = preTax * (1 + vat/100);               // VAT compounds the fall
+    var perTank = atPump * tank;
+    var perMonth = perTank * fills;
+    var perYear = perMonth * 12;
+    var newRsp = rsp - atPump;
+    var crudeL = bNow / BARREL * fx;
+    var crudeShare = rsp > 0 ? (crudeL / rsp * 100) : 0;
+    var taxL = rsp - crudeL;
+
+    $("resPerLitre").textContent = "₹" + nf(atPump);
+    $("resPreTax").textContent = nf(preTax);
+    $("resVat").textContent = nf(atPump - preTax);
+    $("resTank").textContent = money(perTank);
+    $("resMonth").textContent = money(perMonth);
+    $("resYear").textContent = money(perYear);
+    $("resNewRsp").textContent = "₹" + nf(newRsp);
+    $("resCrudeL").textContent = "₹" + nf(crudeL);
+    $("resCrudeShare").textContent = nf(crudeShare,1) + "%";
+
+    $("heroNum").innerHTML = "₹" + nf(atPump) + "<small>per litre</small>";
+    $("heroTank").textContent = money(perTank);
+    $("heroMonth").textContent = money(perMonth);
+
+    var w = Math.max(crudeShare, 0.5);
+    $("barCrude").style.width = w.toFixed(1) + "%";
+    $("barTax").style.width = (100 - w).toFixed(1) + "%";
+    $("barCrudeV").textContent = "₹" + nf(crudeL);
+    $("barTaxV").textContent = "₹" + nf(taxL);
+
+    // clock
+    var today = new Date(($("asof").value || "2026-12-12") + "T00:00:00Z");
+    var days = Math.round((today - DROP_DATE) / 86400000);
+    var clockTxt = days < 0 ? "Not started" : (days === 0 ? "Day 0 of " + WINDOW_DAYS : (days >= WINDOW_DAYS ? "Window closed" : "Day " + days + " of " + WINDOW_DAYS));
+    $("heroClock").textContent = clockTxt;
+
+    var a = [];
+    a.push("<b>pre-tax</b> = (" + nf(bRef) + " − " + nf(bNow) + ") ÷ " + nf(BARREL,6) + " × " + nf(fx,4) + " = <b>₹" + nf(preTax,4) + "</b>/l");
+    a.push("<b>at pump</b> = " + nf(preTax,4) + " × (1 + " + nf(vat) + "/100) = <b>₹" + nf(atPump,4) + "</b>/l");
+    a.push("<b>tank</b> = " + nf(atPump,4) + " × " + nf(tank,0) + " L = <b>" + money(perTank) + "</b>");
+    a.push("<b>month</b> = " + money(perTank) + " × " + nf(fills,0) + " fills = <b>" + money(perMonth) + "</b>; a year = <b>" + money(perYear) + "</b>");
+    a.push("<b>new price</b> = ₹" + nf(rsp) + " − " + nf(atPump,4) + " = <b>₹" + nf(newRsp) + "</b>");
+    a.push("<b>crude in a litre</b> = " + nf(bNow) + " ÷ " + nf(BARREL,6) + " × " + nf(fx,4) + " = <b>₹" + nf(crudeL,4) + "</b>, " + nf(crudeShare,1) + "% of ₹" + nf(rsp));
+    a.push("<b>clock</b> = " + ($("asof").value || "2026-12-12") + " − 2026-12-11 = <b>" + days + " day" + (days===1?"":"s") + "</b>; window closes 26 Dec 2026");
+    $("arith").innerHTML = a.join("<br>");
+  }
+
+  ["brentRef","brentNow","fx","vat","tank","fills","rsp","asof"].forEach(function(id){
+    $(id).addEventListener("input", compute);
+    $(id).addEventListener("change", compute);
+  });
+
+  compute();
+})();
+</script>
+</body>
+</html>

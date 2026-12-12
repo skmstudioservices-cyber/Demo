@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The pump pass-through clock — what Brent's 6% slide is worth per litre</h2><span class="pill">staging</span></div>
+      <p class="concept">The $85 line was crossed — Brent slipped below $85 on 11 December, its lowest since August, and the pump price has not moved (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-pass-through-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-26</dd></div>
+        <div><dt>Computes</dt><dd>pre_tax = (brent_then - brent_now) / 158.987294928 x usd_inr; at_pump = pre_tax x (1 + vat/100); tank = at_pump x litres; month = tank x fills; new_rsp = rsp - at_pump; crude_per_litre = brent_now / 158.987294928 x usd_inr; day = today - 2026-12-11</dd></div>
+        <div><dt>Sample</dt><dd>Brent 90.18 -&gt; 84.77, USD/INR 92.7024, Delhi VAT 19.40%, 45-litre tank, 4 fills, pump Rs 102.12 -&gt; pre-tax (5.41 / 158.987294928) x 92.7024 = Rs 3.1545/l; at the pump 3.1545 x 1.1940 = Rs 3.7664/l; one tank Rs 169; a month Rs 678; a year Rs 8,135; new Delhi price Rs 98.35; crude in a litre Rs 49.43 = 48.4% of the pump price; clock = day 1 of 15.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pump-pass-through-clock/">Open build</a>
+        <a href="/builds/tools/pump-pass-through-clock/spec.md">Spec</a>
+        <a href="/builds/tools/pump-pass-through-clock/draft.md">Draft</a>
+        <a href="/builds/tools/pump-pass-through-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The CNG price ladder</h2><span class="pill">staging</span></div>
       <p class="concept">The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)</p>
       <dl>
