@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aadhaar document checker — which proof you need, what it costs, how many trips | SKM Lab</title>
+<meta name="description" content="Pick the change you need and see the exact Aadhaar document list from UIDAI's Schedule II List IV and the 18 September 2026 name SOP, the fee, and how many counter visits it takes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&family=Fragment+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f0e6; --surface:#fffdf6; --surface-2:#eae5d6; --surface-3:#e2dcc9;
+  --ink:#16203a; --dim:#5c6478;
+  --rule:#d9d2bf; --rule-2:#bdb39a;
+  --navy:#1e3a5f; --navy-soft:#e2e8f1;
+  --gold:#8a6710; --gold-soft:#f3e8c6;
+  --ok:#2c6a4c; --ok-soft:#ddeadd;
+  --bad:#8f2b1c; --bad-soft:#f4dcd5;
+  --serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"DM Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --mono:"Fragment Mono","JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111620; --surface:#181e2a; --surface-2:#202836; --surface-3:#28313f;
+    --ink:#eae7dc; --dim:#98a1b3;
+    --rule:#2a3243; --rule-2:#3d4759;
+    --navy:#93b3da; --navy-soft:#1a2434;
+    --gold:#d5b061; --gold-soft:#2c2617;
+    --ok:#86c5a1; --ok-soft:#1a2b23;
+    --bad:#e69281; --bad-soft:#2f1c18;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 var(--sans);
+  background-image:
+    radial-gradient(760px 380px at 12% -6%, rgba(30,58,95,.09), transparent 72%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.014) 0 1px, transparent 1px 34px);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+p{margin:0 0 14px}
+code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rule-top{height:5px;background:linear-gradient(90deg,var(--navy) 0 62%,var(--gold) 62% 100%)}
+
+/* masthead */
+header.mast{padding:30px 0 6px;border-bottom:2px solid var(--ink);margin-bottom:0}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+.kicker .dot{width:5px;height:5px;background:var(--gold);border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.03;max-width:22ch}
+h1 em{font-style:italic;color:var(--navy)}
+.stamp{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule-2);padding:5px 9px;display:inline-block;margin-top:16px;background:var(--surface)}
+.lede{font-size:1.09rem;color:var(--dim);max-width:60ch;margin:18px 0 26px}
+
+/* three facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:0;border:1px solid var(--rule-2);background:var(--surface);margin:0 0 40px}
+.fact{padding:18px 18px 20px;border-right:1px solid var(--rule)}
+.fact:last-child{border-right:0}
+.fact .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px}
+.fact strong{font-family:var(--serif);font-size:1.32rem;font-weight:600;display:block;line-height:1.18;margin-bottom:7px}
+.fact p{font-size:.86rem;color:var(--dim);margin:0}
+
+/* tool */
+.tool{border:1px solid var(--rule-2);background:var(--surface);margin:0 0 14px;box-shadow:0 1px 0 var(--rule)}
+.tool-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--surface-2);border-bottom:1px solid var(--rule-2)}
+.tool-head span{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.tool-head b{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr)}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.col-in{padding:22px 20px 26px;border-right:1px solid var(--rule-2);min-width:0}
+.col-out{padding:22px 20px 26px;background:var(--surface-2);min-width:0}
+@media (max-width:820px){.col-in{border-right:0;border-bottom:1px solid var(--rule-2)}}
+
+label.fld{display:block;margin-bottom:16px}
+label.fld > span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select{width:100%;font:15px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule-2);border-radius:0;padding:9px 10px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 17px) 17px,calc(100% - 12px) 17px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{font-family:var(--mono);font-size:11px;letter-spacing:.04em;border:1px solid var(--rule-2);padding:6px 10px;cursor:pointer;background:var(--surface);color:var(--dim);user-select:none}
+.radios input{position:absolute;opacity:0;pointer-events:none}
+.radios label:has(input:checked){background:var(--navy);border-color:var(--navy)}
+.radios label:has(input:checked) span,.radios input:checked + span{color:#fff}
+@media (prefers-color-scheme:dark){.radios label:has(input:checked){color:#0f1520}}
+.toggle{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;color:var(--dim);margin-bottom:14px;cursor:pointer}
+.toggle input{margin-top:3px;accent-color:var(--navy);flex:0 0 auto}
+
+/* checklist */
+.check-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+ul.docs{list-style:none;margin:0;padding:0}
+ul.docs li{border-bottom:1px dashed var(--rule);padding:9px 0}
+ul.docs li:last-child{border-bottom:0}
+.doc-row{display:flex;gap:10px;align-items:flex-start}
+.doc-row input{margin-top:4px;accent-color:var(--ok);flex:0 0 auto}
+.doc-row .t{min-width:0}
+.doc-row .t b{display:block;font-weight:500;font-size:.94rem;line-height:1.4;overflow-wrap:break-word}
+.doc-row .t small{display:block;color:var(--dim);font-size:.79rem;line-height:1.45;margin-top:3px;overflow-wrap:break-word}
+.wtag{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:1px 5px;border:1px solid var(--rule-2);color:var(--dim);margin-left:5px;white-space:nowrap}
+.wtag.aff{color:var(--gold);border-color:var(--gold)}
+.wtag.gz{color:var(--bad);border-color:var(--bad)}
+.formnote{font-size:.8rem;color:var(--dim);border-top:1px solid var(--rule);padding-top:9px;margin:12px 0 0;line-height:1.5}
+.empty-note{border:1px dashed var(--rule-2);padding:12px 14px;font-size:.88rem;color:var(--dim);background:var(--surface)}
+
+/* result */
+.score{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.score .big{font-family:var(--serif);font-size:3.5rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.score .pct{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.verdict{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding:4px 9px;display:inline-block;margin-bottom:16px}
+.v-ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok)}
+.v-warn{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
+.v-bad{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.bar{height:9px;background:var(--surface-3);border:1px solid var(--rule-2);margin-bottom:18px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--navy);transition:width .18s ease}
+.bar.ok i{background:var(--ok)}
+.bar.bad i{background:var(--bad)}
+
+.lines{list-style:none;margin:0 0 6px;padding:0;font-size:.92rem}
+.lines li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dotted var(--rule)}
+.lines li .amt{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lines li small{display:block;color:var(--dim);font-size:.78rem;line-height:1.45;margin-top:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0 2px;border-bottom:2px solid var(--ink);margin-bottom:18px}
+.total .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.total .val{font-family:var(--serif);font-size:1.9rem;font-variant-numeric:tabular-nums}
+.trips{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--dim);margin-bottom:14px}
+.trips b{font-family:var(--mono);color:var(--ink);font-size:1rem}
+.flag{border-left:3px solid var(--bad);background:var(--bad-soft);padding:9px 12px;font-size:.85rem;margin:0 0 10px;color:var(--ink)}
+.flag.gold{border-left-color:var(--gold);background:var(--gold-soft)}
+.flag.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.flag b{font-weight:700}
+.missing{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.missing h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 8px;font-weight:400}
+.missing ul{margin:0;padding-left:16px;font-size:.86rem;color:var(--dim)}
+.missing ul li{margin-bottom:4px}
+
+/* tables */
+h2.sec{font-size:1.6rem;margin:52px 0 6px;padding-top:18px;border-top:2px solid var(--ink)}
+h2.sec + .sub{color:var(--dim);font-size:.92rem;margin-bottom:18px}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-2);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface-2);font-weight:400;white-space:nowrap}
+tr:nth-child(even) td{background:rgba(0,0,0,.014)}
+@media (prefers-color-scheme:dark){tr:nth-child(even) td{background:rgba(255,255,255,.016)}}
+td.case{font-family:var(--mono);font-size:11px;color:var(--navy);white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+
+/* faq */
+details.faq{border-bottom:1px solid var(--rule);padding:12px 0}
+details.faq summary{cursor:pointer;font-weight:500;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:14px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--mono);color:var(--gold);flex:0 0 auto}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:10px 0 0;font-size:.9rem;color:var(--dim);max-width:74ch}
+
+footer{margin-top:54px;padding-top:18px;border-top:2px solid var(--ink);font-size:.82rem;color:var(--dim)}
+footer h3{font-size:.95rem;margin:0 0 8px;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+footer ol{padding-left:18px;margin:0 0 18px}
+footer li{margin-bottom:5px;overflow-wrap:break-word}
+footer a{color:var(--dim)}
+.disc{border:1px solid var(--rule-2);background:var(--surface);padding:13px 15px;margin-bottom:18px;font-size:.84rem}
+.disc b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="rule-top"></div>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">
+    <span><span class="dot"></span>UIDAI · Schedule II List IV · name SOP of 18 September 2026</span>
+    <span>Arithmetic tool, not advice</span>
+  </div>
+  <h1>Which Aadhaar document do you <em>actually</em> need?</h1>
+  <div class="stamp">Rules read 12 December 2026 · charges per UIDAI sheet, 1 Oct 2025 – 30 Sep 2028</div>
+  <p class="lede">Pick the change you are making. This page prints the document list UIDAI's own schedules name for that case, the fee that applies, and the number of counter visits it will take — including the two trips nobody warns you about.</p>
+</header>
+
+<section class="facts" aria-label="Three things the December coverage got wrong">
+  <div class="fact">
+    <span class="n">01 — the date</span>
+    <strong>Nothing changed in December.</strong>
+    <p>The document list came into force on 7 May 2026. The name rules were signed on 18 September 2026. The December stories report both; they did not create a new rule.</p>
+  </div>
+  <div class="fact">
+    <span class="n">02 — the PAN</span>
+    <strong>PAN is not on the list.</strong>
+    <p>It appears nowhere in List IV. It cannot be your proof of identity, address, relationship or date of birth for an Aadhaar update.</p>
+  </div>
+  <div class="fact">
+    <span class="n">03 — the affidavit</span>
+    <strong>Two name cases need one.</strong>
+    <p>A surname change after marriage or divorce needs the Annexure D affidavit. A data-entry error needs Annexure B. Neither is available at the counter.</p>
+  </div>
+</section>
+
+<section class="tool" aria-label="Aadhaar document checker">
+  <div class="tool-head">
+    <span>The checker</span>
+    <b id="caseRef">SOP case (h)</b>
+  </div>
+  <div class="grid">
+    <div class="col-in">
+      <label class="fld" for="changeType">
+        <span>1 · What are you changing?</span>
+        <select id="changeType">
+          <optgroup label="Name">
+            <option value="name-marriage" selected>Surname after marriage or divorce</option>
+            <option value="name-minor">Small correction: initials, order, middle or last name, spelling</option>
+            <option value="name-dataentry">A data-entry error — the old document had it right</option>
+            <option value="name-gazette">A completely new first name or full name</option>
+            <option value="name-urf">Removing “urf” or “alias”</option>
+            <option value="name-none">Random capital letters, or dots in the name</option>
+          </optgroup>
+          <optgroup label="Other fields">
+            <option value="gender">Gender</option>
+            <option value="dob">Date of birth</option>
+            <option value="address">Address</option>
+            <option value="mobile">Mobile number or email</option>
+            <option value="biometric">Fingerprints, iris or photograph</option>
+            <option value="baby-of">A child recorded as “Baby of …”</option>
+          </optgroup>
+          <optgroup label="No Aadhaar yet">
+            <option value="enrolment">A new enrolment</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <div class="fld">
+        <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px">2 · Age of the person</span>
+        <div class="radios" id="ageBand" role="radiogroup" aria-label="Age band">
+          <label><input type="radio" name="age" value="under5"><span>Under 5</span></label>
+          <label><input type="radio" name="age" value="5to7"><span>5–7</span></label>
+          <label><input type="radio" name="age" value="7to15"><span>7–15</span></label>
+          <label><input type="radio" name="age" value="15to17"><span>15–17</span></label>
+          <label><input type="radio" name="age" value="18plus" checked><span>18 or older</span></label>
+        </div>
+      </div>
+
+      <div class="fld">
+        <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px">3 · Where will you apply?</span>
+        <div class="radios" id="channel" role="radiogroup" aria-label="Application channel">
+          <label><input type="radio" name="chan" value="centre" checked><span>At a centre</span></label>
+          <label><input type="radio" name="chan" value="online"><span>myAadhaar online</span></label>
+        </div>
+      </div>
+
+      <div class="fld">
+        <span style="display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px">4 · Name updates already used</span>
+        <div class="radios" id="nameUsed" role="radiogroup" aria-label="Name updates already used">
+          <label><input type="radio" name="used" value="0" checked><span>None</span></label>
+          <label><input type="radio" name="used" value="1"><span>One</span></label>
+          <label><input type="radio" name="used" value="2"><span>Two</span></label>
+        </div>
+      </div>
+
+      <label class="toggle" id="photoWrap">
+        <input type="checkbox" id="certPhoto">
+        <span>The marriage certificate or divorce decree carries a <b>photograph</b></span>
+      </label>
+
+      <div class="check-h">Tick what you already hold</div>
+      <ul class="docs" id="docList"></ul>
+      <p class="formnote">The update form is issued free at the counter. It is not on the list above because you cannot arrange it in advance.</p>
+    </div>
+
+    <div class="col-out">
+      <div class="score">
+        <span class="big" id="readyNum">0</span>
+        <span class="pct">% ready · weighted</span>
+      </div>
+      <div class="bar" id="bar"><i id="barFill" style="width:0%"></i></div>
+      <div class="verdict v-bad" id="verdict">Do not go yet</div>
+
+      <div id="flags"></div>
+
+      <ul class="lines" id="feeLines"></ul>
+      <div class="total">
+        <span class="lab">Fee payable</span>
+        <span class="val" id="feeTotal">₹0</span>
+      </div>
+
+      <div class="trips">
+        <span>Counter visits:</span> <b id="trips">1</b>
+        <span id="tripWhy" style="font-size:.82rem"></span>
+      </div>
+
+      <div class="missing" id="missingWrap">
+        <h4>Still to arrange</h4>
+        <ul id="missingList"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2 class="sec">The 15 name cases in UIDAI's September 2026 SOP</h2>
+<p class="sub">Annexure A of the Standard Operating Procedure signed on 18 September 2026 sorts every name update into five categories. Find your row before you leave the house.</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Case</th><th>What it covers</th><th>What the SOP asks for</th></tr></thead>
+  <tbody>
+    <tr><td class="grp" colspan="3">1 · Minor name change</td></tr>
+    <tr><td class="case">(a)</td><td>Expanding initials or shortening a name to initials — “T R D Prasad” to “Tadi Rama Durga Prasad”</td><td>PoI. PoR if a head of family is updating a child under 18.</td></tr>
+    <tr><td class="case">(b)</td><td>Adding or dropping a middle name or a last name</td><td>Same as (a)</td></tr>
+    <tr><td class="case">(c)</td><td>Changing the order of the parts of a name</td><td>Same as (a)</td></tr>
+    <tr><td class="case">(d)</td><td>A minor spelling correction where the names are phonetically similar — “Ram” to “Rama”</td><td>Same as (a)</td></tr>
+    <tr><td class="case">(e)</td><td>Any combination of (a) to (d)</td><td>Same as (a)</td></tr>
+    <tr><td class="grp" colspan="3">2 · Data-entry error</td></tr>
+    <tr><td class="case">(f)</td><td>The name was recorded wrongly, but the document you gave earlier had it right</td><td>Affidavit — Annexure B for an adult, Annexure C sworn by a parent or guardian for a minor — and a PoI or PoR</td></tr>
+    <tr><td class="grp" colspan="3">3 · Regional language</td></tr>
+    <tr><td class="case">(g)</td><td>The English name is right, the regional-language name is wrong</td><td>PoI</td></tr>
+    <tr><td class="grp" colspan="3">4 · Special cases</td></tr>
+    <tr><td class="case">(h)</td><td>“Change of surname of women, post marriage or divorce”</td><td>Affidavit in Annexure D and a PoI</td></tr>
+    <tr><td class="case">(i)</td><td>A name change that follows a change of gender</td><td>The applicable PoI</td></tr>
+    <tr><td class="case">(j)</td><td>A child recorded as “Baby of …”, updated through the head of family</td><td>A PoR. UIDAI's document list names the birth certificate for the first such change.</td></tr>
+    <tr><td class="case">(k)</td><td>Dropping military ranks, designations and prefixes — Dr, Prof, Retd, Shri, Smt, Mr</td><td>PoI</td></tr>
+    <tr><td class="case">(l)</td><td>Randomly occurring capital letters — “RaMesh” to “Ramesh”</td><td>No document required</td></tr>
+    <tr><td class="case">(m)</td><td>Dots in the name — “R.P. Singh” to “R P Singh”</td><td>No document required</td></tr>
+    <tr><td class="case">(n)</td><td>Removing “urf” or “alias” and keeping one of the names</td><td>Affidavit — Annexure E for an adult, Annexure F for a minor — and a PoI. A PoR is also allowed for a minor.</td></tr>
+    <tr><td class="grp" colspan="3">5 · Major name change</td></tr>
+    <tr><td class="case">(o)</td><td>“Complete change of name / change of identity” — “Ram Gupta” to “Shyam Gupta”</td><td>“PoI (only Gazette Notification for name change)”</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sec">What the update costs</h2>
+<p class="sub">UIDAI's charge sheet for 1 October 2025 to 30 September 2028, with the waivers printed on it. Every figure includes GST; a centre may not add anything on top.</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Service</th><th>Fee</th><th>The condition that changes it</th></tr></thead>
+  <tbody>
+    <tr><td>New enrolment</td><td class="num">Free</td><td>Always free, at any age.</td></tr>
+    <tr><td>Demographic update — name, gender, date of birth, address, mobile or email, or any combination</td><td class="num">₹75</td><td>Free only when done in the same transaction as a biometric update that is not a Mandatory Biometric Update.</td></tr>
+    <tr><td>Document update — a proof of identity, address, relationship or date of birth</td><td class="num">₹0 / ₹75</td><td>Free through the myAadhaar portal until 14 June 2027. ₹75 at a centre.</td></tr>
+    <tr><td>Biometric update — fingerprints, iris, photograph</td><td class="num">₹125</td><td>Free as the first MBU between 5 and 7, and as the first or second MBU between 15 and 17. The 7–15 waiver ran to 30 September 2026 and has lapsed.</td></tr>
+    <tr><td>Address update through myAadhaar</td><td class="num">₹50</td><td>UIDAI's enrolment FAQ, read 12 December 2026.</td></tr>
+    <tr><td>Email update through the Aadhaar app</td><td class="num">₹0</td><td>Free until 31 December 2026 only.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 class="sec">Questions people ask at the counter</h2>
+<div style="margin-top:14px">
+  <details class="faq" open>
+    <summary>Is a PAN card accepted for an Aadhaar name change?</summary>
+    <p>No. PAN is not on List IV of Schedule II, so it is not a proof of identity, address, relationship or date of birth. It cannot be the document that carries your new name into Aadhaar.</p>
+  </details>
+  <details class="faq">
+    <summary>Do I need a marriage certificate with a QR code?</summary>
+    <p>A marriage certificate issued by a Central or State Government is accepted with or without a photograph. If it has no photograph, you must also bring a photo identity document in your old name. A certificate from a registrar that UIDAI's list does not cover, or one the centre cannot verify at source, is a different question — List IV requires that a document's information be verifiable from the source.</p>
+  </details>
+  <details class="faq">
+    <summary>How many times can I change my name?</summary>
+    <p>Twice in a lifetime by presenting a document from the list. A third change needs UIDAI's exception route: the request is rejected for exceeding the limit, then you write to the Regional Office with the EID, the supporting document and — for a first or full name change — a Gazette notification.</p>
+  </details>
+  <details class="faq">
+    <summary>Can I do any of this online?</summary>
+    <p>Address and document updates, yes. A name, gender or date-of-birth change is a centre service: myAadhaar lists it under offline services at ₹75 with no online form, and UIDAI's app FAQ says these updates are not available in the app.</p>
+  </details>
+  <details class="faq">
+    <summary>Does the counter have to accept my document?</summary>
+    <p>No. Submission does not guarantee an update — UIDAI's own FAQ says the change is processed only after verification and validation. The list tells you what may be presented, not what will be accepted on the day.</p>
+  </details>
+</div>
+
+<footer>
+  <div class="disc">
+    <b>What this page is.</b> A calculator over published rules. It adds up weights and fees; it does not decide your case. Only UIDAI updates Aadhaar, only through an Aadhaar Seva Kendra or an enrolment and update centre, and the operator at the counter decides whether a document is acceptable. Nothing here is legal, tax or eligibility advice.
+  </div>
+  <h3>Sources, with dates</h3>
+  <ol>
+    <li>Aadhaar (Enrolment and Update) First Amendment Regulations, 2026 — Gazette notification dated 6 May 2026, published 8 May 2026; Schedule II List IV in force from 7 May 2026. backend.uidai.gov.in</li>
+    <li>List of Supporting Documents for Aadhaar Enrolment and Update — UIDAI, List IV table and notes (b) to (e). backend.uidai.gov.in, document set of June 2026.</li>
+    <li>Standard Operating Procedure for updating name in Aadhaar, Annexure A — signed 18 September 2026, in force from the date of signature. uidai.gov.in</li>
+    <li>Aadhaar Enrolment and Update charges — UIDAI charge sheet, rates effective 1 October 2025 to 30 September 2028. uidai.gov.in</li>
+    <li>Enrolment and Update FAQ — UIDAI, published 30 April 2026, last updated 16 September 2026: ₹50 online address update; name update twice, then the Gazette route.</li>
+    <li>Office Memorandum of 19 September 2025 — registrar fee table, ₹125 biometric and ₹75 demographic, 1 October 2025 to 30 September 2028. uidai.gov.in</li>
+    <li>“Aadhaar update rules changed: 30+ documents” — The Financial Express, 12 May 2026.</li>
+    <li>“Marriage certificate mandatory for surname change, PAN no longer accepted” — Bhaskar English, 9 December 2026, and Divya Bhaskar, 8 December 2026.</li>
+    <li>“Aadhaar Name Change: Documents, Limit and the New UIDAI Rules” — eDefines, 8 December 2026, a third-party reading of the 18 September 2026 SOP.</li>
+  </ol>
+  <p>SKM Lab staging build · <code>builds/tools/aadhaar-document-rule-checker</code> · not indexed.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var WEIGHT = {proof:1.0, support:1.0, affidavit:1.5, gazette:2.0, form:0.25};
+  var TAG = {proof:'proof', support:'extra', affidavit:'affidavit', gazette:'gazette', form:'form'};
+
+  function D(id,label,kind,note,when,auto){
+    return {id:id,label:label,kind:kind,w:WEIGHT[kind],note:note||'',when:when||null,auto:!!auto};
+  }
+
+  var RULES = {
+    'name-marriage':{ref:'SOP case (h)',name:true,group:'demographic',docs:function(s){return [
+      D('cert','Marriage certificate issued by a Central or State Government, or a divorce decree from a family court','proof','Accepted as proof of identity, address and relationship under List IV.'),
+      D('oldphoto','A photo identity document in your old name','support','Required because the certificate carries no photograph. Any List IV photo PoI in the old name works.','!certPhoto'),
+      D('affd','Affidavit in Annexure D, sworn before a notary','affidavit','You state your name before the marriage or divorce, the date it was solemnised or took effect, the surname you now use, and that your identity is unchanged.')]}},
+    'name-minor':{ref:'SOP cases (a)–(e)',name:true,group:'demographic',docs:function(){return [
+      D('poi','Proof of identity showing the new name','proof','Your name is copied into Aadhaar exactly as the document spells it — spelling, order and abbreviations included.')]}},
+    'name-dataentry':{ref:'SOP case (f)',name:true,group:'demographic',docs:function(){return [
+      D('affd','Affidavit in Annexure B — Annexure C if the holder is a minor','affidavit','Sworn by a parent or guardian for a minor. It records that the earlier document already had the correct name.'),
+      D('poi','A proof of identity, or a proof of relationship for a child','proof','PoR is used where a head of family is correcting a child’s record.')]}},
+    'name-gazette':{ref:'SOP case (o)',name:true,group:'demographic',docs:function(){return [
+      D('gaz','Gazette notification of the name change','gazette','State or Union Government Gazette. The address in the Gazette should match your Aadhaar. This is the long pole — weeks, not days.'),
+      D('oldpoi','A proof of identity in your old name, with photograph','proof','UIDAI’s FAQ asks for it alongside the Gazette.')]}},
+    'name-urf':{ref:'SOP case (n)',name:true,group:'demographic',docs:function(){return [
+      D('affd','Affidavit in Annexure E — Annexure F if the holder is a minor','affidavit','Removes “urf” or “alias” and keeps one of the names.'),
+      D('poi','Proof of identity','proof','A proof of relationship is also allowed for a minor.')]}},
+    'name-none':{ref:'SOP cases (l) and (m)',name:true,group:'demographic',docs:function(){return [
+      D('none','No document is required','proof','Random capital letters and stray dots are corrected with no supporting document. Carry your Aadhaar print and one photo ID for identification at the gate.',null,true)]}},
+    'gender':{ref:'SOP case (i)',name:false,group:'demographic',docs:function(){return [
+      D('poi','The applicable proof of identity','proof','A transgender identity card or certificate under the Transgender Persons (Protection of Rights) Act, 2019 is also accepted for a gender and full-name change.')]}},
+    'dob':{ref:'List IV, note (d)',name:false,group:'demographic',docs:function(s){return [
+      D('pdb', s.age==='under5'||s.age==='5to7'||s.age==='7to15'||s.age==='15to17'
+          ? 'Birth certificate — mandatory for a resident under 18'
+          : 'Birth certificate, or the corrected version of the date-of-birth document you gave earlier',
+        'proof','If you gave a birth certificate before, the corrected certificate must carry the same Birth Registration Number. If you gave a marksheet or passport, bring the corrected version of that document or a birth certificate.')]}},
+    'address':{ref:'List IV, proof of address',name:false,group:'address',docs:function(){return [
+      D('poa','A proof of address from List IV, in your own name','proof','It must be currently valid, you must be entitled to it, and its information must be verifiable from the source.')]}},
+    'mobile':{ref:'UIDAI FAQ',name:false,group:'demographic',docs:function(){return [
+      D('poi','A photo identity document, plus biometric authentication at the centre','proof','A mobile number can also be added through the local postman, authenticated by biometrics.')]}},
+    'biometric':{ref:'UIDAI charge sheet',name:false,group:'biometric',docs:function(){return [
+      D('none','No document — the update is your fingerprint, iris and photograph','proof','A Mandatory Biometric Update must be a stand-alone transaction. It cannot be clubbed with any other change.',null,true)]}},
+    'baby-of':{ref:'SOP case (j)',name:true,group:'demographic',docs:function(){return [
+      D('por','Proof of relationship, through the head of family','proof','UIDAI’s document list names the birth certificate for the first such change. A parent’s PoI may also be asked for at the counter.')]}},
+    'enrolment':{ref:'List IV, enrolment',name:false,group:'enrolment',docs:function(){return [
+      D('por','Proof of relationship, where a head of family is enrolling a child','proof',''),
+      D('pdb','Birth certificate for a resident under 18','proof','A QR-coded certificate is what registrars now expect; a plain photocopy may be refused at the counter.')]}}
+  };
+
+  var FEE = {
+    '5to7':{amt:0,lab:'First Mandatory Biometric Update between 5 and 7 — free',note:'The charge sheet waives this one.'},
+    '7to15':{amt:125,lab:'Biometric update between 7 and 15',note:'The fee waiver for this band ran to 30 September 2026 and has lapsed. Mint reported 30 September 2027 on 28 October 2026; UIDAI’s own charge sheet says 30.9.2026, so budget for ₹125.'},
+    '15to17':{amt:0,lab:'First or second Mandatory Biometric Update between 15 and 17 — free',note:'A third update in this band is chargeable.'},
+    '18plus':{amt:125,lab:'Biometric update',note:'Effective 1 October 2025 to 30 September 2028. It becomes ₹150 from October 2028.'},
+    'under5':{amt:0,lab:'No biometrics are captured before the age of 5',note:'Enrolment is free at any age.'}
+  };
+
+  var el = function(id){return document.getElementById(id);};
+  var state = {type:'name-marriage', age:'18plus', channel:'centre', used:0, certPhoto:false, held:{}};
+
+  function readState(){
+    state.type = el('changeType').value;
+    var a = document.querySelector('input[name="age"]:checked'); if(a) state.age = a.value;
+    var c = document.querySelector('input[name="chan"]:checked'); if(c) state.channel = c.value;
+    var u = document.querySelector('input[name="used"]:checked'); if(u) state.used = parseInt(u.value,10);
+    state.certPhoto = el('certPhoto').checked;
+  }
+
+  function docsFor(){
+    var r = RULES[state.type];
+    return r.docs(state).filter(function(d){
+      if(!d.when) return true;
+      return d.when.indexOf('!')===0 ? !state[d.when.slice(1)] : !!state[d.when];
+    });
+  }
+
+  function feeLines(){
+    var r = RULES[state.type], out = [], online = state.channel==='online';
+    if(r.group==='demographic'){
+      if(online){
+        out.push({lab:'Demographic update',amt:75,note:'A name, gender or date-of-birth change is not available online. myAadhaar lists it as an offline service at ₹75, so the centre fee is what you pay.'});
+      }else{
+        out.push({lab:'Demographic update — name, gender, date of birth, mobile, email, or any combination',amt:75,note:'₹75 when done separately. Free only if done in the same transaction as a biometric update that is not a Mandatory Biometric Update.'});
+      }
+    }else if(r.group==='address'){
+      out.push(online
+        ? {lab:'Address update through myAadhaar',amt:50,note:'UIDAI’s enrolment FAQ: ₹50 including GST for an online address update.'}
+        : {lab:'Demographic update at an Aadhaar centre',amt:75,note:'₹75 at the counter, against ₹50 online. The ₹25 is what the trip costs you.'});
+    }else if(r.group==='biometric'){
+      var f = FEE[state.age]; out.push({lab:f.lab,amt:f.amt,note:f.note});
+    }else if(r.group==='enrolment'){
+      out.push({lab:'Aadhaar enrolment',amt:0,note:'Enrolment is free of cost at every age.'});
+    }
+    if(state.type==='dob' && (state.age==='under5'||state.age==='5to7'||state.age==='7to15'||state.age==='15to17')){
+      out.push({lab:'Document update for the birth certificate, in the same transaction',amt:0,note:'Free through myAadhaar until 14 June 2027. At a centre it is ₹75 if it is a separate transaction.'});
+    }
+    return out;
+  }
+
+  function render(){
+    readState();
+    var r = RULES[state.type], docs = docsFor();
+    el('caseRef').textContent = r.ref;
+    el('photoWrap').style.display = (state.type==='name-marriage') ? 'flex' : 'none';
+
+    var list = el('docList'), html = '';
+    docs.forEach(function(d){
+      var tag = d.kind==='form' ? '<span class="wtag">weight 0.25</span>'
+        : d.kind==='affidavit' ? '<span class="wtag aff">weight 1.5</span>'
+        : d.kind==='gazette' ? '<span class="wtag gz">weight 2.0</span>'
+        : '<span class="wtag">weight 1.0</span>';
+      var held = state.held[d.id] || d.auto;
+      html += '<li><label class="doc-row"><input type="checkbox" data-doc="'+d.id+'"'+(held?' checked':'')+(d.auto?' disabled':'')+'>'
+           +  '<span class="t"><b>'+d.label+tag+'</b>'+(d.note?'<small>'+d.note+'</small>':'')+'</span></label></li>';
+    });
+    if(!docs.length) html = '<li><div class="empty-note">Nothing to carry.</div></li>';
+    list.innerHTML = html;
+
+    var totalW = 0, heldW = 0, missing = [];
+    docs.forEach(function(d){
+      totalW += d.w;
+      if(state.held[d.id] || d.auto){ heldW += d.w; } else { missing.push(d); }
+    });
+    var pct = totalW>0 ? (heldW/totalW)*100 : 100;
+    var shown = Math.round(pct*10)/10;
+
+    el('readyNum').textContent = shown.toFixed(1);
+    el('barFill').style.width = Math.max(0,Math.min(100,pct))+'%';
+    var bar = el('bar'), v = el('verdict');
+    bar.className = 'bar' + (pct>=100?' ok':(pct<50?' bad':''));
+    if(pct>=99.99){ v.className='verdict v-ok'; v.textContent='Ready — one trip'; }
+    else if(pct>=80){ v.className='verdict v-warn'; v.textContent='One gap left'; }
+    else if(pct>=50){ v.className='verdict v-warn'; v.textContent='Two trips likely'; }
+    else { v.className='verdict v-bad'; v.textContent='Do not go yet'; }
+
+    var fees = feeLines(), sum = 0;
+    el('feeLines').innerHTML = fees.map(function(f){
+      sum += f.amt;
+      return '<li><span>'+f.lab+(f.note?'<small>'+f.note+'</small>':'')+'</span><span class="amt">₹'+f.amt+'</span></li>';
+    }).join('');
+    el('feeTotal').textContent = '₹' + sum;
+
+    var trips = 1 + (missing.length?1:0) + (r.name && state.used>=2 ? 1:0);
+    el('trips').textContent = trips;
+    var why = [];
+    if(missing.length) why.push(missing.length+' item'+(missing.length>1?'s':'')+' still to arrange');
+    if(r.name && state.used>=2) why.push('name limit already used twice');
+    el('tripWhy').textContent = why.length ? '— ' + why.join('; ') : '— everything in hand';
+
+    var flags = '';
+    if(r.name && state.used>=2){
+      flags += '<div class="flag"><b>The twice-only limit is used.</b> A third name update is rejected at the counter. You then write to UIDAI’s Regional Office with the EID, the supporting document and — for a first or full name change — the Gazette notification, and ask for exception processing. That is the third visit.</div>';
+    }
+    if(r.name){
+      flags += '<div class="flag"><b>PAN will not work here.</b> It is not on List IV, so it is not a proof of identity for a name change. Bring something that is.</div>';
+    }
+    if(state.type==='biometric'){
+      flags += '<div class="flag gold"><b>A Mandatory Biometric Update is stand-alone.</b> UIDAI’s charge sheet says it may not be clubbed with any other transaction, so you cannot fold a free name change into the same visit.</div>';
+    }
+    if(state.channel==='online' && (r.group==='demographic'||r.group==='biometric'||r.group==='enrolment')){
+      flags += '<div class="flag gold"><b>Not an online service.</b> myAadhaar handles address and document updates only. This one needs a centre.</div>';
+    }
+    if(missing.length===0){
+      flags += '<div class="flag ok"><b>Nothing missing.</b> Carry originals. A photocopy, or a document shown on a phone, may not be accepted — List IV asks for a document whose information is verifiable from the source.</div>';
+    }
+    el('flags').innerHTML = flags;
+
+    el('missingList').innerHTML = missing.length
+      ? missing.map(function(d){return '<li>'+d.label+'</li>';}).join('')
+      : '<li>Nothing — the list is complete.</li>';
+  }
+
+  el('docList').addEventListener('change', function(e){
+    var id = e.target.getAttribute('data-doc');
+    if(id){ state.held[id] = e.target.checked; render(); }
+  });
+  ['changeType','certPhoto'].forEach(function(id){ el(id).addEventListener('change', render); });
+  ['age','chan','used'].forEach(function(n){
+    document.querySelectorAll('input[name="'+n+'"]').forEach(function(i){ i.addEventListener('change', render); });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -56,6 +56,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/cng-price-ladder/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>Aadhaar document rule checker — what to carry, what it costs, how many trips</h2><span class="pill">staging</span></div>
+      <p class="concept">Marriage certificate, QR birth certificate, no PAN - the December 2026 Aadhaar document rules, sorted by the change you need (digipincode-india)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/aadhaar-document-rule-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-26</dd></div>
+        <div><dt>Computes</dt><dd>required_weight = sum of the weight of every document the chosen case needs (List IV proof 1.0, secondary photo ID 1.0, affidavit 1.5, Gazette 2.0; the counter form is a note, not a checklist item). readiness_% = 100 x held_weight / required_weight. fee = the applicable UIDAI charge-sheet line (demographic 75 separate, address 50 online vs 75 centre, document update 0 to 14 Jun 2027 vs 75, biometric 125, enrolment 0). trips = 1 + (anything missing ? 1 : 0) + (name change and two name updates already used ? 1 : 0).</dd></div>
+        <div><dt>Sample</dt><dd>Surname after marriage, 18+, certificate has no photograph, no name updates used, certificate and old-name photo ID in hand: required = 1.0 + 1.0 + 1.5 = 3.5; held = 2.0; readiness = 100 x 2.0 / 3.5 = 57.1%; fee = Rs 75; trips = 1 + 1 = 2. Second run, Gazette case with two name updates already used and only the Gazette in hand: 100 x 2.0 / 3.0 = 66.7%, Rs 75, trips 3.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aadhaar-document-rule-checker/">Open build</a>
+        <a href="/builds/tools/aadhaar-document-rule-checker/spec.md">Spec</a>
+        <a href="/builds/tools/aadhaar-document-rule-checker/draft.md">Draft</a>
+        <a href="/builds/tools/aadhaar-document-rule-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Aadhaar Fee Clock</h2><span class="pill">staging</span></div>
       <p class="concept">Aadhaar Fee Clock - which update is still free, and until when</p>
       <dl>

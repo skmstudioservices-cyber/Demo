@@ -1,0 +1,31 @@
+{
+  "slug": "aadhaar-document-rule-checker",
+  "title": "Aadhaar document rule checker — what to carry, what it costs, how many trips",
+  "concept": "Marriage certificate, QR birth certificate, no PAN — the December 2026 Aadhaar document rules, sorted by the change you need (digipincode-india)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "digipincode-india",
+  "target_url_path": "/aadhaar-document-rule-checker/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-12",
+  "publish_by": "2026-12-14",
+  "hard_stop": "2027-01-26",
+  "source_trend": "https://www.bhaskarenglish.in/local/gujarat/news/uidai-aadhaar-enrolment-update-rules-marriage-certificate-norms-139931558.html",
+  "source_date": "2026-12-09",
+  "formula": "required_weight = sum of weight(d) for every document the chosen case needs, where a List IV proof document weighs 1.0, a secondary supporting photo ID weighs 1.0, an affidavit weighs 1.5 and a Gazette notification weighs 2.0 (the form at the counter weighs 0.25 and is shown as a note, not a checklist item). held_weight = sum of the weights the user ticks. readiness_% = 100 x held_weight / required_weight, to one decimal. fee = sum of the applicable UIDAI charge-sheet lines: demographic 75 when separate, address 50 online vs 75 at a centre, document update 0 through myAadhaar to 14 Jun 2027 vs 75 at a centre, biometric 125 (free as the first MBU at 5-7 and the first or second at 15-17), enrolment 0. trips = 1 + (missing > 0 ? 1 : 0) + (name change and name updates already used >= 2 ? 1 : 0).",
+  "sample_run": "Surname change after marriage, 18+, marriage certificate carries no photograph, no name updates used, user holds the certificate and an old-name photo ID. required = 1.0 + 1.0 + 1.5 = 3.5; held = 1.0 + 1.0 = 2.0; readiness = 100 x 2.0 / 3.5 = 57.1%; fee = Rs 75 (demographic update done separately); trips = 1 + 1 = 2. Verified by running the page's own script in Node against a stubbed DOM. Second run (Gazette case, two name updates already used, only the Gazette in hand): 100 x 2.0 / 3.0 = 66.7%, Rs 75, trips = 1 + 1 + 1 = 3.",
+  "self_contained": true,
+  "external_requests": [
+    "https://fonts.googleapis.com",
+    "https://fonts.gstatic.com"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to digipincode-india at /aadhaar-document-rule-checker/, drop the noindex meta, add the WebApplication + FAQPage + HowTo JSON-LD from spec.md section 7, add the URL to sitemap.xml and llms.txt, point the CTA at the aadhaarcenternearme city page for the reader's city, and add the internal links in spec.md section 8. Keep the freshness stamp and update it whenever the charge sheet or the name SOP changes.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Arithmetic only: the page quotes the regulation and the SOP and says three times that the counter decides whether a document is acceptable. No advice on eligibility, no named officials, no tax opinion."
+}
