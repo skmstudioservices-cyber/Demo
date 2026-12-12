@@ -1,7 +1,7 @@
 # What a Product Hunt launch actually gets — the 360-launch December 2026 distribution, and the 380-upvote bar (NEW NICHE)
 
 **Verdict given:** WEAK · **Original score:** 28/45 · **Revival:** 5/10
-**Tier:** T1 · **Window:** 25 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f8133959dde66e6c6d6d6
+**Tier:** T1 · **Window:** 25 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f8111a4e4e350fc0720b4
 
 ## Where it would live
 

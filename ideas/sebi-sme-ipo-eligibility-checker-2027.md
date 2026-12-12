@@ -1,7 +1,7 @@
 # Does your company still clear SEBI's SME IPO test — the ₹3 crore EBITDA and ₹1,000 crore market-cap checker (NEW NICHE)
 
 **Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 6/10
-**Tier:** T4 · **Window:** 120 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f81f7b8e4f84804aaedb7
+**Tier:** T4 · **Window:** 120 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f81358e52f20ed0598f9d
 
 ## Where it would live
 

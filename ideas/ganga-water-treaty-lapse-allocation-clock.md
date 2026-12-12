@@ -1,7 +1,7 @@
 # The Ganga allocation clock — what lapses now the 1996 water treaty has expired (NEW NICHE)
 
 **Verdict given:** WEAK · **Original score:** 19/45 · **Revival:** 1/10
-**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f8131870bd59de68349b1
+**Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f81ff87e1c5ca55744100
 
 ## Where it would live
 
