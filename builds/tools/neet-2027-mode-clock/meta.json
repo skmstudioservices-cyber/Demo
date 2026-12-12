@@ -1,0 +1,28 @@
+{
+  "slug": "neet-2027-mode-clock",
+  "title": "NEET UG 2027 mode clock — online or offline, and how many CBT centres it needs",
+  "concept": "NEET UG 2027 — the mode decision clock: 7 to 10 days from 11 December, so a CBT-or-paper call lands by 21 December (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/neet-ug-2027-mode-clock/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-12",
+  "publish_by": "2026-12-16",
+  "hard_stop": "2026-12-21",
+  "source_trend": "https://www.business-standard.com/india-news/centre-to-decide-on-online-neet-format-in-10-days-says-pralhad-joshi-126121101266_1.html",
+  "source_date": "2026-12-11",
+  "formula": "centres_required = ceil(candidates / (seats_per_centre * shifts_per_day * exam_days)); gap_vs_paper = centres_required - paper_centres_2026; seats_per_centre default 198.3 derived as 1304653 / 658 / 10 from NTA's JEE Main 2026 Session 1 releases",
+  "sample_run": "Candidates 2,279,000, 198 seats a centre, 2 shifts, 1 day: capacity = 198 x 2 x 1 = 396; 2,279,000 / 396 = 5,755.05, rounded up = 5,756 centres; 5,756 - 5,440 paper centres = +316 rooms (+5.8%); load = 2,279,000 / (5,756 x 2 x 1) = 198.0 candidates per centre-shift. Two days: 2,878. Three days: 1,919. At 300 seats and one day: 3,799. Clock: 21 Dec 2026 minus 12 Dec 2026 = 9 days left.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to examstatus /neet-ug-2027-mode-clock/, drop the noindex meta, add the Article + FAQPage + Dataset JSON-LD blocks from spec.md section 8, add the five internal links and the two inbound links, add the URL to sitemap.xml and llms.txt, and set a 21 December 2026 reminder: if no mode decision has landed, the update is the slip record, not a new date.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

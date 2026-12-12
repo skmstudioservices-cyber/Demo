@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>NEET UG 2027 mode clock — online or offline, and how many CBT centres it needs</h2><span class="pill">staging</span></div>
+      <p class="concept">On 11 December the Education Minister gave himself seven to ten days to decide whether NEET goes online. This page holds the clock, and the centre arithmetic that decides it (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/neet-ug-2027-mode-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2026-12-21</dd></div>
+        <div><dt>Computes</dt><dd>centres = ceil(candidates / (seats_per_centre x shifts_per_day x exam_days)); gap = centres - paper_centres_2026; load = candidates / (centres x shifts x days); seats default 198.3 = 1304653 / 658 / 10 from NTA's JEE Main 2026 S1 releases; day = 2026-12-21 - today</dd></div>
+        <div><dt>Sample</dt><dd>2,279,000 candidates, 198 seats, 2 shifts, 1 day: capacity 198 x 2 x 1 = 396; 2,279,000 / 396 = 5,755.05 &rarr; 5,756 centres; 5,756 - 5,440 paper centres = +316 rooms (+5.8%); load 2,279,000 / (5,756 x 2) = 198.0 a centre-shift; two days 2,878, three days 1,919; clock 21 Dec - 12 Dec = 9 days left.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/neet-2027-mode-clock/">Open build</a>
+        <a href="/builds/tools/neet-2027-mode-clock/spec.md">Spec</a>
+        <a href="/builds/tools/neet-2027-mode-clock/draft.md">Draft</a>
+        <a href="/builds/tools/neet-2027-mode-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The pump pass-through clock — what Brent's 6% slide is worth per litre</h2><span class="pill">staging</span></div>
       <p class="concept">The $85 line was crossed — Brent slipped below $85 on 11 December, its lowest since August, and the pump price has not moved (petrolpumpsnearme)</p>
       <dl>
