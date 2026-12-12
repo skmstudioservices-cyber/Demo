@@ -63,7 +63,7 @@ Low. Trade-compliance information, no named party, no allegation. The one trap i
 
 ## Notion
 
-Draft card in the Newsjack Pipeline, assigned to Big Boss, due 29 January 2027 (event date minus 3).
+Draft card in the Newsjack Pipeline, assigned to Big Boss, due 29 January 2027 (event date minus 3) — https://app.notion.com/p/434d732a925f81a28a68e63f308b3c6c
 
 ## Why revival is 6
 

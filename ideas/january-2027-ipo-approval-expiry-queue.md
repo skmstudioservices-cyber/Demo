@@ -64,7 +64,7 @@ Both are third-party calendars. The indicative dates are estimates by the calend
 
 ## Notion
 
-Draft card in the Newsjack Pipeline, assigned to Big Boss, due 30 December 2026 (first approval lapse, 2 January, minus 3).
+Draft card in the Newsjack Pipeline, assigned to Big Boss, due 30 December 2026 (first approval lapse, 2 January, minus 3) — https://app.notion.com/p/434d732a925f8109a385cc40b39c21cc
 
 ## Why revival is 4
 
