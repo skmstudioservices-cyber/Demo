@@ -23479,5 +23479,89 @@
   "source_date": "2026-12-11",
   "notion": "https://app.notion.com/p/434d732a925f8175a135-f6bb32ba018e",
   "revival_reason": "3 — the idea is sound but the audience is not reachable from any portfolio surface, and the window is 42 days. It becomes a 7 the day a compliance-calendar property exists, because then it is one row of forty rather than a page of its own."
+ },
+ {
+  "slug": "advance-tax-425-relief-checker",
+  "title": "The s.425(4) relief checker — which advance-tax shortfalls are not charged at all",
+  "verdict": "PARK",
+  "notion_score": 34,
+  "revival": 6,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 60,
+  "site": "skmtools — as a toggle inside builds/tools/advance-tax-425-interest/, not a separate URL",
+  "how_works": "Section 425(4) disapplies the instalment charge where the shortfall comes from under-estimating capital gains, winnings under s.2(49)(n), first-time business income or dividend, if the tax on it is paid in full in a remaining instalment or by 31 March. The tool takes the tax on that income, when it landed, and what was paid on it, then marks each instalment row relieved or charged.",
+  "build": "A toggle plus two extra fields inside the shipped s.425 calculator; a fourth column on the ladder reading relieved or charged.",
+  "build_hours": 5,
+  "money": "Same money page as the parent: skmtools audit enquiry, then the chartered-accountant handoff on mapsnearme. The relief case is the one where a professional's confirmation is worth most.",
+  "pros": [
+   "Every input is statutory and public",
+   "Closes the one hole the shipped calculator admits to",
+   "The searcher who needs it is already looking for an accountant"
+  ],
+  "cons": [
+   "Turns on a payment date, so the UX becomes a date picker",
+   "Cases are contested in practice; the tool prints the test, it cannot settle it",
+   "Same 15 December window — late to ship it separately"
+  ],
+  "fix": "Ship it as a toggle inside the parent calculator rather than its own page. One URL, one deadline, no split authority.",
+  "reuse_as": "A free 'is this shortfall chargeable?' checker, reusable for s.424 (old 234B), where the same four income categories reappear.",
+  "revisit_after": "2027-03-01 — before the 15 March instalment, and late enough to see whether the parent page earned any traffic",
+  "keywords": [
+   "advance tax on capital gains interest",
+   "section 425(4) relief",
+   "234c exemption capital gains",
+   "advance tax shortfall capital gains",
+   "advance tax on dividend interest"
+  ],
+  "data_needed": "s.425(4) and its four categories; s.2(49)(n) definition of winnings; s.408(1) dates; the payment-date condition. Act text read 13 December 2026.",
+  "risk": "Arithmetic only, and it must not read as a promise that a relief applies — the condition is a fact about the taxpayer's own payment record. Say 'the section does not charge this if…', never 'you are exempt'.",
+  "source_trend": "https://bharattax.co/income-tax/act-2025/section/425",
+  "source_date": "2026-12-13",
+  "notion": "https://app.notion.com/p/42ed732a925f8144a376cd6cc2f3e1b0",
+  "revival_reason": "The gap it fills is real and named on the shipped page, and the build is a toggle rather than a page — 5 hours. Held back only because it cannot be done honestly without a payment-date input, which is a second design pass. 6, not 8, because the window closes with the same instalment."
+ },
+ {
+  "slug": "advance-tax-424-234b-interest-clock",
+  "title": "The 234B clock — the interest that starts the day the tax year ends",
+  "verdict": "PARK",
+  "notion_score": 31,
+  "revival": 5,
+  "tier": "T2",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 120,
+  "site": "skmtools — a collapsed block under the main answer in builds/tools/advance-tax-425-interest/",
+  "how_works": "Section 424 (old 234B) charges 1% a month or part month on the shortfall from 1 April after the tax year where advance tax paid is nil or below 90% of assessed tax, running until the income is assessed. The tool takes tax paid, tax assessed and a date, then prints the month count and the charge.",
+  "build": "A collapsed 'after 31 March' result block with a date input and a part-month month counter.",
+  "build_hours": 4,
+  "money": "Same money page, and it keeps the parent page alive from April to the filing date instead of two days in December.",
+  "pros": [
+   "Extends the parent page's life to a four-month window",
+   "The 90% trigger is a single clean number",
+   "No new sources — the next section of the same Act"
+  ],
+  "cons": [
+   "Needs the assessed tax, which most searchers do not know yet",
+   "Part-month counting invites disputes the page cannot resolve",
+   "Two charges on one page risks the reader conflating them"
+  ],
+  "fix": "Ship it as a collapsed block under the main answer, labelled with its own section number, so the two charges never share a column.",
+  "reuse_as": "A standalone 'what my late tax costs by the date I file' calculator, reusable for TDS-default interest and the GST late-fee clocks.",
+  "revisit_after": "2027-04-15 — the first fortnight of the new tax year, when the s.424 clock starts for tax year 2026-27",
+  "keywords": [
+   "234b interest calculator",
+   "section 424 interest",
+   "interest on short payment of advance tax",
+   "advance tax less than 90 percent",
+   "interest till date of filing"
+  ],
+  "data_needed": "s.424(1)-(2) text; the 90% trigger; 1% per month or part month; the filing due date for the tax year. Act text read 13 December 2026.",
+  "risk": "Arithmetic only, and it must not estimate an assessment date — that is the tax officer's. Print the charge to a date the reader chooses and say the clock stops when the income is determined or assessed.",
+  "source_trend": "https://bharattax.co/income-tax/act-2025/section/425",
+  "source_date": "2026-12-13",
+  "notion": "https://app.notion.com/p/42ed732a925f8144a376cd6cc2f3e1b0",
+  "revival_reason": "Correct and cheap, but the wrong month: the December searcher wants the instalment charge, not the April one. 5 because the same page can carry it later at near-zero cost; revisit when the s.424 clock actually starts."
  }
 ]

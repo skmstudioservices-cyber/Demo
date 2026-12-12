@@ -41,6 +41,23 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Section 425 interest — what a missed 15 December instalment costs</h2><span class="pill">staging</span></div>
+      <p class="concept">The 15 December 2026 instalment is 75% of the year's tax, cumulative, and it is the first December instalment under the Income-tax Act 2025. Section 425 (old 234C) charges 3% of the shortfall at each of the June, September and December dates — and December has no 12%/36% tolerance margin (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-interest-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>req_i = pct_i &times; T (0.15 / 0.45 / 0.75 / 1.00, s.408(1)); short_i = max(0, req_i &minus; paid_i); interest 3% of each shortfall at June, September and December, 1% at March; June and September waived when 12% / 36% of T is paid (s.425(2)); presumptive keeps the March row only (s.425(3))</dd></div>
+        <div><dt>Sample</dt><dd>T 5,00,000, paid 50,000 / 1,50,000 / 2,00,000: June short 25,000 &rarr; 750 (10% &lt; 12% harbour); September short 75,000 &rarr; 2,250 (30% &lt; 36%); December short 1,75,000 &rarr; 5,250; March cleared &rarr; 0. Total 8,250, with 1,75,000 still due on 15 December.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/advance-tax-425-interest/">Open build</a>
+        <a href="/builds/tools/advance-tax-425-interest/spec.md">Spec</a>
+        <a href="/builds/tools/advance-tax-425-interest/draft.md">Draft</a>
+        <a href="/builds/tools/advance-tax-425-interest/meta.json">meta.json</a>
+        <a href="/designs/layouts/advance-tax-425-interest/preview.html">Design</a></p>
+    </article>
+
+    <article class="card">
       <div class="card-head"><h2>NEET UG 2027 mode clock — online or offline, and how many CBT centres it needs</h2><span class="pill">staging</span></div>
       <p class="concept">On 11 December the Education Minister gave himself seven to ten days to decide whether NEET goes online. This page holds the clock, and the centre arithmetic that decides it (examstatus)</p>
       <dl>

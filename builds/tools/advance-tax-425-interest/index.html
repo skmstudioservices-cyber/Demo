@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Section 425 interest — what a missed 15 December advance-tax instalment costs</title>
+<meta name="description" content="A calculator for section 425 (old 234C) interest: 3% of the shortfall at each of the June, September and December dates, 1% at March, no tolerance in December. Built 13 December 2026.">
+<style>
+:root{
+  --bg:#f4f0e6;
+  --surface:#fffdf7;
+  --surface-2:#ece6d7;
+  --ink:#1b1f1c;
+  --dim:#5f6a62;
+  --rule:rgba(27,31,28,.16);
+  --petrol:#14524a;
+  --petrol-soft:#dbe7e2;
+  --rust:#a4401f;
+  --rust-soft:#f4e0d6;
+  --amber:#8a6212;
+  --ok:#2f6b4f;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:Charter,"Bitstream Charter","Segoe UI",Candara,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121614;--surface:#1a1f1c;--surface-2:#222824;--ink:#ece9df;--dim:#9aa79f;
+    --rule:rgba(255,255,255,.14);--petrol:#7fc4b4;--petrol-soft:#1e2f2b;
+    --rust:#e08a67;--rust-soft:#33231c;--amber:#dcb35f;--ok:#87c6a6;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);
+  background-image:linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 100%);
+  background-size:calc(100% - 48px) 1px;background-repeat:no-repeat;background-position:24px 0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px 72px}
+a{color:var(--petrol)}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
+.masthead{padding:52px 0 26px;border-bottom:1px solid var(--rule)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4.6vw,3.35rem);line-height:1.04;letter-spacing:-.018em;margin:0 0 16px;max-width:20ch}
+h1 em{font-style:italic;color:var(--rust)}
+.dek{font-size:1.06rem;color:var(--dim);max-width:60ch;margin:0}
+.stamp{display:flex;gap:18px;flex-wrap:wrap;font:600 10.5px/1.6 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-top:22px}
+.stamp b{color:var(--ink);font-weight:600}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0;margin:30px 0 0;border:1px solid var(--rule);border-radius:3px;background:var(--surface);overflow:hidden}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.inputs{padding:26px 24px 24px;border-right:1px solid var(--rule);min-width:0}
+@media (max-width:820px){.inputs{border-right:0;border-bottom:1px solid var(--rule)}}
+.panel-title{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;display:flex;justify-content:space-between;gap:10px}
+label{display:block;margin-bottom:15px;min-width:0}
+label span{display:block;font-size:.82rem;color:var(--dim);margin-bottom:5px}
+label span i{font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--rust);margin-left:6px}
+.field{display:flex;align-items:center;border:1px solid var(--rule);border-radius:2px;background:var(--bg);overflow:hidden}
+.field:focus-within{border-color:var(--petrol);box-shadow:0 0 0 2px var(--petrol-soft)}
+.field b{font:600 11px/1 var(--mono);color:var(--dim);padding:0 0 0 10px}
+input[type=number]{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:600 1.02rem/1 var(--mono);font-variant-numeric:tabular-nums;padding:11px 10px}
+input[type=number]:focus{outline:0}
+.toggles{display:grid;gap:9px;margin:18px 0 0;padding-top:16px;border-top:1px dotted var(--rule)}
+.toggle{display:flex;gap:9px;align-items:flex-start;font-size:.83rem;color:var(--dim);cursor:pointer}
+.toggle input{margin:3px 0 0;accent-color:var(--petrol);flex:none}
+.toggle b{color:var(--ink);font-weight:600}
+.reset{font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;background:none;border:1px solid var(--rule);color:var(--dim);padding:8px 10px;border-radius:2px;cursor:pointer}
+.reset:hover{color:var(--ink);border-color:var(--ink)}
+
+/* answer */
+.answer{padding:26px 24px 22px;min-width:0;background:
+  linear-gradient(180deg,var(--petrol-soft) 0,transparent 132px)}
+.answer .panel-title{color:var(--petrol)}
+.big{font-family:var(--display);font-size:clamp(2.5rem,6vw,3.9rem);line-height:1;letter-spacing:-.02em;color:var(--petrol);margin:0 0 4px;font-variant-numeric:tabular-nums}
+.big small{font-family:var(--body);font-size:.95rem;letter-spacing:0;color:var(--dim);display:block;margin-top:9px;line-height:1.45}
+.due{margin:18px 0 0;padding:12px 14px;border-left:3px solid var(--rust);background:var(--rust-soft);border-radius:0 2px 2px 0;font-size:.9rem}
+.due b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--rust);font-size:1.02rem}
+.note{font-size:.79rem;color:var(--dim);margin:14px 0 0;line-height:1.5}
+.flag{display:none;margin:14px 0 0;padding:11px 13px;border:1px dashed var(--amber);border-radius:2px;font-size:.82rem;color:var(--amber)}
+.flag.on{display:block}
+
+/* ladder table */
+.section{margin:44px 0 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.01em;margin:0 0 6px}
+.lede{color:var(--dim);font-size:.92rem;margin:0 0 16px;max-width:66ch}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{background:var(--surface-2);font:600 9.8px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{background:var(--surface-2);font-weight:600;border-top:2px solid var(--rule);border-bottom:0}
+tfoot td.num{color:var(--petrol);font-size:.98rem}
+.short{color:var(--rust);font-weight:600}
+.clear{color:var(--ok)}
+.bar{height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-top:6px;min-width:60px}
+.bar i{display:block;height:100%;background:var(--rust);width:0}
+.bar.done i{background:var(--ok)}
+.harbour{display:block;font:600 9.4px/1.5 var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase;margin-top:4px}
+
+/* arithmetic */
+.math{border:1px solid var(--rule);border-radius:3px;background:var(--surface);padding:22px 24px;font-family:var(--mono);font-size:.83rem;line-height:1.85;overflow-x:auto}
+.math .row{display:flex;gap:12px;white-space:nowrap;padding:2px 0}
+.math .k{color:var(--dim);min-width:186px;flex:none}
+.math .v{font-variant-numeric:tabular-nums;color:var(--ink)}
+.math .v b{color:var(--petrol)}
+.math hr{border:0;border-top:1px dotted var(--rule);margin:12px 0}
+
+/* statute table */
+.cite{font:600 9.6px/1.5 var(--mono);letter-spacing:.05em;color:var(--dim);text-transform:uppercase;margin-top:9px;display:block}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;gap:10px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);color:var(--rust);font-weight:600}
+details[open] summary::before{content:"–"}
+details p{margin:9px 0 0;color:var(--dim);font-size:.9rem;max-width:72ch}
+
+/* sources */
+ol.src{margin:0;padding-left:20px;font-size:.85rem;color:var(--dim);line-height:1.6}
+ol.src li{margin-bottom:9px}
+ol.src a{word-break:break-word}
+.foot{margin-top:46px;padding-top:18px;border-top:1px solid var(--rule);font-size:.79rem;color:var(--dim);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Section 425, Income-tax Act 2025 &middot; old section 234C</p>
+  <h1>A missed December instalment costs <em>3% of the shortfall</em>, not 1% a month for a year</h1>
+  <p class="dek">The 15 December 2026 instalment is the third of four for tax year 2026-27, and 75% of the year's tax is due in total by that date. Short of it, section 425 charges 3% of the gap at once — and December has no tolerance margin. Put your own numbers in below.</p>
+  <div class="stamp">
+    <span>Instalment due <b>15 Dec 2026</b></span>
+    <span>Clock <b id="clock">2 days</b></span>
+    <span>Built <b>13 Dec 2026</b></span>
+    <span>Arithmetic, not advice</span>
+  </div>
+</header>
+
+<section class="calc" aria-label="Section 425 interest calculator">
+  <div class="inputs">
+    <p class="panel-title"><span>Your numbers</span><button class="reset" type="button" id="reset">Reset to sample</button></p>
+
+    <label><span>Tax due on returned income, for the whole year <i>after TDS, TCS and reliefs — s.425(5)</i></span>
+      <span class="field"><b>&#8377;</b><input type="number" id="tax" value="500000" min="0" step="1000" inputmode="numeric"></span>
+    </label>
+    <label><span>Advance tax paid up to 15 June 2026 (cumulative)</span>
+      <span class="field"><b>&#8377;</b><input type="number" id="pjun" value="50000" min="0" step="1000" inputmode="numeric"></span>
+    </label>
+    <label><span>Advance tax paid up to 15 September 2026 (cumulative)</span>
+      <span class="field"><b>&#8377;</b><input type="number" id="psep" value="150000" min="0" step="1000" inputmode="numeric"></span>
+    </label>
+    <label><span>Advance tax paid up to 15 December 2026 (cumulative)</span>
+      <span class="field"><b>&#8377;</b><input type="number" id="pdec" value="200000" min="0" step="1000" inputmode="numeric"></span>
+    </label>
+    <label><span>Advance tax paid by 15 March 2027 (cumulative) — leave at the full figure if you intend to clear it</span>
+      <span class="field"><b>&#8377;</b><input type="number" id="pmar" value="500000" min="0" step="1000" inputmode="numeric"></span>
+    </label>
+
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="presumptive"><span><b>Presumptive taxpayer</b> — section 58(2), Table Sl. No. 1 or 3. One instalment on 15 March, so only the March shortfall is charged, at 1% (s.425(3)).</span></label>
+      <label class="toggle"><input type="checkbox" id="senior"><span><b>Resident senior citizen, 60+, no business income</b> — outside advance tax altogether under s.403(3). Any balance is self-assessment tax with the return.</span></label>
+    </div>
+  </div>
+
+  <div class="answer">
+    <p class="panel-title"><span>Interest under s.425</span><span id="verdict">sample</span></p>
+    <p class="big" id="total">&#8377;8,250</p>
+    <small id="totalSub">750 at June + 2,250 at September + 5,250 at December + 0 at March.</small>
+    <p class="due" id="dueLine">You still owe <b>&#8377;1,75,000</b> by 15 December 2026 to reach the 75% line.</p>
+    <p class="note" id="noteLine">Paying that ₹1,75,000 on time stops the December charge. It does not undo the ₹3,000 already fixed at June and September.</p>
+    <p class="flag" id="flag"></p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>The ladder, date by date</h2>
+  <p class="lede">Each date has its own required cumulative amount and its own charge. The percentages are running totals of the year's tax, not fresh slices of it — a December figure of 75% already includes June's 15% and September's 45%.</p>
+  <div class="tw">
+    <table id="ladder">
+      <thead>
+        <tr>
+          <th>Instalment date</th>
+          <th class="num">Required</th>
+          <th class="num">Paid</th>
+          <th class="num">Shortfall</th>
+          <th>Rate</th>
+          <th class="num">Interest</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot><tr><td>Total, s.425</td><td class="num" colspan="4"></td><td class="num" id="footTotal">&#8377;8,250</td></tr></tfoot>
+    </table>
+  </div>
+  <span class="cite">Required percentages: s.408(1). Charges: s.425(1). Safe harbours: s.425(2).</span>
+</section>
+
+<section class="section">
+  <h2>The arithmetic, printed</h2>
+  <p class="lede">Every figure on this page comes from the four lines below. Nothing is estimated and nothing is rounded before the last step.</p>
+  <div class="math" id="math"></div>
+</section>
+
+<section class="section">
+  <h2>What the statute actually says</h2>
+  <p class="lede">Section 425 replaced section 234C of the 1961 Act when the Income-tax Act 2025 came into force on 1 April 2026. The policy is unchanged; the wording is not. The old section said 1% a month for three months. The new table states the same result directly as 3% of the shortfall, so there are no months to count.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Due date (s.408(1))</th><th class="num">Cumulative advance tax</th><th class="num">Charge on shortfall (s.425(1))</th><th>No interest if paid at least (s.425(2))</th></tr></thead>
+      <tbody>
+        <tr><td>15 June 2026</td><td class="num">15%</td><td class="num">3%</td><td>12% of tax due on returned income</td></tr>
+        <tr><td>15 September 2026</td><td class="num">45%</td><td class="num">3%</td><td>36% of tax due on returned income</td></tr>
+        <tr><td>15 December 2026</td><td class="num">75%</td><td class="num">3%</td><td class="short">None — no tolerance in December</td></tr>
+        <tr><td>15 March 2027</td><td class="num">100%</td><td class="num">1%</td><td class="short">None</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <span class="cite">Text read from the Income-tax Act 2025, Act 30 of 2025, in force 1 April 2026.</span>
+</section>
+
+<section class="section">
+  <h2>Questions this page gets</h2>
+  <details open><summary>Is the charge 1% a month, or 3% flat?</summary>
+    <p>Both descriptions produce the same number for June, September and December, and only for those three. A shortfall at one of those dates runs until the next date, which is three months, so 1% × 3 = 3%. The 2025 Act states the 3% directly. The March shortfall runs one month, so it is charged at 1%.</p></details>
+  <details><summary>I paid 30% by 15 September and 75% by 15 December. Am I clear?</summary>
+    <p>Not on September. The safe harbour in s.425(2) is 36% by 15 September, and 30% is below it, so the September shortfall is charged at 3% even though December is fully met. The December payment fixes December only.</p></details>
+  <details><summary>Does the ₹10,000 threshold matter here?</summary>
+    <p>Yes, as a gate rather than a deduction. Advance tax is payable at all only where the tax for the year, computed under this Part, is ₹10,000 or more (s.404). Below that there is no instalment obligation and so no instalment shortfall. There is no ₹10,000 cushion above the threshold.</p></details>
+  <details><summary>What if the shortfall comes from capital gains, dividends or a first year of business?</summary>
+    <p>Section 425(4) disapplies the charge where the shortfall is on account of under-estimating capital gains, winnings of the kind described in s.2(49)(n), business income arising for the first time, or dividend — provided the tax on that income is paid in full in a remaining instalment or by 31 March. This page does not model that relief; it computes the plain position.</p></details>
+  <details><summary>Who is outside the four-instalment schedule?</summary>
+    <p>Resident individuals aged 60 or more at any time in the tax year with no income from business or profession (s.403(3)), and assessees declaring income on a presumptive basis under s.58(2), Table Sl. No. 1 or 3, who pay once by 15 March (s.408(2)). The tick boxes above apply both.</p></details>
+  <details><summary>Is this tax advice?</summary>
+    <p>No. It is the arithmetic of one section, printed so you can check it. Whether you should revise an estimate, change a scheme or make a particular payment is a question for a chartered accountant.</p></details>
+</section>
+
+<section class="section">
+  <h2>Sources</h2>
+  <ol class="src">
+    <li>Section 425 (interest for deferment of advance tax) and section 408 (instalments), Income-tax Act 2025, Act 30 of 2025, in force 1 April 2026 — <a href="https://bharattax.co/income-tax/act-2025/section/425">full statutory text, read 13 December 2026</a>.</li>
+    <li>Section 404 (₹10,000 threshold), Income Tax Department — <a href="https://www.incometaxindia.gov.in/w/section-404-6">incometaxindia.gov.in</a>.</li>
+    <li>CBDT, FAQs on Interplay and Transition, Q2.14–Q2.18 — instalment dates and quantum unchanged; ₹10,000 threshold unchanged (2026).</li>
+    <li>"Advance Tax Due Date 15 December 2026: Pay 75%, 3% Interest Under Section 425" — <a href="https://www.casamaaj.com/news/advance-tax-due-date-15-december-2026">CASamaaj, 12 December 2026</a>.</li>
+    <li>"Dec 15 deadline for advance tax: Who must pay 75% &amp; who is exempt?" — <a href="https://www.business-standard.com/finance/personal-finance/dec-15-deadline-for-advance-tax-who-must-pay-75-who-is-exempt-126121000746_1.html">Business Standard, 10 December 2026</a>.</li>
+    <li>"Advance tax payment December 15 deadline: Who needs to pay, how much is due and who is exempt" — <a href="https://economictimes.indiatimes.com/wealth/tax/advance-tax-payment-december-15-deadline-who-needs-to-pay-how-much-is-due-and-who-is-exempt/articleshow/136591868.cms">The Economic Times, 9 December 2026</a>.</li>
+    <li>"Income tax calendar December 2026" — <a href="https://www.livemint.com/money/personal-finance/income-tax-calendar-december-2026-check-key-deadlines-for-tds-payments-advance-tax-belated-itr-and-fast-ds-scheme-11795681500577.html">Mint, 26 November 2026</a>.</li>
+  </ol>
+  <p class="foot">Built 13 December 2026 as a staging prototype on the SKM Studio pre-deploy hub. Every figure is computed in the browser from the inputs you type; no data leaves the page and no request is made. Interest under section 424 (old 234B), which runs from 1 April after the year if 90% is not paid, is a separate charge and is not included here. Not tax advice.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DUE = new Date(Date.UTC(2026,11,15));
+  var TODAY = new Date(Date.UTC(2026,11,13));
+  var els = {
+    tax:document.getElementById('tax'), pjun:document.getElementById('pjun'),
+    psep:document.getElementById('psep'), pdec:document.getElementById('pdec'),
+    pmar:document.getElementById('pmar'), presumptive:document.getElementById('presumptive'),
+    senior:document.getElementById('senior'), total:document.getElementById('total'),
+    totalSub:document.getElementById('totalSub'), dueLine:document.getElementById('dueLine'),
+    noteLine:document.getElementById('noteLine'), flag:document.getElementById('flag'),
+    tbody:document.querySelector('#ladder tbody'), footTotal:document.getElementById('footTotal'),
+    math:document.getElementById('math'), verdict:document.getElementById('verdict')
+  };
+
+  function inr(n){
+    n = Math.round(n);
+    var s = String(Math.abs(n)), last3 = s.slice(-3), rest = s.slice(0,-3);
+    if(rest) last3 = ',' + last3;
+    var grouped = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + last3;
+    return (n<0?'\u2212':'') + '\u20B9' + grouped;
+  }
+  function num(n){ return Math.round(n).toLocaleString('en-IN'); }
+  function val(el){ var v = parseFloat(el.value); return isFinite(v) && v>0 ? v : 0; }
+
+  var ROWS = [
+    {key:'jun', label:'15 June 2026',   pct:0.15, rate:0.03, harbour:0.12, el:'pjun'},
+    {key:'sep', label:'15 September 2026', pct:0.45, rate:0.03, harbour:0.36, el:'psep'},
+    {key:'dec', label:'15 December 2026', pct:0.75, rate:0.03, harbour:null, el:'pdec'},
+    {key:'mar', label:'15 March 2027',  pct:1.00, rate:0.01, harbour:null, el:'pmar'}
+  ];
+
+  function compute(){
+    var T = val(els.tax);
+    var presumptive = els.presumptive.checked;
+    var senior = els.senior.checked;
+    var out = {T:T, rows:[], total:0, due:0, presumptive:presumptive, senior:senior};
+
+    ROWS.forEach(function(r){
+      var paid = val(els[r.el]);
+      var required = T * r.pct;
+      var shortfall = Math.max(0, required - paid);
+      var interest = 0, reason = '', inScope = true;
+
+      if(senior){ inScope = false; reason = 'outside advance tax (s.403(3))'; }
+      if(presumptive && r.key !== 'mar'){ inScope = false; reason = 'single instalment on 15 March (s.408(2))'; }
+
+      if(inScope && shortfall > 0){
+        if(r.harbour !== null && paid >= T * r.harbour){
+          interest = 0;
+          reason = 'safe harbour: paid ' + (T? (paid/T*100).toFixed(1) : '0') + '% \u2265 ' + (r.harbour*100) + '%';
+        } else {
+          interest = shortfall * r.rate;
+          reason = (r.rate*100).toFixed(0) + '% of the shortfall';
+        }
+      } else if(inScope && shortfall === 0){
+        reason = 'met in full';
+      }
+      out.rows.push({label:r.label, pct:r.pct, required:required, paid:paid, harbour:r.harbour,
+        shortfall:shortfall, rate:r.rate, interest:interest, reason:reason, inScope:inScope});
+      out.total += interest;
+      if(r.key === 'dec'){ out.due = shortfall; }
+    });
+    if(T < 10000){ out.total = 0; out.rows.forEach(function(x){ x.interest = 0; x.reason = 'tax under \u20B910,000 — no advance tax (s.404)'; }); }
+    return out;
+  }
+
+  function render(){
+    var o = compute();
+    var decRow = o.rows[2], junRow = o.rows[0], sepRow = o.rows[1], marRow = o.rows[3];
+
+    els.total.innerHTML = inr(o.total);
+    els.totalSub.textContent = o.senior
+      ? 'Outside advance tax under s.403(3): a resident senior citizen with no business income pays the balance as self-assessment tax.'
+      : (o.presumptive
+        ? inr(marRow.interest) + ' on the March shortfall alone, at 1% under s.425(3).'
+        : inr(junRow.interest) + ' at June + ' + inr(sepRow.interest) + ' at September + ' + inr(decRow.interest) + ' at December + ' + inr(marRow.interest) + ' at March.');
+    els.verdict.textContent = o.total > 0 ? 'charge accrues' : 'nothing accrues';
+
+    if(o.senior){
+      els.dueLine.innerHTML = 'No instalment obligation, so no December shortfall to meet.';
+      els.noteLine.textContent = 'Section 403(3) excludes a resident individual aged 60 or more with no income from business or profession. Any tax left over is paid with the return.';
+    } else if(o.presumptive){
+      els.dueLine.innerHTML = 'Single instalment: <b>' + inr(Math.max(0, o.T - val(els.pmar))) + '</b> is due by 15 March 2027.';
+      els.noteLine.textContent = 'A presumptive assessee under s.58(2), Table Sl. No. 1 or 3 pays once, on 15 March, so June, September and December carry no charge (s.408(2), s.425(3)).';
+    } else {
+      els.dueLine.innerHTML = o.due > 0
+        ? 'You still owe <b>' + inr(o.due) + '</b> by 15 December 2026 to reach the 75% line.'
+        : 'December is met — <b>nothing</b> is due on 15 December 2026.';
+      var fixed = junRow.interest + sepRow.interest;
+      els.noteLine.textContent = o.due > 0
+        ? 'Paying that ' + inr(o.due) + ' on time stops the December charge. It does not undo the ' + inr(fixed) + ' already fixed at June and September.'
+        : 'December is met. Interest already fixed at the earlier dates is ' + inr(fixed) + '.';
+    }
+
+    var flag = '';
+    if(o.T > 0 && o.T < 10000) flag = 'Tax under \u20B910,000: advance tax is not payable at all (s.404), so no instalment interest arises.';
+    else if(o.presumptive && !o.senior && marRow.shortfall > 0) flag = 'Presumptive: the whole balance is due by 15 March 2027, charged at 1% of the shortfall if missed (s.425(3)).';
+    els.flag.textContent = flag;
+    els.flag.className = flag ? 'flag on' : 'flag';
+
+    var html = '';
+    o.rows.forEach(function(r){
+      var pctPaid = r.required > 0 ? Math.min(100, r.paid / r.required * 100) : 100;
+      var done = r.shortfall === 0;
+      html += '<tr>'
+        + '<td>' + r.label + (r.harbour !== null ? '<span class="harbour">safe harbour ' + (r.harbour*100) + '%</span>' : '') + '</td>'
+        + '<td class="num">' + inr(r.required) + '<div class="bar' + (done?' done':'') + '"><i style="width:' + pctPaid.toFixed(1) + '%"></i></div></td>'
+        + '<td class="num">' + inr(r.paid) + '</td>'
+        + '<td class="num ' + (r.shortfall>0 && r.inScope ? 'short' : 'clear') + '">' + (r.inScope ? inr(r.shortfall) : '&mdash;') + '</td>'
+        + '<td>' + (r.inScope ? (r.rate*100).toFixed(0) + '%<span class="harbour">' + r.reason + '</span>' : '<span class="harbour">' + r.reason + '</span>') + '</td>'
+        + '<td class="num ' + (r.interest>0?'short':'') + '">' + inr(r.interest) + '</td>'
+        + '</tr>';
+    });
+    els.tbody.innerHTML = html;
+    els.footTotal.innerHTML = inr(o.total);
+
+    var T = o.T;
+    var lines = [
+      ['tax due on returned income (T)', inr(T)],
+      ['June required 0.15 \u00D7 T', inr(T*0.15)],
+      ['September required 0.45 \u00D7 T', inr(T*0.45)],
+      ['December required 0.75 \u00D7 T', inr(T*0.75)],
+      ['March required 1.00 \u00D7 T', inr(T*1)],
+      ['hr',''],
+      ['shortfall = max(0, required \u2212 paid)', ''],
+      ['June shortfall', inr(o.rows[0].shortfall)],
+      ['September shortfall', inr(o.rows[1].shortfall)],
+      ['December shortfall', inr(o.rows[2].shortfall)],
+      ['March shortfall', inr(o.rows[3].shortfall)],
+      ['hr',''],
+      ['interest = shortfall \u00D7 3% (June, Sep, Dec) or \u00D7 1% (March)', ''],
+      ['June', inr(o.rows[0].interest) + (o.rows[0].reason.indexOf('safe harbour')>-1 ? '  (harbour met)' : '')],
+      ['September', inr(o.rows[1].interest) + (o.rows[1].reason.indexOf('safe harbour')>-1 ? '  (harbour met)' : '')],
+      ['December', inr(o.rows[2].interest)],
+      ['March', inr(o.rows[3].interest)],
+      ['hr',''],
+      ['total interest under s.425', '<b>' + inr(o.total) + '</b>']
+    ];
+    els.math.innerHTML = lines.map(function(l){
+      if(l[0]==='hr') return '<hr>';
+      return '<div class="row"><span class="k">' + l[0] + '</span><span class="v">' + l[1] + '</span></div>';
+    }).join('');
+
+    var days = Math.round((DUE - TODAY)/86400000);
+    document.getElementById('clock').textContent = (days>0? days + ' days' : days===0 ? 'today' : Math.abs(days) + ' days past');
+  }
+
+  ['input','change'].forEach(function(ev){
+    [els.tax,els.pjun,els.psep,els.pdec,els.pmar,els.presumptive,els.senior].forEach(function(el){
+      el.addEventListener(ev, render);
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    els.tax.value=500000; els.pjun.value=50000; els.psep.value=150000;
+    els.pdec.value=200000; els.pmar.value=500000;
+    els.presumptive.checked=false; els.senior.checked=false;
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
