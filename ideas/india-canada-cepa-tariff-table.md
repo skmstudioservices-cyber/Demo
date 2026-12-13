@@ -51,3 +51,8 @@ https://www.thehindu.com/news/the-hindu-morning-digest-december-13-2026/article7
 
 ## Why this revival score
 5. The story is real and the table shape compounds, but there is no host site and the tariff text is months away. It becomes an 8 the moment a trade-deal surface exists.
+
+## Re-score — 13 December 2026
+
+CEPA negotiations concluded on 12 December: Canada eliminates duties on 97%+ of tariff lines including textiles, leather and toys; India opens crude oil, timber and maple syrup; trade targeted at C$70 billion (~US$48–50 billion) by 2030, formal signing in 2027 (Indian Express and PTI, 13 December 2026). Card refreshed to 29/45, window 14 days, revisit 15 January 2027. Still PARK: the agreement is concluded, not signed, and no site in the portfolio has trade standing. Revival held at 5.
+

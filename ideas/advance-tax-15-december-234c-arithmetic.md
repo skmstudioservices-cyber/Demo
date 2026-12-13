@@ -56,5 +56,10 @@ Ship it as a small free tool inside a broader 'Indian small business paperwork' 
 - **Notion card:** https://app.notion.com/p/42ed732a925f81408986d0a4e3e95a7a
 
 
+## Re-score — 13 December 2026
+
+The 15 December instalment is two days out. Card refreshed to 26/45 and moved to PARK: the window closes on 15 December, so the next honest build slot is the 15 March 2027 instalment, and the existing 75% board card already carries the arithmetic. Revival held at 5, revisit 10 March 2027.
+
+
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

@@ -51,5 +51,10 @@ A calendar file is the product here. Someone adds their state's winter break to 
 - **Source trend:** https://www.educationtimes.com/news-school-holidays-in-december-2026-state-wise-school-closure-dates-winter-vacation-schedule-and-reopening-dates-for-delhi-up-tamil-nadu-kerala-and-more/articleshow/136206845.cms
 - **Notion card:** https://app.notion.com/425d732a925f812b901ae23bea271392
 
+## Re-score — 13 December 2026
+
+Nine states now have dated winter breaks: Kerala 19–27 December, Tamil Nadu 24 December–3 January, Punjab 22–31 December, Bihar 25–31 December, Madhya Pradesh 25 December–4 January, Himachal 24–31 December, Rajasthan 31 December–10 January, UP 31 December–14 January, Delhi 1–15 January 2027 (news24, 12 December 2026; Jagran Josh, 12 December 2026). Card refreshed to 28/45 with the caveat that several are reported, not gazetted. Still PARK: no site owns school holidays. Revival held at 6 for the November 2027 cycle.
+
+
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
