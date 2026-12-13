@@ -1,0 +1,40 @@
+{
+  "slug": "small-savings-reset-board",
+  "build_type": "trackers",
+  "title": "Small savings reset board — PPF at 7.10% against 6.09% inflation",
+  "concept": "1 January 2027 is the quarter the post office stayed at 7.1% while the repo went to 5.75% - the small-savings reset board (digipincode-india)",
+  "status": "staging",
+  "target_site": "digipincode-india",
+  "target_url_path": "/small-savings-reset-board/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "window_days": 30,
+  "built": "2026-12-13",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.business-standard.com/finance/news/interest-rates-on-small-savings-schemes-remain-unchanged-for-oct-dec-126093001595_1.html",
+  "source_date": "2026-09-30",
+  "formula": "eff = (1 + r/m)^m - 1; V = P x (1 + eff)^n; R = V / (1 + i)^n; g = R/P - 1; gt = ((1 + eff x (1 - t)) / (1 + i))^n - 1; s = (eff - repo) x 10000. Payout schemes (SCSS quarterly, POMIS monthly) instead deflate each payout and the principal returned at maturity: R = sum(P x r/per / (1+i)^(k/per), k=1..n x per) + P/(1+i)^n, and gt is the annualised real return (1 + r(1-t))/(1+i) - 1. i defaults to 6.09% (October 2026 CPI), repo to 6.00% (4 Dec 2026), t to 20%.",
+  "sample_run": "P = 1,00,000, i = 6.09%, repo = 6.00%, t = 20%. PPF (r 7.10%, m 1, n 15): eff = 7.10%; V = 100000 x 1.071^15 = 2,79,796.36; R = 2,79,796.36 / 1.0609^15 = 2,79,796.36 / 2.4272625 = 1,15,272.40; g = 15.27%; annualised real = 1.071 / 1.0609 - 1 = 0.952% a year. Five-year TD (r 7.50%, m 4, n 5): eff = (1 + 0.075/4)^4 - 1 = 7.7136%; V = 1,44,995; R = 1,07,890; g = 7.89%; gt = ((1 + 0.077136 x 0.8) / 1.0609)^5 - 1 = 0.38%. Savings account (4.00%, n 1): g = -1.97%. Sensitivity on PPF: rate +100 bps moves the 15-year real gain +17.24 pp, CPI +100 bps moves it -15.13 pp, slab has no effect because PPF is exempt.",
+  "verified_against": "the page's own <script> executed in jsdom on 13 December 2026: default inputs render hero 0.95% a year, PPF row 2,79,796 / 1,15,272 / +15.27% / +15.27% / +110 bps, 11 rows, clocks 'CPI 1 day' and 'Q4 18 days'; CPI set to 6.30 -> hero 0.75%, PPF real 1,11,903 / +11.90%; slab set to 30% -> 5-year TD post-tax real -3.21%; P 5,00,000 with CPI 0 and slab 0 -> PPF 13,98,982 nominal and real. The same figures were reproduced independently in Python before the page was written.",
+  "self_contained": true,
+  "external_requests": [],
+  "sources": [
+    "Department of Economic Affairs, Office Memorandum No. 1/4/2019-NS, 30 September 2026 - Q3 FY 2026-27 small-savings rates unchanged from Q2; circulated as Department of Posts SB Order 12/2026",
+    "https://www.business-standard.com/finance/news/interest-rates-on-small-savings-schemes-remain-unchanged-for-oct-dec-126093001595_1.html - PTI, 30 September 2026, tenth consecutive quarter unchanged",
+    "https://www.outlookmoney.com/retirement/pension/small-savings-rates-unchanged-ppf-at-710-per-cent-nsc-at-770-per-cent - 1 October 2026, full rate card including term deposits",
+    "https://www.rbi.org.in/SCRIPTs/BS_PressReleaseDisplay.aspx?prid=64116 - RBI Monetary Policy Statement 2026-27, 4 December 2026: repo 6.00%, SDF 5.75%, MSF and Bank Rate 6.25%, next MPC 3-5 February 2027",
+    "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335416 - PIB, 12 November 2026: CPI October 2026 at 6.09%, food 8.94%; November CPI due 14 December 2026",
+    "https://www.businesstoday.in/india/story/indias-inflation-likely-rose-to-6-3-in-november-on-elevated-food-prices-572956-2026-12-13 - 13 December 2026: Reuters poll of 36 economists, November CPI median estimate 6.30% (an estimate, not a release)"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/small-savings-reset-board/",
+  "hub_url": "https://skm-lab.pages.dev/builds/trackers/small-savings-reset-board/",
+  "promote": "Copy index.html, spec.md and draft.md into digipincode-india as /small-savings-reset-board/, replace the staging noindex with the site's robots policy, add the WebApplication + FAQPage + BreadcrumbList JSON-LD graph from spec.md, link it from the post-office category pages and from every pincode page that lists a post office, and wire the rate-alert signup. Dev must confirm the post-office category route exists before the CTA ships. Refresh on four dates: the CPI print (monthly), the quarterly DEA notification (by 31 Dec 2026 for Q4 FY27), each MPC decision, and 31 March.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
