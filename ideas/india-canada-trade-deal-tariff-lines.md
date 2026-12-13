@@ -1,6 +1,6 @@
-# India-Canada trade deal, 11-12 December - the tariff line items that move (NEW NICHE)
+# India-Canada CEPA, concluded 12-13 December - the 97.77% tariff lines and the 180-day wait for the schedule (NEW NICHE)
 
-**Verdict given:** WEAK · **Notion score:** 20/45 · **Revival score:** 2/10
+**Verdict given:** PARK (was WEAK) · **Notion score:** 29/45 · **Revival score:** 4/10
 **Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 10 days
 
 ## Where it would live
@@ -44,9 +44,13 @@ A 'tariff line item with both schedules side by side' table component, which is 
 
 **Revisit after:** 2027-12-31 - only if the owner has bought or built a trade-data property by then
 
-## Revival score: 2/10
+## Refresh - 13 December 2026
 
-Reason: Revival 2: the event is real and dated, but the portfolio has no trade surface and the deal text lands after the news window. Not buildable without a new business.
+The deal is concluded, not merely discussed. Modi and Carney closed CEPA negotiations in Ottawa on 12-13 December: bilateral trade target of CAD 70 billion (~USD 48 billion) by 2030, and Canada eliminating tariffs on 97.77% of Indian tariff lines, with signature expected in 2027 (Indian Express live blog and Moneycontrol, 13 December 2026). The HS-line schedule is still unpublished, so the table still cannot be built honestly - but the window has moved from ten days to about six months. Verdict moved WEAK to PARK.
+
+## Revival score: 4/10
+
+Reason: the conclusion gives a real date and a real number - 97.77% of tariff lines - but the schedule lands with the signature, and the portfolio still has no trade surface. Worth watching, not building.
 
 ## Carried from the Notion card
 

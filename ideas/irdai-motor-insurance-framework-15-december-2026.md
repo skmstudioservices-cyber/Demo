@@ -1,6 +1,6 @@
 # Motor insurance turns structured on 15 December — and there is no insurance site to hold the page
 
-**Verdict given:** WEAK · **Notion score:** 24/45 · **Revival score:** 3/10
+**Verdict given:** BUILD NEXT (was WEAK) · **Notion score:** 30/45 · **Revival score:** 7/10
 **Tier:** T2 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 13 days
 
 ## Where it would live
@@ -41,6 +41,14 @@ Read the circular before deciding anything. If it touches renewal paperwork, bui
 **Reusable as:** A 'what to carry' checklist block on a garage page — five items, each dated — reusable for any renewal-driven query.
 
 **Revisit after:** 2027-01-15 — after the 15 December effective date, check whether the circular said anything a garage page can use
+
+## Refresh - 13 December 2026, two days before go-live
+
+The circular is read. IRDAI/CIR/MOT/10/2026 of 2 November 2026 sets four sections - third-party liability (mandatory), legal liability to occupants including pillion riders and employees (optional), personal accident (owner mandatory, occupants optional), own damage (optional) - with uniform wordings, a mandatory customer option form and a Customer Information Sheet, in force **15 December 2026**, and policies available on **Bima Sugam from the same date**.
+
+Occupant cover excludes the owner and immediate family and is capped at the registered seating capacity; existing policyholders can add it mid-term by endorsement from the insurer that issued the third-party policy (Moneycontrol, 10 December 2026).
+
+The buildable asset is therefore not an insurance page: it is a four-tick option decoder on skmtools that says what a renewal is and is not buying. Four hours. The card is now BUILD NEXT 30/45; this record stays only because a BUILD NEXT card does not belong in the library, and should be re-read on 15 December.
 
 ## Carried from the Notion card
 
