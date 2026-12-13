@@ -1,7 +1,7 @@
 # The December exam-centre board, 14-31 December - seven exam days on a site with no footprint (examcentrenearme)
 
 **Verdict:** PARK · **Original score:** 30/45 · **Revival:** 6/10 · **Tier:** T2 · **Window:** 18 days
-**Notion card:** see pipeline
+**Notion card:** https://app.notion.com/p/435d732a925f81a08dbeea142e685f33
 **Source trend:** https://exampilot.ai/guides/exam-calendar-2027
 
 ## Where it would live

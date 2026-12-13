@@ -1,7 +1,7 @@
 # What the India-Canada CEPA changes at your kirana - and the nine lines it leaves alone (NEW NICHE)
 
 **Verdict:** WEAK · **Original score:** 28/45 · **Revival:** 5/10 · **Tier:** T0 · **Window:** 30 days
-**Notion card:** see pipeline
+**Notion card:** https://app.notion.com/p/42dd732a925f81a68823c9f33e566878
 **Source trend:** https://timesofindia.indiatimes.com/business/india-business/india-canada-trade-deal-announced-zero-tariffs-for-almost-all-indian-exports-50-billion-target-top-10-things-to-know-pm-narendra-modi/articleshow/136691690.cms
 
 ## Where it would live

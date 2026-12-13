@@ -1,7 +1,7 @@
 # Is your router one of them? The mt_wifi lookup that cannot honestly be built yet (NEW NICHE)
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 4/10 · **Tier:** T0 · **Window:** 14 days
-**Notion card:** see pipeline
+**Notion card:** https://app.notion.com/p/435d732a925f815d950bd9b3c68f430f
 **Source trend:** https://www.openwall.com/lists/oss-security/2026/12/12/5
 
 ## Where it would live

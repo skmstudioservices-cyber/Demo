@@ -1,7 +1,7 @@
 # Announced versus built - the Indian data-centre gap, and the FT finding that half of Texas has no customer (NEW NICHE)
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T4 · **Window:** 90 days
-**Notion card:** see pipeline
+**Notion card:** https://app.notion.com/p/435d732a925f81dfa99bc55a30c4d22c
 **Source trend:** https://news.ycombinator.com/front?day=2026-12-12
 
 ## Where it would live

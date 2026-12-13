@@ -1,7 +1,7 @@
 # Winter route status - the avalanche alert, the cancelled Leh flights and the one-way Srinagar-Leh highway (railwaystationnearme / busstationnearme)
 
 **Verdict:** PARK · **Original score:** 29/45 · **Revival:** 5/10 · **Tier:** T0 · **Window:** 5 days
-**Notion card:** see pipeline
+**Notion card:** https://app.notion.com/p/435d732a925f812cb041f734c47bb9f1
 **Source trend:** https://www.educationtimes.com/news/current-affairs-today-13-december-2026-important-national-and-international-news-updates/articleshow/136688354.cms
 
 ## Where it would live
