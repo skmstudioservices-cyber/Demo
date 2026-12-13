@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The second-Saturday ration camp board — next date, the rule, and the load per desk (Tamil Nadu)</title>
+<meta name="description" content="Tamil Nadu holds family-card grievance camps on the second Saturday of every month, 10 am to 1 pm. Enter a date and a district to get the next camp date, the days left, and how many cards each camp desk would carry.">
+<style>
+:root{
+  --paper:#f4efe3; --paper-2:#e9e1cd; --card:#fbf7ec;
+  --ink:#161a2b; --dim:#5d5c52; --rule:#cfc4a9; --rule-hard:#b3a687;
+  --indigo:#26356e; --indigo-soft:#dde0ee;
+  --saffron:#b1650f; --saffron-soft:#f2e2c6;
+  --green:#2c5d45; --green-soft:#d8e4d5;
+  --mono:"IBM Plex Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#12141d; --paper-2:#1a1d29; --card:#1d212e;
+    --ink:#ece7d9; --dim:#a09d90; --rule:#2f3444; --rule-hard:#454b5e;
+    --indigo:#9fb0e8; --indigo-soft:#252c44;
+    --saffron:#e2a95f; --saffron-soft:#33281a;
+    --green:#8fc0a2; --green-soft:#1f2e26;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.62 var(--serif);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(0,0,0,.022) 31px 32px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(255,255,255,.022) 31px 32px)}}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--indigo);text-underline-offset:2px}
+code,.mono{font-family:var(--mono)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+.masthead{padding:44px 0 30px;border-bottom:2px solid var(--ink);position:relative}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);margin-bottom:16px}
+h1{font-size:clamp(2rem,5.2vw,3.3rem);line-height:1.02;letter-spacing:-.025em;font-weight:400;margin:0 0 18px;max-width:20ch}
+h1 em{font-style:italic;color:var(--indigo)}
+.dek{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font:600 10px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--rule-hard);color:var(--ink);padding:7px 10px;border-radius:1px;background:var(--card)}
+.chip.on{border-color:var(--saffron);color:var(--saffron);background:var(--saffron-soft)}
+
+/* ---------- hero clock ---------- */
+.clock{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;border:1px solid var(--rule-hard);background:var(--card);margin:30px 0 0}
+.stamp{padding:26px 24px;border-right:1px dashed var(--rule-hard);background:var(--paper-2)}
+.stamp .lbl{font:600 9.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.stamp .d{font:400 2.5rem/1 var(--mono);letter-spacing:-.03em;color:var(--indigo)}
+.stamp .d small{display:block;font-size:.85rem;letter-spacing:.06em;color:var(--dim);margin-top:8px}
+.stamp .t{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);margin-top:16px}
+.verdict{padding:26px 26px}
+.verdict .big{font:400 clamp(2.6rem,7vw,4.2rem)/.95 var(--mono);letter-spacing:-.04em;color:var(--saffron);margin:0}
+.verdict .big .lbl2{font-size:.34em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-top:10px;font-family:var(--mono)}
+.verdict p{margin:16px 0 0;font-size:1rem;max-width:44ch}
+.verdict .said{color:var(--dim);font-size:.9rem;border-left:2px solid var(--rule-hard);padding-left:12px;margin-top:18px}
+
+/* ---------- calculator ---------- */
+.panel{margin-top:34px;border-top:1px solid var(--rule-hard);padding-top:26px}
+.panel h2{font-size:1.35rem;font-weight:400;letter-spacing:-.01em;margin:0 0 6px}
+.panel .sub{color:var(--dim);font-size:.93rem;margin:0 0 20px;max-width:60ch}
+.calcgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:34px;align-items:start}
+label{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+input[type=date],input[type=number],select{
+  width:100%;padding:11px 12px;font:15px/1 var(--mono);color:var(--ink);background:var(--card);
+  border:1px solid var(--rule-hard);border-radius:1px;appearance:none;
+}
+input:focus,select:focus{outline:2px solid var(--indigo);outline-offset:1px}
+.field{margin-bottom:18px}
+.hint{font-size:.8rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+.results{border-left:2px solid var(--saffron);padding-left:22px}
+.res{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)}
+.res:last-of-type{border-bottom:none}
+.res .k{font-size:.95rem}
+.res .k span{display:block;font-size:.78rem;color:var(--dim);line-height:1.4;margin-top:2px}
+.res .v{font:400 1.32rem/1 var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.res .v.hot{color:var(--saffron)}
+.readout{margin-top:16px;padding:14px 16px;background:var(--indigo-soft);border-left:2px solid var(--indigo);font-size:.93rem}
+.readout strong{font-family:var(--mono);font-weight:600}
+
+/* ---------- calendar ---------- */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1px;background:var(--rule-hard);border:1px solid var(--rule-hard);margin-top:22px}
+.cal .m{background:var(--card);padding:13px 14px}
+.cal .m .mn{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.cal .m .md{font:400 1.35rem/1.1 var(--mono);margin-top:8px;letter-spacing:-.02em}
+.cal .m .dy{font-size:.76rem;color:var(--dim);margin-top:3px}
+.cal .m.next{background:var(--saffron-soft)}
+.cal .m.next .md{color:var(--saffron)}
+.cal .m.past .md{color:var(--dim);text-decoration:line-through;text-decoration-thickness:1px}
+
+/* ---------- table ---------- */
+.tblwrap{margin-top:20px;max-height:520px;overflow:auto;border:1px solid var(--rule-hard)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--rule-hard);z-index:2}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--rule)}
+tbody tr:nth-child(even){background:rgba(0,0,0,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.025)}}
+tbody tr:hover{background:var(--saffron-soft)}
+tbody tr.hi{background:var(--indigo-soft)}
+td.r,th.r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tfoot td{padding:11px 12px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-top:2px solid var(--ink);background:var(--paper-2)}
+
+/* ---------- lists ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:20px}
+ol.steps,ul.plain{padding-left:0;list-style:none;margin:0}
+ol.steps li,ul.plain li{padding:9px 0 9px 30px;border-bottom:1px solid var(--rule);position:relative;font-size:.95rem}
+ol.steps{counter-reset:s}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;font:600 10px/1.5 var(--mono);color:var(--saffron);width:18px}
+ul.plain li::before{content:"—";position:absolute;left:0;top:9px;color:var(--saffron);font-family:var(--mono)}
+
+.note{margin-top:26px;padding:16px 18px;border:1px solid var(--saffron);background:var(--saffron-soft);font-size:.93rem}
+.note b{font-family:var(--mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--saffron)}
+
+/* ---------- method / formula ---------- */
+.formula{margin-top:18px;background:var(--paper-2);border:1px solid var(--rule-hard);padding:18px 20px;font:13px/1.85 var(--mono);white-space:pre-wrap;overflow-x:auto}
+.formula b{color:var(--indigo);font-weight:600}
+
+/* ---------- faq ---------- */
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-size:1rem;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);color:var(--saffron);font-size:.95rem;width:14px;flex:none}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0 26px;color:var(--dim);font-size:.94rem}
+
+/* ---------- sources ---------- */
+.src{width:100%;border-collapse:collapse;margin-top:18px;font-size:.86rem}
+.src td{padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.src td:last-child{white-space:nowrap;font-family:var(--mono);font-size:.78rem;color:var(--dim);text-align:right;padding-right:0}
+
+/* ---------- money ---------- */
+.money{margin-top:36px;border:1px solid var(--ink);background:var(--card);padding:24px 26px}
+.money h2{font-size:1.2rem;margin:0 0 8px;font-weight:400}
+.money p{margin:0 0 14px;font-size:.95rem;color:var(--dim)}
+.money .links{display:flex;gap:9px;flex-wrap:wrap}
+.money a{font:600 10.5px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;text-decoration:none;border:1px solid var(--rule-hard);padding:11px 14px;color:var(--ink)}
+.money a.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+@media (prefers-color-scheme:dark){.money a.primary{color:#12141d}}
+
+footer{margin-top:44px;border-top:2px solid var(--ink);padding-top:18px;font-size:.84rem;color:var(--dim)}
+@media (max-width:760px){
+  .clock{grid-template-columns:1fr}
+  .stamp{border-right:none;border-bottom:1px dashed var(--rule-hard)}
+  .calcgrid{grid-template-columns:1fr;gap:24px}
+  .results{border-left:none;border-top:2px solid var(--saffron);padding-left:0;padding-top:16px}
+  .two{grid-template-columns:1fr;gap:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">Tamil Nadu · PDS family card · monthly grievance camp</div>
+  <h1>The second Saturday board — <em>when is the next camp, and how much can one desk carry?</em></h1>
+  <p class="dek">Tamil Nadu runs a family-card grievance camp on the second Saturday of every month, 10&nbsp;am to 1&nbsp;pm, at every taluk supply office and at Chennai's 19 zonal Assistant Commissioner offices. The dates are not announced one by one — they follow a rule. This page applies the rule, prints the next date, and divides the state's 2.29 crore cards by the desks that have to serve them.</p>
+  <div class="chips">
+    <span class="chip on">Second Saturday, every month</span>
+    <span class="chip">10:00 – 13:00</span>
+    <span class="chip">No fee</span>
+    <span class="chip">19 Chennai zones</span>
+    <span class="chip">318 taluks</span>
+    <span class="chip">2,28,83,336 cards</span>
+  </div>
+</header>
+
+<section class="clock">
+  <div class="stamp">
+    <div class="lbl">Next camp</div>
+    <div class="d" id="nextDate">—</div>
+    <div class="t" id="nextDay">—</div>
+    <div class="t" style="color:var(--dim)" id="lastCamp">—</div>
+  </div>
+  <div class="verdict">
+    <p class="big"><span id="daysNum">—</span><span class="lbl2">days to the next camp</span></p>
+    <p id="verdictLine">Reading your device clock…</p>
+    <p class="said">Every other page reports a camp that has already happened. This one computes the next one, from the rule, and says so: the date below is <b>computed</b>, not announced. Confirm it with your taluk office before you travel.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Run it for your district</h2>
+  <p class="sub">Change the date and the district. The card count is the department's own figure as on 31 July 2026; the desks are yours to set, because the number of camp counters differs by district.</p>
+  <div class="calcgrid">
+    <div>
+      <div class="field">
+        <label for="inDate">Date to count from</label>
+        <input type="date" id="inDate">
+        <p class="hint">Defaults to today on your device. Pick any date to see which camp that date would send you to.</p>
+      </div>
+      <div class="field">
+        <label for="inDistrict">District</label>
+        <select id="inDistrict"></select>
+        <p class="hint">Chennai is two supply districts — North and South — served by 19 zonal offices between them.</p>
+      </div>
+      <div class="field">
+        <label for="inDesks">Camp desks in your district</label>
+        <input type="number" id="inDesks" min="1" max="999" step="1" value="19">
+        <p class="hint">Chennai: 19 zonal Assistant Commissioner offices (DIPR press release, 8 Dec 2026). Elsewhere: the number of taluk supply offices in your district.</p>
+      </div>
+    </div>
+    <div class="results">
+      <div class="res"><div class="k">Next camp <span>the date this page computes</span></div><div class="v hot" id="rNext">—</div></div>
+      <div class="res"><div class="k">Days from your date <span>midnight to midnight</span></div><div class="v" id="rDays">—</div></div>
+      <div class="res"><div class="k">Family cards in the district <span>as on 31 Jul 2026, policy note</span></div><div class="v" id="rCards">—</div></div>
+      <div class="res"><div class="k">Cards per desk per camp <span>district cards ÷ desks</span></div><div class="v" id="rPerDesk">—</div></div>
+      <div class="res"><div class="k">Camp minutes per card <span>180 minutes ÷ cards per desk</span></div><div class="v" id="rMins">—</div></div>
+      <div class="res"><div class="k">Share of the state's cards <span>district ÷ 2,28,83,336</span></div><div class="v" id="rShare">—</div></div>
+      <div class="readout" id="readout">—</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>The next twelve camps</h2>
+  <p class="sub">Computed for the twelve months from this month. The December 2026 camp was held on 12 December; the next one is in January.</p>
+  <div class="cal" id="cal"></div>
+</section>
+
+<section class="panel">
+  <h2>Every district, and what one camp desk carries</h2>
+  <p class="sub">Card counts are the Food and Consumer Protection Department's policy note for 2026–27, table 1.1, position as on 31 July 2026. The last column divides each district's cards by the state average of 318 taluk desks, so districts can be compared with each other even though their own desk counts differ.</p>
+  <div class="tblwrap">
+    <table id="distTable">
+      <thead><tr><th>District</th><th class="r">Family cards</th><th class="r">Share of state</th><th class="r">Per taluk desk at state average</th></tr></thead>
+      <tbody></tbody>
+      <tfoot><tr><td>State</td><td class="r" id="fTotal">—</td><td class="r">100.00%</td><td class="r" id="fAvg">—</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>What the camp actually does — and what it cannot</h2>
+  <div class="two">
+    <div>
+      <label>Services on offer</label>
+      <ul class="plain">
+        <li>New family card application</li>
+        <li>Adding a name — spouse, newborn, dependent</li>
+        <li>Deleting a name, or correcting name and address</li>
+        <li>Registering or changing the mobile number</li>
+        <li>Duplicate card for a lost or damaged one</li>
+        <li>Authorisation certificate, so someone else can collect rations for a housebound senior</li>
+        <li>Complaints against a fair price shop</li>
+      </ul>
+    </div>
+    <div>
+      <label>Carry these</label>
+      <ol class="steps">
+        <li>The family card or smart card itself</li>
+        <li>Aadhaar of the members being added or changed</li>
+        <li>Address proof, if the address is changing</li>
+        <li>Birth certificate or equivalent, for a name addition</li>
+        <li><b>The phone holding the registered number</b> — the service is completed only through an OTP sent to it</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note">
+    <b>The OTP rule is the one that sends people home</b>
+    The department has stated that card services at the camp are processed only through a password (OTP) sent to the registered mobile number, so the cardholder must attend with that phone. If the registered number is dead, correcting the number is itself one of the camp's services — but it still needs the phone in hand for verification. (DIPR press release 1199, 8 Dec 2026; LiveChennai, 10 Dec 2026.)
+  </div>
+</section>
+
+<section class="panel">
+  <h2>The rule, written out</h2>
+  <p class="sub">The camp date is not a published calendar. It is the second Saturday of the month, so it can be derived for any month, including months the department has not yet announced. That is the whole computation on this page.</p>
+  <div class="formula"><b>dow(y, m, 1)</b>        weekday of the 1st, Sunday = 0 … Saturday = 6
+<b>firstSat(y, m)</b>   1 + ((6 − dow(y, m, 1)) mod 7)
+<b>camp(y, m)</b>        firstSat(y, m) + 7
+<b>nextCamp(t)</b>       camp(t.year, t.month) if that date ≥ t, else camp(next month)
+<b>days(t)</b>           nextCamp(t) − t, in whole days
+<b>perDesk(d, k)</b>     d.cards ÷ k
+<b>minutesPerCard</b>    180 ÷ perDesk(d, k)        (camp runs 10:00–13:00)
+
+Worked example, 14 December 2026, Chennai (North + South), 19 desks:
+  1 Jan 2027 is a Friday → dow = 5 → firstSat = 1 + ((6 − 5) mod 7) = 2
+  camp = 2 + 7 = <b>9 January 2027</b>;  days = 17 (to 31 Dec) + 9 = <b>26</b>
+  cards = 10,95,507 + 11,80,936 = <b>22,76,443</b>
+  perDesk = 22,76,443 ÷ 19 = <b>1,19,813</b>
+  minutesPerCard = 180 ÷ 119,813 = <b>0.0015 min</b>, about a tenth of a second</div>
+</section>
+
+<section class="panel">
+  <h2>Questions people ask at the counter</h2>
+  <details><summary>Is the camp on the 12th of every month?</summary><p>No. It is the second <em>Saturday</em>, which moves between the 8th and the 14th. In December 2026 it fell on the 12th; in January 2027 it falls on the 9th; in February 2027, on the 13th. The board above computes it rather than quoting a date.</p></details>
+  <details><summary>Is there a fee?</summary><p>No. News18 Tamil (11 December 2026) reports that the services at the camp are free. Applications for a new card are handled at the camp; approval is a separate decision by the department, and this page makes no claim about who will be approved.</p></details>
+  <details><summary>I missed this month's camp. Do I have to wait a month?</summary><p>For a card correction at a camp, yes — the next camp is the second Saturday of the following month. Routine services such as a duplicate card or an address change can also be started at your taluk supply office or on the TNPDS portal on a working day; the camp is the one day when the grievance window is open without an appointment.</p></details>
+  <details><summary>Where exactly is my camp?</summary><p>In Chennai, at the zonal Assistant Commissioner office for your zone — 19 of them. Outside Chennai, at your taluk supply office or the taluk office where the camp is held. The camp is held at every taluk, so your taluk is your location. The district pages on rationcardofficernearme carry the office address.</p></details>
+  <details><summary>Why does the page divide cards by desks at all?</summary><p>Because it is the only public arithmetic that says something the announcement does not: how thin the camp is. Chennai carries 9.95% of the state's cards across 19 zonal desks — 1,19,813 cards per desk, against a state average of 71,960 per taluk desk. A three-hour camp cannot see that caseload, which is why the camp is a grievance window and not a service counter for everyone.</p></details>
+  <details><summary>Does a correct card affect anything else?</summary><p>Yes. News18 Tamil (11 December 2026) links card corrections to the Pongal gift hamper and the Kalaignar Magalir Urimai Thogai, both of which are matched against card and Aadhaar details. That is a report, not a rule this page can verify for your case.</p></details>
+</section>
+
+<section class="panel">
+  <h2>Sources</h2>
+  <table class="src">
+    <tr><td>Camp is held on the second Saturday of every month, 10:00–13:00, at all taluk offices — Coimbatore district, December camp 12.12.2026</td><td>coimbatore.nic.in<br>10 Dec 2026</td></tr>
+    <tr><td>Chennai: camps at the 19 zonal Assistant Commissioner offices of the Food and Consumer Protection Department, 12.12.2026, 10:00–13:00; services processed only through OTP to the registered mobile</td><td>DIPR Tamil Nadu, press release 1199<br>8 Dec 2026</td></tr>
+    <tr><td>Services list: new card, name addition and deletion, address and mobile change, duplicate card, senior-citizen authorisation, fair price shop complaints</td><td>Asianet News Tamil<br>12 Dec 2026</td></tr>
+    <tr><td>No fee for camp services; card corrections linked to the Pongal gift hamper and Kalaignar Magalir Urimai Thogai</td><td>News18 Tamil<br>11 Dec 2026</td></tr>
+    <tr><td>Family cards 2,28,83,336 covering 7,01,29,127 beneficiaries as on 31.07.2026, with the district table used above</td><td>Food &amp; Consumer Protection Dept, Policy Note 2026–27, table 1.1</td></tr>
+    <tr><td>39 supply districts (Chennai split North/South), 318 taluks</td><td>TNPDS portal figures<br>read 14 Dec 2026</td></tr>
+    <tr><td>99.99% of beneficiaries have a mobile number linked, 99.83% Aadhaar</td><td>Policy Note 2026–27</td></tr>
+  </table>
+</section>
+
+<section class="money">
+  <h2>The office is the answer, not the date</h2>
+  <p>The date tells you when. The office tells you where — and that is the part people actually search for the morning of the camp.</p>
+  <div class="links">
+    <a class="primary" href="/rationcardofficernearme.html">Ration office near me</a>
+    <a href="/rationcardofficernearme.html">District and taluk pages</a>
+    <a href="/digipincode/">Find the taluk office by pincode</a>
+  </div>
+</section>
+
+<footer>
+  <p>Staging build — not indexed, not promoted. Dates on this page are computed from the second-Saturday rule and labelled as computed; the department's own announcement always overrides this page. Card counts are the 31 July 2026 position and are not live.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var DAY = 86400000;
+  var STATE_TOTAL = 22883336, STATE_TALUKS = 318, CAMP_MINUTES = 180;
+
+  // Policy Note 2026-27, table 1.1 — family cards as on 31.07.2026
+  var DISTRICTS = [
+    ["Ariyalur",254100],["Chengalpet",460641],["Coimbatore",1170186],["Cuddalore",796553],
+    ["Dharmapuri",478475],["Dindigul",705908],["Erode",765972],["Kallakurichi",451562],
+    ["Kanchipuram",422707],["Kanyakumari",585133],["Karur",341855],["Krishnagiri",584371],
+    ["Madurai",988114],["Mayiladuthurai",289618],["Nagapattinam",220114],["Namakkal",552161],
+    ["The Nilgiris",220130],["North Chennai",1095507],["Perambalur",195978],["Pudukkottai",500475],
+    ["Ramanathapuram",407594],["Ranipet",356049],["Salem",1122539],["Sivagangai",422894],
+    ["South Chennai",1180936],["Tenkasi",485324],["Thanjavur",717468],["Theni",439570],
+    ["Thiruchirapalli",861148],["Thiruvallur",656207],["Thiruvannamalai",793509],["Thiruvarur",398236],
+    ["Tirunelveli",520709],["Tirupathur",341912],["Tiruppur",826480],["Tuticorin",555219],
+    ["Vellore",462422],["Viluppuram",634409],["Virudhunagar",621151]
+  ];
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+  function fmt(n){ return n.toLocaleString("en-IN"); }
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+
+  function dowFirst(y,m){ return new Date(y, m-1, 1).getDay(); }
+  function firstSat(y,m){ return 1 + (((6 - dowFirst(y,m)) % 7) + 7) % 7; }
+  function campDate(y,m){ return new Date(y, m-1, firstSat(y,m) + 7); }
+
+  function nextCamp(t){
+    var c = campDate(t.getFullYear(), t.getMonth()+1);
+    if (c.getTime() >= t.getTime()) return c;
+    var y = t.getFullYear(), m = t.getMonth()+2;
+    if (m > 12){ m = 1; y += 1; }
+    return campDate(y, m);
+  }
+  function prevCamp(t){
+    var c = campDate(t.getFullYear(), t.getMonth()+1);
+    if (c.getTime() < t.getTime()) return c;
+    var y = t.getFullYear(), m = t.getMonth();
+    if (m < 1){ m = 12; y -= 1; }
+    return campDate(y, m);
+  }
+  function dayDiff(a,b){ return Math.round((b.getTime() - a.getTime()) / DAY); }
+  function longDate(d){ return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+  function shortDate(d){ return pad(d.getDate()) + " " + MONTHS[d.getMonth()].slice(0,3) + " " + d.getFullYear(); }
+
+  function readDate(){
+    var v = document.getElementById("inDate").value;
+    if (!v) { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+    var p = v.split("-");
+    return new Date(+p[0], +p[1]-1, +p[2]);
+  }
+  function districtCards(){
+    var v = document.getElementById("inDistrict").value;
+    if (v === "CHENNAI") return 1095507 + 1180936;
+    for (var i=0;i<DISTRICTS.length;i++) if (DISTRICTS[i][0] === v) return DISTRICTS[i][1];
+    return STATE_TOTAL;
+  }
+
+  function render(){
+    var t = readDate();
+    var c = nextCamp(t);
+    var d = dayDiff(t, c);
+    var cards = districtCards();
+    var desks = Math.max(1, parseInt(document.getElementById("inDesks").value,10) || 1);
+    var perDesk = cards / desks;
+    var mins = CAMP_MINUTES / perDesk;
+    var share = cards / STATE_TOTAL * 100;
+    var stateAvg = STATE_TOTAL / STATE_TALUKS;
+
+    document.getElementById("nextDate").innerHTML = c.getDate() + " " + MONTHS[c.getMonth()].slice(0,3) +
+      "<small>" + c.getFullYear() + "</small>";
+    document.getElementById("nextDay").textContent = DAYS[c.getDay()] + " · 10:00–13:00";
+    var p = prevCamp(t);
+    document.getElementById("lastCamp").textContent = "Previous camp: " + shortDate(p);
+    document.getElementById("daysNum").textContent = d;
+
+    var line;
+    if (d === 0) line = "The camp is today. It runs 10:00 to 13:00 — take the phone holding your registered number.";
+    else if (d === 1) line = "The camp is tomorrow, " + DAYS[c.getDay()] + ", 10:00 to 13:00.";
+    else if (d <= 7) line = "This week: the camp is on " + DAYS[c.getDay()] + ", " + longDate(c) + ", 10:00 to 13:00.";
+    else line = "The next camp is " + d + " days away, on " + DAYS[c.getDay()] + ", " + longDate(c) + ", 10:00 to 13:00.";
+    document.getElementById("verdictLine").textContent = line;
+
+    document.getElementById("rNext").textContent = shortDate(c);
+    document.getElementById("rDays").textContent = d;
+    document.getElementById("rCards").textContent = fmt(cards);
+    document.getElementById("rPerDesk").textContent = fmt(Math.round(perDesk));
+    document.getElementById("rMins").textContent = mins >= 1 ? mins.toFixed(2) + " min" : (mins*60).toFixed(2) + " s";
+    document.getElementById("rShare").textContent = share.toFixed(2) + "%";
+
+    var ratio = perDesk / stateAvg;
+    var ro = document.getElementById("readout");
+    ro.innerHTML = "At <strong>" + desks + "</strong> desk" + (desks===1?"":"s") + ", this district carries <strong>" +
+      fmt(Math.round(perDesk)) + "</strong> cards per desk per camp — <strong>" + ratio.toFixed(2) +
+      "×</strong> the state average of <strong>" + fmt(Math.round(stateAvg)) +
+      "</strong> (2,28,83,336 ÷ 318 taluks). The camp's 180 minutes divide into <strong>" +
+      (mins >= 1 ? mins.toFixed(2) + " minutes" : (mins*60).toFixed(2) + " seconds") +
+      "</strong> per card if every cardholder in the district turned up once. That is arithmetic, not a forecast: most cards need nothing.";
+
+    buildCalendar(t, c);
+    highlightRow();
+  }
+
+  function buildCalendar(t, next){
+    var host = document.getElementById("cal");
+    host.innerHTML = "";
+    var y = t.getFullYear(), m = t.getMonth()+1;
+    for (var i=0;i<12;i++){
+      var yy = y, mm = m + i;
+      while (mm > 12){ mm -= 12; yy += 1; }
+      var c = campDate(yy, mm);
+      var el = document.createElement("div");
+      el.className = "m" + (dayDiff(t,c) === dayDiff(t,next) ? " next" : "") + (c.getTime() < t.getTime() ? " past" : "");
+      el.innerHTML = '<div class="mn">' + MONTHS[mm-1] + " " + yy + '</div><div class="md">' +
+        c.getDate() + " " + MONTHS[mm-1].slice(0,3) + '</div><div class="dy">' + DAYS[c.getDay()] + '</div>';
+      host.appendChild(el);
+    }
+  }
+
+  function buildTable(){
+    var tb = document.querySelector("#distTable tbody");
+    var stateAvg = STATE_TOTAL / STATE_TALUKS;
+    DISTRICTS.forEach(function(r){
+      var tr = document.createElement("tr");
+      tr.dataset.name = r[0];
+      tr.innerHTML = "<td>" + r[0] + '</td><td class="r">' + fmt(r[1]) +
+        '</td><td class="r">' + (r[1]/STATE_TOTAL*100).toFixed(2) +
+        '%</td><td class="r">' + fmt(Math.round(r[1]/STATE_TALUKS)) + "</td>";
+      tb.appendChild(tr);
+    });
+    document.getElementById("fTotal").textContent = fmt(STATE_TOTAL);
+    document.getElementById("fAvg").textContent = fmt(Math.round(stateAvg));
+  }
+  function highlightRow(){
+    var v = document.getElementById("inDistrict").value;
+    var rows = document.querySelectorAll("#distTable tbody tr");
+    for (var i=0;i<rows.length;i++){
+      var n = rows[i].dataset.name;
+      var on = (v === "CHENNAI") ? (n === "North Chennai" || n === "South Chennai") : (n === v);
+      rows[i].classList.toggle("hi", on);
+    }
+  }
+
+  // build district select
+  var sel = document.getElementById("inDistrict");
+  var og = document.createElement("optgroup"); og.label = "Chennai (both supply districts)";
+  var o0 = document.createElement("option"); o0.value = "CHENNAI"; o0.textContent = "Chennai — North + South"; og.appendChild(o0); sel.appendChild(og);
+  var og2 = document.createElement("optgroup"); og2.label = "Districts";
+  DISTRICTS.forEach(function(r){
+    var o = document.createElement("option"); o.value = r[0]; o.textContent = r[0] + " (" + fmt(r[1]) + " cards)";
+    og2.appendChild(o);
+  });
+  sel.appendChild(og2);
+
+  var now = new Date();
+  document.getElementById("inDate").value = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate());
+
+  buildTable();
+  ["inDate","inDistrict","inDesks"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

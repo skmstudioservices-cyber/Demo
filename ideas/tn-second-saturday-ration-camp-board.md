@@ -1,9 +1,15 @@
 # Tamil Nadu's second-Saturday ration camp — the monthly board
 
-**Verdict:** PARK · **Score:** 38/45 · **Revival:** 4 · **Tier:** T2 · **Type:** Portfolio asset
+**Verdict:** SHIP NOW (was PARK) · **Score:** 38/45 · **Revival:** 8 · **Tier:** T3 · **Type:** Portfolio asset
 **Site:** rationcardofficernearme
 **Notion:** https://app.notion.com/p/435d732a925f81bca0e2de7385b2e8e8
 **Source:** Asianet News Tamil, *Tamil Nadu ration card camp services on second Saturday* — https://tamil.asianetnews.com/gallery/tamilnadu/tamil-nadu-ration-card-camp-services-second-saturday-n7ppv0b
+
+## Status — built 14 December 2026
+
+Built as `builds/trackers/ration-camp-board/` (prototype, spec, draft) and filed in the hub at `/builds/trackers/ration-camp-board/`. The fix was applied, not paid for: the build dropped the office list entirely and ships a **date engine** (second Saturday derived for any month) plus the department's own 39-row district card table. Nothing is scraped, so the blocker that parked it in December disappears.
+
+The linkable number: Chennai's 19 zonal camp desks carry **1,19,813 cards each** (22,76,443 ÷ 19), against a state average of 71,960 per taluk desk (2,28,83,336 ÷ 318) — 1.66×, and 0.09 seconds of camp time per card.
 
 ## What it is
 

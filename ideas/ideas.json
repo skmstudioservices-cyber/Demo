@@ -24633,12 +24633,12 @@
  {
   "slug": "tn-second-saturday-ration-camp-board",
   "title": "Tamil Nadu's second-Saturday ration camp — the monthly board (rationcardofficernearme)",
-  "verdict": "PARK",
+  "verdict": "SHIP NOW",
   "notion_score": 38,
-  "revival": 4,
+  "revival": 8,
   "tier": "T2",
   "type": "Portfolio asset",
-  "status": "Draft",
+  "status": "In build",
   "window_days": 45,
   "site": "rationcardofficernearme, fed by the digipincode pincode-to-office join. The office page is the money surface; the camp board is the returning visit.",
   "how_works": "Tamil Nadu runs ration-card service camps on the second Saturday of each month across 19 Chennai zones and every taluk office. The asset is a monthly board: the next camp date, what can be done there, and which office serves a pincode.",
@@ -24666,7 +24666,7 @@
   "source_trend": "https://tamil.asianetnews.com/gallery/tamilnadu/tamil-nadu-ration-card-camp-services-second-saturday-n7ppv0b",
   "source_date": "2026-12-12",
   "notion": "https://app.notion.com/p/435d732a925f81bca0e2de7385b2e8e8",
-  "revival_reason": "4 - the recurrence is perfect and the join already exists, but the office list is a scraping job and the host site has no measured demand. It becomes a 7 if the TNPDS office master turns out to be published as a clean list."
+  "revival_reason": "8 (raised 14 Dec 2026) - the fix was applied rather than paid for: the build dropped the office list entirely and ships a date engine plus the department's own 39-row district table, so the scraping blocker disappears. Built as builds/trackers/ration-camp-board/."
  },
  {
   "slug": "kohli-61-list-a-hundreds-no-sports-surface",
@@ -24871,5 +24871,118 @@
   "source_date": "2026-12-12",
   "notion": "",
   "revival_reason": "3 - the fact is clean and the date move is exactly what the radar is for, but there is no host, no audience and no money path, and this is the third customs record parked on that reasoning. A 3 because it becomes useful the moment a trade surface exists; not higher because nothing in the portfolio is moving toward one."
+ },
+ {
+  "slug": "chennai-19-zone-office-map-camp",
+  "title": "The 19 Chennai zonal offices — the address list the camp board deliberately did not build (PARK)",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 5,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Parked",
+  "window_days": 45,
+  "site": "rationcardofficernearme, Chennai city page. The zone is the unit a Chennai cardholder actually searches by, and the office address is the only thing the camp board does not compute.",
+  "how_works": "Chennai's camps are held at the 19 zonal Assistant Commissioner offices of the Food and Consumer Protection Department (DIPR press release 1199, 8 Dec 2026). Each zone covers a set of wards and holds a known card population. The asset is one table: zone name, office address, wards served, family cards in the zone — and a pin on a map. It is the missing half of the second-Saturday board, which computes the date but hands the address to the office page.",
+  "build": "Nine to eleven hours, and almost all of it is data: find the 19 addresses on the department or GCC site, geocode them, then split the 22,76,443 Chennai cards by zone. The card split is the blocker — the policy note publishes North and South Chennai only, not the 19 zones, so any per-zone count would be an estimate dressed as a fact.",
+  "build_hours": 10,
+  "money": "rationcardofficernearme Chennai page: listing enquiries from the stationery, photocopy and photo studios that sit outside these 19 offices and depend on camp-day footfall.",
+  "pros": [
+   "The zone is the search unit for Chennai; 'ration office near me chennai' is the phrase in the card",
+   "Nineteen rows is small enough to verify by hand",
+   "Every row is a map pin, which the near-me cluster already knows how to render",
+   "It completes the asset the camp board had to leave open"
+  ],
+  "cons": [
+   "The address list is not published as a single document; it is 19 separate references at best",
+   "Per-zone card counts do not exist publicly, so the table would be date and address only",
+   "OSM coverage of zonal Assistant Commissioner offices is unverified this run",
+   "rationcardofficernearme still has no measured Search Console footprint"
+  ],
+  "fix": "Ship the 19 rows as name, address and map pin with no card counts, and say plainly that the department publishes card totals only at district level. A verified address table with an honest gap beats a full table with an invented split. Build it as a section of the camp board, not as a separate page.",
+  "reuse_as": "A zone-to-office lookup that sits inside the camp board as a table, and doubles as the Chennai dataset for the rationcardofficernearme city page. One table, two surfaces, no new template.",
+  "revisit_after": "2027-01-20",
+  "keywords": "ration office near me chennai | ration card office chennai zone | assistant commissioner ration office chennai | ration card camp chennai 19 zones. No third-party volume obtained for this set this run.",
+  "data_needed": "19 zonal office names and addresses (department or GCC site); ward-to-zone mapping; OSM or Google geocode per address. Not needed and not available: per-zone card counts.",
+  "risk": "Low, but do not invent a per-zone card split. Publishing an estimated zone count as a fact would put a wrong number in front of people deciding whether to travel. Address errors are the real risk — verify each one against a government page, not an aggregator.",
+  "source_trend": "https://dipr.tn.gov.in/dipr_api/v1/uploads/tn_govt_press_release/DIPR-PR.NO.1199_-_Food_and_Consumer_Protection_Department_Press_Release_-_Date-08.12.2026.pdf",
+  "source_date": "2026-12-08",
+  "notion": "https://app.notion.com/p/435d732a925f81bca0e2de7385b2e8e8",
+  "revival_reason": "5 - a real gap and a short list, held back by the absence of a published address document and by the fact that the board already ships without it. Rises to 7 if the 19 addresses turn out to be listed on one department page."
+ },
+ {
+  "slug": "ration-card-camp-wait-time-log",
+  "title": "Camp-day wait times, crowd-reported — a rumour board on a government service (WEAK)",
+  "verdict": "WEAK",
+  "notion_score": 24,
+  "revival": 2,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Parked",
+  "window_days": 45,
+  "site": "rationcardofficernearme, if anywhere. The site answers where the office is; it has never carried user-reported conditions at an office.",
+  "how_works": "Readers report how long they waited at their camp, by office and by month. The page shows a median wait per office, a trend across camps, and a 'go early' recommendation. The hook is real: a three-hour window for 1,19,813 cards per Chennai zone means queues are the whole experience.",
+  "build": "Six hours for the form and the aggregate view. The hours are not the problem; the sample is. In the first month the table would be one or two reports per office, and a median of two is not a median.",
+  "build_hours": 6,
+  "money": "None directly. It would add return visits to the office pages, which is a listing argument, not a revenue line.",
+  "pros": [
+   "The queue is the thing people actually talk about after a camp",
+   "Cheap to build once the office list exists",
+   "Monthly cadence means the data refreshes itself if the audience is there"
+  ],
+  "cons": [
+   "No sample in month one, and a thin sample is worse than no table",
+   "Self-reported waits about a named government office are unverifiable claims about that office",
+   "Attracts complaints rather than answers; moderation load with no revenue behind it",
+   "rationcardofficernearme has no measured traffic to seed reports from"
+  ],
+  "fix": "Do not publish per-office medians. If it is built at all, publish a single state-level line — 'of N reports this camp, the median wait was M minutes' — with N always visible, and no office-level ranking until an office has at least 30 reports in a month. That threshold is the whole design.",
+  "reuse_as": "A one-question camp-day feedback widget on the office pages ('how long did you wait?'), feeding an internal service-quality note rather than a public leaderboard. Value to the owner, not to the reader.",
+  "revisit_after": "2027-06-30",
+  "keywords": "ration card camp waiting time | ration office queue chennai | ration card camp how long. No volume figure obtained; no tool queried for this set.",
+  "data_needed": "Reader submissions: office, date, arrival time, service completed, wait in minutes. Needs a threshold rule and a moderation policy before launch.",
+  "risk": "Medium. Named offices plus unverified complaints is a defamation surface, and a public wait-time ranking would read as an accusation against specific officials. Brand safety also rules out turning a public service into a complaint forum.",
+  "source_trend": "https://tamil.asianetnews.com/gallery/tamilnadu/tamil-nadu-ration-card-camp-services-second-saturday-n7ppv0b",
+  "source_date": "2026-12-12",
+  "notion": "https://app.notion.com/p/435d732a925f81bca0e2de7385b2e8e8",
+  "revival_reason": "2 - the underlying observation is sound and the build is cheap, but there is no seed audience, no sample, and the only interesting version ranks named government offices. Kept as a widget idea, not a page."
+ },
+ {
+  "slug": "pre-pongal-card-correction-deadline",
+  "title": "Correct the card before Pongal — the January camp that decides a gift hamper (PARK)",
+  "verdict": "PARK",
+  "notion_score": 34,
+  "revival": 7,
+  "tier": "T3",
+  "type": "Portfolio asset",
+  "status": "Parked",
+  "window_days": 30,
+  "site": "rationcardofficernearme. The card is the key to two named benefits, and the site already owns the office.",
+  "how_works": "News18 Tamil (11 Dec 2026) reports that correct family-card details matter for the Pongal gift hamper and the Kalaignar Magalir Urimai Thogai, both matched against card and Aadhaar data. The January camp on 9 January 2027 is the last camp before Pongal. The asset is a deadline page: what has to be correct, by which camp, and what to carry.",
+  "build": "Four hours on top of the camp board: one page, the two benefits named and attributed, the 9 January camp, and a checklist. It is a landing page, not a new engine.",
+  "build_hours": 4,
+  "money": "rationcardofficernearme office pages, with the Pongal deadline as the reason to visit in the first fortnight of January.",
+  "pros": [
+   "A dated reason to act, which the camp board does not have on its own",
+   "Two named benefits create far more urgency than 'card correction'",
+   "Reuses the camp board's date engine at near-zero cost",
+   "Peaks in the first two weeks of January, when the board is otherwise quiet"
+  ],
+  "cons": [
+   "The 2027 hamper distribution date is not published yet, so the page can only promise 'before Pongal'",
+   "Benefit eligibility is a department decision the page must not predict",
+   "Thirty-day window, and it collapses the moment Pongal passes",
+   "The link between card corrections and the hamper is a news report, not a government order read this run"
+  ],
+  "fix": "Publish it on 2 January 2027, not now, and write it as a dated notice: the 9 January camp, the five fields that must match, and the department's own statement quoted rather than paraphrased. Then let it decay to a redirect on the camp board after Pongal.",
+  "reuse_as": "An annual January page that becomes the camp board's seasonal header for two weeks each year, then reverts. The engine is shared, so the cost each year is one edit.",
+  "revisit_after": "2026-12-28",
+  "keywords": "pongal gift hamper ration card | ration card correction pongal 2027 | kalaignar magalir urimai ration card correction | ration card camp january 2027. No volume figure obtained; the seasonal spike is inferred from the news framing, not measured.",
+  "data_needed": "The 2027 Pongal gift hamper distribution dates and eligibility note from the department; the Kalaignar Magalir Urimai Thogai matching rule; confirmation of which card fields are checked.",
+  "risk": "Medium. Two welfare benefits, one of them cash. Attribute every claim to the department or to News18 Tamil with its date, and never state that a correction guarantees the benefit. No eligibility advice.",
+  "source_trend": "https://tamil.news18.com/photogallery/tamil-nadu/tamil-nadu-ration-card-grievance-camp-on-december-12-update-names-address-and-mobile-number-svd-pdp-local18-2273310.html",
+  "source_date": "2026-12-11",
+  "notion": "https://app.notion.com/p/435d732a925f81bca0e2de7385b2e8e8",
+  "revival_reason": "7 - the strongest seasonal hook in the cluster, four hours of work, and it reuses an engine that now exists. Held back only by the unpublished hamper date and by the rule that a welfare benefit must never be promised."
  }
 ]

@@ -1066,6 +1066,22 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>The second-Saturday ration camp board &mdash; 1,19,813 cards per Chennai zone</h2><span class="pill">staging</span></div>
+      <p class="concept">Tamil Nadu runs a family-card grievance camp on the second Saturday of every month, 10 am to 1 pm, at every taluk office and at Chennai's 19 zonal offices. The dates are never announced one at a time &mdash; they follow a rule. This page applies the rule, prints the next twelve camps, and divides the state's 2,28,83,336 cards by the desks that must serve them (rationcardofficernearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T3 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/ration-card-camp-second-saturday/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-28</dd></div>
+        <div><dt>Computes</dt><dd>firstSat = 1 + ((6 &minus; dow(1st)) mod 7); camp = firstSat + 7; nextCamp = this month's if not yet passed, else next month's; days = nextCamp &minus; today; perDesk = district cards &divide; desks; minutesPerCard = 180 &divide; perDesk; share = cards &divide; 2,28,83,336</dd></div>
+        <div><dt>Sample</dt><dd>14 Dec 2026, Chennai, 19 desks: 1 Jan 2027 is a Friday (dow 5) &rarr; firstSat = 1 + ((6&minus;5) mod 7) = 2 &rarr; camp = <b>9 Jan 2027</b>, 26 days out. Cards 10,95,507 + 11,80,936 = 22,76,443 &divide; 19 = <b>1,19,813 per desk</b>, against a 71,960 state average (2,28,83,336 &divide; 318) = 1.66&times;. 180 &divide; 1,19,813 = 0.090 s of camp time per card.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/ration-camp-board/">Open build</a>
+        <a href="/builds/trackers/ration-camp-board/spec.md">Spec</a>
+        <a href="/builds/trackers/ration-camp-board/draft.md">Draft</a>
+        <a href="/builds/trackers/ration-camp-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/ration-camp-board/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Small savings reset board — 7.10% PPF against 6.09% inflation</h2><span class="pill">staging</span></div>
       <p class="concept">The post office left every rate unchanged for ten quarters on 30 September 2026, then the RBI took the repo to 6.00% on 4 December and October inflation printed at 6.09%. Deflate all eleven schemes to today's rupees and apply the reader's slab (digipincode-india)</p>
       <dl>

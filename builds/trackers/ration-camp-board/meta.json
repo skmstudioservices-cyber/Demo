@@ -1,0 +1,28 @@
+{
+  "slug": "ration-camp-board",
+  "title": "The second-Saturday ration camp board — next date, and 1,19,813 cards per Chennai zone",
+  "concept": "Tamil Nadu's second-Saturday ration camp — the monthly board of 19 Chennai zones and every taluk office (rationcardofficernearme)",
+  "status": "staging",
+  "build_type": "trackers",
+  "target_site": "rationcardofficernearme",
+  "target_url_path": "/ration-card-camp-second-saturday/",
+  "tier": "T3",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-14",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-01-28",
+  "source_trend": "https://tamil.asianetnews.com/gallery/tamilnadu/tamil-nadu-ration-card-camp-services-second-saturday-n7ppv0b",
+  "source_date": "2026-12-12",
+  "formula": "firstSat(y,m) = 1 + ((6 - dow(1st of month)) mod 7); camp(y,m) = firstSat + 7; nextCamp(t) = camp(t.y,t.m) if camp >= t else camp(next month); days = nextCamp - t; perDesk = districtCards / desks; minutesPerCard = 180 / perDesk; share = districtCards / 22883336 x 100; stateAverage = 22883336 / 318",
+  "sample_run": "14 Dec 2026, Chennai (North 10,95,507 + South 11,80,936), 19 desks: 1 Jan 2027 is a Friday (dow 5) -> firstSat = 1 + ((6-5) mod 7) = 2 Jan -> camp = 9 Jan 2027; days = 17 + 9 = 26; cards = 22,76,443; perDesk = 22,76,443 / 19 = 1,19,812.79 -> 1,19,813; minutesPerCard = 180 / 119,813 = 0.001502 min = 0.090 s; share = 9.95%; ratio to the 71,960 state average (22,883,336 / 318) = 1.66x",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the date engine into rationcardofficernearme's district and taluk page templates so every office page prints its own next camp date, then add the 39-row district table to the state hub page. Re-run the card counts each quarter from the department's policy note; the camp dates need no refresh at all because they are computed.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
