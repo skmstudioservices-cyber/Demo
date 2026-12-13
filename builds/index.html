@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>AI price quote check — what the model says you charge</h2><span class="pill">staging</span></div>
+      <p class="concept">On 8 December a researcher showed that AI agents asked for an unpublished number guess it first, then search for pages that agree. A shop does not care about the mechanism; it cares that a customer arrives holding a price it never set. Paste five AI answers about your business and get a 0&ndash;100 Quote Integrity Score (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/quote-integrity-check/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-10</dd></div>
+        <div><dt>Computes</dt><dd>drift = (quoted &minus; published) / published &times; 100; PASS within 10%, WARN to 25%, FAIL beyond or when no price is stated; score = 100 &times; &Sigma;(w &times; score), weights 0.30 / 0.20 / 0.20 / 0.15 / 0.15; weighted drift over priced questions; anchors overwritten = questions past 10%</dd></div>
+        <div><dt>Sample</dt><dd>published &#8377;1,200; answers &#8377;999, &#8377;1,100, &#8377;1,450, &#8377;1,000 and none: drifts &minus;16.75% / &minus;8.33% / +20.83% / &minus;16.67% / none &rarr; 0.15 + 0.20 + 0.10 + 0.075 + 0 = 0.525 &rarr; <b>52.5, leaking</b>; weighted drift 13.3575 / 0.85 = 15.72%; 3 anchors overwritten</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-quote-integrity-check/">Open build</a>
+        <a href="/builds/tools/ai-quote-integrity-check/spec.md">Spec</a>
+        <a href="/builds/tools/ai-quote-integrity-check/draft.md">Draft</a>
+        <a href="/builds/tools/ai-quote-integrity-check/meta.json">meta.json</a>
+        <a href="/designs/layouts/ai-quote-integrity-check/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Section 425 interest — what a missed 15 December instalment costs</h2><span class="pill">staging</span></div>
       <p class="concept">The 15 December 2026 instalment is 75% of the year's tax, cumulative, and it is the first December instalment under the Income-tax Act 2025. Section 425 (old 234C) charges 3% of the shortfall at each of the June, September and December dates — and December has no 12%/36% tolerance margin (skmtools)</p>
       <dl>

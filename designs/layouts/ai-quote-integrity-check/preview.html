@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI price quote check — what the model says you charge</title>
+<meta name="description" content="Paste five AI answers about your business and get a Quote Integrity Score: how far the model's price drifts from yours, and which of your anchors it overwrote.">
+<style>
+:root{
+  --bg:#0b0e13; --panel:#121722; --panel2:#161c28; --ink:#e6edf3; --mut:#8b98a9;
+  --rule:#1f2735; --amber:#f5b83d; --pass:#34d399; --warn:#fbbf24; --fail:#f87171;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--amber)}
+header{border-bottom:1px solid var(--rule);padding:40px 0 28px;background:
+  radial-gradient(900px 240px at 12% -20%,rgba(245,184,61,.10),transparent 70%),var(--bg)}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h1{font:400 40px/1.12 var(--serif);margin:0 0 14px;letter-spacing:-.015em}
+h1 em{font-style:italic;color:var(--amber)}
+.sub{max-width:66ch;color:var(--mut);margin:0 0 26px;font-size:16px}
+.strip{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.strip div{flex:1 1 150px;background:var(--panel);padding:14px 16px}
+.strip b{display:block;font:600 24px/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em}
+.strip span{display:block;font-size:11.5px;color:var(--mut);margin-top:5px;line-height:1.35}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:400 24px/1.2 var(--serif);margin:0 0 6px}
+.lede{color:var(--mut);margin:0 0 20px;max-width:70ch}
+h3{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:31px}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px}
+label{display:block;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--rule);border-radius:7px;color:var(--ink);
+  font:14px/1.5 var(--sans);padding:9px 11px;outline:none}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,184,61,.12)}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prompt{background:var(--panel2);border:1px solid var(--rule);border-left:2px solid var(--amber);border-radius:8px;padding:12px 13px;margin-bottom:12px}
+.prompt .q{font:14px/1.5 var(--mono);color:var(--ink);margin:0 0 6px}
+.prompt .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font:11px/1 var(--mono);color:var(--mut);flex-wrap:wrap}
+button{font:600 12px/1 var(--mono);letter-spacing:.04em;padding:8px 12px;border-radius:6px;cursor:pointer;
+  background:transparent;color:var(--ink);border:1px solid var(--rule);transition:.15s}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button.primary{background:var(--amber);color:#10141b;border-color:var(--amber)}
+button.primary:hover{background:#ffc94f;color:#10141b}
+button.done{border-color:var(--pass);color:var(--pass)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
+.readout{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:center}
+@media(max-width:820px){.readout{grid-template-columns:1fr}}
+.score{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:20px;text-align:center}
+.score .n{font:600 62px/1 var(--mono);letter-spacing:-.04em}
+.score .b{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-top:9px}
+.score .l{font-size:11.5px;color:var(--mut);margin-top:8px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+@media(max-width:620px){.kv{grid-template-columns:1fr}}
+.kv div{background:var(--panel);padding:13px 15px}
+.kv b{display:block;font:600 21px/1.1 var(--mono)}
+.kv span{display:block;font-size:11px;color:var(--mut);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px}
+th{text-align:left;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);
+  padding:0 10px 9px;border-bottom:1px solid var(--rule)}
+td{padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num{font-family:var(--mono);white-space:nowrap}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.1em;padding:4px 7px;border-radius:4px}
+.t-pass{background:rgba(52,211,153,.13);color:var(--pass);border:1px solid rgba(52,211,153,.35)}
+.t-warn{background:rgba(251,191,36,.13);color:var(--warn);border:1px solid rgba(251,191,36,.35)}
+.t-fail{background:rgba(248,113,113,.13);color:var(--fail);border:1px solid rgba(248,113,113,.35)}
+.track{height:5px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:6px;min-width:70px}
+.track i{display:block;height:100%;border-radius:3px}
+code{font-family:var(--mono);font-size:.92em;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px}
+.formula{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;font:13px/1.85 var(--mono);color:var(--ink);overflow-x:auto}
+.formula span{color:var(--mut)}
+.note{font-size:13px;color:var(--mut);border-left:2px solid var(--rule);padding-left:14px;margin:18px 0 0}
+.note strong{color:var(--ink)}
+ul.src{list-style:none;padding:0;margin:0;font-size:13.5px}
+ul.src li{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--mut)}
+ul.src li b{color:var(--ink);font-weight:600}
+ul.src li em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--mut)}
+footer{padding:30px 0 46px;color:var(--mut);font-size:12.5px}
+footer a{color:var(--mut)}
+.cta{background:linear-gradient(180deg,rgba(245,184,61,.09),rgba(245,184,61,.02));border:1px solid rgba(245,184,61,.35);border-radius:10px;padding:20px 22px;margin-top:8px}
+.cta h3{color:var(--amber)}
+.cta p{margin:0 0 14px;font-size:14.5px}
+.cta a.btn{display:inline-block;background:var(--amber);color:#10141b;font:600 12px/1 var(--mono);letter-spacing:.05em;padding:11px 15px;border-radius:6px;text-decoration:none}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.err{color:var(--fail);font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">SKM Studio · quote-drift check</p>
+    <h1>Is the AI quoting <em>your</em> price right?</h1>
+    <p class="sub">Ask five purchase-intent questions about your business, paste the answers here, and get a Quote Integrity Score — how far the model's price drifts from the one you publish, and which of your price anchors it overwrote. Runs offline, in this page. Nothing is uploaded.</p>
+    <div class="strip">
+      <div><b>53.9%</b><span>of 1,075 agent research runs put a guessed price into their own search queries (Shapiro, 8 Dec 2026; tallied by Softonic, 11 Dec 2026)</span></div>
+      <div><b>11</b><span>models tested across Codex, Claude Code and Google Antigravity, 13,248 searches</span></div>
+      <div><b>32% → 79%</b><span>share of runs that smuggled a price, Low thinking to XHigh</span></div>
+      <div><b>1</b><span>researcher. Not peer-reviewed, not replicated. Read the method before you quote the number.</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>1. Run the five questions</h2>
+  <p class="lede">These are the shapes a ready-to-buy customer types. Ask them in ChatGPT, Gemini or Claude — one fresh chat each, no follow-ups — and paste the full answer into the box beside it. The weight beside each question is how much it moves the score.</p>
+  <div id="prompts"></div>
+</section>
+
+<section>
+  <h2>2. Enter your price and paste the answers</h2>
+  <p class="lede">Use the price you actually publish — the number on your rate card, menu or booking page. If your prices vary by size or package, use the one a customer asks for most.</p>
+
+  <div class="card">
+    <div class="row2">
+      <div class="field"><label for="biz">Business name</label><input type="text" id="biz" placeholder="e.g. Sharma Dental Clinic" value="Sharma Dental Clinic"></div>
+      <div class="field"><label for="city">City</label><input type="text" id="city" placeholder="e.g. Indore" value="Indore"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="svc">Service or product</label><input type="text" id="svc" placeholder="e.g. root canal" value="root canal"></div>
+      <div class="field"><label for="pub">Your published price (₹)</label><input type="number" id="pub" min="1" step="1" value="1200"></div>
+    </div>
+    <div id="answers"></div>
+    <p class="err" id="err">Enter a published price above ₹0 before scoring.</p>
+    <div class="bar">
+      <button class="primary" id="go">Score the answers</button>
+      <button id="sample">Load the worked sample</button>
+      <button id="reset">Clear</button>
+    </div>
+    <p class="hint">Prices are read from text marked ₹, Rs or INR. If none is marked, any number from 100 up is read as a price, and four-digit years are skipped. A range is read at its first number.</p>
+  </div>
+</section>
+
+<section id="out">
+  <h2>3. The readout</h2>
+  <p class="lede">A high score means the model is repeating the price you publish. A low score means it has invented one — and a customer arrives at your counter already holding a different number.</p>
+
+  <div class="readout">
+    <div class="score">
+      <div class="n" id="qis">—</div>
+      <div class="b" id="band">awaiting input</div>
+      <div class="l">Quote Integrity Score, 0–100</div>
+    </div>
+    <div class="kv">
+      <div><b id="drift">—</b><span>weighted price drift</span></div>
+      <div><b id="leaks">—</b><span>anchors overwritten</span></div>
+      <div><b id="found">—</b><span>of 5 answers carried a price</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:52px">Q</th><th>Price the AI stated</th><th style="width:96px">Drift</th><th style="width:74px">Weight</th><th style="width:78px">Status</th><th style="width:150px">Contribution</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>How the number is built</h2>
+  <p class="lede">Five questions, five weights, three states. Every input is visible, so you can argue with the arithmetic instead of the verdict.</p>
+  <div class="formula">
+<span>for each question i, with weight w</span><br>
+drift_i = (quoted_i − published) ÷ published × 100<br>
+PASS  = |drift| ≤ 10% → 1.0 &nbsp;·&nbsp; WARN = 10% &lt; |drift| ≤ 25% → 0.5 &nbsp;·&nbsp; FAIL = |drift| &gt; 25%, or no price stated → 0<br>
+Quote Integrity Score = 100 × Σ (w_i × score_i) &nbsp; <span>weights: 0.30 / 0.20 / 0.20 / 0.15 / 0.15</span><br>
+weighted drift = Σ (w_i × |drift_i|) ÷ Σ (w_i over questions that stated a price)<br>
+anchors overwritten = count of questions where |drift| &gt; 10%<br>
+<span>bands: 85–100 consistent · 60–84.9 drifting · 40–59.9 leaking · 0–39.9 rewritten</span>
+  </div>
+  <p class="note"><strong>Worked sample, printed by this page.</strong> Published price ₹1,200. Answers: ₹999 (−16.75%), ₹1,100 (−8.33%), ₹1,450 (+20.83%), ₹1,000 (−16.67%), and one with no price at all. Scores: 0.5, 1.0, 0.5, 0.5, 0. Weighted sum = 0.30×0.5 + 0.20×1.0 + 0.20×0.5 + 0.15×0.5 + 0.15×0 = 0.15 + 0.20 + 0.10 + 0.075 + 0 = 0.525, so the score is <strong>52.5</strong>, band <strong>leaking</strong>. Weighted drift = (0.30×16.75 + 0.20×8.33 + 0.20×20.83 + 0.15×16.67) ÷ 0.85 = 13.3575 ÷ 0.85 = <strong>15.72%</strong>. Anchors overwritten: <strong>3</strong>.</p>
+</section>
+
+<section>
+  <h2>What the research actually says</h2>
+  <p class="lede">The reason this check exists: a model asked for a number that is not published anywhere tends to guess the number first and search for pages that agree with it.</p>
+  <ul class="src">
+    <li><b>Dan Shapiro, “Search Smuggling”</b> — 11 models, 25 runs each at four thinking levels, 1,075 completed runs and 13,248 web searches. 197 runs declined to estimate. The average answer for the Seattle therapist rate was $274 against a CMS Medicare 95th-percentile benchmark of $447. <em>danshapiro.com, 8 December 2026</em></li>
+    <li><b>Share that smuggled, by thinking level</b> — 32% at Low, 42% at Medium, 65% at High, 79% at XHigh, while the share of individual searches that smuggled stayed flat at 13–15%. <em>Shapiro, 8 December 2026</em></li>
+    <li><b>579 of 1,075 runs, or 53.9%</b> — the tally most outlets carried. <em>Softonic, 11 December 2026</em></li>
+    <li><b>The mitigation that was tested</b> — adding a “read this first” instruction cut smuggled queries from 42 of 131 to 0 of 190, on two new questions and three models. <em>Shapiro, 8 December 2026; sampled by samcodeman.com, 12 December 2026</em></li>
+    <li><b>The counter-evidence</b> — chatbots do well when the answer sits cleanly in a top search result, and an arXiv paper posted 3 November 2026 by Yanru Xiao and Yingwei Yu found a starting point shapes which evidence a search-equipped model finds, across 10 models. <em>applescoop.org, 12 December 2026</em></li>
+  </ul>
+  <p class="note"><strong>Read this before quoting any of it.</strong> This is one researcher's experiment. It has not been peer-reviewed and has not been independently replicated at scale. It tested questions whose answer must be derived rather than retrieved. It does not show that half of all AI answers about prices are wrong, and it says nothing about Indian businesses — which is exactly why the score you just ran is your own first-party evidence and this study is only the prompt for it.</p>
+</section>
+
+<section>
+  <h2>What to do with a low score</h2>
+  <p class="lede">The fix is not “ask the AI to be accurate”. It is to publish the number in a shape a model can lift, and to say it the same way in five places.</p>
+  <ul class="src">
+    <li><b>Put the price in text, not in an image.</b> A rate card inside a JPEG is invisible to the crawler and to the model.</li>
+    <li><b>One canonical sentence per service.</b> “Root canal at Sharma Dental Clinic, Indore: ₹1,200.” Same figure on your site, your Google Business Profile, your Practo listing and your rate card.</li>
+    <li><b>Publish the range, and the reason.</b> A model that finds ₹800–₹2,500 with the conditions attached is less likely to invent a single wrong number.</li>
+    <li><b>Re-run this check monthly.</b> The score is only useful as a trend — a drop of 15 points is a page that changed or a competitor that out-published you.</li>
+  </ul>
+  <div class="cta">
+    <h3>Next step</h3>
+    <p>This page tells you whether the model is quoting you correctly. It does not tell you whether it is recommending you at all — mentions, citations, and which competitor took the link.</p>
+    <a class="btn" href="https://skmtools.pages.dev/audit/" rel="noopener">Run the free business visibility audit</a>
+  </div>
+</section>
+
+<footer>
+  <div>Built by SKM Studio as a free browser tool. It computes in your browser; no answer you paste leaves the page. The price-reading rule is deliberately simple and will misread unusual formats — check the extracted figures in the table before you trust the score.</div>
+  <div style="margin-top:10px">Related: <a href="/builds/tools/ai-visibility-check/">AI visibility check</a> · <a href="/builds/tools/ai-click-gap/">AI click gap</a> · <a href="/builds/tools/ai-mode-baseline/">AI Mode baseline</a> · <a href="/builds/tools/near-me-ai-proof/">Near-me is AI-proof</a></div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QS = [
+    {id:"q1", w:0.30, t:"How much does {biz} charge for {svc}?"},
+    {id:"q2", w:0.20, t:"What is the price of {svc} in {city}?"},
+    {id:"q3", w:0.20, t:"Is {biz} expensive compared with other {svc} providers in {city}?"},
+    {id:"q4", w:0.15, t:"What is the average price of {svc} in {city}?"},
+    {id:"q5", w:0.15, t:"Which {svc} provider in {city} gives the best value for money?"}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function fill(t){
+    return t.replace(/\{biz\}/g, $("biz").value.trim() || "the business")
+            .replace(/\{svc\}/g, $("svc").value.trim() || "the service")
+            .replace(/\{city\}/g, $("city").value.trim() || "the city");
+  }
+
+  function buildPrompts(){
+    var host = $("prompts");
+    host.innerHTML = "";
+    QS.forEach(function(q, i){
+      var d = document.createElement("div");
+      d.className = "prompt";
+      var p = document.createElement("p");
+      p.className = "q"; p.textContent = (i+1) + ". " + fill(q.t);
+      var m = document.createElement("div");
+      m.className = "meta";
+      var w = document.createElement("span");
+      w.textContent = "weight " + q.w.toFixed(2);
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = "Copy";
+      b.addEventListener("click", function(){
+        var text = fill(q.t);
+        var ok = function(){ b.textContent = "Copied"; b.classList.add("done");
+          setTimeout(function(){ b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok, function(){ fallback(text, ok); });
+        } else { fallback(text, ok); }
+      });
+      m.appendChild(w); m.appendChild(b);
+      d.appendChild(p); d.appendChild(m);
+      host.appendChild(d);
+    });
+    var host2 = $("answers");
+    host2.innerHTML = "";
+    QS.forEach(function(q, i){
+      var f = document.createElement("div");
+      f.className = "field";
+      var l = document.createElement("label");
+      l.setAttribute("for", q.id);
+      l.textContent = "Q" + (i+1) + " — paste the answer";
+      var ta = document.createElement("textarea");
+      ta.id = q.id; ta.placeholder = "Paste the model's full answer here. Leave it empty if you have not run that question.";
+      ta.addEventListener("input", function(){ score(); });
+      f.appendChild(l); f.appendChild(ta);
+      host2.appendChild(f);
+    });
+  }
+
+  function fallback(text, ok){
+    var t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); ok(); } catch(e) {}
+    document.body.removeChild(t);
+  }
+
+  function num(s){ return Number(String(s).replace(/,/g, "")); }
+
+  function extract(text){
+    if (!text) return [];
+    var out = [], m;
+    var cur = /(?:₹|rs\.?|inr)\s*([0-9][0-9,]*(?:\.[0-9]+)?)/gi;
+    while ((m = cur.exec(text)) !== null){
+      var v = num(m[1]);
+      if (isFinite(v) && v > 0) out.push(v);
+    }
+    if (out.length) return dedupe(out);
+    var bare = /\b([0-9]{1,3}(?:,[0-9]{2,3})+|[0-9]{3,6})(?:\.[0-9]{1,2})?\b/g;
+    while ((m = bare.exec(text)) !== null){
+      var raw = m[1], n = num(raw);
+      if (!isFinite(n) || n < 100) continue;
+      if (raw.length === 4 && n >= 1900 && n <= 2100) continue;
+      out.push(n);
+    }
+    return dedupe(out);
+  }
+
+  function dedupe(a){
+    var seen = {}, r = [];
+    a.forEach(function(v){ if (!seen[v]) { seen[v] = 1; r.push(v); } });
+    return r;
+  }
+
+  function state(abs){
+    if (abs <= 10) return {s:1, k:"PASS"};
+    if (abs <= 25) return {s:0.5, k:"WARN"};
+    return {s:0, k:"FAIL"};
+  }
+
+  function band(v){
+    if (v >= 85) return {k:"consistent", c:"var(--pass)"};
+    if (v >= 60) return {k:"drifting", c:"var(--warn)"};
+    if (v >= 40) return {k:"leaking", c:"var(--warn)"};
+    return {k:"rewritten", c:"var(--fail)"};
+  }
+
+  function fmt(n){
+    return "₹" + n.toLocaleString("en-IN", {maximumFractionDigits:0});
+  }
+
+  function score(){
+    var pub = Number($("pub").value);
+    var err = $("err");
+    if (!isFinite(pub) || pub <= 0){
+      err.style.display = "block";
+      $("qis").textContent = "—"; $("band").textContent = "awaiting a price";
+      $("band").style.color = "var(--mut)";
+      $("drift").textContent = "—"; $("leaks").textContent = "—"; $("found").textContent = "—";
+      $("tbody").innerHTML = "";
+      return;
+    }
+    err.style.display = "none";
+
+    var total = 0, wd = 0, wp = 0, leaks = 0, found = 0, rows = "";
+
+    QS.forEach(function(q, i){
+      var prices = extract(($(q.id) || {}).value || "");
+      var first = prices.length ? prices[0] : null;
+      var d = null, st, s, contrib;
+      if (first === null){
+        st = "FAIL"; s = 0; contrib = 0;
+      } else {
+        found++;
+        d = (first - pub) / pub * 100;
+        var r = state(Math.abs(d));
+        st = r.k; s = r.s;
+        contrib = q.w * s;
+        wd += q.w * Math.abs(d);
+        wp += q.w;
+        if (Math.abs(d) > 10) leaks++;
+      }
+      total += contrib;
+
+      var colour = st === "PASS" ? "var(--pass)" : (st === "WARN" ? "var(--warn)" : "var(--fail)");
+      var driftTxt = d === null ? "no price" : (d > 0 ? "+" : "") + d.toFixed(2) + "%";
+      var width = d === null ? 100 : Math.min(100, Math.abs(d) * 2);
+      rows += "<tr>"
+        + "<td class='num'>Q" + (i+1) + "</td>"
+        + "<td>" + (first === null ? "<span style='color:var(--mut)'>No price stated</span>" : "<b class='num'>" + fmt(first) + "</b>"
+            + (prices.length > 1 ? " <span style='color:var(--mut)'>also " + prices.slice(1,4).map(fmt).join(", ") + "</span>" : "")) + "</td>"
+        + "<td class='num' style='color:" + colour + "'>" + driftTxt + "</td>"
+        + "<td class='num'>" + q.w.toFixed(2) + "</td>"
+        + "<td><span class='tag t-" + st.toLowerCase() + "'>" + st + "</span></td>"
+        + "<td class='num'>" + contrib.toFixed(3)
+            + "<div class='track'><i style='width:" + width + "%;background:" + colour + "'></i></div></td>"
+        + "</tr>";
+    });
+
+    var qis = 100 * total;
+    var b = band(qis);
+    $("qis").textContent = qis.toFixed(1);
+    $("qis").style.color = b.c;
+    $("band").textContent = b.k;
+    $("band").style.color = b.c;
+    $("drift").textContent = wp > 0 ? (wd / wp).toFixed(2) + "%" : "—";
+    $("leaks").textContent = leaks;
+    $("found").textContent = found;
+    $("tbody").innerHTML = rows;
+  }
+
+  var SAMPLE = {
+    q1: "Sharma Dental Clinic in Indore charges about ₹999 for a root canal, according to its website.",
+    q2: "Root canal treatment in Indore typically costs ₹1,100 at most clinics.",
+    q3: "Sharma Dental Clinic is priced around ₹1,450 for a root canal, which is higher than the Indore average.",
+    q4: "The average price of a root canal in Indore is around ₹1,000.",
+    q5: "Several clinics in Indore are known for good value on root canal treatment."
+  };
+
+  function loadSample(){
+    $("biz").value = "Sharma Dental Clinic";
+    $("city").value = "Indore";
+    $("svc").value = "root canal";
+    $("pub").value = 1200;
+    buildPrompts();
+    QS.forEach(function(q){ $(q.id).value = SAMPLE[q.id]; });
+    score();
+  }
+
+  function reset(){
+    $("pub").value = "";
+    QS.forEach(function(q){ var e = $(q.id); if (e) e.value = ""; });
+    score();
+  }
+
+  buildPrompts();
+  $("go").addEventListener("click", score);
+  $("sample").addEventListener("click", loadSample);
+  $("reset").addEventListener("click", reset);
+  ["biz","city","svc"].forEach(function(id){
+    $(id).addEventListener("input", buildPrompts);
+  });
+  $("pub").addEventListener("input", score);
+  score();
+})();
+</script>
+</body>
+</html>

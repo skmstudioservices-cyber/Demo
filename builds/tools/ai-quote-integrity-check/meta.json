@@ -1,0 +1,29 @@
+{
+  "slug": "ai-quote-integrity-check",
+  "build_type": "tools",
+  "title": "AI price quote check — what the model says you charge",
+  "concept": "Is the AI quoting your price right? The 11-model 'search smuggling' test (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/quote-integrity-check/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "window_days": 10,
+  "built": "2026-12-13",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-01-10",
+  "source_trend": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+  "source_date": "2026-12-08",
+  "formula": "drift_i = (quoted_i - published) / published x 100; PASS = |drift| <= 10% (1.0), WARN = 10% < |drift| <= 25% (0.5), FAIL = |drift| > 25% or no price stated (0); Quote Integrity Score = 100 x sum(w_i x score_i) with weights 0.30 / 0.20 / 0.20 / 0.15 / 0.15; weighted drift = sum(w_i x |drift_i|) / sum(w_i over priced questions); anchors overwritten = count of questions with |drift| > 10%; bands 85-100 consistent, 60-84.9 drifting, 40-59.9 leaking, 0-39.9 rewritten",
+  "sample_run": "published Rs 1,200; answers 999, 1100, 1450, 1000, and one with no price. Drift -16.75% / -8.33% / +20.83% / -16.67% / none -> WARN 0.5, PASS 1.0, WARN 0.5, WARN 0.5, FAIL 0. Weighted sum 0.30x0.5 + 0.20x1.0 + 0.20x0.5 + 0.15x0.5 + 0.15x0 = 0.15 + 0.20 + 0.10 + 0.075 + 0 = 0.525 -> score 52.5, band leaking. Weighted drift (0.30x16.75 + 0.20x8.33 + 0.20x20.83 + 0.15x16.67) / 0.85 = 13.3575 / 0.85 = 15.72%. Anchors overwritten 3 of 4 priced questions; 4 of 5 answers carried a price.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools.pages.dev/quote-integrity-check/, swap the noindex for an indexable robots tag, add SoftwareApplication + FAQPage + BreadcrumbList schema, keep the audit CTA live, then offer the five prompt templates as an email-capture checklist. Re-run monthly to build the first Indian price-drift sample.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Brand safety: 53.9% is the share of runs in one unpublished, unreplicated experiment, never a general failure rate of AI answers. No Indian sample exists and the page says so."
+}
