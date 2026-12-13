@@ -4,6 +4,8 @@
 **Notion card:** https://app.notion.com/p/435d732a925f81008617c1b7c6318455
 **Source trend:** https://economictimes.indiatimes.com/news/india/india-faces-shortage-of-geriatricians-as-elderly-population-surges-to-340-million-by-2050/articleshow/136688962.cms (Economic Times, December 2026)
 
+> **Promoted to build, 13 December 2026.** The card became the highest-scored unbuilt Draft in the pipeline and shipped as `builds/tools/elder-care-geriatrician-gap/` — the calculator half of this idea, not the directory. The directory layer below is still unbuilt; the idea stays in the library for it.
+
 ## Where it would live
 
 A new domain. Nothing in the portfolio can host it: the near-me cluster covers facilities a phone user walks into today, and its health properties are hospitals, blood banks, chemists, dentists and opticians — none of them speaks to a family choosing a care home for a parent.

@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>One geriatrician for every 560,000 people over 65 &mdash; the elder-care gap calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">India has fewer than 200 MD geriatricians for about 112 million people aged 65 and over, and trains 50&ndash;75 a year. Enter a population, a benchmark and a training rate; the page prints all ten steps of the sum, and shows why the shortfall is a fact about the benchmark as much as about the country (NEW NICHE &rarr; skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> (elder-care directory) &rarr; first promotion to <code>skmtools</code> <code>/geriatrician-shortage-india/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-06-30</dd></div>
+        <div><dt>Computes</dt><dd>ratio = P65 &divide; G; required = ceil(P65 &divide; B); shortfall = required &minus; G; net = trained &minus; retirements; years = shortfall &divide; net (never when net &le; 0); per-year needed to close by 2050 = shortfall &divide; 24 + retirements</dd></div>
+        <div><dt>Sample</dt><dd>112,000,000 aged 65+, 200 specialists, 1 per 8,000, 62.5 trained a year, 0% retirement &rarr; 560,000 per specialist; 14,000 required; <b>13,800 short</b>; 13,800 &divide; 62.5 = <b>220.8 years</b>; 575 a year to close by 2050 = 9.2&times; current output; at the 340 m 2050 scenario, 677 years</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/elder-care-geriatrician-gap/">Open build</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/spec.md">Spec</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/draft.md">Draft</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/meta.json">meta.json</a>
+        <a href="/designs/layouts/elder-care-geriatrician-gap/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AI price quote check — what the model says you charge</h2><span class="pill">staging</span></div>
       <p class="concept">On 8 December a researcher showed that AI agents asked for an unpublished number guess it first, then search for pages that agree. A shop does not care about the mechanism; it cares that a customer arrives holding a price it never set. Paste five AI answers about your business and get a 0&ndash;100 Quote Integrity Score (skmtools)</p>
       <dl>

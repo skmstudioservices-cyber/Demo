@@ -1,0 +1,40 @@
+{
+  "slug": "elder-care-geriatrician-gap",
+  "build_type": "tools",
+  "title": "One geriatrician for every 560,000 people over 65 — the elder-care gap calculator",
+  "concept": "Elder care near me — the 1-in-560,000 board (NEW NICHE: old-age homes, geriatric clinics, home care)",
+  "status": "staging",
+  "target_site": "NEW NICHE (elder-care directory); first promotion to skmtools",
+  "target_url_path": "/geriatrician-shortage-india/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "window_days": 365,
+  "built": "2026-12-13",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-06-30",
+  "source_trend": "https://economictimes.indiatimes.com/news/india/india-faces-shortage-of-geriatricians-as-elderly-population-surges-to-340-million-by-2050/articleshow/136688962.cms",
+  "source_date": "2026-12-12",
+  "formula": "ratio = P65 / G; required = ceil(P65 / B); shortfall = max(0, required - G); attrition = G x A/100; net = N - attrition; years = shortfall / net (never when net <= 0); req2050 = ceil(P2050 / B); years2050 = max(0, req2050 - G) / net; perYearToCloseBy2050 = shortfall / (2050 - 2026) + attrition; multiple = perYearToCloseBy2050 / N",
+  "sample_run": "P65 112,000,000; G 200; B 8,000; N 62.5; A 0; P2050 340,000,000 -> ratio 112,000,000/200 = 560,000; required 112,000,000/8,000 = 14,000; shortfall 14,000-200 = 13,800; net 62.5-0 = 62.5; years 13,800/62.5 = 220.8; req2050 340,000,000/8,000 = 42,500; years2050 42,300/62.5 = 676.8; perYearToCloseBy2050 13,800/24 = 575.0 = 9.2x the 62.5 trained today",
+  "verified_against": "the page's own <script> executed in a Node DOM stub on 13 Dec 2026 with the default inputs: ratio 560,000 / required 14,000 / shortfall 13,800 / net 62.5 / years 220.8 / req2050 42,500 / years2050 676.8 / 575.0 per year / 9.2x; plus four alternate runs (G=150 -> 746,667 and 221.6 years; B=700 -> 160,000 required, 159,800 short, 2,556.8 years; A=32 -> net -1.5, 'never'; N=75 -> 184.0 years)",
+  "self_contained": true,
+  "external_requests": [],
+  "sources": [
+    "The Economic Times, 'Ageing India faces a care gap as geriatricians remain few', Lijee Philip, 12 Dec 2026 — fewer than 200 MD geriatricians for 112 million aged 65+; 1 per 560,000; 1-per-8,000 benchmark giving about 14,000; ~25 colleges, 50-75 a year; 60+ projected ~340 million by 2050. https://economictimes.indiatimes.com/news/india/india-faces-shortage-of-geriatricians-as-elderly-population-surges-to-340-million-by-2050/articleshow/136688962.cms",
+    "Hindustan Times, 'All of us should have the right to age with dignity', Barkha Deva, 21 Aug 2026 — fewer than 500 practising geriatricians; IAG benchmark 1 per 6,000 implying 27,000+; 347 million over 60 by 2050. https://www.hindustantimes.com/opinion/all-of-us-should-have-the-right-to-age-with-dignity-101787242797756.html",
+    "Express Healthcare, '1 in 5 Indians will be over 60 by 2050', Dr Namita Mittal, 1 Jul 2025 — 300-350 practising; 31 MD seats across nine colleges in 2024; AGS benchmark 1 per 700 implying 59,000+ by 2050. https://www.expresshealthcare.in/news/1-in-5-indians-will-be-over-60-by-2050-do-we-have-enough-doctors-specialised-in-geriatric-care/449656/",
+    "Journal of the Indian Academy of Geriatrics, commentary on 'Geriatric Workforce Development for Geriatric Health Care: An Indian Perspective', 2025 — fewer than 500 graduates a year trained; 1-per-6,000 benchmark implying 28,000+. https://www.ovid.com/jnls/jiag/fulltext/10.4103/jiag.jiag_75_25~building-indias-geriatric-workforce-from-missed",
+    "BusinessLine, 8 Dec 2026 (as recorded on the Notion card, not re-verified this run) — Rs 25,000 a month senior living regarded as a luxury; 5-10% can afford premium; state assistance Rs 3,000/month against Rs 5,000-7,000 expenses"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/elder-care-geriatrician-gap/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/elder-care-geriatrician-gap/",
+  "notion_card": "https://app.notion.com/p/435d732a925f81008617c1b7c6318455",
+  "promote": "Rebuild in skmtools' own stack at /geriatrician-shortage-india/, swap the staging noindex for the site policy, inject the WebApplication + FAQPage + Dataset JSON-LD graph from spec.md, add to the tools index and sitemap, keep the ten-step printed working block and the four-count table, and add the care-home enquiry block only below section 8. Then reuse the same calculator as the top of the elder-care directory when the domain is chosen.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
