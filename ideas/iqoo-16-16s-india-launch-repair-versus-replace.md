@@ -1,6 +1,6 @@
 # iQOO 16 and 16s land in India on 7 January 2027 - the repair-versus-replace maths for a phone launching months after its China debut
 
-**Verdict given:** WEAK · **Notion score:** 23/45 · **Revival score:** 3/10
+**Verdict given:** WEAK · **Notion score:** 25/45 (raised 13 Dec 2026) · **Revival score:** 4/10 (raised 13 Dec 2026)
 **Tier:** T2 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 30 days
 
 ## Where it would live
@@ -58,3 +58,9 @@ Do not build a launch page. Build the repair-cost band for iQOO models into the 
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Update — 13 December 2026
+
+Xiaomi has confirmed the **Xiaomi 18 Pro** for India on 7 January 2027, with its own page on the India site and Amazon as the seller (The Open Press, 13 December 2026; MobileTelco, 13 December 2026). iQOO India had already fixed the **iQOO 16** and **iQOO 16s** for the same date on 8 December 2026.
+
+So 7 January 2027 is a three-launch day, and the shape changes from one product page to one comparison table: three flagships, their India prices, and what each costs to keep alive. Notion score 23 to 25, revival 3 to 4. The gate has not moved — mobilerepairnearme still has no measurable Search Console footprint, so this stays WEAK.
