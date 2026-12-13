@@ -129,7 +129,7 @@ footer a{color:var(--mut)}
     </div>
     <div class="row2">
       <div class="field"><label for="svc">Service or product</label><input type="text" id="svc" placeholder="e.g. root canal" value="root canal"></div>
-      <div class="field"><label for="pub">Your published price (₹)</label><input type="number" id="pub" min="1" step="1" value="1200"></div>
+      <div class="field"><label for="pub">Your published price (₹)</label><input type="number" id="pub" min="1" step="1" placeholder="e.g. 1200"></div>
     </div>
     <div id="answers"></div>
     <p class="err" id="err">Enter a published price above ₹0 before scoring.</p>
@@ -271,7 +271,7 @@ anchors overwritten = count of questions where |drift| &gt; 10%<br>
       l.textContent = "Q" + (i+1) + " — paste the answer";
       var ta = document.createElement("textarea");
       ta.id = q.id; ta.placeholder = "Paste the model's full answer here. Leave it empty if you have not run that question.";
-      ta.addEventListener("input", function(){ score(); });
+      ta.addEventListener("input", function(){ touched = true; score(); });
       f.appendChild(l); f.appendChild(ta);
       host2.appendChild(f);
     });
@@ -329,7 +329,22 @@ anchors overwritten = count of questions where |drift| &gt; 10%<br>
     return "₹" + n.toLocaleString("en-IN", {maximumFractionDigits:0});
   }
 
+  var touched = false;
+
+  function neutral(){
+    $("qis").textContent = "\u2014";
+    $("qis").style.color = "var(--ink)";
+    $("band").textContent = "awaiting input";
+    $("band").style.color = "var(--mut)";
+    $("drift").textContent = "\u2014";
+    $("leaks").textContent = "\u2014";
+    $("found").textContent = "\u2014";
+    $("tbody").innerHTML = "";
+    $("err").style.display = "none";
+  }
+
   function score(){
+    if (!touched) { neutral(); return; }
     var pub = Number($("pub").value);
     var err = $("err");
     if (!isFinite(pub) || pub <= 0){
@@ -398,6 +413,7 @@ anchors overwritten = count of questions where |drift| &gt; 10%<br>
   };
 
   function loadSample(){
+    touched = true;
     $("biz").value = "Sharma Dental Clinic";
     $("city").value = "Indore";
     $("svc").value = "root canal";
@@ -408,20 +424,21 @@ anchors overwritten = count of questions where |drift| &gt; 10%<br>
   }
 
   function reset(){
+    touched = true;
     $("pub").value = "";
     QS.forEach(function(q){ var e = $(q.id); if (e) e.value = ""; });
     score();
   }
 
   buildPrompts();
-  $("go").addEventListener("click", score);
+  $("go").addEventListener("click", function(){ touched = true; score(); });
   $("sample").addEventListener("click", loadSample);
   $("reset").addEventListener("click", reset);
   ["biz","city","svc"].forEach(function(id){
     $(id).addEventListener("input", buildPrompts);
   });
-  $("pub").addEventListener("input", score);
-  score();
+  $("pub").addEventListener("input", function(){ touched = true; score(); });
+  neutral();
 })();
 </script>
 </body>
