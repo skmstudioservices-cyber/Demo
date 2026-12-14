@@ -1,0 +1,28 @@
+{
+  "slug": "real-rate-board",
+  "title": "The real-rate board — what your deposit earns after inflation and tax",
+  "concept": "The real-rate board - the repo is 6.00% and November's CPI came in at 6.17% (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/real-rate-board/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-15",
+  "publish_by": "2026-12-17",
+  "hard_stop": "2027-01-12",
+  "source_trend": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10748_20261214_15531201.pdf",
+  "source_date": "2026-12-14",
+  "formula": "n' = n x (1 - t); real = (1 + n')/(1 + i) - 1 (exact Fisher); break-even n* = i/(1 - t); real value V = P x [(1 + n')/(1 + i)]^y; weights per +1pp: d/dn = (1-t)/(1+i), d/di = -(1+n')/(1+i)^2, d/dt = -n/(1+i)",
+  "sample_run": "P = Rs 5,00,000, n = 7.00%, t = 30%, i = 6.17% (CPI Nov 2026, NSO 14 Dec 2026), y = 1. n' = 7.00 x 0.70 = 4.90%. real = 1.0490 / 1.0617 - 1 = -0.011962 = -1.20% (the n - i shortcut says -1.27%, so the board uses Fisher). Break-even n* = 6.17 / 0.70 = 8.8143% -> 8.81%. V = 5,00,000 x 0.988032 = Rs 4,94,019.03; shortfall = Rs 5,980.97 -> Rs 5,981, i.e. Rs 1,196 per Rs 1 lakh. Same 7% at a 0% slab = 1.07 / 1.0617 - 1 = +0.7818%. Weights at this sample: +1pp nominal = +0.6593pp; +1pp inflation = -0.9306pp; +1pp tax = -0.0659pp. Ten years: 5,00,000 x 0.988032^10 = Rs 4,43,309, a loss of Rs 56,691 in today's rupees. Prototype re-run headless in jsdom: verdict -1.20%, post-tax 4.90%, pre-tax real +0.78%, break-even 8.81%, value Rs 4,94,019, board 13 rows x 4 slabs, 10-year caption Rs 4,43,309.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html in skmtools' own stack at /real-rate-board/: drop the noindex meta and the staging footer, add the site header and analytics, insert the WebApplication + FAQPage JSON-LD from spec section 7 (never FinancialProduct or InvestmentOrDeposit), and link it from the tools index. Refresh the four official inputs within 48 hours of every CPI print (next 12 January 2027) and every MPC (next February 2027); the formula never changes.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

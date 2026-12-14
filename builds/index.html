@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The real-rate board &mdash; what a deposit earns after inflation and tax</h2><span class="pill">staging</span></div>
+      <p class="concept">CPI printed 6.17% on 14 December 2026, the second month above the RBI's ceiling, ten days after the repo went to 6.00%. Type your own deposit rate, tax slab and amount: the page prints the exact real return, the nominal rate you need to break even, the rupees of purchasing power at stake, a 13-rate &times; 4-slab board and the working line by line. At a 30% slab a 7% deposit returns &minus;1.20% real and needs 8.81% to stand still (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/real-rate-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-12 (next CPI print &mdash; refresh, do not retire)</dd></div>
+        <div><dt>Computes</dt><dd>n&prime; = n &times; (1 &minus; t); real = (1 + n&prime;) &divide; (1 + i) &minus; 1 (exact Fisher, not n &minus; i); break-even n* = i &divide; (1 &minus; t); value V = P &times; [(1 + n&prime;) &divide; (1 + i)]^y</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;5,00,000 at 7.00%, 30% slab, CPI 6.17%, 1 year: n&prime; = 4.90%; 1.0490 &divide; 1.0617 &minus; 1 = <b>&minus;1.20%</b>; break-even 6.17 &divide; 0.70 = <b>8.81%</b>; V = <b>&#8377;4,94,019</b>, a shortfall of <b>&#8377;5,981</b> (&#8377;1,196 per &#8377;1 lakh). Same 7% at a 0% slab = <b>+0.78%</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/real-rate-board/">Open build</a>
+        <a href="/builds/tools/real-rate-board/spec.md">Spec</a>
+        <a href="/builds/tools/real-rate-board/draft.md">Draft</a>
+        <a href="/builds/tools/real-rate-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/real-rate-board/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AI visibility price index &mdash; eleven plans in rupees per 1,000 AI answers</h2><span class="pill">staging</span></div>
       <p class="concept">Four vendors, four billing units &mdash; prompts, credits, checks, responses &mdash; and one exchange rate. Set your prompts, engines and check frequency; the page prices all eleven published AI-visibility plans at your volume, prints the five lines of arithmetic, and flags the plans that cannot hold your volume on one subscription. At 25 prompts across 4 engines the covering plans spread 8.25&times; (skmtools)</p>
       <dl>
