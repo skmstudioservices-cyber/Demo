@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The 8th CPC fitment ladder — what each proposed factor does to your basic pay</title>
+<meta name="description" content="Seven fitment factors are on the table for the 8th Pay Commission, from 1.50 to 4.38. Enter your 7th CPC basic pay or pension and the page prints the revised basic, the real increase after the DA you already draw is merged, and the factor at which you break even.">
+<style>
+:root{
+  --paper:#f4efe6; --paper-2:#efe8db; --card:#fffdf8; --ink:#1d2a35; --ink-2:#3c4b58;
+  --dim:#6f6a5f; --rule:#d8cfbe; --rule-2:#e7dfd0;
+  --ox:#9a3412; --ox-soft:#f6e3d8; --green:#2f6b4f; --green-soft:#dcebe0;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15181c; --paper-2:#1a1e23; --card:#1e2329; --ink:#ece6da; --ink-2:#c6bfb2;
+    --dim:#8f8a7f; --rule:#2f353c; --rule-2:#272d33;
+    --ox:#e8845a; --ox-soft:#3a2418; --green:#7fc4a0; --green-soft:#1e3329;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 16px/1.62 var(--serif);
+  background-image:radial-gradient(circle at 18% -10%,var(--paper-2),transparent 55%),radial-gradient(circle at 92% 4%,var(--paper-2),transparent 42%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--ox);text-decoration:none;border-bottom:1px solid rgba(154,52,18,.3)}
+a:hover{border-bottom-color:var(--ox)}
+
+/* masthead */
+header.mast{padding:46px 0 0;border-bottom:2px solid var(--ink);margin-bottom:0}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ox);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--ox);display:inline-block}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.06;letter-spacing:-.022em;margin:16px 0 14px;font-weight:600}
+h1 em{font-style:italic;color:var(--ox)}
+.standfirst{font-size:1.06rem;color:var(--ink-2);max-width:62ch;margin:0 0 22px}
+.standfirst b{font-weight:600;color:var(--ink)}
+.mast-meta{display:flex;gap:26px;flex-wrap:wrap;padding:12px 0 14px;border-top:1px solid var(--rule);font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.mast-meta b{color:var(--ink);font-weight:600}
+
+/* status bar */
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 34px}
+.status div{background:var(--card);padding:14px 16px}
+.status dt{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.status dd{margin:0;font:600 1.02rem/1.25 var(--serif);color:var(--ink)}
+.status dd small{display:block;font:400 10.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em;margin-top:3px;text-transform:none}
+
+/* section labels */
+.section{margin:0 0 12px;display:flex;align-items:baseline;gap:12px}
+.section .num{font:600 11px/1 var(--mono);color:var(--ox);letter-spacing:.1em}
+.section h2{font-size:1.32rem;margin:0;letter-spacing:-.012em;font-weight:600}
+.section .rule{flex:1;height:1px;background:var(--rule);transform:translateY(-4px)}
+.lede{color:var(--dim);font-size:.95rem;max-width:70ch;margin:0 0 18px}
+
+/* calculator */
+.calc{background:var(--card);border:1px solid var(--rule);box-shadow:0 1px 0 var(--rule-2),0 18px 40px -32px rgba(29,42,53,.5)}
+.calc-in{padding:22px 22px 20px;border-bottom:1px solid var(--rule-2);display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+.field label{display:block;font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.inputrow{display:flex;align-items:center;border:1px solid var(--rule);background:var(--paper);padding:0 12px}
+.inputrow span{font:600 1.05rem/1 var(--serif);color:var(--dim);padding-right:6px}
+input[type=number]{border:0;background:transparent;color:var(--ink);font:600 1.35rem/1 var(--mono);padding:11px 0;width:100%;outline:none;font-variant-numeric:tabular-nums}
+input[type=number]:focus{color:var(--ox)}
+input[type=range]{width:100%;margin:14px 0 2px;accent-color:var(--ox);height:20px}
+.hint{font:400 11px/1.5 var(--mono);color:var(--dim);margin-top:7px;letter-spacing:.01em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{font:600 10px/1 var(--mono);letter-spacing:.05em;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);padding:7px 9px;cursor:pointer;text-transform:uppercase}
+.chip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip:focus-visible{outline:2px solid var(--ox);outline-offset:2px}
+
+/* headline answer */
+.answer{padding:22px;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0;align-items:stretch}
+.answer .lead{padding-right:20px;border-right:1px solid var(--rule-2)}
+.answer .lead .cap{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin-bottom:8px}
+.answer .lead .big{font:600 clamp(1.6rem,3.6vw,2.35rem)/1.05 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.answer .lead .big small{font-size:.5em;letter-spacing:0;color:var(--dim);font-weight:400}
+.answer .lead p{margin:10px 0 0;font-size:.92rem;color:var(--ink-2);max-width:34ch}
+.stat{padding-left:20px;display:flex;flex-direction:column;justify-content:center}
+.stat + .stat{border-left:1px solid var(--rule-2)}
+.stat .k{font:600 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.stat .v{font:600 1.5rem/1.1 var(--mono);margin-top:7px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .v.up{color:var(--green)} .stat .v.down{color:var(--ox)}
+.stat .n{font:400 10.5px/1.4 var(--mono);color:var(--dim);margin-top:5px}
+
+/* table */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:760px}
+thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;padding:11px 12px;font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule);white-space:nowrap;z-index:2}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+tbody tr:nth-child(even){background:var(--paper)}
+tbody tr:hover{background:var(--ox-soft)}
+tbody tr.base{background:var(--ox-soft);box-shadow:inset 3px 0 0 var(--ox)}
+tbody tr.breakeven td{border-top:1px dashed var(--rule);border-bottom:1px dashed var(--rule);color:var(--ink-2);font-style:italic}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+th.num{text-align:right}
+.who{font-weight:600}
+.who small{display:block;font:400 10.5px/1.45 var(--mono);color:var(--dim);font-weight:400;margin-top:2px;letter-spacing:.01em}
+.tag{font:600 9px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:4px 6px;display:inline-block;white-space:nowrap}
+.tag.up{background:var(--green-soft);color:var(--green)}
+.tag.down{background:var(--ox-soft);color:var(--ox)}
+.tag.flat{background:var(--paper-2);color:var(--dim)}
+
+/* bars */
+.bars{margin-top:8px;border:1px solid var(--rule);background:var(--card);padding:20px 22px 16px}
+.bar-row{display:grid;grid-template-columns:96px 1fr 96px;gap:12px;align-items:center;margin-bottom:9px}
+.bar-row .lab{font:600 11px/1.2 var(--mono);color:var(--ink-2);text-align:right;letter-spacing:.02em}
+.bar-track{position:relative;height:16px;background:var(--paper-2);border-left:1px solid var(--rule)}
+.bar-track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--dim)}
+.bar{position:absolute;top:2px;bottom:2px;background:var(--green);transition:width .35s ease}
+.bar.neg{background:var(--ox)}
+.bar-row .val{font:600 11px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bars .foot{font:400 10.5px/1.5 var(--mono);color:var(--dim);margin-top:10px;border-top:1px solid var(--rule-2);padding-top:10px}
+
+/* arithmetic */
+.arith{border:1px solid var(--rule);background:var(--card)}
+.arith .head{padding:11px 16px;border-bottom:1px solid var(--rule-2);font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.arith ol{margin:0;padding:16px 16px 16px 44px;font:400 13px/1.85 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.arith li::marker{color:var(--ox);font-weight:600}
+.arith b{color:var(--ink);font-weight:600}
+.arith .note{padding:0 16px 16px;font-size:.88rem;color:var(--dim);margin:0}
+
+/* two-col notes */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.note-card{background:var(--card);border:1px solid var(--rule);padding:20px 22px}
+.note-card h3{margin:0 0 10px;font-size:1.02rem;letter-spacing:-.008em;font-weight:600}
+.note-card p{margin:0 0 10px;font-size:.92rem;color:var(--ink-2)}
+.note-card p:last-child{margin-bottom:0}
+.note-card ul{margin:0;padding-left:18px;font-size:.92rem;color:var(--ink-2)}
+.note-card li{margin-bottom:7px}
+.note-card li:last-child{margin-bottom:0}
+
+/* verified table */
+.vtable{font-size:.86rem}
+.vtable th,.vtable td{padding:9px 12px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--rule);border-bottom:0;padding:0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 15px/1 var(--mono);color:var(--ox);flex:none}
+details[open] summary::after{content:"−"}
+details .body{padding:0 18px 16px;font-size:.92rem;color:var(--ink-2);max-width:74ch}
+details .body p{margin:0 0 9px}
+details .body p:last-child{margin:0}
+
+/* sources */
+.sources{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.sources li{padding:11px 0;border-bottom:1px solid var(--rule-2);font-size:.87rem;color:var(--ink-2);display:grid;grid-template-columns:96px 1fr;gap:14px}
+.sources .d{font:500 10.5px/1.5 var(--mono);color:var(--dim);letter-spacing:.02em}
+.sources a{word-break:break-word}
+
+footer{margin-top:44px;border-top:2px solid var(--ink);padding-top:16px;font:400 11px/1.7 var(--mono);color:var(--dim);letter-spacing:.01em}
+footer b{color:var(--ink)}
+
+@media (max-width:820px){
+  .status{grid-template-columns:1fr 1fr}
+  .calc-in{grid-template-columns:1fr}
+  .answer{grid-template-columns:1fr;gap:18px}
+  .answer .lead{border-right:0;padding-right:0;border-bottom:1px solid var(--rule-2);padding-bottom:16px}
+  .stat{padding-left:0}
+  .stat + .stat{border-left:0}
+  .grid2{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:74px 1fr 80px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .calc,.tablewrap,.bars,.arith,.note-card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker"><span>SKM Studio</span><span class="dot"></span><span>Free tool · staging</span><span class="dot"></span><span>14 December 2026</span></div>
+  <h1>1.83 is an 83% rise in basic pay.<br>It is <em>not</em> an 83% rise in your pay.</h1>
+  <p class="standfirst">Seven fitment factors are being quoted for the 8th Pay Commission, from MOFSL's 1.50 to IRTSA's 4.38. A fitment factor does two jobs at once: it folds the dearness allowance you already draw into your basic pay, and only then adds the real increase. Enter your basic pay below and the page separates the two — the revised basic, the DA-neutralised basic, and the factor at which you break even.</p>
+  <div class="mast-meta">
+    <span>Report due <b>3 May 2027</b></span>
+    <span>Approved factor <b>none</b></span>
+    <span>DA in force <b>63%</b> w.e.f. 1 Jul 2026</span>
+    <span>Covered <b>48.54 lakh employees · 68.71 lakh pensioners</b></span>
+  </div>
+</header>
+
+<div class="status">
+  <div><dt>Commission</dt><dd>Constituted 3 Nov 2025<small>18-month term, Justice R. P. Desai</small></dd></div>
+  <div><dt>Report deadline</dt><dd>3 May 2027<small>may file interim reports</small></dd></div>
+  <div><dt>Implementation</dt><dd>Oct–Nov 2027 at earliest<small>Axis: Oct 2027 · JPMorgan: Nov 2027</small></dd></div>
+  <div><dt>Status of every factor here</dt><dd>Unapproved<small>broker estimates and union demands</small></dd></div>
+</div>
+
+<div class="section"><span class="num">01</span><h2>The ladder</h2><span class="rule"></span></div>
+<p class="lede">Your input is the basic pay or basic pension you draw today under the 7th CPC matrix. Nothing here is a forecast: each row is arithmetic applied to a factor that someone has published, and the proposer is named.</p>
+
+<div class="calc">
+  <div class="calc-in">
+    <div class="field">
+      <label for="basic">Your 7th CPC basic pay, or basic pension (₹ per month)</label>
+      <div class="inputrow"><span>₹</span><input id="basic" type="number" min="1" max="1000000" step="100" value="44900" inputmode="numeric" aria-describedby="basicHint"></div>
+      <div class="chips" id="levelChips">
+        <button class="chip" type="button" data-basic="29200">Level 5 · ₹29,200</button>
+        <button class="chip" type="button" data-basic="35400">Level 6 · ₹35,400</button>
+        <button class="chip" type="button" data-basic="44900">Level 7 · ₹44,900</button>
+        <button class="chip" type="button" data-basic="47600">Level 8 · ₹47,600</button>
+        <button class="chip" type="button" data-basic="53100">Level 9 · ₹53,100</button>
+      </div>
+      <p class="hint" id="basicHint">Level chips use the 7th CPC entry basic for that level, verified against the JPMorgan level table (Economic Times, 4 Dec 2026). Type any figure if your basic is elsewhere in the matrix.</p>
+    </div>
+    <div class="field">
+      <label for="da">DA / DR you draw today — <span id="daOut">63</span>%</label>
+      <input id="da" type="range" min="0" max="120" step="1" value="63" aria-describedby="daHint">
+      <p class="hint" id="daHint">63% is the statutory rate for both DA and DR from 1 July 2026 (Cabinet, 28 Oct 2026; DoE OM No. 1/2(i)/2026-E.II(B), 29 Oct 2026). JPMorgan's own 1.83 used 60%, the rate in force on 1 January 2026. Slide this to see how the real increase moves with the DA that gets merged.</p>
+    </div>
+  </div>
+
+  <div class="answer" aria-live="polite">
+    <div class="lead">
+      <div class="cap">Base case · 1.83 · JPMorgan &amp; Axis Bank</div>
+      <div class="big" id="bigReal">+12.3%<small> real</small></div>
+      <p id="bigNote">Your basic goes from ₹44,900 to ₹82,167. After the 63% DA you already draw is folded in, that is ₹50,409 in today's money — a real gain of ₹5,509 a month.</p>
+    </div>
+    <div class="stat">
+      <div class="k">Revised basic</div>
+      <div class="v" id="sRev">₹82,167</div>
+      <div class="n" id="sRevN">1.83 × ₹44,900 · nominal +83.0%</div>
+    </div>
+    <div class="stat">
+      <div class="k">Break-even factor</div>
+      <div class="v" id="sBE">1.63</div>
+      <div class="n" id="sBEN">1 + 0.63. Below this you lose money.</div>
+    </div>
+  </div>
+</div>
+
+<div class="tablewrap" style="margin-top:18px">
+<table id="ladder">
+  <thead>
+    <tr>
+      <th>Factor</th>
+      <th>Proposed by</th>
+      <th class="num">Revised basic</th>
+      <th class="num">Basic change</th>
+      <th class="num">DA-neutral basic</th>
+      <th class="num">Real change</th>
+      <th class="num">Real ₹ / month</th>
+      <th>Verdict</th>
+    </tr>
+  </thead>
+  <tbody id="ladderBody"></tbody>
+</table>
+</div>
+<p class="hint" style="margin-top:9px">DA-neutral basic = revised basic ÷ (1 + DA). Real change = factor ÷ (1 + DA) − 1. Both are arithmetic, not forecasts: they answer "what is this worth in the money I earn today", and nothing else.</p>
+
+<div class="section" style="margin-top:38px"><span class="num">02</span><h2>Real change, as a bar</h2><span class="rule"></span></div>
+<div class="bars">
+  <div id="barRows"></div>
+  <div class="foot" id="barFoot"></div>
+</div>
+
+<div class="section" style="margin-top:38px"><span class="num">03</span><h2>The arithmetic, printed</h2><span class="rule"></span></div>
+<div class="arith">
+  <div class="head">Worked step by step for your input, at the 1.83 base case</div>
+  <ol id="steps"></ol>
+  <p class="note">Cross-check against the published model: JPMorgan built 1.83 as (1 + 0.60) × 1.14, and 1.83 ÷ 1.60 − 1 = 14.4%, which is the "real increase of about 14%" in their note (NDTV Profit, 26 Nov 2026). Axis Bank reports the same 1.83 as a 14.3% real rise in gross salary (CNBC-TV18, 4 Dec 2026). The formula above reproduces both.</p>
+</div>
+
+<div class="section" style="margin-top:38px"><span class="num">04</span><h2>What the factor cannot tell you</h2><span class="rule"></span></div>
+<div class="grid2">
+  <div class="note-card">
+    <h3>Three things this page deliberately leaves out</h3>
+    <ul>
+      <li><b>Allowances.</b> HRA, transport and the rest are revised separately and are not covered by the factor. JPMorgan's 14% is a gross-salary figure; the 23.55% pay-bill rise after the 7th CPC included allowances and pension.</li>
+      <li><b>Your new DA starting point.</b> When the 8th CPC takes effect the DA count restarts at zero on the revised basic. Your first increment after that is on the merged figure, not on today's basic plus DA.</li>
+      <li><b>The effective date.</b> Arrears depend on the date the government notifies, not the date the report is filed. Axis Bank assumes implementation from October 2027; JPMorgan from November 2027.</li>
+    </ul>
+  </div>
+  <div class="note-card">
+    <h3>Why 1.50 is a pay cut</h3>
+    <p>At a DA of 63%, a factor of 1.63 merely preserves what you already take home. MOFSL's 1.50 base case sits below that line: basic pay rises 50% on paper, but the merged DA alone was worth 63%, so the real figure falls about 8%.</p>
+    <p>This is the single most useful number on the page, and it is why the break-even row is printed in the table rather than buried in a footnote. The same logic ran under the 7th CPC: a 2.57 factor absorbed 125% DA and delivered roughly 14% real.</p>
+    <p><b>Read every headline figure against the DA it merges.</b> A factor quoted without its DA assumption cannot be compared with another factor at all.</p>
+  </div>
+</div>
+
+<div class="section" style="margin-top:38px"><span class="num">05</span><h2>Check the model against a published table</h2><span class="rule"></span></div>
+<p class="lede">The Economic Times printed JPMorgan's level-wise estimate for Levels 5 to 9 at a 1.83 factor on 4 December 2026. Multiply the 7th CPC basic by 1.83 and you get their column exactly — which is all this page does, at every factor.</p>
+<div class="tablewrap">
+<table class="vtable">
+  <thead><tr><th>Level</th><th class="num">7th CPC basic</th><th class="num">× 1.83</th><th class="num">ET / JPMorgan, 4 Dec 2026</th><th>Match</th></tr></thead>
+  <tbody>
+    <tr><td>Level 5</td><td class="num">₹29,200</td><td class="num">₹53,436</td><td class="num">₹53,436</td><td><span class="tag up">exact</span></td></tr>
+    <tr><td>Level 6</td><td class="num">₹35,400</td><td class="num">₹64,782</td><td class="num">₹64,782</td><td><span class="tag up">exact</span></td></tr>
+    <tr><td>Level 7</td><td class="num">₹44,900</td><td class="num">₹82,167</td><td class="num">₹82,167</td><td><span class="tag up">exact</span></td></tr>
+    <tr><td>Level 8</td><td class="num">₹47,600</td><td class="num">₹87,108</td><td class="num">₹87,108</td><td><span class="tag up">exact</span></td></tr>
+    <tr><td>Level 9</td><td class="num">₹53,100</td><td class="num">₹97,173</td><td class="num">₹97,173</td><td><span class="tag up">exact</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="section" style="margin-top:38px"><span class="num">06</span><h2>Questions this page gets</h2><span class="rule"></span></div>
+
+<details open>
+  <summary>Is 1.83 the recommendation?</summary>
+  <div class="body"><p>No. No fitment factor has been notified. 1.83 is JPMorgan's base case (India equity strategy outlook for 2027, 26 Nov 2026) and Axis Bank Research's base case (report dated 3 Dec 2026). The commission has until 3 May 2027 to file its report, and the government decides separately whether and when to implement it.</p></div>
+</details>
+<details>
+  <summary>Why does the real increase change when I move the DA slider?</summary>
+  <div class="body"><p>Because the factor is not an increase — it is a replacement. The DA you draw today disappears into the new basic. The higher the DA that gets merged, the smaller the part of the factor that is genuinely new money. At a 63% DA, 1.83 delivers 12.3%; at the 60% JPMorgan assumed, the same 1.83 delivers 14.4%.</p></div>
+</details>
+<details>
+  <summary>My basic pay is not on a level chip. Can I still use this?</summary>
+  <div class="body"><p>Yes. Type the exact basic pay printed on your pay slip, in the 7th CPC matrix. The tool does not need your level, your grade pay or your cadre — only the number the factor multiplies.</p></div>
+</details>
+<details>
+  <summary>I am a pensioner. Does the same factor apply?</summary>
+  <div class="body"><p>The arithmetic is the same: enter your basic pension and the factor multiplies it, with dearness relief merged the same way. What differs is everything else — pension revision rules, the fitment applied to pension, and family pension are decided separately by the commission. This page computes the multiplier, not the pension order.</p></div>
+</details>
+<details>
+  <summary>What about the arrears?</summary>
+  <div class="body"><p>Arrears are a function of the effective date, which is not decided. JPMorgan estimates about ₹3.4 lakh in arrears for the average beneficiary and ₹4 lakh crore in total; Axis Bank puts arrears at ₹1.7 lakh crore within a ₹3.8 lakh crore cumulative cost over FY28–FY29. Both are estimates tied to an assumed implementation date, not entitlements.</p></div>
+</details>
+<details>
+  <summary>Which of these factors will actually happen?</summary>
+  <div class="body"><p>Nobody knows, and any page that names a winner is guessing. The demand side has asked for 3.83 (NC-JCM staff side) and 4.00 (BPMS), with IRTSA quoting up to 4.38; the sell side has modelled 1.50 to 2.20. The gap between those two groups is the whole story, and it closes in May 2027.</p></div>
+</details>
+
+<div class="section" style="margin-top:38px"><span class="num">07</span><h2>Sources</h2><span class="rule"></span></div>
+<ul class="sources">
+  <li><span class="d">3 Nov 2025</span><span>8th Central Pay Commission constituted; 18-month term. <a href="https://8cpc.gov.in/about-department/introduction/">8cpc.gov.in — Introduction</a></span></li>
+  <li><span class="d">28 Oct 2025</span><span>Union Cabinet approves the Terms of Reference; recommendations within 18 months of constitution. <a href="https://www.pmindia.gov.in/en/news_updates/cabinet-approves-terms-of-reference-of-8th-central-pay-commission/">PMO India</a></span></li>
+  <li><span class="d">26 Nov 2026</span><span>JPMorgan: 1.83 base case, built as (1 + 60% DA) × 1.14; basic up 83%, real rise ~14%. <a href="https://www.ndtvprofit.com/economy/8th-pay-commission-jpmorgans-1-83-fitment-factor-math-could-surprise-govt-employees-12382377">NDTV Profit</a></span></li>
+  <li><span class="d">28 Nov 2026</span><span>BPMS at 4.00, NC-JCM at 3.833, IRTSA up to 4.38; JPMorgan's ₹7.2 lakh crore payout and ₹4 lakh crore arrears. <a href="https://www.livemint.com/money/personal-finance/8th-pay-commission-jpmorgan-estimates-1-83-fitment-factor-7-2-lakh-crore-payout-including-4-lakh-crore-arrears-11795838064732.html">Mint</a></span></li>
+  <li><span class="d">4 Dec 2026</span><span>Axis Bank Research: 1.83 base, 14.3% real rise, 2.0 and 2.2 scenarios, ₹3.8 lakh crore over FY28–FY29, implementation from October 2027 at the earliest. <a href="https://www.cnbctv18.com/personal-finance/8th-pay-commission-axis-bank-on-likely-payouts-arrears-implementation-timeline-20047983.htm">CNBC-TV18</a></span></li>
+  <li><span class="d">4 Dec 2026</span><span>Level-wise estimate at 1.83 for Levels 5–9, used as the model cross-check. <a href="https://economictimes.indiatimes.com/wealth/save/8th-pay-commission-latest-news-salary-fitment-factor-calculator-what-axis-bank-jp-morgan-mofsl-reports-say-about-fitment-factor-and-pay-rise/articleshow/136447105.cms">Economic Times</a></span></li>
+  <li><span class="d">8 Dec 2026</span><span>MOFSL base case 1.5; Level 5 at ₹43,800 under 1.5 versus ₹53,436 under 1.83. <a href="https://www.moneycontrol.com/news/business/personal-finance/8th-pay-commission-revised-basic-pay-under-nc-jcm-mofsl-axis-bank-and-jp-morgan-fitment-factor-assumptions-14099090.html">Moneycontrol</a></span></li>
+  <li><span class="d">28 Oct 2026</span><span>Cabinet approves DA/DR of 63% from 1 July 2026, benefiting 48.54 lakh employees and 68.71 lakh pensioners. <a href="https://indianexpress.com/article/india/dearness-allowance-hike-central-government-employees-10940453/">Indian Express</a></span></li>
+  <li><span class="d">29 Oct 2026</span><span>DoE Office Memorandum No. 1/2(i)/2026-E.II(B): DA enhanced from 60% to 63% of basic pay w.e.f. 01.07.2026. <a href="https://dearcolleague.in/official-orders/28c89fbbf66408fed622b0279e2f37e1ecfeac41908364cee2361c05cdca45c8">Department of Expenditure OM</a></span></li>
+  <li><span class="d">13 Dec 2026</span><span>Seven decisions still pending; report deadline 3 May 2027. <a href="https://www.livemint.com/money/personal-finance/8th-pay-commission-from-fitment-factor-to-arrears-7-key-decisions-employees-and-pensioners-are-waiting-for-11797091837762.html">Mint</a></span></li>
+</ul>
+
+<footer>
+  <b>Staging build.</b> Not indexed. Arithmetic only — no advice on what anyone should be paid, and no figure here is a notification. Every factor is attributed to the person or institution that published it.<br>
+  Built 14 December 2026 · SKM Studio · single file, no external requests, works offline.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PROPOSALS = [
+    {f:1.50, who:"MOFSL", note:"base case · Moneycontrol, 8 Dec 2026", cls:""},
+    {f:1.83, who:"JPMorgan · Axis Bank", note:"base case · 26 Nov / 3 Dec 2026", cls:"base"},
+    {f:2.00, who:"Axis Bank", note:"upside scenario · 3 Dec 2026", cls:""},
+    {f:2.20, who:"Axis Bank", note:"high scenario · 3 Dec 2026", cls:""},
+    {f:3.83, who:"NC-JCM staff side", note:"union demand · Mint, 28 Nov 2026", cls:""},
+    {f:4.00, who:"BPMS", note:"union demand · Mint, 28 Nov 2026", cls:""},
+    {f:4.38, who:"IRTSA", note:"union ceiling · Mint, 28 Nov 2026", cls:""}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var inr = new Intl.NumberFormat("en-IN", {maximumFractionDigits:0});
+  var inr2 = new Intl.NumberFormat("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  var pct = function(x){ return (x>=0?"+":"−") + Math.abs(x).toFixed(2) + "%"; };
+  var rs = function(x){ return "₹" + inr.format(Math.round(x)); };
+
+  function readBasic(){
+    var v = parseFloat($("basic").value);
+    if (!isFinite(v) || v <= 0) return 44900;
+    return Math.min(v, 1000000);
+  }
+  function readDa(){ return parseFloat($("da").value) / 100; }
+
+  function compute(basic, da){
+    var mult = 1 + da;
+    var rows = PROPOSALS.map(function(p){
+      var revised = basic * p.f;
+      var real = revised / mult;
+      return {
+        f: p.f, who: p.who, note: p.note, cls: p.cls,
+        revised: revised,
+        nominal: (p.f - 1) * 100,
+        realBasic: real,
+        realPct: (p.f / mult - 1) * 100,
+        realGain: real - basic
+      };
+    });
+    return {mult: mult, breakeven: 1 + da, rows: rows};
+  }
+
+  function render(){
+    var basic = readBasic();
+    var da = readDa();
+    var out = compute(basic, da);
+    var mult = out.mult;
+
+    $("daOut").textContent = Math.round(da*100);
+
+    /* headline: base case row */
+    var base = out.rows[1];
+    $("bigReal").innerHTML = (base.realPct>=0?"+":"−") + Math.abs(base.realPct).toFixed(1) + "%<small> real</small>";
+    $("bigNote").textContent = "Your basic goes from " + rs(basic) + " to " + rs(base.revised) +
+      ". After the " + Math.round(da*100) + "% DA you already draw is folded in, that is " +
+      rs(base.realBasic) + " in today's money — a real " + (base.realGain>=0?"gain":"loss") +
+      " of " + rs(Math.abs(base.realGain)) + " a month.";
+    $("sRev").textContent = rs(base.revised);
+    $("sRevN").textContent = "1.83 × " + rs(basic) + " · nominal " + pct(base.nominal);
+    $("sBE").textContent = out.breakeven.toFixed(2);
+    $("sBEN").textContent = "1 + " + da.toFixed(2) + ". Below this you lose money.";
+
+    /* ladder table */
+    var tb = $("ladderBody");
+    tb.innerHTML = "";
+    out.rows.forEach(function(r){
+      var tr = document.createElement("tr");
+      if (r.cls) tr.className = r.cls;
+      var verdict = r.realPct > 0.05 ? '<span class="tag up">real raise</span>'
+                  : r.realPct < -0.05 ? '<span class="tag down">real cut</span>'
+                  : '<span class="tag flat">break-even</span>';
+      tr.innerHTML =
+        '<td class="who">' + r.f.toFixed(2) + '</td>' +
+        '<td class="who">' + r.who + '<small>' + r.note + '</small></td>' +
+        '<td class="num">' + rs(r.revised) + '</td>' +
+        '<td class="num">' + pct(r.nominal) + '</td>' +
+        '<td class="num">' + rs(r.realBasic) + '</td>' +
+        '<td class="num"><b>' + pct(r.realPct) + '</b></td>' +
+        '<td class="num">' + (r.realGain>=0?"+":"−") + rs(Math.abs(r.realGain)) + '</td>' +
+        '<td>' + verdict + '</td>';
+      tb.appendChild(tr);
+    });
+    var be = document.createElement("tr");
+    be.className = "breakeven";
+    be.innerHTML = '<td class="who">' + out.breakeven.toFixed(2) + '</td>' +
+      '<td class="who">Break-even<small>1 + DA · the factor that changes nothing</small></td>' +
+      '<td class="num">' + rs(basic*out.breakeven) + '</td>' +
+      '<td class="num">' + pct(da*100) + '</td>' +
+      '<td class="num">' + rs(basic) + '</td>' +
+      '<td class="num">0.00%</td>' +
+      '<td class="num">₹0</td>' +
+      '<td><span class="tag flat">no change</span></td>';
+    tb.appendChild(be);
+
+    /* bars */
+    var maxAbs = Math.max.apply(null, out.rows.map(function(r){ return Math.abs(r.realPct); }));
+    if (maxAbs < 1) maxAbs = 1;
+    var scale = 46; /* percent of track each side of zero */
+    var html = "";
+    out.rows.forEach(function(r){
+      var w = Math.abs(r.realPct) / maxAbs * scale;
+      var neg = r.realPct < 0;
+      var left = neg ? (50 - w) : 50;
+      html += '<div class="bar-row"><div class="lab">' + r.f.toFixed(2) + '</div>' +
+        '<div class="bar-track"><div class="zero" style="left:50%"></div>' +
+        '<div class="bar' + (neg?' neg':'') + '" style="left:' + left + '%;width:' + w + '%"></div></div>' +
+        '<div class="val">' + pct(r.realPct) + '</div></div>';
+    });
+    $("barRows").innerHTML = html;
+    var worst = out.rows[0], best = out.rows[out.rows.length-1];
+    $("barFoot").textContent = "Real change at a " + Math.round(da*100) + "% DA, basic " + rs(basic) +
+      ". Spread from " + pct(worst.realPct) + " at " + worst.f.toFixed(2) + " to " + pct(best.realPct) +
+      " at " + best.f.toFixed(2) + " — a range of " + (best.realPct - worst.realPct).toFixed(1) +
+      " percentage points between the lowest sell-side case and the highest union demand.";
+
+    /* arithmetic steps */
+    var steps = [
+      "Input: basic " + rs(basic) + ", DA " + Math.round(da*100) + "% → DA multiplier " + mult.toFixed(2),
+      "Revised basic = factor × basic = 1.83 × " + inr.format(basic) + " = <b>" + inr.format(Math.round(base.revised)) + "</b>",
+      "Nominal change = factor − 1 = 0.83 → <b>" + pct(base.nominal) + "</b> on basic pay",
+      "DA-neutral basic = revised ÷ DA multiplier = " + inr.format(Math.round(base.revised)) + " ÷ " + mult.toFixed(2) + " = <b>" + inr2.format(base.realBasic) + "</b>",
+      "Real change = factor ÷ DA multiplier − 1 = 1.83 ÷ " + mult.toFixed(2) + " − 1 = <b>" + pct(base.realPct) + "</b>",
+      "Real rupees a month = DA-neutral basic − basic = " + inr2.format(base.realBasic) + " − " + inr.format(basic) + " = <b>" + (base.realGain>=0?"+":"−") + inr2.format(Math.abs(base.realGain)) + "</b>",
+      "Break-even factor = 1 + DA = <b>" + out.breakeven.toFixed(2) + "</b>; at 1.50 the real change is " + pct(out.rows[0].realPct)
+    ];
+    $("steps").innerHTML = steps.map(function(s){ return "<li>" + s + "</li>"; }).join("");
+  }
+
+  /* level chips */
+  Array.prototype.forEach.call(document.querySelectorAll("#levelChips .chip"), function(btn){
+    btn.addEventListener("click", function(){
+      $("basic").value = btn.getAttribute("data-basic");
+      render();
+    });
+  });
+
+  ["basic","da"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

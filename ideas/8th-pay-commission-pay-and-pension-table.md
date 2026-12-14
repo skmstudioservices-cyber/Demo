@@ -65,3 +65,13 @@ Reason: the audience is enormous, the deadline is real and public, and half the 
 - **Risk:** no fitment factor is approved and seven decisions are pending (Mint, 13 December 2026). Every figure must be labelled a scenario with the proposer named; the page must never present a revised pay as notified.
 - **Source trend:** https://www.livemint.com/money/personal-finance/8th-pay-commission-from-fitment-factor-to-arrears-7-key-decisions-employees-and-pensioners-are-waiting-for-11797091837762.html (Mint, 13 December 2026)
 - **Notion card:** https://app.notion.com/p/425d732a925f8193ac91d2734a824649
+
+## Built — 14 December 2026 (Newsjack Radar)
+
+The scheduling objection this record raised has been answered by narrowing the build, not by moving the date. The page that shipped is `builds/tools/eighth-cpc-fitment-ladder/`: the **proposal table** — one input, seven attributed factors, no verdict — which is exactly the `reuse_as` component this record identified as the valuable half.
+
+It does not duplicate either sibling. `eighth-cpc-arrears-scenario` computes revised basic and 18-month arrears at 30%/40%; this one computes the DA-neutralised value of each competing factor and prints the break-even factor (1 + DA = 1.63 at the statutory 63%). The 1.83/8.9% card at 37/45 remains the allowance-side companion and is untouched.
+
+Two things this record got right and the build did not need to solve: the pay matrix (the tool takes the reader's own basic pay, so no matrix data is required) and the "no approved factor" honesty (every row carries its proposer and a publication date).
+
+**Revival:** 7 → built. Revisit 2027-04-15 stands for the *report-day* rewrite, when the ladder switches from seven scenarios to one notified figure.

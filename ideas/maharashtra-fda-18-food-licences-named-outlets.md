@@ -61,3 +61,11 @@ High. Names companies. Every row would have to be the regulator's own order, quo
 ## Why revival is 0, not a higher number
 
 0: this is a kill, not a park. It cannot become a tool on any surface the portfolio owns, and its only value is other companies' regulatory trouble. Recorded so nobody proposes it again.
+
+## Re-scored — 14 December 2026 (Newsjack Radar)
+
+A second, higher-scoring card on the same trend reached the pipeline: **"The eat-safe strip — which restaurants near you lost their licence this month (restaurantsnearme)"**, 38/45, T0, window 14 days, due 2026-12-24, source The Hindu's report of 29 food establishments suspended by Maharashtra FDA with stock worth ₹6.25 crore seized.
+
+It was **PARK** again this run, and the kill stands unchanged. The 38 score is a score for the *asset shape* (a licence-status strip is a good shape), not for this portfolio: restaurantsnearme has no licence-lookup audience, the page's only asset is named companies' regulatory trouble, and the forced-connection sentence still needs a clause of justification. A higher score on the same trend does not repair a missing host.
+
+**Revival stays 0.** Revisit: never, unless a food-safety or licence-lookup domain is acquired. If one is, the shape to build is the one in this card — a dated strip of regulator actions with order numbers — not an essay.
