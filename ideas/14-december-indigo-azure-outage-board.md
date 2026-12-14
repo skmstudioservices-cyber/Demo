@@ -1,8 +1,8 @@
 # IndiGo's Azure morning - the airline-outage board nobody owns (NEW NICHE)
 
-**Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 3 days
+**Verdict:** WEAK · **Original score:** 30/45 (raised from 21 on 14 December 2026) · **Revival:** 4/10 · **Tier:** T0 · **Window:** 3 days
 **Notion card:** https://app.notion.com/p/436d732a925f817490fdfb5ee386bf12
-**Source trend:** https://www.aajtak.in/breakingnews/story/breaking-news-aajtak-in-hindi-14-december-2026-ntc-aktw-2720557-2026-12-14 (AajTak, 14 December 2026)
+**Source trend:** https://indianexpress.com/article/india/microsoft-azure-outage-live-updates-indigo-flights-cancelled-chennai-airport-passengers-stranded-11004727/ (Indian Express, 14 December 2026)
 
 ## Where it would live
 
@@ -60,3 +60,14 @@ Airline, date, flights cancelled, flights rescheduled, the vendor as named by th
 ## Risk
 
 HIGH. A single Hindi-language report is not enough to name a vendor as the cause of a passenger's cancellation. Report only what the airline or airport says; attribute the Azure link to the outlet that made it; imply no negligence. If the cause is unconfirmed on the day, publish nothing.
+
+## Refresh — 14 December 2026, 12:10 IST
+
+The card was written at 03:15 IST on one AajTak line with no figures. By midday the numbers existed, so the reason for the low score has changed.
+
+- **281 IndiGo flights cancelled** as of 8:30 am IST, over 12% of the airline's 2,200+ daily flights; Delhi worst hit with 90 (45 arrivals, 45 departures), then Mumbai, Hyderabad, Kolkata, Bengaluru and Chennai (Indian Express, 14 December 2026).
+- **Microsoft incident YG6T-SK8:** Azure Storage failures from 10:50 pm IST on 13 December to 10:00 am IST on 14 December, caused by the Host Agent (RDAgent) terminating or failing to start, with indications of memory corruption; 97.8% of affected storage nodes restored by 5:58 am; no evidence of a cyberattack found in the initial investigation (Business Standard, 14 December 2026).
+- **The airline has not split Azure-caused cancellations from other cancellations** — say so rather than attributing all 281 to the outage.
+- The Ministry of Civil Aviation said it was monitoring and would ensure refunds were processed.
+
+Score 21 → 30 and revival 3 → 4: the data availability axis is now genuinely good and the cause is attributed to the vendor's own incident record rather than to a reporter's inference. It stays WEAK for the original reason — there is still no airline or airport surface in the portfolio, and a three-day board cannot earn a link. **The fix line is unchanged: this is a case for a new `airlinestatus` or `airportnearme` surface, not for a near-me facility site.**
