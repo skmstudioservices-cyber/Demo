@@ -56,3 +56,13 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 ## Revival score — why 3/10
 
 3/10. A price series would be a genuine link magnet and the story is loud this week. It scores low because the loud version is a Hacker News anecdote with no number, collecting an Indian retail series is a legal and engineering project on its own, and the consumer-facing half of the story already has a card on the right site.
+
+---
+
+## Radar refresh — 14 December 2026, 15:00 IST
+
+The Financial Times carried "AI boom drives record rise in computer prices" on 14 December 2026, and it reached the Hacker News front page the same morning (news.ycombinator.com/front?day=2026-12-14). This is the second independent confirmation of the same squeeze — the Seagate 2027 sell-out was the first.
+
+The fix line is unchanged and still the whole idea: a price *history* is the asset, not a price. Nobody in the portfolio has a scrape that goes back far enough to draw the line, and without it the page is a news summary with a table of today's numbers.
+
+**Score moved 26 → 29.** Revisit 31 March 2027, when the DRAM contract quarter closes.

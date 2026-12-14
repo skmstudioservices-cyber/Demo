@@ -56,3 +56,12 @@ https://www.thehindu.com/news/the-hindu-morning-digest-december-13-2026/article7
 
 CEPA negotiations concluded on 12 December: Canada eliminates duties on 97%+ of tariff lines including textiles, leather and toys; India opens crude oil, timber and maple syrup; trade targeted at C$70 billion (~US$48–50 billion) by 2030, formal signing in 2027 (Indian Express and PTI, 13 December 2026). Card refreshed to 29/45, window 14 days, revisit 15 January 2027. Still PARK: the agreement is concluded, not signed, and no site in the portfolio has trade standing. Revival held at 5.
 
+---
+
+## Radar refresh — 14 December 2026, 15:00 IST
+
+Twenty agreements were signed during the PM's Canada visit — CEPA, defence, nuclear and space among them — with a stated trade target of ₹4.65 lakh crore by 2030 (Prabhat Khabar, 14 December 2026). "india canada trade deal" was a 2,000+ trending India search that morning (trends24.org/trends/in, 14 December 2026).
+
+Twenty agreements is the problem, not the opportunity: a tariff-line table needs the signed schedule, and a headline count is not one. Hold until the CEPA text is published, then build the table against it.
+
+**Score moved 29 → 33** on the search signal alone. Revival stays 5.

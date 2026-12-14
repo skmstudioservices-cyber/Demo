@@ -55,3 +55,13 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 ## Revival score — why 5/10
 
 5/10. Official IMD data plus a map template the network already runs makes this a two-day build, and it would fire every December. It loses five points because two other hazard sites in the same portfolio have not proved the template, and because the query carries no buyer. Revisit next November with a decision on the hazard-site family, not on this page alone.
+
+---
+
+## Radar refresh — 14 December 2026, 15:00 IST
+
+Kolkata turned the season on today. The city dropped about two degrees in one step, the state is colder across the board, and Darjeeling reported snowfall (Anandabazar Patrika, 14 December 2026). "kolkata" was the single hottest India search of the morning at 20,000+ (trends24.org/trends/in, snapshot 14 December 2026).
+
+That does not change the verdict. It sharpens the fix line: the query that has a buyer is not "cold wave near me", it is "is my train running" — which is why this record stays parked behind the railway and bus delay boards rather than becoming a weather site.
+
+**Score moved 29 → 31.** Heat went up, window did not.

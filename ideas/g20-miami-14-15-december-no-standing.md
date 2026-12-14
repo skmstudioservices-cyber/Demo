@@ -61,3 +61,13 @@ Political and diplomatic. Contested framing, no editorial standing, high risk of
 ## Source trend
 
 https://www.state.gov/releases/office-of-the-spokesman/2026/10/media-logistics-for-the-g20-leaders-summit-in-miami-florida/
+
+---
+
+## Radar refresh — 14 December 2026, 15:00 IST
+
+The summit opened in Miami today and Trump said the India–US bilateral trade deal is "getting very close" (Akashvani News, 14 December 2026). That is the second time in a week the deal has been described as imminent without a text.
+
+No card here moves. A summit that produces a communiqué still leaves no portfolio site with standing, and the landed-cost delta belongs on the existing `india-us-bta-g20-miami-landed-cost-delta` record, not on a summit page.
+
+**Score moved 22 → 24.** Revisit stays *never*.
