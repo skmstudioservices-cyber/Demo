@@ -1,0 +1,43 @@
+{
+  "slug": "ev-charger-app-board",
+  "build_type": "tools",
+  "title": "Which app pays at that charger — EV cost by network and city",
+  "concept": "One app, eight networks — which app actually pays at the EV charger you are standing at (EVchargersnearme)",
+  "status": "staging",
+  "target_site": "EVchargersnearme",
+  "target_url_path": "/ev-charging-cost/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "window_days": 45,
+  "built": "2026-12-14",
+  "publish_by": "2026-12-16",
+  "hard_stop": "2027-06-30",
+  "source_trend": "https://forpressrelease.com/forpressrelease/640338/4/bharat-petroleum-extends-partnership-with-ionage-to-strengthen-indias-ev-charging-infrastructure",
+  "source_date": "2026-12-13",
+  "formula": "E = batt x (socTo - socFrom)/100; cost_n = E x rate_n (city median DC Rs/kWh, all-India median when the city has fewer than three published prices); cost x 1.18 when GST is ticked; minutes = 60 x E / charger_kW; delta_n = cost_n - cheapest",
+  "sample_run": "45 kWh battery, 20% to 80%, Bengaluru, 60 kW, GST off -> E = 45 x 60/100 = 27.0 kWh. BPCL 27 x 14.00 = 378.00 (cheapest). GMR 27 x 16.51 = 445.77. GLIDA 27 x 18.99 = 512.73. Statiq 27 x 21.99 = 593.73. ChargeZone and TCZ 27 x 22.00 = 594.00 each. Kia 27 x 24.00 = 648.00. BLT 27 x 24.58 = 663.66 (dearest). Spread = 663.66 - 378.00 = 285.66. Minutes = 60 x 27 / 60 = 27. Home at Rs 6-8/kWh = 162.00 to 216.00.",
+  "verified_against": "the page's own <script> executed in a node DOM stub on 14 Dec 2026 with the default inputs (Bengaluru, 45 kWh, 20-80%, 60 kW, GST off): energy 27.0, cheapest BPCL 378.00, spread 286, minutes 27, home 162-216, and 5 of 14 rows correctly tagged all-India",
+  "self_contained": true,
+  "external_requests": [],
+  "sources": [
+    "https://chargedekho.in/prices/ — DC fast price per kWh by network and city, medians as listed 18 Sep 2026; 5,776 DC prices, all-India median Rs 17.99; AC median Rs 16.95 across 1,203 stations; home Rs 6-8/kWh",
+    "https://chargedekho.in/networks/ — network register, read 14 Dec 2026: IndianOil 7,906 stations, BPCL 6,302, Tata Power 1,883, Statiq 1,774, ChargeZone 626, Jio-bp pulse 495, GLIDA 229",
+    "https://evautoindia.co.in/ev-charging-networks-india-compared-tata-power-statiq-chargezone-jio-bp-zeon-bolt-2026 — six networks compared, 9 Sep 2026: operator self-claims, tariffs, payment models",
+    "https://www.saurenergy.com/solar-energy-news/why-is-public-ev-charging-so-expensive — 1 Apr 2025: 18% GST on public charging services, commercial Rs 10-15 vs domestic Rs 5-8 per unit",
+    "https://www.ionage.in/customer-stories/bpcl — BPCL chargers integrated into the helloBPCL app via IONAGE mobile SDK; 800+ chargers, 75% uptime maintained",
+    "https://www.linkedin.com/feed/update/urn:li:activity:7242828386262278144 — BPCL, 20 Sep 2024: 3,100+ EV charging stations, 900 fast on 120 highway corridors",
+    "https://chargebuddy.in/best-ev-charging-apps-india — no single app covers every network; drivers run two or three",
+    "https://www.nextcharge.in/blog/best-ev-charging-apps-india-2026 — 24 Jul 2026: GLIDA, formerly Fortum Charge & Drive in India",
+    "https://voltazip.com/blog/tata-power-vs-statiq-vs-chargezone/ — 5 Oct 2026: big-three comparison, DC tariffs and payment methods"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/ev-charger-app-board/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/ev-charger-app-board/",
+  "promote": "Lift index.html into EVchargersnearme at /ev-charging-cost/ inside the site's Astro shell, replace the staging noindex with the site's robots policy, add the WebApplication + Dataset + FAQPage + BreadcrumbList JSON-LD graph, link from every city page, then refresh the price table each quarter from the same register and print the new date on the page. Data Collector to confirm the eight missing payment apps and pull Search Console queries for the property before any traffic forecast.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

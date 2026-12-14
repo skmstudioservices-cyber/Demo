@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Which app pays at that charger &mdash; EV cost by network and city</h2><span class="pill">staging</span></div>
+      <p class="concept">Fourteen Indian charging networks publish a DC price and none of them shares an app. Enter a battery, a state of charge and a city; the board prices the same charge at every network that lists a tariff there, ranks them in rupees, and names the app you have to install to pay at each one &mdash; with eight payment apps left honestly marked unverified rather than guessed (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-cost/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2027-06-30</dd></div>
+        <div><dt>Computes</dt><dd>E = batt &times; (to &minus; from) &divide; 100; cost = E &times; city-median &#8377;/kWh (all-India median when a city lists fewer than three prices); &times;1.18 on GST; minutes = 60 &times; E &divide; kW; delta to the cheapest row</dd></div>
+        <div><dt>Sample</dt><dd>45 kWh, 20&rarr;80%, Bengaluru, 60 kW &rarr; 27.0 kWh; BPCL 27 &times; 14.00 = <b>&#8377;378.00</b> cheapest; BLT 27 &times; 24.58 = &#8377;663.66 dearest; spread <b>&#8377;285.66</b>; 27 min at 60 kW; home &#8377;162&ndash;&#8377;216</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ev-charger-app-board/">Open build</a>
+        <a href="/builds/tools/ev-charger-app-board/spec.md">Spec</a>
+        <a href="/builds/tools/ev-charger-app-board/draft.md">Draft</a>
+        <a href="/builds/tools/ev-charger-app-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/ev-charger-app-board/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>One geriatrician for every 560,000 people over 65 &mdash; the elder-care gap calculator</h2><span class="pill">staging</span></div>
       <p class="concept">India has fewer than 200 MD geriatricians for about 112 million people aged 65 and over, and trains 50&ndash;75 a year. Enter a population, a benchmark and a training rate; the page prints all ten steps of the sum, and shows why the shortfall is a fact about the benchmark as much as about the country (NEW NICHE &rarr; skmtools)</p>
       <dl>

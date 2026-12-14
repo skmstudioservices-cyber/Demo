@@ -25059,5 +25059,76 @@
   "source_date": "2026-12-14",
   "notion": "https://app.notion.com/p/436d732a925f817490fdfb5ee386bf12",
   "revival_reason": "3, not 0: the underlying query repeats every winter morning and the fix (a fog-season flight board) is already a live BUILD NEXT card. But without a travel or airport surface there is nothing to attach it to, so this record is the reason to build the surface, not the thing to build."
+ },
+ {
+  "slug": "8th-pay-commission-pay-and-pension-table",
+  "title": "8th Pay Commission - what your salary and pension actually become (NEW NICHE, parked this run: overlaps two live builds)",
+  "verdict": "PARK",
+  "notion_score": 39,
+  "revival": 7,
+  "tier": "T1",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 140,
+  "site": "No host today. Nearest first home is skmtools, but a central-government pay calculator there mismatches an audience of Indian small businesses. The 5 Dec 2026 portfolio rule is explicit: pure macro stories go to the tools cluster or the new-niche radar, never forced onto a near-me site.",
+  "how_works": "Seven 8th CPC decisions are pending (Mint, 13 Dec 2026) and the report is due 3 May 2027. Five fitment factors circulate, each attributed: 1.83 (JPMorgan, Axis Bank), 1.5 (MOFSL base case), 3.833 (NC-JCM Staff Side), 4.00 (BPMS), 3.61 (Ministerial Staff Association). The page takes a 7th CPC pay level and basic pay and prints revised basic, monthly increase and pension under every proposal, plus the DA-adjusted figure (DA 63% from 1 Jul 2026; 68% from Jan 2027 projected on the Oct 2026 AICPI-IW of 156.7, Mint 7 Dec 2026 - a projection, labelled).",
+  "build": "1) Load the 7th CPC pay matrix, levels 1-18, as data - this is the bulk of the work and a Data Collector job. 2) One input: pay level and basic pay. 3) One output row per proposed factor, each labelled with its proposer, plus 18-month arrears. 4) Print the arithmetic and put the 3 May 2027 report deadline at the top. 5) Absorb builds/tools/eighth-cpc-arrears-scenario rather than writing the arrears half twice. 6-8 hours.",
+  "build_hours": 8,
+  "money": "Pay-calculator page -> tax-saving and insurance affiliate -> newsletter for the report date. Weak: a salaried central-government audience is a poor match for the portfolio's local-services money pages.",
+  "pros": [
+   "48.54 lakh central government employees and 68.71 lakh pensioners (Mint, 9 Dec 2026) - the largest audience any card in this pipeline addresses",
+   "The date is fixed and public: report due 3 May 2027, so there is a real deadline to be live before",
+   "Five attributed scenarios in one table is something no single news story provides",
+   "Half the arithmetic already ships in builds/tools/eighth-cpc-arrears-scenario (13 Dec 2026)"
+  ],
+  "cons": [
+   "Overlaps two live assets: eighth-cpc-arrears-scenario already computes revised basic and 18-month arrears at 30% and 40%, and a 37/45 card covers the 1.83 factor as a DA-adjusted table",
+   "No fitment factor is approved, so the page can only answer 'what would I get if'",
+   "The 7th CPC pay matrix has no public machine-readable source",
+   "No host site and no measured demand: no pay or pension property is in the 83-property Search Console list"
+  ],
+  "fix": "Build it once in April 2027 as the single canonical 8th-CPC page: absorb the arrears build, take the 1.83 card with it, publish ten days before the 3 May 2027 report so it is indexed when the announcement lands. Building it in December means maintaining a scenario page for five months against two siblings.",
+  "reuse_as": "A proposal-table calculator component: one input, N attributed scenarios, no verdict. Serves every 'committee has not reported yet' story - wage boards, MSP formulas, spectrum reserve prices, fare revisions.",
+  "revisit_after": "2027-04-15",
+  "keywords": "8th pay commission salary calculator; 8th pay commission minimum basic pay; fitment factor 1.83; 8th pay commission pension calculator; 8th cpc arrears 18 months. Demand evidence: no volume figure obtained; audience size from Mint (9 Dec 2026).",
+  "data_needed": "7th CPC pay matrix levels 1-18; DA 63% from 1 Jul 2026 and a projected 68% from Jan 2027 (Mint, 7 Dec 2026, projection); fitment factors 1.83 / 1.5 / 3.833 / 4.00 / 3.61 each with its proposer; fiscal estimates - Axis Rs 3.8 lakh crore over FY28-FY29 including Rs 1.7 lakh crore arrears; MOFSL Rs 2.4-2.8 lakh crore a year at 0.5-0.6% of GDP.",
+  "risk": "No fitment factor is approved and seven decisions are pending (Mint, 13 Dec 2026). Every figure must be labelled a scenario with the proposer named; never present a revised pay as notified.",
+  "source_trend": "https://www.livemint.com/money/personal-finance/8th-pay-commission-from-fitment-factor-to-arrears-7-key-decisions-employees-and-pensioners-are-waiting-for-11797091837762.html",
+  "notion": "https://app.notion.com/p/425d732a925f8193ac91d2734a824649"
+ },
+ {
+  "slug": "repo-600-home-loan-delta",
+  "title": "A Rs 40 lakh home loan at 6.00% - the EMI delta table, parked because the window closed ten days ago",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 4,
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 10,
+  "site": "The card named banksnearme, which is the wrong host: a near-me site answers 'where is the nearest bank', not 'what does this rate decision cost me a month'. The real host is skmtools, where emi-repricing-clock and repo-rate-forecaster-scoreboard already live - which is also why this card is parked.",
+  "how_works": "The RBI raised the repo 50 bps to 6.00% on 4 Dec 2026. The card proposed a table of EMI before and after across tenures for a Rs 40 lakh loan, the monthly delta, and the months added if the borrower holds the EMI flat. Moneycontrol's worked example - Rs 50 lakh / 25 years, EMI Rs 36,950 -> Rs 38,591, or +49 months on a flat EMI - is the shape.",
+  "build": "A single HTML page: loan amount, tenure, current rate and pre-decision rate as inputs; output is EMI before, EMI after, the delta, and the tenure extension at a flat EMI. Standard reducing-balance formula, no data feed. 3 hours - which is exactly why it did not need to be built to a deadline, and did not get built.",
+  "build_hours": 3,
+  "money": "Nothing directly, and that is the finding. No loan affiliate, no lender partnership, no mortgage lead-gen contract in the portfolio: a borrower who arrives for an EMI delta has nobody to be sold to.",
+  "pros": [
+   "The arithmetic is exact and needs no source refresh",
+   "The query set spikes on the day of every MPC decision, four to six times a year",
+   "A two-minute build on top of a component that already exists in emi-repricing-clock"
+  ],
+  "cons": [
+   "The window closed on 4 Dec 2026 and the card was still Draft on 14 Dec - ten days past its publish-by date",
+   "Duplicates builds/tools/emi-repricing-clock and builds/trackers/repo-rate-forecaster-scoreboard; the Rs 40 lakh framing is a headline, not a new asset",
+   "No money path: no affiliate, no lead contract, no lender",
+   "One of four cards in the pipeline riding the same 4 December decision, two of them at 38/45 or better"
+  ],
+  "fix": "Do not build the page. Fold the Rs 40 lakh worked example into emi-repricing-clock as a pre-filled scenario so the number is live at the next MPC, and let that page carry it. Only worth hours again if a loan-affiliate relationship is signed.",
+  "reuse_as": "A rate-shock scenario strip: three loan sizes, one rate change, the EMI delta and the flat-EMI tenure penalty, as a block that drops into any page about an interest-rate decision.",
+  "revisit_after": "next RBI MPC decision date - set it when the calendar is published",
+  "keywords": "home loan emi after repo rate hike; 40 lakh home loan emi; repo rate 6 percent emi impact; flat emi vs higher emi months added. Demand evidence: none obtained - no loan or finance property is in the 83-property Search Console list.",
+  "data_needed": "The repo decision (RBI, 4 Dec 2026, +50 bps to 6.00%); the reducing-balance EMI formula; a worked example to check against (Moneycontrol, 4 Dec 2026).",
+  "risk": "Financial content. Arithmetic only - no advice on refinancing, prepaying or holding the EMI flat. The page must say it is not a lender's offer.",
+  "source_trend": "the RBI monetary policy decision of 4 December 2026, as reported by Moneycontrol the same day",
+  "notion": "https://app.notion.com/p/429d732a925f81a6a81ddac1d5bb6714"
  }
 ]

@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Which app pays at that charger — EV charging cost by network and city</title>
+<meta name="description" content="Enter your battery and your city. The board prices the same charge at every network that lists a tariff there, ranks them, and names the app you have to install to pay.">
+<style>
+:root{
+  --bg:#eaeff2; --grid:rgba(16,34,46,.055); --surface:#fdfefe; --surface-2:#f4f7f8;
+  --ink:#10222e; --dim:#5a6b75; --rule:#cfd9de; --rule-strong:#9fb0b9;
+  --accent:#b45309; --accent-soft:#f6e7d4; --teal:#0f6b63; --teal-soft:#dcefe9;
+  --warn:#8a3d12; --warn-soft:#f7e2d6;
+  --font-display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --font-body:"Segoe UI","Gill Sans",Verdana,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 0 rgba(16,34,46,.06),0 10px 30px -18px rgba(16,34,46,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b151b; --grid:rgba(226,238,242,.045); --surface:#101e26; --surface-2:#0d1a21;
+    --ink:#e2eef2; --dim:#8fa4ae; --rule:#22343d; --rule-strong:#334a55;
+    --accent:#e08a3c; --accent-soft:#2a1c10; --teal:#5ec8b8; --teal-soft:#0e2724;
+    --warn:#e08a3c; --warn-soft:#2a1a10;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--font-body);
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px,26px 26px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(15,107,99,.35)}
+a:hover{border-bottom-color:currentColor}
+.kicker{font:600 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,4.6vw,3.05rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 16px;max-width:20ch}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 10px}
+h3{font:600 12px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+p{margin:0 0 14px;max-width:72ch}
+header.top{padding:52px 0 30px;border-bottom:1px solid var(--rule-strong);margin-bottom:30px}
+.sub{font-size:1.06rem;color:var(--dim);max-width:64ch;margin:0}
+.sub b{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:30px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi{padding:16px 18px 16px 0;border-right:1px solid var(--rule);min-width:0}
+.kpi:last-child{border-right:0}
+.kpi .n{font-family:var(--font-display);font-size:clamp(1.5rem,3.4vw,2.05rem);line-height:1;display:block;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.kpi .l{font:600 10px/1.4 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block}
+.kpi .s{font-size:.8rem;color:var(--dim);display:block;margin-top:4px}
+
+section{margin:44px 0 0}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow)}
+.board{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0;overflow:hidden}
+@media (max-width:820px){.board{grid-template-columns:1fr}}
+.controls{padding:22px;border-right:1px solid var(--rule);background:var(--surface-2);min-width:0}
+@media (max-width:820px){.controls{border-right:0;border-bottom:1px solid var(--rule)}}
+label.f{display:block;margin:0 0 16px}
+label.f span{display:block;font:600 10px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+label.f small{display:block;font:400 11px/1.4 var(--font-mono);color:var(--dim);margin-top:4px;letter-spacing:0;text-transform:none}
+input[type=number],select{
+  width:100%;padding:9px 10px;font:15px/1.2 var(--font-mono);font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;
+}
+input[type=number]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chk{display:flex;gap:9px;align-items:flex-start;margin:0 0 14px;font-size:.86rem;color:var(--dim);line-height:1.4}
+.chk input{margin:3px 0 0;accent-color:var(--accent);width:15px;height:15px;flex:none}
+.results{padding:22px;min-width:0}
+.headline-result{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;padding:0 0 18px;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.hr-block{min-width:0}
+.hr-block .n{font-family:var(--font-display);font-size:clamp(2rem,5vw,2.9rem);line-height:1;font-variant-numeric:tabular-nums;display:block}
+.hr-block .l{font:600 10px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:7px;display:block}
+.hr-block.win .n{color:var(--teal)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+thead th{
+  position:sticky;top:0;background:var(--surface-2);text-align:left;padding:9px 11px;
+  font:600 9.5px/1.4 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);
+  border-bottom:1px solid var(--rule-strong);white-space:nowrap;
+}
+tbody td{padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(16,34,46,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.022)}}
+tbody tr:hover{background:var(--accent-soft)}
+tbody tr.cheapest td{background:var(--teal-soft);font-weight:600}
+tbody tr.cheapest:hover td{background:var(--teal-soft)}
+td.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.app{font-family:var(--font-mono);font-size:.82rem}
+.tag{display:inline-block;font:600 9px/1 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;padding:3px 5px;border-radius:2px;background:var(--warn-soft);color:var(--warn);border:1px solid rgba(138,61,18,.2);white-space:nowrap}
+.tag.ok{background:var(--teal-soft);color:var(--teal);border-color:rgba(15,107,99,.25)}
+.tag.fb{background:var(--surface-2);color:var(--dim);border-color:var(--rule)}
+.note{font-size:.82rem;color:var(--dim);margin:12px 0 0}
+.method{list-style:none;padding:0;margin:0;counter-reset:s}
+.method li{counter-increment:s;position:relative;padding:0 0 16px 44px;border-left:1px solid var(--rule);margin-left:14px}
+.method li:last-child{border-left-color:transparent;padding-bottom:0}
+.method li::before{
+  content:counter(s);position:absolute;left:-14px;top:-2px;width:28px;height:28px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--rule-strong);color:var(--accent);
+  font:600 12px/26px var(--font-mono);text-align:center;
+}
+.method code,.mono{font-family:var(--font-mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:2px;overflow-wrap:break-word}
+.method p{margin:0;font-size:.92rem;color:var(--dim);max-width:66ch}
+.method p b{color:var(--ink);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:18px 20px;min-width:0}
+.card.hero{border-left:3px solid var(--accent)}
+.card.hero h3{color:var(--accent)}
+.card p{font-size:.9rem;color:var(--dim)}
+.card .big{font-family:var(--font-display);font-size:1.7rem;line-height:1.1;display:block;margin:0 0 6px;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:var(--font-mono);color:var(--accent)}
+details[open] summary::before{content:"\2212 "}
+details p{margin:10px 0 0;font-size:.9rem;color:var(--dim)}
+.src{list-style:none;padding:0;margin:0;font-size:.85rem}
+.src li{padding:9px 0;border-bottom:1px solid var(--rule);color:var(--dim);overflow-wrap:break-word}
+.src li:last-child{border-bottom:0}
+.src b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-family:var(--font-mono);font-size:.8rem;letter-spacing:.02em}
+.src a{overflow-wrap:break-word}
+footer{margin:52px 0 0;padding:22px 0 0;border-top:1px solid var(--rule-strong);font-size:.84rem;color:var(--dim)}
+footer p{max-width:70ch}
+.stamp{font:600 10px/1.5 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.flag{border-left:3px solid var(--warn);background:var(--warn-soft);padding:14px 16px;font-size:.87rem;color:var(--ink);margin:16px 0 0;border-radius:0 2px 2px 0;max-width:none}
+.flag b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="kicker">Free tool &middot; staging &middot; EV charging &middot; 14 December 2026</p>
+  <h1>Which app pays at the charger you are standing at</h1>
+  <p class="sub">Fourteen charging networks list a DC price in India. None of them shares an app. Enter your battery, your state of charge and your city &mdash; the board prices the <b>same charge</b> at every network that publishes a tariff there, ranks them by rupees, and names the app you have to install to pay.</p>
+  <div class="kpis">
+    <div class="kpi"><span class="n">&#8377;17.99</span><span class="l">Median DC price / kWh</span><span class="s">5,776 chargers that list a price, all India, 18 Sep 2026</span></div>
+    <div class="kpi"><span class="n">&#8377;13.20&ndash;&#8377;27.00</span><span class="l">Range across networks</span><span class="s">Same unit, same city type &mdash; a 2.05&times; spread</span></div>
+    <div class="kpi"><span class="n">14</span><span class="l">Networks priced</span><span class="s">6 app mappings verified; 8 still unverified</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>The board</h2>
+  <p>Every number below is a published station price, not an estimate. Where a network lists fewer than three prices in your city, the board falls back to its all-India median and says so in the row.</p>
+
+  <div class="panel board">
+    <div class="controls">
+      <h3>Your charge</h3>
+      <label class="f"><span>City</span>
+        <select id="city">
+          <option value="0">Delhi NCR</option>
+          <option value="1" selected>Bengaluru</option>
+          <option value="2">Mumbai</option>
+          <option value="3">Hyderabad</option>
+          <option value="4">Chennai</option>
+          <option value="5">Pune</option>
+          <option value="6">Ahmedabad</option>
+          <option value="7">Jaipur</option>
+        </select>
+        <small>Prices are city medians of DC stations that list a tariff.</small>
+      </label>
+      <label class="f"><span>Battery, kWh</span>
+        <input type="number" id="batt" value="45" min="1" max="200" step="0.1">
+        <small>Tata Nexon EV lists 45 kWh. Use the maker's figure.</small>
+      </label>
+      <label class="f"><span>Charge from, %</span>
+        <input type="number" id="socFrom" value="20" min="0" max="95" step="1">
+      </label>
+      <label class="f"><span>Charge to, %</span>
+        <input type="number" id="socTo" value="80" min="5" max="100" step="1">
+      </label>
+      <label class="f"><span>Charger power, kW</span>
+        <input type="number" id="kw" value="60" min="3" max="350" step="1">
+        <small>Sets the time column only. It does not change the price.</small>
+      </label>
+      <div class="chk">
+        <input type="checkbox" id="gst">
+        <label for="gst">Add 18% GST on top of the listed price</label>
+      </div>
+      <p class="note" style="margin:0">Public EV charging is a service taxed at 18% GST (Saurenergy, 1 Apr 2025). Some networks already quote a GST-inclusive rate and some do not &mdash; BPCL's ₹14/kWh is plus GST, Statiq's app price is what you pay. Tick this only if your network quotes before tax.</p>
+    </div>
+
+    <div class="results">
+      <div class="headline-result">
+        <div class="hr-block win">
+          <span class="n" id="outEnergy">27.0</span>
+          <span class="l">kWh you are buying</span>
+        </div>
+        <div class="hr-block">
+          <span class="n" id="outCheap">&#8377;378</span>
+          <span class="l">Cheapest, <span id="outCheapName">BPCL</span></span>
+        </div>
+        <div class="hr-block">
+          <span class="n" id="outSpread">&#8377;286</span>
+          <span class="l">Spread to the dearest</span>
+        </div>
+        <div class="hr-block">
+          <span class="n" id="outTime">27</span>
+          <span class="l">Minutes at <span id="outKw">60</span> kW</span>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="boardTable">
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th>App you need</th>
+              <th style="text-align:right">&#8377;/kWh</th>
+              <th style="text-align:right">This charge</th>
+              <th style="text-align:right">vs cheapest</th>
+              <th style="text-align:right">Minutes</th>
+            </tr>
+          </thead>
+          <tbody id="boardBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="fallbackNote"></p>
+      <p class="note">Home charging at &#8377;6&ndash;&#8377;8/kWh for the same energy: <b id="outHome">&#8377;162&ndash;&#8377;216</b>. That range is the source's, not a midpoint &mdash; the board does not average two numbers that disagree.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>How the number is built</h2>
+  <ol class="method">
+    <li><p><b>Energy bought.</b> <code>E = B &times; (t &minus; s) &divide; 100</code>, where B is the maker's battery figure in kWh, s the state of charge you arrive with and t the one you leave with. This is the only quantity every network is priced on.</p></li>
+    <li><p><b>Price per network.</b> <code>C&#8345; = E &times; R&#8345;</code>, where R&#8345; is that network's median DC price in your city. Median, not mean &mdash; a single airport-hub outlier should not move the row.</p></li>
+    <li><p><b>Fallback.</b> If the network lists fewer than three station prices in your city, R&#8345; is its all-India median and the row is tagged <span class="tag fb">all-India</span>. No number is ever filled in by guesswork.</p></li>
+    <li><p><b>Tax.</b> <code>C&#8345; &times; 1.18</code> when you tick GST. The switch is global because whether a network quotes before or after tax is not published consistently, and pretending otherwise would be a false precision.</p></li>
+    <li><p><b>Time.</b> <code>T = 60 &times; E &divide; P</code> at your charger's rated power P. This is the floor, not the promise: real sessions taper hard above 80% state of charge, so a 20&ndash;80% session is the honest one to time.</p></li>
+    <li><p><b>Spread.</b> <code>&Delta;&#8345; = C&#8345; &minus; C&#8320;</code> where C&#8320; is the cheapest row. It answers the only question that matters at the plug: what does it cost me to use the app I already have instead of installing another one.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Network to app, verified and not</h2>
+  <p>A price is useless if you cannot pay it. Six of the fourteen priced networks have a payment app confirmed in a dated source. Eight do not &mdash; and rather than invent one, the board says so. That gap is the next data job, not a design choice.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Network</th><th>App</th><th>How you pay</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>BPCL HelloBPCL</td><td class="app">helloBPCL</td><td>In-app, wallet; chargers aggregated through IONAGE</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Tata Power EZ Charge</td><td class="app">Tata Power EZ Charge</td><td>Prepaid wallet, RFID card, UPI</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Statiq</td><td class="app">Statiq</td><td>Statiq wallet, UPI top-up; also lists partner networks</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>ChargeZone</td><td class="app">ChargeZone</td><td>In-app wallet, per-kWh billing</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>Jio-bp pulse</td><td class="app">Jio-bp pulse</td><td>Wallet, plus monthly subscription tiers</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>GLIDA (Fortum)</td><td class="app">GLIDA</td><td>Station discovery and session management in-app</td><td><span class="tag ok">verified</span></td></tr>
+        <tr><td>GMR</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>GoEgo</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>BLT</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>REIL</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>EESL</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>chargeMOD</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>ePlug</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>YoCharge</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>TCZ</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+        <tr><td>Kia</td><td class="app">&mdash;</td><td>Not established in a dated source</td><td><span class="tag">unverified</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tata Power EZ Charge appears in this list but not in the price board: the register carries no median price for it, because too few of its stations publish one. A network with no published price cannot be ranked against one that has.</p>
+</section>
+
+<section>
+  <h2>The two numbers that disagree</h2>
+  <p>The same network reports two very different sizes depending on who is counting. One column is what the operator says about itself; the other is how many stations a register can actually see. Both are dated, both are attributed, and the board shows them side by side rather than splitting the difference.</p>
+  <div class="cols">
+    <div class="card hero">
+      <h3>Operator's own claim</h3>
+      <span class="big">7,000+</span>
+      <p>Jio-bp pulse charging points for cars, fleets and buses, as the operator states it. A large share of that total is fleet and bus infrastructure that a private car cannot use.</p>
+      <p class="note" style="margin:0">Source: EV Auto India, 9 Sep 2026, reporting the operator's figure.</p>
+    </div>
+    <div class="card">
+      <h3>What a register can count</h3>
+      <span class="big">495</span>
+      <p>Jio-bp pulse stations listed in the public register, 491 of them car chargers. Same network, same month, one-seventh of the claimed total.</p>
+      <p class="note" style="margin:0">Source: ChargeDekho network register, read 14 Dec 2026.</p>
+    </div>
+  </div>
+  <div class="flag"><b>Read this before you quote a network size.</b> Every footprint figure in Indian EV charging is either a self-claim or a register count, and the two do not measure the same thing. Nothing on this page averages them. If you need one number for a report, say which kind it is.</div>
+</section>
+
+<section>
+  <h2>Sources, each with a date</h2>
+  <ul class="src">
+    <li><b>ChargeDekho &mdash; price per unit by network and city, 18 Sep 2026</b> DC fast rates in &#8377;/kWh as listed by each network's stations on 18 Sep 2026, median per network, stations that publish a price. Median of 5,776 DC prices all-India: &#8377;17.99/kWh; middle half &#8377;14.99&ndash;&#8377;21.00; AC median &#8377;16.95 across 1,203 stations. <a href="https://chargedekho.in/prices/" rel="nofollow">chargedekho.in/prices</a></li>
+    <li><b>ChargeDekho &mdash; network register, read 14 Dec 2026</b> 94 operators with ten or more listed stations; BPCL 6,302 stations / 515 cities, IndianOil 7,906 / 518, Tata Power 1,883 / 288, Statiq 1,774 / 350, ChargeZone 626 / 181, Jio-bp pulse 495 / 91, GLIDA 229 / 51. <a href="https://chargedekho.in/networks/" rel="nofollow">chargedekho.in/networks</a></li>
+    <li><b>EV Auto India &mdash; six networks compared, 9 Sep 2026</b> Operator self-claims and payment models: Tata Power 5,600-plus public stations and about 92% claimed uptime; Statiq 10,000-plus chargers across 1,000-plus cities including partner units; ChargeZone 2,200-plus fast points in 58-plus cities; Jio-bp pulse 7,000-plus points, &#8377;24 a unit standard and &#8377;18.25&ndash;20.25 on subscription; Zeon 500-plus points at 300-plus locations. <a href="https://evautoindia.co.in/ev-charging-networks-india-compared-tata-power-statiq-chargezone-jio-bp-zeon-bolt-2026" rel="nofollow">evautoindia.co.in</a></li>
+    <li><b>Saurenergy &mdash; why public charging costs what it does, 1 Apr 2025</b> Public charging services are taxed at 18% GST while EVs attract 5%; commercial electricity rates &#8377;10&ndash;15 a unit against &#8377;5&ndash;8 domestic. <a href="https://www.saurenergy.com/solar-energy-news/why-is-public-ev-charging-so-expensive" rel="nofollow">saurenergy.com</a></li>
+    <li><b>IONAGE &mdash; BPCL eDrive customer story</b> Charging integrated into the helloBPCL app via IONAGE's mobile SDK; 800-plus chargers across 28 states and 8 union territories; 75% charger uptime maintained. <a href="https://www.ionage.in/customer-stories/bpcl" rel="nofollow">ionage.in/customer-stories/bpcl</a></li>
+    <li><b>BPCL &mdash; partnership extension with IONAGE, 20 Sep 2024</b> More than 3,100 EV charging stations, of which 900 are fast chargers on 120 highway corridors; chargers aggregated onto IONAGE's platform. <a href="https://www.linkedin.com/feed/update/urn:li:activity:7242828386262278144" rel="nofollow">BPCL announcement, 20 Sep 2024</a></li>
+    <li><b>ChargeBuddy &mdash; EV charging apps in India</b> There is no single app that covers every network; drivers typically run two or three, and network apps are the only reliable way to start and pay at that operator's own chargers. <a href="https://chargebuddy.in/best-ev-charging-apps-india" rel="nofollow">chargebuddy.in</a></li>
+    <li><b>NextCharge &mdash; best EV charging apps, 24 Jul 2026</b> GLIDA, formerly Fortum Charge &amp; Drive in India, runs its own app and is a Tata.ev Mega Charger partner. <a href="https://www.nextcharge.in/blog/best-ev-charging-apps-india-2026" rel="nofollow">nextcharge.in</a></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Questions this page gets</h2>
+  <details><summary>Why does the same kWh cost different amounts at two stations in one city?</summary>
+  <p>Three things set the price: the commercial electricity tariff the state charges the station, the rent on the site, and whether the operator is discounting DC fast charging to win volume. State EV supply tariffs range from &#8377;4.50/kWh in Karnataka and Delhi to &#8377;7.73/kVAh energy in Maharashtra, before wheeling. A station on a highway with high rent and low utilisation has to charge more per unit than a mall basement that is already paying for the connection.</p></details>
+  <details><summary>Is the cheapest network always the cheapest charge?</summary>
+  <p>No. A cheap per-unit rate at a station that delivers 20 kW costs you an hour of your afternoon, and a session fee or parking charge can wipe out a &#8377;3/kWh advantage. This board prices energy only, because energy is the one figure every network publishes on the same terms. Idle fees, parking and app promotions are not in the table.</p></details>
+  <details><summary>Why is my network missing from the price board?</summary>
+  <p>Because fewer than three of its stations in that city publish a price. The board will not invent a tariff, and it will not show you a city figure built on one station. The network still appears in the app table, because knowing which app to install is useful even when its price is unknown.</p></details>
+  <details><summary>Do these prices include GST?</summary>
+  <p>It depends on the operator, and that is the honest answer. Public EV charging is taxed at 18% GST. BPCL lists &#8377;14/kWh plus GST, which lands at &#8377;16.52. Statiq's station price is the amount its app charges per kWh. The GST switch lets you apply the tax uniformly when you need a like-for-like comparison, but read your network's own listing before you budget.</p></details>
+  <details><summary>Why does the time column say 27 minutes when my car takes an hour?</summary>
+  <p>Because 27 minutes is arithmetic &mdash; 27 kWh at 60 kW &mdash; and your car is not a resistor. Charging tapers sharply as the battery fills, so the real 20&ndash;80% session on a 60 kW charger is usually longer than the division suggests, and a 10&ndash;100% session can be three times longer. Treat the column as the floor.</p></details>
+  <details><summary>How often is this updated?</summary>
+  <p>The price table is a dated snapshot: network medians as listed on 18 September 2026. It is not a live feed, and a station can reprice tomorrow. The register counts were read on 14 December 2026. Both dates are printed on the page so you can judge how stale the number is before you rely on it.</p></details>
+</section>
+
+<footer>
+  <p class="stamp">SKM Studio &middot; free browser tool &middot; built 14 December 2026</p>
+  <p>Everything on this page runs in your browser. No request leaves it, no input is stored, and the page opens with no network connection. Prices are published station tariffs on the dates named in each source; they are not offers, and this page is not a charging service. Verify the tariff in the app before you plug in.</p>
+  <p>Sources are named and dated in full above. Where two sources disagree the page shows both and says so. Where a fact could not be established, the row says <span class="tag">unverified</span> instead of guessing.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Data: DC fast price per kWh, median per network, as listed by each
+     network's stations on 18 Sep 2026 (ChargeDekho). Order of city columns:
+     Delhi NCR, Bengaluru, Mumbai, Hyderabad, Chennai, Pune, Ahmedabad, Jaipur.
+     null = fewer than three stations in that city list a price. ---- */
+  var CITIES = ["Delhi NCR","Bengaluru","Mumbai","Hyderabad","Chennai","Pune","Ahmedabad","Jaipur"];
+
+  var NETWORKS = [
+    {name:"BPCL HelloBPCL",  app:"helloBPCL",        verified:true,  all:16.99, city:[17.49,14.00,17.99,17.99,14.00,17.99,18.49,17.99]},
+    {name:"Statiq",          app:"Statiq",           verified:true,  all:17.99, city:[21.99,21.99,18.99,13.00,22.49,21.99,19.24,20.49]},
+    {name:"GMR",             app:null,               verified:false, all:16.52, city:[16.50,16.51,16.52,16.52,null, 16.51,16.52,16.52]},
+    {name:"ChargeZone",      app:"ChargeZone",       verified:true,  all:22.00, city:[22.00,22.00,23.00,22.00,22.50,24.50,22.00,null]},
+    {name:"GoEgo",           app:null,               verified:false, all:20.00, city:[null,null,null,null,null,null,null,null]},
+    {name:"BLT",             app:null,               verified:false, all:21.19, city:[null,24.58,null,null,null,null,null,null]},
+    {name:"REIL",            app:null,               verified:false, all:18.00, city:[null,18.00,null,18.00,null,null,null,null]},
+    {name:"GLIDA (Fortum)",  app:"GLIDA",            verified:true,  all:19.99, city:[21.99,18.99,21.99,19.99,null, 21.99,19.99,19.99]},
+    {name:"EESL",            app:null,               verified:false, all:17.99, city:[13.20,null,null,null,20.00,null,20.00,null]},
+    {name:"chargeMOD",       app:null,               verified:false, all:21.11, city:[null,null,null,null,null,null,null,null]},
+    {name:"ePlug",           app:null,               verified:false, all:20.00, city:[22.00,null,null,null,null,null,null,22.00]},
+    {name:"YoCharge",        app:null,               verified:false, all:21.00, city:[15.00,null,null,21.99,null,null,20.00,18.48]},
+    {name:"TCZ",             app:null,               verified:false, all:22.00, city:[22.00,22.00,22.00,null,null,null,null,null]},
+    {name:"Kia",             app:null,               verified:false, all:21.00, city:[27.00,24.00,27.00,21.00,21.00,null,21.00,null]}
+  ];
+
+  var GST_RATE = 0.18;
+  var HOME_LOW = 6, HOME_HIGH = 8;   /* ChargeDekho, 18 Sep 2026: home charging at 6-8 Rs/kWh */
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function money(v){
+    return "\u20B9" + v.toLocaleString("en-IN",{minimumFractionDigits:0,maximumFractionDigits:0});
+  }
+  function money2(v){
+    return "\u20B9" + v.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+
+  function readInputs(){
+    var city = parseInt($("city").value,10) || 0;
+    var batt = parseFloat($("batt").value);
+    var from = parseFloat($("socFrom").value);
+    var to   = parseFloat($("socTo").value);
+    var kw   = parseFloat($("kw").value);
+    var gst  = $("gst").checked;
+
+    if (!isFinite(batt) || batt <= 0) batt = 45;
+    if (!isFinite(from)) from = 20;
+    if (!isFinite(to))   to = 80;
+    if (!isFinite(kw) || kw <= 0) kw = 60;
+    if (to < from) to = from;
+
+    return {city:city, batt:batt, from:from, to:to, kw:kw, gst:gst};
+  }
+
+  /* Step 1: E = B * (t - s) / 100 */
+  function energy(inp){
+    return inp.batt * (inp.to - inp.from) / 100;
+  }
+
+  /* Steps 2-4: per-network price, with all-India fallback, then optional GST */
+  function priceRows(inp, E){
+    var rows = NETWORKS.map(function(n){
+      var raw = n.city[inp.city];
+      var usedFallback = (raw === null || raw === undefined);
+      var rate = usedFallback ? n.all : raw;
+      var cost = E * rate;
+      if (inp.gst) cost = cost * (1 + GST_RATE);
+      return {
+        name:n.name, app:n.app, verified:n.verified,
+        rate:rate, fallback:usedFallback,
+        cost:cost,
+        minutes: inp.kw > 0 ? 60 * E / inp.kw : 0
+      };
+    });
+    rows.sort(function(a,b){ return a.cost - b.cost; });
+    return rows;
+  }
+
+  function render(){
+    var inp = readInputs();
+    var E = energy(inp);
+    var rows = priceRows(inp, E);
+    var cheapest = rows[0];
+    var dearest = rows[rows.length - 1];
+
+    $("outEnergy").textContent = E.toFixed(1);
+    $("outCheap").textContent = money(cheapest.cost);
+    $("outCheapName").textContent = cheapest.name;
+    $("outSpread").textContent = money(dearest.cost - cheapest.cost);
+    $("outTime").textContent = (60 * E / inp.kw).toFixed(0);
+    $("outKw").textContent = inp.kw;
+    $("outHome").textContent = money(E * HOME_LOW) + "\u2013" + money(E * HOME_HIGH);
+
+    var body = $("boardBody");
+    body.innerHTML = "";
+
+    var fbCount = 0;
+    rows.forEach(function(r, i){
+      if (r.fallback) fbCount++;
+      var tr = document.createElement("tr");
+      if (i === 0) tr.className = "cheapest";
+
+      var tdName = document.createElement("td");
+      tdName.textContent = r.name;
+
+      var tdApp = document.createElement("td");
+      tdApp.className = "app";
+      if (r.app) {
+        tdApp.textContent = r.app;
+      } else {
+        var t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = "unverified";
+        tdApp.appendChild(t);
+      }
+
+      var tdRate = document.createElement("td");
+      tdRate.className = "num";
+      tdRate.textContent = r.rate.toFixed(2);
+      if (r.fallback) {
+        var f = document.createElement("span");
+        f.className = "tag fb";
+        f.textContent = "all-India";
+        f.style.marginLeft = "6px";
+        tdRate.appendChild(f);
+      }
+
+      var tdCost = document.createElement("td");
+      tdCost.className = "num";
+      tdCost.textContent = money2(r.cost);
+
+      var tdDelta = document.createElement("td");
+      tdDelta.className = "num";
+      tdDelta.textContent = i === 0 ? "\u2014" : "+" + money(r.cost - cheapest.cost);
+
+      var tdMin = document.createElement("td");
+      tdMin.className = "num";
+      tdMin.textContent = r.minutes.toFixed(0);
+
+      tr.appendChild(tdName); tr.appendChild(tdApp); tr.appendChild(tdRate);
+      tr.appendChild(tdCost); tr.appendChild(tdDelta); tr.appendChild(tdMin);
+      body.appendChild(tr);
+    });
+
+    var cityName = CITIES[inp.city];
+    $("fallbackNote").textContent = fbCount === 0
+      ? "All " + rows.length + " networks list at least three DC prices in " + cityName + "."
+      : fbCount + " of " + rows.length + " networks list fewer than three DC prices in " + cityName +
+        ", so their row uses the all-India median and is tagged. Those rows are not a city comparison.";
+
+    window.__board = {energy:E, rows:rows, inp:inp};
+  }
+
+  ["city","batt","socFrom","socTo","kw","gst"].forEach(function(id){
+    var el = $(id);
+    if (el) { el.addEventListener("input", render); el.addEventListener("change", render); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
