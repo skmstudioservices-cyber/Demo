@@ -1,7 +1,7 @@
 # IndiGo's Azure morning - the airline-outage board nobody owns (NEW NICHE)
 
 **Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 3 days
-**Notion card:** https://app.notion.com/p/436d732a925f813ea07ecd1ccf72a463
+**Notion card:** https://app.notion.com/p/436d732a925f817490fdfb5ee386bf12
 **Source trend:** https://www.aajtak.in/breakingnews/story/breaking-news-aajtak-in-hindi-14-december-2026-ntc-aktw-2720557-2026-12-14 (AajTak, 14 December 2026)
 
 ## Where it would live
