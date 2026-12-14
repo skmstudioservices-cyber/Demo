@@ -1,0 +1,28 @@
+{
+  "slug": "gold-bill-decoder",
+  "title": "The gold bill decoder",
+  "concept": "Seven boards, one day, Rs 3,219 apart - what a quoted gold rate actually costs once making charge, wastage and GST are added (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/gold-bill-decoder/",
+  "tier": "T4",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-15",
+  "publish_by": "2026-12-22",
+  "hard_stop": null,
+  "source_trend": "https://blog.google/intl/en-in/products/indias-year-in-search-2026-moments-looks-and-memes-that-trended-this-year/",
+  "source_date": "2026-12-09",
+  "formula": "metal = rate_per_gram * weight; making = metal * making_pct; wastage = metal * wastage_pct; subtotal = metal + making + wastage; gst = subtotal * gst_pct; total = subtotal + gst; effective_per_gram = total / weight; resale = metal * (1 - buyback_pct); day1_loss = total - resale; loss_pct = day1_loss / total * 100",
+  "sample_run": "rate 11900 Rs/g (22K, ET Markets 14 Dec 2026), weight 10 g, making 12%, wastage 0%, GST 3%, buyback 3%. metal = 11900*10 = 119000. making = 119000*0.12 = 14280. wastage = 0. subtotal = 133280. gst = 133280*0.03 = 3998.40. total = 137278.40. effective = 137278.40/10 = 13727.84 per g (1827.84 above the board rate). resale = 119000*0.97 = 115430. day1_loss = 137278.40 - 115430 = 21848.40, which is 15.92% of the bill. Spread check: highest published 24K on 14 Dec 2026 was 130049 per 10 g (Paytm), lowest 126830 (Mint Delhi) - 3219 per 10 g apart. 22K cross-check: 12801 * 22/24 = 11734.25, i.e. 165.75 below the quoted 22K rate of 11900.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools as /gold-bill-decoder/ with the staging footer replaced by the site header, analytics and breadcrumb schema. Link it from the tools index and from the gold-loan LTV calculator. Add /gold-bill-decoder/ to llms.txt. Refresh the spread table weekly and the Year in Search line each December.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

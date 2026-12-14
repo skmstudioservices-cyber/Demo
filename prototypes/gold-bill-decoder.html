@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold bill decoder — what a ₹11,900/g rate actually costs you | SKM Studio</title>
+<meta name="description" content="Six Indian sites published six different 24K gold rates on 14 December 2026. This page shows the spread, then computes the full bill — metal, making charge, wastage, GST — and the money you lose the day you buy.">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#14161a; --muted:#5c6470; --line:#e3e6ea; --bg:#fbfaf7;
+    --card:#ffffff; --gold:#a8821f; --gold-soft:#f6efdc; --red:#a8321f; --green:#1d6b4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:28px 18px 64px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:26px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 8px}
+  h1{font-size:clamp(26px,5vw,38px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+  .standfirst{font-size:17px;color:var(--muted);margin:0;max-width:64ch}
+  .stamp{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .stamp b{color:var(--ink)}
+  h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.01em}
+  h3{font-size:15px;margin:22px 0 6px;letter-spacing:.01em}
+  p{margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:11.5px;display:block;margin-top:3px}
+  input[type=number]{width:100%;padding:10px 12px;font-size:17px;font-variant-numeric:tabular-nums;
+    border:1px solid #cfd4da;border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .out{background:var(--ink);color:#fff;border-radius:12px;padding:20px;margin:18px 0}
+  .out .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;font-variant-numeric:tabular-nums}
+  .out .row span:first-child{color:#b9c0c9}
+  .out .row.big{border-top:1px solid #3a4048;margin-top:8px;padding-top:14px;font-size:20px;font-weight:700}
+  .out .row.big span:first-child{color:#fff}
+  .out .row.loss{color:#ffb4a2;font-weight:700}
+  .out .row.loss span:first-child{color:#ffb4a2}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 6px}
+  th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid #c9ced4}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .callout{border-left:3px solid var(--gold);background:var(--gold-soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:16px 0;font-size:15px}
+  .callout strong{color:var(--gold)}
+  .note{font-size:13px;color:var(--muted)}
+  a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+  .faq h3{margin-bottom:2px}
+  .faq p{margin-bottom:16px}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+  .pill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
+    background:var(--gold-soft);color:var(--gold);padding:3px 8px;border-radius:99px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">SKM Studio · free browser tool</p>
+  <h1>The gold bill decoder</h1>
+  <p class="standfirst">Six Indian sites published six different 24K gold rates on 14 December 2026 — a spread of ₹3,219 per 10&nbsp;g. Here is that spread, and then what the rate on the board actually costs you once making charges and GST are added, and what you get back the day you try to sell.</p>
+  <p class="stamp">Rates collected <b>14 December 2026</b>, 08:00–23:00 IST · Calculator arithmetic only, no advice · <span id="runstamp"></span></p>
+</header>
+
+<h2>1. Same day, same metal, six prices</h2>
+<p>Every one of these is a 24K rate per 10 grams, published on 14 December 2026. None of them is wrong. They are quoted at different times of day, in different cities, before and after making charges, and one of them is an 8&nbsp;a.m. snapshot.</p>
+
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>Publisher</th><th>What it quotes</th><th class="num">24K, per 10 g</th><th class="num">Per gram</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mint</td><td>Delhi</td><td class="num">₹1,26,830</td><td class="num">₹12,683</td></tr>
+    <tr><td>Mint</td><td>Mumbai</td><td class="num">₹1,26,890</td><td class="num">₹12,689</td></tr>
+    <tr><td>ET Markets</td><td>National board</td><td class="num">₹1,28,010</td><td class="num">₹12,801</td></tr>
+    <tr><td>Bajaj Broking</td><td>National, 8:00 a.m.</td><td class="num">₹1,28,460</td><td class="num">₹12,846</td></tr>
+    <tr><td>GoldPricesIndia</td><td>National benchmark</td><td class="num">₹1,29,120</td><td class="num">₹12,912</td></tr>
+    <tr><td>India Today</td><td>New Delhi</td><td class="num">₹1,29,520</td><td class="num">₹12,952</td></tr>
+    <tr><td>Paytm</td><td>National board</td><td class="num">₹1,30,049</td><td class="num">₹13,005</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">Spread: <strong>₹3,219 per 10 g</strong> between the lowest and highest quote — 2.5% of the price, before you have entered a shop. Sources and dates in the table at the bottom of this page.</p>
+
+<div class="callout">
+  <strong>The number to remember:</strong> on the same day, the same 24K rate ranged from ₹12,683 to ₹13,005 a gram across seven published boards. If a jeweller quotes you "today's rate", ask which board.
+</div>
+
+<h2>2. What the bill actually comes to</h2>
+<p>Change any field. Defaults are set to the 22K rate ET Markets published on 14 December 2026 (₹11,900 per gram), a 12% making charge, no wastage, and the 3% GST rate. Every default is editable, because your invoice governs, not this page.</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="rate">Quoted rate, ₹ per gram <span class="hint">The rate on the board for the purity you are buying. Default ₹11,900 = 22K, ET Markets, 14 Dec 2026.</span></label>
+      <input type="number" id="rate" value="11900" min="0" step="1" inputmode="decimal">
+    </div>
+    <div>
+      <label for="weight">Weight, grams <span class="hint">Net weight of the ornament, not the box.</span></label>
+      <input type="number" id="weight" value="10" min="0" step="0.1" inputmode="decimal">
+    </div>
+    <div>
+      <label for="making">Making charge, % of metal <span class="hint">Editable default 12%. Your invoice's figure governs — this is not a market statistic.</span></label>
+      <input type="number" id="making" value="12" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div>
+      <label for="wastage">Wastage, % of metal <span class="hint">Often 0 on hallmarked machine-made pieces, higher on hand-made.</span></label>
+      <input type="number" id="wastage" value="0" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div>
+      <label for="gst">GST, % <span class="hint">Editable default 3%. Read the rate off your own invoice.</span></label>
+      <input type="number" id="gst" value="3" min="0" step="0.5" inputmode="decimal">
+    </div>
+    <div>
+      <label for="buyback">Buyback discount, % <span class="hint">What the jeweller deducts when buying back. Editable default 3%.</span></label>
+      <input type="number" id="buyback" value="3" min="0" step="0.5" inputmode="decimal">
+    </div>
+  </div>
+</div>
+
+<div class="out" id="out" aria-live="polite">
+  <div class="row"><span>Metal value (rate × weight)</span><span id="o-metal">—</span></div>
+  <div class="row"><span>Making charge</span><span id="o-making">—</span></div>
+  <div class="row"><span>Wastage</span><span id="o-wastage">—</span></div>
+  <div class="row"><span>GST</span><span id="o-gst">—</span></div>
+  <div class="row big"><span>You pay</span><span id="o-total">—</span></div>
+  <div class="row"><span>Effective cost per gram</span><span id="o-eff">—</span></div>
+  <div class="row"><span>Resale value at buyback</span><span id="o-resale">—</span></div>
+  <div class="row loss"><span>Lost the day you buy</span><span id="o-loss">—</span></div>
+</div>
+
+<p class="note" id="o-lossline">—</p>
+
+<div class="callout" id="worked">
+  <strong>Worked example, printed in full.</strong> ₹11,900/g × 10 g = ₹1,19,000 metal. Making at 12% = ₹14,280. Wastage at 0% = ₹0. Subtotal ₹1,33,280. GST at 3% = ₹3,998.40. <strong>You pay ₹1,37,278.40.</strong> That is ₹13,727.84 a gram, not ₹11,900. At a 3% buyback discount the jeweller offers ₹1,15,430 back — <strong>₹21,848.40 gone, 15.9% of the bill</strong>, on a day the gold price did not move.
+</div>
+
+<h2>3. Why the gap is that large</h2>
+<p>Three things sit between the rate on the board and the money you hand over, and none of them is the gold price.</p>
+<table>
+  <thead><tr><th>Line</th><th>What it is</th><th>What it does to the bill</th></tr></thead>
+  <tbody>
+    <tr><td>Making charge</td><td>The jeweller's fabrication fee, quoted either as a percentage of the metal value or as a flat rate per gram.</td><td>Adds 8–20% depending on the piece. It is not metal, and it is not returned to you on resale.</td></tr>
+    <tr><td>Wastage</td><td>A charge for metal lost in fabrication, still common on hand-made jewellery.</td><td>Zero on good machine-made pieces, several percent on the rest.</td></tr>
+    <tr><td>GST</td><td>Tax on the full subtotal — metal, making charge and wastage together.</td><td>Compounds the other two: you pay tax on the making charge as well as on the gold.</td></tr>
+  </tbody>
+</table>
+<p>On resale the arithmetic runs the other way. A jeweller buys back the <em>metal</em>, at the day's rate, less a discount. The making charge and the GST are not part of that transaction. That is why a piece bought today and sold tomorrow loses money even if the rate is unchanged.</p>
+
+<h2>4. Questions people ask</h2>
+<div class="faq">
+  <h3>Is this page telling me whether to buy gold?</h3>
+  <p>No. It does arithmetic on the numbers you type in. It does not forecast a rate, does not recommend a purity, and does not say whether today is a good day to buy. For anything that is a decision rather than a sum, talk to someone qualified.</p>
+
+  <h3>Why is the 22K rate not simply 24K × 22 ÷ 24?</h3>
+  <p>Because the market does not price it that way. On 14 December 2026 ET Markets quoted ₹12,801 a gram for 24K and ₹11,900 for 22K. The fraction 22÷24 of ₹12,801 is ₹11,734.25 — ₹165.75 a gram below the quoted 22K rate. Type the quoted rate for the purity you are buying; do not derive it.</p>
+
+  <h3>Does the making charge get taxed?</h3>
+  <p>In this model, yes: GST is applied to metal value plus making charge plus wastage. That is the standard invoice shape. If your invoice computes it differently, set the GST field to whatever percentage reproduces your invoice total.</p>
+
+  <h3>What is a normal buyback discount?</h3>
+  <p>It varies by jeweller and by whether you have the original invoice. The field defaults to 3% because it is editable, not because 3% is a published market rate. Ask your jeweller before you buy — the answer changes the loss figure more than most people expect.</p>
+
+  <h3>Are these rates live?</h3>
+  <p>No. They are a fixed snapshot collected on 14 December 2026, and the page says so everywhere it shows a number. A gold page that pretends to be live is worse than one that states its date.</p>
+</div>
+
+<h2>5. Sources, with dates</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th>Figure used on this page</th><th>Source</th><th>Date</th></tr></thead>
+  <tbody>
+    <tr><td>24K ₹1,28,010 / 22K ₹1,19,000 per 10 g; Delhi 24K ₹1,23,480</td><td>ET Markets, Gold Rate Today in India</td><td>14 Dec 2026</td></tr>
+    <tr><td>24K ₹1,29,520 / 22K ₹1,18,740 per 10 g, New Delhi</td><td>India Today, New Delhi gold price</td><td>14 Dec 2026</td></tr>
+    <tr><td>Mumbai 24K ₹1,26,890; Delhi 24K ₹1,26,830; silver ₹1,52,480/kg</td><td>Mint, gold and silver rates today</td><td>14 Dec 2026</td></tr>
+    <tr><td>24K ₹1,29,120 national; ₹1,29,250 Delhi; silver ₹1,53,425/kg</td><td>GoldPricesIndia.com</td><td>14 Dec 2026</td></tr>
+    <tr><td>24K ₹1,28,460; 22K ₹1,17,750; 18K ₹96,340 per 10 g, 8:00 a.m.</td><td>Bajaj Broking, gold price today</td><td>14 Dec 2026</td></tr>
+    <tr><td>24K ₹1,30,049 / 22K ₹1,19,723.50 per 10 g</td><td>Paytm, gold rates India</td><td>14 Dec 2026</td></tr>
+    <tr><td>Gold is India's #1 overall Google search of 2026 ("Gold rate today")</td><td>Google, India's Year in Search 2026</td><td>9 Dec 2026</td></tr>
+    <tr><td>30-day band: low ₹1,21,300, high ₹1,37,390 per 10 g of 24K</td><td>GoldPricesIndia.com</td><td>14 Dec 2026</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer>
+  <p><span class="pill">Arithmetic only</span></p>
+  <p>This tool adds up the numbers you enter. It is not investment, tax or jewellery advice, and it does not verify any jeweller's charges. Published gold rates differ between boards and cities, as the table above shows — always reconcile against the invoice in front of you. Rates collected 14 December 2026 and not updated live.</p>
+  <p>Built by SKM Studio as a free browser tool. Part of the India-first tools series.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Gold bill decoder",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any browser",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "description": "Computes the full cost of gold jewellery — metal, making charge, wastage, GST — and the loss on resale, from a quoted rate and weight."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Why is the 22K rate not simply 24K × 22 ÷ 24?","acceptedAnswer":{"@type":"Answer","text":"The market does not price it that way. On 14 December 2026 ET Markets quoted ₹12,801 a gram for 24K and ₹11,900 for 22K, while 22÷24 of ₹12,801 is ₹11,734.25, ₹165.75 a gram below the quoted 22K rate. Enter the quoted rate for the purity you are buying."}},
+        {"@type":"Question","name":"Does the making charge get taxed?","acceptedAnswer":{"@type":"Answer","text":"In the standard invoice shape, GST applies to metal value plus making charge plus wastage. If your invoice computes it differently, set the GST percentage so the calculator reproduces your invoice total."}},
+        {"@type":"Question","name":"Is this page advising me whether to buy gold?","acceptedAnswer":{"@type":"Answer","text":"No. It performs arithmetic on the figures you enter and does not forecast rates or recommend a purity."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var ids = ["rate","weight","making","wastage","gst","buyback"];
+  var el = {};
+  ids.forEach(function(k){ el[k] = document.getElementById(k); });
+
+  function inr(n){
+    if (!isFinite(n)) return "—";
+    return "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function num(k, fallback){
+    var v = parseFloat(el[k].value);
+    return isFinite(v) && v >= 0 ? v : fallback;
+  }
+
+  function calc(){
+    var rate    = num("rate", 0);
+    var weight  = num("weight", 0);
+    var makingP = num("making", 0) / 100;
+    var wasteP  = num("wastage", 0) / 100;
+    var gstP    = num("gst", 0) / 100;
+    var buyP    = num("buyback", 0) / 100;
+
+    var metal    = rate * weight;
+    var making   = metal * makingP;
+    var wastage  = metal * wasteP;
+    var subtotal = metal + making + wastage;
+    var gst      = subtotal * gstP;
+    var total    = subtotal + gst;
+    var eff      = weight > 0 ? total / weight : 0;
+    var resale   = metal * (1 - buyP);
+    var loss     = total - resale;
+    var lossPct  = total > 0 ? (loss / total) * 100 : 0;
+
+    document.getElementById("o-metal").textContent   = inr(metal);
+    document.getElementById("o-making").textContent  = inr(making);
+    document.getElementById("o-wastage").textContent = inr(wastage);
+    document.getElementById("o-gst").textContent     = inr(gst);
+    document.getElementById("o-total").textContent   = inr(total);
+    document.getElementById("o-eff").textContent     = weight > 0 ? inr(eff) + " / g" : "—";
+    document.getElementById("o-resale").textContent  = inr(resale);
+    document.getElementById("o-loss").textContent    = inr(loss) + "  (" + lossPct.toFixed(1) + "%)";
+
+    var line;
+    if (total <= 0) {
+      line = "Enter a rate and a weight to see the bill.";
+    } else {
+      line = "On a " + weight.toFixed(1) + " g piece at ₹" + rate.toLocaleString("en-IN") +
+             " a gram you pay " + inr(total) + ", which is " + inr(eff) +
+             " a gram — " + inr(eff - rate) + " a gram more than the board rate. " +
+             "The jeweller buys it back at " + inr(resale) + ", so " + inr(loss) +
+             " (" + lossPct.toFixed(1) + "%) is gone the day you buy.";
+    }
+    document.getElementById("o-lossline").textContent = line;
+
+    document.getElementById("runstamp").textContent =
+      "defaults: ₹" + rate.toLocaleString("en-IN") + "/g, " + weight + " g";
+  }
+
+  ids.forEach(function(k){ el[k].addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
