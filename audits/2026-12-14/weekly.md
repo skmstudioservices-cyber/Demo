@@ -8,7 +8,7 @@
 
 At 2% CTR the same impressions are **1,632 clicks**. The gap is **1,334 clicks in 28 days, about 1,430 a month**, from demand that is already in the index and already being shown.
 
-**One site holds 69% of that gap.** toiletsnearme alone accounts for 923 of the 1,334 missing clicks — more than the other 77 properties combined, three times over.
+**One site holds 69% of that gap.** toiletsnearme alone accounts for 923 of the 1,334 missing clicks — more than twice what the other 77 properties are short by, combined.
 
 **The 28-day total rose from 277 to 298 clicks and that is not growth.** Both windows are settled: re-pulling 7 Nov – 4 Dec today returns 277 clicks / 72,661 impressions against 276 / 72,516 recorded on 7 December, a movement of one click and 0.2% of impressions. So the comparison is like for like — and inside it, the last settled week fell hard:
 
@@ -90,11 +90,11 @@ The previous-audit column is a **settled, like-for-like** comparison: that windo
 
 The 16 rows above carry **288 of 298 clicks and 81,047 of 81,596 impressions**. The top ten carry **89.6% of clicks and 97.3% of impressions**. The per-site gaps sum to 1,332 against the headline 1,334 — that difference is rounding, not a missing site.
 
-Two sites beat 2%: digipincode at 4.03% and floodsnearme at 2.14%, plus earthquakes and cafenearme in the long tail. Everything with real volume sits far below it.
+Two properties with real volume beat 2%: digipincode at 4.03% and floodsnearme at 2.14%. Everything else above 100 impressions sits far below it, and the long-tail sites that beat it do so on one to four impressions, which is noise, not a rate.
 
 ## What is wrong, site by site
 
-Ranked by money, not by interest.
+Ranked by what the fix is worth, not by interest — with the two sites that are actively losing visibility moved up, because their loss is still running.
 
 ### 1. toiletsnearme — a snippet problem at position 7.2, worth 923 clicks
 53,496 impressions, 147 clicks, **0.27% CTR at average position 7.2**. Worth **923 clicks** at 2% — 69% of the entire network gap, and more than every other property combined.
