@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>AI visibility price index &mdash; eleven plans in rupees per 1,000 AI answers</h2><span class="pill">staging</span></div>
+      <p class="concept">Four vendors, four billing units &mdash; prompts, credits, checks, responses &mdash; and one exchange rate. Set your prompts, engines and check frequency; the page prices all eleven published AI-visibility plans at your volume, prints the five lines of arithmetic, and flags the plans that cannot hold your volume on one subscription. At 25 prompts across 4 engines the covering plans spread 8.25&times; (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-price-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-13 (prices go stale)</dd></div>
+        <div><dt>Computes</dt><dd>A = prompts &times; engines &times; checks; cost_usd = published price when allowance C &ge; A, else price + overage &times; (A &minus; C) when an overage is published, else price &times; ceil(A &divide; C) as a flagged estimate; cost_inr = cost_usd &times; 92.5412; &#8377;/1,000 = cost_inr &divide; A &times; 1,000; fit = 0.55 &times; cost_score + 0.30 &times; engine_score + 0.15 &times; trial_score</dd></div>
+        <div><dt>Sample</dt><dd>25 prompts &times; 4 engines &times; 30 = 3,000 answers/month. Ahrefs Basic: $50 + 500 &times; $0.020 = $60; &times; 92.5412 = <b>&#8377;5,552.47</b>; &divide; 3,000 &times; 1,000 = <b>&#8377;1,850.82</b> per 1,000; fit 0.55 &times; 100 + 0.30 &times; 100 + 0.15 &times; 0 = <b>85.00</b>. Dearest covering plan Peec Advanced: &#8377;45,807.89 &rarr; &#8377;15,269.30. Spread <b>8.25&times;</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-price-index/">Open build</a>
+        <a href="/builds/tools/ai-visibility-price-index/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-price-index/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-price-index/meta.json">meta.json</a>
+        <a href="/designs/layouts/ai-visibility-price-index/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The 8th CPC fitment ladder &mdash; what each proposed factor does to your basic pay</h2><span class="pill">staging</span></div>
       <p class="concept">Seven fitment factors are being quoted for the 8th Pay Commission, from MOFSL's 1.50 to IRTSA's 4.38, and none is approved. Enter your 7th CPC basic pay or basic pension; the page multiplies it by every published factor, divides by 1 plus the DA you already draw, and prints the real change in today's money &mdash; plus the break-even factor, which at the statutory 63% DA is 1.63 (NEW NICHE &rarr; skmtools)</p>
       <dl>

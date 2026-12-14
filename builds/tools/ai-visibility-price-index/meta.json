@@ -1,0 +1,28 @@
+{
+  "slug": "ai-visibility-price-index",
+  "build_type": "tools",
+  "title": "AI Visibility Price Index — rupees per 1,000 AI answers",
+  "concept": "AI visibility, priced — what Brandy, Profound and the rest charge to tell an Indian shop what ChatGPT says about it (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-visibility-price-index/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-14",
+  "publish_by": "2026-12-18",
+  "hard_stop": "2027-01-13",
+  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/14",
+  "source_date": "2026-12-14",
+  "formula": "A = prompts x engines x checks_per_month; cost_usd = published_price when allowance C >= A, else published_price + overage x (A - C) when an overage is published, else published_price x ceil(A / C) as a flagged estimate; cost_inr = cost_usd x 92.5412; rupees_per_1000 = cost_inr / A x 1000; fit = 0.55 x cost_score + 0.30 x engine_score + 0.15 x trial_score where cost_score = cheapest_covering_per1000 / this_per1000 x 100 (capped at 100, 0 if the plan cannot cover A), engine_score = min(1, engines_on_plan / engines_needed) x 100, trial_score = 100 if a free tier or trial is published else 0",
+  "sample_run": "25 prompts x 4 engines x 30 checks = 3,000 answers/month. Ahrefs Custom Prompts Basic: $50 + 500 x $0.020 = $60; $60 x 92.5412 = Rs 5,552.47; 5,552.47 / 3,000 x 1,000 = Rs 1,850.82 per 1,000 answers; fit = 0.55 x 100 + 0.30 x 100 + 0.15 x 0 = 85.00. Dearest covering plan Peec AI Advanced: $495 x 92.5412 = Rs 45,807.89; / 3,000 x 1,000 = Rs 15,269.30. Spread 15,269.30 / 1,850.82 = 8.25x.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /ai-visibility-price-index/ using the title, meta and JSON-LD in spec.md; re-read the four pricing pages and the FX quote first, then set status to promoted with the live URL. Design source: designs/layouts/ai-visibility-price-index/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Card moved to In build on 14 December 2026 with Data Collector, Design and Dev routed in the handoff."
+}

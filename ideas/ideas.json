@@ -25762,5 +25762,80 @@
   "source_date": "2026-12-04",
   "notion": "https://app.notion.com/p/436d732a925f81d5808dc49201eece44",
   "revival_reason": "3 - a real date and a clean procedure, but the audience is tiny, buys elsewhere and no owned surface can serve it. It revives only if the portfolio ever builds a compliance surface."
+ },
+ {
+  "slug": "ai-visibility-price-ledger-tracker",
+  "title": "The monthly price ledger - re-reading eleven AI-visibility pricing pages as a tracker (skmtools)",
+  "verdict": "PARK",
+  "notion_score": 36,
+  "revival": 8,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "skmtools, at /ai-visibility-price-index/ - the same URL as the calculator built on 14 December 2026, as its second half. Not a second page: a dated change log under the ledger, one row per vendor per month. A separate URL would split the authority the calculator earns and would rank against it.",
+  "how_works": "The calculator prices eleven published AI-visibility plans once, at one exchange rate, and says so. A tracker is the same table re-read on the first working day of every month with the delta shown: price moved, capacity moved, plan retired, plan added. The category demonstrably changes inside a single month - Profound retired its $99 and $399 self-serve plans in September 2026 and quoted Enterprise only by 16 November 2026 (its own pricing-page FAQ, read 14 December 2026); Ahrefs split Brand Radar into a separate prompt-tracking product at $50 a month for 2,500 checks (ahrefs.com/brand-radar, read 14 December 2026).",
+  "build": "1) Freeze the 14 December 2026 snapshot as the baseline, in JSON, in the repo. 2) On the first working day of the month, re-read the seven pricing pages and record price, capacity, unit and read date. 3) Diff against the previous snapshot into a changes array. 4) Render the log under the ledger with changed cells highlighted and the delta in rupees. 5) Email the twelve-line digest. Two hours a month after the first pass.",
+  "build_hours": 4,
+  "money": "The email-capture layer the free calculator cannot be. Ledger -> 'get the price re-read monthly' -> email -> digest -> calculator -> skmtools audit enquiry. It also earns links a static table cannot: a price change is a news item, so the same URL gets re-cited each time a vendor moves.",
+  "pros": [
+   "The data is already collected once; re-reading seven pages is a two-hour job with a hard end",
+   "A dated price change is a citation magnet nobody else has logged",
+   "It fixes the calculator's one weakness - that it is only true on its read date - without building a second page",
+   "The email list it produces is the audience for every other skmtools tool"
+  ],
+  "cons": [
+   "Permanent maintenance debt: miss two months and the page implies currency it does not have",
+   "Vendors change page structure without notice, so the re-read is not automatable without a scraper the owner has ruled out for this cluster",
+   "The Indian audience that pays for AI-visibility tools is small; the list may be thin for a year",
+   "No revenue of its own - a capture mechanism, not a money page"
+  ],
+  "fix": "Do not build the tracker until the calculator has one month of traffic. Trigger: build the diff view on 2027-01-15 if the page clears 200 sessions in December-January; otherwise fold the re-read into the annual refresh and drop the email idea.",
+  "reuse_as": "A free 'price change alert' list - one email a month, eleven rows, the delta in rupees - a lead magnet with a job rather than a newsletter. The same mechanism works for any vendor category the portfolio prices (EV charging tariffs, gold loan rates), which is why it is kept rather than killed.",
+  "revisit_after": "2027-01-15",
+  "keywords": "ai visibility tool pricing (no Search Console footprint on skmtools, checked 14 Dec 2026) | peec ai price increase (none obtained) | profound pricing change (none obtained) | ai visibility tool price comparison 2027 (none obtained) | is semrush ai toolkit worth it india (none obtained). No third-party volume figure obtained; do not quote a search volume.",
+  "data_needed": "The 14 December 2026 baseline dataset from builds/tools/ai-visibility-price-index/ (eleven plans: price, capacity, unit, engines, source URL, read date); a monthly re-read of the seven pricing pages; the USD/INR quote on each read date from fxfeed.io; a changes array per month (vendor, field, old, new, read date).",
+  "risk": "Low. Naming competitors with a link to their own published price and the read date is fine; a claim that a vendor 'quietly raised prices' is not. Report the number and the date, never the motive. No disparagement, no claim about accuracy.",
+  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/14",
+  "source_date": "2026-12-14",
+  "notion": "https://app.notion.com/p/436d732a925f81b78384d565f49fd5cf",
+  "revival_reason": "Revival 8: the data is already owned, the maintenance is two hours a month with a hard end, and it converts the calculator's biggest weakness into its reason to be re-visited. Held at 8 rather than 9 because the traffic trigger may not fire in January."
+ },
+ {
+  "slug": "geo-agency-pricing-india-leadgen",
+  "title": "\"GEO agency pricing India\" - the page that prices the agencies, not the tools (skmtools)",
+  "verdict": "PARK",
+  "notion_score": 28,
+  "revival": 6,
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "skmtools, as /geo-agency-pricing-india/. It would sit beside the tool price index and catch the searcher who has decided not to buy software and wants the work done instead. Same site, because the money is the audit enquiry either way.",
+  "how_works": "The tool price index answers what the software costs. This page would answer the next question: what does an Indian agency charge to do it for me. The keyword exists in the tool card's own brief ('geo agency pricing india'), and nothing in the portfolio serves it. The page would be a banded table - monthly retainer ranges, what each band includes, what the deliverable looks like, and the questions to ask before signing.",
+  "build": "1) Collect published retainer ranges from Indian GEO/AEO agency pricing pages; 15 to 20 agencies is enough to draw a band. 2) Record each with URL and read date; refuse any figure that is not published. 3) Build three bands (under Rs 25,000 a month, Rs 25,000-75,000, above Rs 75,000) and place each named agency. 4) Add the eight questions to ask before signing. 6 to 8 hours, most of it finding agencies that publish a price at all.",
+  "build_hours": 8,
+  "money": "Direct lead-gen: the CTA is the skmtools audit, positioned as 'before you hire anyone, see what the AI already says about you'. Same conversion as the calculator. A paid agency directory listing is the second, later line.",
+  "pros": [
+   "Different search intent: the buyer has decided to spend money, just not on what",
+   "Almost no Indian agency publishes a price, so a banded page is genuinely scarce",
+   "Routes to the same money page as the calculator, so it is additive rather than competing"
+  ],
+  "cons": [
+   "Most Indian agencies say 'contact us', so a 20-agency sample may yield six published prices - too thin to band without inventing one",
+   "Naming agencies with a band invites a correction request, or a complaint",
+   "The demand evidence is a keyword phrase in a card, not a measured impression count - skmtools has no Search Console footprint for it as of 14 December 2026",
+   "Agency prices move faster than tool prices; the page decays in a quarter"
+  ],
+  "fix": "Invert it. Do not publish a band of what agencies charge - publish what the work is worth using the calculator's own arithmetic: at 25 prompts the software costs Rs 5,552 to Rs 45,808 a month, so any retainer above that is paying for labour, and the page can say what labour. That version needs no agency prices, cannot be disputed, and is built from data the portfolio already owns.",
+  "reuse_as": "A one-page 'what to ask a GEO agency before you pay' checklist - eight questions, no prices, no names - which works as a skmtools lead magnet and as a WhatsApp-forwardable image for the SMB audience the near-me cluster already has.",
+  "revisit_after": "2027-03-31",
+  "keywords": "geo agency pricing india (no Search Console footprint on skmtools, checked 14 Dec 2026) | aeo agency india price (none obtained) | chatgpt seo agency india (none obtained) | how much does geo cost (none obtained) | ai visibility agency retainer india (none obtained). No third-party volume figure obtained; do not quote a search volume.",
+  "data_needed": "Published Indian GEO/AEO agency retainers with URL and read date (expect a low hit rate - record 'not published' rather than estimating); the calculator's Rs per 1,000 answers figures as the floor for any band; a correction contact line.",
+  "risk": "Medium. Pricing named businesses invites dispute and a band attributed to a URL that later changes looks like an error. Attribute every figure to the agency's own page with the read date, publish a correction route, and never describe an agency's work as poor value. The disparagement line is the one to watch.",
+  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/14",
+  "source_date": "2026-12-14",
+  "notion": "https://app.notion.com/p/436d732a925f81e7afdde2c86f488e44",
+  "revival_reason": "Revival 6: the fix is strong and cheap, but the original premise needs inverting before it is worth an hour - which is exactly what a revival score of 6 means. Revisit once the calculator has a month of data to build the worth-of-work version from."
  }
 ]
