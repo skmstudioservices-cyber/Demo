@@ -25837,5 +25837,79 @@
   "source_date": "2026-12-14",
   "notion": "https://app.notion.com/p/436d732a925f81e7afdde2c86f488e44",
   "revival_reason": "Revival 6: the fix is strong and cheap, but the original premise needs inverting before it is worth an hour - which is exactly what a revival score of 6 means. Revisit once the calculator has a month of data to build the worth-of-work version from."
+ },
+ {
+  "slug": "dropbear-ecdsa-key-type-check",
+  "title": "The key type that leaked - Dropbear's ECDSA bug and the 30-second check no Indian host offers (skmtools)",
+  "verdict": "WEAK",
+  "notion_score": 27,
+  "revival": 4,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 7,
+  "site": "skmtools, and it fits badly. skmtools sells a visibility audit to Indian small businesses; a sysadmin worried about an SSH key is not that buyer and never becomes one. The page would be on-brand for a developer-tools site the portfolio does not own.",
+  "how_works": "A timing leak in Dropbear SSH (CVE-2026-146431, published by NIST and on Hacker News on 14 December 2026, 313 points) can allow an attacker to extract an ECDSA private key. Almost nobody knows which host-key type their own server uses, and the fix - rotate to Ed25519 - takes one command. The asset is a single page that asks one question, prints the exact command to answer it, and shows the rotation. It is a check, not an essay, and it deliberately contains no exploit detail.",
+  "build": "1) Write the one-line command that lists host key types (ssh-keygen -l -f /etc/ssh/ssh_host_*_key.pub). 2) A version table of affected Dropbear releases from the advisory. 3) A rotation block for Ed25519, with the known_hosts and authorized_keys steps people forget. 4) A short 'what this CVE does not mean' section, because the HN thread overstates it. 4 hours. The risk is not build time, it is publishing a security page without a security audience.",
+  "build_hours": 4,
+  "money": "None. There is no money page for this reader anywhere in the portfolio. That is the reason the score is 27 and the verdict is WEAK, not the quality of the idea.",
+  "pros": [
+   "A real CVE with a real one-command fix, so the page has utility rather than commentary",
+   "The query set is stable and recurs with every SSH advisory, not just this one",
+   "Nobody publishes the check well - the ranking pages are advisory copies with no command in them"
+  ],
+  "cons": [
+   "No host site: nothing in the portfolio serves sysadmins or hosts",
+   "No buyer: the skmtools audience is a shop owner, and a shop owner does not run Dropbear",
+   "The window is days and the audience is global, so an Indian-language or India-first framing adds nothing",
+   "Security pages carry an accuracy obligation that a 4-hour build does not budget for"
+  ],
+  "fix": "Do not build it as a page. Fold the check into the existing post-quantum readiness checker (28/45, WEAK, revival 7) as one more row in the same 'which key type am I actually using' question. That page already needs a reason to exist and this gives it one.",
+  "reuse_as": "One row in a key-and-certificate inventory table: key type, where it lives, whether it is exposed by a published CVE, and the one command that replaces it. As a tool it is a paste-your-public-key checker that names the algorithm and says whether to rotate.",
+  "revisit_after": "2027-06-30",
+  "keywords": "dropbear ssh cve-2026-146431 (no volume obtained); ecdsa private key extraction (none obtained); switch ssh key to ed25519 (none obtained); is my ssh server vulnerable (none obtained). No demand evidence obtained this run - no Search Console rows, no third-party figure.",
+  "data_needed": "1) The CVE record for CVE-2026-146431 from NIST NVD - title and affected component only. 2) The affected Dropbear version range from the advisory. 3) The host-key listing command and the Ed25519 rotation steps, tested. Nothing else; do not publish an exploit path.",
+  "risk": "Security content. Publish the check and the fix, never the extraction method or a working exploit. Attribute the CVE to NIST. Never claim any Indian host or company is affected.",
+  "source_trend": "https://news.ycombinator.com/front?day=2026-12-14",
+  "source_date": "2026-12-14",
+  "notion": "https://app.notion.com/p/436d732a925f81d299a7f3e7b12b590a",
+  "revival_reason": "4 - the CVE is real and the fix is a command, but nothing in the portfolio can host it and nobody in the portfolio's audience would read it. Its only route back is as a row inside the post-quantum checker, which is itself still WEAK."
+ },
+ {
+  "slug": "8-special-trains-when-250-flights-die",
+  "title": "The 8 special trains - what the Railways runs when 250 flights die (railwaystationnearme)",
+  "verdict": "PARK",
+  "notion_score": 31,
+  "revival": 6,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 2,
+  "site": "railwaystationnearme, which already owns the station page and the 'station near me' query (108 impressions and 55 impressions respectively, 1 Nov - 2 Dec 2026, Search Console). The question 'is anything extra running from my station today' is the same query with a date attached, so the fit is natural rather than forced.",
+  "how_works": "A Microsoft Azure storage outage cancelled more than 250 IndiGo flights on 14 December 2026, affecting about 51,000 passengers, and Indian Railways ran eight special services on key routes - New Delhi-Patna, New Delhi-Mumbai, Mumbai-Hazrat Nizamuddin and Chennai-Bengaluru (Ministry of Railways, via Indian Express, 14 December 2026). No near-me site tells a traveller whether one of those specials leaves from their own station. The asset is a standing block on the station template: 'special and diverted trains from this station today', with the date printed and the source named.",
+  "build": "1) Build the block on the station template, empty by default. 2) A daily check of Indian Railways press releases for special and diverted services, entered by hand at first. 3) Station-code matching so a special appears on both end pages. 4) A timestamp and a source line on every entry. 5 hours for the block and the manual loop; a feed does not exist, and that is the real cost.",
+  "build_hours": 5,
+  "money": "None directly. The value is a reason to return to the station page during disruption weeks, which supports the site's standing rather than a sale. railwaystationnearme has the weakest commercial route of the near-me cluster.",
+  "pros": [
+   "The station page already exists and already ranks for the query; this adds a date to a page that has none",
+   "Every disruption week - fog, outages, festival rush - makes the block useful again without new work",
+   "The data is public and official, so the page can be right where social media is guessing"
+  ],
+  "cons": [
+   "The event is a one-off and the eight services are dated; the content is stale within a day",
+   "No feed exists, so the block depends on a daily manual check that will lapse",
+   "Two days of window against five hours of build - it cannot ship in time to help this week",
+   "railwaystationnearme has almost no commercial route, so the payoff is retention only"
+  ],
+  "fix": "Do not build it as a page about 14 December. Build the standing block on the station template and fill it from Railways press releases, so the next disruption needs no work. Revisit before the December 2027 fog season, when the same thing happens by definition.",
+  "reuse_as": "A reference table of 'special and diverted trains today' keyed by station code - the same table also serves fog diversions, festival specials and the Kumbh and Sabarimala rush. It is one table with several calendars feeding it.",
+  "revisit_after": "2027-12-01",
+  "keywords": "special trains today (no volume obtained); trains running extra today (none obtained); station near me (108 impressions, 1 Nov - 2 Dec 2026, Search Console); nearest railway station from my location (55 impressions, same window). Only the last two have first-party demand evidence.",
+  "data_needed": "1) The eight special services and their routes from the Ministry of Railways note of 14 Dec 2026. 2) Station codes for each end. 3) A source that updates when specials are notified - Indian Railways press releases, checked daily. MISSING: no feed exists, so the block would be stale within a day without the manual loop.",
+  "risk": "None material. Never imply a train is running or cancelled without a Railways source and a timestamp printed on the page.",
+  "source_trend": "https://indianexpress.com/article/india/indigo-flight-cancellations-microsoft-azure-outage-indian-railways-trains-11005593/",
+  "source_date": "2026-12-14",
+  "notion": "https://app.notion.com/p/436d732a925f81fdbd24c12d1d0e0b82",
+  "revival_reason": "6 - the concept is wrong as a page about one outage and right as a standing block on a template that already ranks. Worth building the block, never worth building the article."
  }
 ]
