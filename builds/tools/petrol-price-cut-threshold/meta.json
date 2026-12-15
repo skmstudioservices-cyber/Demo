@@ -1,0 +1,28 @@
+{
+  "slug": "petrol-price-cut-threshold",
+  "title": "The ₹1-a-litre test — how far Brent must fall before the pump price can move",
+  "concept": "The refiners' per-litre margin ledger — what IOC, BPCL and HPCL keep when crude falls 6% (petrolpumpsnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "petrolpumpsnearme",
+  "target_url_path": "/petrol-price-cut-threshold/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-15",
+  "publish_by": "2026-12-19",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.livemint.com/market/commodities/bpcl-hpcl-ongc-to-asian-paints-crude-oil-price-below-90-impact-on-indian-stocks-sectors-outlook-what-lies-ahead-11797241013183.html",
+  "source_date": "2026-12-14",
+  "formula": "k = FX / 158.987 (₹ per litre per $1/bbl); pumpPerDollar = k × (1 + VAT/100); brentPerRupeeCut = 1 / pumpPerDollar; marginPCD = (breakevenBrent − brent) × k; affordableCut = marginPCD × (1 + VAT/100); thresholdBrent = breakevenBrent − brentPerRupeeCut",
+  "sample_run": "Inputs: Brent $85.39/bbl, USD/INR 92.1225, breakeven $87.00, Delhi petrol VAT 19.397%, 158.987 L/bbl. k = 92.1225 / 158.987 = 0.579434 ₹/L per $/bbl. VAT multiplier = 1.193970. ₹ at the pump per $1 = 0.579434 × 1.193970 = ₹0.691827. $ per ₹1 cut = 1 / 0.691827 = $1.445448. Threshold Brent = 87.00 − 1.445448 = $85.5546. Margin today = (87.00 − 85.39) × 0.579434 = ₹0.932898/L. Affordable cut = 0.932898 × 1.193970 = ₹1.113925/L. Output: a ₹1/litre Delhi petrol cut is affordable by ₹0.11, with Brent 16 cents under the $85.55 threshold; at Friday's $84.77 close the affordable cut was ₹1.5428.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into petrolpumpsnearme at /petrol-price-cut-threshold/ in the site's Astro layout, keep the palette, add WebApplication + FAQPage + BreadcrumbList JSON-LD, put a one-line rate strip on every city page linking here, add to the site's llms.txt and sitemap, then wire the 'tell me when the rate moves' email capture.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

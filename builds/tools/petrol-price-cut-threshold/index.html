@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petrol price cut calculator — how far Brent must fall for ₹1 off a litre</title>
+<meta name="description" content="Brent is $85.39 and Delhi petrol is still ₹102.12, frozen for 204 days. This page works out, to the paisa, how far Brent has to fall before a ₹1 a litre cut is affordable — and what one rupee costs the oil companies.">
+<style>
+:root{
+  --paper:#f4efe4;
+  --paper-2:#fbf7ee;
+  --ink:#191613;
+  --ink-2:#4a423a;
+  --dim:#7d7367;
+  --rule:#d8cdba;
+  --rule-2:#c4b7a0;
+  --red:#b2401c;
+  --red-soft:#f0ddd3;
+  --amber:#a9741a;
+  --amber-soft:#f2e6cb;
+  --green:#3d6b45;
+  --green-soft:#dfe8dc;
+  --shadow:0 1px 0 rgba(25,22,19,.06),0 8px 24px -18px rgba(25,22,19,.55);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141210;
+    --paper-2:#1c1916;
+    --ink:#f2ebdd;
+    --ink-2:#cdc2b0;
+    --dim:#94897a;
+    --rule:#332d26;
+    --rule-2:#463e34;
+    --red:#e2714a;
+    --red-soft:#33211a;
+    --amber:#d9a247;
+    --amber-soft:#2e2517;
+    --green:#87b48d;
+    --green-soft:#1e2a20;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 8px 24px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 var(--serif);
+  background-image:
+    radial-gradient(circle at 12% -8%, rgba(169,116,26,.10), transparent 46%),
+    repeating-linear-gradient(90deg, rgba(25,22,19,.028) 0 1px, transparent 1px 6px);
+}
+@media (prefers-color-scheme:dark){body{background-image:radial-gradient(circle at 12% -8%, rgba(217,162,71,.10), transparent 46%),repeating-linear-gradient(90deg, rgba(242,235,221,.02) 0 1px, transparent 1px 6px)}}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 72px}
+
+/* masthead */
+header{padding:34px 0 0}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker span{color:var(--dim);letter-spacing:.12em}
+h1{font-size:clamp(1.85rem,5.2vw,3rem);line-height:1.04;letter-spacing:-.022em;margin:16px 0 0;font-weight:600;text-wrap:balance}
+h1 em{font-style:italic;color:var(--red)}
+.standfirst{color:var(--ink-2);font-size:1.06rem;max-width:60ch;margin:16px 0 0}
+.dateline{margin:18px 0 0;padding:10px 0 0;border-top:1px solid var(--rule);font:600 10.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.dateline b{color:var(--ink)}
+
+/* verdict */
+.verdict{margin:26px 0 0;border:1px solid var(--rule-2);background:var(--paper-2);box-shadow:var(--shadow);border-radius:3px;overflow:hidden}
+.verdict-top{display:flex;align-items:stretch;border-bottom:1px solid var(--rule)}
+.verdict-flag{width:6px;flex:0 0 6px;background:var(--green)}
+.verdict.is-no .verdict-flag{background:var(--red)}
+.verdict-body{padding:20px 22px 18px;min-width:0;flex:1}
+.verdict-label{font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.verdict-h{font-size:clamp(1.3rem,3.4vw,1.85rem);line-height:1.16;margin:0;letter-spacing:-.015em;font-weight:600}
+.verdict-h .n{font-family:var(--mono);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--green)}
+.verdict.is-no .verdict-h .n{color:var(--red)}
+.verdict-p{margin:10px 0 0;color:var(--ink-2);font-size:.98rem;max-width:62ch}
+.verdict-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.verdict-strip div{padding:13px 16px 15px;border-right:1px solid var(--rule)}
+.verdict-strip div:last-child{border-right:0}
+.vk{font:600 9.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.vv{font:600 1.12rem/1.2 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+@media (max-width:700px){.verdict-strip{grid-template-columns:1fr 1fr}.verdict-strip div:nth-child(2){border-right:0}.verdict-strip div:nth-child(1),.verdict-strip div:nth-child(2){border-bottom:1px solid var(--rule)}}
+
+/* sections */
+section{margin-top:40px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule-2);padding-bottom:9px;margin-bottom:18px}
+.snum{font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--red);padding-top:2px}
+.shead h2{font-size:1.22rem;margin:0;letter-spacing:-.012em;font-weight:600}
+.shead .note{margin-left:auto;font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right}
+
+/* controls */
+.panel{border:1px solid var(--rule-2);background:var(--paper-2);border-radius:3px;padding:18px 20px 20px;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:0;margin-bottom:18px;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;width:max-content;max-width:100%}
+.tabs button{
+  font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  padding:10px 16px;border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+  border-right:1px solid var(--rule-2);
+}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.tabs button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px}
+@media (max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.grid{grid-template-columns:1fr}}
+.field{min-width:0}
+.field label{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field .hint{display:block;font:400 9.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--dim);margin-top:5px}
+.inp{display:flex;align-items:center;border:1px solid var(--rule-2);background:var(--paper);border-radius:2px}
+.inp span{font:600 11px/1 var(--mono);color:var(--dim);padding:0 0 0 9px}
+.inp input{
+  width:100%;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:600 1rem/1 var(--mono);font-variant-numeric:tabular-nums;padding:10px 9px;
+}
+.inp input:focus{outline:2px solid var(--red);outline-offset:-2px}
+.reset{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;background:none;border:0;color:var(--red);cursor:pointer;padding:12px 0 0;border-bottom:1px solid transparent}
+.reset:hover{border-bottom-color:var(--red)}
+
+/* receipt */
+.receipt{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+@media (max-width:760px){.receipt{grid-template-columns:1fr}}
+.rcpt{border:1px solid var(--rule-2);background:var(--paper-2);border-radius:3px;padding:0;overflow:hidden}
+.rcpt-head{padding:13px 16px 11px;border-bottom:1px dashed var(--rule-2);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rcpt-head .t{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.rcpt-head .d{font:600 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.rcpt-body{padding:6px 16px 4px}
+.rline{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule);font-size:.94rem}
+.rline:last-child{border-bottom:0}
+.rline .lbl{min-width:0}
+.rline .lbl b{font-weight:600}
+.rline .lbl small{display:block;font:400 10.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
+.rline .amt{font:600 .98rem/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rline.total{border-top:2px solid var(--ink);border-bottom:0;margin-top:4px;padding-top:11px}
+.rline.total .amt{font-size:1.15rem}
+.rline.total .lbl{font-weight:600}
+.rcpt-foot{padding:11px 16px 14px;border-top:1px dashed var(--rule-2);font:400 10.5px/1.5 var(--mono);color:var(--dim)}
+
+/* bar stack */
+.bars{padding:4px 16px 14px}
+.bar{display:grid;grid-template-columns:92px 1fr 62px;gap:10px;align-items:center;margin:9px 0;font-size:.88rem}
+.bar .bl{font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.bar .track{height:11px;background:var(--rule);border-radius:1px;overflow:hidden;position:relative}
+.bar .fill{height:100%;width:0;border-radius:1px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar .bv{font:600 .82rem/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* stat cards */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:700px){.stats{grid-template-columns:1fr}}
+.stat{border:1px solid var(--rule-2);background:var(--paper-2);border-radius:3px;padding:15px 16px 16px;min-width:0}
+.stat .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.stat .v{font:600 1.62rem/1.05 var(--mono);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:.62em;letter-spacing:-.01em;color:var(--ink-2);font-weight:600}
+.stat .u{font:400 11px/1.45 var(--mono);color:var(--dim);margin-top:7px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule-2);border-radius:3px;background:var(--paper-2)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--paper-2);font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2);z-index:1}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.86rem}
+tbody tr:nth-child(even){background:rgba(25,22,19,.026)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(242,235,221,.03)}}
+tbody tr.now{background:var(--amber-soft)!important;font-weight:600}
+tbody tr.now td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+tbody tr:hover{background:rgba(169,116,26,.08)}
+td.pos{color:var(--green)}
+td.neg{color:var(--red)}
+.tnote{font:400 10.5px/1.5 var(--mono);color:var(--dim);margin:9px 0 0}
+
+/* working strip */
+.work{border-left:3px solid var(--red);background:var(--paper-2);border-radius:0 3px 3px 0;padding:16px 18px;font:400 12.5px/1.85 var(--mono);color:var(--ink-2);overflow-x:auto}
+.work b{color:var(--ink);font-weight:600}
+.work .cm{color:var(--dim)}
+.work .out{color:var(--red);font-weight:600}
+
+/* prose + faq */
+.prose{max-width:66ch;color:var(--ink-2);font-size:1rem}
+.prose p{margin:0 0 14px}
+.prose h3{font-size:1.02rem;color:var(--ink);margin:22px 0 7px;font-weight:600}
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:600 1rem/1 var(--mono);color:var(--red);flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink-2);font-size:.94rem;max-width:64ch}
+
+/* sources */
+.srcs{font-size:.86rem;color:var(--ink-2)}
+.srcs div{display:grid;grid-template-columns:1fr auto;gap:12px;padding:9px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.srcs div:last-child{border-bottom:0}
+.srcs .d{font:600 10px/1 var(--mono);color:var(--dim);white-space:nowrap;letter-spacing:.06em}
+.srcs a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(178,64,28,.3)}
+.srcs a:hover{border-bottom-color:var(--red)}
+
+footer{margin-top:44px;border-top:1px solid var(--rule-2);padding-top:18px;font-size:.86rem;color:var(--dim)}
+footer p{margin:0 0 8px;max-width:70ch}
+footer b{color:var(--ink-2)}
+.fade{opacity:0;transform:translateY(6px);animation:up .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}.bar .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="fade">
+  <div class="kicker">petrolpumpsnearme <span>·</span> rate ledger <span>·</span> working paper</div>
+  <h1>Brent fell 24.7% since October. Delhi petrol has not moved in <em>204 days</em>. Here is the exact price of a ₹1 cut.</h1>
+  <p class="standfirst">A litre of petrol in Delhi still costs ₹102.12 and diesel ₹95.20 — unchanged since 25 May 2026, according to PPAC's price table. Brent settled at $84.77 on 11 December and was $85.39 by 08:30 GMT on 14 December. This page converts that gap into paise, works out how far crude has to fall before a cut is affordable, and prints its own arithmetic.</p>
+  <p class="dateline">As of <b>15 December 2026</b> &nbsp;·&nbsp; Brent <b>$85.39/bbl</b> (Reuters via Livemint, 14 Dec 2026) &nbsp;·&nbsp; USD/INR <b>92.1225</b> (FBIL, 14 Dec 2026) &nbsp;·&nbsp; Delhi RSP <b>₹102.12 / ₹95.20</b> (PPAC, unchanged since 25 May 2026)</p>
+</header>
+
+<div class="verdict fade" id="verdict">
+  <div class="verdict-top">
+    <div class="verdict-flag"></div>
+    <div class="verdict-body">
+      <div class="verdict-label">The ₹1 test — Delhi petrol</div>
+      <p class="verdict-h" id="verdictH">A ₹1 cut is affordable by <span class="n">₹0.11</span> a litre.</p>
+      <p class="verdict-p" id="verdictP">Brent has to hold at or below $85.55 a barrel for a ₹1 a litre cut to leave the oil marketing companies at their published breakeven. Today's $85.39 is $0.16 under that line. At Friday's $84.77 close there was ₹1.54 of room.</p>
+    </div>
+  </div>
+  <div class="verdict-strip">
+    <div><div class="vk">Brent today</div><div class="vv" id="vBrent">$85.39</div></div>
+    <div><div class="vk">Threshold for ₹1 cut</div><div class="vv" id="vThresh">$85.55</div></div>
+    <div><div class="vk">Affordable cut today</div><div class="vv" id="vCut">₹1.11</div></div>
+    <div><div class="vk">Days without a revision</div><div class="vv" id="vDays">204</div></div>
+  </div>
+</div>
+
+<section class="fade">
+  <div class="shead"><span class="snum">01</span><h2>The inputs — every one of them is yours to change</h2><span class="note">Defaults are dated<br>14–15 Dec 2026</span></div>
+  <div class="panel">
+    <div class="tabs" role="group" aria-label="Fuel">
+      <button type="button" id="tabPetrol" aria-pressed="true" data-fuel="petrol">Petrol</button>
+      <button type="button" id="tabDiesel" aria-pressed="false" data-fuel="diesel">Diesel</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="brent">Brent crude, $ a barrel</label>
+        <div class="inp"><span>$</span><input id="brent" type="number" inputmode="decimal" step="0.01" min="30" max="200" value="85.39"></div>
+        <span class="hint">Settled $84.77 on 11 Dec; $85.39 at 08:30 GMT, 14 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="fx">Rupees a dollar</label>
+        <div class="inp"><span>₹</span><input id="fx" type="number" inputmode="decimal" step="0.0001" min="40" max="200" value="92.1225"></div>
+        <span class="hint">FBIL reference rate, 14 Dec 2026</span>
+      </div>
+      <div class="field">
+        <label for="breakeven">OMC breakeven Brent</label>
+        <div class="inp"><span>$</span><input id="breakeven" type="number" inputmode="decimal" step="0.5" min="40" max="200" value="87"></div>
+        <span class="hint">$87 for diesel — Jefferies, 26 Nov 2026; ICRA puts it at $85–90</span>
+      </div>
+      <div class="field">
+        <label for="vat">State VAT on this fuel, %</label>
+        <div class="inp"><input id="vat" type="number" inputmode="decimal" step="0.001" min="0" max="60" value="19.397"><span>%</span></div>
+        <span class="hint" id="vatHint">Delhi, 19.40% — backed out of IndianOil's Delhi sheet, 1 Nov 2026</span>
+      </div>
+      <div class="field">
+        <label for="litres">You buy, litres a month</label>
+        <div class="inp"><input id="litres" type="number" inputmode="numeric" step="1" min="0" max="2000" value="40"><span>L</span></div>
+        <span class="hint">Only used for your own bill, below</span>
+      </div>
+      <div class="field">
+        <label>Fixed today</label>
+        <div class="inp" style="background:transparent;border-style:dashed"><span style="padding-left:9px" id="fixedLbl">Excise ₹11.90 · commission ₹4.47</span></div>
+        <span class="hint">Central excise and dealer commission per litre, PPAC</span>
+      </div>
+    </div>
+    <button class="reset" type="button" id="reset">Reset to the 14 December 2026 defaults</button>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">02</span><h2>Where the rupee goes — the published Delhi build-up</h2><span class="note">IndianOil / PPAC<br>effective 1 Nov 2026</span></div>
+  <div class="receipt">
+    <div class="rcpt">
+      <div class="rcpt-head"><span class="t" id="rcptTitle">Delhi petrol, ₹ a litre</span><span class="d">1 Nov 2026</span></div>
+      <div class="rcpt-body" id="rcptBody"></div>
+      <div class="rcpt-foot" id="rcptFoot"></div>
+    </div>
+    <div class="rcpt">
+      <div class="rcpt-head"><span class="t">Share of the ₹ a litre</span><span class="d">of RSP</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="rcpt-foot" id="barsFoot"></div>
+    </div>
+  </div>
+  <p class="tnote">The three published lines add to the retail price exactly: 81.06 + 4.47 + 16.59 = 102.12 for petrol, and 78.24 + 3.05 + 13.91 = 95.20 for diesel. Central excise sits <i>inside</i> the price charged to dealers, so it is not a fourth line — it is carved out of the first one.</p>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">03</span><h2>The translation — what one dollar of Brent is worth at the pump</h2><span class="note">Pure arithmetic<br>no forecast</span></div>
+  <div class="stats">
+    <div class="stat">
+      <div class="k">One barrel is</div>
+      <div class="v">158.987 <small>litres</small></div>
+      <div class="u">So $1 a barrel is $1 ÷ 158.987 a litre, times the rupee rate.</div>
+    </div>
+    <div class="stat">
+      <div class="k">$1 a barrel, at the pump</div>
+      <div class="v" id="sPump">₹0.6918</div>
+      <div class="u" id="sPumpU">₹0.5794 of cost × 1.1940 for Delhi VAT. Every dollar is 69 paise a litre.</div>
+    </div>
+    <div class="stat">
+      <div class="k">₹1 off a litre needs</div>
+      <div class="v" id="sBrent">$1.45 <small>a barrel</small></div>
+      <div class="u" id="sBrentU">Because VAT is a percentage, not a fixed sum: cut ₹0.84 of the dealer price and the pump price falls ₹1.</div>
+    </div>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">04</span><h2>The ladder — Brent from $75 to $105</h2><span class="note">Recomputed<br>as you type</span></div>
+  <div class="tw">
+    <table id="ladder">
+      <thead><tr>
+        <th>Brent, $/bbl</th>
+        <th>Margin vs breakeven, ₹/L</th>
+        <th>Cut affordable, ₹/L</th>
+        <th>Verdict</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="tnote" id="ladderNote">Margin is the dealer price the company can give up before it reaches the breakeven it published. The cut at the pump is that margin grossed up for VAT, because the state takes its percentage of whatever is left.</p>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">05</span><h2>What it costs the companies</h2><span class="note">Sourced sensitivity<br>Livemint, 14 Dec 2026</span></div>
+  <div class="stats">
+    <div class="stat"><div class="k">₹0.50 a litre of margin</div><div class="v">7% <small>IOC</small></div><div class="u">EBITDA impact, as estimated by analysts quoted by Livemint on 14 December 2026.</div></div>
+    <div class="stat"><div class="k">₹0.50 a litre of margin</div><div class="v">8% <small>BPCL</small></div><div class="u">Same sensitivity, BPCL.</div></div>
+    <div class="stat"><div class="k">₹0.50 a litre of margin</div><div class="v">11% <small>HPCL</small></div><div class="u">Same sensitivity, HPCL — the smallest of the three, so the most exposed.</div></div>
+  </div>
+  <div class="work" style="margin-top:16px">
+    <span class="cm">// one rupee a litre, scaled from the published half-rupee sensitivity</span><br>
+    IOC &nbsp; 7% ÷ 0.50 = <b>14%</b> of EBITDA per ₹1/L &nbsp;<span class="cm">→</span>&nbsp; a ₹1 cut today = <span class="out" id="oIoc">14.0%</span><br>
+    BPCL &nbsp;8% ÷ 0.50 = <b>16%</b> of EBITDA per ₹1/L &nbsp;<span class="cm">→</span>&nbsp; <span class="out" id="oBpcl">16.0%</span><br>
+    HPCL 11% ÷ 0.50 = <b>22%</b> of EBITDA per ₹1/L &nbsp;<span class="cm">→</span>&nbsp; <span class="out" id="oHpcl">22.0%</span><br>
+    <span class="cm">// the cumulative loss the minister put on record</span><br>
+    Combined OMC loss &nbsp;<b>₹42,000 crore</b> &nbsp;<span class="cm">as stated by MoS Petroleum Suresh Gopi, November 2026</span>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">06</span><h2>Your own bill</h2><span class="note">Litres a month<br>from input 01</span></div>
+  <div class="stats">
+    <div class="stat"><div class="k">A ₹1 cut is worth</div><div class="v" id="sSave">₹40 <small>a month</small></div><div class="u" id="sSaveU">40 litres × ₹1.00. ₹480 a year.</div></div>
+    <div class="stat"><div class="k">The cut affordable today is worth</div><div class="v" id="sSave2">₹44 <small>a month</small></div><div class="u" id="sSave2U">40 litres × ₹1.11.</div></div>
+    <div class="stat"><div class="k">If Brent fell to $80</div><div class="v" id="sSave3">₹3.81 <small>a litre</small></div><div class="u" id="sSave3U">(87 − 80) × 0.5794 × 1.1940.</div></div>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">07</span><h2>The working, printed</h2><span class="note">Every line<br>recomputed live</span></div>
+  <div class="work" id="work"></div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">08</span><h2>Sources, with dates</h2><span class="note">Check every number<br>yourself</span></div>
+  <div class="srcs">
+    <div><span>Delhi retail selling prices ₹102.12 petrol and ₹95.20 diesel, unchanged since 25 May 2026, as recorded by PPAC — <a href="https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/price-build-up-of-petrol-and-diesel" rel="nofollow">ppac.gov.in price build-up page</a>, table last posted 11 Dec 2026; rechecked by <a href="https://newslane.in/business/petrol-diesel-price-today-india-state-city-wise/" rel="nofollow">News Lane</a> 13 Dec 2026, 17:35 IST</span><span class="d">13 DEC 2026</span></div>
+    <div><span>Delhi price build-up effective 1 Nov 2026: dealer price ₹81.06 / ₹78.24, commission ₹4.47 / ₹3.05, VAT ₹16.59 / ₹13.91 — IndianOil sheets, as published by <a href="https://bytepost.co.in/petrol-price-breakup-delhi-who-gets-what/" rel="nofollow">BytePost</a> and <a href="https://newslane.in/business/petrol-diesel-price-today-india-state-city-wise/" rel="nofollow">News Lane</a></span><span class="d">1 NOV 2026</span></div>
+    <div><span>Central excise ₹11.90 a litre on petrol and ₹7.80 on diesel — PPAC price build-up as on 3 Aug 2026, tabled in Lok Sabha Unstarred Question 3010, answered by MoS Petroleum Suresh Gopi — <a href="https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3010_F03aNM.pdf" rel="nofollow">sansad.in</a></span><span class="d">6 AUG 2026</span></div>
+    <div><span>Brent $85.39 at 08:30 GMT on 14 Dec 2026, up 62 cents from Friday's $84.77 close, the lowest since August — Reuters via <a href="https://www.livemint.com/market/commodities/bpcl-hpcl-ongc-to-asian-paints-crude-oil-price-below-90-impact-on-indian-stocks-sectors-outlook-what-lies-ahead-11797241013183.html" rel="nofollow">Livemint</a></span><span class="d">14 DEC 2026</span></div>
+    <div><span>USD/INR reference rate 92.1225 — FBIL, published by the <a href="https://www.rbi.org.in/" rel="nofollow">Reserve Bank of India</a> and mirrored by <a href="https://www.msei.in/markets/currency/historical-data/rbireferenceratearchives" rel="nofollow">MSEI</a></span><span class="d">14 DEC 2026</span></div>
+    <div><span>Diesel marketing margin breaks even at $87 a barrel; petrol marketing margin ₹7.7 a litre and diesel ₹0.3 a litre, calculated — Jefferies via <a href="https://www.businesstoday.in/markets/stocks/story/buy-bpcl-iocl-shares-as-crude-oil-prices-fall-risk-reward-favourable-says-jefferies-569567-2026-11-26" rel="nofollow">Business Today</a></span><span class="d">26 NOV 2026</span></div>
+    <div><span>ICRA puts the breakeven at $85–90; combined OMC loss ₹42,000 crore as stated by MoS Suresh Gopi — <a href="https://www.abplive.com/business/crude-oil-fell-to-85-dollars-will-cheaper-petrol-and-diesel-in-india-or-wait-untill-election-2027-bjp-explained-3226024" rel="nofollow">ABP Live</a></span><span class="d">11 DEC 2026</span></div>
+    <div><span>₹0.50 a litre of marketing margin moves EBITDA by about 7% for IOC, 8% for BPCL and 11% for HPCL — analysts quoted by <a href="https://www.livemint.com/market/commodities/bpcl-hpcl-ongc-to-asian-paints-crude-oil-price-below-90-impact-on-indian-stocks-sectors-outlook-what-lies-ahead-11797241013183.html" rel="nofollow">Livemint</a></span><span class="d">14 DEC 2026</span></div>
+    <div><span>Brent at $113.43 on 30 Oct 2026, the reference point for the 24.7% fall — <a href="https://www.hindustantimes.com/business/indias-monthly-average-petrol-pricing-benchmark-falls-but-no-relief-at-pumps-yet-101796358913532.html" rel="nofollow">Hindustan Times</a></span><span class="d">4 DEC 2026</span></div>
+    <div><span>IEA Oil Market Report: 2027 supply exceeds demand by 2.5 mb/d, cut from 3.8 mb/d; 2026 demand down 2.7 mb/d — <a href="https://www.iea.org/reports/oil-market-report-december-2026" rel="nofollow">iea.org</a></span><span class="d">11 DEC 2026</span></div>
+  </div>
+</section>
+
+<section class="fade">
+  <div class="shead"><span class="snum">09</span><h2>Questions this page answers</h2><span class="note">Short answers<br>with the number</span></div>
+  <div class="prose" style="max-width:none">
+    <details open><summary>When will petrol and diesel prices actually fall?</summary>
+      <p>Not on this page's arithmetic alone. A ₹1 a litre cut needs Brent at or below about $85.55 for petrol and $85.53 for diesel, at a rupee rate of 92.1225 and a breakeven of $87. Brent was $85.39 on 14 December, so the condition is met by about 16 cents. Every dollar further down adds about 69 paise a litre of room. A ₹2 cut needs $83.66.</p></details>
+    <details><summary>Why does a $1 fall in crude not show up at the pump?</summary>
+      <p>Because a barrel is 158.987 litres. Divide one dollar by that and you get 0.63 cents a litre in dollars; at ₹92.1225 that is 58 paise. Delhi's VAT is a percentage of the dealer price, so the pump sees about 69 paise. A dollar is a rounding error in a ₹102 price.</p></details>
+    <details><summary>Who takes the biggest share of ₹102.12?</summary>
+      <p>The oil company's own cost and margin, at ₹69.16 a litre once central excise of ₹11.90 is carved out — 67.7% of what you pay. Delhi's VAT is ₹16.59, or 16.2%. The dealer keeps ₹4.47, or 4.4%. Central excise alone is ₹11.90, or 11.7%.</p></details>
+    <details><summary>Is the ₹42,000 crore loss figure official?</summary>
+      <p>It is a statement on record by the Minister of State for Petroleum, Suresh Gopi, in November 2026, reported by ABP Live on 11 December 2026. It is a government statement of a company-level loss, not an audited figure for a single quarter.</p></details>
+    <details><summary>Does this page predict a price cut date?</summary>
+      <p>No. It prices the condition — the Brent level at which a cut is affordable at a stated breakeven — and says plainly that no cut has been announced. The breakeven itself is an analyst estimate, and the estimates differ: Jefferies says $87 for diesel, ICRA says $85–90, and SMC told Livemint that $85–86 could already be above breakeven. Change the input and watch the answer move.</p></details>
+    <details><summary>Why 204 days?</summary>
+      <p>Retail prices in Delhi have been unchanged since 25 May 2026. From that date to 15 December 2026 is 204 days. Over the same stretch Brent went from $113.43 on 30 October to $85.39 on 14 December, a fall of 24.7%, and the pump price did not move.</p></details>
+  </div>
+</section>
+
+<footer>
+  <p><b>What this is.</b> A working paper, not advice. It converts published prices and one published breakeven into paise per litre. The model assumes a $1 move in Brent passes through to the per-litre cost one-for-one — that is an assumption, not a measurement, and it is the reason the page prints every line instead of one number.</p>
+  <p><b>What it is not.</b> Not a forecast of a cut date. Not a view on any company's accounts. Not investment advice. The breakeven input is an analyst estimate and is labelled as one wherever it appears.</p>
+  <p>Built for <b>petrolpumpsnearme</b> · staging copy at skm-lab.pages.dev · every figure dated · <a href="/builds/tools/petrol-price-cut-threshold/spec.md" style="color:var(--red)">spec</a> · <a href="/builds/tools/petrol-price-cut-threshold/draft.md" style="color:var(--red)">draft</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var L_PER_BBL = 158.987;
+  var ASOF = Date.UTC(2026,11,15);
+  var FREEZE = Date.UTC(2026,4,25);
+
+  var F = {
+    petrol: { excise:11.90, comm:4.47, pcd:81.06, vat:16.59, rsp:102.12, vatPct:19.397, name:"Petrol" },
+    diesel: { excise:7.80, comm:3.05, pcd:78.24, vat:13.91, rsp:95.20, vatPct:17.111, name:"Diesel" }
+  };
+  var DEFAULTS = { brent:85.39, fx:92.1225, breakeven:87, litres:40, fuel:"petrol" };
+
+  var el = function(id){ return document.getElementById(id); };
+  var state = { fuel:"petrol" };
+
+  function num(id, fallback){
+    var v = parseFloat(el(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+  function inr(n, d){
+    if(d === undefined) d = 2;
+    return "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function usd(n, d){
+    if(d === undefined) d = 2;
+    return "$" + n.toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function pct(n, d){
+    if(d === undefined) d = 1;
+    return n.toFixed(d) + "%";
+  }
+
+  function model(){
+    var f = F[state.fuel];
+    var brent = num("brent", DEFAULTS.brent);
+    var fx = num("fx", DEFAULTS.fx);
+    var be = num("breakeven", DEFAULTS.breakeven);
+    var vat = num("vat", f.vatPct);
+    var litres = num("litres", DEFAULTS.litres);
+
+    var k = fx / L_PER_BBL;                  // ₹ per litre per $1/bbl of cost
+    var vatMult = 1 + vat/100;               // pump price multiplier on the dealer price
+    var pumpPerDollar = k * vatMult;         // ₹ at the pump per $1/bbl
+    var brentPerRupeeCut = 1 / pumpPerDollar;// $/bbl needed for ₹1 at the pump
+    var marginPCD = (be - brent) * k;        // ₹/L of dealer price above breakeven
+    var affordableCut = marginPCD * vatMult; // ₹/L affordable at the pump
+    var threshold = be - brentPerRupeeCut;   // Brent at which a ₹1 cut is exactly affordable
+    var crudeCost = brent / L_PER_BBL * fx;  // ₹/L of crude, no refining, no transport
+    var residual = f.pcd - f.excise;         // ₹/L left to the company after excise
+    var headroomPct = affordableCut;         // already ₹/L
+
+    return {
+      f:f, brent:brent, fx:fx, be:be, vat:vat, litres:litres,
+      k:k, vatMult:vatMult, pumpPerDollar:pumpPerDollar,
+      brentPerRupeeCut:brentPerRupeeCut, marginPCD:marginPCD,
+      affordableCut:affordableCut, threshold:threshold,
+      crudeCost:crudeCost, residual:residual,
+      days: Math.round((ASOF - FREEZE) / 86400000)
+    };
+  }
+
+  function renderVerdict(m){
+    var ok = m.affordableCut >= 1;
+    var v = el("verdict");
+    v.classList.toggle("is-no", !ok);
+    var spare = m.affordableCut - 1;
+    var head = ok
+      ? 'A ₹1 cut is affordable by <span class="n">' + inr(spare) + '</span> a litre.'
+      : 'A ₹1 cut is <span class="n">' + inr(Math.abs(spare)) + '</span> a litre short.';
+    el("verdictH").innerHTML = head;
+
+    var line = "Brent has to hold at or below " + usd(m.threshold) +
+      " a barrel for a ₹1 a litre cut to leave the oil marketing companies at their stated breakeven. Today's " +
+      usd(m.brent) + " is " + usd(Math.abs(m.threshold - m.brent)) +
+      (m.brent <= m.threshold ? " under that line." : " above that line.") +
+      " At Friday's $84.77 close there was " + inr((m.be - 84.77) * m.k * m.vatMult) + " of room.";
+    el("verdictP").textContent = line;
+
+    el("vBrent").textContent = usd(m.brent);
+    el("vThresh").textContent = usd(m.threshold);
+    el("vCut").textContent = inr(m.affordableCut);
+    el("vDays").textContent = m.days;
+  }
+
+  function renderReceipt(m){
+    var f = m.f;
+    el("rcptTitle").textContent = "Delhi " + f.name.toLowerCase() + ", ₹ a litre";
+    var rows = [
+      ["Price charged to dealers", "includes central excise of " + inr(f.excise), f.pcd],
+      ["Dealer commission", "average across pumps", f.comm],
+      ["State VAT", "ad valorem on dealer price + commission", f.vat],
+      ["Retail selling price", "rounded", f.rsp]
+    ];
+    var html = "";
+    rows.forEach(function(r, i){
+      var total = (i === rows.length - 1);
+      html += '<div class="rline' + (total ? ' total' : '') + '">' +
+        '<div class="lbl"><b>' + r[0] + '</b><small>' + r[1] + '</small></div>' +
+        '<div class="amt">' + inr(r[2]) + '</div></div>';
+    });
+    el("rcptBody").innerHTML = html;
+
+    var company = f.pcd - f.excise;
+    el("rcptFoot").innerHTML = "Of the ₹" + f.pcd.toFixed(2) +
+      " dealer price, ₹" + f.excise.toFixed(2) + " is central excise. The company keeps ₹" +
+      company.toFixed(2) + " to cover crude, refining, transport and its own margin.";
+
+    var parts = [
+      ["Company", company, "var(--red)"],
+      ["VAT", f.vat, "var(--amber)"],
+      ["Excise", f.excise, "var(--ink-2)"],
+      ["Dealer", f.comm, "var(--green)"]
+    ];
+    var bhtml = "";
+    parts.forEach(function(p){
+      var share = p[1] / f.rsp * 100;
+      bhtml += '<div class="bar"><div class="bl">' + p[0] + '</div>' +
+        '<div class="track"><div class="fill" style="background:' + p[2] + '"></div></div>' +
+        '<div class="bv">' + pct(share) + '</div></div>';
+    });
+    el("bars").innerHTML = bhtml;
+    // animate after paint
+    var fills = el("bars").querySelectorAll(".fill");
+    parts.forEach(function(p, i){
+      var share = p[1] / f.rsp * 100;
+      requestAnimationFrame(function(){ fills[i].style.width = share.toFixed(2) + "%"; });
+    });
+    el("barsFoot").innerHTML = "Company ₹" + company.toFixed(2) + " · VAT ₹" + f.vat.toFixed(2) +
+      " · excise ₹" + f.excise.toFixed(2) + " · dealer ₹" + f.comm.toFixed(2) + " = ₹" + f.rsp.toFixed(2);
+  }
+
+  function renderStats(m){
+    el("sPump").textContent = inr(m.pumpPerDollar, 4);
+    el("sPumpU").textContent = inr(m.k, 4) + " of cost × " + m.vatMult.toFixed(4) +
+      " for VAT. Every dollar is " + (m.pumpPerDollar * 100).toFixed(0) + " paise a litre.";
+    el("sBrent").innerHTML = usd(m.brentPerRupeeCut) + " <small>a barrel</small>";
+    el("sBrentU").textContent = "Because VAT is a percentage, not a fixed sum: cut " +
+      inr(1 / m.vatMult) + " of the dealer price and the pump price falls ₹1.";
+
+    el("sSave").innerHTML = inr(m.litres, 0) + " <small>a month</small>";
+    el("sSaveU").textContent = m.litres.toFixed(0) + " litres × ₹1.00. " + inr(m.litres * 12, 0) + " a year.";
+    el("sSave2").innerHTML = inr(m.litres * m.affordableCut, 0) + " <small>a month</small>";
+    el("sSave2U").textContent = m.litres.toFixed(0) + " litres × " + inr(m.affordableCut) + ".";
+    var at80 = (m.be - 80) * m.k * m.vatMult;
+    el("sSave3").innerHTML = inr(at80) + " <small>a litre</small>";
+    el("sSave3U").textContent = "(" + m.be.toFixed(2) + " − 80) × " + m.k.toFixed(4) + " × " + m.vatMult.toFixed(4) + " = " + inr(at80);
+  }
+
+  function renderLadder(m){
+    var tb = el("ladder").querySelector("tbody");
+    var rows = "";
+    var nowRow = Math.round(m.brent);
+    for(var b = 75; b <= 105; b++){
+      var margin = (m.be - b) * m.k;
+      var cut = margin * m.vatMult;
+      var verdict = cut >= 1 ? "₹1 cut affordable" : "not yet";
+      var cls = (b === nowRow) ? ' class="now"' : "";
+      rows += "<tr" + cls + "><td>" + usd(b, 2) + "</td>" +
+        '<td class="' + (margin >= 0 ? "pos" : "neg") + '">' + (margin >= 0 ? "+" : "−") + Math.abs(margin).toFixed(2) + "</td>" +
+        '<td class="' + (cut >= 1 ? "pos" : "neg") + '">' + (cut >= 0 ? inr(cut) : "−" + inr(Math.abs(cut))) + "</td>" +
+        "<td>" + verdict + "</td></tr>";
+    }
+    tb.innerHTML = rows;
+    el("ladderNote").textContent = "Highlighted row is the nearest whole dollar to today's " + usd(m.brent) +
+      ". At the current breakeven of " + usd(m.be) + ", the ₹1 line is crossed at " + usd(m.threshold) + ".";
+  }
+
+  function renderWork(m){
+    var f = m.f;
+    var lines = [
+      ['<span class="cm">// the four published lines, adding to the retail price</span>'],
+      ["dealer price " + f.pcd.toFixed(2) + " + commission " + f.comm.toFixed(2) + " + VAT " + f.vat.toFixed(2) + " = <b>₹" + (f.pcd + f.comm + f.vat).toFixed(2) + "</b> <span class=\"cm\">// published RSP ₹" + f.rsp.toFixed(2) + "</span>"],
+      [''],
+      ['<span class="cm">// step 1 — what one dollar of Brent is worth in rupees a litre</span>'],
+      ["k = FX ÷ 158.987 = " + m.fx.toFixed(4) + " ÷ 158.987 = <b>" + m.k.toFixed(6) + "</b> ₹/L per $/bbl"],
+      [''],
+      ['<span class="cm">// step 2 — gross it up for ad valorem VAT to get the pump effect</span>'],
+      ["pump multiplier = 1 + " + m.vat.toFixed(3) + "% = <b>" + m.vatMult.toFixed(6) + "</b>"],
+      ["₹ at the pump per $1/bbl = " + m.k.toFixed(6) + " × " + m.vatMult.toFixed(6) + " = <b>" + m.pumpPerDollar.toFixed(6) + "</b>"],
+      [''],
+      ['<span class="cm">// step 3 — invert it: how far Brent must fall for one rupee off a litre</span>'],
+      ["$ per ₹1 cut = 1 ÷ " + m.pumpPerDollar.toFixed(6) + " = <b>" + m.brentPerRupeeCut.toFixed(6) + "</b> $/bbl"],
+      ["threshold Brent = " + m.be.toFixed(2) + " − " + m.brentPerRupeeCut.toFixed(6) + " = <b>" + m.threshold.toFixed(4) + "</b> $/bbl"],
+      [''],
+      ['<span class="cm">// step 4 — the margin available today, and the cut it buys</span>'],
+      ["margin = (" + m.be.toFixed(2) + " − " + m.brent.toFixed(4) + ") × " + m.k.toFixed(6) + " = <b>" + m.marginPCD.toFixed(4) + "</b> ₹/L of dealer price"],
+      ["cut affordable = " + m.marginPCD.toFixed(4) + " × " + m.vatMult.toFixed(6) + " = <span class=\"out\">₹" + m.affordableCut.toFixed(4) + " a litre</span>"],
+      [''],
+      ['<span class="cm">// step 5 — where the crude cost itself sits</span>'],
+      ["crude at " + m.brent.toFixed(2) + " $/bbl = " + m.brent.toFixed(4) + " ÷ 158.987 × " + m.fx.toFixed(4) + " = <b>" + m.crudeCost.toFixed(4) + "</b> ₹/L, before refining and transport"],
+      ["company's share after excise = " + f.pcd.toFixed(2) + " − " + f.excise.toFixed(2) + " = <b>" + m.residual.toFixed(2) + "</b> ₹/L"],
+      ["difference = " + m.residual.toFixed(2) + " − " + m.crudeCost.toFixed(2) + " = <b>" + (m.residual - m.crudeCost).toFixed(2) + "</b> ₹/L for refining, freight and margin"]
+    ];
+    el("work").innerHTML = lines.map(function(l){ return l[0] !== undefined ? l[0] : l.join(""); }).join("<br>");
+  }
+
+  function renderAll(){
+    var m = model();
+    renderVerdict(m);
+    renderReceipt(m);
+    renderStats(m);
+    renderLadder(m);
+    renderWork(m);
+    el("fixedLbl").textContent = "Excise " + inr(m.f.excise) + " · commission " + inr(m.f.comm);
+    el("vatHint").textContent = (state.fuel === "petrol"
+      ? "Delhi, 19.40% — backed out of IndianOil's Delhi sheet, 1 Nov 2026"
+      : "Delhi, 17.11% effective — the diesel sheet carries 16.75% plus a ₹250/kl charge");
+  }
+
+  function setFuel(fuel){
+    state.fuel = fuel;
+    el("tabPetrol").setAttribute("aria-pressed", String(fuel === "petrol"));
+    el("tabDiesel").setAttribute("aria-pressed", String(fuel === "diesel"));
+    el("vat").value = F[fuel].vatPct.toFixed(3);
+    renderAll();
+  }
+
+  el("tabPetrol").addEventListener("click", function(){ setFuel("petrol"); });
+  el("tabDiesel").addEventListener("click", function(){ setFuel("diesel"); });
+  ["brent","fx","breakeven","vat","litres"].forEach(function(id){
+    el(id).addEventListener("input", renderAll);
+  });
+  el("reset").addEventListener("click", function(){
+    el("brent").value = DEFAULTS.brent;
+    el("fx").value = DEFAULTS.fx;
+    el("breakeven").value = DEFAULTS.breakeven;
+    el("litres").value = DEFAULTS.litres;
+    setFuel("petrol");
+  });
+
+  setFuel("petrol");
+})();
+</script>
+</body>
+</html>

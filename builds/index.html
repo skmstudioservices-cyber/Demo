@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The ₹1-a-litre test &mdash; how far Brent must fall before the pump price can move</h2><span class="pill">staging</span></div>
+      <p class="concept">Brent is $85.39 and Delhi petrol is still ₹102.12, unchanged for 204 days. Type your own crude price, rupee rate, breakeven and VAT: the page prints the paise per dollar, the Brent level at which a ₹1 a litre cut becomes affordable, a $75&ndash;$105 ladder, the EBITDA cost of a rupee to IOC, BPCL and HPCL, and every line of the working. At $85.39 a ₹1 cut is affordable by ₹0.11; the threshold is $85.55 (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-cut-threshold/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2026-12-31 (then refresh weekly as a rate calendar)</dd></div>
+        <div><dt>Computes</dt><dd>k = FX &divide; 158.987 &middot; pumpPer$1 = k &times; (1 + VAT%) &middot; $ per ₹1 cut = 1 &divide; pumpPer$1 &middot; margin = (breakeven &minus; Brent) &times; k &middot; affordable cut = margin &times; (1 + VAT%) &middot; threshold Brent = breakeven &minus; $ per ₹1 cut</dd></div>
+        <div><dt>Sample</dt><dd>Brent $85.39, ₹92.1225/$, breakeven $87.00, Delhi petrol VAT 19.397%: k = 0.579434; &times; 1.193970 = <b>₹0.6918 at the pump per $1</b>; 1 &divide; 0.691827 = <b>$1.4454 per ₹1 cut</b>; threshold 87.00 &minus; 1.4454 = <b>$85.5546</b>; margin (87.00 &minus; 85.39) &times; 0.579434 = ₹0.9329; affordable cut = <b>₹1.1139</b> &mdash; a ₹1 cut clears by <b>₹0.11</b>. At Friday's $84.77 close it was <b>₹1.5428</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/petrol-price-cut-threshold/">Open build</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/spec.md">Spec</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/draft.md">Draft</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/meta.json">meta.json</a>
+        <a href="/designs/layouts/petrol-price-cut-threshold/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The real-rate board &mdash; what a deposit earns after inflation and tax</h2><span class="pill">staging</span></div>
       <p class="concept">CPI printed 6.17% on 14 December 2026, the second month above the RBI's ceiling, ten days after the repo went to 6.00%. Type your own deposit rate, tax slab and amount: the page prints the exact real return, the nominal rate you need to break even, the rupees of purchasing power at stake, a 13-rate &times; 4-slab board and the working line by line. At a 30% slab a 7% deposit returns &minus;1.20% real and needs 8.81% to stand still (skmtools)</p>
       <dl>

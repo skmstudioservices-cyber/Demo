@@ -1,5 +1,8 @@
 # The refiners' per-litre margin ledger — what IOC, BPCL and HPCL keep when crude falls 6% (petrolpumpsnearme)
 
+> **Promoted 15 December 2026.** This idea was built: see `builds/tools/petrol-price-cut-threshold/` and https://skm-lab.pages.dev/builds/tools/petrol-price-cut-threshold/ . The build took the sharper half of the idea — the per-dollar translation and the ₹1-a-litre threshold — and dropped the quarterly-results comparison. The record below is kept unchanged as the reasoning trail.
+
+
 **Verdict:** PARK · **Original score:** 33/45 · **Revival:** 6/10 · **Tier:** T0 · **Window:** 14 days
 
 **Notion card:** https://app.notion.com/p/434d732a925f81dab3eedbd29c76a299
