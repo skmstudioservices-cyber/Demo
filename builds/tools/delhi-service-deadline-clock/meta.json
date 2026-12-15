@@ -1,0 +1,28 @@
+{
+  "slug": "delhi-service-deadline-clock",
+  "title": "Delhi's 99 services now have a deadline — the clock and the ₹250 a day",
+  "concept": "Delhi's 99 services now have a deadline — the 1-to-82-day board and the officer who pays ₹250 a day",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "rationcardofficernearme",
+  "target_url_path": "/delhi-service-deadline/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-15",
+  "publish_by": "2026-12-18",
+  "hard_stop": "2027-12-14",
+  "source_trend": "https://indianexpress.com/article/cities/delhi/delhi-government-delivery-deadline-99-public-services-11006022/",
+  "source_date": "2026-12-15",
+  "formula": "D = R + L (statutory deadline) · U = C − R (calendar days since receipt) · O = max(0, U − L) (days over) · P = min(250 × O, 5000) (penalty, Act s.8(i)) · A = D + 1 (appeal deemed filed, s.7(1)-(2)) · AD = A + 30 (Authority decision, s.7(7)) · RD = A + 7 (direction to deliver, s.7(5)) · CAPDAY = 5000/250 = 20",
+  "sample_run": "L = 7 days (marriage registration under the Hindu Marriage Act), R = 2026-12-01, C = 2026-12-15. D = 2026-12-01 + 7 = 8 Dec 2026. U = 15 Dec − 1 Dec = 14. O = max(0, 14 − 7) = 7. P = min(250 × 7, 5000) = min(1750, 5000) = ₹1,750. A = 9 Dec 2026. AD = 9 Dec + 30 = 8 Jan 2027. RD = 16 Dec 2026. Same application at the 82-day limit: deadline 21 Feb 2027, 68 days still to run, ₹0 accrued — an 81-day spread between the fastest and slowest notified service.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into rationcardofficernearme at /delhi-service-deadline/ in the site's Astro layout, keep the manila-and-stamp palette and the penalty meter, add WebApplication + FAQPage + BreadcrumbList JSON-LD, put a one-line clock strip on every Delhi city page, add the page to sitemap.xml and llms.txt, and wire the email capture for the day the notification's schedule publishes the other 93 day-counts.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

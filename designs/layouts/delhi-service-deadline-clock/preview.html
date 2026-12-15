@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delhi's 99 services now have a deadline — the clock and the ₹250-a-day penalty</title>
+<meta name="description" content="From 14 December 2026, 99 Delhi government services carry a notified time limit of 1 to 82 days. Enter your service's limit and the date your complete application was received: the page prints the statutory deadline, days over, the ₹250-a-day penalty capped at ₹5,000, and when the appeal is deemed filed.">
+<style>
+:root{
+  --manila:#eee4cd; --paper:#fbf6e9; --paper-2:#f5eeda;
+  --ink:#1b2a39; --ink-2:#41566a; --dim:#7c7361;
+  --rule:#d5c7a7; --rule-2:#c3b291;
+  --stamp:#a3271b; --stamp-soft:#f1dbd4;
+  --green:#2d5c39; --green-soft:#dee7d6;
+  --amber:#9c6f14; --amber-soft:#f2e6c9;
+  --shadow:0 1px 0 #fff inset, 0 1px 3px rgba(27,42,57,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --manila:#12161a; --paper:#1a1f24; --paper-2:#20262c;
+    --ink:#ece3ce; --ink-2:#b3ab97; --dim:#8b8474;
+    --rule:#2f373e; --rule-2:#3d464e;
+    --stamp:#e2705e; --stamp-soft:#37211d;
+    --green:#8fbc95; --green-soft:#1e2a20;
+    --amber:#d9a94a; --amber-soft:#2e2617;
+    --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 1px 3px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--manila); color:var(--ink);
+  font:16px/1.62 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(27,42,57,.028) 0 1px, transparent 1px 26px),
+    radial-gradient(120% 70% at 50% -20%, rgba(255,255,255,.55), transparent 60%);
+}
+@media (prefers-color-scheme:dark){
+  body{background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 26px),radial-gradient(120% 70% at 50% -20%, rgba(255,255,255,.05), transparent 60%)}
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:ui-monospace,"DejaVu Sans Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.label{font:600 9.5px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.19em;text-transform:uppercase;color:var(--dim)}
+
+/* masthead */
+header{padding:34px 0 0}
+.formname{border:1px solid var(--rule-2);border-bottom:none;background:var(--paper-2);padding:10px 16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.formname span{font:600 9.5px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-2)}
+h1{font-family:"Bookman Old Style",Bookman,"URW Bookman L",Georgia,serif;font-size:clamp(1.72rem,4.6vw,2.9rem);line-height:1.06;letter-spacing:-.021em;margin:18px 0 0;font-weight:700;text-wrap:balance}
+.standfirst{font-size:1.04rem;color:var(--ink-2);max-width:66ch;margin:14px 0 0}
+.dateline{margin:18px 0 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:9px 0;display:flex;gap:6px 22px;flex-wrap:wrap;font:600 10px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.dateline b{color:var(--stamp);font-weight:700}
+
+/* answer band */
+.answer{margin:26px 0 0;background:var(--paper);border:1px solid var(--rule-2);border-left:5px solid var(--stamp);padding:22px 24px;box-shadow:var(--shadow)}
+.answer.ok{border-left-color:var(--green)}
+.answer-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
+@media (max-width:720px){.answer-grid{grid-template-columns:1fr;gap:18px}}
+.deadline{font-family:"Bookman Old Style",Bookman,Georgia,serif;font-size:clamp(1.5rem,3.6vw,2.15rem);line-height:1.12;letter-spacing:-.015em;margin:6px 0 0}
+.deadline small{display:block;font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.46em;letter-spacing:.06em;color:var(--dim);margin-top:8px;font-weight:600;text-transform:uppercase}
+.stamp{display:inline-block;margin-top:14px;border:2px solid var(--stamp);color:var(--stamp);padding:6px 12px;font:700 11px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;transform:rotate(-1.4deg);background:var(--stamp-soft)}
+.stamp.ok{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.kpis{display:grid;gap:0}
+.kpi{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.kpi:last-child{border-bottom:none}
+.kpi dt{font:600 9.5px/1.5 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.kpi dd{margin:0;font:700 1.05rem/1.2 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;text-align:right}
+.kpi dd.hot{color:var(--stamp)}
+.kpi dd.cool{color:var(--green)}
+
+/* controls */
+.panel{margin:22px 0 0;background:var(--paper);border:1px solid var(--rule-2);padding:20px 22px;box-shadow:var(--shadow)}
+.panel h2{font-family:"Bookman Old Style",Bookman,Georgia,serif;font-size:1.12rem;margin:0 0 4px;letter-spacing:-.01em}
+.panel p.hint{margin:0 0 16px;color:var(--dim);font-size:.86rem}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.presets button{
+  font:600 11px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.06em;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-2);padding:8px 11px;border-radius:2px;cursor:pointer;
+  text-transform:none;
+}
+.presets button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--stamp);color:#fff;border-color:var(--stamp)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.field label{display:block;margin-bottom:6px}
+.field input{
+  width:100%;font:600 1rem/1.2 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule-2);border-radius:2px;padding:9px 10px;
+  font-variant-numeric:tabular-nums;
+}
+.field input:focus{outline:2px solid var(--stamp);outline-offset:1px}
+.field .note{font-size:.78rem;color:var(--dim);margin-top:5px;display:block}
+
+/* penalty meter */
+.meter-wrap{margin:24px 0 0}
+.meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.meter{position:relative;height:34px;background:var(--paper-2);border:1px solid var(--rule-2);overflow:hidden}
+.meter .fill{position:absolute;inset:0 auto 0 0;background:var(--stamp);width:0;transition:width .45s ease}
+.meter .fill.ok{background:var(--green)}
+.meter .cap{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--ink)}
+.meter .cap::after{content:"₹5,000 cap · day 20";position:absolute;top:-1px;left:6px;font:600 9px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);white-space:nowrap;padding-top:1px}
+.meter-legend{display:flex;justify-content:space-between;font:600 9px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--dim);margin-top:6px;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.meter .fill{transition:none}}
+
+/* working */
+.working{margin:22px 0 0;border-left:4px solid var(--stamp);background:var(--paper-2);padding:16px 18px}
+.working h3{margin:0 0 10px;font:700 9.5px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp)}
+.working ol{margin:0;padding-left:20px;font:12.5px/1.85 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.working ol b{color:var(--ink)}
+.working ol .r{color:var(--stamp);font-weight:700}
+
+/* tables */
+section{margin:34px 0 0}
+section > h2{font-family:"Bookman Old Style",Bookman,Georgia,serif;font-size:1.28rem;margin:0 0 6px;letter-spacing:-.012em}
+section > p.lede{margin:0 0 16px;color:var(--ink-2);max-width:70ch;font-size:.96rem}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-2);background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+thead th{
+  text-align:left;font:600 9.5px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);background:var(--paper-2);padding:10px 12px;border-bottom:1px solid var(--rule-2);position:sticky;top:0;
+}
+tbody td{padding:9px 12px;border-bottom:1px dotted var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(27,42,57,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.022)}}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+td small{display:block;color:var(--dim);font-size:.78rem;margin-top:2px}
+tfoot td{padding:10px 12px;font-weight:700;border-top:2px solid var(--ink);font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.84rem}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border:1px solid var(--rule-2);background:var(--paper)}
+.clock div{padding:16px 16px 18px;border-right:1px dotted var(--rule-2)}
+.clock div:last-child{border-right:none}
+.clock .n{font:700 1.55rem/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;color:var(--stamp);font-variant-numeric:tabular-nums}
+.clock .t{margin-top:8px;font-size:.86rem;color:var(--ink-2)}
+.clock .s{font:600 9px/1.4 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:ui-monospace,monospace;color:var(--stamp);font-weight:700}
+details[open] summary::before{content:"– "}
+details p{margin:8px 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* sources */
+.sources{display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-size:.85rem}
+.sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.sources a:hover{color:var(--stamp);border-color:var(--stamp)}
+.sources span{color:var(--dim);font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.78rem;white-space:nowrap}
+.callout{margin:22px 0 0;border:1px solid var(--amber);background:var(--amber-soft);padding:14px 16px;font-size:.9rem;color:var(--ink)}
+.callout b{color:var(--amber)}
+footer{margin:40px 0 0;border-top:1px solid var(--rule-2);padding-top:16px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--stamp)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="formname">
+    <span>Form T-99 · statutory clock</span>
+    <span>Delhi Act No. 10 of 2026</span>
+    <span>Notified 14 December 2026</span>
+  </div>
+  <h1>Ninety-nine Delhi services now have a deadline. Here is the clock, and the ₹250 a day it costs the officer who misses it.</h1>
+  <p class="standfirst">The Department of Information Technology has notified time limits for 99 public services across 11 departments under the Delhi (Right of Citizen to Time Bound and Ease of Delivery of Services) Act, 2026. The limits run from 1 day to 82 days. Enter the limit that applies to your service and the date your complete application was received: this page prints the statutory deadline, how many days you are over, the penalty the officer has accrued, and when your appeal is deemed to have been filed.</p>
+  <div class="dateline">
+    <span>99 services · 11 departments</span>
+    <span>Limits <b>1–82 days</b></span>
+    <span>Penalty <b>₹250/day</b> · cap ₹5,000</span>
+    <span>Appeal decides in <b>30 days</b></span>
+    <span>Checked against <b>15 Dec 2026</b></span>
+  </div>
+</header>
+
+<div class="answer" id="answerBand">
+  <div class="answer-grid">
+    <div>
+      <div class="label">Statutory deadline</div>
+      <div class="deadline" id="deadlineOut">—<small id="deadlineBasis">—</small></div>
+      <div class="stamp" id="stampOut">—</div>
+    </div>
+    <dl class="kpis">
+      <div class="kpi"><dt>Days since receipt</dt><dd id="kDays">—</dd></div>
+      <div class="kpi"><dt>Days left</dt><dd id="kLeft">—</dd></div>
+      <div class="kpi"><dt>Days over the limit</dt><dd id="kOver">—</dd></div>
+      <div class="kpi"><dt>Penalty accrued</dt><dd id="kPen">—</dd></div>
+      <div class="kpi"><dt>Appeal deemed filed</dt><dd id="kAppeal">—</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Set your own clock</h2>
+  <p class="hint">Six services have a day-count printed in the press reporting of the notification. Everything else: read the limit off your acknowledgement slip and type it in — the arithmetic is the same for all 99.</p>
+  <div class="presets" id="presets" role="group" aria-label="Services with a published day count"></div>
+  <div class="fields">
+    <div class="field">
+      <label class="label" for="limit">Notified time limit (days)</label>
+      <input id="limit" type="number" min="1" max="82" step="1" value="7" inputmode="numeric">
+      <span class="note">The Act's range is 1 to 82 days.</span>
+    </div>
+    <div class="field">
+      <label class="label" for="received">Date complete application received</label>
+      <input id="received" type="date" value="2026-12-01">
+      <span class="note">Section 5(5): the clock starts on receipt of a complete application. An online submission counts as received.</span>
+    </div>
+    <div class="field">
+      <label class="label" for="checked">Date you are checking</label>
+      <input id="checked" type="date" value="2026-12-15">
+      <span class="note">Defaults to today. Move it forward to see the penalty accrue.</span>
+    </div>
+  </div>
+
+  <div class="meter-wrap">
+    <div class="meter-head">
+      <span class="label">Penalty meter — ₹250 a day, capped at ₹5,000</span>
+      <span class="mono" id="meterText" style="font-size:.8rem;color:var(--dim)">—</span>
+    </div>
+    <div class="meter"><div class="fill" id="meterFill"></div><div class="cap" id="meterCap"></div></div>
+    <div class="meter-legend"><span>₹0</span><span>₹2,500 · day 10</span><span>₹5,000 · day 20</span></div>
+  </div>
+
+  <div class="working">
+    <h3>Working — every substitution</h3>
+    <ol id="working"></ol>
+  </div>
+</div>
+
+<section>
+  <h2>The spread the 99 services hide</h2>
+  <p class="lede">The same application date produces wildly different deadlines. Below, one application filed on 1 December 2026, checked on 15 December 2026, run against the fastest and slowest notified limits and against the two limits the reporting names.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Limit</th><th>Example service</th><th class="num">Deadline</th><th class="num">Days over</th><th class="num">Penalty</th></tr></thead>
+      <tbody id="spreadBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Who carries the 99</h2>
+  <p class="lede">Counts as reported for the notification of 14 December 2026. Eight departments are counted individually in the reporting; the remaining seven services sit with the Women and Child Development, Environment and Weights and Measures departments, which the reports name but do not break down.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Department</th><th class="num">Services</th><th>Limit reported</th><th>Designated officer</th></tr></thead>
+      <tbody>
+        <tr><td>Labour</td><td class="num">27</td><td>not stated per service</td><td>not stated per service</td></tr>
+        <tr><td>Revenue</td><td class="num">22</td><td>7, 60 and 82 days named<small>Marriage registration under the Hindu Marriage Act 7; conducting a marriage 60; Mukhyamantri Tirth Yatra 60; payment and relief 60; payment and recovery of government dues 60</small></td><td>Tehsildar, SDM, District Magistrate</td></tr>
+        <tr><td>State Sainik Board</td><td class="num">14</td><td>30 days</td><td>not stated per service</td></tr>
+        <tr><td>Delhi Transport Corporation</td><td class="num">8</td><td>not stated per service</td><td>not stated per service</td></tr>
+        <tr><td>Food and Supplies (ration card)</td><td class="num">8</td><td>not stated per service</td><td>not stated per service</td></tr>
+        <tr><td>SC/ST/OBC and Minorities Welfare</td><td class="num">7</td><td>not stated per service</td><td>not stated per service</td></tr>
+        <tr><td>Social Welfare</td><td class="num">3</td><td>not stated per service<small>Delhi Family Benefit Scheme; approval of old-age pension; unemployment allowance for persons with disabilities</small></td><td>not stated per service</td></tr>
+        <tr><td>Trade and Taxes</td><td class="num">3</td><td>not stated per service</td><td>not stated per service</td></tr>
+        <tr><td>Women and Child Development</td><td class="num">not counted</td><td>not stated<small>Pensions for widows and women in distress</small></td><td>not stated</td></tr>
+        <tr><td>Environment</td><td class="num">not counted</td><td>not stated<small>Eco-club grants for schools and colleges</small></td><td>not stated</td></tr>
+        <tr><td>Weights and Measures</td><td class="num">not counted</td><td>not stated</td><td>not stated</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total notified</td><td class="num">99</td><td colspan="2">Range 1 to 82 days — Indian Express, 15 Dec 2026</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="callout"><b>What this page will not do:</b> print a day-count for a service whose limit has not been published. Eight departments account for 92 of the 99 services and only six individual day-counts are in the public reporting so far. When the notification's schedule is published, the preset row above grows and nothing else changes.</div>
+</section>
+
+<section>
+  <h2>The Act's own clock, in four steps</h2>
+  <p class="lede">The deadline is the first of four dates. The rest run automatically — you do not file an appeal, the application becomes the appeal.</p>
+  <div class="clock">
+    <div><div class="s">Step 1 · section 5(4)–(5)</div><div class="n">Day 0</div><div class="t">Complete application received. The clock starts. An online submission is deemed received by the designated officer.</div></div>
+    <div><div class="s">Step 2 · the notified limit</div><div class="n" id="clkLimit">7 days</div><div class="t">Deadline. The officer must provide the service or reject it in writing with reasons before this date.</div></div>
+    <div><div class="s">Step 3 · section 7(1)–(2)</div><div class="n">+1 day</div><div class="t">Breach. An appeal lies automatically before the Citizen Grievance Redressal Authority; the original application is deemed to be the appeal.</div></div>
+    <div><div class="s">Step 4 · section 7(5), 7(7)</div><div class="n">30 days</div><div class="t">The Authority decides the appeal within 30 days, and may direct the officer to deliver within 7 days without issuing a notice.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Questions this page gets asked</h2>
+  <details open><summary>Does the penalty go to me?</summary><p>No. Section 8(iii) says the penalty is deposited in the Government treasury. The ₹250 a day is a liability on the designated officer, not compensation to the applicant. What the applicant gets is the service, on a date they can now calculate.</p></details>
+  <details><summary>Why does the penalty stop at ₹5,000?</summary><p>Section 8(i) caps it: ₹250 per day of default, subject to a maximum of ₹5,000 in each case. At ₹250 a day the cap is reached on the twentieth day of default, so any default longer than 20 days carries the same maximum exposure.</p></details>
+  <details><summary>My application was rejected. Is that the same clock?</summary><p>No. Section 8(ii) is a separate head: a lump sum of not less than ₹250 and not more than ₹5,000 where the application was unreasonably and unjustifiably rejected. A rejection must carry written reasons and be communicated to you — section 5(4).</p></details>
+  <details><summary>Do weekends and public holidays count?</summary><p>The Act does not say. Section 5(5) makes the limit run from the date of receipt of a complete application and sets no exclusion for holidays. This page therefore counts calendar days and says so, rather than inventing a working-day rule the statute does not contain.</p></details>
+  <details><summary>Which 7 of the 99 are still uncounted on this page?</summary><p>The reporting counts 92 services across eight departments and names three more departments — Women and Child Development, Environment, and Weights and Measures — without giving counts. Seven services sit there. When the schedule is published this page will list them.</p></details>
+</section>
+
+<section>
+  <h2>Sources, with dates</h2>
+  <div class="sources">
+    <a href="https://indianexpress.com/article/cities/delhi/delhi-government-delivery-deadline-99-public-services-11006022/">Delhi government sets delivery deadline for 99 public services — Indian Express</a><span>15 Dec 2026</span>
+    <a href="https://www.hindustantimes.com/cities/delhi-news/delhi-government-sets-1-82-day-deadlines-for-99-public-services-5-000-penalty-for-delays-101797243667681.html">Delhi government sets 1–82 day deadlines for 99 public services, ₹5,000 penalty — Hindustan Times</a><span>14 Dec 2026</span>
+    <a href="https://www.tribuneindia.com/news/delhi/delhi-government-fixes-timelines-for-99-public-services/">Delhi Government fixes timelines for 99 public services — The Tribune</a><span>14 Dec 2026</span>
+    <a href="https://www.thestatesman.com/cities/delhi/delhi-govt-fixes-timelines-for-99-public-services-across-11-departments-1503674377.html">Delhi govt fixes timelines for 99 public services across 11 departments — The Statesman</a><span>14 Dec 2026</span>
+    <a href="https://theprint.in/india/delhi-govt-sets-deadline-for-99-public-services-under-time-bound-delivery-act/3126497/">Delhi govt sets deadline for 99 public services under time-bound delivery Act — PTI via ThePrint</a><span>14 Dec 2026</span>
+    <a href="https://sws.delhi.gov.in/static/media/E-SLA.3e06acaf9e7df687ec00.pdf">The Delhi (Right of Citizen to Time Bound and Ease of Delivery of Services) Act, 2026 — Delhi Act No. 10 of 2026, Department of Law, Justice and Legislative Affairs</a><span>27 Aug 2026</span>
+  </div>
+  <footer>
+    Built as a staging prototype for <span class="mono">rationcardofficernearme</span>. No tracking, no external requests, no data leaves the page — the three inputs are read in your browser and nowhere else. The statutory reading follows the text of Delhi Act No. 10 of 2026 as published on 27 August 2026; the day-counts follow the press reporting of the notification of 14 December 2026. This is arithmetic on a published limit, not legal advice.
+  </footer>
+</section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DAY = 86400000;
+  var RATE = 250, CAP = 5000, DECIDE = 30, REDIRECT = 7;
+  var CAPDAY = CAP / RATE;
+
+  var SERVICES = [
+    {id:"hma", name:"Marriage registration (Hindu Marriage Act)", dept:"Revenue", days:7},
+    {id:"marry", name:"Conducting a marriage", dept:"Revenue", days:60},
+    {id:"tirth", name:"Mukhyamantri Tirth Yatra Yojana", dept:"Revenue", days:60},
+    {id:"relief", name:"Payment and relief", dept:"Revenue", days:60},
+    {id:"dues", name:"Payment and recovery of government dues", dept:"Revenue", days:60},
+    {id:"sainik", name:"State Sainik Board services (ex-servicemen)", dept:"State Sainik Board", days:30}
+  ];
+
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var WDAY = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+  function parseDate(v){
+    if(!v) return null;
+    var p = v.split("-");
+    if(p.length !== 3) return null;
+    var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d,n){ return new Date(d.getTime() + n*DAY); }
+  function diffDays(a,b){ return Math.round((a.getTime() - b.getTime())/DAY); }
+  function fmt(d){ return WDAY[d.getUTCDay()].slice(0,3)+", "+d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+  function fmtShort(d){ return d.getUTCDate()+" "+MON[d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+  function inr(n){ return "₹"+n.toLocaleString("en-IN"); }
+
+  function compute(L, rec, chk){
+    var deadline = addDays(rec, L);
+    var used = diffDays(chk, rec);
+    var left = L - used;
+    var over = Math.max(0, used - L);
+    var pen = Math.min(RATE * over, CAP);
+    var appeal = addDays(deadline, 1);
+    var decision = addDays(appeal, DECIDE);
+    var redirect = addDays(appeal, REDIRECT);
+    return {deadline:deadline, used:used, left:left, over:over, pen:pen, appeal:appeal, decision:decision, redirect:redirect};
+  }
+
+  var el = function(id){ return document.getElementById(id); };
+  var limitEl = el("limit"), recEl = el("received"), chkEl = el("checked");
+
+  // presets
+  var presetBox = el("presets");
+  SERVICES.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = s.name + " · " + s.days + "d";
+    b.setAttribute("aria-pressed", "false");
+    b.dataset.days = s.days;
+    b.dataset.id = s.id;
+    b.addEventListener("click", function(){
+      limitEl.value = s.days;
+      document.querySelectorAll("#presets button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    presetBox.appendChild(b);
+  });
+
+  function render(){
+    var L = Math.max(1, Math.min(82, parseInt(limitEl.value, 10) || 7));
+    var rec = parseDate(recEl.value), chk = parseDate(chkEl.value);
+    if(!rec || !chk) return;
+    if(diffDays(chk, rec) < 0){ chk = rec; chkEl.value = recEl.value; }
+    var r = compute(L, rec, chk);
+    var late = r.over > 0;
+
+    el("deadlineOut").innerHTML = fmt(r.deadline) + '<small>Received ' + fmtShort(rec) + ' + ' + L + ' day' + (L===1?'':'s') + ' = ' + fmtShort(r.deadline) + '</small>';
+    var st = el("stampOut");
+    st.className = "stamp" + (late ? "" : " ok");
+    st.textContent = late ? ("Over by " + r.over + " day" + (r.over===1?"":"s")) : ("Within time · " + r.left + " day" + (r.left===1?"":"s") + " left");
+    el("answerBand").className = "answer" + (late ? "" : " ok");
+
+    el("kDays").textContent = r.used + " day" + (r.used===1?"":"s");
+    el("kLeft").textContent = (r.left >= 0 ? r.left + " day" + (r.left===1?"":"s") : "—");
+    el("kOver").textContent = late ? (r.over + " day" + (r.over===1?"":"s")) : "0";
+    el("kOver").className = late ? "hot" : "cool";
+    el("kPen").textContent = late ? inr(r.pen) : "₹0";
+    el("kPen").className = late ? "hot" : "cool";
+    el("kAppeal").textContent = late ? fmtShort(r.appeal) : "not live";
+
+    var fill = el("meterFill");
+    fill.style.width = Math.min(100, (r.pen / CAP) * 100) + "%";
+    fill.className = "fill" + (late ? "" : " ok");
+    el("meterCap").style.left = "calc(" + (100) + "% - 2px)";
+    el("meterText").textContent = late
+      ? (inr(r.pen) + " of " + inr(CAP) + " · " + Math.min(r.over, CAPDAY) + " of " + CAPDAY + " days to the cap")
+      : "No default yet";
+
+    el("clkLimit").textContent = L + " day" + (L===1?"":"s");
+
+    // working
+    var w = [];
+    w.push('L = notified time limit = <b>' + L + ' day' + (L===1?'':'s') + '</b> (section 3(1); range 1–82 days)');
+    w.push('R = date complete application received = <b>' + fmtShort(rec) + '</b> (section 5(5))');
+    w.push('C = date checked = <b>' + fmtShort(chk) + '</b>');
+    w.push('Deadline D = R + L = ' + fmtShort(rec) + ' + ' + L + ' = <span class="r">' + fmtShort(r.deadline) + '</span>');
+    w.push('Days elapsed U = C − R = ' + fmtShort(chk) + ' − ' + fmtShort(rec) + ' = <b>' + r.used + '</b>');
+    w.push('Days over O = max(0, U − L) = max(0, ' + r.used + ' − ' + L + ') = <span class="r">' + r.over + '</span>');
+    w.push('Penalty P = min(₹' + RATE + ' × O, ₹' + CAP + ') = min(' + RATE + ' × ' + r.over + ', ' + CAP + ') = min(' + (RATE*r.over) + ', ' + CAP + ') = <span class="r">' + inr(r.pen) + '</span> (section 8(i))');
+    w.push('Appeal deemed filed A = D + 1 = <b>' + fmtShort(r.appeal) + '</b> (section 7(1)–(2))');
+    w.push('Authority decision due = A + 30 = <b>' + fmtShort(r.decision) + '</b> (section 7(7)); a direction to deliver can issue for <b>' + fmtShort(r.redirect) + '</b> (section 7(5))');
+    el("working").innerHTML = w.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+
+    // spread table
+    var rows = [
+      [1, "Fastest notified limit"], [7, "Marriage registration, Hindu Marriage Act"],
+      [30, "State Sainik Board services"], [60, "Conducting a marriage"], [82, "Slowest notified limit"]
+    ];
+    var base = parseDate("2026-12-01"), chk2 = parseDate("2026-12-15");
+    el("spreadBody").innerHTML = rows.map(function(row){
+      var L2 = row[0], r2 = compute(L2, base, chk2);
+      return '<tr><td class="mono">' + L2 + ' day' + (L2===1?'':'s') + '</td><td>' + row[1] + '</td><td class="num">' + fmtShort(r2.deadline) + '</td><td class="num">' + r2.over + '</td><td class="num">' + (r2.over ? inr(r2.pen) : "—") + '</td></tr>';
+    }).join("");
+  }
+
+  [limitEl, recEl, chkEl].forEach(function(x){ x.addEventListener("input", render); });
+  render();
+})();
+</script>
+</body>
+</html>
