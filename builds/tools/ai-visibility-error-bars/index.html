@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI visibility error bars — what a 50-prompt panel can and cannot resolve</title>
+<meta name="description" content="Six AI visibility tools sell you a citation rate. None prints the sampling error, and Google's own AI data arrives in 20-point bands. Enter your plan's prompts, engines and response cap to see what your number can resolve.">
+<style>
+:root{
+  --bg:#eef1ec; --surface:#fbfcf9; --surface-2:#e6ebe5; --ink:#131b1a; --dim:#5b6864;
+  --rule:#d3d9d2; --hair:#e2e7e0; --teal:#0d5c56; --teal-soft:#dcebe7;
+  --oxide:#a63a1f; --oxide-soft:#f2e0d8; --sage:#4d6b3f;
+  --display:"Bodoni MT","Didot","Playfair Display",Georgia,"Times New Roman",serif;
+  --body:"Optima","Candara","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Segoe UI Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1413; --surface:#161d1b; --surface-2:#1b2523; --ink:#e6ece8; --dim:#93a09b;
+    --rule:#27322e; --hair:#1f2a26; --teal:#6fb8ac; --teal-soft:#162e2b;
+    --oxide:#d9805f; --oxide-soft:#33201a; --sage:#8fb57a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  background-image:linear-gradient(var(--hair) 1px,transparent 1px);background-size:100% 28px}
+.sheet{max-width:1040px;margin:0 auto;padding:0 22px 80px}
+
+/* masthead */
+.mast{padding:44px 0 0}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.kicker .sep{color:var(--rule)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px;max-width:19ch}
+h1 em{font-style:italic;color:var(--teal)}
+.dek{font-size:clamp(1rem,1.6vw,1.16rem);color:var(--dim);max-width:62ch;margin:0 0 22px}
+.dateline{display:flex;flex-wrap:wrap;gap:6px 18px;font:11.5px/1.7 var(--mono);color:var(--dim);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:11px 0;letter-spacing:.02em}
+.dateline b{color:var(--ink);font-weight:600}
+
+/* answer strip */
+.answer{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 34px;border:1px solid var(--rule);background:var(--surface)}
+.answer > div{padding:16px 18px;border-right:1px solid var(--rule)}
+.answer > div:last-child{border-right:0}
+.answer .lab{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.answer .fig{font:600 clamp(1.4rem,3vw,2rem)/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.answer .sub{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.4}
+.answer .warn .fig{color:var(--oxide)}
+.answer .ok .fig{color:var(--teal)}
+
+/* sections */
+section{margin:0 0 42px}
+.slabel{display:flex;align-items:baseline;gap:12px;font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--rule)}
+.slabel span.n{color:var(--dim)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+h3{font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:26px 0 10px}
+p{margin:0 0 13px;max-width:72ch}
+
+/* inputs */
+.panel{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--teal)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px;border-bottom:1px solid var(--hair)}
+.presets .plabel{font:600 9.5px/2.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-right:6px}
+.presets button{font:600 10.5px/1 var(--mono);letter-spacing:.06em;padding:7px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+.presets button:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.presets button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:16px;padding:18px 16px}
+.field label{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field input,.field select{width:100%;font:600 17px/1.2 var(--mono);font-variant-numeric:tabular-nums;padding:9px 10px;background:var(--bg);border:1px solid var(--rule);color:var(--ink);border-radius:2px}
+.field input:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.field .hint{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.4}
+
+/* rulers */
+.rulers{display:grid;gap:26px;margin:26px 0 0}
+.ruler{background:var(--surface);border:1px solid var(--rule);padding:18px 18px 8px}
+.ruler .rtitle{font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.ruler .rnote{font-size:12px;color:var(--dim);margin-bottom:10px;max-width:70ch}
+.ruler svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font:11px/1.5 var(--mono);color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:1px}
+
+/* working */
+.work{background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--oxide);padding:16px 18px;font:12.5px/1.85 var(--mono);overflow-x:auto}
+.work .ln{display:flex;gap:10px;white-space:pre-wrap;word-break:break-word}
+.work .ln .k{color:var(--dim);min-width:104px;flex:0 0 auto}
+.work .ln .v{font-variant-numeric:tabular-nums}
+.work .res{border-top:1px dashed var(--rule);margin-top:9px;padding-top:9px;font-weight:600}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:820px}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:12px;border-bottom:1px solid var(--hair);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(13,92,86,.025)}
+tbody th{text-align:left;font-weight:600;padding:12px;border-bottom:1px solid var(--hair);white-space:nowrap;vertical-align:top}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{color:var(--oxide);font-weight:600}
+tbody tr:hover{background:var(--teal-soft)}
+
+/* callout */
+.callout{background:var(--teal-soft);border:1px solid var(--rule);border-left:3px solid var(--teal);padding:16px 18px;margin:0 0 18px}
+.callout p:last-child{margin:0}
+.callout .big{font-family:var(--display);font-size:1.24rem;line-height:1.35;margin-bottom:8px}
+
+/* sources */
+ol.src{font-size:13px;color:var(--dim);padding-left:20px;margin:0}
+ol.src li{margin-bottom:9px;line-height:1.55}
+ol.src a{color:var(--teal);word-break:break-word}
+ol.src .d{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;gap:10px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);color:var(--teal);font-weight:600;flex:0 0 auto}
+details[open] summary::before{content:"−"}
+details p{margin:10px 0 4px;color:var(--dim);font-size:14.5px}
+
+footer{border-top:1px solid var(--rule);padding-top:18px;font-size:12.5px;color:var(--dim);line-height:1.7}
+footer a{color:var(--teal)}
+.stamp{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--oxide);border:1px solid var(--oxide);padding:6px 9px;display:inline-block;margin-bottom:14px}
+
+@media (max-width:720px){
+  .answer{grid-template-columns:repeat(2,1fr)}
+  .answer > div:nth-child(2){border-right:0}
+  .answer > div:nth-child(1),.answer > div:nth-child(2){border-bottom:1px solid var(--rule)}
+  table{min-width:700px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fade{animation:fade .5s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="mast">
+  <div class="kicker"><span>SKM Studio</span><span class="sep">/</span><span>staging build</span><span class="sep">/</span><span>ai visibility</span></div>
+  <h1>What a 50-prompt panel <em>cannot</em> tell you</h1>
+  <p class="dek">Six tools now sell you a citation rate for AI answers. None of them prints the error bar on it. Google's own AI data arrives in 20-point bands. Enter what your plan actually samples and see what your number can resolve.</p>
+  <div class="dateline">
+    <span><b>Built</b> 15 Dec 2026</span>
+    <span><b>Google AI clicks in Search Console</b> 1 Dec 2026</span>
+    <span><b>Vendor prices read</b> 12 Nov 2026</span>
+    <span><b>Method</b> binomial standard error, 95% two-sided</span>
+  </div>
+</header>
+
+<div class="answer fade" aria-live="polite">
+  <div><div class="lab">Margin of error</div><div class="fig" id="f-moe">±1.38</div><div class="sub" id="f-moe-sub">percentage points, 95% confidence, on n = 4,500 answers</div></div>
+  <div><div class="lab">Smallest lift it can see</div><div class="fig" id="f-mdd">2.80</div><div class="sub" id="f-mdd-sub">percentage points, 80% power — anything smaller is noise</div></div>
+  <div class="warn"><div class="lab">Grid actually sampled</div><div class="fig" id="f-cov">100%</div><div class="sub" id="f-cov-sub">4,500 of 4,500 answers the plan's grid implies</div></div>
+  <div class="ok"><div class="lab">Finer than Google's band</div><div class="fig" id="f-ratio">7.2×</div><div class="sub">Google reports AI impression share in 20-point bands, so its half-width is 10 points</div></div>
+</div>
+
+<section>
+  <div class="slabel"><span class="n">01</span><span>Your plan, as a sample</span></div>
+  <p>Every AI visibility subscription is a sampling budget. You buy a number of prompts, a number of engines, and a number of answers a month. The citation rate those answers produce is a proportion measured on that sample — so it has a standard error, and the standard error is set by the answer count, not by the price.</p>
+
+  <div class="panel">
+    <div class="presets" role="group" aria-label="Load a published plan">
+      <span class="plabel">Load a plan</span>
+      <button data-p="50" data-e="3" data-r="4500" data-c="4500" aria-pressed="true">Peec Starter $95</button>
+      <button data-p="125" data-e="4" data-r="5000" data-c="5000">Scrunch Core $250</button>
+      <button data-p="20" data-e="3" data-r="2000" data-c="2000">Otterly Lite $29</button>
+      <button data-p="50" data-e="3" data-r="4500" data-c="0">Profound trial</button>
+      <button data-p="25" data-e="11" data-r="3600" data-c="3600">AthenaHQ Starter $295</button>
+    </div>
+    <div class="grid-in">
+      <div class="field"><label for="in-p">Prompts tracked</label><input id="in-p" type="number" min="1" max="5000" step="1" value="50"><div class="hint">the prompt set you or the tool chose</div></div>
+      <div class="field"><label for="in-e">Engines</label><input id="in-e" type="number" min="1" max="30" step="1" value="3"><div class="hint">models switched on, per answer</div></div>
+      <div class="field"><label for="in-cad">Cadence</label>
+        <select id="in-cad"><option value="30" selected>Daily (30 runs)</option><option value="4.33">Weekly (4.33 runs)</option><option value="1">Monthly (1 run)</option></select>
+        <div class="hint">runs per month on the plan</div></div>
+      <div class="field"><label for="in-cap">Monthly answer cap</label><input id="in-cap" type="number" min="0" max="500000" step="100" value="4500"><div class="hint">0 = no published cap</div></div>
+      <div class="field"><label for="in-rate">Observed citation rate %</label><input id="in-rate" type="number" min="0.1" max="99.9" step="0.1" value="34"><div class="hint">the number the dashboard shows</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">02</span><span>Two rulers, one answer</span></div>
+  <p>The top ruler is your panel: a point estimate with a 95% interval drawn around it. The bottom ruler is Google's own generative AI report, which shows impression share as one of five bands — 0–20%, 20–40%, 40–60%, 60–80%, 80–100% — for any query group with more than 100 impressions. The second ruler is coarser by construction, and no amount of spend changes it.</p>
+
+  <div class="rulers">
+    <div class="ruler">
+      <div class="rtitle">Ruler A — your panel, with its 95% interval</div>
+      <div class="rnote" id="rA-note">A point estimate at 34.0% on 4,500 answers, with a ±1.38 point interval.</div>
+      <svg id="svgA" viewBox="0 0 900 132" role="img" aria-label="Citation rate on a 0 to 100 percent scale with a 95 percent confidence interval drawn around the point estimate"></svg>
+      <div class="legend"><span><i style="background:var(--teal)"></i>point estimate</span><span><i style="background:var(--oxide)"></i>95% interval</span><span><i style="background:var(--rule)"></i>0–100% scale</span></div>
+    </div>
+    <div class="ruler">
+      <div class="rtitle">Ruler B — Google Search Console, generative AI impression share</div>
+      <div class="rnote" id="rB-note">Five bands of 20 points each. Your 34.0% lands in the 20–40% band, and so would anything from 20.1% to 39.9%.</div>
+      <svg id="svgB" viewBox="0 0 900 132" role="img" aria-label="Five 20-point impression share bands with the citation rate placed inside one of them"></svg>
+      <div class="legend"><span><i style="background:var(--teal-soft);border:1px solid var(--teal)"></i>the band Google reports</span><span><i style="background:var(--teal)"></i>where your number actually sits</span><span><i style="background:var(--oxide)"></i>resolution lost</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">03</span><span>The working</span></div>
+  <p>Every line below is the arithmetic that produced the four figures above. Nothing is hidden behind a dashboard.</p>
+  <div class="work" id="work" aria-live="polite"></div>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">04</span><span>Six tools, what each one counts</span></div>
+  <p>Prices are the published entry plans as read on 12 November 2026 and reported on 23 November 2026; plan limits are not equivalent between vendors and the table says so rather than normalising them into a single cost-per-answer. Google Search Console is in the table because it is now a direct competitor to all five paid rows, at zero.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Tool</th><th>What it counts</th><th>Where the number comes from</th><th class="num">Published entry price</th><th class="num">Prompts / allowance</th><th>What it cannot see</th></tr></thead>
+    <tbody>
+      <tr><th>Google Search Console<br><small>generative AI performance report</small></th><td>Impressions and clicks on your links inside AI Overviews and AI Mode, plus CTR, plus impression share per query group as a five-band range</td><td>First-party: Google's own serving logs for your verified property</td><td class="num">Free</td><td class="num">Your whole property</td><td class="flag">Only Google. Impression share arrives in 20-point bands, and the query groups are a sampled view because most AI queries are one-of-a-kind</td></tr>
+      <tr><th>Profound</th><td>Brand mentions and share of voice across up to ten engines on a prompt set</td><td>Sampled prompts run against each engine</td><td class="num">Free 7-day trial<br>then custom quote</td><td class="num">50 prompts/day on trial</td><td class="flag">The sample size, and any first-party impression count. No self-serve price is published, so the buyer cannot compute cost per answer</td></tr>
+      <tr><th>Peec AI</th><td>Citation and mention rate on 50, 150 or 350 prompts across three chosen models</td><td>Sampled prompts; 4,500 / 13,500 / 31,500 answers a month</td><td class="num">$95 / $245 / $495<br>a month</td><td class="num">50 / 150 / 350 prompts,<br>3 models</td><td class="flag">Any model beyond three (sold as an add-on), and every impression Google already counts. The answer caps are exactly the daily grid — 50 × 3 × 30 = 4,500 — so one extra engine pushes the plan over its own allowance</td></tr>
+      <tr><th>Otterly.AI</th><td>Prompt-level visibility on a credit budget; 2,000 credits is about 20 prompts on three of seven engines</td><td>Sampled prompts</td><td class="num">$29 a month<br>(Lite)</td><td class="num">2,000 credits</td><td class="flag">The precision. Twenty prompts on three engines daily is 1,800 answers, a ±2.2-point instrument at a 34% rate — and Lite cannot buy extra credits to sharpen it</td></tr>
+      <tr><th>Scrunch</th><td>Mentions, citations, referrals and agent traffic on 125 prompts across four LLMs</td><td>Sampled prompts plus referral logs</td><td class="num">$250 a month<br>(Core)</td><td class="num">125 prompts /<br>5,000 responses</td><td class="flag">The response cap. 125 prompts on 4 models daily needs 15,000 answers a month, so Core samples a third of the grid it advertises</td></tr>
+      <tr><th>AthenaHQ</th><td>Visibility across eleven models on a credit budget</td><td>Sampled prompts</td><td class="num">Free Essential;<br>$295 Starter</td><td class="num">3,600 credits</td><td class="flag">Prompt count is not fixed: every extra engine divides the same credits into a smaller sample</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:14px;font-size:13px;color:var(--dim)">A seventh layer arrived in December: OpenAI's ChatGPT Business Hub, in beta since 10 November 2026, reports how often ChatGPT links to a site and how often people click. Writesonic folded it into an AI Search Console on 10 December 2026 and made it free on every plan. It is first-party too, and it covers exactly one engine.</p>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">05</span><span>The number none of them prints</span></div>
+  <div class="callout">
+    <p class="big">A citation rate without an answer count is a rumour with a decimal point.</p>
+    <p>Every vendor in the table reports a percentage. None of them reports the count it was divided by, on the dashboard, next to the percentage. That count is the whole story: it decides whether a move from 34% to 37% is a result or a rounding artefact. The arithmetic is not proprietary — a proportion measured on $$n$$ answers has a standard error of $$\sqrt{p(1-p)/n}$$, and the 95% interval is 1.96 times that.</p>
+  </div>
+  <p>Google's contribution to this is different and, in one way, worse. On 1 December 2026 Search Console began reporting clicks and average CTR for generative AI features alongside impressions, and added impression share per query group. But impression share is displayed as a five-segment range, and only for query groups above 100 impressions. A brand that moves from 4.5% to 7.3% of answers — a 62% relative gain — stays inside the same 0–20% band and produces no visible change in Google's own report.</p>
+  <p>That is the gap this page exists to make legible: the paid panels are finer than Google's bands but sample a few dozen prompts, and Google's bands cover every query you have but resolve nothing smaller than 20 points. Neither number is wrong. Both are quoted without their resolution.</p>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">06</span><span>Method and sources</span></div>
+  <h3>Method</h3>
+  <p>This is a binomial proportion, not a survey of a population. The model assumes each answer is an independent trial in which your brand either appears or does not, at a true rate $$p$$. Real panels violate that assumption twice: prompts inside a set are correlated, and the same prompt asked twice on the same day returns near-identical answers. Both violations widen the true interval, so the figures above are a floor, not a ceiling, on the uncertainty. We do not adjust for them, and the page says so rather than implying a precision it has not earned.</p>
+  <h3>Sources, all read on 15 December 2026</h3>
+  <ol class="src">
+    <li>Google Search Central, <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">Deeper insights into your Search generative AI and property group performance in Search Console</a>. <span class="d">1 December 2026</span> — adds clicks and CTR to the generative AI reports; impression share shown as a five-segment range for query groups above 100 impressions.</li>
+    <li>Google Search Console Help, <a href="https://support.google.com/webmasters/answer/16984139">Generative AI performance report (Search)</a>. <span class="d">accessed 15 December 2026</span> — reports cover AI Overviews and AI Mode; Gemini app data is excluded.</li>
+    <li>Google Search Central, <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports">Introducing Search Generative AI performance reports</a>. <span class="d">3 June 2026</span> — original launch; worldwide rollout completed 31 August 2026.</li>
+    <li>Search Engine Land, <a href="https://searchengineland.com/google-search-console-adds-ai-click-data-query-groups-impression-share-more-503204">Google Search Console adds AI click data, query groups, impression share</a>. <span class="d">1 December 2026</span> — ties the release to the UK CMA transparency requirement.</li>
+    <li>About Martech, <a href="https://aboutmartech.com/blog/ai-visibility-tool-pricing/">AI Visibility Tool Pricing 2026: 10 Trackers Compared</a>. <span class="d">published 23 November 2026, prices read 12 November 2026</span> — third-party compilation of vendor pricing pages. Entry prices for Profound, Peec AI, Otterly.AI, AthenaHQ and Scrunch in the table above come from this source, not from the vendors directly.</li>
+    <li>Writesonic, <a href="https://writesonic.com/blog/introducing-ai-search-console">Introducing AI Search Console</a>. <span class="d">10 December 2026</span> — vendor announcement; its own worked example shows 38,194 ChatGPT mentions against 933 clicks over 28 days, a 2.44% click-through. Vendor figures, not audited.</li>
+    <li>PR Newswire, <a href="https://www.prnewswire.com/news-releases/as-chatgpt-opens-its-numbers-to-brands-writesonic-unifies-them-in-ai-search-console-302963617.html">As ChatGPT Opens Its Numbers to Brands</a>. <span class="d">10 December 2026</span> — OpenAI's Business Hub beta began 10 November 2026; Writesonic's own research across 161,286 prompts claims no two of four engines agree on more than 24% of cited sources. A vendor claim, repeated as a claim.</li>
+    <li>hunted.space, <a href="https://hunted.space/product/writesonic-2">AI Search Console by Writesonic — launch overview</a>. <span class="d">10 December 2026</span> — 223 upvotes, third product of the day.</li>
+  </ol>
+</section>
+
+<section>
+  <div class="slabel"><span class="n">07</span><span>Questions</span></div>
+  <details open><summary>Is a ±1.38 point margin of error actually good?</summary><p>It depends what you are trying to detect. At 4,500 answers a monthly move of 2.8 points or more is real at 80% power; anything under that is indistinguishable from sampling noise. For a brand at 34%, that is roughly the difference between being cited in one answer in three and one in 2.7. If you only care about annual direction, a quarterly roll-up of the same panel gets you under a point.</p></details>
+  <details><summary>Why does the answer count matter more than the prompt count?</summary><p>Because the standard error is computed on answers, not prompts. Fifty prompts asked once each is 50 observations; fifty prompts on three engines daily for a month is 4,500. Two plans advertising the same 50 prompts can differ by a factor of ten in precision depending on cadence and engines, which is why the response cap in the plan's small print is the number to read first.</p></details>
+  <details><summary>Can I use Search Console instead and skip the subscription?</summary><p>For Google surfaces, yes, and it is free and first-party. The limit is resolution: impression share arrives in 20-point bands, so it will confirm you are visible and will not confirm that a fix worked. Use it for the direction and for clicks, and use a panel — or your own scripted prompt runs — for the magnitude.</p></details>
+  <details><summary>Does ChatGPT Business Hub replace a panel?</summary><p>No. It is first-party and it is free with a claimed business, but it counts links and clicks from one engine only, and it shows neither the prompts nor the competitors behind them. It is the best click data available for ChatGPT and a poor visibility instrument.</p></details>
+  <details><summary>Why is the interval wider in real life than this page says?</summary><p>Because answers are not independent trials. Prompts inside a set overlap, and the same prompt asked twice in a day usually returns the same answer, so the effective sample is smaller than the raw count. Treat the figure here as the floor of your uncertainty, and if you need a defensible number, cluster the standard error by prompt.</p></details>
+</section>
+
+<footer>
+  <div class="stamp">Staging · not indexed</div>
+  <p>Built by SKM Studio as a pre-deploy artefact. Prices are the vendors' published entry plans as compiled by a third party on 12 November 2026 and may have changed; check each vendor's own page before buying. Nothing here is an endorsement, and no vendor has been asked to confirm these figures — corrections are welcome and will be dated.</p>
+  <p>Formula: n = min(prompts × engines × runs, monthly cap) · MOE₉₅ = 1.96 × √(p(1−p)/n) · MDD₈₀ = 2.80 × √(2p(1−p)/n) · Google band half-width = 10 points.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  var P=$("in-p"),E=$("in-e"),CAD=$("in-cad"),CAP=$("in-cap"),RATE=$("in-rate");
+
+  function fmt(n,d){ d=(d===undefined)?0:d; return Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function pct(x,d){ return (x*100).toFixed(d===undefined?2:d); }
+
+  function read(){
+    var p=Math.max(1,Number(P.value)||1);
+    var e=Math.max(1,Number(E.value)||1);
+    var runs=Number(CAD.value)||30;
+    var cap=Math.max(0,Number(CAP.value)||0);
+    var rate=Math.min(99.9,Math.max(0.1,Number(RATE.value)||34))/100;
+    return {p:p,e:e,runs:runs,cap:cap,rate:rate};
+  }
+
+  function compute(s){
+    var grid=s.p*s.e*s.runs;
+    var n=s.cap>0?Math.min(grid,s.cap):grid;
+    var se=Math.sqrt(s.rate*(1-s.rate)/n);
+    var moe=1.96*se;
+    var mdd=2.80*Math.sqrt(2*s.rate*(1-s.rate)/n);
+    var cov=grid>0?n/grid:0;
+    var effPrompts=(s.cap>0&&s.e>0)?s.cap/(s.e*30):s.p;
+    return {grid:grid,n:n,se:se,moe:moe,mdd:mdd,cov:cov,effPrompts:effPrompts,ratio:10/(moe*100)};
+  }
+
+  /* ---- Ruler A: point estimate with 95% interval ---- */
+  function drawA(s,r){
+    var W=900,H=132,x0=40,x1=860,axis=64;
+    var svg=[];
+    var px=function(v){return x0+(x1-x0)*Math.min(1,Math.max(0,v));};
+    // scale
+    svg.push('<line x1="'+x0+'" y1="'+axis+'" x2="'+x1+'" y2="'+axis+'" stroke="var(--rule)" stroke-width="1.5"/>');
+    for(var t=0;t<=100;t+=10){
+      var X=px(t/100);
+      svg.push('<line x1="'+X+'" y1="'+(axis-5)+'" x2="'+X+'" y2="'+(axis+5)+'" stroke="var(--rule)" stroke-width="1.5"/>');
+      svg.push('<text x="'+X+'" y="'+(axis+24)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--dim)">'+t+'%</text>');
+    }
+    var lo=Math.max(0,s.rate-r.moe), hi=Math.min(1,s.rate+r.moe);
+    // interval bar
+    svg.push('<rect x="'+px(lo)+'" y="'+(axis-26)+'" width="'+Math.max(2,px(hi)-px(lo))+'" height="18" fill="var(--oxide)" opacity=".18"/>');
+    svg.push('<line x1="'+px(lo)+'" y1="'+(axis-17)+'" x2="'+px(hi)+'" y2="'+(axis-17)+'" stroke="var(--oxide)" stroke-width="3"/>');
+    svg.push('<line x1="'+px(lo)+'" y1="'+(axis-24)+'" x2="'+px(lo)+'" y2="'+(axis-10)+'" stroke="var(--oxide)" stroke-width="2"/>');
+    svg.push('<line x1="'+px(hi)+'" y1="'+(axis-24)+'" x2="'+px(hi)+'" y2="'+(axis-10)+'" stroke="var(--oxide)" stroke-width="2"/>');
+    // point
+    var X=px(s.rate);
+    svg.push('<line x1="'+X+'" y1="'+(axis-30)+'" x2="'+X+'" y2="'+(axis+8)+'" stroke="var(--teal)" stroke-width="2.5"/>');
+    svg.push('<circle cx="'+X+'" cy="'+(axis-17)+'" r="5.5" fill="var(--teal)"/>');
+    var anchor = s.rate>0.75?'end':'start';
+    var tx = s.rate>0.75?X-12:X+12;
+    svg.push('<text x="'+tx+'" y="'+(axis-34)+'" text-anchor="'+anchor+'" font-family="ui-monospace,monospace" font-size="13" font-weight="600" fill="var(--teal)">'+pct(s.rate,1)+'%</text>');
+    // labels of bounds
+    svg.push('<text x="'+px(lo)+'" y="'+(axis+42)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--oxide)">'+pct(lo,2)+'%</text>');
+    svg.push('<text x="'+px(hi)+'" y="'+(axis+42)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="var(--oxide)">'+pct(hi,2)+'%</text>');
+    svg.push('<text x="'+px(lo)+'" y="'+(axis+60)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="var(--dim)">low</text>');
+    svg.push('<text x="'+px(hi)+'" y="'+(axis+60)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="var(--dim)">high</text>');
+    $("svgA").innerHTML=svg.join("");
+  }
+
+  /* ---- Ruler B: Google's five 20-point bands ---- */
+  function drawB(s,r){
+    var W=900,axis=64,x0=40,x1=860,y=36,h=30;
+    var bw=(x1-x0)/5;
+    var svg=[];
+    for(var i=0;i<5;i++){
+      var X=x0+i*bw;
+      var isBand=(s.rate>=i/5 && (s.rate< (i+1)/5 || (i===4)));
+      svg.push('<rect x="'+X+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+(isBand?'var(--teal-soft)':'transparent')+'" stroke="var(--rule)" stroke-width="1"/>');
+      svg.push('<text x="'+(X+bw/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11.5" fill="'+(isBand?'var(--teal)':'var(--dim)')+'">'+(i*20)+'–'+((i+1)*20)+'%</text>');
+    }
+    // the true point
+    var px=function(v){return x0+(x1-x0)*v;};
+    var X2=px(s.rate);
+    svg.push('<line x1="'+X2+'" y1="'+(y-14)+'" x2="'+X2+'" y2="'+(y+h+14)+'" stroke="var(--teal)" stroke-width="2.5"/>');
+    svg.push('<circle cx="'+X2+'" cy="'+(y+h+14)+'" r="5" fill="var(--teal)"/>');
+    // lost resolution: the whole band width
+    var bLo=Math.floor(s.rate*5)/5, bHi=bLo+0.2;
+    svg.push('<line x1="'+px(bLo)+'" y1="'+(y+h+30)+'" x2="'+px(bHi)+'" y2="'+(y+h+30)+'" stroke="var(--oxide)" stroke-width="2"/>');
+    svg.push('<line x1="'+px(bLo)+'" y1="'+(y+h+24)+'" x2="'+px(bLo)+'" y2="'+(y+h+36)+'" stroke="var(--oxide)" stroke-width="2"/>');
+    svg.push('<line x1="'+px(bHi)+'" y1="'+(y+h+24)+'" x2="'+px(bHi)+'" y2="'+(y+h+36)+'" stroke="var(--oxide)" stroke-width="2"/>');
+    svg.push('<text x="'+px((bLo+bHi)/2)+'" y="'+(y+h+52)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10.5" fill="var(--oxide)">20 points of resolution, whatever you spend</text>');
+    svg.push('<text x="'+X2+'" y="'+(y-20)+'" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="600" fill="var(--teal)">'+pct(s.rate,1)+'%</text>');
+    $("svgB").innerHTML=svg.join("");
+  }
+
+  function work(s,r){
+    var rows=[
+      ["grid", s.p+" prompts × "+s.e+" engines × "+s.runs+" runs = "+fmt(r.grid)+" answers/month"],
+      ["sampled", s.cap>0 ? "cap "+fmt(s.cap)+" → n = min("+fmt(r.grid)+", "+fmt(s.cap)+") = "+fmt(r.n) : "no published cap → n = "+fmt(r.n)],
+      ["coverage", fmt(r.n)+" ÷ "+fmt(r.grid)+" = "+(r.cov*100).toFixed(1)+"% of the advertised grid"],
+      ["p(1−p)", s.rate.toFixed(2)+" × "+(1-s.rate).toFixed(2)+" = "+(s.rate*(1-s.rate)).toFixed(4)],
+      ["SE", "√("+(s.rate*(1-s.rate)).toFixed(4)+" ÷ "+fmt(r.n)+") = "+r.se.toFixed(6)],
+      ["MOE₉₅", "1.96 × "+r.se.toFixed(6)+" = "+(r.moe*100).toFixed(3)+" points"],
+      ["MDD₈₀", "2.80 × √(2 × "+(s.rate*(1-s.rate)).toFixed(4)+" ÷ "+fmt(r.n)+") = "+(r.mdd*100).toFixed(3)+" points"],
+      ["Google", "band half-width 10 points ÷ your "+(r.moe*100).toFixed(3)+" = "+r.ratio.toFixed(2)+"× finer"]
+    ];
+    var out=rows.map(function(x){return '<div class="ln"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></div>';}).join("");
+    out+='<div class="ln res"><span class="k">verdict</span><span class="v">on '+fmt(r.n)+' answers your citation rate of '+pct(s.rate,1)+'% is really '+pct(s.rate-r.moe,2)+'–'+pct(s.rate+r.moe,2)+'%, and only a move of '+(r.mdd*100).toFixed(2)+' points or more is distinguishable from noise.</span></div>';
+    $("work").innerHTML=out;
+  }
+
+  function render(){
+    var s=read(), r=compute(s);
+    $("f-moe").textContent="±"+(r.moe*100).toFixed(2);
+    $("f-moe-sub").textContent="percentage points, 95% confidence, on n = "+fmt(r.n)+" answers";
+    $("f-mdd").textContent=(r.mdd*100).toFixed(2);
+    $("f-mdd-sub").textContent="percentage points, 80% power — anything smaller is noise";
+    $("f-cov").textContent=(r.cov*100).toFixed(r.cov===1?0:1)+"%";
+    $("f-cov-sub").textContent=fmt(r.n)+" of "+fmt(r.grid)+" answers the plan's grid implies";
+    $("f-ratio").textContent=r.ratio.toFixed(1)+"×";
+    $("rA-note").textContent="A point estimate at "+pct(s.rate,1)+"% on "+fmt(r.n)+" answers, with a ±"+(r.moe*100).toFixed(2)+" point interval. The shaded bar is the interval; the line is the number your dashboard shows.";
+    var bLo=Math.floor(s.rate*5)*20, bHi=bLo+20;
+    $("rB-note").textContent="Five bands of 20 points each. Your "+pct(s.rate,1)+"% lands in the "+bLo+"–"+bHi+"% band, and so would anything from "+bLo+".01% to "+(bHi-0.01).toFixed(2)+"%.";
+    drawA(s,r); drawB(s,r); work(s,r);
+  }
+
+  [P,E,CAP,RATE].forEach(function(el){ el.addEventListener("input",render); });
+  CAD.addEventListener("change",render);
+
+  document.querySelectorAll(".presets button").forEach(function(b){
+    b.addEventListener("click",function(){
+      P.value=b.dataset.p; E.value=b.dataset.e; CAP.value=b.dataset.c; CAD.value="30";
+      document.querySelectorAll(".presets button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

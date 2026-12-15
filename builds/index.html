@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>AI visibility error bars &mdash; what your citation rate can actually resolve</h2><span class="pill">staging</span></div>
+      <p class="concept">Six tools now sell a citation rate for AI answers and none of them prints the error bar. Google's own AI impression share arrives in 20-point bands, so a 4.5%&rarr;7.3% gain is invisible in its report. Load a published plan &mdash; Peec $95, Scrunch $250, Otterly $29, Profound trial, AthenaHQ $295 &mdash; or type your own prompts, engines and answer cap: the page prints the 95% interval, the smallest detectable lift, how much of the advertised grid is actually sampled, and every substitution in the working (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-error-bars/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-29 (then a quarterly price re-read)</dd></div>
+        <div><dt>Computes</dt><dd>grid = prompts &times; engines &times; runs &middot; n = min(grid, cap) &middot; SE = &radic;(p(1&minus;p)/n) &middot; MOE&#8329;&#8325; = 1.96 &times; SE &middot; MDD&#8328;&#8320; = 2.80 &times; &radic;(2p(1&minus;p)/n) &middot; Google band half-width = 10 points</dd></div>
+        <div><dt>Sample</dt><dd>50 prompts &times; 3 engines &times; 30 runs = <b>4,500 answers</b>; cap 4,500 &rarr; n = 4,500; p = 0.34 &rarr; SE = &radic;(0.2244 &divide; 4500) = 0.007062; MOE = 1.96 &times; 0.007062 = <b>&plusmn;1.384 points</b>, so 34.00% is really <b>32.62&ndash;35.38%</b>; MDD = 2.80 &times; &radic;(0.4488 &divide; 4500) = <b>2.796 points</b>; 10 &divide; 1.384 = <b>7.23&times; finer</b> than Google's band. Scrunch Core needs 15,000 against a 5,000 cap &mdash; <b>33.3% sampled</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-error-bars/">Open build</a>
+        <a href="/builds/tools/ai-visibility-error-bars/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-error-bars/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-error-bars/meta.json">meta.json</a>
+        <a href="/designs/layouts/ai-visibility-error-bars/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The ₹1-a-litre test &mdash; how far Brent must fall before the pump price can move</h2><span class="pill">staging</span></div>
       <p class="concept">Brent is $85.39 and Delhi petrol is still ₹102.12, unchanged for 204 days. Type your own crude price, rupee rate, breakeven and VAT: the page prints the paise per dollar, the Brent level at which a ₹1 a litre cut becomes affordable, a $75&ndash;$105 ladder, the EBITDA cost of a rupee to IOC, BPCL and HPCL, and every line of the working. At $85.39 a ₹1 cut is affordable by ₹0.11; the threshold is $85.55 (petrolpumpsnearme)</p>
       <dl>

@@ -1,0 +1,28 @@
+{
+  "slug": "ai-visibility-error-bars",
+  "build_type": "tools",
+  "title": "AI visibility error bars — what your citation rate can actually resolve",
+  "concept": "The AI-search console landscape — six tools, what each counts, and the one number none of them can see (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-visibility-error-bars/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-15",
+  "publish_by": "2026-12-18",
+  "hard_stop": "2027-01-29",
+  "source_trend": "https://www.producthunt.com/leaderboard/daily/2026/12/10",
+  "source_date": "2026-12-10",
+  "formula": "grid = prompts x engines x runs_per_month; n = min(grid, monthly_answer_cap) when a cap is published, else grid; SE = sqrt(p(1-p)/n); MOE95 = 1.96 x SE; MDD80 = 2.80 x sqrt(2p(1-p)/n); coverage = n / grid; effective_prompts_per_day = cap / (engines x 30); google_ratio = 10 points / (MOE95 x 100)",
+  "sample_run": "50 prompts x 3 engines x 30 runs = 4,500 answers/month; cap 4,500 so n = 4,500; p = 0.34, p(1-p) = 0.2244; SE = sqrt(0.2244 / 4500) = 0.007062; MOE95 = 1.96 x 0.007062 = 1.384 points, so 34.00% is really 32.62%-35.38%; MDD80 = 2.80 x sqrt(0.4488 / 4500) = 2.796 points; coverage 4,500/4,500 = 100%; Google's band half-width 10 points / 1.384 = 7.23x finer. Scrunch Core: 125 x 4 x 30 = 15,000 needed against a 5,000 cap, so n = 5,000, coverage 33.3%, 41.67 effective prompts a day, MOE95 = 1.313 points.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /ai-visibility-error-bars/ using the H1, dek, meta description and JSON-LD in spec.md; re-read the five vendor pricing pages and bump the 'prices read' date before publishing, then set status to promoted with the live URL. Design source: designs/layouts/ai-visibility-error-bars/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Card moved to In build on 15 December 2026 with Data Collector, Design and Dev routed in the handoff."
+}
