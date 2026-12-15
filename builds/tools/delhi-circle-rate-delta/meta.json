@@ -1,0 +1,28 @@
+{
+  "slug": "delhi-circle-rate-delta",
+  "title": "Delhi circle rate delta calculator — what the 20% hike adds to your stamp duty",
+  "concept": "Delhi circle rate hike 2026 — the registry-bill delta calculator",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/delhi-circle-rate-delta/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-16",
+  "publish_by": "2026-12-17",
+  "hard_stop": "2027-01-15",
+  "source_trend": "https://www.cnbctv18.com/real-estate/delhi-circle-rate-changed-residential-agricultural-land-rates-rekha-gupta-20055008.htm",
+  "source_date": "2026-12-15",
+  "formula": "circle_value = area_sqm x land_rate[category] for a plot; area_sqm x land_rate + covered_sqm x construction_rate[category, use] for a built-up house; plinth_sqm x flat_rate[size band] (x private factor 1.10-1.25 when the flat is in a private colony) for a flat up to four storeys; unchanged for a flat above four storeys. base = max(agreed price, circle_value). bill = base x (stamp_rate + 0.01) + 100, plus base x 0.01 when the MCD box is ticked and base > 2,500,000. stamp_rate = 0.06 male / 0.04 female / 0.05 joint. delta = bill(revised table) - bill(2014 table). escalated_value = revised circle value x 1.03 from 1 April 2027. All rates in rupees per square metre from CNBC TV18, 15 December 2026; duty schedule from the Delhi Department of Revenue, page read 15 December 2026.",
+  "sample_run": "Category D (Pitampura / Karol Bagh), vacant plot, 200 sq m, male buyer, no agreed price entered, MCD box off. Old circle value = 200 x 1,27,680 = Rs 2,55,36,000; new = 200 x 1,53,216 = Rs 3,06,43,200. Old bill = 2,55,36,000 x 7% + 100 = Rs 17,87,520 + 100 = Rs 17,87,620; new bill = 3,06,43,200 x 7% + 100 = Rs 21,45,024 + 100 = Rs 21,45,124. Delta = Rs 3,57,504, which is exactly 20% of the old bill. Verified by running the page's own engine block in Node: the same input returned oldValue 25536000, newValue 30643200, oldTotal 1787620, newTotal 2145124, delta 357504. Second run, 60 sq m DDA flat in a building up to four storeys, male buyer: 60 x 66,240 = 39,74,400 and 60 x 79,488 = 47,69,280; bills 2,78,308 and 3,33,950; delta Rs 55,642. Third run, agreed price Rs 5,00,00,000 on the same plot: delta 0, because duty was already charged on the price. Fourth run, flat above four storeys: delta 0, rates unchanged.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /delhi-circle-rate-delta/, drop the noindex meta, add the WebApplication + FAQPage + Dataset JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, point the CTAs at the skmtools audit enquiry and the near-me Sub-Registrar pages, and add the eight-category table as a standalone /delhi-circle-rate-table/ reference page so the calculator has a citable parent. On the day the Revenue Department notifies the revision, flip the warning band from 'pending' to the notified date and recalculate. On 1 April 2027 add the 3% escalator column.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Arithmetic only: the page reproduces the published schedule and says three times that it is an estimate to be confirmed at the Sub-Registrar. The joint 5% rate and the 1% MCD transfer duty are labelled third-party and the MCD line is off by default. No colony is assigned a category without a source."
+}

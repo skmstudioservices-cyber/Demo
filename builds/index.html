@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Delhi's circle rates rose 20% after 12 years &mdash; the registry-bill delta, to the rupee</h2><span class="pill">staging</span></div>
+      <p class="concept">The Delhi cabinet approved a 20% circle rate rise for categories A&ndash;G and 10% for H on 15 December 2026, the first residential revision since 2014, effective from a notification date nobody has published. Pick the category, area, property type and buyer: the page prints the stamp duty and registration bill on the 2014 table and on the revised table, the difference, and the case every news story missed &mdash; a price already above the circle rate makes the delta zero (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/delhi-circle-rate-delta/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-15 (then flip to the notified date and add the 1 April 2027 escalator)</dd></div>
+        <div><dt>Computes</dt><dd>circle_value = area &times; land_rate[cat] &middot; built-up = area &times; land_rate + covered &times; construction_rate[cat, use] &middot; flat &le;4 storeys = plinth &times; flat_rate[band] (&times; 1.10&ndash;1.25 private) &middot; base = max(price, circle_value) &middot; bill = base &times; (stamp + 1%) + &#8377;100 &middot; stamp = 6% male / 4% female / 5% joint &middot; delta = bill(revised) &minus; bill(2014)</dd></div>
+        <div><dt>Sample</dt><dd>Category D, vacant plot, 200 sq m, male buyer: 200 &times; 1,27,680 = <b>&#8377;2,55,36,000</b> &rarr; bill 2,55,36,000 &times; 7% + 100 = <b>&#8377;17,87,620</b>; revised 200 &times; 1,53,216 = <b>&#8377;3,06,43,200</b> &rarr; bill <b>&#8377;21,45,124</b>; <b>delta &#8377;3,57,504</b>, exactly 20% of the old bill. Same 200 sq m in category H: &#8377;32,592. In category A: &#8377;21,67,200. A 60 sq m DDA flat: &#8377;55,642. Price at &#8377;5 crore, or a flat above four storeys: &#8377;0</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-circle-rate-delta/">Open build</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/meta.json">meta.json</a>
+        <a href="/designs/layouts/delhi-circle-rate-delta/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi's 99 services now have a deadline &mdash; the clock and the &#8377;250 a day</h2><span class="pill">staging</span></div>
       <p class="concept">The IT department notified 1&ndash;82 day limits for 99 Delhi services on 14 December 2026 under Delhi Act No. 10 of 2026. Enter the limit and the date your complete application was received: the page prints the statutory deadline, days over, the &#8377;250-a-day penalty capped at &#8377;5,000 on day 20, and the date the appeal is deemed filed (rationcardofficernearme)</p>
       <dl>
