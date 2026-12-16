@@ -233,7 +233,18 @@ footer.end{margin-top:56px;border-top:2px solid var(--ink);padding-top:18px;font
       <thead><tr>
         <th>Benchmark</th><th>Rate to 14 Dec</th><th>From 15 Dec</th><th>Move</th><th>EMI now</th><th>EMI after</th><th>Change / month</th>
       </tr></thead>
-      <tbody id="board"></tbody>
+      <tbody id="board">
+        <tr><td>EBLR<span class="tag hot">full pass-through</span></td><td>8.15%</td><td>8.65%</td><td class="up">+50 bps</td><td>₹42,290</td><td>₹43,867</td><td class="up">+₹1,577</td></tr>
+        <tr><td>RLLR<span class="tag hot">full pass-through</span></td><td>7.75%</td><td>8.25%</td><td class="up">+50 bps</td><td>₹41,047</td><td>₹42,603</td><td class="up">+₹1,556</td></tr>
+        <tr><td>Overnight MCLR</td><td>7.85%</td><td>8.00%</td><td class="up">+15 bps</td><td>₹41,356</td><td>₹41,822</td><td class="up">+₹466</td></tr>
+        <tr><td>1-month MCLR</td><td>7.85%</td><td>8.00%</td><td class="up">+15 bps</td><td>₹41,356</td><td>₹41,822</td><td class="up">+₹466</td></tr>
+        <tr><td>3-month MCLR</td><td>8.40%</td><td>8.50%</td><td class="up">+10 bps</td><td>₹43,075</td><td>₹43,391</td><td class="up">+₹316</td></tr>
+        <tr><td>6-month MCLR</td><td>8.75%</td><td>8.85%</td><td class="up">+10 bps</td><td>₹44,186</td><td>₹44,505</td><td class="up">+₹320</td></tr>
+        <tr class="pick"><td>1-year MCLR</td><td>8.85%</td><td>8.95%</td><td class="up">+10 bps</td><td>₹44,505</td><td>₹44,826</td><td class="up">+₹321</td></tr>
+        <tr><td>2-year MCLR</td><td>8.90%</td><td>9.00%</td><td class="up">+10 bps</td><td>₹44,665</td><td>₹44,986</td><td class="up">+₹321</td></tr>
+        <tr><td>3-year MCLR</td><td>8.95%</td><td>9.05%</td><td class="up">+10 bps</td><td>₹44,826</td><td>₹45,147</td><td class="up">+₹322</td></tr>
+        <tr><td>Fixed rate<span class="tag cool">no change</span></td><td>8.85%</td><td>8.85%</td><td class="flat">0 bps</td><td>₹44,505</td><td>₹44,505</td><td class="flat">₹0</td></tr>
+      </tbody>
     </table>
   </div>
   <p class="hint" style="margin-top:10px">Your spread over the benchmark is held constant, so the only thing moving in each row is the benchmark itself. A real CRP or BSP revision would add to these figures.</p>
@@ -242,10 +253,18 @@ footer.end{margin-top:56px;border-top:2px solid var(--ink);padding-top:18px;font
 <!-- 3 -->
 <section class="sec">
   <div class="sec-h"><span class="sec-n">03</span><h2>The arithmetic, printed</h2></div>
-  <div class="arith" id="arith">EMI = P × r × (1+r)^n / ((1+r)^n − 1), where r = annual rate ÷ 1200</div>
+  <div class="arith" id="arith">P = ₹50,00,000   n = 240 months   rate 8.85% → 8.95%
+r = annual ÷ 1200 = 8.85% ÷ 12 = 0.00737500
+EMI = P × r × (1+r)^n / ((1+r)^n − 1)
+    = 5,000,000 × 0.00737500 × 5.8379 / (5.8379 − 1)
+EMI now   = <b>₹44,505</b>
+EMI after = <b>₹44,826</b>
+change    = ₹44,826 − ₹44,505 = <b>+₹321 a month</b>
+tenure held: ₹321 × 240 = ₹76,934 extra over the remaining loan
+EMI held: n′ = −ln(1 − P×r′/EMI) / ln(1+r′) = 244.89 months, so 4.89 months added, ₹2,17,435 of extra payments</div>
   <h3>What moves the number</h3>
   <p class="prose" style="margin-top:0;color:var(--dim)">Each input's weight, measured on your own figures by moving one input and holding the rest still.</p>
-  <div class="sens" id="sens"></div>
+  <div class="sens" id="sens"><div><span class="k">Rate · each 1 bp</span><span class="v">+₹32.11 / month</span></div><div><span class="k">Principal · each ₹1 lakh</span><span class="v">+₹896.51 / month</span></div><div><span class="k">Tenure · each extra year</span><span class="v">−₹759.46 / month</span></div></div>
 </section>
 
 <!-- 4 -->
