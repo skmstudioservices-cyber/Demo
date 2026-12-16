@@ -61,3 +61,11 @@ a generic 'government scheme instalment tracker' template — scheme name, insta
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revival note — 16 December 2026
+
+**Revival raised from 2 to 8.** The fix line above said the page becomes buildable once the state publishes its own portal. That happened: applications opened at 11:30 IST on 15 December 2026 at cmkamal.up.gov.in, and the portal now publishes the five-step flow (Aadhaar eKYC, UP Family ID and voter ID, address and category, eight-point self-declaration, eSign) with the documents each step needs.
+
+It is rebuilt as a procedural step tracker on digipincode-india, not as a beneficiary check — which was the shape that made it political. The new card is 'CM-KAMAL five-step tracker — which step is your form stuck at', scored 38/45, SHIP NOW, assigned to Big Boss.
+
+Two cautions survive the revival: the scheme sits ahead of the 2027 UP assembly election, and the implementing department and the complete guidelines are still awaited (Indian Express, 15 December 2026). Procedural only, every field linked to the portal, no eligibility opinion, no payment date.
