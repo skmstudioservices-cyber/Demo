@@ -1,0 +1,28 @@
+{
+  "slug": "sir-roll-deadline-board",
+  "title": "Electoral roll deadline board — days left in your state's claims window",
+  "concept": "Claims close tonight — the 16 December UP roll deadline, and the four final-roll dates after it",
+  "status": "staging",
+  "build_type": "trackers",
+  "target_site": "digipincode-india",
+  "target_url_path": "/electoral-roll-deadline/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-16",
+  "publish_by": "2026-12-17",
+  "hard_stop": "2027-02-08",
+  "source_trend": "https://ceodelhi.gov.in/PDFFolders/2026/Press_Note_SIR_02_12_2026.pdf",
+  "source_date": "2026-12-02",
+  "formula": "days_left = milestone_date − today in calendar days at local midnight; window_used% = elapsed ÷ (elapsed + days_left) × 100; act_now = 0.5×proximity + 0.3×openness + 0.2×buffer_pressure, where proximity = 100×max(0,1−|days_left|/30), openness = 100 while days_left ≥ 0 else 0, buffer_pressure = 100×max(0,1−buffer/45) and buffer = final_roll − claims_close in days",
+  "sample_run": "Karnataka read on 2026-12-16 (claims 1 Dec to 31 Dec 2026, final roll 20 Jan 2027): elapsed 15, days_left 15, window_used 15÷(15+15)×100 = 50.0%; buffer 20 days; proximity 100×(1−15/30) = 50.0; openness 100; buffer_pressure 100×(1−20/45) = 55.6; index = 0.5×50.0 + 0.3×100 + 0.2×55.6 = 25.0 + 30.0 + 11.1 = 66.1 → 66/100. Uttar Pradesh the same day: days_left 0, buffer 19, index 0.5×100 + 0.3×100 + 0.2×57.8 = 91.6 → 92/100",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port to digipincode-india (Astro) as /electoral-roll-deadline/ with the same table and calculator; add a weekly cron that re-checks each row against the state CEO notice until 8 Feb 2027, then freeze the page with a closed-revision banner. Add Dataset + FAQPage + BreadcrumbList schema and a sitemap entry.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Design copied to designs/layouts/sir-roll-deadline-board/ so the look survives the build."
+}

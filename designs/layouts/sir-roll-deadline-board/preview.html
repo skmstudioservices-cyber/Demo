@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Electoral roll deadline board — when your state's claims window closes and the final roll is published | SKM Lab</title>
+<meta name="description" content="A dated board of every published electoral-roll deadline for the 1 January 2027 qualifying date: draft roll, claims and objections close, disposal, final publication — with a live day-count for each state.">
+<style>
+:root{
+  --bg:#f6f1e7; --surface:#fffdf7; --surface-2:#fbf6ea; --ink:#211d18; --dim:#6d6355;
+  --rule:#ded3c0; --accent:#a63d1f; --accent-soft:#f1e0d5; --teal:#1f5f5b; --teal-soft:#dce9e6;
+  --amber:#8a5a12; --amber-soft:#f3e7cc;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#16140f; --surface:#1e1b15; --surface-2:#191712; --ink:#f2ece0; --dim:#a2988a;
+  --rule:#332e25; --accent:#e07a4d; --accent-soft:#33241c; --teal:#6fb3ac; --teal-soft:#1c2b29;
+  --amber:#d8a552; --amber-soft:#2a2317;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16.5px/1.62 var(--body);
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 27px,rgba(120,100,70,.055) 27px 28px),
+    radial-gradient(120% 60% at 12% -10%,var(--accent-soft) 0%,transparent 58%),
+    var(--bg);
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--accent);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+
+/* ---------- header ---------- */
+header{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--display);font-size:clamp(1.75rem,4.4vw,2.85rem);line-height:1.06;letter-spacing:-.015em;margin:0 0 14px;font-weight:600;max-width:22ch}
+.standfirst{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0 0 20px}
+.stamp{display:flex;gap:10px 18px;flex-wrap:wrap;font:600 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.stamp b{color:var(--ink);font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;margin:30px 0 8px;border:1.5px solid var(--ink);background:var(--surface)}
+.hero__main{padding:24px 26px;border-right:1.5px solid var(--ink)}
+.hero__label{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.hero__num{font:700 clamp(3.4rem,9vw,5.6rem)/.88 var(--mono);letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:0}
+.hero__num small{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:10px;color:var(--dim)}
+.hero__what{font-size:1rem;margin:12px 0 0;max-width:34ch}
+.hero__side{padding:24px 26px;background:var(--surface-2)}
+.hero__side h2{font:600 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.tick{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--rule);font-size:.94rem}
+.tick:last-child{border-bottom:0}
+.tick span:last-child{font:600 12.5px/1.4 var(--mono);white-space:nowrap;color:var(--ink)}
+
+/* ---------- calculator ---------- */
+section{margin:42px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:20px}
+.sec-num{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--accent);padding-top:4px}
+h2.sec{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.72rem);margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.calc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;border:1px solid var(--rule);background:var(--surface)}
+.calc__in{padding:22px;border-right:1px solid var(--rule);background:var(--surface-2)}
+.calc__in label{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+select{width:100%;font:15px/1.4 var(--body);padding:10px 12px;color:var(--ink);background:var(--surface);border:1px solid var(--ink);border-radius:0;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.hint{font-size:.84rem;color:var(--dim);margin:12px 0 0;line-height:1.5}
+.calc__out{padding:22px;min-width:0}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:14px 18px;margin-bottom:18px}
+.ro__k{font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
+.ro__v{font:700 1.28rem/1.1 var(--mono);font-variant-numeric:tabular-nums;margin:0;letter-spacing:-.02em}
+.ro__d{font-size:.78rem;color:var(--dim);margin:3px 0 0;font-family:var(--mono)}
+.verdict{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 18px;font-size:1.02rem}
+.index{border-top:1px solid var(--rule);padding-top:16px}
+.index__top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.index__label{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.index__score{font:700 2.1rem/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.index__score small{font:600 11px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+.bar{display:grid;grid-template-columns:118px 1fr 78px;gap:10px;align-items:center;font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.track{height:9px;background:var(--rule);position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--teal)}
+.fill.w1{background:var(--accent)} .fill.w3{background:var(--amber)}
+.bar b{color:var(--ink);text-align:right;font-size:11px;letter-spacing:0}
+.weights{font:600 10px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:14px 0 0}
+
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:760px}
+caption{text-align:left;font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--rule)}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--surface-2);position:sticky;top:0;white-space:nowrap}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr[data-key]{cursor:pointer}
+td.who{font-weight:600;min-width:170px}
+td.date{font-family:var(--mono);font-size:.86rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;white-space:nowrap;border:1px solid currentColor}
+.chip.open{color:var(--teal);background:var(--teal-soft)}
+.chip.shut{color:var(--accent);background:var(--accent-soft)}
+.chip.wait{color:var(--amber);background:var(--amber-soft)}
+.chip.none{color:var(--dim);background:transparent;border-style:dashed}
+.days{font:700 12.5px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:.8rem;color:var(--dim)}
+
+/* ---------- method / prose ---------- */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:22px}
+.box{border:1px solid var(--rule);background:var(--surface);padding:20px}
+.box h3{font-family:var(--display);font-size:1.06rem;margin:0 0 8px;font-weight:600}
+.box p{margin:0 0 10px;font-size:.94rem;color:var(--dim)}
+.box p:last-child{margin:0}
+code{font:600 .86em/1.5 var(--mono);background:var(--surface-2);border:1px solid var(--rule);padding:1px 4px}
+.formula{border:1px solid var(--ink);background:var(--surface-2);padding:18px 20px;margin:0 0 18px;font:600 13px/1.8 var(--mono);overflow-x:auto}
+.formula span{color:var(--dim);font-weight:600}
+.worked{list-style:none;margin:0;padding:0;font:13px/1.9 var(--mono)}
+.worked li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;border-bottom:1px dotted var(--rule);padding:5px 0}
+.worked li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.worked li:last-child{border-bottom:0;padding-top:10px}
+.worked li:last-child b{color:var(--accent)}
+ol.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px;font-size:.96rem}
+ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font:700 11px/1.9 var(--mono);color:var(--accent);border:1px solid var(--rule);width:26px;height:26px;text-align:center;background:var(--surface)}
+ol.steps li b{display:block;font-family:var(--display);font-size:1.02rem}
+ol.steps li span{color:var(--dim)}
+
+/* ---------- faq / sources ---------- */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-family:var(--display);font-size:1.04rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:400 1.2rem/1 var(--mono);color:var(--accent);flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 2px;font-size:.95rem;color:var(--dim);max-width:76ch}
+.src{list-style:none;margin:0;padding:0;font-size:.92rem}
+.src li{padding:9px 0;border-bottom:1px dotted var(--rule)}
+.src b{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--dim);display:block;text-transform:uppercase}
+.warn{border:1px solid var(--accent);background:var(--accent-soft);padding:16px 18px;font-size:.95rem;margin:22px 0 0}
+.warn b{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--accent)}
+footer{margin-top:52px;padding-top:18px;border-top:2px solid var(--ink);font-size:.84rem;color:var(--dim)}
+footer p{margin:0 0 8px;max-width:78ch}
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr}.hero__main{border-right:0;border-bottom:1.5px solid var(--ink)}
+  .calc{grid-template-columns:1fr}.calc__in{border-right:0;border-bottom:1px solid var(--rule)}
+  h1{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">SKM Lab &middot; deadline board &middot; electoral roll</p>
+  <h1>The electoral roll deadline board: which states still accept a claim, and when the final roll is published</h1>
+  <p class="standfirst">Every published date for the roll revision with 1 January 2027 as the qualifying date, in one table, with a live count of the days left in each state's claims-and-objections window. Dates come from Election Commission letters and Chief Electoral Officer notices; each one is listed at the foot of the page with its date.</p>
+  <div class="stamp">
+    <span>Board date <b id="asof">—</b></span>
+    <span>Groups with published dates <b id="grpcount">—</b></span>
+    <span>Next milestone <b id="nextname">—</b></span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero__main">
+    <p class="hero__label">Days to the nearest published milestone</p>
+    <p class="hero__num" id="heroNum">—<small id="heroSub">computing</small></p>
+    <p class="hero__what" id="heroWhat">—</p>
+  </div>
+  <div class="hero__side">
+    <h2>What closes next, in order</h2>
+    <div id="ticker"></div>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2 class="sec">Your state: pick it and read the four dates</h2></div>
+  <div class="calc">
+    <div class="calc__in">
+      <label for="state">State or union territory</label>
+      <select id="state"></select>
+      <p class="hint">The count uses your device's date. Where a state has moved its own dates — Uttar Pradesh and West Bengal both have — the state's own published schedule is used, not the Commission's original letter.</p>
+      <p class="hint"><b>Nothing here says whether you are on the roll.</b> Check that only at <a href="https://electoralsearch.eci.gov.in" rel="noopener nofollow">electoralsearch.eci.gov.in</a>.</p>
+    </div>
+    <div class="calc__out" id="out" aria-live="polite"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2 class="sec">The whole board, group by group</h2></div>
+  <div class="tbl-wrap">
+    <table id="board">
+      <caption>Published schedules only. A dash means the Commission or the state has not published that date. Click a row to load it into the calculator above.</caption>
+      <thead>
+        <tr><th scope="col">Who</th><th scope="col">Draft roll</th><th scope="col">Claims close</th><th scope="col">Disposed by</th><th scope="col">Final roll</th><th scope="col">Claims window</th><th scope="col">Days to close</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2 class="sec">How the numbers on this page are worked out</h2></div>
+  <div class="cols">
+    <div class="box">
+      <h3>Day counts</h3>
+      <p>Every count is a plain subtraction of calendar dates, taken at local midnight: <code>days = milestone − today</code>. A positive number means the date is still ahead; zero means it is today; a negative number means it has passed.</p>
+      <p>No time zones, no rounding, no smoothing. If your device's date is wrong, the count is wrong — that is the only failure mode.</p>
+    </div>
+    <div class="box">
+      <h3>Claims-window used</h3>
+      <p>The share of the filing window that has already gone, so you can see at a glance whether you are early or late:</p>
+      <p><code>used% = elapsed ÷ (elapsed + days left) × 100</code></p>
+      <p>Both inputs carry weight 1; the ratio is scale-free, so a 30-day window and a 60-day window are read the same way.</p>
+    </div>
+    <div class="box">
+      <h3>The act-now index</h3>
+      <p>Our own prioritisation rule, published so you can check it, not a claim about the law. Three inputs, weighted:</p>
+      <p><code>index = 0.5 × P + 0.3 × O + 0.2 × B</code></p>
+      <p><b>P</b> proximity, <code>100 × max(0, 1 − |days to close| ÷ 30)</code>, weight 0.5 — 100 on the closing day, 0 at thirty days away or thirty days past. <b>O</b> openness, 100 while the window is open and 0 once it has shut, weight 0.3. <b>B</b> buffer pressure, <code>100 × max(0, 1 − buffer ÷ 45)</code>, weight 0.2, where buffer is the days the officer has between the claims window closing and the final roll being published.</p>
+    </div>
+  </div>
+  <div class="box" style="margin-top:22px">
+    <h3>One worked sample: Karnataka, read on 16 December 2026</h3>
+    <p>Karnataka's claims window runs 1 December 2026 to 31 December 2026 and its final roll is published 20 January 2027.</p>
+    <ul class="worked" id="sample"></ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2 class="sec">The three things a person actually does</h2></div>
+  <div class="cols">
+    <div class="box">
+      <h3>01 &middot; Check the name</h3>
+      <p>Search the roll by name, by EPIC number or by your assembly segment at <a href="https://electoralsearch.eci.gov.in" rel="noopener nofollow">electoralsearch.eci.gov.in</a>. If the draft roll has you listed, nothing is required of you.</p>
+      <p>If it does not, that is not a deletion order. It is a draft, and a claim is how a missing entry is fixed.</p>
+    </div>
+    <div class="box">
+      <h3>02 &middot; File a claim or an objection</h3>
+      <p>Form 6 for a new entry, Form 7 for an objection, Form 8 for a correction or a shift — filed with the Electoral Registration Officer, or online at <a href="https://voters.eci.gov.in" rel="noopener nofollow">voters.eci.gov.in</a>.</p>
+      <p>File inside your state's window on the board. After it closes, the same forms are still accepted, but they are decided after the final roll is published rather than before it.</p>
+    </div>
+    <div class="box">
+      <h3>03 &middot; Keep the receipt, download the e-EPIC</h3>
+      <p>Every filing returns a reference number. Keep it: it is what an officer needs to trace the application, and it is the only proof of the date you filed.</p>
+      <p>The digital EPIC is downloadable from <a href="https://voters.eci.gov.in" rel="noopener nofollow">voters.eci.gov.in</a> once the entry exists in the roll.</p>
+    </div>
+  </div>
+  <div class="warn">
+    <b>Read this before you rely on a date</b>
+    A state can move its own schedule, and two already have: Uttar Pradesh published its own draft roll on 17 November with claims to 16 December, and West Bengal's draft roll appeared on 15 December with claims to 14 January 2027. Where the two disagree, the Chief Electoral Officer's notice wins over the Commission's original letter. This page reports the published schedule and nothing else: it does not say whether any person is on or off the roll, and it takes no position on any party or any election.
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2 class="sec">Questions the board keeps getting</h2></div>
+  <details open><summary>My state's claims window has closed. Is it too late?</summary>
+  <p>No, but the route changes. Once the window closes, forms are still filed and still decided — only after the final roll is published rather than before it. The entry then appears in the next revision, or by a correction to the roll, so the wait is longer. Filing before the close date is the only way to be inside this revision.</p></details>
+  <details><summary>What does being left out of the draft roll mean?</summary>
+  <p>A draft roll is published so that errors can be caught before the roll is final. An entry can be missing because a form was not processed, because a household was marked absent, shifted, dead or duplicate in a house-to-house check, or because of a data error. None of those is a decision against a person; each is answered by a claim or an objection filed inside the window.</p></details>
+  <details><summary>Where does the final roll appear?</summary>
+  <p>As a PDF on your state's Chief Electoral Officer website, and as a searchable record in the ECI's elector search. The publication date on the board is the date the PDF is released; the search index usually catches up within a day.</p></details>
+  <details><summary>Why do different states have different dates?</summary>
+  <p>The Commission runs the revision in waves. States where a Special Intensive Revision was already under way get a Special Summary Revision on a later schedule, so one letter covers fifteen states and another covers six, and West Bengal was moved again by its own letter. The board keeps the waves separate rather than averaging them.</p></details>
+  <details><summary>Can I file for a family member?</summary>
+  <p>Yes, with their details and the declaration the form asks for. The reference number is issued to the application, so keep one per person.</p></details>
+  <details><summary>How current is this page?</summary>
+  <p>Every date was checked against the source named in the list below on 16 December 2026. The counts move every day; the dates move only when a Commission or a state publishes a new one.</p></details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2 class="sec">Sources, with dates</h2></div>
+  <ul class="src">
+    <li><b>15 October 2026 &middot; Election Commission of India</b>Letter No. 23/2026-ERS to the Chief Electoral Officers of 17 states and UTs: draft roll 12 November 2026, claims 12 November to 11 December 2026, disposal by 28 December 2026, final publication 4 January 2027. <a href="https://www.eci.gov.in/eci/public/api/document?id=17546" rel="noopener nofollow">eci.gov.in document 17546</a></li>
+    <li><b>4 November 2026 &middot; Election Commission of India</b>Letter No. 23/2026-ERS to Arunachal Pradesh, Chandigarh, DNH and DD, Mizoram, Odisha and Sikkim: draft roll 30 November 2026, claims to 30 December 2026, disposal by 16 January 2027, final publication 21 January 2027. <a href="https://www.eci.gov.in/eci/public/api/document?id=17554" rel="noopener nofollow">eci.gov.in document 17554</a></li>
+    <li><b>30 October 2026 &middot; The Indian Express</b>Report on the Commission's 29 October 2026 extension: claims in Delhi, Maharashtra, Telangana, Andhra Pradesh, Haryana and Nagaland extended to 25 November 2026; Delhi's final roll moved to 22 December 2026. <a href="https://indianexpress.com/article/explained/explained-law/eci-sir-deadline-extension-2026-six-states-new-dates-10943333/" rel="noopener nofollow">indianexpress.com</a></li>
+    <li><b>17 November 2026 &middot; Chief Electoral Officer, Uttar Pradesh</b>Press conference: UP draft roll 17 November 2026, claims to 16 December 2026, disposal by 28 December 2026, final roll 4 January 2027.</li>
+    <li><b>27 November 2026 &middot; Election Commission of India</b>Letter setting West Bengal's schedule: draft roll 15 December 2026, claims to 14 January 2027, disposal by 1 February 2027, final roll 8 February 2027.</li>
+    <li><b>2 December 2026 &middot; NetaKaun, state-wise roll table</b>Compiled table of draft, claims, disposal and final dates by state, sourced to the letters above plus the Commission's 16 November 2026 letter for Karnataka and Meghalaya and CEO Telangana memo 868 of 18 November 2026. Third-party compilation, used here only for the rows whose primary letter is listed alongside it. <a href="https://netakaun.com/en/india/voter-list-2027" rel="noopener nofollow">netakaun.com</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Staging page, not published.</b> Built by SKM Lab as a dated board for the 1 January 2027 roll revision. Not affiliated with the Election Commission of India or any state Chief Electoral Officer; every date is quoted from the source named beside it.</p>
+  <p>Found a date that has moved? The board is only as good as its sources. Corrections go to the row and the source list together.</p>
+</footer>
+</div>
+
+<script>
+/* ---------- data: every row is a published schedule, nothing inferred ---------- */
+var GROUPS = {
+  A:  {key:"A",  who:"15 states and UTs: A&amp;N Islands, Assam, Bihar, Chhattisgarh, Goa, Gujarat, Kerala, Lakshadweep, Madhya Pradesh, Manipur, Puducherry, Punjab, Rajasthan, Tamil Nadu, Uttarakhand",
+       draft:"2026-11-12", open:"2026-11-12", close:"2026-12-11", dispose:"2026-12-28", final:"2027-01-04",
+       src:"ECI letter 23/2026-ERS, 15 Oct 2026"},
+  UP: {key:"UP", who:"Uttar Pradesh",
+       draft:"2026-11-17", open:"2026-11-17", close:"2026-12-16", dispose:"2026-12-28", final:"2027-01-04",
+       src:"CEO Uttar Pradesh press conference, 17 Nov 2026"},
+  B:  {key:"B",  who:"6 states and UTs: Arunachal Pradesh, Chandigarh, DNH and Daman and Diu, Mizoram, Odisha, Sikkim",
+       draft:"2026-11-30", open:"2026-11-30", close:"2026-12-30", dispose:"2027-01-16", final:"2027-01-21",
+       src:"ECI letter 23/2026-ERS, 4 Nov 2026"},
+  C:  {key:"C",  who:"Karnataka, Meghalaya",
+       draft:"2026-12-01", open:"2026-12-01", close:"2026-12-31", dispose:"2027-01-14", final:"2027-01-20",
+       src:"ECI letter, 16 Nov 2026 (via NetaKaun table, 2 Dec 2026)"},
+  WB: {key:"WB", who:"West Bengal",
+       draft:"2026-12-15", open:"2026-12-15", close:"2027-01-14", dispose:"2027-02-01", final:"2027-02-08",
+       src:"ECI letter, 27 Nov 2026"},
+  DL: {key:"DL", who:"Delhi (NCT)",
+       draft:null, open:null, close:"2026-11-25", dispose:null, final:"2026-12-22",
+       src:"ECI extension of 29 Oct 2026, reported 30 Oct 2026; final date per CEO Delhi press note, 2 Dec 2026"},
+  TG: {key:"TG", who:"Telangana (qualifying date 1 October 2026)",
+       draft:"2026-08-17", open:"2026-08-17", close:"2026-10-07", dispose:"2026-12-15", final:"2026-12-22",
+       src:"CEO Telangana SIR-2026 page and memo 868, 18 Nov 2026"}
+};
+var PENDING = [
+  {key:"P1", who:"Andhra Pradesh, Haryana, Jharkhand, Maharashtra, Nagaland",
+   note:"Special Intensive Revision still under way; the revision schedule is to be announced. No date is published, so none is shown."},
+  {key:"P2", who:"Tripura",
+   note:"The Special Intensive Revision begins 26 December 2026; the draft, claims and final dates are not yet published."},
+  {key:"P3", who:"Himachal Pradesh, Jammu and Kashmir, Ladakh",
+   note:"The Commission's 4 November 2026 letter says the schedule will be set with the weather in mind. Nothing published yet."}
+];
+var STATE_MAP = [
+  ["Andaman and Nicobar Islands","A"],["Assam","A"],["Bihar","A"],["Chhattisgarh","A"],["Goa","A"],
+  ["Gujarat","A"],["Kerala","A"],["Lakshadweep","A"],["Madhya Pradesh","A"],["Manipur","A"],
+  ["Puducherry","A"],["Punjab","A"],["Rajasthan","A"],["Tamil Nadu","A"],["Uttarakhand","A"],
+  ["Uttar Pradesh","UP"],
+  ["Arunachal Pradesh","B"],["Chandigarh","B"],["Dadra and Nagar Haveli and Daman and Diu","B"],
+  ["Mizoram","B"],["Odisha","B"],["Sikkim","B"],
+  ["Karnataka","C"],["Meghalaya","C"],
+  ["West Bengal","WB"],["Delhi (NCT)","DL"],["Telangana","TG"],
+  ["Andhra Pradesh","P1"],["Haryana","P1"],["Jharkhand","P1"],["Maharashtra","P1"],["Nagaland","P1"],
+  ["Tripura","P2"],
+  ["Himachal Pradesh","P3"],["Jammu and Kashmir","P3"],["Ladakh","P3"]
+];
+
+/* ---------- date helpers: calendar-day arithmetic, no time zones ---------- */
+function ymd(d){ return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); }
+function parse(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+function todayUTC(){ return ymd(new Date()); }
+function daysTo(s){ if(!s) return null; return Math.round((parse(s) - todayUTC()) / 86400000); }
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmt(s){ if(!s) return "—"; var p = s.split("-"); return (+p[2]) + " " + MON[+p[1]-1] + " " + p[0]; }
+function fmtShort(s){ if(!s) return "—"; var p = s.split("-"); return (+p[2]) + " " + MON[+p[1]-1]; }
+function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+function r1(x){ return Math.round(x*10)/10; }
+
+/* ---------- the model ---------- */
+function model(g){
+  var dc = daysTo(g.close), df = daysTo(g.final);
+  var openSpan = (g.open && g.close) ? Math.round((parse(g.close)-parse(g.open))/86400000) : null;
+  var elapsed = (g.open && g.close) ? Math.round((todayUTC()-parse(g.open))/86400000) : null;
+  var buffer = (g.close && g.final) ? Math.round((parse(g.final)-parse(g.close))/86400000) : null;
+  var usedPct = (openSpan && elapsed !== null) ? clamp01(elapsed/openSpan)*100 : null;
+  var P = (dc === null) ? null : 100 * clamp01(1 - Math.abs(dc)/30);
+  var O = (dc === null) ? null : (dc >= 0 ? 100 : 0);
+  var B = (buffer === null) ? null : 100 * clamp01(1 - buffer/45);
+  var idx = (P === null || O === null || B === null) ? null : 0.5*P + 0.3*O + 0.2*B;
+  return {dc:dc, df:df, openSpan:openSpan, elapsed:elapsed, buffer:buffer, usedPct:usedPct, P:P, O:O, B:B, idx:idx};
+}
+function statusOf(g){
+  var dc = daysTo(g.close), df = daysTo(g.final);
+  if(df !== null && df < 0) return {cls:"none", txt:"Final roll out"};
+  if(dc === null) return {cls:"wait", txt:"Date not published"};
+  if(dc > 0) return {cls:"open", txt:"Open"};
+  if(dc === 0) return {cls:"open", txt:"Closes today"};
+  return {cls:"shut", txt:"Closed"};
+}
+function verdict(m, g){
+  if(m.dc === null) return "No claims date has been published for this group, so there is nothing to count down. Watch the Chief Electoral Officer's site.";
+  if(m.dc > 0) return "The claims and objections window is <b>open</b> and closes in <b>" + m.dc + " day" + (m.dc===1?"":"s") + "</b>. Anything filed before " + fmt(g.close) + " is decided before the final roll is published on " + fmt(g.final) + ".";
+  if(m.dc === 0) return "The claims and objections window <b>closes today</b>. A filing made today is inside this revision; one made tomorrow is not.";
+  return "The claims window <b>closed " + Math.abs(m.dc) + " day" + (Math.abs(m.dc)===1?"":"s") + " ago</b>. Forms are still accepted, but they are decided after " + fmt(g.final) + ", not before it.";
+}
+
+/* ---------- render: ticker + hero ---------- */
+function milestones(){
+  var out = [];
+  Object.keys(GROUPS).forEach(function(k){
+    var g = GROUPS[k], m = model(g);
+    if(m.dc !== null) out.push({name:"Claims close", who:g.who.split(":")[0].split(",")[0], date:g.close, d:m.dc, key:k});
+    if(m.df !== null) out.push({name:"Final roll", who:g.who.split(":")[0].split(",")[0], date:g.final, d:m.df, key:k});
+  });
+  return out;
+}
+function renderTop(){
+  var ms = milestones();
+  var future = ms.filter(function(x){ return x.d >= 0; }).sort(function(a,b){ return a.d - b.d; });
+  var past = ms.filter(function(x){ return x.d < 0; }).sort(function(a,b){ return b.d - a.d; });
+  var next = future[0];
+  document.getElementById("asof").textContent = fmt(new Date().toISOString().slice(0,10));
+  document.getElementById("grpcount").textContent = Object.keys(GROUPS).length;
+  if(next){
+    document.getElementById("nextname").textContent = next.name + " · " + next.who;
+    document.getElementById("heroNum").innerHTML = next.d + "<small>days to " + next.name.toLowerCase() + " · " + next.who + "</small>";
+    document.getElementById("heroWhat").innerHTML = "The next date on the board is <b>" + next.name.toLowerCase() + "</b> for " + next.who + " on " + fmt(next.date) + ". Counted from today, " + fmt(new Date().toISOString().slice(0,10)) + ".";
+  } else {
+    document.getElementById("heroNum").innerHTML = "0<small>no future milestone on the board</small>";
+    document.getElementById("heroWhat").textContent = "Every published date on this board has passed. A new schedule has not been issued.";
+  }
+  var tick = document.getElementById("ticker");
+  tick.innerHTML = "";
+  future.slice(0,6).forEach(function(x){
+    var row = document.createElement("div"); row.className = "tick";
+    row.innerHTML = "<span>" + x.name + " · " + x.who + "<br><span class='small'>" + fmt(x.date) + "</span></span><span>" + x.d + " d</span>";
+    tick.appendChild(row);
+  });
+  if(!future.length){ tick.innerHTML = "<div class='tick'><span>Nothing ahead.</span><span>—</span></div>"; }
+}
+
+/* ---------- render: table ---------- */
+function renderTable(){
+  var tb = document.getElementById("rows"); tb.innerHTML = "";
+  Object.keys(GROUPS).forEach(function(k){
+    var g = GROUPS[k], m = model(g), st = statusOf(g);
+    var tr = document.createElement("tr"); tr.setAttribute("data-key", k);
+    tr.innerHTML =
+      "<td class='who'>" + g.who + "<br><span class='small'>" + g.src + "</span></td>" +
+      "<td class='date'>" + fmt(g.draft) + "</td>" +
+      "<td class='date'>" + fmt(g.close) + "</td>" +
+      "<td class='date'>" + fmt(g.dispose) + "</td>" +
+      "<td class='date'>" + fmt(g.final) + "</td>" +
+      "<td><span class='chip " + st.cls + "'>" + st.txt + "</span></td>" +
+      "<td class='days'>" + (m.dc === null ? "—" : (m.dc >= 0 ? m.dc + " d" : "+" + Math.abs(m.dc) + " d ago")) + "</td>";
+    tr.addEventListener("click", function(){ document.getElementById("state").value = k; renderOut(); window.scrollTo({top:0,behavior:"smooth"}); });
+    tb.appendChild(tr);
+  });
+  PENDING.forEach(function(p){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td class='who'>" + p.who + "<br><span class='small'>" + p.note + "</span></td>" +
+      "<td class='date'>—</td><td class='date'>—</td><td class='date'>—</td><td class='date'>—</td>" +
+      "<td><span class='chip wait'>Not published</span></td><td class='days'>—</td>";
+    tb.appendChild(tr);
+  });
+}
+
+/* ---------- render: calculator ---------- */
+function renderOut(){
+  var k = document.getElementById("state").value, out = document.getElementById("out");
+  if(k.indexOf("P") === 0){
+    var p = PENDING.filter(function(x){ return x.key === k; })[0];
+    out.innerHTML = "<p class='verdict'>" + p.who + " has no published claims or final-roll date yet.</p><p class='hint'>" + p.note +
+      " A countdown cannot be computed from a date that does not exist, so this page shows none rather than an estimate.</p>";
+    return;
+  }
+  var g = GROUPS[k], m = model(g), st = statusOf(g);
+  var cells =
+    cell("Draft roll", fmt(g.draft), g.draft ? (daysTo(g.draft) >= 0 ? "in " + daysTo(g.draft) + " d" : Math.abs(daysTo(g.draft)) + " d ago") : "not published") +
+    cell("Claims close", fmt(g.close), m.dc === null ? "—" : (m.dc >= 0 ? m.dc + " days left" : Math.abs(m.dc) + " days past")) +
+    cell("Disposed by", fmt(g.dispose), g.dispose ? (daysTo(g.dispose) >= 0 ? "in " + daysTo(g.dispose) + " d" : Math.abs(daysTo(g.dispose)) + " d ago") : "not published") +
+    cell("Final roll", fmt(g.final), m.df === null ? "—" : (m.df >= 0 ? "in " + m.df + " days" : Math.abs(m.df) + " days ago"));
+  var bars = "";
+  if(m.idx !== null){
+    bars =
+      bar("Proximity", m.P, 0.5, "w1") +
+      bar("Openness", m.O, 0.3, "w2") +
+      bar("Buffer pressure", m.B, 0.2, "w3") +
+      "<p class='weights'>index = 0.5 &times; " + r1(m.P) + " + 0.3 &times; " + r1(m.O) + " + 0.2 &times; " + r1(m.B) +
+      " = " + r1(m.idx) + " &nbsp;→&nbsp; " + Math.round(m.idx) + "/100</p>";
+  }
+  out.innerHTML =
+    "<p class='verdict'>" + verdict(m, g) + "</p>" +
+    "<div class='readout'>" + cells + "</div>" +
+    "<div class='index'><div class='index__top'><span class='index__label'>Act-now index &middot; our rule, not the law</span>" +
+    "<span class='index__score'>" + (m.idx === null ? "—" : Math.round(m.idx)) + "<small>/100</small></span></div>" +
+    bars + "</div>" +
+    "<p class='hint'>Source for this row: " + g.src + ". Claims window used: " +
+    (m.usedPct === null ? "not computable, the opening date is not published" : r1(m.usedPct) + "% of " + m.openSpan + " days" +
+      " (" + m.elapsed + " elapsed, " + Math.max(0, m.openSpan - m.elapsed) + " to go)") + ".</p>";
+}
+function cell(k, v, d){
+  return "<div><p class='ro__k'>" + k + "</p><p class='ro__v'>" + v + "</p><p class='ro__d'>" + d + "</p></div>";
+}
+function bar(name, val, weight, cls){
+  return "<div class='bar'><span>" + name + " &times;" + weight + "</span><div class='track'><div class='fill " + cls + "' style='width:" + r1(val) + "%'></div></div><b>" + r1(val) + "</b></div>";
+}
+
+/* ---------- worked sample, printed from the same functions ---------- */
+function renderSample(){
+  var g = GROUPS.C, m = model(g), ul = document.getElementById("sample");
+  var rows = [
+    ["elapsed days in the window (1 Dec to 16 Dec)", m.elapsed],
+    ["days left in the window (16 Dec to 31 Dec)", m.dc],
+    ["window used = " + m.elapsed + " ÷ (" + m.elapsed + " + " + m.dc + ") × 100", r1(m.usedPct) + "%"],
+    ["buffer = 31 Dec 2026 to 20 Jan 2027", m.buffer + " days"],
+    ["P = 100 × max(0, 1 − |" + m.dc + "| ÷ 30)", r1(m.P)],
+    ["O = 100, the window is still open", r1(m.O)],
+    ["B = 100 × max(0, 1 − " + m.buffer + " ÷ 45)", r1(m.B)],
+    ["index = 0.5×" + r1(m.P) + " + 0.3×" + r1(m.O) + " + 0.2×" + r1(m.B), r1(m.idx) + " → " + Math.round(m.idx)]
+  ];
+  ul.innerHTML = rows.map(function(r){ return "<li><span>" + r[0] + "</span><b>" + r[1] + "</b></li>"; }).join("");
+}
+
+/* ---------- boot ---------- */
+(function(){
+  var sel = document.getElementById("state");
+  STATE_MAP.forEach(function(pair){
+    var o = document.createElement("option"); o.value = pair[1]; o.textContent = pair[0]; sel.appendChild(o);
+  });
+  sel.value = "UP";
+  sel.addEventListener("change", renderOut);
+  renderTop(); renderTable(); renderOut(); renderSample();
+})();
+</script>
+</body>
+</html>

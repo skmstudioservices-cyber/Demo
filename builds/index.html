@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Seven roll schedules, four dates each &mdash; and the one number that changes every day</h2><span class="pill">staging</span></div>
+      <p class="concept">The Commission's 15 October 2026 letter put 17 states and union territories on one schedule; two of them have since moved, six more are on a 4 November schedule, and five states have published nothing at all. Pick a state and the page prints its draft-roll date, the last day for a claim or objection, the disposal date and the final-roll date, with the days left in the window, the share of the window already gone, and a published act-now index of 0.5 &times; proximity + 0.3 &times; openness + 0.2 &times; buffer pressure. Uttar Pradesh closes today, 16 December 2026; West Bengal runs to 14 January 2027 (digipincode-india)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/electoral-roll-deadline/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-02-08 (West Bengal's final roll)</dd></div>
+        <div><dt>Computes</dt><dd>days_left = milestone &minus; today in calendar days at local midnight &middot; used% = elapsed &divide; (elapsed + days_left) &times; 100 &middot; index = 0.5 &times; proximity + 0.3 &times; openness + 0.2 &times; buffer, proximity = 100 &times; max(0, 1 &minus; |days_left|/30), openness = 100 while days_left &ge; 0 else 0, buffer = 100 &times; max(0, 1 &minus; (final &minus; close)/45)</dd></div>
+        <div><dt>Sample</dt><dd>Karnataka read on 2026-12-16, claims 1&ndash;31 Dec 2026, final roll 20 Jan 2027: elapsed 15, days_left 15 &rarr; used 15&divide;30 = <b>50.0%</b>; buffer 20 d; proximity 100&times;(1&minus;0.5) = <b>50.0</b>, openness <b>100</b>, buffer 100&times;(1&minus;0.444) = <b>55.6</b> &rarr; 0.5&times;50.0 + 0.3&times;100 + 0.2&times;55.6 = 25.0 + 30.0 + 11.1 = <b>66.1 &rarr; 66/100</b>. Uttar Pradesh the same day: days_left 0, buffer 19 &rarr; 50 + 30 + 11.6 = <b>91.6 &rarr; 92/100</b></dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/sir-roll-deadline-board/">Open build</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/spec.md">Spec</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/draft.md">Draft</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/sir-roll-deadline-board/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>777 days at 6.75%, or five years at 6.05% &mdash; SBI's own two numbers, to the rupee</h2><span class="pill">staging</span></div>
       <p class="concept">SBI introduced Sapta Nidhi-777 at 6.75% on 15 December 2026 and left its five-year card rate at 6.05%. Enter an amount and a category: the page prices every SBI tenor with quarterly compounding on completed quarters, prints the effective annual yield and the real yield after November's 6.17% CPI, then solves the reinvestment rate the 444-day Amrit Vrishti needs on the 333 days in between to beat the 777-day scheme &mdash; and shows SBI mid-table against four banks that moved in the same fortnight (skmtools)</p>
       <dl>
