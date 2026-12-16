@@ -1,6 +1,6 @@
 # The 16 December Brussels signature - India-EU FTA in one table (NEW NICHE: trade documents)
 
-**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 4/10 · **Tier:** T2 · **Window:** 3 days
+**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 6/10 (raised from 4 on 16 December 2026) · **Tier:** T2 · **Window:** 3 days
 **Notion card:** https://app.notion.com/p/436d732a925f8197bef8d60294812101
 **Source trend:** https://www.educationtimes.com/news-current-affairs-today-15-december-2026-important-national-and-international-news-updates/articleshow/136739041.cms (2026-12-14)
 
@@ -57,4 +57,8 @@ A trade agreement is a legal instrument - never summarise tariff lines from news
 
 ## Revival score
 
-**4/10** — 4: the timing was impossible this week, but the text outlives the news. If a trade or exporter niche is ever opened, this is its founding reference page. Not before.
+**6/10** — raised from 4 on 16 December 2026, the day the deal was signed in Brussels. The fix line was "build it in January from the published text"; the text now exists, so the blocker has moved from timing to hosting. Still no trade site, so it ships only if one is opened.
+
+## 16 December 2026 update
+
+Signed in Brussels today in the presence of PM Modi and European Commission President Ursula von der Leyen. The EU Council authorised signature on 9 December 2026 and authorised provisional application pending internal procedures; Piyush Goyal expects the agreement in force early 2027 (Hindustan Times, 16 December 2026). The commerce ministry factsheet figures are now public: preferential access on 97% of EU tariff lines covering 99.5% of India's exports by value, duties to zero on 90.7% of those on entry into force, about $33bn of exports now facing 4-26% duty entering duty-free on day one. **The tariff table is now buildable; the missing piece is a host site, not a date.**
