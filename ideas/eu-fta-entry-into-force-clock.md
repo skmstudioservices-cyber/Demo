@@ -2,7 +2,7 @@
 
 **Verdict given:** PARK · **Notion score:** 30/45 · **Revival score:** 7/10
 **Tier:** T2 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 180 days
-**Notion card:** https://app.notion.com/p/430d732a925f817381c8d0851b5433ed (parent: India–EU FTA landed-cost calculator)
+**Notion card:** https://app.notion.com/p/438d732a925f8122b3ccd202f795920f
 **Source trend:** https://www.hindustantimes.com/ht-explainers/indiaeu-fta-to-be-signed-today-what-exporters-gain-and-what-stays-out-101797398892077.html (2026-12-09)
 
 ## Where it would live
