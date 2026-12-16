@@ -1,7 +1,7 @@
 # The statement on origin — one line on an Indian exporter's invoice, and no site in the portfolio to hold it
 
 **Verdict given:** WEAK · **Original score:** 30/45 · **Revival:** 4/10
-**Tier:** T1 · **Window:** 45 days · **Type:** New niche · **Notion:** https://app.notion.com/p/438d732a925f819b96c4ce595fdf2d28
+**Tier:** T1 · **Window:** 45 days · **Type:** New niche · **Notion:** https://app.notion.com/p/438d732a925f81de80e7d1c09a6157bc
 **Source trend:** https://www.hindustantimes.com/ht-explainers/indiaeu-fta-to-be-signed-today-what-exporters-gain-and-what-stays-out-101797398892077.html (2026-12-16)
 
 ## Where it would live
