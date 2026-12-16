@@ -1,6 +1,6 @@
 # IPL 2027 opens 27 March, not 10 March — 74 matches and no cricket surface
 
-**Verdict:** PARK · **Original score:** 24/45 · **Revival:** 5/10 · **Tier:** T2 · **Window:** 90 days
+**Verdict:** PARK · **Original score:** 24/45 · **Revival:** 6/10 · **Tier:** T2 · **Window:** 90 days
 **Notion card:** https://app.notion.com/p/42fd732a925f812eb8c0fccd4591ca6f
 **Source trend:** https://indianexpress.com/article/sports/cricket/gen-z-focused-ipl-set-to-start-on-march-27-11007169/ (2026-12-15)
 
@@ -62,3 +62,15 @@ Low on brand safety, high on accuracy: the 27 March date is reported, not offici
 ## Revival score
 
 **5/10** — the event is real, dated and large, and the venue-city shape is one the portfolio builds well; but there is no host site, the date is 101 days out and has already moved once, and the competitive set is the strongest in Indian sport. Worth revisiting in late February only if a cricket or sports property exists by then.
+
+## Update — 16 December 2026
+
+Two facts landed after this record was written, and both move the score up one point to **6/10**.
+
+- **The season window is now fixed, not just the start.** IPL 2027 runs **27 March to 30 May 2027**, confirmed to the ten franchises at the 15 December meeting in Goa (Cricbuzz, 16 Dec 2026, https://www.cricbuzz.com/cricket-news/141301/ipl-2027-to-begin-on-march-27 ; Cricinfo, 16 Dec 2026, https://www.cricinfo.com/story/ipl-2027-to-be-played-from-march-27-to-may-30-1567174 ). The 30 May final is the first published end date and it makes the build window measurable: a page live by 24 March has nine weeks of season to collect.
+- **A new venue with no page anywhere.** The PTI report of 16 December says the new Varanasi stadium will host one or two Lucknow Super Giants home games — an IPL debut city, which is the only genuinely uncrowded venue query in the 2027 season (News18/PTI, 16 Dec 2026, https://www.news18.com/agency-feeds/ipl-to-begin-on-march-27-varanasi-set-for-hosting-debut-10469268.html ).
+- **PSL overlaps it.** PSL 2027 runs 18 March to 2 May (ABP Live, 16 Dec 2026), so the venue-to-bed shape could serve both calendars — filed separately at `psl-2027-march-may-cricket-window`.
+
+The card's due date moved from 2027-03-07 (event minus 3 on the old 10 March date) to **2027-03-24**, and its source is now the Cricbuzz report of the franchise briefing.
+
+**Revisit:** 2027-02-20, unchanged. The blocker is still the host site, not the date.
