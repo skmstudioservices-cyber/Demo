@@ -28845,5 +28845,105 @@
   "source_trend": "WBPSC Stenographer examination on 17 January 2027 in Kolkata, Advertisement 04/2025",
   "notion": "https://app.notion.com/p/438d732a925f8163be73c43fc69070d6",
   "revival_reason": "3/10. Only worth building as part of a West Bengal centre board. On its own it is the second thin card for the same missing surface, which is a pattern the radar should stop repeating."
+ },
+ {
+  "slug": "sbi-benchmark-passthrough-board",
+  "title": "Four banks, one repo hike — who passed the 50 basis points through first",
+  "verdict": "PARK",
+  "notion_score": 34,
+  "revival": 6,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "banksnearme — city and branch pages, as the rate surface the near-me cluster already owns",
+  "how_works": "SBI moved EBLR and RLLR by 50 bps on 15 December 2026; the borrower's real question is whether HDFC, ICICI and Kotak did the same, on what date, and by how much. A bank x benchmark x effective-date board, sorted by the date each bank moved rather than the size of the move.",
+  "build": "8 hours. Four banks, three benchmarks each, one effective date per cell. The arithmetic is one column of basis points; the work is reading four rate cards on the same day and dating every row.",
+  "build_hours": 8,
+  "money": "Mid. banksnearme city pages carry branch listings and listing enquiries; a rate comparison pulls a borrower close to a decision. No direct affiliate path.",
+  "pros": [
+   "Comparison tables are the shape that earns links in personal finance",
+   "Every cell is a published rate with a date, so the page cannot be wrong, only late",
+   "The SBI Reset Board already proves the format and the arithmetic"
+  ],
+  "cons": [
+   "Needs a second bank to move before there is a comparison at all",
+   "Blocker is data collection, not build: four rate cards re-read daily while the story is live",
+   "A stale comparison is worse than none — it will be quoted for months after it expires"
+  ],
+  "fix": "Build it only when a second bank reprices, and order the rows by the date each bank moved. That ordering turns a commodity table into the only page that answers who blinked first.",
+  "reuse_as": "A permanent 'which bank repriced when' reference table, refreshed at each MPC, linked from every banksnearme city page.",
+  "revisit_after": "2027-02-10",
+  "keywords": "which banks raised home loan rates december 2026 | hdfc vs sbi home loan rate after repo hike | bank eblr change date list | who passed on repo hike first | home loan rate comparison december 2026",
+  "data_needed": "Four banks' published EBLR/RLLR/MCLR rate cards with effective dates, captured the same day. SBI's is live at sbi.bank.in (updated 14 December 2026); the other three need their own rate-card pages, not news summaries.",
+  "risk": "Arithmetic and published rates only. Never rank banks as best and never imply a switch is advisable.",
+  "source_trend": "https://m.economictimes.com/wealth/borrow/higher-emis-ahead-on-sbi-loans-state-bank-of-india-hikes-eblr-rllr-and-mclr-rates-check-latest-lending-interest-rates/amp_articleshow/136749324.cms",
+  "notion_url": "https://app.notion.com/p/423d732a925f817ebe69e46b27bb10f5"
+ },
+ {
+  "slug": "sbi-legacy-base-rate-loans",
+  "title": "The SBI loans still priced off a benchmark the bank no longer advertises",
+  "verdict": "WEAK",
+  "notion_score": 26,
+  "revival": 3,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 21,
+  "site": "skmtools, as an explainer attached to the SBI Reset Board rather than a page of its own",
+  "how_works": "SBI set its base rate at 10.20% and BPLR at 14.95% from 15 December 2026. Both are legacy benchmarks still carrying old loans; an explainer would tell a borrower how to read 'base rate + spread' on a sanction letter.",
+  "build": "4 hours. One page, three definitions, one worked example — except the worked example cannot be built, which is the whole problem.",
+  "build_hours": 4,
+  "money": "Very weak. The audience is small, ageing and not shopping, and the skmtools audit enquiry is not a fit.",
+  "pros": [
+   "Real published numbers: base rate 10.20%, BPLR 14.95% (Economic Times, 15 December 2026)",
+   "Legacy benchmark questions are under-served and exact-match"
+  ],
+  "cons": [
+   "No outlet published the prior base rate or BPLR, so no delta can be stated — numbers but no story",
+   "Very low search volume and almost no commercial intent",
+   "A base-rate explainer invites 'should I convert to EBLR', which is advice the portfolio must not give"
+  ],
+  "fix": "Do not build it as a page. If a delta is ever published, check the Wayback Machine for SBI's rate card on 14 December 2026 first; a dated prior figure makes it a one-row addition to the reset board.",
+  "reuse_as": "A two-sentence FAQ answer inside the SBI Reset Board explaining why the base rate and BPLR rows carry no delta.",
+  "revisit_after": "never",
+  "keywords": "sbi base rate 10.20 | sbi bplr 14.95 | base rate vs eblr which is better | sbi legacy loan base rate spread",
+  "data_needed": "SBI's base rate and BPLR on 14 December 2026, from the bank's own rate-card archive. No prior figure is published in the 15 December coverage.",
+  "risk": "Low defamation risk, high advice risk. Any framing of 'should I move off the base rate' is financial advice.",
+  "source_trend": "https://m.economictimes.com/wealth/borrow/higher-emis-ahead-on-sbi-loans-state-bank-of-india-hikes-eblr-rllr-and-mclr-rates-check-latest-lending-interest-rates/amp_articleshow/136749324.cms",
+  "notion_url": "https://app.notion.com/p/423d732a925f817ebe69e46b27bb10f5"
+ },
+ {
+  "slug": "repo-hike-emi-delta-4dec",
+  "title": "If the repo goes to 6.00% on 4 December — the EMI delta table by loan size",
+  "verdict": "PARK",
+  "notion_score": 40,
+  "revival": 4,
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 10,
+  "site": "skmtools, as a loan-size ladder — Rs 20 lakh, 30 lakh, 50 lakh, 75 lakh, 1 crore — priced before and after the 4 December 2026 repo move",
+  "how_works": "A pre-MPC card written to publish the moment the repo decision landed: a five-row table of EMI before and after, by loan size and tenure. The MPC happened, the repo went from 5.50% to 6.00%, and the SBI Reset Board now carries the borrower-level consequence with real published rates.",
+  "build": "3 hours. Five principals x three tenures, one EMI formula. It was cheap; it is now redundant.",
+  "build_hours": 3,
+  "money": "Mid. Same skmtools audit enquiry path as the reset board, but the demand for 'EMI after repo hike' was concentrated in the 48 hours after 4 December and is now answered by the SBI-specific page.",
+  "pros": [
+   "The strongest keyword shape in the portfolio: a dated number and a decision attached to it",
+   "A loan-size ladder is a useful preset layer on any EMI calculator"
+  ],
+  "cons": [
+   "The window closed on 14 December 2026 — ten days after the decision",
+   "The SBI Reset Board supersedes it with actual published benchmark rates rather than an assumed pass-through",
+   "Two pages answering the same query split their own authority"
+  ],
+  "fix": "Do not ship it as a page. Fold the loan-size ladder into the reset board as a row of one-tap presets, so a reader can jump to their own principal instead of typing it.",
+  "reuse_as": "A preset row (Rs 20L / 30L / 50L / 75L / 1Cr) on the SBI Reset Board.",
+  "revisit_after": "2027-02-10",
+  "keywords": "emi after repo hike calculator | home loan emi increase 50 bps | emi on 50 lakh after repo rate hike | repo rate hike emi table",
+  "data_needed": "Nothing new — the formula and the presets. The reset board already carries the rates.",
+  "risk": "Arithmetic only. The card was written against an assumed pass-through, which is why it must not ship as a forecast: the actual pass-through differed by benchmark.",
+  "source_trend": "https://www.rbi.org.in/",
+  "notion_url": "https://app.notion.com/p/423d732a925f817ebe69e46b27bb10f5"
  }
 ]

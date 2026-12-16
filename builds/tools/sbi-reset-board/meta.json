@@ -1,0 +1,30 @@
+{
+  "slug": "sbi-reset-board",
+  "title": "The SBI Reset Board",
+  "concept": "The 15 December reset board — which SBI loans actually got dearer, and by how much (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/sbi-reset-board/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-16",
+  "publish_by": "2026-12-17",
+  "hard_stop": "2027-01-05",
+  "source_trend": "https://m.economictimes.com/wealth/borrow/higher-emis-ahead-on-sbi-loans-state-bank-of-india-hikes-eblr-rllr-and-mclr-rates-check-latest-lending-interest-rates/amp_articleshow/136749324.cms",
+  "source_date": "2026-12-15",
+  "formula": "EMI = P*r*(1+r)^n/((1+r)^n-1), r = annual rate/1200; months to clear at the new rate with the old EMI n' = -ln(1 - P*r'/EMI_old)/ln(1+r'); extra cost with tenure held = (EMI_new - EMI_old)*n; extra cost with EMI held = EMI_old*(n'-n); board row = same loan re-priced at each of SBI's ten benchmark lines, spread over the benchmark held constant",
+  "sample_run": "P = 50,00,000, n = 240, 1-year MCLR 8.85% -> 8.95%. r = 0.007375, (1+r)^240 = 5.8379. EMI = 5,000,000 x 0.007375 x 5.8379 / 4.8379 = 44,505.08 -> Rs 44,505. At 8.95%: 44,825.64 -> Rs 44,826. Delta = +Rs 320.56/month = Rs 76,934 over 240 months. Holding the EMI at 44,505 at 8.95% gives n' = 244.89 months, +4.89 months, Rs 2,17,435 of extra payments. Same loan on EBLR 8.15% -> 8.65%: 42,289.97 -> 43,867.01, +Rs 1,577.04/month. Weights at the sample point: 1 bp = +Rs 32.11/month, Rs 1 lakh principal = +Rs 896.51/month, 12 more months = -Rs 759.46/month.",
+  "self_contained": true,
+  "external_requests": [
+    "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Space+Mono:wght@400;700&display=swap"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools as /sbi-reset-board/ with the noindex meta removed, add the site's own header, analytics and the FAQPage + WebApplication + Dataset JSON-LD from spec.md, and link it from the skmtools tools index and the banksnearme city pages. Re-date the rate table at each MPC (next: 3-5 Feb 2027) by editing the BENCH object at the top of the inline script.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

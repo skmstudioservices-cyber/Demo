@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>SBI moved two benchmarks by 50 basis points and seven by 10 &mdash; the same &#8377;50 lakh loan, five times apart</h2><span class="pill">staging</span></div>
+      <p class="concept">SBI raised EBLR 8.15% &rarr; 8.65% and RLLR 7.75% &rarr; 8.25%, but moved its seven MCLR tenures by only 10&ndash;15 bps, effective 15 December 2026. Pick your benchmark line, outstanding principal, months left and next reset date: the page runs the same loan against all ten benchmark lines, prints the EMI before and after, the months added if you hold the EMI, the extra interest either way, and the days you still pay the old rate &mdash; then shows every intermediate step of the formula (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-reset-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-05 (then refresh at the 3&ndash;5 Feb 2027 MPC)</dd></div>
+        <div><dt>Computes</dt><dd>EMI = P &times; r &times; (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), r = annual &divide; 1200 &middot; months to clear at the new rate with the old EMI n&prime; = &minus;ln(1 &minus; P&middot;r&prime;/EMI) / ln(1+r&prime;) &middot; extra, tenure held = (EMI&prime; &minus; EMI) &times; n &middot; extra, EMI held = EMI &times; (n&prime; &minus; n) &middot; board row = the same loan re-priced at each benchmark, spread held constant</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;50,00,000 over 240 months, 1-year MCLR 8.85% &rarr; 8.95%: EMI <b>&#8377;44,505</b> &rarr; <b>&#8377;44,826</b>, <b>+&#8377;321/month</b>, &#8377;76,934 extra over the term; hold the EMI and it clears in 244.89 months, <b>+5 months</b>, &#8377;2,17,435 more paid. Same loan on EBLR 8.15% &rarr; 8.65%: &#8377;42,290 &rarr; &#8377;43,867, <b>+&#8377;1,577/month</b>. Weights at the sample point: 1 bp &rarr; +&#8377;32.11/month, &#8377;1 lakh principal &rarr; +&#8377;896.51/month, 12 more months &rarr; &minus;&#8377;759.46/month</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/sbi-reset-board/">Open build</a>
+        <a href="/builds/tools/sbi-reset-board/spec.md">Spec</a>
+        <a href="/builds/tools/sbi-reset-board/draft.md">Draft</a>
+        <a href="/builds/tools/sbi-reset-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/sbi-reset-board/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Seven roll schedules, four dates each &mdash; and the one number that changes every day</h2><span class="pill">staging</span></div>
       <p class="concept">The Commission's 15 October 2026 letter put 17 states and union territories on one schedule; two of them have since moved, six more are on a 4 November schedule, and five states have published nothing at all. Pick a state and the page prints its draft-roll date, the last day for a claim or objection, the disposal date and the final-roll date, with the days left in the window, the share of the window already gone, and a published act-now index of 0.5 &times; proximity + 0.3 &times; openness + 0.2 &times; buffer pressure. Uttar Pradesh closes today, 16 December 2026; West Bengal runs to 14 January 2027 (digipincode-india)</p>
       <dl>
