@@ -1,7 +1,7 @@
 # IPL 2027 auction squad-gap analyser - 282 names for 66 slots, six days out, and no cricket site to hold it
 
-**Verdict given:** PARK · **Original score:** 34/45 · **Revival:** 5/10
-**Tier:** T2 · **Window:** 6 days · **Type:** New niche · **Notion:** https://app.notion.com/p/423d732a925f812e9810ebe229bc7036
+**Verdict given:** PARK · **Original score:** 26/45 · **Revival:** 2/10
+**Tier:** T2 · **Window:** 0 days (closed) · **Type:** New niche · **Notion:** https://app.notion.com/p/423d732a925f812e9810ebe229bc7036
 
 ## Where it would live
 
@@ -63,3 +63,7 @@ a squad-gap analyser template: retained list plus open slots plus a filterable p
 ## Source trend
 
 https://www.iplt20.com/news/article/tata-ipl-2027-player-auction-list-announced
+
+## Re-score, 16 December 2026
+
+The auction began at 11:00 IST today at ITC Grand Goa, so the window this brief was written for has closed: 282 players, 74 overseas, 66 slots of which 25 overseas, combined remaining purse Rs 295.60 crore (The Hindu, 15 December 2026; Business Standard, 15 December 2026). Nothing was built in the six days the card sat. Original score cut from 34 to 26 and revival from 5 to 2, because the only surviving asset is a post-auction squad table on a surface the portfolio does not have. Revisit at the 2028 auction, and only if a cricket domain exists by then.
