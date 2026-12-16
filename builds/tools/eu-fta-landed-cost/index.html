@@ -4,264 +4,640 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>India–EU FTA Landed-Cost Calculator for Indian Exporters — what the duty cut is worth on one shipment | SKM Lab</title>
-<meta name="description" content="Enter one shipment's FOB value, freight and EU duty rate and see the landed cost into the EU before and after the India–EU free trade agreement is signed in Brussels on 16–17 December 2026. Shows the duty saved, the import-VAT saving that follows it, and the price cut that holds your buyer's cost flat.">
-<link rel="icon" href="data:,">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"India–EU FTA Landed-Cost Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"about":"Computes EU landed cost for an Indian export shipment at the MFN duty rate and at a zero FTA rate, including the import VAT that is charged on the duty-inclusive value."},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is the India–EU FTA in force yet?","acceptedAnswer":{"@type":"Answer","text":"No. India and the EU are due to sign the free trade agreement during the Prime Minister's visit to Brussels on 16–17 December 2026 (The Hindu Morning Digest, 8 December 2026). Signature is not application: the treaty still needs ratification and an entry-into-force date, and the duty preference applies only from that date."}},
-{"@type":"Question","name":"Why does the FTA save more than the duty line?","acceptedAnswer":{"@type":"Answer","text":"EU import VAT is charged on the customs value plus the duty. Remove the duty and the VAT base falls with it, so the saving is the duty plus the VAT on that duty."}},
-{"@type":"Question","name":"Is import VAT a real cost?","acceptedAnswer":{"@type":"Answer","text":"Only for a buyer who cannot recover it. An EU importer registered for VAT recovers import VAT in its return, so for that buyer the true landed cost is CIF plus duty plus freight and clearance fees, and VAT is a cash-flow item. The calculator shows both numbers."}},
-{"@type":"Question","name":"What is the landed cost formula?","acceptedAnswer":{"@type":"Answer","text":"CIF = FOB + freight + insurance. Duty = CIF × duty rate. Import VAT = (CIF + duty) × VAT rate. Landed cost = CIF + duty + VAT. The FTA case sets the duty rate to zero and recomputes."}},
-{"@type":"Question","name":"Where do I check the duty rate for my product?","acceptedAnswer":{"@type":"Answer","text":"The EU's TARIC database, by HS code. The rates in this page's helper table are indicative product-family averages, not a classification."}}
-]}]}
-</script>
+<title>India–EU FTA landed-cost calculator — what the 16 December 2026 signature is worth on one shipment</title>
+<meta name="description" content="Price one export shipment to the EU before and after the India–EU FTA duty cut. CIF, duty, import VAT, CBAM and the headroom the duty saving creates, computed line by line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f3ee; --surface:#fffdf8; --surface-2:#faf7f0; --ink:#15171b; --dim:#6c6f76;
-  --rule:#ddd6c8; --rule-strong:#b9b1a0; --accent:#1f4e79; --accent-soft:#e4ecf4;
-  --warn:#a8412a; --warn-soft:#f7e6e0; --good:#2c6a4f; --good-soft:#e2efe8;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
-  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --paper:#eef1f5; --sheet:#fbfcfe; --sheet-2:#e6ebf2; --sheet-3:#d8dfe9;
+  --ink:#101d33; --ink-2:#1b2c49; --dim:#5b6880;
+  --rule:#cfd7e3; --rule-2:#a9b5c7;
+  --stamp:#b8341c; --stamp-soft:#f6e2dc;
+  --clear:#0d5c5f; --clear-soft:#dcecea;
+  --amber:#8a5a06; --amber-soft:#f6ebd4;
+  --serif:"Instrument Serif","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#121316;--surface:#1a1c20;--surface-2:#20232a;--ink:#ece7dd;--dim:#9aa0aa;
-  --rule:#2e3239;--rule-strong:#464b54;--accent:#7fb0dc;--accent-soft:#1d2a36;
-  --warn:#e08a6d;--warn-soft:#33211b;--good:#79c9a2;--good-soft:#152a22;}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0c121c; --sheet:#131c29; --sheet-2:#1a2534; --sheet-3:#22303f;
+    --ink:#e9eef6; --ink-2:#cdd8e8; --dim:#93a1b6;
+    --rule:#25313f; --rule-2:#38485b;
+    --stamp:#e28a76; --stamp-soft:#2e1c19;
+    --clear:#7fc3bf; --clear-soft:#122b2c;
+    --amber:#d8ad62; --amber-soft:#2b2317;
+  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
-.formbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  border-bottom:1px solid var(--rule-strong);padding:14px 0 10px}
-.formbar .code{font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.formbar .stamp{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--warn);
-  border:2px solid var(--warn);padding:5px 9px;transform:rotate(-2.5deg);background:var(--warn-soft)}
-header{padding:30px 0 24px;border-bottom:1px solid var(--rule)}
-h1{font:400 clamp(1.6rem,4.2vw,2.5rem)/1.12 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:22ch}
-h1 b{font-weight:700}
-.sub{color:var(--dim);max-width:68ch;margin:0;font-size:1rem}
-.status{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
-  border:1px solid var(--rule);margin:22px 0 0}
-.status div{background:var(--surface);padding:12px 14px}
-.status dt{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.status dd{margin:0;font:600 .95rem/1.3 var(--sans)}
-.status dd small{display:block;font:400 .78rem/1.4 var(--sans);color:var(--dim);margin-top:3px}
-.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:26px;margin-top:30px;align-items:start}
-@media (max-width:840px){.grid{grid-template-columns:1fr}.status{grid-template-columns:1fr}}
-.panel{background:var(--surface);border:1px solid var(--rule)}
-.panel > h2{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
-  margin:0;padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2)}
-.body{padding:18px}
-.field{display:grid;grid-template-columns:1fr 128px;align-items:center;gap:12px;
-  padding:11px 0;border-bottom:1px dotted var(--rule-strong)}
-.field:last-of-type{border-bottom:0}
-.field label{font-size:.92rem;line-height:1.35}
-.field label small{display:block;color:var(--dim);font-size:.76rem;margin-top:2px}
-input[type=number],select{width:100%;padding:8px 10px;border:1px solid var(--rule-strong);
-  background:var(--surface-2);color:var(--ink);font:600 .9rem/1 var(--mono);border-radius:2px}
-input[type=number]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.toggle{display:flex;align-items:center;gap:9px;margin-top:16px;padding:12px;background:var(--accent-soft);
-  border:1px solid var(--rule)}
-.toggle input{width:18px;height:18px;accent-color:var(--accent)}
-.toggle span{font-size:.85rem;line-height:1.35}
-.results{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.results div{background:var(--surface);padding:13px 16px;display:flex;justify-content:space-between;
-  align-items:baseline;gap:14px;flex-wrap:wrap}
-.results .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.results .v{font:700 1.05rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
-.results .v s{color:var(--dim);font-weight:400;margin-right:8px;text-decoration-color:var(--warn)}
-.hero{background:var(--good-soft);border:1px solid var(--good);padding:18px;margin-top:18px}
-.hero .k{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--good);margin-bottom:8px}
-.hero .big{font:700 clamp(1.6rem,5vw,2.2rem)/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--good)}
-.hero .note{font-size:.85rem;color:var(--ink);margin-top:8px}
-h3{font:600 .95rem/1.3 var(--sans);margin:34px 0 10px}
-table{width:100%;border-collapse:collapse;font-size:.87rem;background:var(--surface)}
-th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule)}
-th{font:600 9.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
-td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
-.method{background:var(--surface-2);border-left:3px solid var(--accent);padding:14px 16px;font-size:.9rem;margin-top:12px}
-.src{font-size:.8rem;color:var(--dim);margin-top:14px}
-footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule-strong);font-size:.8rem;color:var(--dim)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(16,29,51,.045) 27px 28px);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){ body{background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.03) 27px 28px)} }
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--stamp)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- dateline + masthead ---------- */
+.dateline{
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  padding:14px 0 10px;border-bottom:1px solid var(--rule);
+}
+.dateline b{color:var(--stamp);font-weight:600}
+.masthead{padding:26px 0 0}
+.masthead .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:clamp(2.05rem,5.1vw,3.35rem);
+  line-height:1.03;letter-spacing:-.012em;margin:0 0 14px;max-width:20ch;
+}
+h1 em{font-style:italic;color:var(--stamp)}
+.stamp{
+  flex:0 0 auto;border:2px solid var(--stamp);color:var(--stamp);border-radius:2px;
+  padding:8px 11px;font:600 10px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  transform:rotate(-3.5deg);text-align:center;opacity:.92;margin-top:6px;
+}
+.stamp span{display:block;font-size:13px;letter-spacing:.04em;margin-top:3px}
+.lede{color:var(--ink-2);max-width:66ch;margin:0 0 8px;font-size:1.045rem}
+.lede b{font-weight:600}
+.rule2{height:2px;background:var(--ink);margin:20px 0 0;opacity:.85}
+
+/* ---------- answer band ---------- */
+.band{
+  background:var(--ink);color:#f4f7fc;border-radius:3px;margin:22px 0 0;
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+@media (prefers-color-scheme: dark){ .band{background:#0a1119;border:1px solid var(--rule)} }
+.band div{padding:16px 16px 15px;border-right:1px solid rgba(255,255,255,.14)}
+.band div:last-child{border-right:0}
+.band .k{font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;opacity:.62;margin-bottom:8px}
+.band .v{font:500 clamp(1.15rem,2.6vw,1.62rem)/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.band .v.small{font-size:clamp(1rem,2.1vw,1.25rem)}
+.band .u{font:400 10.5px/1.4 var(--mono);opacity:.6;margin-top:6px}
+.band .save .v{color:#8fd6c9}
+
+/* ---------- three facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 0 0;border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.facts > div{padding:15px 18px 16px 0;border-right:1px solid var(--rule)}
+.facts > div:last-child{border-right:0;padding-right:0}
+.facts > div + div{padding-left:18px}
+.facts .n{font:600 10px/1 var(--mono);letter-spacing:.14em;color:var(--stamp);margin-bottom:7px}
+.facts .big{font:500 1.42rem/1.1 var(--mono);letter-spacing:-.01em;margin-bottom:5px}
+.facts p{margin:0;font-size:.83rem;color:var(--dim);line-height:1.5}
+
+/* ---------- calculator ---------- */
+h2{font-family:var(--serif);font-weight:400;font-size:1.72rem;letter-spacing:-.01em;margin:44px 0 6px;padding-top:16px;border-top:2px solid var(--ink)}
+h2 .cnt{font:600 10px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--stamp);display:block;margin-bottom:9px}
+h3{font:600 11px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:18px 18px 20px}
+.card.out{border-top:3px solid var(--stamp)}
+label{display:block;margin-bottom:13px}
+label .lbl{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+label .hint{display:block;font:400 11px/1.45 var(--sans);color:var(--dim);margin-top:4px;letter-spacing:0;text-transform:none}
+input[type=number],input[type=text],select{
+  width:100%;padding:9px 10px;border:1px solid var(--rule-2);border-radius:2px;background:var(--paper);
+  color:var(--ink);font:500 14px/1.2 var(--mono);font-variant-numeric:tabular-nums;
+  -webkit-appearance:none;appearance:none;
+}
+select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 51%,calc(100% - 11px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-right:30px;font-family:var(--sans);font-size:13.5px;
+}
+input:focus,select:focus{outline:2px solid var(--stamp);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.src-note{font:400 11px/1.45 var(--sans);color:var(--dim);border-left:2px solid var(--rule-2);padding:2px 0 2px 9px;margin:-4px 0 14px}
+.src-note b{color:var(--ink-2);font-weight:600}
+.src-note.warn{border-left-color:var(--amber);color:var(--amber)}
+
+/* readout */
+.ro{border-bottom:1px dashed var(--rule-2);padding:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ro:last-of-type{border-bottom:0}
+.ro .k{font-size:.855rem;color:var(--dim);min-width:0}
+.ro .v{font:500 14px/1.3 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ro.strong .k{color:var(--ink);font-weight:600}
+.ro.strong .v{font-size:15px;font-weight:600}
+.ro.head{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);border-bottom:1px solid var(--rule);padding-bottom:7px;margin-top:2px;display:block}
+.gap{height:12px}
+.delta{background:var(--clear-soft);border:1px solid var(--clear);border-radius:2px;padding:12px 13px;margin-top:14px}
+.delta .k{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clear);margin-bottom:7px}
+.delta .v{font:600 1.5rem/1.1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.delta .u{font:400 11px/1.5 var(--sans);color:var(--dim);margin-top:5px}
+.split{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule-2)}
+.split input[type=range]{width:100%;accent-color:var(--stamp)}
+.split .row{display:flex;justify-content:space-between;gap:10px;font:500 12.5px/1.4 var(--mono);margin-top:6px}
+.split .row span:first-child{color:var(--dim);font-family:var(--sans);font-weight:400}
+
+/* working strip */
+.work{background:var(--sheet-2);border:1px solid var(--rule);border-radius:3px;padding:15px 16px;margin-top:18px}
+.work h3{margin-bottom:10px;color:var(--ink-2)}
+.work pre{
+  margin:0;white-space:pre-wrap;word-break:break-word;
+  font:400 12.2px/1.85 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-2);
+}
+.work pre .ok{color:var(--clear);font-weight:600}
+.work pre .hd{color:var(--stamp);font-weight:600}
+.work .chk{margin:10px 0 0;font:400 11.5px/1.5 var(--sans);color:var(--dim)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin-top:16px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.87rem}
+caption{caption-side:bottom;text-align:left;padding:9px 12px;font:400 11px/1.5 var(--sans);color:var(--dim)}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--sheet-2);font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2)}
+tbody tr:nth-child(even){background:rgba(16,29,51,.022)}
+@media (prefers-color-scheme: dark){ tbody tr:nth-child(even){background:rgba(255,255,255,.025)} }
+tbody tr:hover{background:var(--sheet-3)}
+tbody tr[aria-selected=true]{box-shadow:inset 3px 0 0 var(--stamp)}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td .cat{font-weight:600}
+td small{display:block;color:var(--dim);font-size:11px;line-height:1.45;margin-top:2px}
+.tag{font:600 9.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:3px 6px;border-radius:2px;display:inline-block}
+.tag.zero{background:var(--clear-soft);color:var(--clear)}
+.tag.mfn{background:var(--stamp-soft);color:var(--stamp)}
+.tag.ask{background:var(--amber-soft);color:var(--amber)}
+
+/* staging ladder */
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.step{border:1px solid var(--rule);border-top:3px solid var(--clear);border-radius:3px;background:var(--sheet);padding:14px 15px}
+.step.late{border-top-color:var(--amber)}
+.step.none{border-top-color:var(--rule-2)}
+.step .p{font:600 1.5rem/1 var(--mono);color:var(--ink);margin-bottom:4px}
+.step .w{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.step p{margin:0;font-size:.83rem;color:var(--dim);line-height:1.5}
+
+/* warning band */
+.warnband{border:1px solid var(--amber);background:var(--amber-soft);border-radius:3px;padding:15px 17px;margin-top:22px}
+.warnband h3{color:var(--amber);margin-bottom:7px}
+.warnband p{margin:0 0 8px;font-size:.9rem;line-height:1.6}
+.warnband p:last-child{margin-bottom:0}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.96rem;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:400 1.1rem/1 var(--mono);color:var(--stamp)}
+details[open] summary::after{content:"–"}
+details p{margin:9px 0 0;font-size:.9rem;color:var(--ink-2);max-width:78ch}
+
+/* sources */
+.sources{margin-top:30px;border-top:2px solid var(--ink);padding-top:14px}
+.sources h3{margin-bottom:10px}
+.sources ol{margin:0;padding-left:20px;font-size:.83rem;color:var(--dim);line-height:1.7}
+.sources li{margin-bottom:6px}
+.sources b{color:var(--ink-2)}
+.disclaimer{margin-top:20px;border:1px solid var(--rule-2);border-radius:3px;padding:13px 15px;font-size:.82rem;color:var(--dim);line-height:1.6}
+footer{margin-top:26px;font:400 11px/1.6 var(--mono);color:var(--dim);letter-spacing:.03em}
+
+@media (max-width:860px){
+  .tool{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .facts > div{border-right:0;border-bottom:1px solid var(--rule);padding:13px 0}
+  .facts > div + div{padding-left:0}
+  .facts > div:last-child{border-bottom:0}
+  .ladder{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .band{grid-template-columns:1fr 1fr}
+  .band div:nth-child(2){border-right:0}
+  .band div:nth-child(1),.band div:nth-child(2){border-bottom:1px solid rgba(255,255,255,.14)}
+  .masthead .top{display:block}
+  .stamp{display:inline-block;margin:4px 0 14px}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="formbar">
-  <span class="code">SKM Lab · Export tools · prototype</span>
-  <span class="stamp">Signing 16–17 Dec 2026</span>
-</div>
+  <div class="dateline">
+    <span>SKM Studio · exporter desk</span>
+    <span>Signed <b>16 December 2026</b>, Brussels · <b>not in force</b></span>
+  </div>
 
-<header>
-  <h1>What the India–EU free trade agreement is worth on <b>one shipment</b></h1>
-  <p class="sub">India and the EU sign the FTA in Brussels on 16–17 December 2026. Signature is not entry into force, and no duty preference applies until it is. This page computes the landed cost into the EU twice — at today's MFN duty and at zero — so you can see the number before anyone quotes it to you.</p>
-  <dl class="status">
-    <div><dt>Signing</dt><dd>16–17 Dec 2026<small>Brussels, during the PM's visit</small></dd></div>
-    <div><dt>Duty preference starts</dt><dd>Not yet dated<small>Requires ratification and entry into force</small></dd></div>
-    <div><dt>Engine</dt><dd>Same as the US tariff calculator<small>Only the rate inputs change</small></dd></div>
-  </dl>
-</header>
+  <div class="masthead">
+    <div class="top">
+      <div>
+        <h1>What the India–EU FTA is worth on <em>one</em> shipment</h1>
+      </div>
+      <div class="stamp">Duty preference<span>90.7% at zero</span></div>
+    </div>
+    <p class="lede">India and the EU signed the free trade agreement on 16 December 2026. Duties on <b>90.7%</b> of India's covered exports go to zero when it enters into force — which is <b>not today</b>. Put one consignment in and this prices it twice: at the duty you pay now, and at the duty you pay then.</p>
+    <p class="lede" style="font-size:.9rem;color:var(--dim)">Every rate below is prefilled from the published coverage figures. Nothing is interpolated. Where a line's rate has not been published, the field is left empty and the page says so.</p>
+    <div class="rule2"></div>
+  </div>
 
-<div class="grid">
+  <div class="band" id="band">
+    <div><div class="k">Landed now</div><div class="v small" id="b-now">₹0</div><div class="u" id="b-now-u">MFN duty applied</div></div>
+    <div><div class="k">Landed after</div><div class="v small" id="b-after">₹0</div><div class="u" id="b-after-u">preferential duty</div></div>
+    <div class="save"><div class="k">Duty saving</div><div class="v small" id="b-save">₹0</div><div class="u" id="b-save-u">of which VAT on duty</div></div>
+    <div><div class="k">Saving vs CIF</div><div class="v" id="b-pct">0.00%</div><div class="u">the headroom on price</div></div>
+  </div>
 
-  <section class="panel">
-    <h2>Your shipment</h2>
-    <div class="body">
-      <div class="field">
-        <label for="fob">FOB value of the goods<small>Invoice value at the Indian port, in ₹</small></label>
-        <input id="fob" type="number" value="1000000" min="0" step="10000">
+  <div class="facts">
+    <div>
+      <div class="n">01 — coverage</div>
+      <div class="big">97%</div>
+      <p>of EU tariff lines get preferential access, covering 99.5% of India's exports to the EU by value.</p>
+    </div>
+    <div>
+      <div class="n">02 — timing</div>
+      <div class="big">90.7%</div>
+      <p>of that export value is duty-free the day the deal applies. Another 2.9% phases in over three and five years.</p>
+    </div>
+    <div>
+      <div class="n">03 — the pot</div>
+      <div class="big">$33 bn</div>
+      <p>of exports that now face 4–26% EU duty enter duty-free on day one: textiles, leather, marine, chemicals, gems.</p>
+    </div>
+  </div>
+
+  <h2><span class="cnt">The calculator</span>Price one consignment, twice</h2>
+
+  <div class="tool">
+    <div class="card">
+      <h3>Your shipment</h3>
+
+      <label>
+        <span class="lbl">FOB value of the goods (₹)</span>
+        <input type="number" id="fob" value="1000000" min="0" step="1000" inputmode="decimal">
+        <span class="hint">Invoice value before freight, at the port of export.</span>
+      </label>
+
+      <div class="two">
+        <label>
+          <span class="lbl">Freight (₹)</span>
+          <input type="number" id="freight" value="80000" min="0" step="500">
+        </label>
+        <label>
+          <span class="lbl">Insurance (₹)</span>
+          <input type="number" id="insurance" value="20000" min="0" step="500">
+        </label>
       </div>
-      <div class="field">
-        <label for="freight">Freight to the EU port<small>Ocean or air, in ₹</small></label>
-        <input id="freight" type="number" value="80000" min="0" step="1000">
+
+      <label>
+        <span class="lbl">Product line</span>
+        <select id="cat">
+          <option value="textiles" selected>Textiles &amp; apparel — up to 12% → 0</option>
+          <option value="leather">Leather goods &amp; footwear — up to 17% → 0</option>
+          <option value="chemicals">Chemicals — up to 22% → 0</option>
+          <option value="marine">Marine &amp; seafood — 94% of lines → 0</option>
+          <option value="plastics">Plastics &amp; rubber — day-one zero</option>
+          <option value="gems">Gems &amp; jewellery — day-one zero</option>
+          <option value="sports">Sports goods &amp; toys — day-one zero</option>
+          <option value="staged">Staged line — zero over 3 or 5 years</option>
+          <option value="custom">Other line — enter both rates yourself</option>
+        </select>
+      </label>
+      <p class="src-note" id="cat-note"></p>
+
+      <div class="two">
+        <label>
+          <span class="lbl">EU duty today (%)</span>
+          <input type="number" id="mfn" value="12" min="0" max="100" step="0.1">
+        </label>
+        <label>
+          <span class="lbl">EU duty under FTA (%)</span>
+          <input type="number" id="fta" value="0" min="0" max="100" step="0.1">
+        </label>
       </div>
-      <div class="field">
-        <label for="ins">Insurance<small>In ₹</small></label>
-        <input id="ins" type="number" value="20000" min="0" step="1000">
-      </div>
-      <div class="field">
-        <label for="duty">EU duty rate today (MFN)<small>From TARIC for your HS code, %</small></label>
-        <input id="duty" type="number" value="12" min="0" max="60" step="0.1">
-      </div>
-      <div class="field">
-        <label for="vat">Import VAT in the destination country<small>%</small></label>
+
+      <label>
+        <span class="lbl">Destination — import VAT</span>
         <select id="vat">
-          <option value="19">Germany — 19%</option>
-          <option value="20">France — 20%</option>
-          <option value="21">Netherlands — 21%</option>
-          <option value="21">Spain — 21%</option>
+          <option value="19" selected>Germany — 19%</option>
+          <option value="20">Austria — 20%</option>
           <option value="21">Belgium — 21%</option>
+          <option value="21">Spain — 21%</option>
+          <option value="21">Netherlands — 21%</option>
           <option value="22">Italy — 22%</option>
-          <option value="23">Poland — 23%</option>
           <option value="23">Ireland — 23%</option>
+          <option value="23">Poland — 23%</option>
+          <option value="23">Portugal — 23%</option>
+          <option value="20">France — 20%</option>
           <option value="25">Sweden — 25%</option>
           <option value="25">Denmark — 25%</option>
         </select>
+        <span class="hint">Standard rate. VAT is charged on CIF <em>plus</em> duty, so a duty cut also cuts the VAT.</span>
+      </label>
+
+      <label>
+        <span class="lbl">CBAM cost, if the line is steel or aluminium (₹)</span>
+        <input type="number" id="cbam" value="0" min="0" step="1000">
+        <span class="hint">CBAM still applies to steel and aluminium. A zero tariff is not a zero cost. Leave at 0 for everything else.</span>
+      </label>
+
+      <label>
+        <span class="lbl">Share of the saving you pass to the buyer — <span id="share-out" class="mono">50%</span></span>
+        <input type="range" id="share" min="0" max="100" value="50" step="5">
+        <span class="hint">Pass 0% and you keep the margin. Pass 100% and you win the order on price.</span>
+      </label>
+    </div>
+
+    <div class="card out">
+      <h3>Readout</h3>
+      <div class="ro"><span class="k">CIF value (FOB + freight + insurance)</span><span class="v" id="r-cif">₹0</span></div>
+      <div class="ro"><span class="k">Duty today</span><span class="v" id="r-duty-now">₹0</span></div>
+      <div class="ro"><span class="k">Duty under FTA</span><span class="v" id="r-duty-aft">₹0</span></div>
+      <div class="ro"><span class="k">VAT today</span><span class="v" id="r-vat-now">₹0</span></div>
+      <div class="ro"><span class="k">VAT under FTA</span><span class="v" id="r-vat-aft">₹0</span></div>
+      <div class="ro"><span class="k">CBAM</span><span class="v" id="r-cbam">₹0</span></div>
+      <div class="gap"></div>
+      <div class="ro head">Landed cost to your buyer</div>
+      <div class="ro strong"><span class="k">Today</span><span class="v" id="r-land-now">₹0</span></div>
+      <div class="ro strong"><span class="k">Under the FTA</span><span class="v" id="r-land-aft">₹0</span></div>
+
+      <div class="delta">
+        <div class="k">Duty saving per shipment</div>
+        <div class="v" id="r-save">₹0</div>
+        <div class="u" id="r-save-u">—</div>
       </div>
-      <div class="toggle">
-        <input id="fta" type="checkbox" checked>
-        <span><b>Assume the FTA duty reaches 0%.</b> Uncheck to hold today's rate.</span>
+
+      <div class="split">
+        <div class="row"><span>Price cut to the buyer</span><span id="s-cut">₹0</span></div>
+        <div class="row"><span>Margin you keep</span><span id="s-keep">₹0</span></div>
+        <div class="row"><span>Duty-only headroom on FOB</span><span id="s-head-duty">0.00%</span></div>
+        <div class="row"><span>Full headroom incl. VAT on duty</span><span id="s-head-full">0.00%</span></div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <section>
-    <div class="panel">
-      <h2>Landed cost into the EU</h2>
-      <div class="body" style="padding:0">
-        <div class="results" id="out"></div>
-        <div class="hero" id="hero"></div>
-      </div>
-    </div>
+  <div class="work">
+    <h3>Working — every substitution, printed</h3>
+    <pre id="working"></pre>
+    <p class="chk" id="chk"></p>
+  </div>
 
-    <h3>Same shipment, two accounting treatments</h3>
+  <h2><span class="cnt">The table</span>Which lines go to zero, and when</h2>
+  <div class="tablewrap">
     <table>
-      <thead><tr><th>Line</th><th style="text-align:right">Today (MFN)</th><th style="text-align:right">Under the FTA</th></tr></thead>
-      <tbody id="cmp"></tbody>
+      <thead>
+        <tr><th>Product line</th><th class="num">EU duty today</th><th class="num">Under the FTA</th><th>Basis</th><th>Still payable</th></tr>
+      </thead>
+      <tbody id="ladder"></tbody>
     </table>
-    <div class="method">
-      <b>The method, in three lines.</b> CIF = FOB + freight + insurance. Duty = CIF × duty rate. Import VAT = (CIF + duty) × VAT rate. Landed cost = CIF + duty + VAT. The FTA case sets the duty rate to zero and recomputes every line, which is why the VAT falls too.
+    <caption>Rates are the published coverage figures as reported on 16 December 2026. Click a row to load it into the calculator. Where the rate is not published, the row says so rather than guessing.</caption>
+  </div>
+
+  <h2><span class="cnt">The schedule</span>Three speeds, one signature</h2>
+  <div class="ladder">
+    <div class="step">
+      <div class="p">90.7%</div>
+      <div class="w">Day one</div>
+      <p>Of the export value covered, this share lands at zero duty the moment the agreement applies. Textiles, leather, footwear, marine, chemicals, plastics, sports goods, toys, gems and jewellery are named in this group.</p>
     </div>
-    <p class="src">VAT rates are standard rates in force. The EU MFN duty rate must come from <b>TARIC</b> for your own HS code — the helper table below is an indicative product-family average and is not a classification.</p>
-  </section>
-</div>
+    <div class="step late">
+      <div class="p">2.9%</div>
+      <div class="w">Years 3 and 5</div>
+      <p>Lines that phase down instead of dropping. For these the rate you pay depends on the year you ship — enter the scheduled rate for your line rather than assuming zero.</p>
+    </div>
+    <div class="step none">
+      <div class="p">6%</div>
+      <div class="w">Partial or quota</div>
+      <p>Covered only in part, or inside a quota. Cars are the clearest case on the EU side of the ledger: India cuts 110% to 10% inside a 250,000-unit annual quota.</p>
+    </div>
+  </div>
 
-<h3>Indicative EU MFN duty by product family — confirm on TARIC</h3>
-<table>
-  <thead><tr><th>Product family</th><th style="text-align:right">Typical MFN rate</th><th>What to check</th></tr></thead>
-  <tbody>
-    <tr><td>Apparel and made-up textiles</td><td class="n">12%</td><td>Chapter 61/62, per line</td></tr>
-    <tr><td>Footwear</td><td class="n">8–17%</td><td>Upper material decides the band</td></tr>
-    <tr><td>Leather goods and handbags</td><td class="n">3.7–9%</td><td>Chapter 42</td></tr>
-    <tr><td>Plastics and rubber articles</td><td class="n">6.5%</td><td>Chapter 39/40</td></tr>
-    <tr><td>Organic chemicals, pharmaceuticals</td><td class="n">0–6.5%</td><td>Many APIs already at zero</td></tr>
-    <tr><td>Machinery and mechanical appliances</td><td class="n">0–2.7%</td><td>Chapter 84, mostly low</td></tr>
-    <tr><td>Electrical and electronic goods</td><td class="n">0–4.7%</td><td>Many at zero already</td></tr>
-    <tr><td>Auto components</td><td class="n">3–4.5%</td><td>Chapter 87</td></tr>
-    <tr><td>Iron and steel articles</td><td class="n">0–3%</td><td>Plus any trade-defence measure</td></tr>
-    <tr><td>Basmati and processed food</td><td class="n">Varies widely</td><td>Tariff-rate quotas apply</td></tr>
-  </tbody>
-</table>
-<p class="src">Indicative only. Any anti-dumping or safeguard measure sits on top of the MFN rate and is not modelled here.</p>
+  <div class="warnband">
+    <h3>Three things this page will not let you forget</h3>
+    <p><b>Signed is not in force.</b> The European Parliament has to consent and the Council has to adopt before provisional application. As of 17 December 2026 the deal applies to no shipment. Price the future; do not invoice it.</p>
+    <p><b>CBAM survives the tariff cut.</b> Steel and aluminium still carry the carbon border cost. A zero duty line can still be a dearer shipment than last year — put the CBAM number in the field above and watch the saving shrink.</p>
+    <p><b>A preference needs a claim.</b> Zero duty is not automatic. It needs a valid origin claim and the paperwork behind it, and a wrong claim is a recovery plus penalty, not a rounding error.</p>
+  </div>
 
-<h3>Questions this page answers</h3>
-<table>
-  <tbody>
-    <tr><td><b>Does the FTA cut the duty to zero on everything?</b></td><td>No. Most FTAs carve out sensitive lines and use staging — a cut over 3, 5 or 7 years, not day one. Ask for the staging category of your HS line, not the headline.</td></tr>
-    <tr><td><b>Do I need a certificate of origin?</b></td><td>Yes. A preference claim needs a proof of origin and a valid rules-of-origin test. Without it the buyer pays MFN and the saving disappears.</td></tr>
-    <tr><td><b>Does the saving belong to me or my buyer?</b></td><td>Whoever negotiated it. The buyer's landed cost falls by the duty; whether your FOB price rises is a commercial question, and the hero figure on this page is the size of the pie.</td></tr>
-    <tr><td><b>Is import VAT part of my cost?</b></td><td>Only for a buyer who cannot recover it. An EU VAT-registered importer recovers it, so treat the VAT line as cash flow, not cost.</td></tr>
-  </tbody>
-</table>
+  <h2><span class="cnt">Questions</span>What exporters are actually asking</h2>
 
-<footer>
-  Prototype for a purchase-intent page. Rates and dates: India–EU FTA signing on 16–17 December 2026 (The Hindu Morning Digest, 8 December 2026); VAT rates are standard rates in force; MFN rates must be read from EU TARIC. This page does no classification and gives no customs advice — a broker's ruling governs.
-</footer>
+  <details open>
+    <summary>When does the India–EU FTA actually apply?</summary>
+    <p>Not on the signature date. The agreement was signed on 16 December 2026 in Brussels. It applies after the European Parliament gives consent and the Council adopts it, followed by notification by both sides for provisional application. The Indian commerce minister has been reported as expecting early 2027. Until that happens, the duty you pay is the duty you pay today — which is why this page prints both numbers side by side.</p>
+  </details>
 
+  <details>
+    <summary>Which of my products go to zero on day one?</summary>
+    <p>Duties on 90.7% of the covered export value go to zero at entry into force. The named day-one group is textiles and apparel (up to 12%), leather goods and footwear (up to 17%), marine products (94% of tariff lines), chemicals (up to 22%), plastics and rubber, sports goods, toys, and gems and jewellery. Together that is about $33 billion of exports that currently face 4–26% EU duty.</p>
+  </details>
+
+  <details>
+    <summary>Why does a 12% duty cut save me 14.28%, not 12%?</summary>
+    <p>Because EU import VAT is charged on CIF <em>plus</em> duty. Cut the duty and you cut the VAT base too. On a ₹11,00,000 CIF at 12% duty and 19% VAT, the duty saving is ₹1,32,000 and the VAT on that duty is another ₹25,080 — ₹1,57,080 in total, which is 14.28% of CIF. The calculator prints both the duty-only headroom (12.00%) and the full headroom (14.28%) so the two are never confused.</p>
+  </details>
+
+  <details>
+    <summary>Should I cut my price by the whole saving?</summary>
+    <p>That is a commercial decision, not an arithmetic one, so the page gives you the slider instead of an answer. The saving is real money in the landed cost; how much of it you hand to the buyer and how much you keep as margin is your call. At 50% on the sample shipment you cut the price by ₹78,540 and keep ₹78,540.</p>
+  </details>
+
+  <details>
+    <summary>Does this cover the EU's tariffs on Indian goods, or India's on EU goods?</summary>
+    <p>Both directions exist in the deal, and mixing them is the most common error in the coverage. This calculator prices the <em>EU's</em> tariff on an Indian export. The other direction — India cutting cars from 110% to 10% inside a 250,000-unit quota, machinery from 44% to zero, pharmaceuticals from 11% to zero, wine from 150% to 20–30%, spirits to 40% — matters to an importer or a distributor, not to an exporter filling this page.</p>
+  </details>
+
+  <details>
+    <summary>Is CBAM included?</summary>
+    <p>Only as an input you fill. CBAM still applies to steel and aluminium after the tariff cut, and the cost depends on embedded emissions and the certificate price at the time of import — numbers this page cannot source reliably today. Enter the CBAM cost per shipment and the saving recomputes around it, which is the honest way to show that a zero tariff is not a zero cost.</p>
+  </details>
+
+  <div class="sources">
+    <h3>Sources, with dates</h3>
+    <ol>
+      <li><b>Hindustan Times, HT Explainers, 16 December 2026</b> — “India–EU FTA to be signed today: what exporters gain and what stays out”. Coverage figures (97% of tariff lines, 99.5% of export value, 90.7% at zero on day one, 2.9% over three and five years, 6% partial or quota), the $33 billion day-one group, textile duty up to 12%, leather and footwear up to 17%, 94% of marine lines, India at 1.5% of the EU's $6.5 trillion goods imports, and the EU-side concessions on cars, machinery, pharmaceuticals, wine and spirits. <span class="mono">hindustantimes.com/ht-explainers/indiaeu-fta-to-be-signed-today-what-exporters-gain-and-what-stays-out-101797398892077.html</span></li>
+      <li><b>European Council / Council of the EU press release, 9 December 2026</b> — authorisation of the signature and of provisional application, the 16 December 2026 signing date in Brussels, and the tariff-line schedule on the EU side of the ledger.</li>
+      <li><b>VAT rates</b> — standard rates as published in the European Commission's VAT rates table for the member states listed. Confirm the rate in force for your buyer's country before you quote.</li>
+      <li><b>Arithmetic</b> — CIF, duty, VAT and landed cost are computed on this page; the substitution is printed under the calculator so you can check every line by hand.</li>
+    </ol>
+    <div class="disclaimer">
+      <b>What this page is.</b> A duty-preference calculator and a dated record of the published coverage figures. It is not customs advice, it does not classify your goods, and it does not confirm that your product qualifies for a preference. Origin rules, quota mechanics and CBAM treatment are decided by the published legal text and by your customs broker. Rates change; the date on every figure above is 16–17 December 2026.
+    </div>
+  </div>
+
+  <footer>SKM Studio · built 17 December 2026 · staging copy, not indexed · sibling of the US tariff landed-cost calculator</footer>
 </div>
 
 <script>
-const nf = new Intl.NumberFormat('en-IN', {maximumFractionDigits: 0});
-const inr = v => '₹' + nf.format(Math.round(v));
-const pct = v => (v * 100).toFixed(2) + '%';
+(function(){
+  "use strict";
 
-function compute() {
-  const fob = +document.getElementById('fob').value || 0;
-  const fr  = +document.getElementById('freight').value || 0;
-  const ins = +document.getElementById('ins').value || 0;
-  const dR  = (+document.getElementById('duty').value || 0) / 100;
-  const vR  = (+document.getElementById('vat').value || 0) / 100;
-  const fta = document.getElementById('fta').checked;
+  var CATS = {
+    textiles:  {mfn:12, fta:0,    note:"Prefilled: EU duty on Indian textiles and apparel is up to 12% today and zero on day one. <b>Source: HT explainer, 16 Dec 2026.</b>"},
+    leather:   {mfn:17, fta:0,    note:"Prefilled: EU duty on Indian leather goods and footwear is up to 17% today and zero on day one. <b>Source: HT explainer, 16 Dec 2026.</b>"},
+    chemicals: {mfn:22, fta:0,    note:"Prefilled: EU duty on Indian chemicals is up to 22% today and zero on day one. <b>Source: Council of the EU, 9 Dec 2026.</b>"},
+    marine:    {mfn:null, fta:0,  note:"94% of marine tariff lines go duty-free on day one, but the explainer does not print a rate. <b>Enter the MFN rate from the published tariff text.</b>", warn:true},
+    plastics:  {mfn:null, fta:0,  note:"Plastics and rubber are named in the day-one duty-free group. The rate is not published in the explainer. <b>Enter the MFN rate from the tariff text.</b>", warn:true},
+    gems:      {mfn:null, fta:0,  note:"Gems and jewellery are named in the day-one duty-free group. The rate is not published in the explainer. <b>Enter the MFN rate from the tariff text.</b>", warn:true},
+    sports:    {mfn:null, fta:0,  note:"Sports goods and toys are named in the day-one duty-free group. The rate is not published in the explainer. <b>Enter the MFN rate from the tariff text.</b>", warn:true},
+    staged:    {mfn:null, fta:null, note:"2.9% of the covered export value phases to zero over three or five years. <b>Enter the rate that applies in the year you are shipping</b> — do not assume zero.", warn:true},
+    custom:    {mfn:null, fta:null, note:"Not on the published list. <b>Enter both rates yourself</b>, from the tariff text, or the answer is a guess.", warn:true}
+  };
 
-  const cif = fob + fr + ins;
+  var LADDER = [
+    {id:"textiles",  cat:"Textiles &amp; apparel", mfn:"up to 12%", fta:"0",      basis:"Day one",           left:"VAT only"},
+    {id:"leather",   cat:"Leather goods &amp; footwear", mfn:"up to 17%", fta:"0", basis:"Day one",           left:"VAT only"},
+    {id:"chemicals", cat:"Chemicals", mfn:"up to 22%", fta:"0",      basis:"Day one",           left:"VAT only"},
+    {id:"marine",    cat:"Marine &amp; seafood", mfn:"not published", fta:"0 on 94% of lines", basis:"Day one", left:"VAT · rate to confirm"},
+    {id:"plastics",  cat:"Plastics &amp; rubber", mfn:"not published", fta:"0", basis:"Day one",           left:"VAT · rate to confirm"},
+    {id:"gems",      cat:"Gems &amp; jewellery", mfn:"not published", fta:"0", basis:"Day one",           left:"VAT · rate to confirm"},
+    {id:"sports",    cat:"Sports goods &amp; toys", mfn:"not published", fta:"0", basis:"Day one",       left:"VAT · rate to confirm"},
+    {id:"staged",    cat:"Staged lines", mfn:"not published", fta:"schedule", basis:"Years 3 and 5",     left:"VAT · rate by year"},
+    {id:"custom",    cat:"Steel &amp; aluminium", mfn:"not published", fta:"see schedule", basis:"Quota or partial", left:"VAT + CBAM"}
+  ];
 
-  function leg(rate) {
-    const duty = cif * rate;
-    const vat  = (cif + duty) * vR;
-    const landed = cif + duty + vat;
-    return {rate, duty, vat, landed, markup: cif ? landed / cif - 1 : 0};
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(n){
+    var neg = n < 0;
+    n = Math.abs(n);
+    var s = Math.round(n * 100) / 100;
+    var parts = s.toFixed(2).split(".");
+    var whole = parts[0], frac = parts[1];
+    var last3 = whole.slice(-3), rest = whole.slice(0, -3);
+    if (rest) { last3 = "," + last3; rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ","); }
+    return (neg ? "−" : "") + "₹" + rest + last3 + "." + frac;
+  };
+  var num = function(n, d){ return (Math.round(n * Math.pow(10, d || 2)) / Math.pow(10, d || 2)).toFixed(d || 2); };
+  var val = function(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+
+  function buildLadder(){
+    var tb = $("ladder"), html = "";
+    LADDER.forEach(function(r){
+      var mfnTag = r.mfn === "not published" ? '<span class="tag ask">ask</span>' : '<span class="tag mfn">' + r.mfn + "</span>";
+      var ftaTag = (r.fta === "0" || r.fta.indexOf("0") === 0) ? '<span class="tag zero">' + r.fta + "</span>" : '<span class="tag ask">' + r.fta + "</span>";
+      html += '<tr data-cat="' + r.id + '"><td><span class="cat">' + r.cat + '</span></td>' +
+              '<td class="num">' + mfnTag + '</td><td class="num">' + ftaTag + '</td>' +
+              '<td>' + r.basis + '</td><td><small>' + r.left + '</small></td></tr>';
+    });
+    tb.innerHTML = html;
+    Array.prototype.forEach.call(tb.querySelectorAll("tr"), function(tr){
+      tr.style.cursor = "pointer";
+      tr.addEventListener("click", function(){
+        $("cat").value = tr.getAttribute("data-cat");
+        onCategory(true);
+      });
+    });
   }
 
-  const now = leg(dR);
-  const ftaCase = leg(fta ? 0 : dR);
-  const saved = now.landed - ftaCase.landed;
-  const savedPct = cif ? saved / cif : 0;
+  function onCategory(fill){
+    var c = CATS[$("cat").value] || CATS.custom;
+    var note = $("cat-note");
+    note.innerHTML = c.note;
+    note.className = "src-note" + (c.warn ? " warn" : "");
+    if (fill) {
+      if (c.mfn === null) { $("mfn").value = ""; } else { $("mfn").value = c.mfn; }
+      if (c.fta === null) { $("fta").value = ""; } else { $("fta").value = c.fta; }
+    }
+    markRow();
+  }
 
-  // FOB headroom: the price rise that leaves the buyer's landed cost unchanged
-  const newR = fta ? 0 : dR;
-  const headroom = (1 + newR) === 0 ? 0 : (1 + dR) / (1 + newR) - 1;
+  function markRow(){
+    Array.prototype.forEach.call(document.querySelectorAll("#ladder tr"), function(tr){
+      tr.setAttribute("aria-selected", tr.getAttribute("data-cat") === $("cat").value ? "true" : "false");
+    });
+  }
 
-  document.getElementById('out').innerHTML = `
-    <div><span class="k">CIF value</span><span class="v">${inr(cif)}</span></div>
-    <div><span class="k">Duty at ${(now.rate*100).toFixed(1)}%</span><span class="v">${inr(now.duty)}</span></div>
-    <div><span class="k">Import VAT at ${(vR*100).toFixed(0)}%</span><span class="v">${inr(now.vat)}</span></div>
-    <div><span class="k">Landed cost, today</span><span class="v">${inr(now.landed)}</span></div>
-    <div><span class="k">Landed cost, under the FTA</span><span class="v">${inr(ftaCase.landed)}</span></div>
-    <div><span class="k">Markup over CIF, today</span><span class="v">${pct(now.markup)}</span></div>`;
+  function compute(){
+    var fob = val("fob"), freight = val("freight"), ins = val("insurance");
+    var rd = val("mfn") / 100, ra = val("fta") / 100;
+    var v = parseFloat($("vat").value) / 100;
+    var cbam = val("cbam");
+    var share = parseFloat($("share").value) / 100;
 
-  document.getElementById('hero').innerHTML = `
-    <div class="k">Duty preference on this shipment</div>
-    <div class="big">${inr(saved)}</div>
-    <div class="note">${pct(savedPct)} of CIF. That is ${inr(now.duty - ftaCase.duty)} of duty plus ${inr(now.vat - ftaCase.vat)} of import VAT that disappears because the VAT is charged on a smaller base.
-    ${fta && dR > 0 ? `Capture it instead of passing it on: raise FOB by ${pct(headroom)} and your buyer's landed cost is unchanged.` : ''}</div>`;
+    var cif = fob + freight + ins;
+    var dNow = cif * rd;
+    var dAft = cif * ra;
+    var vNow = (cif + dNow) * v;
+    var vAft = (cif + dAft) * v;
+    var lNow = cif + dNow + vNow + cbam;
+    var lAft = cif + dAft + vAft + cbam;
+    var save = lNow - lAft;
+    var vatOnDuty = vNow - vAft;
+    var pctCif = cif > 0 ? save / cif * 100 : 0;
+    var pctLanded = lNow > 0 ? save / lNow * 100 : 0;
+    var headDuty = (ra === 0 && rd === 0) ? 0 : ((1 + rd) / (1 + ra) - 1) * 100;
+    var headFull = ((1 + rd * (1 + v)) / (1 + ra * (1 + v)) - 1) * 100;
 
-  document.getElementById('cmp').innerHTML = `
-    <tr><td>CIF value</td><td class="n">${inr(cif)}</td><td class="n">${inr(cif)}</td></tr>
-    <tr><td>Duty</td><td class="n">${inr(now.duty)}</td><td class="n">${inr(ftaCase.duty)}</td></tr>
-    <tr><td>VAT base (CIF + duty)</td><td class="n">${inr(cif + now.duty)}</td><td class="n">${inr(cif + ftaCase.duty)}</td></tr>
-    <tr><td>Import VAT</td><td class="n">${inr(now.vat)}</td><td class="n">${inr(ftaCase.vat)}</td></tr>
-    <tr><td><b>Landed cost</b></td><td class="n"><b>${inr(now.landed)}</b></td><td class="n"><b>${inr(ftaCase.landed)}</b></td></tr>
-    <tr><td>Markup over CIF</td><td class="n">${pct(now.markup)}</td><td class="n">${pct(ftaCase.markup)}</td></tr>`;
-}
+    $("b-now").textContent = money(lNow);
+    $("b-after").textContent = money(lAft);
+    $("b-save").textContent = money(save);
+    $("b-pct").textContent = num(pctCif) + "%";
+    $("b-now-u").textContent = "MFN duty " + num(rd * 100, 1) + "% + VAT " + num(v * 100, 1) + "%";
+    $("b-after-u").textContent = "preferential duty " + num(ra * 100, 1) + "% + VAT";
+    $("b-save-u").textContent = "of which " + money(vatOnDuty) + " is VAT on duty";
 
-['fob','freight','ins','duty','vat','fta'].forEach(id =>
-  document.getElementById(id).addEventListener('input', compute));
-compute();
+    $("r-cif").textContent = money(cif);
+    $("r-duty-now").textContent = money(dNow);
+    $("r-duty-aft").textContent = money(dAft);
+    $("r-vat-now").textContent = money(vNow);
+    $("r-vat-aft").textContent = money(vAft);
+    $("r-cbam").textContent = money(cbam);
+    $("r-land-now").textContent = money(lNow);
+    $("r-land-aft").textContent = money(lAft);
+    $("r-save").textContent = money(save);
+    $("r-save-u").textContent = num(pctCif) + "% of CIF · " + num(pctLanded) + "% of today's landed cost";
+    $("s-cut").textContent = money(save * share);
+    $("s-keep").textContent = money(save * (1 - share));
+    $("s-head-duty").textContent = num(headDuty) + "%";
+    $("s-head-full").textContent = num(headFull) + "%";
+    $("share-out").textContent = Math.round(share * 100) + "%";
+
+    var w = [];
+    w.push("<span class='hd'>STEP 1 — CIF</span>");
+    w.push("CIF = FOB + freight + insurance");
+    w.push("    = " + money(fob) + " + " + money(freight) + " + " + money(ins) + " = " + money(cif));
+    w.push("");
+    w.push("<span class='hd'>STEP 2 — duty, both ways</span>");
+    w.push("duty today     = CIF x " + num(rd * 100) + "% = " + money(cif) + " x " + num(rd, 4) + " = " + money(dNow));
+    w.push("duty under FTA = CIF x " + num(ra * 100) + "% = " + money(cif) + " x " + num(ra, 4) + " = " + money(dAft));
+    w.push("");
+    w.push("<span class='hd'>STEP 3 — import VAT on (CIF + duty)</span>");
+    w.push("VAT today     = (" + money(cif) + " + " + money(dNow) + ") x " + num(v * 100) + "% = " + money(cif + dNow) + " x " + num(v, 4) + " = " + money(vNow));
+    w.push("VAT under FTA = (" + money(cif) + " + " + money(dAft) + ") x " + num(v * 100) + "% = " + money(cif + dAft) + " x " + num(v, 4) + " = " + money(vAft));
+    w.push("");
+    w.push("<span class='hd'>STEP 4 — landed cost</span>");
+    w.push("landed today     = " + money(cif) + " + " + money(dNow) + " + " + money(vNow) + " + " + money(cbam) + " = " + money(lNow));
+    w.push("landed under FTA = " + money(cif) + " + " + money(dAft) + " + " + money(vAft) + " + " + money(cbam) + " = " + money(lAft));
+    w.push("");
+    w.push("<span class='hd'>STEP 5 — the saving</span>");
+    w.push("saving = " + money(lNow) + " − " + money(lAft) + " = <span class='ok'>" + money(save) + "</span>");
+    w.push("       = duty " + money(dNow - dAft) + " + VAT on that duty " + money(vatOnDuty));
+    w.push("as share of CIF          = " + money(save) + " / " + money(cif) + " = " + num(pctCif) + "%");
+    w.push("as share of landed today = " + money(save) + " / " + money(lNow) + " = " + num(pctLanded) + "%");
+    w.push("");
+    w.push("<span class='hd'>STEP 6 — headroom</span>");
+    w.push("duty only            = (1 + " + num(rd, 4) + ") / (1 + " + num(ra, 4) + ") − 1 = " + num(headDuty) + "%");
+    w.push("incl. VAT on duty    = (1 + " + num(rd, 4) + " x " + num(1 + v, 4) + ") / (1 + " + num(ra, 4) + " x " + num(1 + v, 4) + ") − 1 = " + num(headFull) + "%");
+    w.push("");
+    w.push("<span class='hd'>STEP 7 — who gets it</span>");
+    w.push("price cut to buyer = " + money(save) + " x " + num(share * 100, 0) + "% = " + money(save * share));
+    w.push("margin retained    = " + money(save) + " x " + num((1 - share) * 100, 0) + "% = " + money(save * (1 - share)));
+    $("working").innerHTML = w.join("\n");
+
+    // self-check: the closed form must equal the step-by-step
+    var closed = cif * (rd - ra) * (1 + v);
+    var diff = Math.abs(closed - save);
+    $("chk").innerHTML = "Check: the closed form CIF x (duty today − duty under FTA) x (1 + VAT) = " +
+      money(cif) + " x " + num(rd - ra, 4) + " x " + num(1 + v, 4) + " = " + money(closed) +
+      " — the step-by-step total is " + money(save) + ", a difference of " + money(diff) + ".";
+
+    markRow();
+  }
+
+  ["fob","freight","insurance","mfn","fta","cbam"].forEach(function(id){
+    $(id).addEventListener("input", compute);
+  });
+  ["vat","share"].forEach(function(id){
+    $(id).addEventListener("input", compute);
+  });
+  $("cat").addEventListener("change", function(){ onCategory(true); compute(); });
+
+  buildLadder();
+  onCategory(false);
+  compute();
+})();
 </script>
 </body>
 </html>

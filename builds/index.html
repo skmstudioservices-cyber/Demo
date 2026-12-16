@@ -641,19 +641,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>India-EU FTA Landed-Cost Calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">What the India-EU FTA is worth on one shipment (NEW NICHE)</p>
+      <div class="card-head"><h2>India&ndash;EU FTA landed-cost calculator &mdash; what the 16 December signature is worth on one shipment</h2><span class="pill">staging</span></div>
+      <p class="concept">India-EU FTA landed-cost calculator - what the 16-17 December signing is worth on one shipment (NEW NICHE, exporter tools) &middot; refreshed 17 Dec 2026 for the signed deal</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; score 39</dd></div>
         <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/india-eu-fta-landed-cost-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-31</dd></div>
-        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x duty rate; import VAT = (CIF + duty) x VAT rate; landed = CIF + duty + VAT; FTA case sets duty rate to 0 and recomputes; FOB headroom = (1 + old rate) / (1 + new rate) - 1</dd></div>
-        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, duty 12%, German VAT 19%. CIF Rs 11,00,000. Duty Rs 1,32,000. VAT = 12,32,000 x 19% = Rs 2,34,080. Landed Rs 14,66,080, a 33.28% markup on CIF. At 0% duty: VAT = 11,00,000 x 19% = Rs 2,09,000, landed Rs 13,09,000, a 19.00% markup. Duty preference Rs 1,57,080 = 14.28% of CIF, of which Rs 1,32,000 is duty and Rs 25,080 is VAT on that duty. FOB headroom to capture it instead = 1.12/1.00 - 1 = 12.00%.</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x rate, once at the MFN rate and once at the FTA rate; VAT = (CIF + duty) x standard VAT; landed = CIF + duty + VAT + CBAM; saving = landed(MFN) - landed(FTA); saving/CIF = (r_mfn - r_fta) x (1 + VAT); duty-only headroom = (1 + r_mfn)/(1 + r_fta) - 1; full headroom = (1 + r_mfn(1+VAT))/(1 + r_fta(1+VAT)) - 1</dd></div>
+        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, textiles at 12% MFN and 0% under the FTA, German VAT 19%, CBAM 0, share 50%. CIF = Rs 11,00,000. Duty today = 11,00,000 x 0.12 = Rs 1,32,000; VAT today = 12,32,000 x 0.19 = Rs 2,34,080; landed today Rs 14,66,080. Duty under the FTA = 0; VAT = 11,00,000 x 0.19 = Rs 2,09,000; landed Rs 13,09,000. Saving = Rs 1,57,080 = 14.28% of CIF (Rs 1,32,000 duty + Rs 25,080 VAT on that duty). Duty-only headroom 12.00%, full headroom 14.28%. Price cut at 50% = Rs 78,540, margin kept Rs 78,540. Closed-form check 11,00,000 x 0.12 x 1.19 = Rs 1,57,080, difference Rs 0.00.</dd></div>
+        <div><dt>Rates</dt><dd>Prefilled only where published: textiles up to 12%, leather and footwear up to 17%, chemicals up to 22%, the rest of the day-one group at zero. Lines with no published rate leave the field empty rather than guess.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/eu-fta-landed-cost/">Open build</a>
         <a href="/builds/tools/eu-fta-landed-cost/spec.md">Spec</a>
         <a href="/builds/tools/eu-fta-landed-cost/draft.md">Draft</a>
-        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a></p>
+        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a>
+        <a href="/designs/layouts/eu-fta-landed-cost/">Design</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>EV charger capacity index — how many of India's chargers can actually charge a car</h2><span class="pill">staging</span></div>
