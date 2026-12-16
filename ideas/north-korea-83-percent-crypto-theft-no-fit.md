@@ -3,7 +3,7 @@
 **Verdict given:** WEAK · **Notion score:** 21/45 · **Revival score:** 0/10
 **Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 14 days
 **Notion card:** https://app.notion.com/p/438d732a925f81f98392fccd3ed7c962
-**Source trend:** https://news.ycombinator.com/item?id=50914441 (2026-12-16)
+**Source trend:** https://hotsnr.com/front?day=2026-12-16 (2026-12-16)
 
 ## Where it would live
 
