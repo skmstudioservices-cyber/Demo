@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBI 777-day FD calculator — Sapta Nidhi-777 at 6.75% vs the 5-year at 6.05% | SKM Studio</title>
+<meta name="description" content="SBI's new Sapta Nidhi-777 pays 6.75% for 777 days while its own five-year deposit pays 6.05%. Enter an amount: the page prints the maturity value of every SBI tenor, the effective annual yield, the real yield after 6.17% inflation, and the reinvestment rate the 444-day scheme needs to beat it.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --bg:#f1f3f5; --surface:#ffffff; --ink:#0f1c2b; --dim:#586878; --rule:#dbe2e8;
+    --accent:#0f4c81; --accent-soft:#e6eef5; --copper:#9c5518; --copper-soft:#f6ece0;
+    --green:#1b6b4a; --green-soft:#e4f0e9; --red:#96291a; --red-soft:#f7e6e3;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141b; --surface:#141d26; --ink:#e8eef3; --dim:#93a3b2; --rule:#26313c;
+      --accent:#78aede; --accent-soft:#1a2b3a; --copper:#d99a55; --copper-soft:#2b2216;
+      --green:#5fc09a; --green-soft:#12261f; --red:#e08a7c; --red-soft:#2b1917;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--serif);
+    font-size:16.5px; line-height:1.6; -webkit-text-size-adjust:100%;
+    background-image:linear-gradient(var(--rule) 1px, transparent 1px);
+    background-size:100% 32px; background-attachment:fixed;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px 72px}
+
+  /* masthead */
+  header{padding:26px 0 0}
+  .dateline{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--copper);padding-bottom:7px;
+  }
+  .mast{border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 16px}
+  h1{font-size:clamp(27px,5.4vw,42px);line-height:1.06;margin:0 0 12px;letter-spacing:-.022em;font-weight:600}
+  .standfirst{font-size:17.5px;color:var(--dim);margin:0;max-width:60ch}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  /* answer band */
+  .band{
+    background:var(--ink);color:var(--bg);margin:0 -18px 30px;padding:22px 18px 20px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  }
+  .band .cell{padding:0 14px 0 0;border-right:1px solid rgba(255,255,255,.16)}
+  .band .cell:last-child{border-right:0;padding-right:0}
+  .band .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;opacity:.62;margin-bottom:6px}
+  .band .v{font-family:var(--mono);font-size:clamp(17px,3.2vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15}
+  .band .n{font-size:11.5px;opacity:.62;margin-top:4px;line-height:1.35;font-family:var(--mono)}
+  @media (max-width:720px){ .band{grid-template-columns:1fr 1fr} .band .cell{border-right:0;padding-bottom:14px} }
+
+  h2{font-size:21px;margin:38px 0 4px;letter-spacing:-.012em;font-weight:600}
+  h2 .num{font-family:var(--mono);font-size:11px;color:var(--copper);letter-spacing:.14em;display:block;margin-bottom:7px;font-weight:400}
+  .lede{color:var(--dim);margin:0 0 16px;max-width:66ch;font-size:15.5px}
+
+  /* inputs */
+  .calc{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--accent);padding:20px 20px 18px;margin:18px 0 8px}
+  .fields{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+  @media (max-width:640px){ .fields{grid-template-columns:1fr} }
+  label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .hint{display:block;font-family:var(--serif);font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:4px;line-height:1.4}
+  input[type=number],select{
+    width:100%;padding:10px 11px;font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums;
+    border:1px solid var(--rule);border-radius:3px;background:var(--bg);color:var(--ink);
+  }
+  select{font-size:14.5px;padding:12px 11px}
+  input[type=number]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+
+  /* tables */
+  .tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--rule);background:var(--surface)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  caption{text-align:left;padding:12px 14px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule)}
+  th{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);
+     text-align:right;padding:9px 12px;border-bottom:1px solid var(--ink);font-weight:400;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13.5px}
+  tbody tr:nth-child(even){background:rgba(15,76,129,.028)}
+  tbody tr:hover{background:var(--accent-soft)}
+  tr.flag td{background:var(--copper-soft);font-weight:600}
+  tr.flag:hover td{background:var(--copper-soft)}
+  .neg{color:var(--red)} .pos{color:var(--green)}
+  .src{font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.5;margin:8px 0 0;padding-left:2px}
+  .src a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+
+  /* break-even */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+  @media (max-width:700px){ .two{grid-template-columns:1fr} }
+  .panel{background:var(--surface);border:1px solid var(--rule);padding:16px 16px 14px}
+  .panel.edge{border-left:3px solid var(--copper)}
+  .panel h3{margin:0 0 8px;font-size:15px;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:var(--copper)}
+  .big{font-family:var(--mono);font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.1;margin:2px 0 6px}
+  .panel p{margin:0 0 8px;font-size:13.8px;color:var(--dim);line-height:1.5}
+  .panel p b{color:var(--ink)}
+
+  /* bars */
+  .bars{margin:12px 0 4px}
+  .bar{display:grid;grid-template-columns:96px 1fr 86px;align-items:center;gap:10px;margin-bottom:7px;font-family:var(--mono);font-size:12px}
+  .bar .track{height:15px;background:var(--accent-soft);position:relative;overflow:hidden}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+  .bar.alt .fill{background:var(--copper)}
+  .bar .lab{color:var(--dim);text-align:right;font-size:11px}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* working */
+  .working{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:16px 18px;margin:16px 0}
+  .working pre{margin:0;font-family:var(--mono);font-size:12.2px;line-height:1.75;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink)}
+  .working .hl{color:var(--copper);font-weight:700}
+
+  .note{border-top:1px solid var(--rule);margin-top:34px;padding-top:14px;font-size:13px;color:var(--dim);line-height:1.6}
+  .note b{color:var(--ink)}
+  ol.srcs{font-size:13px;color:var(--dim);padding-left:20px;line-height:1.65;margin:10px 0 0}
+  ol.srcs li{margin-bottom:6px}
+  ol.srcs a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+  .stg{border-top:3px double var(--ink);margin-top:36px;padding-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  sup{font-size:.7em;color:var(--copper)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="dateline"><span>Rate sheet · State Bank of India</span><span>Card rate effective 15 Dec 2026 · page built 16 Dec 2026</span></div>
+  <div class="mast">
+    <h1>777 days at 6.75%, or five years at 6.05% — SBI's own two numbers, to the rupee</h1>
+    <p class="standfirst">On 15 December 2026 SBI introduced <b>Sapta Nidhi-777</b> at 6.75% and left its five-year card rate at 6.05%. Type an amount: every SBI tenor is priced below, with the effective annual yield and what is left after <b>6.17%</b> retail inflation.</p>
+  </div>
+</header>
+
+<div class="band" aria-live="polite">
+  <div class="cell"><div class="k">Sapta Nidhi-777 · 6.75%</div><div class="v" id="b-m777">—</div><div class="n" id="b-i777">at maturity</div></div>
+  <div class="cell"><div class="k">Effective annual yield</div><div class="v" id="b-y777">—</div><div class="n">quarterly compounding</div></div>
+  <div class="cell"><div class="k">Real yield, CPI 6.17%</div><div class="v" id="b-r777">—</div><div class="n">after inflation</div></div>
+  <div class="cell"><div class="k">Same 777 days at 6.05%</div><div class="v" id="b-diff">—</div><div class="n" id="b-diffn">SBI's five-year card rate</div></div>
+</div>
+
+<h2><span class="num">01 — Inputs</span>Your amount and your category</h2>
+<p class="lede">The three SBI rates per tenure are the bank's own published card rates: general, senior citizen (+50 bps) and super senior (a further +10 bps under SBI Patrons). Nothing on this page is advice; it is the bank's table run through one formula.</p>
+
+<div class="calc">
+  <div class="fields">
+    <div>
+      <label for="principal">Deposit amount (₹)</label>
+      <input id="principal" type="number" value="500000" min="1000" step="1000" inputmode="numeric">
+      <span class="hint">SBI's retail card rates apply below ₹3 crore.</span>
+    </div>
+    <div>
+      <label for="category">Depositor category</label>
+      <select id="category">
+        <option value="g" selected>General public</option>
+        <option value="s">Senior citizen (60+)</option>
+        <option value="ss">Super senior (80+)</option>
+      </select>
+      <span class="hint">Add-on is a flat 50 bps, then 10 bps more.</span>
+    </div>
+    <div>
+      <label for="reinvest">Reinvestment rate on the 333 extra days (%)</label>
+      <input id="reinvest" type="number" value="6.95" min="0" max="20" step="0.05">
+      <span class="hint">What the 444-day proceeds could earn if you rolled them over.</span>
+    </div>
+  </div>
+</div>
+
+<h2><span class="num">02 — The ladder</span>Every SBI tenor, priced for your amount</h2>
+<p class="lede">Maturity is quarterly compounding on completed quarters plus simple interest on the leftover days — the way a bank pays it, not the flat annualised number most comparison tables print. Effective annual yield is the single rate that would produce the same maturity in the same number of days.</p>
+
+<div class="tw">
+  <table>
+    <caption id="cap-ladder">Maturity value · general public · ₹5,00,000</caption>
+    <thead><tr><th>Tenor</th><th>Days</th><th>Rate %</th><th>Interest ₹</th><th>Maturity ₹</th><th>Eff. annual %</th><th>Real %</th></tr></thead>
+    <tbody id="ladder"></tbody>
+  </table>
+</div>
+<p class="src">Rates: SBI retail domestic term deposits below ₹3 crore, effective 15 Dec 2026 — <a href="https://www.cnbctv18.com/personal-finance/sbi-hikes-fixed-deposit-interest-rates-dec-15-new-senior-citizens-general-public-20054700.htm">CNBC-TV18, 15 Dec 2026</a>; <a href="https://economictimes.indiatimes.com/wealth/invest/sbi-hikes-fd-interest-rates-by-up-to-30-bps-from-today-december-15-2026-introduces-sapta-nidhi-777special-deposit-scheme/articleshow/136746952.cms">Economic Times, 15 Dec 2026</a>. <sup>†</sup>The 7.05% senior rate on 5–10 years includes a 50 bps SBI We-care premium and is not a card rate. Rates change without notice.</p>
+
+<h2><span class="num">03 — The term premium</span>What 333 extra days of lock-in actually buys</h2>
+<p class="lede">Sapta Nidhi-777 pays 15 bps more than Amrit Vrishti-444. The honest test is not the rate, it is whether that 15 bps beats what you could earn on the 444-day proceeds during the 333 days the 777-day deposit is still locked.</p>
+
+<div class="two">
+  <div class="panel edge">
+    <h3>Break-even reinvestment rate</h3>
+    <div class="big" id="be-rate">—</div>
+    <p>Lock 777 days and you get <b id="be-m777">—</b>. Lock 444 days and you get <b id="be-m444">—</b>. The 333 days in between must earn this rate for the two paths to meet.</p>
+  </div>
+  <div class="panel">
+    <h3>Your call at <span id="be-mine-r">6.95</span>%</h3>
+    <div class="big" id="be-verdict">—</div>
+    <p id="be-gap">—</p>
+  </div>
+</div>
+
+<div class="bars" id="bars" aria-hidden="true"></div>
+<p class="src">Both paths use the same principal and the same quarterly-compounding rule. The reinvestment leg is the 444-day maturity compounded for 333 days at your stated rate.</p>
+
+<h2><span class="num">04 — The same money elsewhere</span>Four other banks that moved this fortnight</h2>
+<p class="lede">SBI was not first and it is not top. Each row is a rate the bank itself published, at the tenor it published it — the tenors differ, so compare the effective annual yield column, not the maturity column.</p>
+
+<div class="tw">
+  <table>
+    <caption>Card rates published 11–16 Dec 2026 · general public · your amount</caption>
+    <thead><tr><th>Bank &amp; scheme</th><th>Days</th><th>Rate %</th><th>Maturity ₹</th><th>Eff. annual %</th><th>Real %</th></tr></thead>
+    <tbody id="banks"></tbody>
+  </table>
+</div>
+<p class="src">Sources: Bank of Baroda 555-day bob Golden Goal, <a href="https://www.business-standard.com/finance/news/sbi-other-lenders-hike-deposit-rates-as-credit-growth-outpaces-deposits-126121501303_1.html">Business Standard, 15 Dec 2026</a> (ET reported 6.95% for the same scheme on 14 Dec 2026 — the two figures are disputed, so 7.00% is used and flagged). City Union Bank 555-day and Ujjivan SFB 3-year, <a href="https://economictimes.indiatimes.com/wealth/invest/up-to-8-20-fd-interest-rate-city-union-bank-and-ujjivan-sfb-increase-fd-rates-changes-effective-from-december-11-check-revised-rates/articleshow/136751672.cms">Economic Times, 15 Dec 2026</a>. Indian Bank 1-year, <a href="https://fds.money/changes">fds.money rate-change log, 15 Dec 2026</a>. SBI rows as above.</p>
+
+<div class="note" id="watch">
+  <b>Also on the board:</b> Indian Bank introduced two special retail schemes, IND SECURE 2.0 and IND UDAY, at rates up to 7.75% effective 16 December 2026, and raised its one-year rate 30 bps to 6.40% (Business Standard, 15 Dec 2026). The source does not state the tenor attached to the 7.75%, so it is not priced above — a rate with no tenor cannot be compared.
+</div>
+
+<h2><span class="num">05 — The working</span>Every substitution, printed</h2>
+<div class="working"><pre id="working">—</pre></div>
+
+<h2><span class="num">06 — Method and sources</span></h2>
+<ol class="srcs">
+  <li><b>Compounding.</b> M = P × (1 + r/400)<sup>q</sup> × (1 + (r/100) × rem/365), where q = floor(days / 91.25) completed quarters and rem = days − q × 91.25 leftover days paid at simple interest. r is the per-annum card rate in per cent. Indian banks compound retail term deposits quarterly.</li>
+  <li><b>Effective annual yield.</b> y = (M / P)<sup>365/days</sup> − 1. This is what makes a 444-day rate and a 1,825-day rate comparable.</li>
+  <li><b>Real yield.</b> (1 + y) / (1 + CPI) − 1, with CPI at 6.17% — All-India CPI (base 2024=100) for November 2026, provisional, <a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349348&amp;lang=2&amp;reg=48">NSO / PIB release, 14 Dec 2026</a>.</li>
+  <li><b>Break-even reinvestment rate.</b> b = 400 × ((M<sub>777</sub> / M<sub>444</sub>)<sup>91.25/333</sup> − 1), solved so that M<sub>444</sub> compounded for 333 days at b equals M<sub>777</sub>.</li>
+  <li><b>What is not here.</b> No TDS, no surcharge, no premature-withdrawal penalty, no advice, and no claim about which bank is safe. Interest is shown gross: banks deduct tax at source above the threshold in the Finance Act, and the interest is taxed at your own slab.</li>
+</ol>
+
+<div class="stg"><span>Staging build · not indexed</span><span>Source build of a design in the SKM Studio library</span></div>
+
+</div>
+
+<script>
+(function(){
+  var CPI = 6.17;
+  var QD = 91.25;
+
+  var LADDER = [
+    {label:"7 days to 45 days",              days:45,   g:3.05, s:3.55, ss:3.65},
+    {label:"46 to 90 days",                  days:90,   g:5.00, s:5.50, ss:5.60},
+    {label:"91 to 179 days",                 days:179,  g:5.20, s:5.70, ss:5.80},
+    {label:"180 to 210 days",                days:210,  g:5.65, s:6.15, ss:6.25},
+    {label:"211 days to under 1 year",       days:364,  g:5.90, s:6.40, ss:6.50},
+    {label:"1 year to under 2 years",        days:365,  g:6.50, s:7.00, ss:7.10},
+    {label:"2 years to under 3 years",       days:730,  g:6.65, s:7.15, ss:7.25},
+    {label:"3 years to under 5 years",       days:1095, g:6.30, s:6.80, ss:6.90},
+    {label:"5 years to 10 years",            days:1825, g:6.05, s:7.05, ss:7.15, dag:true},
+    {label:"Amrit Vrishti · 444 days",       days:444,  g:6.60, s:7.10, ss:7.20, spec:"amrit"},
+    {label:"Sapta Nidhi-777 · 777 days",     days:777,  g:6.75, s:7.25, ss:7.35, spec:"sapta"}
+  ];
+
+  var BANKS = [
+    {bank:"SBI · 2 years to under 3 years", days:730,  r:6.65},
+    {bank:"Bank of Baroda · 555-day Golden Goal", days:555, r:7.00},
+    {bank:"City Union Bank · 555 days",     days:555,  r:7.35},
+    {bank:"Indian Bank · 1 year",           days:365,  r:6.40},
+    {bank:"Ujjivan SFB · 3y 1d–3y 6m",      days:1096, r:8.20}
+  ];
+
+  function maturity(P, r, days){
+    var q = Math.floor(days / QD);
+    var rem = days - q * QD;
+    return P * Math.pow(1 + r/400, q) * (1 + (r/100) * (rem/365));
+  }
+  function effYield(P, M, days){ return (Math.pow(M/P, 365/days) - 1) * 100; }
+  function realYield(y){ return ((1 + y/100) / (1 + CPI/100) - 1) * 100; }
+  function inr(n){
+    return "₹" + Math.round(n).toLocaleString("en-IN");
+  }
+  function inr2(n){
+    return "₹" + n.toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function pct(n, d){ return (n >= 0 ? "+" : "") + n.toFixed(d) + "%"; }
+
+  var el = {
+    principal: document.getElementById("principal"),
+    category:  document.getElementById("category"),
+    reinvest:  document.getElementById("reinvest"),
+    ladder:    document.getElementById("ladder"),
+    capLadder: document.getElementById("cap-ladder"),
+    banks:     document.getElementById("banks"),
+    working:   document.getElementById("working"),
+    bm777:     document.getElementById("b-m777"),
+    bi777:     document.getElementById("b-i777"),
+    by777:     document.getElementById("b-y777"),
+    br777:     document.getElementById("b-r777"),
+    bdiff:     document.getElementById("b-diff"),
+    bdiffn:    document.getElementById("b-diffn"),
+    beRate:    document.getElementById("be-rate"),
+    beM777:    document.getElementById("be-m777"),
+    beM444:    document.getElementById("be-m444"),
+    beMineR:   document.getElementById("be-mine-r"),
+    beVerdict: document.getElementById("be-verdict"),
+    beGap:     document.getElementById("be-gap"),
+    bars:      document.getElementById("bars")
+  };
+
+  var CATNAME = {g:"general public", s:"senior citizen", ss:"super senior"};
+
+  function calc(){
+    var P = Math.max(1000, parseFloat(el.principal.value) || 0);
+    var cat = el.category.value;
+    var mine = parseFloat(el.reinvest.value);
+    if (isNaN(mine)) mine = 0;
+    if (mine < 0) mine = 0;
+
+    /* ---- ladder ---- */
+    var rows = "", m777 = 0, r777 = 0, y777 = 0, m5 = 0;
+    for (var i = 0; i < LADDER.length; i++){
+      var L = LADDER[i], r = L[cat];
+      var M = maturity(P, r, L.days);
+      var y = effYield(P, M, L.days);
+      var rl = realYield(y);
+      if (L.spec === "sapta"){ m777 = M; r777 = r; y777 = y; }
+      if (L.days === 1825 && !L.spec){ m5 = M; }
+      rows += '<tr' + (L.spec ? ' class="flag"' : '') + '>' +
+        '<td>' + L.label + (L.dag ? '<sup>†</sup>' : '') + '</td>' +
+        '<td>' + L.days.toLocaleString("en-IN") + '</td>' +
+        '<td>' + r.toFixed(2) + '</td>' +
+        '<td>' + inr(M - P) + '</td>' +
+        '<td>' + inr(M) + '</td>' +
+        '<td>' + y.toFixed(2) + '</td>' +
+        '<td class="' + (rl >= 0 ? 'pos' : 'neg') + '">' + (rl >= 0 ? "+" : "") + rl.toFixed(2) + '</td>' +
+      '</tr>';
+    }
+    el.ladder.innerHTML = rows;
+    el.capLadder.textContent = "Maturity value · " + CATNAME[cat] + " · " + inr(P);
+
+    /* ---- answer band ---- */
+    var yReal = realYield(y777);
+    el.bm777.textContent = inr(m777);
+    el.bi777.textContent = inr(m777 - P) + " of interest";
+    el.by777.textContent = y777.toFixed(2) + "%";
+    el.br777.textContent = (yReal >= 0 ? "+" : "") + yReal.toFixed(2) + "%";
+    var m5same = maturity(P, 6.05, 777);
+    el.bdiff.textContent = inr(m5same);
+    el.bdiffn.textContent = "+" + inr(m777 - m5same) + " from the 777-day rate";
+
+    /* ---- break-even ---- */
+    var r444 = LADDER[9][cat], r777x = LADDER[10][cat];
+    var M444 = maturity(P, r444, 444);
+    var lo = 0, hi = 30, b = 0;
+    for (var it = 0; it < 80; it++){
+      b = (lo + hi) / 2;
+      if (maturity(M444, b, 333) < m777) { lo = b; } else { hi = b; }
+    }
+    b = (lo + hi) / 2;
+    el.beRate.textContent = b.toFixed(2) + "%";
+    el.beM777.textContent = inr2(m777);
+    el.beM444.textContent = inr2(M444);
+    el.beMineR.textContent = mine.toFixed(2);
+
+    var rolled = maturity(M444, mine, 333);
+    var gap = rolled - m777;
+    el.beVerdict.textContent = gap >= 0 ? "Roll the 444-day" : "Take the 777-day";
+    el.beGap.innerHTML = "At <b>" + mine.toFixed(2) + "%</b> for 333 days the 444-day deposit grows to <b>" +
+      inr2(rolled) + "</b> against <b>" + inr2(m777) + "</b> for the 777-day deposit — " +
+      (gap >= 0 ? "<b>" + inr2(gap) + " more</b>" : "<b>" + inr2(-gap) + " less</b>") +
+      ". Break-even sits at <b>" + b.toFixed(2) + "%</b>.";
+
+    /* ---- bars: same money, two locks ---- */
+    var scale = Math.max(m777, rolled);
+    function bar(lab, val, alt){
+      var w = scale > 0 ? (val / scale * 100) : 0;
+      return '<div class="bar' + (alt ? ' alt' : '') + '"><span class="lab">' + lab + '</span>' +
+        '<span class="track"><span class="fill" style="width:' + w.toFixed(2) + '%"></span></span>' +
+        '<span class="val">' + inr(val) + '</span></div>';
+    }
+    el.bars.innerHTML =
+      bar("777 days", m777, false) +
+      bar("444 + 333", rolled, true);
+
+    /* ---- banks ---- */
+    var brows = "";
+    for (var j = 0; j < BANKS.length; j++){
+      var B = BANKS[j];
+      var MB = maturity(P, B.r, B.days);
+      var yB = effYield(P, MB, B.days);
+      var rlB = realYield(yB);
+      brows += '<tr><td>' + B.bank + '</td><td>' + B.days.toLocaleString("en-IN") + '</td>' +
+        '<td>' + B.r.toFixed(2) + '</td><td>' + inr(MB) + '</td><td>' + yB.toFixed(2) + '</td>' +
+        '<td class="' + (rlB >= 0 ? 'pos' : 'neg') + '">' + (rlB >= 0 ? "+" : "") + rlB.toFixed(2) + '</td></tr>';
+    }
+    el.banks.innerHTML = brows;
+
+    /* ---- working ---- */
+    var q = Math.floor(777 / QD), rem = 777 - q * QD;
+    var w =
+"PRINCIPAL   P = " + inr2(P) + "\n" +
+"CATEGORY      = " + CATNAME[cat] + "  (rate " + r777.toFixed(2) + "% p.a.)\n" +
+"TENOR     days = 777\n\n" +
+"quarters  q   = floor(777 / 91.25) = " + q + "\n" +
+"leftover  rem = 777 - " + q + " x 91.25 = " + rem.toFixed(2) + " days\n\n" +
+"M = P x (1 + r/400)^q x (1 + (r/100) x rem/365)\n" +
+"  = " + inr2(P) + " x (1 + " + r777.toFixed(2) + "/400)^" + q + " x (1 + " + r777.toFixed(2) + "/100 x " + rem.toFixed(2) + "/365)\n" +
+"  = " + inr2(P) + " x " + Math.pow(1 + r777/400, q).toFixed(8) + " x " + (1 + (r777/100)*(rem/365)).toFixed(8) + "\n" +
+"  = " + inr2(m777) + "        interest = " + inr2(m777 - P) + "\n\n" +
+"eff. annual yield y = (M/P)^(365/777) - 1\n" +
+"  = (" + (m777/P).toFixed(8) + ")^" + (365/777).toFixed(6) + " - 1 = " + y777.toFixed(4) + "%\n\n" +
+"real yield = (1 + y)/(1 + 0.0617) - 1\n" +
+"  = (1 + " + (y777/100).toFixed(6) + ")/(1.0617) - 1 = " + yReal.toFixed(4) + "%\n\n" +
+"BREAK-EVEN against Amrit Vrishti-444 at " + r444.toFixed(2) + "%\n" +
+"M444 = " + inr2(M444) + "\n" +
+"b solved by bisection so that maturity(M444, b, 333) = M777\n" +
+"  closed form 400 x ((M777/M444)^(91.25/333) - 1) = " + (400 * (Math.pow(m777/M444, QD/333) - 1)).toFixed(4) + "%\n" +
+"  solved on the same quarterly rule           b = " + b.toFixed(4) + "%\n" +
+"check: M444 at " + b.toFixed(4) + "% for 333 days = " + inr2(maturity(M444, b, 333)) + "  (vs " + inr2(m777) + ")";
+
+    el.working.innerHTML = w.replace(/(= ₹[\d,\.]+|eff\. annual yield|real yield|BREAK-EVEN|check:)/g, '<span class="hl">$1</span>');
+  }
+
+  el.principal.addEventListener("input", calc);
+  el.category.addEventListener("change", calc);
+  el.reinvest.addEventListener("input", calc);
+  calc();
+})();
+</script>
+</body>
+</html>

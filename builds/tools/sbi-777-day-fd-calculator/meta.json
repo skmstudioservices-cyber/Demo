@@ -1,0 +1,28 @@
+{
+  "slug": "sbi-777-day-fd-calculator",
+  "title": "777 days at 6.75%, or five years at 6.05% — SBI's own two numbers, to the rupee",
+  "concept": "The FD rate ladder, second wave — SBI's 777-day deposit pays 6.75% while its own five-year pays 6.05%",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/sbi-777-day-fd-calculator/",
+  "tier": "T3",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-16",
+  "publish_by": "2026-12-22",
+  "hard_stop": "2027-01-15",
+  "source_trend": "https://economictimes.indiatimes.com/wealth/invest/sbi-hikes-fd-interest-rates-by-up-to-30-bps-from-today-december-15-2026-introduces-sapta-nidhi-777special-deposit-scheme/articleshow/136746952.cms",
+  "source_date": "2026-12-15",
+  "formula": "M = P x (1 + r/400)^q x (1 + (r/100) x rem/365), q = floor(days/91.25), rem = days - 91.25q, quarterly compounding on completed quarters and simple interest on the leftover days; effective annual yield y = (M/P)^(365/days) - 1; real yield = (1+y)/(1+CPI) - 1 with CPI = 6.17%; break-even reinvestment rate b solved by bisection so that maturity(M444, b, 333) = M777, closed form b = 400 x ((M777/M444)^(91.25/333) - 1)",
+  "sample_run": "P = Rs 5,00,000, general public, 777 days at 6.75%. q = floor(777/91.25) = 8, rem = 47. M = 5,00,000 x 1.016875^8 x (1 + 0.0675 x 47/365) = 5,00,000 x 1.14324829 x 1.00869178 = Rs 5,76,592.58; interest Rs 76,592.58. y = 1.15318516^(365/777) - 1 = 6.9245%. Real = 1.069245/1.0617 - 1 = +0.7107%. Same 777 days at SBI's 6.05% card rate = Rs 5,68,194, so the 777-day scheme is Rs 8,399 ahead. Break-even against Amrit Vrishti-444 (M444 = Rs 5,41,451.44) = 6.9485% by bisection, 6.9523% closed form; the check line reprints Rs 5,76,592.58 at that rate. Weights: each extra Rs 1,00,000 adds Rs 15,318.52; 1 bp adds Rs 120.78; 1 day adds Rs 105.71; the senior add-on of 50 bps adds Rs 6,066.36.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html in skmtools' own Workers + D1 stack at /sbi-777-day-fd-calculator/, drop the noindex meta and the staging footer, add the site header and the JSON-LD graph from spec.md section 7. Refresh the rate table from each bank's own card page at every MPC (next: February 2027) and on any intra-cycle revision; the fds.money change log is the fastest trigger. Replace the two disputed BoB figures with the bank's own card page before publishing. Link it from the existing /fd-rate-ladder/ tool in both directions.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>777 days at 6.75%, or five years at 6.05% &mdash; SBI's own two numbers, to the rupee</h2><span class="pill">staging</span></div>
+      <p class="concept">SBI introduced Sapta Nidhi-777 at 6.75% on 15 December 2026 and left its five-year card rate at 6.05%. Enter an amount and a category: the page prices every SBI tenor with quarterly compounding on completed quarters, prints the effective annual yield and the real yield after November's 6.17% CPI, then solves the reinvestment rate the 444-day Amrit Vrishti needs on the 333 days in between to beat the 777-day scheme &mdash; and shows SBI mid-table against four banks that moved in the same fortnight (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-777-day-fd-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2027-01-15 (then refresh at the February 2027 MPC)</dd></div>
+        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>q</sup> &times; (1 + (r/100) &times; rem/365), q = floor(days/91.25), rem = days &minus; 91.25q &middot; y = (M/P)<sup>365/days</sup> &minus; 1 &middot; real = (1+y)/(1+0.0617) &minus; 1 &middot; break-even b solved by bisection so maturity(M444, b, 333) = M777</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;5,00,000, general, 777 days at 6.75%: q = 8, rem = 47 &rarr; 5,00,000 &times; 1.016875<sup>8</sup> &times; (1 + 0.0675 &times; 47/365) = 5,00,000 &times; 1.14324829 &times; 1.00869178 = <b>&#8377;5,76,592.58</b>, interest &#8377;76,592.58, y = <b>6.9245%</b>, real <b>+0.7107%</b>. Same 777 days at 6.05% = &#8377;5,68,194, so <b>&#8377;8,399</b> ahead. Break-even vs Amrit Vrishti-444 (&#8377;5,41,451.44) = <b>6.9485%</b>; the check line reprints &#8377;5,76,592.58 at that rate. Weights: +&#8377;1 lakh &rarr; +&#8377;15,318.52; 1 bp &rarr; &#8377;120.78; 1 day &rarr; &#8377;105.71; senior +50 bps &rarr; +&#8377;6,066.36</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/sbi-777-day-fd-calculator/">Open build</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/meta.json">meta.json</a>
+        <a href="/designs/layouts/sbi-777-day-fd-calculator/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi's circle rates rose 20% after 12 years &mdash; the registry-bill delta, to the rupee</h2><span class="pill">staging</span></div>
       <p class="concept">The Delhi cabinet approved a 20% circle rate rise for categories A&ndash;G and 10% for H on 15 December 2026, the first residential revision since 2014, effective from a notification date nobody has published. Pick the category, area, property type and buyer: the page prints the stamp duty and registration bill on the 2014 table and on the revised table, the difference, and the case every news story missed &mdash; a price already above the circle rate makes the delta zero (skmtools)</p>
       <dl>
