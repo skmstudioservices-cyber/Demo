@@ -1,7 +1,7 @@
 # Thailand's 450-baht entry fee - the rupee number at the counter, and no travel surface to put it on (NO FIT)
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 6/10 · **Tier:** T0 · **Window:** 10 days
-**Notion card:** https://app.notion.com/p/439d732a925f818a83d2eaa07c4ea64c
+**Notion card:** https://app.notion.com/p/439d732a925f8101b11ee96e8aafc2ee
 **Source trend:** https://thestandard.com.hk/thailand-to-charge-13-entry-fee (2026-12-17)
 
 ## Where it would live

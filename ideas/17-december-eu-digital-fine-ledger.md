@@ -1,7 +1,7 @@
 # The EU digital-rule fine ledger - TikTok's EUR 1.9B and every platform fine before it (NO FIT)
 
 **Verdict:** WEAK · **Original score:** 22/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 14 days
-**Notion card:** https://app.notion.com/p/439d732a925f81a1baefe87dfc6893a7
+**Notion card:** https://app.notion.com/p/439d732a925f8101ad70ceb6a56fb2f5
 **Source trend:** https://news.ycombinator.com/front (2026-12-17)
 
 ## Where it would live

@@ -1,7 +1,7 @@
 # Bilateral stock lending lands mid-2027 - what shorting an Indian stock will cost to borrow (NO FIT)
 
 **Verdict:** WEAK · **Original score:** 27/45 · **Revival:** 5/10 · **Tier:** T1 · **Window:** 540 days
-**Notion card:** https://app.notion.com/p/439d732a925f8104b8dfcf08073accdf
+**Notion card:** https://app.notion.com/p/439d732a925f81f2a56dee8728c2c96f
 **Source trend:** https://www.moneycontrol.com/news/business/markets/india-to-allow-private-stock-lending-deals-to-aid-short-selling-sources-say-14105258.html (2026-12-16)
 
 ## Where it would live
