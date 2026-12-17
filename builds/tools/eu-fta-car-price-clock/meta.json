@@ -1,0 +1,33 @@
+{
+  "slug": "eu-fta-car-price-clock",
+  "title": "The EU FTA price clock — what a €50,000 car costs at the port, year by year",
+  "concept": "The EU FTA price clock — what a €50,000 car and a €20 wine cost when the duty actually falls (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/eu-fta-car-price-clock/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-17",
+  "publish_by": "2026-12-19",
+  "hard_stop": "2027-04-15",
+  "window": 30,
+  "source_trend": "https://apnews.com/article/eu-india-trade-agreement-brussels-modi-summit-6e79f355bb60a90d8f9b063a723c5b0c",
+  "source_date": "2026-12-16",
+  "news_story": "India and the EU signed a free trade agreement in Brussels on 16 December 2026. Car duties fall from up to 110% to 10% inside an annual quota, in five annual steps from entry into force, expected April-June 2027 (NDTV Profit, 16 Dec 2026). Wine falls once, after seven years, to 30% for bottles at EUR 2.50-10 and 20% above EUR 10 (Economic Times, 16 Dec 2026).",
+  "formula": "CIF_inr = CIF_eur x FX; AV = CIF_inr x 1.01; duty(y) = AV x d(y); IGST = (AV + duty) x g; landed(y) = AV + duty(y) + IGST(y); saving(y) = landed(0) - landed(y). d(0) = 1.10 when CIF_inr > INR 36,83,200 (US$40,000), else 0.77. d(y) for y=1..5 = in-quota schedule rate: band 15k-35k = 35/28.75/22.50/16.25/10%, band 35k-50k and above 50k = 30/25/20/15/10%, band below 15k = no concession. Wine duty = CIF_eur x r, r = 1.50 today, then 0.30 (2.50-10) or 0.20 (above 10) after year 7, no concession below 2.50; headroom = CIF x (1.50 - r).",
+  "sample_run": "CIF EUR 50,000, FX 98.5785 (ECB, 16 Dec 2026), IGST 40%, AIDC subsumed. CIF_inr = 50,000 x 98.5785 = INR 49,29,000.00. AV = 49,29,000 x 1.01 = INR 49,78,290.00. Duty today = 49,78,290 x 110% = INR 54,76,119.00. IGST = (49,78,290 + 54,76,119) x 40% = 1,04,54,409 x 0.40 = INR 41,81,763.60. Landed today = 49,78,290 + 54,76,119 + 41,81,763.60 = INR 1,46,36,172.60. Year 1 (30%): duty 14,93,487.00, IGST 25,88,710.80, landed INR 90,60,487.80, saving INR 55,75,684.80 (38.10%). Year 2 (25%): landed INR 87,12,007.50. Year 3 (20%): INR 83,63,527.20. Year 4 (15%): INR 80,15,046.90. Year 5 (10%): duty 4,97,829.00, IGST 21,90,447.60, landed INR 76,66,566.60, saving INR 69,69,606.00 (47.62%). Worst reading (AIDC kept on top, year 1 = 70%): landed INR 1,18,48,330.20, saving 19.05%. Wine, CIF EUR 20: duty 20 x 150% = EUR 30.00 today, 20 x 20% = EUR 4.00 after year 7, headroom EUR 26.00. EUR 2: no concession, headroom EUR 0.00. EUR 6: EUR 9.00 -> EUR 1.80, headroom EUR 7.20.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to /eu-fta-car-price-clock/ on skmtools. Drop the noindex meta, keep the self-check line, add the three schema blocks (WebApplication, FAQPage, Dataset over the duty schedule) and datePublished 2026-12-17. Refresh on three dated events: European Parliament consent, Council adoption, entry into force. Then hand the traffic to the audit enquiry page after the result, never before it.",
+  "design_capture": "designs/layouts/eu-fta-car-price-clock/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/eu-fta-car-price-clock/",
+  "notion_card": "https://app.notion.com/p/439d732a925f81839b92eb2720f1167b",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

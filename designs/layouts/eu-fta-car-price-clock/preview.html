@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>India–EU FTA car price clock — what a €50,000 car costs at the port, year by year</title>
+<meta name="description" content="The duty on a European car imported into India falls from 110% to 10% in five steps, not on one day. Enter a CIF value and see the landed cost at the port in each year of the India–EU FTA schedule, with the arithmetic shown.">
+<meta property="og:title" content="The EU FTA price clock — what a €50,000 car costs when the duty actually falls">
+<meta property="og:description" content="Duty falls 110% → 30% → 25% → 20% → 15% → 10% over five years from entry into force. Enter a CIF value and see the landed cost at the port in each year.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://skm-lab.pages.dev/builds/tools/eu-fta-car-price-clock/">
+<style>
+:root{
+  --paper:#f2ece1; --sheet:#fbf8f1; --sheet-2:#eae2d4; --sheet-3:#ded3c1;
+  --ink:#1b1815; --ink-2:#332e27; --dim:#6d6459;
+  --rule:#d9cfbd; --rule-2:#c0b39c;
+  --stamp:#a03d26; --stamp-soft:#f2e0d8;
+  --good:#4a6b33; --good-soft:#e2ead6;
+  --amber:#87631c; --amber-soft:#f4e8cf;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141210; --sheet:#1c1916; --sheet-2:#24201b; --sheet-3:#2e2822;
+    --ink:#f0e9dd; --ink-2:#d8cfc1; --dim:#a49a8b;
+    --rule:#332d26; --rule-2:#473f35;
+    --stamp:#e0967c; --stamp-soft:#2f1f19;
+    --good:#a6c283; --good-soft:#1d2618;
+    --amber:#dcb46a; --amber-soft:#2a2317;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16.5px/1.62 var(--body);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% -10%,rgba(160,61,38,.07),transparent 46%),
+    radial-gradient(circle at 92% 4%,rgba(74,107,51,.07),transparent 40%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.14;letter-spacing:-.01em}
+a{color:var(--stamp);text-decoration:none;border-bottom:1px solid rgba(160,61,38,.35)}
+a:hover{border-bottom-color:var(--stamp)}
+code,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);display:flex;align-items:center;gap:8px;margin:0 0 12px
+}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--stamp);flex:none}
+
+/* masthead */
+header{padding:52px 0 8px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(30px,5.2vw,52px);margin:14px 0 16px;max-width:22ch}
+.dek{font-size:clamp(17px,2.1vw,20px);color:var(--ink-2);max-width:62ch;margin:0 0 26px}
+.byline{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:11.5px;color:var(--dim);padding:0 0 16px}
+.byline b{color:var(--ink-2);font-weight:500}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border-bottom:1px solid var(--rule);margin-bottom:34px}
+.hero-main{padding:30px 30px 30px 0;border-right:1px solid var(--rule)}
+.hero-side{padding:30px 0 30px 30px}
+.hero-num{font-family:var(--mono);font-size:clamp(30px,5.4vw,46px);letter-spacing:-.03em;line-height:1;color:var(--stamp);margin:6px 0 4px}
+.hero-cap{font-size:14px;color:var(--dim);margin:0}
+.hero-side dl{margin:0;display:grid;gap:12px}
+.hero-side dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.hero-side dd{margin:2px 0 0;font-family:var(--mono);font-size:15px}
+
+/* controls */
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:22px;margin:0 0 34px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field input[type=number],.field select{
+  width:100%;padding:9px 10px;font-family:var(--mono);font-size:15px;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule-2);border-radius:2px
+}
+.field input:focus,.field select:focus{outline:2px solid var(--stamp);outline-offset:1px}
+.field .hint{font-size:12px;color:var(--dim);margin:5px 0 0;line-height:1.4}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule-2)}
+.presets button{
+  font-family:var(--mono);font-size:12px;padding:6px 11px;cursor:pointer;color:var(--ink-2);
+  background:var(--paper);border:1px solid var(--rule-2);border-radius:2px
+}
+.presets button:hover{background:var(--sheet-2);color:var(--ink)}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.toggle{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding-top:16px;border-top:1px dashed var(--rule-2);font-size:14px;color:var(--ink-2)}
+.toggle input{margin-top:5px;accent-color:var(--stamp);flex:none}
+
+/* ladder */
+.ladder{width:100%;height:auto;display:block;margin:6px 0 0}
+.ladder text{font-family:var(--mono);font-size:11px;fill:var(--dim)}
+.ladder .val{fill:var(--ink);font-size:12px}
+.ladder .bar{fill:var(--stamp-soft);stroke:var(--stamp);stroke-width:1.2}
+.ladder .bar.now{fill:var(--stamp);stroke:var(--stamp)}
+.ladder .base{stroke:var(--rule-2);stroke-width:1;stroke-dasharray:4 4}
+
+/* table */
+.tablewrap{overflow-x:auto;margin:0 0 10px;border:1px solid var(--rule);border-radius:3px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{padding:10px 13px;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--dim);font-weight:500;background:var(--sheet-2);position:sticky;top:0
+}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+tbody tr:hover{background:var(--sheet-2)}
+tbody tr.now td{font-weight:600;background:var(--stamp-soft)}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.save{color:var(--good);font-family:var(--mono);font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--dim);padding:10px 2px 0}
+
+/* sections */
+section{padding:34px 0 6px;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+h2{font-size:clamp(22px,3.1vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:26px 0 8px}
+p{max-width:70ch}
+.lede{font-size:18px;color:var(--ink-2)}
+
+/* arithmetic strip */
+.work{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--stamp);border-radius:2px;padding:18px 20px;margin:18px 0;overflow-x:auto}
+.work ol{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:13.5px;line-height:2.05;white-space:nowrap}
+.work .op{color:var(--dim)}
+.work .res{color:var(--stamp);font-weight:600}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.card .big{font-family:var(--mono);font-size:26px;color:var(--stamp);display:block;margin-bottom:4px;letter-spacing:-.02em}
+
+.note{background:var(--amber-soft);border:1px solid var(--amber);border-radius:3px;padding:16px 18px;margin:18px 0}
+.note p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.note strong{color:var(--ink)}
+.quote{border-left:3px solid var(--ink);padding:4px 0 4px 18px;margin:22px 0;font-family:var(--display);font-size:20px;line-height:1.42;max-width:60ch}
+
+details{border-top:1px solid var(--rule);padding:14px 0}
+details:first-of-type{border-top:2px solid var(--ink)}
+summary{cursor:pointer;font-family:var(--display);font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--stamp);font-size:18px;flex:none}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+
+footer{padding:34px 0 60px;font-size:13.5px;color:var(--dim)}
+footer p{max-width:78ch}
+.selfcheck{font-family:var(--mono);font-size:12px;padding:8px 11px;border-radius:2px;display:inline-block;margin-top:12px}
+.selfcheck.pass{background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+.selfcheck.fail{background:var(--stamp-soft);color:var(--stamp);border:1px solid var(--stamp)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule-2);padding:2px 7px;border-radius:2px;color:var(--dim)}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .hero-main{border-right:none;border-bottom:1px solid var(--rule);padding-right:0}
+  .hero-side{padding-left:0}
+  .work ol{white-space:normal}
+  .work ol li{line-height:1.7;margin-bottom:4px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .fade{animation:fadeUp .5s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Staging build · skmtools · 17 December 2026</div>
+  <h1>The EU FTA price clock: what a €50,000 car costs at the port, year by year</h1>
+  <p class="dek">India and the EU signed a free trade agreement in Brussels on 16 December 2026. The duty on a European car does not fall on one day. It falls in five steps over five years, and each step is worth a different amount of money. This page does the arithmetic for one car.</p>
+  <div class="byline">
+    <span>Signed <b>16 Dec 2026</b></span>
+    <span>In force <b>expected Apr–Jun 2027</b></span>
+    <span>Duty <b>110% → 10%</b> by year 5</span>
+    <span>Quota <b>1,00,000 → 1,60,000</b> cars a year</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-main">
+    <div class="label">Landed cost at the port, today</div>
+    <div class="hero-num" id="heroNow">₹1,46,36,173</div>
+    <p class="hero-cap" id="heroCap">on a €50,000 CIF car at ₹98.58/€ — duty ₹54,76,119, IGST ₹41,81,764</p>
+  </div>
+  <div class="hero-side">
+    <div class="label">Year 5 of the schedule</div>
+    <dl>
+      <div><dt>Landed at 10% duty</dt><dd id="heroY5">₹76,66,567</dd></div>
+      <div><dt>Saved against today</dt><dd id="heroSave" style="color:var(--good)">₹69,69,606 · 47.6%</dd></div>
+      <div><dt>Year 1 (30% duty)</dt><dd id="heroY1">₹90,60,488</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="panel fade">
+  <div class="controls">
+    <div class="field">
+      <label for="cif">CIF value of the car (€)</label>
+      <input type="number" id="cif" value="50000" min="1000" max="500000" step="1000" inputmode="numeric">
+      <p class="hint">Cost + insurance + freight to an Indian port. This is the customs base, not the showroom price.</p>
+    </div>
+    <div class="field">
+      <label for="fx">EUR → INR</label>
+      <input type="number" id="fx" value="98.58" min="60" max="160" step="0.01" inputmode="decimal">
+      <p class="hint">ECB euro reference rate, 16 Dec 2026. Edit it — the rate moves daily.</p>
+    </div>
+    <div class="field">
+      <label for="igst">IGST slab</label>
+      <select id="igst">
+        <option value="0.40" selected>40% — all cars (default)</option>
+        <option value="0.18">18% — small petrol/CNG ≤1,200cc, diesel ≤1,500cc, ≤4m</option>
+        <option value="0.05">5% — battery electric</option>
+      </select>
+      <p class="hint">GST 2.0, in force 22 Sep 2025.</p>
+    </div>
+  </div>
+  <div class="presets">
+    <button type="button" data-cif="25000">€25,000</button>
+    <button type="button" data-cif="35000">€35,000</button>
+    <button type="button" data-cif="50000" aria-pressed="true">€50,000</button>
+    <button type="button" data-cif="80000">€80,000</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <label class="toggle" for="keep">
+    <input type="checkbox" id="keep">
+    <span><strong>Test the worst reading:</strong> keep AIDC/SWS on top of the FTA rate. The published schedule cuts the headline duty from 110% to 10%; if the 40-point AIDC survives as a separate levy, add 40 points to every year below.</span>
+  </label>
+</div>
+
+<section>
+  <div class="label">The clock</div>
+  <h2>Duty falls in five steps. Price follows duty, not the signature.</h2>
+  <p class="lede">Each bar is the landed cost at the port for the same car. The percentage is the in-quota customs duty for that year, for a car in the €35,000–50,000 CIF band.</p>
+  <svg class="ladder" id="ladder" viewBox="0 0 720 260" role="img" aria-labelledby="ladderTitle">
+    <title id="ladderTitle">Landed cost at the port by year of the India–EU FTA schedule</title>
+  </svg>
+  <div class="tablewrap">
+    <table id="tbl">
+      <caption>Computed from the CIF value and rate above. “Year 1” starts at entry into force, expected April–June 2027; later years run on calendar years, so year 5 lands in 2031 if entry is mid-2027.</caption>
+      <thead>
+        <tr><th scope="col">Year</th><th scope="col">Duty rate</th><th scope="col">Duty (₹)</th><th scope="col">IGST (₹)</th><th scope="col">Landed (₹)</th><th scope="col">Saved vs today</th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="label">The arithmetic</div>
+  <h2>Every rupee on this page, line by line</h2>
+  <p>Assessable value is the CIF value in rupees plus a 1% landing charge. Customs duty is charged on that. IGST is charged on the assessable value plus the duty — tax on tax. Nothing here is a dealer margin, a freight surcharge or a road tax.</p>
+  <div class="work">
+    <ol id="work"></ol>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <span class="big" id="dutyShare">37.4%</span>
+      <h3>of the landed cost is duty today</h3>
+      <p>At 110% customs duty plus 40% IGST, the tax is the largest single component of an imported car's cost — larger than the car.</p>
+    </div>
+    <div class="card">
+      <span class="big" id="perStep">₹14,00,000</span>
+      <h3>is what one step of the ladder is worth</h3>
+      <p>The first step, from today's 110% to year 1's 30%, is the big one. Steps two to five are smaller, and each one is worth less than the one before it.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="label">The other half of the story</div>
+  <h2>Wine is a cliff, not a ladder</h2>
+  <p>Wine does not step down. It falls once, after seven years: to 30% for bottles priced €2.50–€10 and to 20% for anything above €10. Bottles below €2.50 get nothing at all, to protect Indian grape growers.</p>
+  <div class="panel" style="margin-bottom:18px">
+    <div class="controls">
+      <div class="field">
+        <label for="wine">Wine, CIF price per bottle (€)</label>
+        <input type="number" id="wine" value="20" min="0.5" max="500" step="0.5" inputmode="decimal">
+        <p class="hint">Try €2, €6 and €20 — three different answers.</p>
+      </div>
+      <div class="field">
+        <label>Duty per bottle, today → after</label>
+        <div class="num" id="wineOut" style="font-size:17px;padding-top:7px">€30.00 → €4.00</div>
+        <p class="hint" id="wineBand">Premium band, above €10: duty falls to 20%.</p>
+      </div>
+    </div>
+  </div>
+  <p>On a €20 bottle the duty falls by <span class="num" id="wineHead">€26.00</span> — more than the wine itself costs. That is duty headroom, not a price cut: state excise, licence fees and importer margin sit on top, and they vary by state.</p>
+</section>
+
+<section>
+  <div class="label">Read the fine print</div>
+  <h2>Four things that decide whether you actually get this price</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>The quota</h3>
+      <p>Only cars inside the annual quota get the in-quota rate: 1,00,000 in year 1, rising to 1,60,000 from year 10 (Autocar India, 16 Dec 2026; Economic Times, 16 Dec 2026). The EU Council's own press release says 2,50,000 (9 Dec 2026) — the two figures are in circulation and the schedule is the number that will bind.</p>
+    </div>
+    <div class="card">
+      <h3>The start date</h3>
+      <p>Signature is not entry into force. The deal needs European Parliament consent and Council adoption, plus India's own procedures. Effect is expected between April and June 2027 (NDTV Profit, 16 Dec 2026).</p>
+    </div>
+    <div class="card">
+      <h3>The 40% AIDC question</h3>
+      <p>India's customs duty on a car above US$40,000 CIF is 70% BCD plus a 40% Agriculture Infrastructure and Development Cess. The schedule cuts the headline from 110% to 10%. Whether the cess is subsumed in that cut is not settled in the published text — hence the toggle above.</p>
+    </div>
+    <div class="card">
+      <h3>The pass-through</h3>
+      <p>Duty is a cost to the importer, not a discount to the buyer. Nothing here says a named carmaker will cut a price. A saving that is not passed on is margin.</p>
+    </div>
+  </div>
+  <div class="note">
+    <p><strong>What this page is not:</strong> a price promise, a quote, or advice. It is the customs arithmetic at the port gate. On-road price adds dealer margin, registration, road tax, insurance and any homologation cost, and those vary by state and by model.</p>
+  </div>
+</section>
+
+<section>
+  <div class="label">Sources</div>
+  <h2>Where every number comes from</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th scope="col">Number</th><th scope="col">Source</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+        <tr><td>Duty 110% → 10%, quota 2,50,000; wine 150% → 20–30%, spirits 40%, beer 50%, olive oil 0%</td><td>Council of the EU, press release</td><td class="n">9 Dec 2026</td></tr>
+        <tr><td>In-quota ladder 35 / 30 → 10% by year 5; quota 1,00,000 → 1,60,000; bands €15k / €35k / €50k</td><td>EU–India FTA Annex 2-A, Schedule of Tariff Commitments (TRQ Cars)</td><td class="n">11 Sep 2026</td></tr>
+        <tr><td>Year-by-year duty and band quotas, year 1 = entry into force to 31 December</td><td>Annex 2-A, TRQ Cars tables</td><td class="n">11 Sep 2026</td></tr>
+        <tr><td>Quota 1,00,000 → 1,60,000 over 10 years; EV concessions from year 5</td><td>Autocar India</td><td class="n">16 Dec 2026</td></tr>
+        <tr><td>Wine: no concession below €2.50; 30% for €2.50–10 and 20% above €10 after seven years</td><td>Economic Times; News18</td><td class="n">16 Dec 2026</td></tr>
+        <tr><td>Effect expected April–June 2027</td><td>NDTV Profit</td><td class="n">16 Dec 2026</td></tr>
+        <tr><td>BCD 70%, AIDC 40% above US$40,000 CIF, SWS 10% of BCD below it</td><td>Union Budget 2025, effective 2 Feb 2025; GoMechanic guide</td><td class="n">1 Dec 2026</td></tr>
+        <tr><td>IGST 40% / 18% / 5% slabs, compensation cess abolished</td><td>GST 2.0, in force</td><td class="n">22 Sep 2025</td></tr>
+        <tr><td>EUR/INR 98.5785</td><td>European Central Bank euro reference rate</td><td class="n">16 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="label">Questions</div>
+  <h2>Asked and answered</h2>
+  <details><summary>When will European cars actually get cheaper in India?</summary><p>The first duty step needs the deal in force, expected April–June 2027 (NDTV Profit, 16 Dec 2026). Even then only cars inside the annual quota get the in-quota rate, and the full 10% rate arrives in year 5 — around 2031 if entry is mid-2027.</p></details>
+  <details><summary>Why is the duty 110% and not 70%?</summary><p>Since Budget 2025 a car above US$40,000 CIF pays 70% basic customs duty plus a 40% Agriculture Infrastructure and Development Cess — 110 points together. Below that threshold it is 70% BCD plus a 10% social welfare surcharge on the duty, about 77 points.</p></details>
+  <details><summary>Does the whole car get the 10% rate, or only some of them?</summary><p>Only cars inside the quota. Year 1 allows 1,00,000 cars across three price bands: 34,000 at €15,000–35,000, 33,000 at €35,000–50,000 and 33,000 above €50,000. Cars outside the quota pay a separate, higher out-of-quota rate that also declines, from about 102.5% to 35% by year 10.</p></details>
+  <details><summary>What about electric cars?</summary><p>EVs and plug-in hybrids have their own quota, and their concessions start in year 5 at 30%, reaching 10% in year 10. They are not in the ladder above, and this page does not compute the EV schedule.</p></details>
+  <details><summary>Is IGST really charged on the duty?</summary><p>Yes. IGST is levied on the assessable value plus customs duty, so a 110% duty base makes the 40% IGST much larger than 40% of the car. That is why the total tax burden is closer to 194% of the CIF value than to 150%.</p></details>
+  <details><summary>Can I use this to price a car I am importing myself?</summary><p>As a first estimate only. Customs valuation, the exact AIDC treatment, the exchange rate on the bill of entry and the quota allocation all change the final number. Confirm with a customs broker before you commit money.</p></details>
+</section>
+
+<footer>
+  <p><strong>Staging build.</strong> Not indexed. Part of the SKM Studio newsjack pipeline; the promoted version belongs on skmtools. Formula, sources and the sample run are in <code>spec.md</code> next to this file. Every figure recomputes in your browser — nothing is fetched.</p>
+  <p><span class="tag">noindex</span> <span class="tag">self-contained</span> <span class="tag">no external requests</span></p>
+  <div class="selfcheck" id="selfcheck">Self-check running…</div>
+</footer>
+
+</div>
+
+<script>
+/* ---- schedule, from EU–India FTA Annex 2-A, TRQ Cars (ICE and HEV, CBU) ---- */
+var SCHEDULE = {
+  under: null,                                              /* CIF < €15,000: no concession in year 1 */
+  mid:   [0.35, 0.2875, 0.225, 0.1625, 0.10],               /* €15,000–35,000 */
+  high:  [0.30, 0.25,   0.20,  0.15,   0.10]                /* €35,000–50,000 and above €50,000 */
+};
+var USD_INR = 92.08;            /* 17 Dec 2026 quote, used only for the US$40,000 AIDC threshold */
+var AIDC_THRESHOLD_INR = 40000 * USD_INR;   /* ₹36,83,200 */
+var EIF_YEAR = 2027;            /* expected entry into force, Apr–Jun 2027 */
+
+function bandOf(cifEur){
+  if (cifEur < 15000) return 'under';
+  if (cifEur <= 35000) return 'mid';
+  return 'high';
+}
+
+/* today's duty: 70% BCD + 40% AIDC above the US$40,000 line, else 70% BCD + 7% SWS */
+function todayDuty(cifInr){
+  var aidc = cifInr > AIDC_THRESHOLD_INR;
+  return { total: aidc ? 1.10 : 0.77, surcharge: aidc ? 0.40 : 0.07, aidc: aidc };
+}
+
+function compute(cifEur, fx, igst, keepSurcharge){
+  var cifInr = cifEur * fx;
+  var av = cifInr * 1.01;                       /* 1% landing charge */
+  var t = todayDuty(cifInr);
+  var band = bandOf(cifEur);
+  var rows = [];
+  for (var y = 0; y <= 5; y++){
+    var rate;
+    if (y === 0 || band === 'under'){
+      rate = t.total;
+    } else {
+      var s = SCHEDULE[band][Math.min(y, 5) - 1];
+      rate = keepSurcharge ? s + t.surcharge : s;
+    }
+    var duty = av * rate;
+    var gst = (av + duty) * igst;
+    rows.push({
+      year: y,
+      rate: rate,
+      duty: duty,
+      gst: gst,
+      landed: av + duty + gst,
+      cal: y === 0 ? null : EIF_YEAR + y - 1
+    });
+  }
+  return { cifInr: cifInr, av: av, band: band, aidc: t.aidc, rows: rows };
+}
+
+function wineCalc(cifEur){
+  var after = cifEur < 2.50 ? 1.50 : (cifEur <= 10 ? 0.30 : 0.20);
+  return { today: cifEur * 1.50, after: cifEur * after, head: cifEur * (1.50 - after), rate: after };
+}
+
+/* ---- formatting ---- */
+var inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+var inr2 = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function R(n){ return '₹' + inr.format(Math.round(n)); }
+function R2(n){ return '₹' + inr2.format(n); }
+function pc(n){ return (n * 100).toFixed(2) + '%'; }
+
+/* ---- render ---- */
+function render(){
+  var cifEur = Math.max(1000, Number(document.getElementById('cif').value) || 50000);
+  var fx = Math.max(60, Number(document.getElementById('fx').value) || 98.58);
+  var igst = Number(document.getElementById('igst').value);
+  var keep = document.getElementById('keep').checked;
+  var r = compute(cifEur, fx, igst, keep);
+  var now = r.rows[0], y1 = r.rows[1], y5 = r.rows[5];
+
+  document.getElementById('heroNow').textContent = R(now.landed);
+  document.getElementById('heroCap').textContent =
+    'on a €' + inr.format(cifEur) + ' CIF car at ₹' + fx + '/€ — duty ' + R(now.duty) + ', IGST ' + R(now.gst);
+  document.getElementById('heroY5').textContent = R(y5.landed);
+  document.getElementById('heroSave').textContent =
+    R(now.landed - y5.landed) + ' · ' + ((now.landed - y5.landed) / now.landed * 100).toFixed(1) + '%';
+  document.getElementById('heroY1').textContent = R(y1.landed);
+
+  /* table */
+  var tb = document.getElementById('tbody');
+  tb.innerHTML = '';
+  r.rows.forEach(function(row){
+    var tr = document.createElement('tr');
+    if (row.year === 0) tr.className = 'now';
+    var label = row.year === 0 ? 'Today' : 'Year ' + row.year + ' · ' + row.cal;
+    tr.innerHTML =
+      '<td>' + label + '</td>' +
+      '<td class="n">' + pc(row.rate) + '</td>' +
+      '<td class="n">' + R(row.duty) + '</td>' +
+      '<td class="n">' + R(row.gst) + '</td>' +
+      '<td class="n">' + R(row.landed) + '</td>' +
+      '<td class="save">' + (row.year === 0 ? '—' : R(now.landed - row.landed)) + '</td>';
+    tb.appendChild(tr);
+  });
+
+  /* arithmetic strip */
+  var work = document.getElementById('work');
+  work.innerHTML =
+    '<li>CIF in rupees <span class="op">=</span> €' + inr.format(cifEur) + ' × ' + fx + ' <span class="op">=</span> ' + R2(r.cifInr) + '</li>' +
+    '<li>Assessable value <span class="op">=</span> ' + R2(r.cifInr) + ' × 1.01 <span class="op">=</span> ' + R2(r.av) + '</li>' +
+    '<li>Duty today <span class="op">=</span> ' + R2(r.av) + ' × ' + pc(now.rate) + ' <span class="op">=</span> ' + R2(now.duty) + '</li>' +
+    '<li>IGST <span class="op">=</span> (' + R2(r.av) + ' + ' + R2(now.duty) + ') × ' + pc(igst) + ' <span class="op">=</span> ' + R2(now.gst) + '</li>' +
+    '<li>Landed <span class="op">=</span> ' + R2(r.av) + ' + ' + R2(now.duty) + ' + ' + R2(now.gst) + ' <span class="op">=</span> <span class="res">' + R2(now.landed) + '</span></li>' +
+    '<li>Year 5 duty <span class="op">=</span> ' + R2(r.av) + ' × ' + pc(y5.rate) + ' <span class="op">=</span> ' + R2(y5.duty) + ' &nbsp;→&nbsp; landed <span class="op">=</span> <span class="res">' + R2(y5.landed) + '</span></li>';
+
+  document.getElementById('dutyShare').textContent =
+    ((now.duty + now.gst) / now.landed * 100).toFixed(1) + '%';
+  document.getElementById('perStep').textContent = R(now.landed - y1.landed);
+
+  drawLadder(r);
+
+  /* wine */
+  var w = Math.max(0.5, Number(document.getElementById('wine').value) || 20);
+  var wc = wineCalc(w);
+  document.getElementById('wineOut').textContent = '€' + wc.today.toFixed(2) + ' → €' + wc.after.toFixed(2);
+  document.getElementById('wineHead').textContent = '€' + wc.head.toFixed(2);
+  document.getElementById('wineBand').textContent = w < 2.5
+    ? 'Below €2.50: no concession at all. Duty stays at 150%.'
+    : (w <= 10 ? 'Mid band, €2.50–€10: duty falls to 30%.' : 'Premium band, above €10: duty falls to 20%.');
+}
+
+function drawLadder(r){
+  var svg = document.getElementById('ladder');
+  var W = 720, H = 260, padL = 8, padB = 46, padT = 26;
+  var max = r.rows[0].landed;
+  var n = r.rows.length, gap = 12;
+  var bw = (W - padL * 2 - gap * (n - 1)) / n;
+  var parts = '';
+  var baseY = H - padB;
+  var scale = (baseY - padT) / max;
+  /* today's line */
+  var yTop = baseY - max * scale;
+  parts += '<line class="base" x1="0" y1="' + yTop.toFixed(1) + '" x2="' + W + '" y2="' + yTop.toFixed(1) + '"/>';
+  parts += '<text x="' + (W - 2) + '" y="' + (yTop - 6).toFixed(1) + '" text-anchor="end">today ' + R(max) + '</text>';
+  r.rows.forEach(function(row, i){
+    var x = padL + i * (bw + gap);
+    var h = Math.max(2, row.landed * scale);
+    var y = baseY - h;
+    parts += '<rect class="bar' + (row.year === 0 ? ' now' : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+             '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '"/>';
+    parts += '<text class="val" x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 7).toFixed(1) +
+             '" text-anchor="middle">' + (row.rate * 100).toFixed(row.rate * 100 % 1 ? 2 : 0) + '%</text>';
+    parts += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (baseY + 16) + '" text-anchor="middle">' +
+             (row.year === 0 ? 'today' : 'Y' + row.year) + '</text>';
+    parts += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (baseY + 32) + '" text-anchor="middle">' +
+             (row.year === 0 ? '' : row.cal) + '</text>';
+  });
+  svg.innerHTML = parts;
+}
+
+/* ---- events ---- */
+['cif', 'fx', 'igst', 'wine'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', render);
+});
+document.getElementById('keep').addEventListener('change', render);
+document.querySelectorAll('.presets button[data-cif]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.getElementById('cif').value = b.getAttribute('data-cif');
+    document.querySelectorAll('.presets button[data-cif]').forEach(function(o){ o.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
+    render();
+  });
+});
+document.getElementById('reset').addEventListener('click', function(){
+  document.getElementById('cif').value = 50000;
+  document.getElementById('fx').value = 98.58;
+  document.getElementById('igst').value = '0.40';
+  document.getElementById('wine').value = 20;
+  document.getElementById('keep').checked = false;
+  document.querySelectorAll('.presets button[data-cif]').forEach(function(o){
+    o.setAttribute('aria-pressed', o.getAttribute('data-cif') === '50000' ? 'true' : 'false');
+  });
+  render();
+});
+
+render();
+
+/* ---- self-check: the default sample must reproduce the spec's numbers ---- */
+(function(){
+  var el = document.getElementById('selfcheck');
+  var r = compute(50000, 98.58, 0.40, false);
+  var checks = [
+    ['landed today', r.rows[0].landed, 14636172.6],
+    ['duty today', r.rows[0].duty, 5476119.0],
+    ['IGST today', r.rows[0].gst, 4181763.6],
+    ['landed year 5', r.rows[5].landed, 7666566.6],
+    ['saving year 5', r.rows[0].landed - r.rows[5].landed, 6969606.0],
+    ['wine headroom', wineCalc(20).head, 26.0]
+  ];
+  var bad = checks.filter(function(c){ return Math.abs(c[1] - c[2]) > 1; });
+  if (bad.length === 0){
+    el.className = 'selfcheck pass';
+    el.textContent = 'Self-check PASS — 6/6: €50,000 at ₹98.58 → duty ₹54,76,119, IGST ₹41,81,764, landed ₹1,46,36,173; year 5 landed ₹76,66,567, saving ₹69,69,606; €20 wine duty headroom €26.00.';
+  } else {
+    el.className = 'selfcheck fail';
+    el.textContent = 'Self-check FAIL — ' + bad.map(function(c){ return c[0] + ' expected ' + c[2] + ' got ' + c[1].toFixed(2); }).join('; ');
+  }
+})();
+</script>
+</body>
+</html>

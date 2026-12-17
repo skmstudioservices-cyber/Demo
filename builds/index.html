@@ -41,6 +41,23 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The EU FTA price clock &mdash; what a &euro;50,000 car costs at the port, year by year</h2><span class="pill">staging</span></div>
+      <p class="concept">The EU FTA price clock &mdash; what a &euro;50,000 car and a &euro;20 wine cost when the duty actually falls (skmtools). India and the EU signed on 16 December 2026; the car duty falls 110% &rarr; 30% &rarr; 25% &rarr; 20% &rarr; 15% &rarr; 10% over five years from entry into force, inside an annual quota, and wine falls once after seven years. Enter a CIF value and the page prints the landed cost at the Indian port in every year of the schedule, with every line of the arithmetic shown.</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/eu-fta-car-price-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2027-04-15 (refresh at European Parliament consent, Council adoption, entry into force)</dd></div>
+        <div><dt>Computes</dt><dd>CIF<sub>inr</sub> = CIF<sub>eur</sub> &times; FX &middot; AV = CIF &times; 1.01 &middot; duty(y) = AV &times; d(y) &middot; IGST = (AV + duty) &times; g &middot; landed(y) = AV + duty(y) + IGST(y) &middot; saving(y) = landed(0) &minus; landed(y). d(0) = 110% above the US$40,000 CIF line, else 77%. d(y) for y = 1&hellip;5 from Annex 2-A TRQ Cars: 35/28.75/22.5/16.25/10% in the &euro;15&ndash;35k band, 30/25/20/15/10% above &euro;35k, no concession below &euro;15k. Wine duty = CIF &times; r, r = 150% today, then 30% (&euro;2.50&ndash;10) or 20% (above &euro;10) after year 7; headroom = CIF &times; (150% &minus; r)</dd></div>
+        <div><dt>Sample</dt><dd>&euro;50,000 CIF at &rupee;98.5785 (ECB, 16 Dec 2026), IGST 40%. CIF = &rupee;49,29,000; AV = &times;1.01 = &rupee;49,78,290; duty 110% = &rupee;54,76,119; IGST 40% of (&rupee;49,78,290 + &rupee;54,76,119) = &rupee;41,81,763.60; landed &rupee;1,46,36,172.60. Year 1 at 30%: duty &rupee;14,93,487, landed &rupee;90,60,487.80, saving &rupee;55,75,684.80 (38.10%). Year 5 at 10%: duty &rupee;4,97,829, landed &rupee;76,66,566.60, saving &rupee;69,69,606.00 (47.62%). Worst reading (AIDC kept, year 1 = 70%): landed &rupee;1,18,48,330.20. Wine &euro;20: duty &euro;30.00 &rarr; &euro;4.00, headroom &euro;26.00. Self-check on load asserts 6/6.</dd></div>
+        <div><dt>Risk</dt><dd>No price promise: duty is not retail price, and the quota caps eligibility. The quota figure is contested &mdash; EU Council 2,50,000, schedule and Indian reporting 1,00,000 &rarr; 1,60,000 &mdash; both printed with attribution. No carmaker is named or said to be cutting prices.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-fta-car-price-clock/">Open build</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/spec.md">Spec</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/draft.md">Draft</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/meta.json">meta.json</a>
+        <a href="/designs/layouts/eu-fta-car-price-clock/">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>SBI moved two benchmarks by 50 basis points and seven by 10 &mdash; the same &#8377;50 lakh loan, five times apart</h2><span class="pill">staging</span></div>
       <p class="concept">SBI raised EBLR 8.15% &rarr; 8.65% and RLLR 7.75% &rarr; 8.25%, but moved its seven MCLR tenures by only 10&ndash;15 bps, effective 15 December 2026. Pick your benchmark line, outstanding principal, months left and next reset date: the page runs the same loan against all ten benchmark lines, prints the EMI before and after, the months added if you hold the EMI, the extra interest either way, and the days you still pay the old rate &mdash; then shows every intermediate step of the formula (skmtools)</p>
       <dl>
