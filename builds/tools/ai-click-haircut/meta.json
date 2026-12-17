@@ -1,0 +1,27 @@
+{
+  "slug": "ai-click-haircut",
+  "title": "The AI click haircut — what an AI answer takes off your clicks",
+  "concept": "Google pays $1B and lets schools turn AI Mode off — the opt-out list, and what it does to an Indian shop's clicks (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/ai-click-haircut/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-18",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2027-02-15",
+  "source_trend": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+  "source_date": "2026-12-16",
+  "formula": "haircut H = A x h(pos); clicks lost L = I x A x CTR0 x h(pos); enquiries lost = L x R; rupees/month = L x R x V; extra impressions = I x H / (1 - H); CTR needed = CTR0 / (1 - H). h(pos) is the published Ahrefs position table (4 Feb 2026): 58.0 / 50.8 / 46.4 / 38.8 / 32.6 / 30.5 / 29.7 / 28.8 / 29.7 / 19.4 per cent for positions 1-10.",
+  "sample_run": "I = 10,000 impressions, position 1 (h = 58.0%), A = 100% of impressions show an AI answer, CTR0 = 7.6% (Ahrefs Dec 2023 position-1 informational), R = 3%, V = Rs 5,000. Clicks without AI = 10,000 x 0.076 = 760. Clicks lost = 10,000 x 1.0 x 0.076 x 0.58 = 440.8. Clicks kept = 319.2. Haircut = 58.0%. Enquiries lost = 440.8 x 0.03 = 13.224. Value = 13.224 x 5,000 = Rs 66,120 a month, Rs 7,93,440 a year. Extra impressions needed = 10,000 x 0.58 / 0.42 = +13,809.5, i.e. +138%. CTR needed = 7.6% / 0.42 = 18.10%. Clicks lost per 1,000 impressions = 44.08.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /tools/ai-click-haircut/, take the title, meta and the three JSON-LD blocks from spec.md, link it reciprocally with /tools/ai-visibility-check/ and /tools/ai-mode-baseline/, then set status to promoted with the live URL. Refresh the position ladder when Ahrefs republishes, and add a dated rollout page the day Google names one.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

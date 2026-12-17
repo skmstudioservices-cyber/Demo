@@ -41,6 +41,23 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The AI click haircut &mdash; what an AI answer takes off your clicks</h2><span class="pill">staging</span></div>
+      <p class="concept">On 16 December 2026 Google agreed to pay $1 billion and let schools and parents run Search with no AI Overviews, AI Mode or Lens, settling FTC claims (Reuters, 16 Dec 2026). The AI layer is therefore a setting, not weather &mdash; so what it costs a site is a number. Enter impressions, position, the share of impressions showing an AI answer, your baseline CTR, click-to-enquiry rate and value per enquiry; the page prints clicks lost, enquiries lost, rupees a month and a year, the extra impressions needed to hold clicks level, and the CTR you would need instead &mdash; with every substitution reprinted underneath (skmtools).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/ai-click-haircut/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-02-15 (refresh once Google dates the rollout)</dd></div>
+        <div><dt>Computes</dt><dd>haircut H = A &times; h(pos) &middot; clicks lost L = I &times; A &times; CTR<sub>0</sub> &times; h(pos) &middot; enquiries = L &times; R &middot; rupees = L &times; R &times; V &middot; extra impressions = I &times; H &divide; (1 &minus; H) &middot; CTR needed = CTR<sub>0</sub> &divide; (1 &minus; H). h(pos) is Ahrefs' position table (4 Feb 2026): 58.0 / 50.8 / 46.4 / 38.8 / 32.6 / 30.5 / 29.7 / 28.8 / 29.7 / 19.4% for positions 1&ndash;10. A, R and V are the reader's own; only CTR<sub>0</sub> and h carry study defaults.</dd></div>
+        <div><dt>Sample</dt><dd>10,000 impressions, position 1 (h 58.0%), A 100%, CTR<sub>0</sub> 7.6%, R 3%, V &rupee;5,000 &rarr; 760 clicks without AI, <strong>440.8 lost</strong>, 319.2 kept, haircut 58.0%, 13.224 enquiries, <strong>&rupee;66,120 a month / &rupee;7,93,440 a year</strong>, +13,810 impressions needed (+138%), CTR needed 18.10%, 44.08 clicks lost per 1,000 impressions.</dd></div>
+        <div><dt>Risk</dt><dd>Arithmetic only, never advice. FTC allegations attributed to the FTC; Google denies wrongdoing and the settlement records no admission. No Indian rollout date printed &mdash; Google said &quot;in the coming months&quot;. No Indian AI-Overview coverage figure exists, so the page prints none and makes that share an editable input.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-click-haircut/">Open build</a>
+        <a href="/builds/tools/ai-click-haircut/spec.md">Spec</a>
+        <a href="/builds/tools/ai-click-haircut/draft.md">Draft</a>
+        <a href="/builds/tools/ai-click-haircut/meta.json">meta.json</a>
+        <a href="/designs/layouts/ai-click-haircut/">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The GSTR-9 late-fee clock &mdash; what one late day costs, by slab</h2><span class="pill">staging</span></div>
       <p class="concept">The GST annual return for FY 2025-26 is due 31 December 2026. The fee for missing it is Rs 50, Rs 100 or Rs 200 a day by turnover band, capped at 0.04% or 0.50% of State turnover (Notification 07/2023-CT, via Taxmann, 6 Dec 2026). Enter aggregate turnover, State turnover and a filing date; the page prints the daily rate, the days late, the cap, the day the cap starts biting, the payable fee and the CGST/SGST split &mdash; and runs three published examples on load to show its own arithmetic matches them (skmtools).</p>
       <dl>
