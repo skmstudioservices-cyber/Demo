@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The GSTR-9 late-fee clock — what a late annual return costs, by turnover slab | SKM Studio staging</title>
+<meta name="description" content="Enter your aggregate turnover and a filing date. The page prints the daily late fee, the 0.04% or 0.50% cap, the payable amount and the CGST/SGST split under Notification 07/2023-Central Tax. Law as on 17 December 2026.">
+<style>
+:root{
+  --paper:#f5f1e6; --paper-2:#eee8d8; --card:#fffdf6;
+  --ink:#12203a; --ink-2:#2f3f59; --dim:#6d7285;
+  --rule:#d9d2bf; --rule-2:#c2b9a1;
+  --brass:#a06a1e; --brass-soft:#f2e4c8;
+  --green:#1d6b4f; --green-soft:#dcece3;
+  --flag:#8d2a1c; --flag-soft:#f6dfd9;
+  --shadow:0 1px 0 rgba(18,32,58,.04),0 12px 30px -18px rgba(18,32,58,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101725; --paper-2:#151d2d; --card:#182135;
+    --ink:#f2ece0; --ink-2:#cfd5e2; --dim:#8e96a8;
+    --rule:#2a3448; --rule-2:#3a4560;
+    --brass:#dcab5e; --brass-soft:#2e2418;
+    --green:#7fc0a2; --green-soft:#152a24;
+    --flag:#e08b7a; --flag-soft:#2e1a17;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  font:16px/1.62 "Trebuchet MS","Segoe UI",Candara,system-ui,sans-serif;
+  background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(160,106,30,.13), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(18,32,58,.05) 0 1px, transparent 1px 30px);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  body{background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(220,171,94,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 30px);}
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+.serif{font-family:"Bodoni MT","Didot","Playfair Display",Georgia,"Times New Roman",serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* header */
+header{padding:44px 0 0}
+.kicker{font:700 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brass);display:inline-block}
+h1{font-family:"Bodoni MT","Didot","Playfair Display",Georgia,serif;font-weight:400;
+   font-size:clamp(2.1rem,5.6vw,3.5rem);line-height:1.02;letter-spacing:-.025em;margin:16px 0 0;max-width:22ch}
+h1 em{font-style:italic;color:var(--brass)}
+.standfirst{font-size:1.08rem;color:var(--ink-2);max-width:62ch;margin:18px 0 0}
+.stamp{margin:22px 0 0;padding:12px 14px;border-left:3px solid var(--brass);background:var(--brass-soft);
+  font:600 11.5px/1.7 ui-monospace,monospace;letter-spacing:.03em;color:var(--ink-2);border-radius:0 3px 3px 0}
+.stamp b{color:var(--ink)}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--rule-2);
+  border:1px solid var(--rule-2);border-radius:4px;overflow:hidden;margin:26px 0 0}
+.clock div{background:var(--card);padding:16px 18px}
+.clock .n{font:400 clamp(1.5rem,4vw,2.05rem)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock .l{font:700 9.5px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.clock .n.hot{color:var(--brass)}
+
+/* self test */
+.selftest{margin:22px 0 0;border:1px solid var(--green);background:var(--green-soft);border-radius:4px;padding:16px 18px}
+.selftest h2{font:700 10.5px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 10px}
+.selftest table{width:100%;border-collapse:collapse;font:12.5px/1.5 ui-monospace,monospace}
+.selftest td{padding:4px 8px 4px 0;vertical-align:top;color:var(--ink-2);border-bottom:1px dotted rgba(29,107,79,.3)}
+.selftest tr:last-child td{border-bottom:0}
+.ok{color:var(--green);font-weight:700}
+.bad{color:var(--flag);font-weight:700}
+
+/* sections */
+section{margin-top:44px}
+.sec-label{display:flex;align-items:center;gap:10px;font:700 10px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.sec-label .num{background:var(--ink);color:var(--paper);padding:5px 7px;border-radius:2px;letter-spacing:.08em}
+h2{font-family:"Bodoni MT","Didot","Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(1.45rem,3.2vw,1.95rem);
+   line-height:1.12;letter-spacing:-.015em;margin:0 0 8px}
+h3{font-size:1rem;margin:26px 0 8px;letter-spacing:.01em}
+p{margin:0 0 14px;color:var(--ink-2);max-width:70ch}
+a{color:var(--brass)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:20px;margin-top:18px}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:22px;box-shadow:var(--shadow);min-width:0}
+.panel.in{background:var(--paper-2)}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label{display:block;font:700 10px/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number],input[type=date]{
+  width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:3px;background:var(--card);color:var(--ink);
+  font:15px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid var(--brass);outline-offset:1px}
+.hint{font-size:11.5px;color:var(--dim);margin:6px 0 0;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+
+.verdict{border-radius:3px;padding:13px 14px;margin-bottom:18px;font:600 12.5px/1.5 ui-monospace,monospace;letter-spacing:.01em}
+.verdict.exempt{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+.verdict.due{background:var(--brass-soft);color:var(--brass);border:1px solid var(--brass)}
+
+.out{border-top:1px solid var(--rule);padding:11px 0;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.out:first-of-type{border-top:0}
+.out .k{font-size:.9rem;color:var(--ink-2);min-width:0}
+.out .k small{display:block;color:var(--dim);font-size:11px;line-height:1.4}
+.out .v{font:15px/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.total{border-top:2px solid var(--ink);margin-top:6px;padding-top:14px}
+.total .k{font-weight:700;color:var(--ink)}
+.total .v{font-size:1.55rem;letter-spacing:-.02em;color:var(--brass)}
+.capped{background:var(--flag-soft);border:1px solid var(--flag);color:var(--flag);border-radius:3px;
+  padding:9px 11px;font:600 11.5px/1.5 ui-monospace,monospace;margin-top:14px}
+.work{margin-top:16px;font:11.5px/1.75 ui-monospace,monospace;color:var(--dim);border-top:1px dotted var(--rule-2);padding-top:12px;overflow-wrap:break-word}
+
+/* tables */
+table.data{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:.9rem}
+table.data th{text-align:left;font:700 9.5px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim);padding:0 10px 9px 0;border-bottom:1px solid var(--rule-2);vertical-align:bottom}
+table.data td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);color:var(--ink-2);vertical-align:top}
+table.data td.n{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+table.data tr.here{background:var(--brass-soft)}
+table.data tr.here td{color:var(--ink)}
+.scroll{overflow-x:auto;min-width:0}
+
+/* callout + faq */
+.pull{border-left:3px solid var(--brass);padding:6px 0 6px 20px;margin:26px 0;
+  font-family:"Bodoni MT","Didot","Playfair Display",Georgia,serif;font-size:1.3rem;line-height:1.4;font-style:italic;color:var(--ink)}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:.95rem;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:ui-monospace,monospace;color:var(--brass);margin-right:10px;font-weight:700}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0;font-size:.93rem}
+
+footer{border-top:1px solid var(--rule-2);margin-top:52px;padding-top:20px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--brass);text-decoration:none}
+footer p{font-size:.82rem;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span class="dot"></span> skmtools · staging build · GSTR-9 / 9C, FY 2025-26</div>
+  <h1>The GSTR-9 late-fee clock — what <em>one late day</em> costs, by slab</h1>
+  <p class="standfirst">The annual return for FY 2025-26 is due on <strong>31 December 2026</strong>. Miss it and the fee is ₹50, ₹100 or ₹200 a day depending on aggregate turnover — capped, at the two lower slabs, at 0.04% of your State turnover. Enter a turnover and a filing date; this page prints the arithmetic, the cap, and the day the cap starts biting.</p>
+  <p class="stamp"><b>Law as on 17 December 2026.</b> No extension of the 31 December 2026 date had been notified when this page was built (Taxguru, 17 Dec 2026). Arithmetic only — this page does not tell you whether you must file, and it is not advice.</p>
+
+  <div class="clock">
+    <div><div class="n hot" id="dLeft">—</div><div class="l">Days to 31 Dec 2026, as your device clock reads</div></div>
+    <div><div class="n" id="dRate">₹50</div><div class="l">Daily fee at the lowest slab (≤ ₹5 crore)</div></div>
+    <div><div class="n" id="dCap">0.04%</div><div class="l">Cap on the two lower slabs, of State turnover</div></div>
+    <div><div class="n" id="dOuter">—</div><div class="l">Days to the s.44(2) outer limit, 31 Dec 2029</div></div>
+  </div>
+
+  <div class="selftest">
+    <h2>Self-test · three published examples, run on load</h2>
+    <table id="stTable"><tbody></tbody></table>
+  </div>
+</header>
+
+<section>
+  <div class="sec-label"><span class="num">01</span> The calculator</div>
+  <h2>Four inputs, one number</h2>
+  <p>Aggregate turnover picks the daily rate. Turnover <em>in the State or Union territory of that GSTIN</em> sets the cap — the notification uses two different measures, which is why a multi-state business can pay a rate set by its all-India turnover against a cap set by one state's supplies (Taxmann, 6 Dec 2026).</p>
+
+  <div class="calc">
+    <div class="panel in">
+      <div class="field">
+        <label for="agg">Aggregate turnover, FY 2025-26 (₹ crore, all-India, PAN-wide)</label>
+        <input id="agg" type="number" min="0" step="0.01" value="3" inputmode="decimal">
+        <p class="hint">Section 2(6): taxable + exempt + exports + inter-state supplies to own GSTINs, excluding GST and inward supplies on reverse charge.</p>
+      </div>
+      <div class="field">
+        <label for="state">Turnover in this State / UT (₹ crore)</label>
+        <input id="state" type="number" min="0" step="0.01" value="3" inputmode="decimal">
+        <p class="hint">The cap applies to this figure, not the all-India one. Single-state businesses leave it equal to aggregate.</p>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="fdate">Date you file GSTR-9</label>
+          <input id="fdate" type="date" value="2027-02-04">
+        </div>
+        <div class="field">
+          <label for="ninec">GSTR-9C also pending?</label>
+          <select id="ninec" style="width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:3px;background:var(--card);color:var(--ink);font:15px/1.2 ui-monospace,monospace">
+            <option value="auto">Auto (turnover &gt; ₹5 cr)</option>
+            <option value="yes">Yes — both pending</option>
+            <option value="no">No — 9C not applicable</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:14px">Days are counted from <strong>1 January 2027</strong>, the day after the due date. A return filed on 7 January 2027 is six days late, not seven (Taxmann, 6 Dec 2026).</p>
+    </div>
+
+    <div class="panel">
+      <div class="verdict due" id="applic">—</div>
+      <div class="out"><div class="k">Daily late fee<small>Section 47(2) as waived by Notification 07/2023-CT</small></div><div class="v" id="oRate">—</div></div>
+      <div class="out"><div class="k">Days late<small>From 1 January 2027 to your filing date</small></div><div class="v" id="oDays">—</div></div>
+      <div class="out"><div class="k">Fee before the cap<small>daily fee × days late</small></div><div class="v" id="oRaw">—</div></div>
+      <div class="out"><div class="k">Cap<small id="capNote">0.04% of State turnover</small></div><div class="v" id="oCap">—</div></div>
+      <div class="out"><div class="k">Days until the cap bites<small>the day the fee stops growing</small></div><div class="v" id="oBreak">—</div></div>
+      <div class="out total"><div class="k">Late fee payable<small id="split">CGST + SGST</small></div><div class="v" id="oFee">—</div></div>
+      <div id="capFlag"></div>
+      <div class="work" id="work"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><span class="num">02</span> The three slabs</div>
+  <h2>Why the rate is not one number</h2>
+  <p>Section 47(2) charges ₹100 a day under the CGST Act and the same under the State or UT Act — ₹200 a day, capped at 0.25% + 0.25% of State turnover. Notification No. 07/2023-Central Tax, dated 31 March 2023 and amended by 25/2023-Central Tax with retrospective effect from 30 June 2023, waives the excess for FY 2022-23 onwards by turnover band. FY 2025-26 is inside that window (Taxmann, 6 Dec 2026).</p>
+  <div class="scroll">
+    <table class="data">
+      <thead><tr><th>Aggregate turnover, FY 2025-26</th><th>Daily fee (CGST + SGST)</th><th>Cap</th><th>Files GSTR-9C?</th></tr></thead>
+      <tbody>
+        <tr id="band0"><td>Up to ₹5 crore <span style="color:var(--dim)">(above ₹2 cr; at or below ₹2 cr you are exempt)</span></td><td class="n">₹50 (₹25 + ₹25)</td><td class="n">0.04% of State turnover</td><td>No</td></tr>
+        <tr id="band1"><td>Above ₹5 crore, up to ₹20 crore</td><td class="n">₹100 (₹50 + ₹50)</td><td class="n">0.04% of State turnover</td><td>Yes</td></tr>
+        <tr id="band2"><td>Above ₹20 crore</td><td class="n">₹200 (₹100 + ₹100)</td><td class="n">0.50% of State turnover</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:16px">The highlighted row is the band your turnover falls in right now. Two consequences worth knowing: the cap is reached quickly at the lower slabs, so most small registrations pay the cap and not the daily amount; and where GSTR-9C applies, the fee keeps running until <em>both</em> forms are furnished — CBIC Circular 246/03/2025-GST, 30 January 2025, as summarised by A2Z Taxcorp on 17 December 2026.</p>
+
+  <div class="pull">"A ₹3 crore trader filing 400 days late owes ₹12,000, not ₹20,000. The daily fee stops at 0.04% of the State's turnover."</div>
+</section>
+
+<section>
+  <div class="sec-label"><span class="num">03</span> Who this applies to</div>
+  <h2>The ₹2 crore line, the ₹5 crore line</h2>
+  <p>Notification No. 15/2025-Central Tax, dated 17 September 2025, exempts registered persons with aggregate turnover up to ₹2 crore from the annual return for FY 2024-25 onwards, so FY 2025-26 is covered. Above ₹2 crore and up to ₹5 crore, GSTR-9 is required and GSTR-9C is not. Above ₹5 crore, Rule 80(3) adds the self-certified reconciliation statement in GSTR-9C, due the same day (Taxmann, 6 Dec 2026).</p>
+  <p>Input Service Distributors, TDS deductors, TCS collectors, casual taxable persons, non-resident taxable persons and CAG-audited government departments do not file at all, whatever their turnover. The portal enabled GSTR-9/9C for FY 2025-26 on 8 October 2026 (GSTN advisory, 13 Oct 2026), and it opens the tile only after every GSTR-1 and GSTR-3B for the year is filed.</p>
+  <p>Two further dates matter. Under section 44(2) the return cannot ordinarily be furnished after three years from the due date — 31 December 2029 for this year (A2Z Taxcorp, 17 Dec 2026). And a late fee is not a penalty: penalty proceedings under section 47 are separate from the fee computed here.</p>
+</section>
+
+<section>
+  <div class="sec-label"><span class="num">04</span> Worked example</div>
+  <h2>₹3 crore, filed 4 February 2027</h2>
+  <p>Aggregate turnover ₹3 crore, all of it in one State, GSTR-9 filed on 4 February 2027. Days late: 31 in January plus 4 in February = 35. The turnover sits in the lowest band, so the daily fee is ₹50. 35 × ₹50 = ₹1,750. The cap is 0.04% of ₹3,00,00,000 = ₹12,000, so the fee is ₹1,750 — ₹875 under CGST and ₹875 under SGST. The cap is reached exactly on day 240 — 28 August 2027 — after which the fee stops growing.</p>
+  <p>Change one input and the answer moves. The same ₹3 crore filed on 4 February 2028 is 400 days late: 400 × ₹50 = ₹20,000 before the cap, but ₹12,000 after it. That is the whole design of the notification — a ceiling, not a discount.</p>
+</section>
+
+<section>
+  <div class="sec-label"><span class="num">05</span> Questions</div>
+  <h2>Five answers, each with a date</h2>
+  <details open><summary>Has the 31 December 2026 date been extended?</summary>
+    <p>No extension had been notified as on 16 December 2026, when the CBIC notification list was last checked for this page (Taxguru, 17 Dec 2026). Earlier years were extended by notification, so check the CBIC site and the GST portal before you rely on this page after 31 December. The stamp at the top of this page is the date the answer was true.</p></details>
+  <details><summary>Is the late fee ₹200 a day or ₹50 a day?</summary>
+    <p>Both, depending on turnover. Section 47(2) sets ₹200 a day (₹100 CGST + ₹100 SGST). Notification 07/2023-Central Tax waives the excess over ₹50 a day up to ₹5 crore and over ₹100 a day up to ₹20 crore, for FY 2022-23 onwards. Above ₹20 crore the full ₹200 applies (Taxmann, 6 Dec 2026).</p></details>
+  <details><summary>Which turnover decides the slab, and which decides the cap?</summary>
+    <p>The slab uses aggregate turnover for the year, counted on the PAN across India under section 2(6). The cap is a percentage of turnover in the State or Union territory of that GSTIN. A business registered in four states pays the fee on each late return, at a rate set by its all-India turnover, against a cap set by each state's own supplies.</p></details>
+  <details><summary>Does the fee stop when I file GSTR-9 but not GSTR-9C?</summary>
+    <p>No. CBIC Circular 246/03/2025-GST, dated 30 January 2025, clarifies that where GSTR-9C applies, filing GSTR-9 alone is not a complete annual return, so the fee continues until both are furnished (A2Z Taxcorp, 17 Dec 2026).</p></details>
+  <details><summary>Is this page tax advice, or does it know my turnover?</summary>
+    <p>Neither. It multiplies the rate by the days you give it and applies the published cap. Whether GSTR-9 applies to your registration — and what your aggregate turnover actually is under section 2(6) — is a question for your CA or the GST portal, not for this page.</p></details>
+</section>
+
+<section>
+  <div class="sec-label"><span class="num">06</span> Sources</div>
+  <h2>Every number on this page, with its date</h2>
+  <div class="scroll">
+    <table class="data">
+      <thead><tr><th>Figure or rule</th><th>Source</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Due date 31 Dec 2026 for GSTR-9 and GSTR-9C (s.44, Rule 80(1) and 80(3))</td><td>A2Z Taxcorp, <em>Practical Guide to Filing GST Annual Return for FY 2025-26</em></td><td class="n">17 Dec 2026</td></tr>
+        <tr><td>Exemption up to ₹2 crore; GSTR-9C above ₹5 crore; Notification 15/2025-CT</td><td>Taxmann, <em>GSTR-9 Applicability FY 2025-26</em></td><td class="n">6 Dec 2026</td></tr>
+        <tr><td>Late fee ₹50 / ₹100 / ₹200 a day; caps 0.04% / 0.04% / 0.50%; Notification 07/2023-CT; days counted from the day after the due date</td><td>Taxmann, <em>GSTR-9 Late Fee</em></td><td class="n">6 Dec 2026</td></tr>
+        <tr><td>Fee runs until both GSTR-9 and GSTR-9C are filed — Circular 246/03/2025-GST</td><td>A2Z Taxcorp (summarising CBIC circular of 30 Jan 2025)</td><td class="n">17 Dec 2026</td></tr>
+        <tr><td>No extension notified; outer limit 31 Dec 2029 under s.44(2)</td><td>Taxguru, CA Pradeep Rawani</td><td class="n">17 Dec 2026</td></tr>
+        <tr><td>Portal enabled for FY 2025-26 from 8 Oct 2026</td><td>GSTN advisory, via TaxPower GST</td><td class="n">13 Oct 2026</td></tr>
+        <tr><td>Reporting relaxations, Notification 05/2026-CT</td><td>A2Z Taxcorp</td><td class="n">17 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Staging build.</strong> Not indexed, not live on skmtools yet. Computes the late fee under section 47(2) of the CGST Act read with Notification 07/2023-Central Tax. It does not compute interest under section 50, penalty under section 47, or any state-specific variation of the waiver — check your own State or UT notification.</p>
+  <p>Arithmetic only. Not tax advice. Built 17 December 2026 for the SKM Studio pre-deploy hub · <a href="/builds/">builds</a> · <a href="/ideas/">ideas</a> · <a href="/designs/">designs</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DUE = Date.UTC(2026,11,31);          // 31 Dec 2026
+  var OUTER = Date.UTC(2029,11,31);        // 31 Dec 2029
+  var DAY = 86400000;
+  var CR = 10000000;                       // 1 crore
+
+  function inr(n){
+    var s = Math.round(n*100)/100;
+    var parts = s.toFixed(2).split(".");
+    var whole = parts[0], frac = parts[1];
+    var last3 = whole.slice(-3), rest = whole.slice(0,-3);
+    if(rest) rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    var out = (rest ? rest + "," : "") + last3;
+    return "₹" + out + (frac === "00" ? "" : "." + frac);
+  }
+  function pct(x){ return (x % 1 === 0 ? x.toFixed(0) : x.toFixed(2)) + "%"; }
+  function utc(d){ return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+
+  // ---- the one function everything else calls ----
+  function compute(aggCr, stateCr, filingDate, ninecChoice){
+    var days = Math.max(0, Math.round((utc(filingDate) - DUE) / DAY));
+    var agg = aggCr * CR, st = stateCr * CR;
+
+    var rate, capPct, band;
+    if (agg <= 5*CR)       { rate = 50;  capPct = 0.04; band = 0; }
+    else if (agg <= 20*CR) { rate = 100; capPct = 0.04; band = 1; }
+    else                   { rate = 200; capPct = 0.50; band = 2; }
+
+    var raw = rate * days;
+    var cap = capPct/100 * st;
+    var fee = Math.min(raw, cap);
+    var breakDay = rate > 0 ? Math.ceil(cap / rate) : 0;
+
+    var applicable;
+    if (agg <= 2*CR) applicable = "exempt";
+    else if (agg <= 5*CR) applicable = "nine";
+    else applicable = "ninec";
+
+    var ninec = ninecChoice === "auto" ? (agg > 5*CR) : (ninecChoice === "yes");
+
+    return { days:days, rate:rate, capPct:capPct, band:band, raw:raw, cap:cap,
+             fee:fee, breakDay:breakDay, applicable:applicable, ninec:ninec,
+             cgst:fee/2, sgst:fee/2, agg:agg, st:st };
+  }
+
+  // ---- self test against three published examples ----
+  var CASES = [
+    {label:"₹12 cr, filed 9 Feb 2027, 40 days",  agg:12, st:12, d:"2027-02-09", want:4000},
+    {label:"₹3 cr, filed 4 Feb 2027, 35 days",   agg:3,  st:3,  d:"2027-02-04", want:1750},
+    {label:"₹3 cr, filed 4 Feb 2028, 400 days",  agg:3,  st:3,  d:"2028-02-04", want:12000}
+  ];
+  var stb = document.querySelector("#stTable tbody"), allOk = true, html = "";
+  CASES.forEach(function(c){
+    var r = compute(c.agg, c.st, new Date(c.d + "T00:00:00Z"), "auto");
+    var pass = Math.round(r.fee) === c.want;
+    if(!pass) allOk = false;
+    html += "<tr><td>" + c.label + "</td><td>expected " + inr(c.want) + "</td><td>got " + inr(r.fee) +
+            "</td><td class=\"" + (pass ? "ok" : "bad") + "\">" + (pass ? "match" : "MISMATCH") + "</td></tr>";
+  });
+  html += "<tr><td colspan=\"4\" class=\"" + (allOk ? "ok" : "bad") + "\">" +
+          (allOk ? "3 of 3 published examples reproduce on this page's own function." :
+                   "One or more examples do not reproduce — do not use the calculator.") + "</td></tr>";
+  stb.innerHTML = html;
+
+  // ---- clock strip ----
+  var now = new Date(), today = utc(now);
+  var dLeft = Math.round((DUE - today)/DAY);
+  var dOut = Math.round((OUTER - today)/DAY);
+  document.getElementById("dLeft").textContent = (dLeft >= 0 ? dLeft : dLeft + " past");
+  document.getElementById("dOuter").textContent = dOut.toLocaleString("en-IN");
+
+  // ---- wire the calculator ----
+  var aggEl = document.getElementById("agg"), stEl = document.getElementById("state"),
+      dEl = document.getElementById("fdate"), nEl = document.getElementById("ninec");
+
+  function fmtDate(ms){
+    var d = new Date(ms);
+    var mo = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return d.getUTCDate() + " " + mo[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+
+  function run(){
+    var aggCr = parseFloat(aggEl.value) || 0;
+    var stCr  = parseFloat(stEl.value)  || 0;
+    var fd    = dEl.value ? new Date(dEl.value + "T00:00:00Z") : new Date(DUE);
+    var r = compute(aggCr, stCr, fd, nEl.value);
+
+    var av = document.getElementById("applic");
+    if (r.applicable === "exempt"){
+      av.className = "verdict exempt";
+      av.textContent = "Exempt: aggregate turnover up to ₹2 crore — Notification 15/2025-CT. No GSTR-9, so no annual-return late fee.";
+    } else if (r.applicable === "nine"){
+      av.className = "verdict due";
+      av.textContent = "GSTR-9 required, GSTR-9C not required (turnover above ₹2 crore, up to ₹5 crore).";
+    } else {
+      av.className = "verdict due";
+      av.textContent = "GSTR-9 and self-certified GSTR-9C both required (turnover above ₹5 crore, Rule 80(3)).";
+    }
+
+    document.getElementById("oRate").textContent  = inr(r.rate) + " / day";
+    document.getElementById("oDays").textContent  = r.days.toLocaleString("en-IN") + (r.days === 1 ? " day" : " days");
+    document.getElementById("oRaw").textContent   = inr(r.raw);
+    document.getElementById("capNote").textContent = pct(r.capPct) + " of State turnover (" + inr(r.st) + ")";
+    document.getElementById("oCap").textContent   = inr(r.cap);
+    document.getElementById("oBreak").textContent = r.breakDay ? "day " + r.breakDay.toLocaleString("en-IN") : "—";
+    document.getElementById("oFee").textContent   = inr(r.fee);
+    document.getElementById("split").textContent = "CGST " + inr(r.cgst) + " + SGST/UTGST " + inr(r.sgst);
+
+    var flag = document.getElementById("capFlag");
+    flag.innerHTML = (r.days > 0 && r.raw > r.cap)
+      ? "<div class=\"capped\">The cap is doing the work. Daily fee would give " + inr(r.raw) +
+        "; the fee stops at " + pct(r.capPct) + " of State turnover, " + inr(r.cap) + ".</div>"
+      : "";
+
+    var work = "rate " + inr(r.rate) + "/day × " + r.days + " days = " + inr(r.raw) +
+               " · cap = " + pct(r.capPct) + " × " + inr(r.st) + " = " + inr(r.cap) +
+               " · payable = min(" + inr(r.raw) + ", " + inr(r.cap) + ") = " + inr(r.fee);
+    if (r.ninec) work += " · 9C applicable: fee runs until both forms are filed";
+    document.getElementById("work").textContent = work;
+
+    [0,1,2].forEach(function(i){
+      var tr = document.getElementById("band" + i);
+      tr.className = (i === r.band && r.applicable !== "exempt") ? "here" : "";
+    });
+    document.getElementById("dRate").textContent = inr(r.rate);
+    document.getElementById("dCap").textContent  = pct(r.capPct);
+  }
+
+  [aggEl, stEl, dEl, nEl].forEach(function(el){
+    el.addEventListener("input", run);
+    el.addEventListener("change", run);
+  });
+  run();
+})();
+</script>
+</body>
+</html>

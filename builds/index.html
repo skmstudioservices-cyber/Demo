@@ -41,6 +41,23 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The GSTR-9 late-fee clock &mdash; what one late day costs, by slab</h2><span class="pill">staging</span></div>
+      <p class="concept">The GST annual return for FY 2025-26 is due 31 December 2026. The fee for missing it is Rs 50, Rs 100 or Rs 200 a day by turnover band, capped at 0.04% or 0.50% of State turnover (Notification 07/2023-CT, via Taxmann, 6 Dec 2026). Enter aggregate turnover, State turnover and a filing date; the page prints the daily rate, the days late, the cap, the day the cap starts biting, the payable fee and the CGST/SGST split &mdash; and runs three published examples on load to show its own arithmetic matches them (skmtools).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/gstr-9-late-fee-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-28 &middot; hard stop 2026-12-31 (the due date itself; flip the stamp if CBIC extends)</dd></div>
+        <div><dt>Computes</dt><dd>days = filing date &minus; 2026-12-31 &middot; rate = Rs 50 (A &le; 5 cr) / Rs 100 (A &le; 20 cr) / Rs 200 &middot; cap = 0.04% or 0.50% of State turnover S &middot; fee = min(rate &times; days, cap) &middot; CGST = SGST = fee &divide; 2. A is aggregate turnover under s.2(6); S is turnover in the State or UT of that GSTIN.</dd></div>
+        <div><dt>Sample</dt><dd>A = Rs 3 crore, S = Rs 3 crore, filed 4 Feb 2027 &rarr; 35 days &times; Rs 50 = Rs 1,750 against a 0.04% &times; Rs 3 crore = Rs 12,000 cap &rarr; <strong>Rs 1,750</strong> (Rs 875 + Rs 875). The cap is reached on day 240, 28 Aug 2027. The same Rs 3 crore filed 4 Feb 2028 is 400 days: Rs 20,000 before the cap, Rs 12,000 after.</dd></div>
+        <div><dt>Risk</dt><dd>Arithmetic only, never advice; the page never says whether you must file. The extension answer carries its check date (none notified as on 16 Dec 2026, Taxguru 17 Dec 2026) because it changes the day CBIC notifies. State-side waivers were not checked one by one and the page says so.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gstr9-late-fee-clock/">Open build</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/spec.md">Spec</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/draft.md">Draft</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/meta.json">meta.json</a>
+        <a href="/designs/layouts/gstr9-late-fee-clock/">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The EU car quota ladder &mdash; do you fit inside the 1 lakh slots?</h2><span class="pill">staging</span></div>
       <p class="concept">Two car quotas in one deal &mdash; 250,000 vehicles a year, or 1 lakh rising to 1.6 lakh? (skmtools). The EU Council's 9 December 2026 release puts the annual car quota at 250,000 with duty cut from up to 110% to 10%; the schedule reported on 16 December puts the year-one petrol and diesel pool at 100,000, split 34,000 / 33,000 / 33,000 by CIF band, reaching 160,000 by year ten, with a separate electric pool from year five. Enter a CIF value and the page names your band, the duty in each year, and what one car outside the quota costs in rupees.</p>
       <dl>

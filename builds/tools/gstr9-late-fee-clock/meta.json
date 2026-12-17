@@ -1,0 +1,28 @@
+{
+  "slug": "gstr9-late-fee-clock",
+  "title": "The GSTR-9 late-fee clock",
+  "concept": "The GSTR-9 late-fee clock - 14 days, three turnover slabs (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/gstr-9-late-fee-clock/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-17",
+  "publish_by": "2026-12-28",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.taxmann.com/post/blog/gstr-9-due-date",
+  "source_date": "2026-12-06",
+  "formula": "days = max(0, filing_date - 2026-12-31); rate = 50 if A<=5cr, 100 if A<=20cr, else 200; capPct = 0.04 if A<=20cr else 0.50; cap = capPct/100 * S; fee = min(rate*days, cap); cgst = sgst = fee/2. A = aggregate turnover (PAN-wide, s.2(6)); S = turnover in the State/UT of that GSTIN.",
+  "sample_run": "A = Rs 3 crore, S = Rs 3 crore, filed 4 Feb 2027. days = 31 (Jan) + 4 (Feb) = 35. A <= 5cr so rate = Rs 50/day. raw = 35 x 50 = Rs 1,750. cap = 0.04% x Rs 3,00,00,000 = Rs 12,000. fee = min(1,750, 12,000) = Rs 1,750, split Rs 875 CGST + Rs 875 SGST. Cap is reached exactly on day 240 (240 x 50 = 12,000), i.e. 28 August 2027. Same Rs 3 crore filed 4 Feb 2028 = 400 days: raw 400 x 50 = Rs 20,000, capped to Rs 12,000. Both figures match Taxmann's published examples (6 Dec 2026). Third self-test: A = Rs 12 crore, 40 days: 40 x 100 = Rs 4,000 against a 0.04% x 12cr = Rs 48,000 cap, payable Rs 4,000.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools as /tools/gstr-9-late-fee-clock/ with the staging footer replaced by the site header, analytics, WebApplication + FAQPage + BreadcrumbList schema, and the audit-enquiry CTA. Link it from the tools index and from the advance-tax clocks. On 1 January 2027 flip the stamp to the notified position (extension or not) and keep the page as the FY 2026-27 calculator from 1 April 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
