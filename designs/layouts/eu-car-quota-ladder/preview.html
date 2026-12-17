@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>India–EU FTA car quota ladder — do you fit inside the 1 lakh slots?</title>
+<meta name="description" content="Two numbers are circulating for the India–EU FTA car quota: 250,000 vehicles a year and 1 lakh rising to 1.6 lakh. Enter a CIF value and see your price band, the duty in each year, and what falling outside the quota costs.">
+<meta property="og:title" content="The EU car quota ladder — 1 lakh slots, 35% falling to 10%">
+<meta property="og:description" content="Which quota number governs, which band your car falls in, and what one car outside the quota costs in rupees.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://skm-lab.pages.dev/builds/tools/eu-car-quota-ladder/">
+<style>
+:root{
+  --paper:#eef2f6; --sheet:#fbfcfe; --sheet-2:#e5ebf2; --sheet-3:#d5dfe9;
+  --ink:#0f1f2e; --ink-2:#23384b; --dim:#5b6d7e; --faint:#8698a8;
+  --rule:#cbd6e1; --rule-2:#aebdcc;
+  --navy:#14283c; --gold:#9a7418; --gold-l:#c99b2e;
+  --ox:#8c2f39; --green:#1d6b4c;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 0 rgba(15,31,46,.06),0 8px 24px -18px rgba(15,31,46,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0d1720; --sheet:#131f2b; --sheet-2:#182634; --sheet-3:#20303f;
+    --ink:#e8eef4; --ink-2:#cdd9e4; --dim:#94a6b6; --faint:#6f8393;
+    --rule:#25384a; --rule-2:#32485c;
+    --navy:#cfe0ee; --gold:#d9a94a; --gold-l:#e8c479;
+    --ox:#e0858c; --green:#5fbf95;
+    --shadow:0 1px 0 rgba(0,0,0,.4),0 10px 30px -20px #000;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:17px; line-height:1.6;
+  background-image:
+    linear-gradient(rgba(20,40,60,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,40,60,.045) 1px,transparent 1px);
+  background-size:28px 28px,28px 28px;
+}
+@media (prefers-color-scheme: dark){
+  body{background-image:
+    linear-gradient(rgba(140,180,220,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,180,220,.06) 1px,transparent 1px);}
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--ink-2);text-decoration-color:var(--gold);text-underline-offset:3px}
+
+/* top strip */
+.strip{
+  border-bottom:1px solid var(--rule); background:var(--sheet);
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--dim);
+}
+.strip__in{max-width:1160px;margin:0 auto;padding:9px 20px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.strip b{color:var(--ox);letter-spacing:.14em}
+
+/* masthead */
+header.mast{padding:44px 0 26px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.06;margin:0 0 16px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--ink-2)}
+.dek{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:74ch;margin:0}
+.byline{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+
+/* section scaffolding */
+section{padding:44px 0 0}
+.slabel{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.slabel::before{content:"";width:7px;height:7px;background:var(--gold);flex:none}
+h2{font-size:clamp(23px,2.6vw,31px);line-height:1.16;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 8px;font-weight:600}
+p{margin:0 0 14px;max-width:78ch}
+.lede{font-size:18.5px;color:var(--ink-2)}
+small{font-size:13px;color:var(--dim)}
+
+/* verdict banner */
+.verdict{
+  margin-top:26px;background:var(--sheet);border:1px solid var(--rule);border-left:5px solid var(--gold);
+  padding:20px 22px;box-shadow:var(--shadow);
+}
+.verdict p:last-child{margin-bottom:0}
+.verdict strong{font-weight:600}
+
+/* two-number table */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);background:var(--sheet);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2);position:sticky;top:0;z-index:2;font-weight:500}
+tbody tr:nth-child(even){background:var(--sheet-2)}
+tbody tr:hover{background:var(--sheet-3)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k{font-family:var(--mono);font-size:12.5px;color:var(--dim);white-space:nowrap}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule-2);color:var(--dim);white-space:nowrap}
+.tag--in{border-color:var(--green);color:var(--green)}
+.tag--out{border-color:var(--ox);color:var(--ox)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.panel__h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--sheet-2);display:flex;justify-content:space-between;gap:10px}
+.panel__b{padding:16px}
+.field{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-bottom:13px}
+.field label{font-size:14.5px;color:var(--ink-2)}
+.field .hint{grid-column:1/-1;font-size:12px;color:var(--faint);line-height:1.45;margin-top:-2px}
+.field input[type=number],.field select{
+  width:132px;font-family:var(--mono);font-size:14px;padding:6px 8px;text-align:right;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);border-radius:2px;
+}
+.field select{width:132px;text-align:left}
+.field input:focus,.field select:focus{outline:2px solid var(--gold-l);outline-offset:1px}
+.field input[type=range]{width:100%;grid-column:1/-1;accent-color:var(--gold)}
+.seg{grid-column:1/-1;display:flex;gap:0;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;margin-top:2px}
+.seg button{
+  flex:1;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:7px 4px;background:var(--paper);color:var(--dim);border:0;border-right:1px solid var(--rule-2);cursor:pointer;
+}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+@media (prefers-color-scheme: dark){.seg button[aria-pressed=true]{color:#0d1720}}
+.note{font-size:12.5px;color:var(--dim);border-top:1px dashed var(--rule-2);padding-top:10px;margin-top:4px}
+
+/* results */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--sheet);border:1px solid var(--rule);padding:14px 15px;box-shadow:var(--shadow);min-width:0}
+.kpi--hero{grid-column:1/-1;border-left:4px solid var(--navy);padding:18px 18px 16px}
+.kpi__l{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.kpi__v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(22px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.kpi--hero .kpi__v{font-size:clamp(30px,5vw,50px)}
+.kpi__s{font-size:12.5px;color:var(--dim);margin-top:6px}
+.kpi--bad .kpi__v{color:var(--ox)}
+.kpi--good .kpi__v{color:var(--green)}
+
+.verdictline{margin-top:14px;border:1px solid var(--rule);background:var(--sheet);padding:14px 16px;font-size:15.5px;box-shadow:var(--shadow)}
+.verdictline b{font-weight:600}
+.verdictline .stamp{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px;border:1.5px solid currentColor;margin-right:10px;transform:rotate(-1.2deg)}
+.ok{color:var(--green)} .no{color:var(--ox)} .warn{color:var(--gold)}
+
+/* arithmetic */
+.arith{margin-top:16px;background:var(--sheet);border:1px solid var(--rule);box-shadow:var(--shadow)}
+.arith table{font-size:13.5px}
+.arith td{padding:8px 12px}
+.arith .op{color:var(--faint);font-family:var(--mono)}
+.arith tfoot td{border-top:2px solid var(--ink);font-weight:600;background:var(--sheet-2)}
+
+/* ladder */
+.bars{margin-top:22px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:74px 1fr 92px;gap:10px;align-items:center;font-family:var(--mono);font-size:12.5px}
+.bar__lbl{color:var(--dim);white-space:nowrap}
+.bar__track{height:16px;background:var(--sheet-2);border:1px solid var(--rule);position:relative;min-width:0}
+.bar__fill{height:100%;background:var(--navy);transition:width .35s ease}
+.bar__fill--now{background:var(--gold)}
+.bar__v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.bar__fill{transition:none}}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-size:17px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);color:var(--gold);flex:none;width:1ch}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0 22px;font-size:15.5px;color:var(--ink-2)}
+
+/* sources + foot */
+.srcs{font-size:13.5px}
+.srcs li{margin-bottom:9px;color:var(--ink-2);overflow-wrap:break-word}
+.srcs a{color:var(--ink-2)}
+footer{margin-top:56px;border-top:2px solid var(--ink);padding-top:20px;font-size:13px;color:var(--dim)}
+.assump{background:var(--sheet-2);border:1px solid var(--rule);padding:16px 18px;font-size:14.5px;margin-top:18px}
+.assump ul{margin:8px 0 0;padding-left:20px}
+.assump li{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="strip__in">
+  <span><b>Draft</b> · not indexed · staging build</span>
+  <span>India–EU FTA · car quota ladder</span>
+  <span>Built 17 Dec 2026</span>
+</div></div>
+
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">Trade arithmetic · one page, no sign-up</p>
+  <h1>Two car quotas in one deal. <em>Do you fit inside the 1 lakh?</em></h1>
+  <p class="dek">The EU Council says the annual car quota is 250,000 vehicles. The Indian reporting says 1 lakh cars in year one, rising to 1.6 lakh in year ten. Both numbers are real. They are not the same number. This page works out which one governs your car, what duty it pays in each year of the schedule, and what falling outside the quota costs in rupees.</p>
+  <div class="byline">
+    <span>Source: Council of the EU, 9 Dec 2026</span>
+    <span>Signing: Brussels, 16 Dec 2026</span>
+    <span>Method: shown line by line</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <p><strong>The short answer.</strong> The quota is a ceiling on <em>cars</em>, not on value. Year one of the Indian schedule is 100,000 internal-combustion and non-plug-in hybrid cars, split across three CIF price bands. The Council's 250,000 is the total vehicle number in the same agreement once the electric quota and the later-year expansion are counted. If your car is petrol or diesel and priced above €15,000, the number that decides your duty is 100,000 — and 33,000 or 34,000 of that sits in your band.</p>
+</div>
+
+<section>
+  <p class="slabel">01 · The two numbers</p>
+  <h2>What each number actually counts</h2>
+  <p>Every figure below is quoted from a named source with its publication date. Where two sources disagree, both are printed. The treaty text decides; this page does not.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>Claim</th><th class="num">Vehicles</th><th>What it counts</th><th>Who said it</th><th>Date</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Annual car quota</td><td class="num">250,000</td>
+          <td>All EU cars under the agreement, duty cut from up to 110% to 10%</td>
+          <td>Council of the EU, press release</td><td class="k">9 Dec 2026</td>
+        </tr>
+        <tr>
+          <td>Year-one ICE / non-plug-in hybrid quota</td><td class="num">100,000</td>
+          <td>Petrol, diesel and mild hybrids, split 34,000 / 33,000 / 33,000 by CIF band</td>
+          <td>Autocar India, from the signed schedule</td><td class="k">16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td>Year-ten ICE quota</td><td class="num">160,000</td>
+          <td>Same category, after annual step-ups at year 2 (107,500) and year 5 (130,000)</td>
+          <td>Autocar India</td><td class="k">16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td>EV / plug-in hybrid quota, from year five</td><td class="num">20,000 → 90,000</td>
+          <td>Separate pool, CIF €20,000 and above, opening in year five and reaching 90,000 by year fourteen</td>
+          <td>Autocar India</td><td class="k">16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td>Final quotas at the political conclusion</td><td class="num">160,000 ICE + 90,000 EV</td>
+          <td>The same two pools, stated before signature</td>
+          <td>Reuters, details of the deal</td><td class="k">27 Jan 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px"><small>Reading them together: 250,000 is the headline in the EU's own summary; 100,000 is the ICE pool in year one; 160,000 + 90,000 is the mature pool. The three do not contradict each other once you separate the year and the fuel type — but no headline did that, which is why the confusion exists.</small></p>
+</section>
+
+<section>
+  <p class="slabel">02 · The calculator</p>
+  <h2>Your car, your band, your year</h2>
+  <p>The duty is not one number. It depends on the CIF value band, the fuel type, and the year of the schedule you are importing in. Set the inputs; the arithmetic is printed underneath.</p>
+
+  <div class="calc">
+    <div class="panel">
+      <div class="panel__h"><span>Inputs</span><span id="bandBadge">—</span></div>
+      <div class="panel__b">
+        <div class="field">
+          <label for="cif">CIF value at the port</label>
+          <input type="number" id="cif" value="45000" min="1000" max="400000" step="500">
+          <div class="hint">Cost, insurance and freight in euros — the customs assessable value before duty.</div>
+        </div>
+        <div class="field">
+          <label for="fx">EUR → INR rate</label>
+          <input type="number" id="fx" value="100" min="50" max="200" step="0.01">
+          <div class="hint">An example rate for the arithmetic. Replace it with the rate on your bill of entry.</div>
+        </div>
+        <div class="field">
+          <label>Fuel / drivetrain</label>
+          <select id="fuel">
+            <option value="petrol">Petrol</option>
+            <option value="diesel">Diesel</option>
+            <option value="hybrid">Petrol or diesel hybrid (non-plug-in)</option>
+            <option value="phev">Plug-in hybrid</option>
+            <option value="ev">Battery electric</option>
+          </select>
+          <div class="hint">ICE and non-plug-in hybrids use the main quota. EVs and plug-in hybrids use a separate pool from year five.</div>
+        </div>
+        <div class="field">
+          <label for="cc">Engine capacity (cc)</label>
+          <input type="number" id="cc" value="1998" min="0" max="8000" step="1">
+          <div class="hint">Zero for a battery-electric car. Drives the GST slab and the AIDC trigger.</div>
+        </div>
+        <div class="field">
+          <label for="len">Length (mm)</label>
+          <input type="number" id="len" value="4700" min="2000" max="6500" step="10">
+          <div class="hint">4,000 mm is the small-car line for the 18% GST slab.</div>
+        </div>
+        <div class="field">
+          <label for="year">Year of the schedule</label>
+          <input type="number" id="year" value="1" min="1" max="10" step="1">
+          <div class="hint">Year 1 begins when the agreement is provisionally applied, not on 16 December 2026.</div>
+        </div>
+        <div class="field">
+          <label for="units">Cars you would import this year</label>
+          <input type="number" id="units" value="2500" min="0" max="40000" step="50">
+          <div class="hint">Your own volume, or a model's planned Indian volume.</div>
+        </div>
+        <div class="field">
+          <label for="claimed">Already claimed in your band</label>
+          <input type="number" id="claimed" value="31000" min="0" max="200000" step="500">
+          <div class="hint">Units you believe other importers have taken from the same band pool. Not published — this is your estimate.</div>
+        </div>
+        <div class="field">
+          <label>AIDC applies (40%)</label>
+          <div><input type="checkbox" id="aidc" checked style="width:18px;height:18px;accent-color:var(--ox)"></div>
+          <div class="hint">Ticked by default for a car above US$40,000 CIF or above 3,000 cc petrol / 2,500 cc diesel. The FTA rate replaces the combined customs duty; untick to model AIDC surviving on top.</div>
+        </div>
+        <div class="note">Nothing is sent anywhere. Every figure on this page is computed in your browser from the inputs above.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpis">
+        <div class="kpi kpi--hero">
+          <div class="kpi__l">Quota premium — one car, in-quota vs out</div>
+          <div class="kpi__v" id="premium">—</div>
+          <div class="kpi__s" id="premiumSub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__l">Landed, inside the quota</div>
+          <div class="kpi__v" id="landedIn">—</div>
+          <div class="kpi__s" id="dutyIn">—</div>
+        </div>
+        <div class="kpi kpi--bad">
+          <div class="kpi__l">Landed, outside the quota</div>
+          <div class="kpi__v" id="landedOut">—</div>
+          <div class="kpi__s" id="dutyOut">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__l">Slots left in your band</div>
+          <div class="kpi__v" id="slots">—</div>
+          <div class="kpi__s" id="slotsSub">—</div>
+        </div>
+      </div>
+
+      <div class="verdictline" id="fitLine">—</div>
+
+      <div class="arith">
+        <table>
+          <tbody id="arithBody"></tbody>
+          <tfoot><tr><td>Landed cost, inside the quota</td><td class="num" id="arithTotal">—</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p style="margin-top:10px"><small>The bar shows the duty rate your car pays in each year of the schedule, against 110% today. Gold is the year you selected.</small></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="slabel">03 · The ladder</p>
+  <h2>Year by year, on your inputs</h2>
+  <p>In-quota duty falls in equal steps to 10% by year five for ICE cars. EVs and plug-in hybrids wait until year five, then fall to 10% by year ten. Outside the quota, the full customs stack applies — 70% basic customs duty plus 40% AIDC where it is triggered.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>Year</th><th class="num">Quota pool</th><th class="num">Your band's share</th><th class="num">In-quota duty</th><th class="num">Landed, in-quota</th><th class="num">Landed, out</th><th class="num">Saving per car</th>
+      </tr></thead>
+      <tbody id="ladder"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="slabel">04 · Assumptions</p>
+  <h2>What this model does and does not claim</h2>
+  <div class="assump">
+    <ul>
+      <li><strong>The FTA rate replaces the whole customs duty</strong> — 70% basic customs duty plus the 40% AIDC that the 110% figure is made of. If the notified rules keep AIDC on top of the preferential rate, untick the AIDC box and the duty rises accordingly.</li>
+      <li><strong>Out-of-quota means the full stack.</strong> Autocar India reports that rates beyond the quota also decline over the implementation period, but no schedule has been published. Treating out-of-quota as today's 110% is an upper bound, not a forecast.</li>
+      <li><strong>Band pools after year one are pro-rata.</strong> Only year one's split (34,000 / 33,000 / 33,000) has been published. Later years scale each band by the growth in the published total.</li>
+      <li><strong>The split between importers is not public.</strong> This tool computes a national ceiling against a volume you supply. It cannot tell you who gets a slot.</li>
+      <li><strong>Duty is one input, not a price.</strong> Dealer margin, freight at retail, specification and the manufacturer's own decision on how much to pass through all sit between the duty cut and a showroom sticker. This page never predicts a price fall.</li>
+      <li><strong>GST is derived, not assumed.</strong> 5% for a battery-electric car; 18% where the car is within 1,200 cc petrol / 1,500 cc diesel and 4,000 mm; 40% otherwise. Compensation cess is nil on cars since 22 September 2025.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <p class="slabel">05 · Questions</p>
+  <h2>FAQ</h2>
+  <details><summary>Is the quota 250,000 cars or 100,000?</summary>
+    <p>Both, for different pools. The Council of the EU's own press release of 9 December 2026 puts the annual quota at 250,000 vehicles with the duty cut from up to 110% to 10%. The schedule reported on 16 December puts the year-one internal-combustion pool at 100,000, rising to 160,000 by year ten, with a separate electric pool opening at 20,000 in year five and reaching 90,000 by year fourteen. If you are importing a petrol or diesel car, plan against the ICE pool.</p></details>
+  <details><summary>When does the duty actually fall?</summary>
+    <p>Not on signing day. The agreement was signed in Brussels on 16 December 2026, but it needs European Parliament consent and a Council decision to conclude, plus India's own procedures, before provisional application. The Council authorised provisional application on 9 December 2026. Until both sides notify completion, the 70% basic customs duty and 40% AIDC apply unchanged.</p></details>
+  <details><summary>What is the 110% figure made of?</summary>
+    <p>70% basic customs duty plus 40% Agriculture Infrastructure and Development Cess, both on the CIF value, for a new car above US$40,000 CIF or above 3,000 cc petrol / 2,500 cc diesel. The social welfare surcharge is nil on fully built cars, and compensation cess has been nil since 22 September 2025. Integrated GST then applies on CIF plus duty: 40% for most cars, 18% for small cars, 5% for battery-electric.</p></details>
+  <details><summary>Why does my landed cost jump when I cross €35,000?</summary>
+    <p>The year-one schedule splits cars into three bands: €15,000–35,000 at 35% duty, €35,000–50,000 and above €50,000 at 30%. A car at €34,000 pays five percentage points more duty than a car at €36,000. Below €15,000 there is no concession at all in year one. Move the CIF slider and watch the duty rate change while the value barely does.</p></details>
+  <details><summary>Does a quota slot have a rupee value?</summary>
+    <p>Yes, and the tool prints it. The premium is the difference between the landed cost inside the quota and outside it, for the same car: CIF × (duty out − duty in) × (1 + GST). At €45,000 CIF, 30% in-quota against 110% out, and 40% GST, that is ₹45,00,000 × 0.80 × 1.40 = ₹50,40,000 per car.</p></details>
+  <details><summary>Can I use this for a car I am importing myself?</summary>
+    <p>The arithmetic is the same, but the quota is an allocation between manufacturers and their authorised import channels, not a public queue an individual joins. For a personal import, expect the out-of-quota column. Importing also requires homologation or an accepted type-approval certificate, right-hand drive, and a speedometer in km/h.</p></details>
+</section>
+
+<section>
+  <p class="slabel">06 · Sources</p>
+  <h2>Every number, dated</h2>
+  <ul class="srcs">
+    <li>Council of the EU, press release, 9 December 2026 — duty on EU cars from up to 110% to 10%, annual quota 250,000 vehicles; authorisation of signature and of provisional application. <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/">consilium.europa.eu</a></li>
+    <li>Autocar India, 16 December 2026 — year-one ICE quota 100,000 split 34,000 / 33,000 / 33,000; band duties 35% and 30%; step-ups to 107,500 (year 2), 130,000 (year 5), 160,000 (year 10); EV/PHEV pool from year 5, 20,000 rising to 90,000 by year 14; 10% by year 5 for ICE. <a href="https://www.autocarindia.com/industry/india-eu-fta-signed-car-import-duties-to-come-down-441604">autocarindia.com</a></li>
+    <li>Reuters, 27 January 2026 — final quotas 160,000 ICE and 90,000 EV; cars below €15,000 excluded; transition length disputed between Indian officials (five years) and an EU official (ten years). <a href="https://www.reuters.com/world/india/details-eu-india-trade-deal-tariffs-quotas-market-access-2026-01-27/">reuters.com</a></li>
+    <li>IPAS import guide, updated 18 October 2026 — basic customs duty 70% on CBU cars, AIDC 40% above the US$40,000 / engine thresholds, social welfare surcharge nil, IGST 40% / 18% / 5%. <a href="https://www.ipas.express/import-guides/how-to-import-a-car-to-india-2026">ipas.express</a></li>
+    <li>Corptick, 13 November 2026 (rates in force from 22 September 2025) — GST 18% for small cars, 40% above the engine and length limits, 5% for battery-electric; compensation cess nil. <a href="https://corptick.com/gst-on-car">corptick.com</a></li>
+    <li>DaeDo Trade &amp; Customs, 17 December 2026 — signature in Brussels on 16 December 2026; no date yet for entry into force or provisional application. <a href="https://ddtncs.com/en/newsletter/?mod=document&pageid=2&uid=351">ddtncs.com</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p><strong>Worked example, printed so you can check it.</strong> CIF €45,000 at ₹100 to the euro is ₹45,00,000. The car is a 1,998 cc petrol saloon at 4,700 mm, so GST is 40%. At €45,000 it sits in the €35,000–50,000 band, which pays 30% in year one. Duty = 45,00,000 × 30% = ₹13,50,000. IGST = (45,00,000 + 13,50,000) × 40% = ₹23,40,000. Landed = ₹81,90,000. Outside the quota: duty = 45,00,000 × 110% = ₹49,50,000, IGST = ₹37,80,000, landed = ₹1,32,30,000. The slot is worth ₹50,40,000 on that one car. In year five the in-quota duty is 10% and the landed cost is ₹69,30,000.</p>
+  <p>Built 17 December 2026 · Draft, noindex · Arithmetic in the browser, no external calls · Not investment, tax or customs advice; the bill of entry and the notified treaty text govern.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var EURUSD = 1.16;          // assumption constant, disclosed in the assumptions block
+  var BANDS = [               // year-one published split, in euros of CIF
+    {key:"A", lo:15000, hi:35000, share:34000},
+    {key:"B", lo:35000, hi:50000, share:33000},
+    {key:"C", lo:50000, hi:Infinity, share:33000}
+  ];
+  var TOTAL = {1:100000, 2:107500, 5:130000, 10:160000};
+  var EV_TOTAL = {5:20000, 14:90000};
+
+  function interp(table, y){
+    var keys = Object.keys(table).map(Number).sort(function(a,b){return a-b;});
+    if (y <= keys[0]) return table[keys[0]];
+    if (y >= keys[keys.length-1]) return table[keys[keys.length-1]];
+    for (var i=0;i<keys.length-1;i++){
+      var a=keys[i], b=keys[i+1];
+      if (y>=a && y<=b) return table[a] + (table[b]-table[a])*((y-a)/(b-a));
+    }
+    return table[keys[keys.length-1]];
+  }
+
+  function bandOf(cif){
+    for (var i=0;i<BANDS.length;i++){
+      if (cif > BANDS[i].lo && cif <= BANDS[i].hi) return BANDS[i];
+    }
+    return null; // at or below 15,000 — no concession in year one
+  }
+
+  function isEV(fuel){ return fuel === "ev" || fuel === "phev"; }
+
+  function quotaTotal(fuel, y){
+    if (isEV(fuel)) return y < 5 ? 0 : interp(EV_TOTAL, y);
+    return interp(TOTAL, y);
+  }
+
+  function quotaPool(band, fuel, y){
+    if (isEV(fuel)) return quotaTotal(fuel, y);
+    var total = interp(TOTAL, y);
+    return band ? total * (band.share/100000) : 0;
+  }
+
+  function dutyIn(band, fuel, y){
+    if (isEV(fuel)){
+      if (y < 5) return null;             // no concession yet
+      if (y >= 10) return 0.10;
+      return 0.30 - (0.30-0.10)*((y-5)/5);
+    }
+    if (!band) return null;               // below EUR 15,000: no concession in year one
+    var start = (band.key === "A") ? 0.35 : 0.30;
+    if (y <= 1) return start;
+    if (y >= 5) return 0.10;
+    return start - (start-0.10)*((y-1)/4);
+  }
+
+  function gstRate(fuel, cc, len){
+    if (fuel === "ev") return 0.05;
+    var small = (fuel === "diesel" ? cc <= 1500 : cc <= 1200) && len <= 4000;
+    return small ? 0.18 : 0.40;
+  }
+
+  function aidcTrigger(cif, cc, fuel){
+    if (isEV(fuel)) return cif*EURUSD > 40000;
+    var big = (fuel === "diesel") ? cc > 2500 : cc > 3000;
+    return big || cif*EURUSD > 40000;
+  }
+
+  var inr = function(n){
+    return "₹" + Math.round(n).toLocaleString("en-IN", {maximumFractionDigits:0});
+  };
+  var pct = function(x){ return (x*100).toFixed(2).replace(/\.?0+$/,"") + "%"; };
+
+  function compute(){
+    var cifEur  = +document.getElementById("cif").value || 0;
+    var fx      = +document.getElementById("fx").value || 1;
+    var fuel    = document.getElementById("fuel").value;
+    var cc      = +document.getElementById("cc").value || 0;
+    var len     = +document.getElementById("len").value || 0;
+    var y       = Math.min(10, Math.max(1, Math.round(+document.getElementById("year").value || 1)));
+    var units   = +document.getElementById("units").value || 0;
+    var claimed = +document.getElementById("claimed").value || 0;
+    var aidcOn  = document.getElementById("aidc").checked && aidcTrigger(cifEur, cc, fuel);
+
+    var cifInr = cifEur * fx;
+    var band   = isEV(fuel) ? null : bandOf(cifEur);
+    var gst    = gstRate(fuel, cc, len);
+
+    var dIn    = dutyIn(band, fuel, y);          // null = no concession available
+    var dOut   = 0.70 + (aidcOn ? 0.40 : 0);     // full customs stack
+
+    var landedIn  = dIn === null ? cifInr*(1+dOut)*(1+gst) : cifInr*(1+dIn)*(1+gst);
+    var landedOut = cifInr*(1+dOut)*(1+gst);
+    var premium   = landedOut - landedIn;
+
+    var pool   = quotaPool(band, fuel, y);
+    var left   = Math.max(0, pool - claimed);
+    var fits   = pool > 0 && units <= left;
+    var short  = pool > 0 ? Math.max(0, units - left) : units;
+    var share  = pool > 0 ? (units/pool)*100 : 0;
+
+    /* ---- hero ---- */
+    document.getElementById("premium").textContent = inr(premium);
+    document.getElementById("premiumSub").textContent =
+      dIn === null
+        ? "No concession this year — the in-quota and out-of-quota columns are the same."
+        : pct(dIn) + " in-quota against " + pct(dOut) + " out, on " + inr(cifInr) + " CIF";
+
+    document.getElementById("landedIn").textContent  = inr(landedIn);
+    document.getElementById("dutyIn").textContent    = dIn === null ? "no concession" : "duty at " + pct(dIn);
+    document.getElementById("landedOut").textContent = inr(landedOut);
+    document.getElementById("dutyOut").textContent   = "duty at " + pct(dOut) + (aidcOn ? " (BCD 70 + AIDC 40)" : " (BCD only)");
+
+    document.getElementById("slots").textContent = pool > 0 ? Math.round(left).toLocaleString("en-IN") : "none";
+    document.getElementById("slotsSub").textContent = pool > 0
+      ? "of " + Math.round(pool).toLocaleString("en-IN") + " in band " + (band ? band.key : "EV") + ", year " + y
+      : (isEV(fuel) ? "EV pool opens in year 5" : "no year-one concession below €15,000");
+
+    document.getElementById("bandBadge").textContent = band ? "Band " + band.key : (isEV(fuel) ? "EV pool" : "No band");
+
+    /* ---- fit line ---- */
+    var line = document.getElementById("fitLine");
+    var html;
+    if (pool <= 0){
+      html = '<span class="stamp warn">No slot</span>This car has no place in the quota in year ' + y +
+             '. It pays the full stack: ' + inr(landedOut) + ' landed.';
+    } else if (fits){
+      html = '<span class="stamp ok">Fits</span><b>' + Math.round(units).toLocaleString("en-IN") +
+             ' cars</b> against ' + Math.round(left).toLocaleString("en-IN") + ' slots left in ' +
+             (band ? "band " + band.key : "the EV pool") +
+             ' — ' + share.toFixed(1) + '% of the pool.';
+    } else {
+      html = '<span class="stamp no">Short</span><b>' + Math.round(short).toLocaleString("en-IN") +
+             ' of ' + Math.round(units).toLocaleString("en-IN") + ' cars</b> fall outside the quota at ' +
+             inr(premium) + ' each — ' + inr(short*premium) + ' of duty you cannot recover.';
+    }
+    line.innerHTML = html;
+
+    /* ---- arithmetic ---- */
+    var rows = [
+      ["CIF value", "€" + cifEur.toLocaleString("en-IN")],
+      ["× exchange rate", fx.toFixed(2)],
+      ["= CIF in rupees", inr(cifInr)],
+      ["GST slab (derived)", pct(gst) + (fuel==="ev" ? " · electric" : (gst===0.18 ? " · small car" : " · above the limits"))],
+      ["AIDC trigger", aidcOn ? "yes — 40%" : "no"],
+      ["In-quota duty, year " + y, dIn === null ? "none" : pct(dIn)],
+      ["Duty paid", dIn === null ? inr(cifInr*dOut) : inr(cifInr*dIn)],
+      ["IGST base (CIF + duty)", inr(cifInr + (dIn === null ? cifInr*dOut : cifInr*dIn))],
+      ["IGST", inr(landedIn - cifInr - (dIn === null ? cifInr*dOut : cifInr*dIn))],
+      ["Quota pool, band " + (band ? band.key : "EV") + ", year " + y, pool > 0 ? Math.round(pool).toLocaleString("en-IN") : "—"]
+    ];
+    var body = "";
+    for (var i=0;i<rows.length;i++){
+      body += '<tr><td>' + rows[i][0] + '</td><td class="num">' + rows[i][1] + '</td></tr>';
+    }
+    document.getElementById("arithBody").innerHTML = body;
+    document.getElementById("arithTotal").textContent = inr(landedIn);
+
+    /* ---- ladder ---- */
+    var lad = "";
+    for (var yy=1; yy<=10; yy++){
+      var b = isEV(fuel) ? null : bandOf(cifEur);
+      var dy = dutyIn(b, fuel, yy);
+      var li = dy === null ? cifInr*(1+dOut)*(1+gst) : cifInr*(1+dy)*(1+gst);
+      var lo = cifInr*(1+dOut)*(1+gst);
+      var pl = quotaPool(b, fuel, yy);
+      lad += '<tr' + (yy===y ? ' style="outline:2px solid var(--gold);outline-offset:-2px"' : '') + '>' +
+        '<td class="k">Year ' + yy + (yy===y ? ' · selected' : '') + '</td>' +
+        '<td class="num">' + (quotaTotal(fuel,yy)>0 ? Math.round(quotaTotal(fuel,yy)).toLocaleString("en-IN") : "—") + '</td>' +
+        '<td class="num">' + (pl>0 ? Math.round(pl).toLocaleString("en-IN") : "—") + '</td>' +
+        '<td class="num">' + (dy===null ? "none" : pct(dy)) + '</td>' +
+        '<td class="num">' + inr(li) + '</td>' +
+        '<td class="num">' + inr(lo) + '</td>' +
+        '<td class="num">' + inr(lo-li) + '</td></tr>';
+    }
+    document.getElementById("ladder").innerHTML = lad;
+
+    /* ---- bars ---- */
+    var maxRate = 1.10, bars = "";
+    for (var yb=1; yb<=10; yb++){
+      var bb = isEV(fuel) ? null : bandOf(cifEur);
+      var rb = dutyIn(bb, fuel, yb);
+      var val = rb === null ? dOut : rb;
+      var w = Math.max(1.5, (val/maxRate)*100);
+      bars += '<div class="bar"><span class="bar__lbl">Year ' + yb + '</span>' +
+        '<span class="bar__track"><span class="bar__fill' + (yb===y?' bar__fill--now':'') + '" style="width:' + w.toFixed(1) + '%"></span></span>' +
+        '<span class="bar__v">' + pct(val) + '</span></div>';
+    }
+    document.getElementById("bars").innerHTML = bars;
+  }
+
+  var ids = ["cif","fx","fuel","cc","len","year","units","claimed","aidc"];
+  ids.forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", compute);
+    el.addEventListener("change", compute);
+  });
+  compute();
+})();
+</script>
+</body>
+</html>

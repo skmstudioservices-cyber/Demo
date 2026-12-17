@@ -41,6 +41,24 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The EU car quota ladder &mdash; do you fit inside the 1 lakh slots?</h2><span class="pill">staging</span></div>
+      <p class="concept">Two car quotas in one deal &mdash; 250,000 vehicles a year, or 1 lakh rising to 1.6 lakh? (skmtools). The EU Council's 9 December 2026 release puts the annual car quota at 250,000 with duty cut from up to 110% to 10%; the schedule reported on 16 December puts the year-one petrol and diesel pool at 100,000, split 34,000 / 33,000 / 33,000 by CIF band, reaching 160,000 by year ten, with a separate electric pool from year five. Enter a CIF value and the page names your band, the duty in each year, and what one car outside the quota costs in rupees.</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/eu-car-quota-ladder/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-31 (refresh when provisional application is notified)</dd></div>
+        <div><dt>Computes</dt><dd>landed = CIF<sub>inr</sub> &times; (1 + duty) &times; (1 + GST) &middot; quota premium = CIF<sub>inr</sub> &times; (duty<sub>out</sub> &minus; duty<sub>in</sub>) &times; (1 + GST). Band A &euro;15&ndash;35k pays 35/28.75/22.5/16.25/10% over years 1&ndash;5; bands B and C 30/25/20/15/10%; EV and PHEV get nothing until year 5, then 30% to 10% by year 10. duty<sub>out</sub> = 70% BCD + 40% AIDC. Pool = published total &times; year-one band share (34/33/33%), interpolated through 1,00,000 &rarr; 1,07,500 &rarr; 1,30,000 &rarr; 1,60,000.</dd></div>
+        <div><dt>Sample</dt><dd>&euro;45,000 CIF at &rupee;100, 1,998 cc petrol, 4,700 mm, year 1. GST 40%; AIDC triggers at US$52,200. In-quota duty 30% = &rupee;13,50,000; IGST 40% of &rupee;58,50,000 = &rupee;23,40,000; landed &rupee;81,90,000. Out of quota: duty 110% = &rupee;49,50,000; IGST &rupee;37,80,000; landed &rupee;1,32,30,000. The slot is worth &rupee;50,40,000. Band B pool 33,000; 31,000 claimed leaves 2,000, so 500 of 2,500 planned cars pay out &mdash; &rupee;2,52,00,00,000 unrecoverable. Year 5 at 10%: landed &rupee;69,30,000.</dd></div>
+        <div><dt>Risk</dt><dd>Two credible quota numbers, both printed and attributed (Council 250,000; Autocar India 1,00,000 &rarr; 1,60,000) and the transition length is disputed between Indian and EU officials (Reuters, 27 Jan 2026). No price promise, no carmaker named. Quota allocation between importers is not public and the page says so.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-car-quota-ladder/">Open build</a>
+        <a href="/builds/tools/eu-car-quota-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/eu-car-quota-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/eu-car-quota-ladder/meta.json">meta.json</a>
+        <a href="/designs/layouts/eu-car-quota-ladder/">Design</a></p>
+    </article>
+
+    <article class="card">
       <div class="card-head"><h2>The EU FTA price clock &mdash; what a &euro;50,000 car costs at the port, year by year</h2><span class="pill">staging</span></div>
       <p class="concept">The EU FTA price clock &mdash; what a &euro;50,000 car and a &euro;20 wine cost when the duty actually falls (skmtools). India and the EU signed on 16 December 2026; the car duty falls 110% &rarr; 30% &rarr; 25% &rarr; 20% &rarr; 15% &rarr; 10% over five years from entry into force, inside an annual quota, and wine falls once after seven years. Enter a CIF value and the page prints the landed cost at the Indian port in every year of the schedule, with every line of the arithmetic shown.</p>
       <dl>
