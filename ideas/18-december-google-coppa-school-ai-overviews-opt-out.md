@@ -1,7 +1,7 @@
 # Google will let schools switch AI Overviews off - the first cohort that can leave AI results (skmtools)
 
 **Verdict:** BUILD NEXT · **Original score:** 32/45 · **Revival:** 6/10 · **Tier:** T1 · **Window:** 30 days
-**Notion card:** https://app.notion.com/p/43ad732a925f819c9b1cd12d1435ba36
+**Notion card:** https://app.notion.com/p/43ad732a925f81148923eccde01da8cc
 **Source trend:** https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law
 
 ## Where it would live

@@ -1,7 +1,7 @@
 # Chinakuri, 42 dead, and a national mine-safety audit - the story the radar will not touch (NO FIT)
 
 **Verdict:** WEAK · **Original score:** 0/45 · **Revival:** 0/10 · **Tier:** T0 · **Window:** 0 days
-**Notion card:** https://app.notion.com/p/43ad732a925f81988233fed64c25ad77
+**Notion card:** https://app.notion.com/p/43ad732a925f81cbaedbd066bb47892f
 **Source trend:** https://indianexpress.com/article/india/india-news-live-updates-18-december-2026-delhi-mumbai-lucknow-weather-fog-modi-asansol-mine-punjab-up-elections-breaking-news-11010817/
 
 ## Where it would live

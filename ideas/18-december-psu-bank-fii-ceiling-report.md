@@ -1,7 +1,7 @@
 # A Bill to lift the FII ceiling on PSU banks sent the index up 3% - and banksnearme cannot say a word about it (WEAK)
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 3/10 · **Tier:** T1 · **Window:** 7 days
-**Notion card:** https://app.notion.com/p/43ad732a925f8198b1d7da5a67901e68
+**Notion card:** https://app.notion.com/p/43ad732a925f81078351d404cb25bbfb
 **Source trend:** https://www.cnbctv18.com/market/sensex-nifty-end-higher-as-psu-banks-rally-it-stocks-snap-six-day-losing-streak-20057132.htm
 
 ## Where it would live

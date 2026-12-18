@@ -1,7 +1,7 @@
 # PM Surya Ghar stopped taking applications and solar module stocks fell 10% - the queue nobody in the portfolio can track (NEW NICHE: rooftop solar)
 
 **Verdict:** WEAK · **Original score:** 27/45 · **Revival:** 4/10 · **Tier:** T1 · **Window:** 21 days
-**Notion card:** https://app.notion.com/p/43ad732a925f81d69dc1ccf94fdd1180
+**Notion card:** https://app.notion.com/p/43ad732a925f813abd4feac181172dd8
 **Source trend:** https://www.cnbctv18.com/market/sensex-nifty-end-higher-as-psu-banks-rally-it-stocks-snap-six-day-losing-streak-20057132.htm
 
 ## Where it would live

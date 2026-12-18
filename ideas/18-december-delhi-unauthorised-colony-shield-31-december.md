@@ -1,7 +1,7 @@
 # The 31 December cliff - Delhi's shield for unauthorised colonies expires, and the Bill to extend it sits in this Winter Session (NEW NICHE: property)
 
 **Verdict:** BUILD NEXT · **Original score:** 36/45 · **Revival:** 7/10 · **Tier:** T0 · **Window:** 13 days
-**Notion card:** https://app.notion.com/p/43ad732a925f81a78f69e0c43bd5e913
+**Notion card:** https://app.notion.com/p/43ad732a925f81828270c9dc65b503dd
 **Source trend:** https://www.thehindu.com/news/national/winter-session-of-parliament-government-lists-six-new-bills-including-stricter-anti-doping-law/article71829870.ece
 
 ## Where it would live
