@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vande Bharat Sleeper: 112% occupancy is not a full train — berth and premium calculator</title>
+<meta name="description" content="823 berths, 112% occupancy, no RAC and no Tatkal. Turn a load factor into real boardings, and check whether the 60–96% fare premium buys enough hours to be worth it.">
+<style>
+:root{
+  --paper:#eef1ee; --paper-2:#e5eae5; --card:#fbfcfb;
+  --ink:#14211f; --dim:#586761; --rule:#d2dad4; --rule-2:#b9c4bc;
+  --chart:#0d5c57; --chart-soft:#dbeae7; --chart-ink:#f7fbfa;
+  --stamp:#a8341f; --stamp-soft:#f3e2dc;
+  --amber:#8a5a00; --amber-soft:#f3ead6;
+  --slab:"Rockwell","Roboto Slab","Bookman Old Style","Century Schoolbook",Georgia,serif;
+  --sans:"Trebuchet MS","Lucida Grande","Gill Sans","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0f1615; --paper-2:#16201e; --card:#131d1b;
+    --ink:#e7ede9; --dim:#95a59e; --rule:#25322e; --rule-2:#384843;
+    --chart:#63c2b7; --chart-soft:#152a28; --chart-ink:#08201e;
+    --stamp:#e8856c; --stamp-soft:#2e1c17;
+    --amber:#e2b268; --amber-soft:#2b2314;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 var(--sans);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(13,92,87,.14) 1px, transparent 0),
+    linear-gradient(to bottom, transparent 0 100%);
+  background-size:22px 22px, auto;
+}
+@media (prefers-color-scheme:dark){ body{ background-image:radial-gradient(circle at 1px 1px, rgba(99,194,183,.12) 1px, transparent 0); background-size:22px 22px; } }
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+  padding:26px 0 12px;border-bottom:3px double var(--rule-2);margin-bottom:0}
+.mast .l{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--chart)}
+.mast .r{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.perf{height:16px;border-bottom:1px dashed var(--rule-2);position:relative;margin-bottom:30px}
+.perf::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:7px;
+  background-image:radial-gradient(circle at 4px 3px, var(--paper) 3px, transparent 3.5px);
+  background-size:26px 7px;background-color:var(--rule-2);background-repeat:repeat-x}
+
+h1{font:700 clamp(1.9rem,5.2vw,3rem)/1.06 var(--slab);letter-spacing:-.02em;margin:0 0 16px;max-width:24ch}
+.stand{font-size:1.06rem;line-height:1.62;color:var(--ink);max-width:62ch;margin:0 0 8px}
+.stand b{background:var(--chart-soft);padding:0 3px;box-shadow:inset 0 -.42em 0 var(--chart-soft)}
+.byline{font:600 10.5px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:18px 0 0}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:30px 0 34px}
+.stat{background:var(--card);padding:16px 15px 14px}
+.stat .n{font:700 clamp(1.4rem,3.4vw,1.95rem)/1 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
+.stat .k{font:600 9.5px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block;margin-top:8px}
+.stat .src{font:400 10.5px/1.45 var(--mono);color:var(--dim);display:block;margin-top:4px}
+.stat.acc .n{color:var(--chart)}
+.stat.over .n{color:var(--stamp)}
+
+h2{font:700 1.28rem/1.24 var(--slab);letter-spacing:-.01em;margin:44px 0 6px}
+h2 .num{font:600 11px/1 var(--mono);color:var(--chart);letter-spacing:.14em;display:block;margin-bottom:8px}
+.lede{color:var(--dim);max-width:66ch;margin:0 0 18px;font-size:.97rem}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);background:var(--card);margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+thead th{background:var(--paper-2);font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--paper-2)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--dim);font-size:.78rem;margin-top:3px}
+.tag{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--rule-2);color:var(--dim);white-space:nowrap}
+.tag.hot{color:var(--stamp);border-color:var(--stamp)}
+
+/* calculator */
+.calc{border:1px solid var(--rule-2);background:var(--card);margin:0 0 8px}
+.calc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--paper-2)}
+.calc-head .t{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--chart)}
+.calc-head .s{font:400 10.5px/1.4 var(--mono);color:var(--dim)}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.fields{padding:18px;border-right:1px solid var(--rule);display:grid;gap:14px;align-content:start}
+.f{margin:0}
+.f label{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.f input,.f select{width:100%;font:600 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule-2);border-radius:0;padding:9px 10px}
+.f input:focus,.f select:focus{outline:2px solid var(--chart);outline-offset:-1px}
+.f .hint{font:400 10.5px/1.5 var(--mono);color:var(--dim);margin-top:5px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 16px}
+.chips button{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  background:var(--paper);border:1px solid var(--rule-2);color:var(--dim);padding:7px 9px;border-radius:0}
+.chips button:hover{border-color:var(--chart);color:var(--chart)}
+
+.out{padding:18px;display:grid;gap:0;align-content:start;background:var(--paper-2)}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.verdict .big{font:700 clamp(2.2rem,6vw,2.9rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.verdict .of{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.band{font:600 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--chart);color:var(--chart);background:var(--chart-soft);margin-bottom:16px;display:inline-block}
+.bar{height:9px;background:var(--paper);border:1px solid var(--rule-2);margin:0 0 18px;position:relative}
+.bar i{display:block;height:100%;background:var(--chart);width:0;transition:width .25s ease}
+.rows{display:grid;gap:0;border-top:1px solid var(--rule-2)}
+.row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:.86rem}
+.row span:first-child{color:var(--dim)}
+.row b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.row.hl b{color:var(--chart)}
+
+/* printed working */
+.work{border:1px solid var(--rule-2);border-top:0;background:var(--paper);padding:14px 18px 16px}
+.work .lbl{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.work pre{margin:0;font:12.5px/1.72 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono);color:var(--chart);font-weight:600}
+details[open] summary::before{content:"− "}
+details p{margin:10px 0 0;color:var(--dim);max-width:68ch;font-size:.95rem}
+
+.srcs{font-size:.84rem;color:var(--dim)}
+.srcs li{margin-bottom:9px}
+.srcs a{color:var(--chart);text-decoration:none;border-bottom:1px solid var(--chart-soft)}
+footer{border-top:3px double var(--rule-2);margin-top:46px;padding-top:16px;color:var(--dim);font-size:.84rem}
+footer b{color:var(--ink)}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:12px 15px;margin:18px 0;font-size:.9rem;color:var(--ink)}
+.note b{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:5px}
+
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .fields{border-right:0;border-bottom:1px solid var(--rule)}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){ .bar i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="mast">
+    <div class="l">railwaystationnearme &middot; berth maths</div>
+    <div class="r">18 December 2026 &middot; staging build</div>
+  </div>
+  <div class="perf"></div>
+
+  <h1>112% occupancy is not a full train</h1>
+  <p class="stand">Indian Railways says its Vande Bharat Sleeper services ran at <b>112% occupancy</b> between 22 January and 30 November 2026. That number is a cumulative seat-utilisation figure, not a berth count: when a passenger gets off at Kalaburagi, the berth is resold to someone boarding there. A 16-coach rake still has <b>823 berths</b> and no more — and with no RAC and no Tatkal, a sold-out sleeper means you wait for a cancellation.</p>
+  <p class="byline">Occupancy: PIB, 5 Dec 2026 &middot; Berths: PIB, 14 Jan 2026 &middot; Reassignment: Times of India, 5 Dec 2026 &middot; No RAC or Tatkal: NDTV, 8 Nov 2026</p>
+
+  <div class="stats">
+    <div class="stat acc"><span class="n">823</span><span class="k">berths per 16-coach rake</span><span class="src">611 3A + 188 2A + 24 1A</span></div>
+    <div class="stat"><span class="n">6,31,078</span><span class="k">passengers, 22 Jan – 30 Nov 2026</span><span class="src">six services, three routes</span></div>
+    <div class="stat over"><span class="n">112%</span><span class="k">overall load factor</span><span class="src">Kamakhya 112% &middot; Banaras 101%</span></div>
+    <div class="stat over"><span class="n">122%</span><span class="k">Mumbai–Bengaluru, one month in</span><span class="src">launched 1 Nov 2026</span></div>
+  </div>
+
+  <h2><span class="num">01 — the chart</span>What 112% turns into, train by train</h2>
+  <p class="lede">A load factor above 100% is only possible because berths are resold leg by leg. Multiply it by the 823 berths in the rake and you get boardings per run, not berths sold. The third column is the one that matters to a passenger: how many of those boardings were a berth that had already been slept in.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Service</th><th>Began</th><th class="n">Load</th><th class="n">Boardings per run</th><th class="n">Berths reused</th><th>What it means at the counter</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td>Howrah–Guwahati (Kamakhya)<small>first Vande Bharat Sleeper, Jan 2026</small></td>
+          <td>Jan 2026</td><td class="n">112%</td><td class="n">922</td><td class="n">99</td>
+          <td>99 of every 922 boardings are on a berth somebody vacated en route</td>
+        </tr>
+        <tr>
+          <td>Banaras–Delhi<small>launched 31 Oct 2026</small></td>
+          <td>31 Oct 2026</td><td class="n">101%</td><td class="n">831</td><td class="n">8</td>
+          <td>Barely any turnover: almost every berth is one passenger, end to end</td>
+        </tr>
+        <tr>
+          <td>Mumbai CSMT–SMVT Bengaluru<small>launched 1 Nov 2026, 1,117 km</small></td>
+          <td>1 Nov 2026</td><td class="n"><span class="tag hot">122%</span></td><td class="n">1,004</td><td class="n">181</td>
+          <td>181 boardings a run are second use — the reason the train looks “full” twice</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="byline">Boardings = 823 × load factor, rounded. Load factors: PIB, 5 Dec 2026. Berths per rake: PIB, 14 Jan 2026. Distance: RailwayHelper route page (third-party, read 19 Nov 2026).</p>
+
+  <h2><span class="num">02 — the check</span>Is the premium worth the hours?</h2>
+  <p class="lede">Vande Bharat Sleeper fares run 60% to 96% above the other trains on the same route in 3A, 65–78% in 2A and 20–30% in 1A. It is also about six hours faster on Bengaluru–Mumbai. Whether that is worth it is arithmetic, not opinion: divide the extra rupees by the hours saved, and compare the answer with what an hour is worth to you.</p>
+
+  <div class="calc">
+    <div class="calc-head">
+      <div class="t">Premium efficiency check</div>
+      <div class="s">all inputs editable &middot; nothing is sent anywhere</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="fields">
+          <div class="f">
+            <label for="route">Route and class</label>
+            <select id="route">
+              <option value="bengaluru-mumbai|3A" selected>Bengaluru–Mumbai &middot; 3A &middot; ₹2,810</option>
+              <option value="bengaluru-mumbai|2A">Bengaluru–Mumbai &middot; 2A &middot; ₹3,630</option>
+              <option value="bengaluru-mumbai|1A">Bengaluru–Mumbai &middot; 1A &middot; ₹4,450</option>
+              <option value="howrah-kamakhya|3A">Howrah–Kamakhya &middot; 3A &middot; ₹2,435</option>
+              <option value="howrah-kamakhya|2A">Howrah–Kamakhya &middot; 2A &middot; ₹3,145</option>
+              <option value="howrah-kamakhya|1A">Howrah–Kamakhya &middot; 1A &middot; ₹3,855</option>
+              <option value="varanasi-delhi|3A">Varanasi–New Delhi &middot; 3A &middot; ₹1,915</option>
+              <option value="varanasi-delhi|2A">Varanasi–New Delhi &middot; 2A &middot; ₹2,470</option>
+              <option value="varanasi-delhi|1A">Varanasi–New Delhi &middot; 1A &middot; ₹3,030</option>
+            </select>
+            <span class="hint">Fares as reported 5 Nov 2026 (CNBC-TV18). Check IRCTC before you pay.</span>
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="vbFare">Vande Bharat fare ₹</label>
+              <input id="vbFare" type="number" min="1" step="1" value="2810">
+            </div>
+            <div class="f">
+              <label for="altFare">Other train fare ₹</label>
+              <input id="altFare" type="number" min="1" step="1" value="1756">
+              <span class="hint">₹1,756 = ₹2,810 ÷ 1.60, the band floor</span>
+            </div>
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="vbTime">VB journey hours</label>
+              <input id="vbTime" type="number" min="0.1" step="0.05" value="16.17">
+              <span class="hint">16h10m (PTI, 2 Nov 2026)</span>
+            </div>
+            <div class="f">
+              <label for="altTime">Other train hours</label>
+              <input id="altTime" type="number" min="0.1" step="0.05" value="22">
+              <span class="hint">“nearly 22 hours or more”</span>
+            </div>
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="load">Load factor %</label>
+              <input id="load" type="number" min="50" max="200" step="1" value="122">
+              <span class="hint">Mumbai–Bengaluru: 122%</span>
+            </div>
+            <div class="f">
+              <label for="hourValue">An hour is worth ₹</label>
+              <input id="hourValue" type="number" min="0" step="10" value="250">
+              <span class="hint">your own number, not ours</span>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <button type="button" data-preset="bengaluru-mumbai|3A">Bengaluru 3A</button>
+          <button type="button" data-preset="howrah-kamakhya|3A">Kamakhya 3A</button>
+          <button type="button" data-preset="varanasi-delhi|3A">Banaras 3A</button>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="verdict">
+          <span class="big" id="pe">—</span>
+          <span class="of">/ 100 premium efficiency</span>
+        </div>
+        <div class="band" id="band">—</div>
+        <div class="bar"><i id="peBar"></i></div>
+        <div class="rows">
+          <div class="row"><span>You pay extra</span><b id="oPrem">—</b></div>
+          <div class="row"><span>That is a premium of</span><b id="oPremPct">—</b></div>
+          <div class="row"><span>Hours saved</span><b id="oHours">—</b></div>
+          <div class="row hl"><span>Cost of each hour saved</span><b id="oPerHour">—</b></div>
+          <div class="row hl"><span>Most you should pay at ₹<span id="oHv">250</span>/hour</span><b id="oBreak">—</b></div>
+          <div class="row"><span>Boardings per run at this load</span><b id="oBoard">—</b></div>
+          <div class="row"><span>Berths you are really competing for</span><b id="oBerths">823</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="work">
+      <div class="lbl">The arithmetic, printed</div>
+      <pre id="work">—</pre>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Read this before you quote the score</b>
+    Premium efficiency is this page's own instrument, not an industry index. Its three weights and its three reference points are stated in full in the printed arithmetic above, so any reader can disagree with a weight and recompute the number. The 60–96% band was published by PTI on 2 November 2026 for 3A on the Bengaluru–Mumbai route; it is used here as the reference band for every route and class, which is a simplification the page says out loud.
+  </div>
+
+  <h2><span class="num">03 — the fare ladder</span>What each stop costs from Bengaluru</h2>
+  <p class="lede">The Vande Bharat Sleeper sells berths for part of the route, which is exactly why its load factor passes 100%. This is the Bengaluru–Mumbai ladder in all three classes, as listed by IRCTC. The short hops are where the second-use boardings come from.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>From Bengaluru to</th><th class="n">3A ₹</th><th class="n">2A ₹</th><th class="n">1A ₹</th><th class="n">3A as % of full fare</th></tr></thead>
+      <tbody>
+        <tr><td>Anantapur</td><td class="n">1,010</td><td class="n">1,305</td><td class="n">1,600</td><td class="n">35.9%</td></tr>
+        <tr><td>Guntakal</td><td class="n">1,010</td><td class="n">1,305</td><td class="n">1,600</td><td class="n">35.9%</td></tr>
+        <tr><td>Raichur</td><td class="n">1,015</td><td class="n">1,310</td><td class="n">1,605</td><td class="n">36.1%</td></tr>
+        <tr><td>Yadgir</td><td class="n">1,190</td><td class="n">1,535</td><td class="n">1,880</td><td class="n">42.3%</td></tr>
+        <tr><td>Kalaburagi</td><td class="n">1,380</td><td class="n">1,785</td><td class="n">2,185</td><td class="n">49.1%</td></tr>
+        <tr><td>Solapur</td><td class="n">1,665</td><td class="n">2,150</td><td class="n">2,635</td><td class="n">59.3%</td></tr>
+        <tr><td>Pune</td><td class="n">2,330</td><td class="n">3,010</td><td class="n">3,685</td><td class="n">82.9%</td></tr>
+        <tr><td>Kalyan</td><td class="n">2,675</td><td class="n">3,455</td><td class="n">4,235</td><td class="n">95.2%</td></tr>
+        <tr><td>Mumbai CSMT</td><td class="n">2,810</td><td class="n">3,630</td><td class="n">4,450</td><td class="n">100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="byline">Fares: IRCTC chart republished by The Indian Express, 5 Dec 2026. Percentages computed from the same table. A berth released at Kalaburagi can be resold to Mumbai, which is how one berth becomes two boardings.</p>
+
+  <h2><span class="num">04 — questions</span>What passengers actually ask</h2>
+  <details open>
+    <summary>Does 112% occupancy mean every berth is booked twice?</summary>
+    <p>No. It means the average berth carried 1.12 passengers over the run. Occupancy above 100% is a cumulative seat-utilisation measure: a passenger who alights at an intermediate stop frees a berth that is resold for the rest of the journey (Times of India, 5 Dec 2026). On Banaras–Delhi, at 101%, almost nobody does this — 831 boardings against 823 berths. On Mumbai–Bengaluru, at 122%, 181 of 1,004 boardings are second use.</p>
+  </details>
+  <details>
+    <summary>Is there a waitlist or RAC on the Vande Bharat Sleeper?</summary>
+    <p>There is no RAC and no Tatkal on these services, and no flexi-fare either (NDTV, 8 Nov 2026). If the train is full you are waiting for a cancellation to release a berth, and the released berth is sold on the same leg structure — so a Pune–Mumbai release cannot serve a Bengaluru–Mumbai passenger.</p>
+  </details>
+  <details>
+    <summary>How much more does it cost than the other trains on the route?</summary>
+    <p>For Bengaluru–Mumbai, 3A is 60–96% higher, 2A is 65–78% higher and 1A is 20–30% higher than the corresponding fares of other trains on the route (PTI, 2 Nov 2026). On ₹2,810 in 3A, that means the alternative 3A fare sits between ₹1,434 and ₹1,756.</p>
+  </details>
+  <details>
+    <summary>How many hours does it actually save?</summary>
+    <p>On Bengaluru–Mumbai, PTI reported a journey of about 16 hours 10 minutes against “nearly 22 hours or more” for other trains — nearly six hours. Timings were revised on 10 December 2026 (Livemint), so check NTES for the current schedule before you price the premium.</p>
+  </details>
+  <details>
+    <summary>Will more trains fix the shortage?</summary>
+    <p>Five more Vande Bharat Sleeper services are due in the next few months (Economic Times, 17 Dec 2026). Five rakes add 4,115 berths of nightly capacity across their routes — a real increase, but the same 823 berths per rake, so the leg-turnover effect that produces 112% stays exactly as it is.</p>
+  </details>
+
+  <h2><span class="num">05 — sources</span>Every number, with its date</h2>
+  <ol class="srcs">
+    <li>Press Information Bureau, Ministry of Railways — “Six Vande Bharat Sleeper Services Record 112% Occupancy Till November 2026”, 5 Dec 2026. 112% overall; 6,31,078 net passengers, 22 Jan–30 Nov 2026; Kamakhya 112%, Banaras–Delhi 101%, Mumbai–Bengaluru 122%. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345903&amp;lang=1&amp;reg=3">pib.gov.in</a></li>
+    <li>Press Information Bureau — first Vande Bharat Sleeper, 14 Jan 2026: 16 coaches, 823 passengers. BEML trainset specification sheet (9 Mar 2024) gives the split: 611 3A, 188 2A, 24 1A. <a href="https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&amp;reg=48&amp;relid=282271">pib.gov.in</a></li>
+    <li>The Times of India, Bengaluru — “Bengaluru–Mumbai Vande Bharat sleeper tops occupancy charts at 122% in first month”, 5 Dec 2026: occupancy above 100% explained as cumulative seat utilisation with leg-wise reassignment.</li>
+    <li>Telegraph India / PTI — “Vande Bharat Sleeper AC 3 Tier ticket prices up to 96 per cent higher on Bengaluru-Mumbai route”, 2 Nov 2026: 3A 60–96%, 2A 65–78%, 1A 20–30% higher; 16h10m against nearly 22 hours.</li>
+    <li>CNBC-TV18 — route-wise one-way fares, 5 Nov 2026: Kamakhya ₹2,435/₹3,145/₹3,855; Varanasi–New Delhi ₹1,915/₹2,470/₹3,030; Bengaluru–Mumbai ₹2,810/₹3,630/₹4,450.</li>
+    <li>The Indian Express — Bengaluru–Mumbai fare chart, stop by stop, sourced to IRCTC, 5 Dec 2026.</li>
+    <li>NDTV — “No Tatkal, Flexi-Fare, RAC: What To Know Before Booking Vande Bharat Sleeper”, 8 Nov 2026.</li>
+    <li>Economic Times — “5 new Vande Bharat sleeper trains coming in next few months…”, 17 Dec 2026.</li>
+    <li>RailwayHelper — train 27651 route page, 1,117 km, 8 intermediate stops, read 19 Nov 2026. Third-party site, not Indian Railways.</li>
+    <li>Livemint — “Mumbai-Bengaluru Vande Bharat Sleeper timings revised”, 10 Dec 2026.</li>
+  </ol>
+
+  <footer>
+    <p><b>Staging build.</b> This page is the prototype for a page planned on railwaystationnearme, where each stop above becomes a station page with facilities, coordinates and what is around it. Built 18 December 2026. No request leaves this page: no fonts, no scripts, no analytics.</p>
+    <p>Premium efficiency is this page's own instrument and is labelled as such. It is not a claim about IRCTC pricing policy, and it does not predict availability. Load factor is a published utilisation figure, never a promise that a berth exists.</p>
+  </footer>
+</div>
+
+<script>
+/* ---------- constants, all sourced on the page ---------- */
+var BERTHS = 823;          // PIB 14 Jan 2026 / BEML spec
+var HOUR_ANCHOR = 6;       // "nearly six hours" saved, PTI 2 Nov 2026
+var BAND_FLOOR = 60;       // % premium, PTI 2 Nov 2026, 3A Bengaluru-Mumbai
+var BAND_CEIL = 96;        // % premium, same source
+var LOAD_FLOOR = 100;      // no leg turnover below 100%
+var LOAD_CEIL = 122;       // highest observed, PIB 5 Dec 2026
+var W_TIME = 0.50, W_FARE = 0.30, W_AVAIL = 0.20;
+
+var ROUTES = {
+  "bengaluru-mumbai": { load: 122, vbHours: 16.17, altHours: 22, fare: { "3A": 2810, "2A": 3630, "1A": 4450 } },
+  "howrah-kamakhya":  { load: 112, vbHours: null, altHours: null, fare: { "3A": 2435, "2A": 3145, "1A": 3855 } },
+  "varanasi-delhi":   { load: 101, vbHours: null, altHours: null, fare: { "3A": 1915, "2A": 2470, "1A": 3030 } }
+};
+
+function clamp(x, lo, hi){ return Math.max(lo, Math.min(hi, x)); }
+function inr(x){ return "\u20B9" + Math.round(x).toLocaleString("en-IN"); }
+function n2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+
+/* the model, in one place, so it can be tested outside the browser */
+function computePE(i){
+  var premium = i.vbFare - i.altFare;
+  var premiumPct = i.altFare > 0 ? (premium / i.altFare) * 100 : 0;
+  var hoursSaved = i.altTime - i.vbTime;
+
+  var perHour = hoursSaved > 0 ? premium / hoursSaved : null;
+
+  // T: time saved against the six-hour anchor, capped at 1
+  var T = clamp(hoursSaved / HOUR_ANCHOR, 0, 1);
+  // S: where the premium sits inside the published 60-96% band; 1 = at or above the ceiling
+  var S = clamp((premiumPct - BAND_FLOOR) / (BAND_CEIL - BAND_FLOOR), 0, 1);
+  // U: how hard the train is to board, 100% to 122%
+  var U = clamp((i.load - LOAD_FLOOR) / (LOAD_CEIL - LOAD_FLOOR), 0, 1);
+
+  var pe = 100 * (W_TIME * T + W_FARE * (1 - S) + W_AVAIL * (1 - U));
+
+  var boardings = Math.round(BERTHS * (i.load / 100));
+  var breakEven = i.altFare + i.hourValue * Math.max(0, hoursSaved);
+
+  return {
+    premium: premium, premiumPct: premiumPct, hoursSaved: hoursSaved,
+    perHour: perHour, T: T, S: S, U: U, pe: pe,
+    boardings: boardings, extra: boardings - BERTHS, breakEven: breakEven
+  };
+}
+
+function bandOf(pe){
+  if (pe >= 70) return "The premium buys time";
+  if (pe >= 45) return "Borderline \u2014 it depends on your hour";
+  return "You are paying above your own time value";
+}
+
+var $ = function(id){ return document.getElementById(id); };
+var routeSel = $("route");
+
+function setRoute(val, keepFare){
+  var parts = val.split("|"), key = parts[0], cls = parts[1], r = ROUTES[key];
+  if (!keepFare) $("vbFare").value = r.fare[cls];
+  $("load").value = r.load;
+  if (r.vbHours) { $("vbTime").value = r.vbHours; $("altTime").value = r.altHours; }
+  else { $("vbTime").value = ""; $("altTime").value = ""; }
+  // default alternative fare = Vande Bharat fare divided by the band floor
+  $("altFare").value = Math.round(Number($("vbFare").value) / (1 + BAND_FLOOR / 100));
+  render();
+}
+
+function readInputs(){
+  return {
+    vbFare: Number($("vbFare").value) || 0,
+    altFare: Number($("altFare").value) || 0,
+    vbTime: Number($("vbTime").value) || 0,
+    altTime: Number($("altTime").value) || 0,
+    load: Number($("load").value) || 100,
+    hourValue: Number($("hourValue").value) || 0
+  };
+}
+
+function render(){
+  var i = readInputs(), r = computePE(i);
+  var ok = i.vbFare > 0 && i.altFare > 0 && i.altTime > 0 && i.vbTime > 0 && i.altTime > i.vbTime;
+
+  $("pe").textContent = ok ? Math.round(r.pe) : "\u2014";
+  $("band").textContent = ok ? bandOf(r.pe) : "Enter both journey times to run the check";
+  $("peBar").style.width = (ok ? clamp(r.pe, 0, 100) : 0) + "%";
+
+  $("oPrem").textContent = inr(r.premium);
+  $("oPremPct").textContent = n2(r.premiumPct) + "%";
+  $("oHours").textContent = ok ? n2(r.hoursSaved) + " h" : "\u2014";
+  $("oPerHour").textContent = (ok && r.perHour !== null) ? inr(r.perHour) : "\u2014";
+  $("oHv").textContent = i.hourValue;
+  $("oBreak").textContent = ok ? inr(r.breakEven) : "\u2014";
+  $("oBoard").textContent = r.boardings.toLocaleString("en-IN");
+  $("oBerths").textContent = BERTHS;
+
+  var lines = [];
+  lines.push("premium      = " + inr(i.vbFare) + " - " + inr(i.altFare) + " = " + inr(r.premium));
+  lines.push("premium %    = " + inr(r.premium) + " / " + inr(i.altFare) + " x 100 = " + n2(r.premiumPct) + "%");
+  if (ok) {
+    lines.push("hours saved  = " + n2(i.altTime) + " - " + n2(i.vbTime) + " = " + n2(r.hoursSaved) + " h");
+    lines.push("\u20B9 per hour   = " + inr(r.premium) + " / " + n2(r.hoursSaved) + " h = " + inr(r.perHour));
+    lines.push("break-even   = " + inr(i.altFare) + " + " + inr(i.hourValue) + " x " + n2(r.hoursSaved) + " h = " + inr(r.breakEven));
+  } else {
+    lines.push("hours saved  = not computable \u2014 enter both journey times");
+  }
+  lines.push("");
+  lines.push("T (time)     = min(1, " + n2(r.hoursSaved > 0 ? r.hoursSaved : 0) + " / " + HOUR_ANCHOR + ") = " + r.T.toFixed(4));
+  lines.push("S (fare)     = clamp((" + n2(r.premiumPct) + " - " + BAND_FLOOR + ") / " + (BAND_CEIL - BAND_FLOOR) + ", 0, 1) = " + r.S.toFixed(4));
+  lines.push("U (avail.)   = clamp((" + i.load + " - " + LOAD_FLOOR + ") / " + (LOAD_CEIL - LOAD_FLOOR) + ", 0, 1) = " + r.U.toFixed(4));
+  lines.push("");
+  lines.push("PE = 100 x [ 0.50 x T + 0.30 x (1 - S) + 0.20 x (1 - U) ]");
+  lines.push("   = 100 x [ 0.50 x " + r.T.toFixed(4) + " + 0.30 x " + (1 - r.S).toFixed(4) + " + 0.20 x " + (1 - r.U).toFixed(4) + " ]");
+  lines.push("   = 100 x [ " + (W_TIME * r.T).toFixed(4) + " + " + (W_FARE * (1 - r.S)).toFixed(4) + " + " + (W_AVAIL * (1 - r.U)).toFixed(4) + " ]");
+  lines.push("   = " + n2(r.pe) + "  ->  " + Math.round(r.pe) + " / 100");
+  lines.push("");
+  lines.push("boardings    = round(" + BERTHS + " x " + i.load + " / 100) = " + r.boardings.toLocaleString("en-IN"));
+  lines.push("second use   = " + r.boardings.toLocaleString("en-IN") + " - " + BERTHS + " = " + r.extra.toLocaleString("en-IN") + " boardings on already-used berths");
+  $("work").textContent = lines.join("\n");
+}
+
+routeSel.addEventListener("change", function(){ setRoute(routeSel.value, false); });
+["vbFare","altFare","vbTime","altTime","load","hourValue"].forEach(function(id){
+  $(id).addEventListener("input", render);
+});
+document.querySelectorAll(".chips button").forEach(function(b){
+  b.addEventListener("click", function(){
+    routeSel.value = b.getAttribute("data-preset");
+    setRoute(routeSel.value, false);
+  });
+});
+
+setRoute("bengaluru-mumbai|3A", false);
+
+/* expose for testing outside the browser */
+if (typeof module !== "undefined") { module.exports = { computePE: computePE, BERTHS: BERTHS }; }
+</script>
+</body>
+</html>

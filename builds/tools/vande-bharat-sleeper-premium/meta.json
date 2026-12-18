@@ -1,0 +1,27 @@
+{
+  "slug": "vande-bharat-sleeper-premium",
+  "title": "Vande Bharat Sleeper — 112% occupancy is not a full train",
+  "concept": "Vande Bharat sleeper — which stations, which nights, and why the waitlist runs deep (railwaystationnearme)",
+  "status": "staging",
+  "target_site": "railwaystationnearme",
+  "target_url_path": "/vande-bharat-sleeper-berths-and-fares/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-18",
+  "publish_by": "2027-01-15",
+  "hard_stop": "2027-06-16",
+  "source_trend": "https://english.mathrubhumi.com/news/india/vande-bharat-sleeper-trains-occupancy-passenger-demand-2026-aw17i8ly",
+  "source_date": "2026-12-08",
+  "formula": "premium = vb_fare - alt_fare; premium_pct = premium/alt_fare*100; hours_saved = alt_time - vb_time; rupees_per_hour = premium/hours_saved; break_even = alt_fare + hour_value*hours_saved; T = min(1, hours_saved/6); S = clamp((premium_pct-60)/36,0,1); U = clamp((load-100)/22,0,1); PE = 100*(0.50*T + 0.30*(1-S) + 0.20*(1-U)); boardings = round(823*load/100)",
+  "sample_run": "3A Bengaluru-Mumbai 2810 vs 1756, 22.00h vs 16.17h, load 122%: premium 1054, 60.02%, 5.83h saved, 181/h, break-even 3214 at 250/h; T=5.83/6=0.9717, S=(60.02-60)/36=0.0006, U=(122-100)/22=1.0000; PE=100*(0.50*0.9717+0.30*0.9994+0.20*0.0000)=78.56 -> 79/100. Boardings 823*1.22=1004, second use 181. Run in Node against the page's own computePE().",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Promote into railwaystationnearme as /vande-bharat-sleeper-berths-and-fares/, with the calculator as a reusable block preselected by the station page the reader is on, and the fare ladder generated one row per origin station from the IRCTC chart.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

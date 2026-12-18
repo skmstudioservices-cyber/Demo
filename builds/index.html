@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Vande Bharat Sleeper — 112% occupancy is not a full train</h2><span class="pill">staging</span></div>
+      <p class="concept">Vande Bharat sleeper — which stations, which nights, and why the waitlist runs deep (railwaystationnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/vande-bharat-sleeper-berths-and-fares/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-15 &middot; hard stop 2027-06-16</dd></div>
+        <div><dt>Computes</dt><dd>premium = vb_fare - alt_fare; premium_pct = premium / alt_fare x 100; hours_saved = alt_time - vb_time; rupees_per_hour = premium / hours_saved; break_even = alt_fare + hour_value x hours_saved; T = min(1, hours_saved / 6); S = clamp((premium_pct - 60) / 36, 0, 1); U = clamp((load - 100) / 22, 0, 1); PE = 100 x [0.50 x T + 0.30 x (1 - S) + 0.20 x (1 - U)]; boardings = round(823 x load / 100)</dd></div>
+        <div><dt>Sample</dt><dd>3A Bengaluru-Mumbai Rs 2,810 vs Rs 1,756, 22.00h vs 16.17h, load 122%: premium Rs 1,054 (60.02%), 5.83h saved, Rs 181 per hour, break-even Rs 3,214 at Rs 250/hour. T = 5.83/6 = 0.9717; S = (60.02-60)/36 = 0.0006; U = (122-100)/22 = 1.0000. PE = 100 x (0.50x0.9717 + 0.30x0.9994 + 0.20x0.0000) = 78.56 -&gt; 79/100, band "the premium buys time". Boardings 823 x 1.22 = 1,004, of which 181 are second use. Run in Node against the page's own computePE().</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/vande-bharat-sleeper-premium/">Open build</a>
+        <a href="/builds/tools/vande-bharat-sleeper-premium/spec.md">Spec</a>
+        <a href="/builds/tools/vande-bharat-sleeper-premium/draft.md">Draft</a>
+        <a href="/builds/tools/vande-bharat-sleeper-premium/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Aadhaar document rule checker — what to carry, what it costs, how many trips</h2><span class="pill">staging</span></div>
       <p class="concept">Marriage certificate, QR birth certificate, no PAN — the December 2026 Aadhaar document rules, sorted by the change you need (digipincode-india)</p>
       <dl>
