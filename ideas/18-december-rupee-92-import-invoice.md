@@ -42,7 +42,7 @@ Financial-advice adjacency. No forward rate, no prediction, no 'should you hedge
 https://www.thehindubusinessline.com/markets/sensex-claws-back-losses-it-slide-deepens/article71826867.ece (2026-12-17)
 
 ## Notion
-https://app.notion.com/p/43ad732a925f81bbb72aea5d93572eab
+https://app.notion.com/p/43ad732a925f81db8887d9326a38e201
 
 ## Revival reasoning
 High search volume, no buyer. The queries are forecast intent - 'usd to inr forecast', 'will rupee fall further' - and a forecast page is exactly the thing a site with no financial standing should not publish. Revival 5 because the same arithmetic becomes a genuinely useful free tool for an importer, and tools do not need standing.
