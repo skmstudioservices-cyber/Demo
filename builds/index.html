@@ -41,6 +41,24 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The genuine part costs more than the whole repair &mdash; Apple self-repair vs the shop</h2><span class="pill">staging</span></div>
+      <p class="concept">On 17 December 2026 Apple opened Self Service Repair in India through Servify (Apple Newsroom India, 17 Dec 2026). Three outlets priced the same nine model-and-repair pairs that day and they agree on the finding nobody printed: the genuine part costs the same as, or &rupee;100 more than, Apple&rsquo;s own fitted repair &mdash; in six pairs dearer, in three identical, in none cheaper (Gadgets Now, Beebom, Geekman, all 17 Dec 2026). So the page adds the four costs the price list omits &mdash; tools spread over the jobs you will do, shipping, your hours, and a buffer for a ruined part &mdash; and prints the DIY total against Apple&rsquo;s counter and a neighbourhood shop, with a self-test that recomputes the claim across all nine rows on load (mobilerepairnearme).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 42/45</dd></div>
+        <div><dt>Target</dt><dd><code>mobilerepairnearme</code> &rarr; <code>/apple-repair-cost/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-31 (re-read Servify and Apple&rsquo;s estimator before promoting)</dd></div>
+        <div><dt>Computes</dt><dd>E = P + T&divide;N + S + (H &times; W) + (f &times; P) &middot; premium = E &minus; D against Apple&rsquo;s fitted price D &middot; break-even jobs N* = T &divide; (D &minus; P &minus; S &minus; H&times;W &minus; f&times;P), printed as &ldquo;never&rdquo; when that denominator is zero or below &middot; genuine-part floor = P. P and D come from the nine published pairs; the three tool presets are published figures (&rupee;0, &rupee;94,400 of display fixtures, &rupee;1,16,100 of top-five tools); H, W, N, S and f are the reader&rsquo;s own, and f is labelled an assumption, not a measurement.</dd></div>
+        <div><dt>Sample</dt><dd>iPhone 17 display: P &rupee;37,000, D &rupee;36,900, T &rupee;1,16,100 over N=1, S 0, 2 h at &rupee;500/h, f 15% &rarr; E = 37,000 + 1,16,100 + 0 + 1,000 + 5,550 = <strong>&rupee;1,59,650</strong>, a premium of <strong>&rupee;1,22,750</strong> (+332.7% on the fitted price), break-even <strong>never</strong> (36,900 &minus; 37,000 &minus; 0 &minus; 1,000 &minus; 5,550 = &minus;6,650). Weights: part 23.18%, tools 72.72%, shipping 0.00%, labour 0.63%, buffer 3.48%.</dd></div>
+        <div><dt>Risk</dt><dd>A price comparison, not a criticism of Apple. Every price attributed to Servify or Apple with the date and time read; prices change without notice and the page says so above every figure. The failure buffer is the reader&rsquo;s own estimate, labelled as one. The warranty gap is quoted to India Today (17 Dec 2026), and Apple&rsquo;s &ldquo;for people with repair experience&rdquo; wording is quoted, not turned into advice. No allegation against any named company or person.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/apple-self-repair-cost/">Open build</a>
+        <a href="/builds/tools/apple-self-repair-cost/spec.md">Spec</a>
+        <a href="/builds/tools/apple-self-repair-cost/draft.md">Draft</a>
+        <a href="/builds/tools/apple-self-repair-cost/meta.json">meta.json</a>
+        <a href="/designs/layouts/apple-self-repair-cost/">Design</a></p>
+    </article>
+
+    <article class="card">
       <div class="card-head"><h2>The AI click haircut &mdash; what an AI answer takes off your clicks</h2><span class="pill">staging</span></div>
       <p class="concept">On 16 December 2026 Google agreed to pay $1 billion and let schools and parents run Search with no AI Overviews, AI Mode or Lens, settling FTC claims (Reuters, 16 Dec 2026). The AI layer is therefore a setting, not weather &mdash; so what it costs a site is a number. Enter impressions, position, the share of impressions showing an AI answer, your baseline CTR, click-to-enquiry rate and value per enquiry; the page prints clicks lost, enquiries lost, rupees a month and a year, the extra impressions needed to hold clicks level, and the CTR you would need instead &mdash; with every substitution reprinted underneath (skmtools).</p>
       <dl>

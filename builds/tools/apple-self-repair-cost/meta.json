@@ -1,0 +1,28 @@
+{
+  "slug": "apple-self-repair-cost",
+  "title": "The genuine part costs more than the whole repair — Apple self-repair vs the shop",
+  "concept": "Apple now sells you the parts — the ₹ price table that decides self-repair vs your neighbourhood shop (mobilerepairnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "mobilerepairnearme",
+  "target_url_path": "/apple-repair-cost/",
+  "tier": "T0",
+  "score": 42,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-18",
+  "publish_by": "2026-12-21",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://www.apple.com/in/newsroom/2026/12/apple-launches-new-repair-options-in-india/",
+  "source_date": "2026-12-17",
+  "formula": "DIY expected total E = P + T/N + S + (H x W) + (f x P), where P is the genuine part price, T the tool spend divided by N jobs the tools last, S shipping, H the reader's hours at W rupees an hour, and f the reader's own estimate of the chance of destroying the part (buffer = f x P). Premium = E - D against Apple's fitted price D. Break-even jobs N* = T / (D - P - S - H*W - f*P), printed as 'never' when that denominator is zero or below. Genuine-part floor = P.",
+  "sample_run": "iPhone 17 display: P = Rs 37,000, D = Rs 36,900, T = Rs 1,16,100 (top five tools, Beebom 17 Dec 2026), N = 1, S = 0, H = 2 h at W = Rs 500/h, f = 0.15. T/N = 1,16,100. H x W = 1,000. f x P = 5,550. E = 37,000 + 1,16,100 + 0 + 1,000 + 5,550 = Rs 1,59,650. Premium over D = 1,59,650 - 36,900 = Rs 1,22,750, i.e. +332.7% on the fitted price. Break-even denominator = 36,900 - 37,000 - 0 - 1,000 - 5,550 = -6,650, so N* = never. Weights of E: part 23.18%, tools 72.72%, shipping 0.00%, labour 0.63%, buffer 3.48%, summing to 100.00%.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Dev rebuilds the calculator in mobilerepairnearme's own Astro stack at /apple-repair-cost/, keeping the arithmetic, the read-date strip and the self-test. Add the three JSON-LD blocks from spec.md section 8 (WebApplication, FAQPage, BreadcrumbList). Link reciprocally from the iPhone city pages. Re-read Servify's store and Apple's estimator before publishing; if any of the nine rows has moved, update the row and the self-test together. Then flip status to promoted with the live URL.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

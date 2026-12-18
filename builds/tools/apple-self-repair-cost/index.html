@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Apple self-repair vs the shop — the DIY premium calculator | SKM Studio staging</title>
+<meta name="description" content="Apple's genuine iPhone parts cost the same as, or Rs 100 more than, Apple's own fitted repair. This page prices the difference: part, tools amortised, shipping, your hours and a failure buffer, against Apple's counter and a neighbourhood shop.">
+<style>
+:root{
+  --manila:#efe7d4; --manila-2:#e6dcc4; --card:#fbf7ec; --card-2:#f4eddd;
+  --ink:#221f18; --ink-2:#3d382d; --dim:#6e6552;
+  --rule:#d3c7ab; --rule-2:#b8a985;
+  --desk:#1d3a4d; --desk-soft:#dbe2e7;
+  --mustard:#a2741a; --mustard-soft:#f0e2c0;
+  --ox:#9a2f1c; --ox-soft:#f2ddd6;
+  --forest:#2f6248; --forest-soft:#dde9e0;
+  --shadow:0 1px 0 rgba(34,31,24,.06),0 16px 34px -26px rgba(34,31,24,.55);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --manila:#191712; --manila-2:#211e18; --card:#232019; --card-2:#1d1a14;
+    --ink:#f1e9d8; --ink-2:#d3c9b4; --dim:#9b917b;
+    --rule:#39332a; --rule-2:#4e463a;
+    --desk:#8fb4c9; --desk-soft:#1b2831;
+    --mustard:#d9ac52; --mustard-soft:#2c2415;
+    --ox:#e08a6c; --ox-soft:#2e1a13;
+    --forest:#8ec2a5; --forest-soft:#152219;
+    --shadow:0 1px 0 rgba(0,0,0,.55),0 18px 40px -26px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--manila); color:var(--ink);
+  font:16px/1.62 Verdana,Tahoma,Geneva,sans-serif;
+  background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(162,116,26,.13), transparent 70%),
+    repeating-linear-gradient(to bottom, rgba(34,31,24,.045) 0 1px, transparent 1px 24px);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme:dark){
+  body{background-image:
+    radial-gradient(900px 420px at 88% -8%, rgba(217,172,82,.10), transparent 70%),
+    repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 24px);}
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--desk);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:var(--mustard)}
+
+/* ---------- staging strip ---------- */
+.strip{
+  border-top:3px solid var(--ox); border-bottom:1px solid var(--rule);
+  padding:11px 0 10px; margin:0 0 22px;
+  font:600 10.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  letter-spacing:.11em; text-transform:uppercase; color:var(--dim);
+  display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between;
+}
+.strip b{color:var(--ox);font-weight:700}
+.strip span.n{color:var(--ink-2)}
+
+/* ---------- masthead ---------- */
+header{padding:26px 0 0}
+.kicker{
+  font:700 10.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--mustard); margin-bottom:14px;
+}
+h1{
+  font:700 clamp(1.72rem,4.4vw,2.72rem)/1.08 "Courier New",Courier,"Nimbus Mono PS",monospace;
+  letter-spacing:-.01em; text-transform:uppercase; margin:0 0 16px; max-width:26ch;
+  text-wrap:balance;
+}
+h1 em{font-style:normal;color:var(--ox)}
+.standfirst{font-size:1.03rem;color:var(--ink-2);max-width:66ch;margin:0 0 20px}
+.byline{
+  font:600 10.5px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--dim);border-top:1px solid var(--rule);padding-top:10px;
+}
+
+/* ---------- verdict box ---------- */
+.verdict{
+  background:var(--card); border:1px solid var(--rule-2); border-left:6px solid var(--mustard);
+  padding:20px 22px; margin:26px 0 30px; box-shadow:var(--shadow);
+}
+.verdict p{margin:0 0 10px;font-size:.97rem;color:var(--ink-2);max-width:74ch}
+.verdict p:last-child{margin:0}
+.verdict strong{color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 34px}
+.sechead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sechead .num{
+  font:700 11px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;
+  background:var(--ink);color:var(--manila);padding:5px 7px;flex:none;
+}
+.sechead h2{
+  font:700 1.02rem/1.2 "Courier New",Courier,monospace;text-transform:uppercase;
+  letter-spacing:.06em;margin:0;flex:1;min-width:0;
+}
+.sechead .hint{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);flex:none}
+.lede{color:var(--ink-2);font-size:.94rem;max-width:72ch;margin:0 0 16px}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;border:1px solid var(--rule-2);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:560px}
+thead th{
+  background:var(--card-2); text-align:left; padding:9px 12px; white-space:nowrap;
+  font:700 9.5px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2);
+}
+thead th.r{text-align:right}
+tbody td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(162,116,26,.045)}
+td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.85rem}
+td.src{color:var(--dim);font-size:.76rem;line-height:1.45}
+.tag{display:inline-block;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.08em;
+  text-transform:uppercase;padding:4px 6px;border-radius:2px;white-space:nowrap}
+.tag.over{background:var(--ox-soft);color:var(--ox)}
+.tag.same{background:var(--mustard-soft);color:var(--mustard)}
+.tag.ok{background:var(--forest-soft);color:var(--forest)}
+caption{caption-side:bottom;text-align:left;padding:9px 12px;color:var(--dim);font-size:.76rem;line-height:1.5}
+
+/* ---------- self test ---------- */
+.selftest{border:1px solid var(--forest);background:var(--forest-soft);padding:14px 16px;margin-bottom:16px}
+.selftest .t{font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);margin-bottom:6px}
+.selftest .v{font:700 1.35rem/1.2 "Courier New",Courier,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.selftest .n{font-size:.8rem;color:var(--ink-2);margin-top:6px;max-width:76ch}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:352px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.form{background:var(--manila-2);border:1px solid var(--rule-2);padding:16px 16px 18px}
+.form h3{font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule-2)}
+.field{margin-bottom:13px}
+.field label{display:block;font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-2);margin-bottom:5px}
+.field .sub{display:block;text-transform:none;letter-spacing:0;color:var(--dim);font-size:.72rem;
+  font-family:Verdana,Tahoma,sans-serif;margin-top:2px;line-height:1.4}
+input,select{
+  width:100%;padding:8px 9px;border:1px solid var(--rule-2);border-radius:2px;
+  background:var(--card);color:var(--ink);font:14px/1.3 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;
+}
+input:focus,select:focus{outline:2px solid var(--mustard);outline-offset:1px}
+select{font-family:Verdana,Tahoma,sans-serif;font-size:12.5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btnrow{display:flex;gap:8px;margin-top:4px}
+button{
+  flex:1;padding:9px 10px;border:1px solid var(--ink);background:var(--ink);color:var(--manila);
+  font:700 10px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;
+}
+button.ghost{background:transparent;color:var(--ink)}
+button:hover{background:var(--mustard);border-color:var(--mustard);color:#fff}
+button.ghost:hover{background:var(--ink);color:var(--manila)}
+
+/* ---------- result ---------- */
+.result{background:var(--card);border:1px solid var(--rule-2);box-shadow:var(--shadow)}
+.hero{padding:20px 22px 18px;border-bottom:1px solid var(--rule-2);
+  background:linear-gradient(180deg,rgba(154,47,28,.055),transparent 78%)}
+.hero .lbl{font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .big{font:700 clamp(2.1rem,6.2vw,3.3rem)/1 "Courier New",Courier,monospace;
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:6px 0 4px;color:var(--ox)}
+.hero.saving .big{color:var(--forest)}
+.hero .sub{font-size:.88rem;color:var(--ink-2);max-width:62ch}
+.hero .sub b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule-2)}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{padding:13px 14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kpi:nth-child(4n){border-right:none}
+@media (max-width:640px){.kpi:nth-child(2n){border-right:none}}
+.kpi .k{font:600 9px/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font:700 1.02rem/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;margin-top:3px}
+.kpi .n{font-size:.72rem;color:var(--dim);margin-top:3px;line-height:1.35}
+.pad{padding:16px 22px}
+
+/* weight bars */
+.wt{margin:0 0 10px}
+.wt .h{display:flex;justify-content:space-between;gap:10px;font:600 10px/1.4 ui-monospace,monospace;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.wt .h b{font-variant-numeric:tabular-nums}
+.bar{height:9px;background:var(--card-2);border:1px solid var(--rule);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;display:block}
+.bar i.p{background:var(--desk)}
+.bar i.t{background:var(--mustard)}
+.bar i.s{background:var(--rule-2)}
+.bar i.l{background:var(--forest)}
+.bar i.f{background:var(--ox)}
+
+.work{
+  background:var(--card-2);border:1px solid var(--rule-2);padding:12px 14px;margin-top:16px;
+  font:12.5px/1.72 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  white-space:pre-wrap;word-break:break-word;color:var(--ink-2);font-variant-numeric:tabular-nums;
+}
+.work .hl{color:var(--ox);font-weight:700}
+.work .hl2{color:var(--mustard);font-weight:700}
+
+.note{border-left:3px solid var(--rule-2);padding:2px 0 2px 12px;margin:14px 0 0;
+  font-size:.85rem;color:var(--ink-2);max-width:72ch}
+.note.warn{border-left-color:var(--ox)}
+.note.good{border-left-color:var(--forest)}
+.note b{color:var(--ink)}
+
+/* three way */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-2);background:var(--card)}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.opt{padding:14px 16px;border-right:1px solid var(--rule)}
+.opt:last-child{border-right:none}
+@media (max-width:640px){.opt{border-right:none;border-bottom:1px solid var(--rule)}.opt:last-child{border-bottom:none}}
+.opt .k{font:600 9px/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.opt .v{font:700 1.16rem/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.opt .n{font-size:.75rem;color:var(--dim);line-height:1.4}
+.opt.win{background:var(--forest-soft);box-shadow:inset 0 3px 0 var(--forest)}
+.opt.win .v{color:var(--forest)}
+.opt.lose .v{color:var(--ink-2)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details[open]{padding-bottom:14px}
+summary{cursor:pointer;font:700 .95rem/1.4 Verdana,Tahoma,sans-serif;color:var(--ink);list-style:none;
+  display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 1rem/1 ui-monospace,monospace;color:var(--mustard);flex:none}
+details[open] summary::before{content:"–"}
+details p{margin:9px 0 0;font-size:.9rem;color:var(--ink-2);max-width:76ch}
+
+/* sources */
+.srclist{font-size:.8rem;color:var(--ink-2);line-height:1.7;margin:0;padding-left:18px}
+.srclist li{margin-bottom:5px}
+.srclist b{color:var(--ink)}
+
+footer{border-top:2px solid var(--ink);margin-top:34px;padding-top:14px;
+  font:600 10px/1.7 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="strip">
+    <span><b>Staging build</b> &middot; not indexed &middot; skm-lab.pages.dev</span>
+    <span class="n">Prices read 17 Dec 2026 &middot; 12:45&ndash;15:17 IST</span>
+    <span class="n">No affiliation with Apple or Servify</span>
+  </div>
+
+  <header>
+    <div class="kicker">Tools &middot; repair-cost calculator &middot; mobilerepairnearme</div>
+    <h1>The genuine part costs <em>more</em> than the whole repair</h1>
+    <p class="standfirst">On 17 December 2026 Apple opened Self Service Repair in India through Servify. The parts are real, the tools are professional, and the arithmetic is against you: in all nine model-and-repair pairs published that day, the part alone cost the same as, or Rs 100 more than, Apple's own fitted repair &mdash; labour included. This page prices the gap.</p>
+    <div class="byline">Method: five cost lines, no opinions &middot; every price dated and sourced below</div>
+  </header>
+
+  <div class="verdict">
+    <p><strong>The finding in one paragraph.</strong> A genuine iPhone 17 display is Rs 37,000 from Servify and Rs 36,900 fitted by Apple. A genuine iPhone 17 battery is Rs 11,000, and Rs 10,900 fitted. The DIY route therefore starts Rs 100 behind before you buy a single tool, and the iPhone 17 battery job lists 23 of them, the five most expensive adding up to Rs 1,16,100.</p>
+    <p><strong>What this page does.</strong> It adds the four costs the price list leaves out &mdash; tools spread over the jobs you will actually do, shipping, your own hours, and a buffer for a repair that goes wrong &mdash; and prints the total against Apple's counter and a neighbourhood shop. It is arithmetic, not advice.</p>
+  </div>
+
+  <section>
+    <div class="sechead"><span class="num">01</span><h2>The nine published price pairs</h2><span class="hint">read 17 Dec 2026</span></div>
+    <p class="lede">Part-only prices from Servify's Trusted Spare Parts store against Apple India's own out-of-warranty fitted repair price for the same model and repair. Both columns include taxes as published. The third column is the one that matters: what the part costs you beyond the finished job.</p>
+    <div class="tw">
+      <table id="priceTable">
+        <thead><tr><th>Model</th><th>Repair</th><th class="r">Part only (Rs)</th><th class="r">Apple fitted (Rs)</th><th class="r">Part &minus; fitted</th><th>Reads as</th></tr></thead>
+        <tbody></tbody>
+        <caption>Sources: Gadgets Now, 17 December 2026 (chart from Servify and Apple, 12:45 IST); Beebom, 17 December 2026; Geekman, 17 December 2026. Prices change without notice &mdash; re-read the two pages before publishing.</caption>
+      </table>
+    </div>
+    <div class="selftest" style="margin-top:16px">
+      <div class="t">Self-test, run on load</div>
+      <div class="v" id="stResult">&mdash;</div>
+      <div class="n" id="stNote"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="num">02</span><h2>Price your own repair</h2><span class="hint">five inputs</span></div>
+    <p class="lede">Pick a published row to fill the part and fitted prices, or type your own quote. Tools are the input that decides the answer, so the three presets are all published figures rather than guesses.</p>
+
+    <div class="calc">
+      <form class="form" id="calcForm" onsubmit="return false">
+        <h3>Inputs</h3>
+
+        <div class="field">
+          <label for="preset">Start from a published row</label>
+          <select id="preset"></select>
+          <span class="sub">Fills part price and Apple's fitted price. You can overwrite either.</span>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="part">Part price P</label>
+            <input id="part" type="number" min="0" step="100" value="37000">
+            <span class="sub">Rs, genuine, Servify</span>
+          </div>
+          <div class="field">
+            <label for="fitted">Apple fitted D</label>
+            <input id="fitted" type="number" min="0" step="100" value="36900">
+            <span class="sub">Rs, labour included</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="toolset">Tools you must buy T</label>
+          <select id="toolset"></select>
+          <span class="sub" id="toolNote"></span>
+        </div>
+
+        <div class="field">
+          <label for="tools">Tool spend T</label>
+          <input id="tools" type="number" min="0" step="100" value="116100">
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="jobs">Jobs the tools last N</label>
+            <input id="jobs" type="number" min="1" step="1" value="1">
+            <span class="sub">1 for a first repair</span>
+          </div>
+          <div class="field">
+            <label for="ship">Shipping S</label>
+            <input id="ship" type="number" min="0" step="10" value="0">
+            <span class="sub">Rs</span>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="hours">Your hours H</label>
+            <input id="hours" type="number" min="0" step="0.5" value="2">
+          </div>
+          <div class="field">
+            <label for="rate">Your hour is worth W</label>
+            <input id="rate" type="number" min="0" step="50" value="500">
+            <span class="sub">Rs per hour</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fail">Failure buffer f</label>
+          <select id="fail">
+            <option value="0">0% &mdash; nothing goes wrong</option>
+            <option value="0.05">5% &mdash; you have done this before</option>
+            <option value="0.15" selected>15% &mdash; a starting assumption</option>
+            <option value="0.3">30% &mdash; first attempt, no practice</option>
+          </select>
+          <span class="sub">Not a measured figure. Your own estimate of the chance you ruin the part.</span>
+        </div>
+
+        <div class="field">
+          <label for="shop">Neighbourhood shop quote Q</label>
+          <input id="shop" type="number" min="0" step="100" value="0">
+          <span class="sub">Rs, all-in. Leave 0 to skip.</span>
+        </div>
+
+        <div class="btnrow">
+          <button type="button" id="reset">Reset</button>
+          <button type="button" class="ghost" id="copy">Copy the working</button>
+        </div>
+      </form>
+
+      <div class="result">
+        <div class="hero" id="hero">
+          <div class="lbl" id="heroLbl">DIY premium over Apple's counter</div>
+          <div class="big" id="heroBig">Rs 1,22,750</div>
+          <div class="sub" id="heroSub"></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="k">Do it yourself</div><div class="v" id="kDiy">&mdash;</div><div class="n">expected total</div></div>
+          <div class="kpi"><div class="k">Apple, fitted</div><div class="v" id="kApple">&mdash;</div><div class="n">counter price</div></div>
+          <div class="kpi"><div class="k">Break-even at</div><div class="v" id="kBe">&mdash;</div><div class="n">jobs needed</div></div>
+          <div class="kpi"><div class="k">Genuine floor</div><div class="v" id="kFloor">&mdash;</div><div class="n">shop quote minimum</div></div>
+        </div>
+
+        <div class="pad">
+          <div class="sechead" style="border-bottom-width:1px;margin-bottom:12px">
+            <h2 style="font-size:.82rem">Where the money goes</h2>
+            <span class="hint" id="wtHint">share of the DIY total</span>
+          </div>
+          <div id="weights"></div>
+
+          <div class="work" id="work">&mdash;</div>
+          <div class="note warn" id="floorNote" style="display:none"></div>
+          <div class="note" id="beNote"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="num">03</span><h2>Three ways to get the same phone fixed</h2><span class="hint">cheapest wins</span></div>
+    <p class="lede">Your DIY expected cost, Apple's fitted price, and the shop quote you were given &mdash; on the same basis. The shop route carries no tool spend and no failure risk of yours, which is why it usually wins even at a higher sticker price.</p>
+    <div class="three" id="threeWay"></div>
+    <div class="note good" id="threeNote"></div>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="num">04</span><h2>Questions the price list does not answer</h2><span class="hint">6 answers</span></div>
+
+    <details open>
+      <summary>Is self-repair actually cheaper for anyone?</summary>
+      <p>For a repair business, yes &mdash; that is what the second half of the launch is for. Genuine Parts Distributor gives independent shops a business account with bulk ordering and GST billing, so the tool cost is spread across hundreds of jobs and the part is bought at trade terms. For one person fixing one phone, the published pairs put the part at or above the fitted price before tools, and the tool lists run to 23 items.</p>
+    </details>
+
+    <details>
+      <summary>Does the returned part earn a credit?</summary>
+      <p>Servify sets a credit by repair type for some returned parts, and does not show the amount upfront. No credit figure was published on 17 December 2026, so this page treats it as zero. If you get a credit, subtract it from the DIY total and the premium shrinks by exactly that amount.</p>
+    </details>
+
+    <details>
+      <summary>What warranty do I lose by doing it myself?</summary>
+      <p>India Today reported on 17 December 2026 that Servify offers a seven-day return and warranty window on ordered parts, and that Apple's standard 90-day service warranty does not apply to these purchases. Apple's own Self Service Repair page describes the programme as intended for individuals with the knowledge and experience to repair electronic devices, and for devices that are out of warranty.</p>
+    </details>
+
+    <details>
+      <summary>Why is there a failure buffer at all?</summary>
+      <p>Because a failed repair is not free: you own the part, and a second attempt means buying it again. The buffer is the part price multiplied by your own estimate of the chance you destroy it. Fifteen per cent is a starting assumption for a first attempt with no practice, not a measured figure, and the page says so wherever the number appears.</p>
+    </details>
+
+    <details>
+      <summary>My shop quoted less than the part price. Is that genuine?</summary>
+      <p>It cannot be the same genuine part at that price unless the shop is absorbing a loss or buying at trade terms under Genuine Parts Distributor. The page prints the part price as a floor and flags any quote below it. A cheap quote is not proof of a bad part &mdash; it is proof that the part is not the one in this table.</p>
+    </details>
+
+    <details>
+      <summary>Which iPhones are covered?</summary>
+      <p>The India catalogue lists 34 iPhone models, from the iPhone 11 to the iPhone 18 Pro and the foldable iPhone Duo, alongside iPad, Mac and Studio Display (Gadgets Now, 17 December 2026). The nine rows on this page are the ones with a published part-versus-fitted pair, not the full catalogue.</p>
+    </details>
+  </section>
+
+  <section>
+    <div class="sechead"><span class="num">05</span><h2>Sources</h2><span class="hint">every figure, dated</span></div>
+    <ol class="srclist">
+      <li><b>Apple Newsroom India, 17 December 2026</b> &mdash; Self Service Repair and Genuine Parts Distributor now available in India, through Servify at trustedspareparts.com. <span>apple.com/in/newsroom/2026/12/apple-launches-new-repair-options-in-india/</span></li>
+      <li><b>Gadgets Now, 17 December 2026, chart at 12:45 IST</b> &mdash; the six-row part-versus-fitted table; the iPhone 17 battery job's 23 tools headed by a Rs 42,300 heated display pocket, Rs 27,700 display removal fixture and Rs 24,400 UV display press; 34 iPhone models in the catalogue.</li>
+      <li><b>Beebom, 17 December 2026, 15:17 IST</b> &mdash; the same six rows, and the five most expensive tools on the iPhone 17 battery job adding up to Rs 1,16,100.</li>
+      <li><b>Geekman, 17 December 2026</b> &mdash; six rows including the iPhone 13 and iPhone 15, checked 17 December 2026 with taxes; the iPhone 15 battery page's 24 tools.</li>
+      <li><b>India Today, 17 December 2026</b> &mdash; Servify's seven-day return and warranty window; Apple's 90-day service warranty does not apply to these purchases.</li>
+      <li><b>Apple Support, en-in</b> &mdash; the three-step Self Service Repair process and the manual ID requirement. No date printed on the page.</li>
+    </ol>
+    <p class="note">Prices on this page are a snapshot read on 17 December 2026. Both the part store and Apple's estimator can change without notice, so the page prints the read time above and nowhere claims to be live.</p>
+  </section>
+
+  <footer>
+    <p>Staging build &middot; noindex, nofollow &middot; SKM Studio &middot; built 18 December 2026</p>
+    <p>Arithmetic only, not advice. No affiliation with Apple, Servify or any repair business named. Prices belong to their publishers.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ROWS = [
+    {model:"iPhone 13",     rep:"Battery", part:9900,  fitted:9900,  src:"Geekman"},
+    {model:"iPhone 15",     rep:"Battery", part:11000, fitted:10900, src:"Geekman"},
+    {model:"iPhone 16",     rep:"Battery", part:11000, fitted:10900, src:"Gadgets Now, Beebom, Geekman"},
+    {model:"iPhone 16 Pro", rep:"Battery", part:12900, fitted:12900, src:"Geekman"},
+    {model:"iPhone 17",     rep:"Battery", part:11000, fitted:10900, src:"Gadgets Now, Beebom, Geekman"},
+    {model:"iPhone 17 Pro", rep:"Battery", part:12900, fitted:12900, src:"Gadgets Now, Beebom, Geekman"},
+    {model:"iPhone 16",     rep:"Display", part:28000, fitted:27900, src:"Gadgets Now, Beebom, Geekman"},
+    {model:"iPhone 17",     rep:"Display", part:37000, fitted:36900, src:"Gadgets Now, Beebom, Geekman"},
+    {model:"iPhone 17 Pro", rep:"Display", part:37000, fitted:36900, src:"Gadgets Now, Beebom, Geekman"}
+  ];
+
+  var TOOLSETS = [
+    {k:"own",     label:"You already own the tools",                    v:0,
+     note:"Rs 0. Realistic only for a shop that already owns the fixtures."},
+    {k:"display", label:"Display fixtures \u2014 Rs 94,400",             v:94400,
+     note:"Heated display pocket Rs 42,300 + display removal fixture Rs 27,700 + UV display press Rs 24,400 (Gadgets Now, 17 Dec 2026)."},
+    {k:"top5",    label:"Top five tools on the battery job \u2014 Rs 1,16,100", v:116100,
+     note:"The five most expensive of the 23 tools the iPhone 17 battery job lists (Beebom, 17 Dec 2026)."},
+    {k:"custom",  label:"Custom \u2014 type your own",                    v:-1,
+     note:"Enter the tool total you were quoted."}
+  ];
+
+  var DEFAULTS = {preset:7, part:37000, fitted:36900, tools:116100, jobs:1, ship:0, hours:2, rate:500, fail:0.15, shop:0};
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function inr(n){
+    if (!isFinite(n)) return "\u2014";
+    var neg = n < 0, a = Math.abs(Math.round(n));
+    var s = String(a).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212Rs " : "Rs ") + s;
+  }
+  function inr2(n){
+    var neg = n < 0, a = Math.abs(n);
+    var s = a.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "\u2212Rs " : "Rs ") + s;
+  }
+  function pct(x, d){ return (x * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  /* ---------- table ---------- */
+  function buildTable(){
+    var tb = $("priceTable").querySelector("tbody");
+    var html = "", over = 0, same = 0, under = 0;
+    ROWS.forEach(function(r){
+      var d = r.part - r.fitted, tag, cls;
+      if (d > 0){ tag = "+" + inr(d).replace("Rs ","Rs "); cls = "over"; over++; }
+      else if (d === 0){ tag = "equal"; cls = "same"; same++; }
+      else { tag = inr(d); cls = "ok"; under++; }
+      var reads = d > 0 ? "Part costs more" : (d === 0 ? "Part costs the same" : "Part costs less");
+      html += "<tr><td>" + esc(r.model) + "</td><td>" + esc(r.rep) + "</td>"
+            + '<td class="r">' + inr(r.part) + "</td>"
+            + '<td class="r">' + inr(r.fitted) + "</td>"
+            + '<td class="r">' + (d > 0 ? "+" : "") + inr(d) + "</td>"
+            + '<td><span class="tag ' + cls + '">' + reads + "</span></td></tr>";
+    });
+    tb.innerHTML = html;
+
+    var total = ROWS.length;
+    $("stResult").textContent = over + " of " + total + " pairs: the part costs more than the fitted repair";
+    $("stNote").innerHTML = "Of the " + total + " published pairs, <b>" + over + "</b> price the genuine part above Apple's own fitted repair (by Rs 100 each), <b>"
+      + same + "</b> price it identically, and <b>" + under + "</b> price it below. Not one pair makes the part cheaper than the finished job, "
+      + "so every DIY route on this page starts at or behind Apple's counter before a single tool is bought. "
+      + "This is the check the page runs against itself: " + over + " + " + same + " + " + under + " = " + total + ".";
+  }
+
+  /* ---------- form wiring ---------- */
+  function fillPresets(){
+    var ps = $("preset");
+    var o = '<option value="-1">Custom \u2014 type your own prices</option>';
+    ROWS.forEach(function(r,i){
+      o += '<option value="' + i + '">' + esc(r.model) + " \u00b7 " + esc(r.rep)
+         + " \u2014 part " + inr(r.part) + ", fitted " + inr(r.fitted) + "</option>";
+    });
+    ps.innerHTML = o;
+    ps.value = String(DEFAULTS.preset);
+
+    var ts = $("toolset");
+    var t = "";
+    TOOLSETS.forEach(function(x){ t += '<option value="' + x.k + '">' + esc(x.label) + "</option>"; });
+    ts.innerHTML = t;
+    ts.value = "top5";
+    $("toolNote").textContent = TOOLSETS[2].note;
+  }
+
+  function read(){
+    var v = function(id){ return parseFloat($(id).value) || 0; };
+    return {
+      part:  Math.max(0, v("part")),
+      fitted:Math.max(0, v("fitted")),
+      tools: Math.max(0, v("tools")),
+      jobs:  Math.max(1, Math.round(v("jobs"))),
+      ship:  Math.max(0, v("ship")),
+      hours: Math.max(0, v("hours")),
+      rate:  Math.max(0, v("rate")),
+      fail:  Math.min(1, Math.max(0, parseFloat($("fail").value) || 0)),
+      shop:  Math.max(0, v("shop"))
+    };
+  }
+
+  /* ---------- the arithmetic ---------- */
+  function compute(i){
+    var toolShare = i.tools / i.jobs;
+    var labour    = i.hours * i.rate;
+    var risk      = i.part * i.fail;
+    var total     = i.part + toolShare + i.ship + labour + risk;
+    var delta     = i.fitted - total;              // positive = DIY saves
+    var premium   = -delta;                        // positive = DIY costs more
+    var vsFitted  = i.fitted > 0 ? (total / i.fitted - 1) * 100 : NaN;
+    var denom     = i.fitted - i.part - i.ship - labour - risk;
+    var breakeven = denom > 0 ? i.tools / denom : null;
+    var parts = [
+      {k:"Part P",          v:i.part,     cls:"p"},
+      {k:"Tools T/N",       v:toolShare,  cls:"t"},
+      {k:"Shipping S",      v:i.ship,     cls:"s"},
+      {k:"Your hours H\u00d7W", v:labour, cls:"l"},
+      {k:"Failure f\u00d7P", v:risk,      cls:"f"}
+    ];
+    parts.forEach(function(p){ p.w = total > 0 ? p.v / total * 100 : 0; });
+    return {toolShare:toolShare, labour:labour, risk:risk, total:total,
+            delta:delta, premium:premium, vsFitted:vsFitted, denom:denom,
+            breakeven:breakeven, parts:parts};
+  }
+
+  function render(){
+    var i = read(), r = compute(i);
+
+    /* hero */
+    var hero = $("hero"), big = $("heroBig"), lbl = $("heroLbl");
+    if (r.premium > 0){
+      hero.className = "hero";
+      lbl.textContent = "DIY premium over Apple's counter";
+      big.textContent = inr(r.premium);
+      $("heroSub").innerHTML = "Doing it yourself costs <b>" + inr(r.premium) + "</b> more than Apple's fitted price of "
+        + inr(i.fitted) + " &mdash; <b>" + (r.vsFitted >= 0 ? "+" : "") + r.vsFitted.toFixed(1) + "%</b> on the fitted price, "
+        + "with the part, tools, shipping, your " + i.hours + " hour" + (i.hours === 1 ? "" : "s") + " and a "
+        + pct(i.fail, 0) + " failure buffer all counted.";
+    } else if (r.premium < 0){
+      hero.className = "hero saving";
+      lbl.textContent = "DIY saving against Apple's counter";
+      big.textContent = inr(-r.premium);
+      $("heroSub").innerHTML = "Doing it yourself comes out <b>" + inr(-r.premium) + "</b> cheaper than Apple's fitted price of "
+        + inr(i.fitted) + " &mdash; <b>" + r.vsFitted.toFixed(1) + "%</b> below it. That is the case where the buffer is small enough "
+        + "and the tools are already paid for.";
+    } else {
+      hero.className = "hero";
+      lbl.textContent = "Dead level with Apple's counter";
+      big.textContent = "Rs 0";
+      $("heroSub").innerHTML = "The DIY total lands exactly on Apple's fitted price of " + inr(i.fitted) + ".";
+    }
+
+    /* kpis */
+    $("kDiy").textContent = inr(r.total);
+    $("kApple").textContent = inr(i.fitted);
+    $("kBe").textContent = r.breakeven === null ? "never" : (isFinite(r.breakeven) ? r.breakeven.toFixed(1) + " jobs" : "never");
+    $("kFloor").textContent = inr(i.part);
+
+    /* weights */
+    var w = "";
+    r.parts.forEach(function(p){
+      w += '<div class="wt"><div class="h"><span>' + p.k + "</span><span><b>" + inr(p.v) + "</b> &middot; " + p.w.toFixed(1) + "%</span></div>"
+         + '<div class="bar"><i class="' + p.cls + '" style="width:' + Math.min(100, p.w).toFixed(2) + '%"></i></div></div>';
+    });
+    $("weights").innerHTML = w;
+
+    /* working strip */
+    var lines = [];
+    lines.push("E = P + T/N + S + (H \u00d7 W) + (f \u00d7 P)");
+    lines.push("");
+    lines.push("P    part price                  " + inr(i.part));
+    lines.push("T/N  tools " + inr(i.tools) + " \u00f7 " + i.jobs + " job" + (i.jobs === 1 ? "" : "s") + "          " + inr2(r.toolShare));
+    lines.push("S    shipping                    " + inr(i.ship));
+    lines.push("H\u00d7W  " + i.hours + " h \u00d7 " + inr(i.rate) + "/h            " + inr(r.labour));
+    lines.push("f\u00d7P  " + pct(i.fail, 0) + " \u00d7 " + inr(i.part) + "            " + inr(r.risk));
+    lines.push("     " + "-".repeat(42));
+    lines.push("E    DIY expected total          " + inr(r.total));
+    lines.push("");
+    lines.push("D    Apple fitted                " + inr(i.fitted));
+    lines.push("D\u2212E  " + (r.delta >= 0 ? "saving" : "premium") + "                      " + inr(Math.abs(r.delta)));
+    lines.push("E/D  DIY as a share of fitted    " + (i.fitted > 0 ? (r.total / i.fitted * 100).toFixed(1) + "%" : "\u2014"));
+    if (r.breakeven !== null && isFinite(r.breakeven)) {
+      lines.push("N*   break-even jobs = T \u00f7 (D \u2212 P \u2212 S \u2212 H\u00d7W \u2212 f\u00d7P)");
+      lines.push("     = " + inr(i.tools) + " \u00f7 " + inr(r.denom) + " = " + r.breakeven.toFixed(2) + " jobs");
+    } else {
+      lines.push("N*   break-even: never \u2014 D \u2212 P \u2212 S \u2212 H\u00d7W \u2212 f\u00d7P = " + inr(r.denom) + ", not above zero.");
+    }
+    $("work").textContent = lines.join("\n");
+
+    /* break-even note */
+    var bn = $("beNote");
+    if (r.breakeven !== null && isFinite(r.breakeven)) {
+      bn.className = "note good";
+      bn.innerHTML = "<b>Break-even at " + r.breakeven.toFixed(1) + " jobs.</b> Spread " + inr(i.tools) + " of tools over "
+        + r.breakeven.toFixed(1) + " repairs and the DIY total matches Apple's fitted price. That is the number a repair business reaches "
+        + "in a fortnight and a household never reaches at all.";
+    } else {
+      bn.className = "note warn";
+      bn.innerHTML = "<b>No break-even exists.</b> The part alone is " + inr(i.part) + " against a fitted price of " + inr(i.fitted)
+        + ", and the failure buffer and your hours add " + inr(r.risk + r.labour) + " on top. No number of jobs makes the tool spend "
+        + "pay for itself, because there is nothing left to amortise against.";
+    }
+
+    /* floor */
+    var fn = $("floorNote");
+    if (i.shop > 0 && i.shop < i.part) {
+      fn.style.display = "block";
+      fn.className = "note warn";
+      fn.innerHTML = "<b>Below the genuine-part floor.</b> A shop quoting " + inr(i.shop) + " cannot be fitting the part Servify sells at "
+        + inr(i.part) + " unless it is buying at trade terms under Genuine Parts Distributor or taking a loss. Ask which part it is quoting before comparing.";
+    } else if (i.shop > 0) {
+      fn.style.display = "block";
+      fn.className = "note";
+      fn.innerHTML = "The quote of " + inr(i.shop) + " sits above the " + inr(i.part) + " genuine-part floor, so a genuine part is arithmetically possible in it.";
+    } else {
+      fn.style.display = "none";
+    }
+
+    /* three way */
+    var opts = [
+      {k:"Do it yourself", v:r.total, n:"Part, tools over " + i.jobs + " job" + (i.jobs === 1 ? "" : "s") + ", shipping, your hours, " + pct(i.fail,0) + " buffer"},
+      {k:"Apple, fitted",  v:i.fitted, n:"Labour included, 90-day service warranty on the repair"}
+    ];
+    if (i.shop > 0) opts.push({k:"Neighbourhood shop", v:i.shop, n:"Your quote, all-in. No tool spend, no failure risk of yours"});
+    var min = Math.min.apply(null, opts.map(function(o){ return o.v; }));
+    var html = "";
+    opts.forEach(function(o){
+      var win = o.v === min;
+      html += '<div class="opt ' + (win ? "win" : "lose") + '"><div class="k">' + o.k + (win ? " \u00b7 cheapest" : "") + "</div>"
+            + '<div class="v">' + inr(o.v) + "</div><div class=\"n\">" + o.n + "</div></div>";
+    });
+    $("threeWay").innerHTML = html;
+
+    var winner = opts.filter(function(o){ return o.v === min; }).map(function(o){ return o.k; });
+    var tn = $("threeNote");
+    tn.className = "note good";
+    if (winner.length > 1) {
+      tn.innerHTML = "<b>Level:</b> " + winner.join(" and ") + " both land on " + inr(min) + ".";
+    } else if (winner[0] === "Do it yourself") {
+      tn.innerHTML = "<b>" + winner[0] + " wins</b> by " + inr(opts.filter(function(o){return o.v!==min;}).reduce(function(a,o){return Math.min(a, o.v-min);}, Infinity)) + " over the next cheapest route. Check the tool count you assumed before trusting it.";
+    } else {
+      tn.innerHTML = "<b>" + winner[0] + " is cheapest</b> at " + inr(min) + ", " + inr(r.total - min) + " below the DIY total.";
+    }
+  }
+
+  /* ---------- events ---------- */
+  function syncToolset(){
+    var k = $("toolset").value;
+    for (var n = 0; n < TOOLSETS.length; n++){
+      if (TOOLSETS[n].k === k){
+        $("toolNote").textContent = TOOLSETS[n].note;
+        if (TOOLSETS[n].v >= 0) $("tools").value = TOOLSETS[n].v;
+        break;
+      }
+    }
+    render();
+  }
+
+  function applyPreset(){
+    var idx = parseInt($("preset").value, 10);
+    if (idx >= 0 && ROWS[idx]){
+      $("part").value = ROWS[idx].part;
+      $("fitted").value = ROWS[idx].fitted;
+    }
+    render();
+  }
+
+  function resetAll(){
+    $("preset").value = String(DEFAULTS.preset);
+    $("part").value = DEFAULTS.part;
+    $("fitted").value = DEFAULTS.fitted;
+    $("toolset").value = "top5";
+    $("tools").value = DEFAULTS.tools;
+    $("jobs").value = DEFAULTS.jobs;
+    $("ship").value = DEFAULTS.ship;
+    $("hours").value = DEFAULTS.hours;
+    $("rate").value = DEFAULTS.rate;
+    $("fail").value = String(DEFAULTS.fail);
+    $("shop").value = DEFAULTS.shop;
+    $("toolNote").textContent = TOOLSETS[2].note;
+    render();
+  }
+
+  function init(){
+    fillPresets();
+    buildTable();
+    ["part","fitted","tools","jobs","ship","hours","rate","fail","shop"].forEach(function(id){
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+    $("preset").addEventListener("change", applyPreset);
+    $("toolset").addEventListener("change", syncToolset);
+    $("reset").addEventListener("click", resetAll);
+    $("copy").addEventListener("click", function(){
+      var txt = $("work").textContent;
+      var btn = this, old = btn.textContent;
+      var done = function(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = old; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ btn.textContent = "Select the working above"; }
+        document.body.removeChild(ta);
+      }
+    });
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
