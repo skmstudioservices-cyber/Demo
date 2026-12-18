@@ -1,6 +1,6 @@
 # School winter holidays December 2026 — state-wise table
 
-**Verdict given:** PARK · **Notion score:** 28/45 · **Revival score:** 6/10
+**Verdict given:** PARK · **Notion score:** 32/45 · **Revival score:** 8/10
 **Tier:** T1 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 21 days
 
 ## Where it would live
@@ -58,3 +58,20 @@ Nine states now have dated winter breaks: Kerala 19–27 December, Tamil Nadu 24
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Re-score — 18 December 2026
+
+The district-level version of this idea is now live news, not a November planning page. On 18 December 2026 schools were closed in five Uttar Pradesh districts — Bareilly, Badaun, Bijnor, Muradabad and Pilibhit — for cold wave and dense fog (Haribhoomi, 18 Dec 2026). Bareilly, Sitapur and Lakhimpur Kheri had already closed on 15–16 December (Navodaya Times, 16 Dec 2026). IMD forecasts dense fog over Delhi, Haryana, Punjab, Uttarakhand and Bihar on 18 December, dense fog in east UP until 23 December, and severe cold day conditions on 20–21 December (IMD bulletin, reported by DNA India, 17 Dec 2026).
+
+Card moved from PARK 28 to BUILD NEXT 32, tier T1 to T0, due date 19 December 2026, window 10 days.
+
+**Revival 6 → 8.** The reason is that the query is no longer "what are the winter holidays" (a state table, one article per state, no money) — it is "is school closed tomorrow in my district", which is a district-level, same-day, phone-shaped query. That is the shape the near-me cluster already wins on, and it is a search parents make before 7 a.m.
+
+**The fix has changed with it.** Do not build a state table. Build a district board: DM and collector orders, each with the order's own date, one row per district, refreshed before dawn. UP's 75 districts plus Delhi's 11 is enough for the first version. The site is still the blocker — examstatus is an exam calendar, not a district-notice board — which is why this stays PARK-adjacent and not a build order.
+
+**Name candidates if a site is opened (availability not verified, check at a registrar):**
+1. **schoolbandhai.in** — the exact Hindi query, "is school closed", instantly legible to the parent typing it.
+2. **schoolclosed.in** — the English twin, wider, works for the NCR and metro audience.
+3. **districtoffice.in** — broader than schools; would hold DM orders, section 144 notices and closure orders together.
+
+Register schoolbandhai.in first: it is the only one that is the query rather than the topic, and the query is the whole asset.

@@ -67,3 +67,11 @@ Revival 2: the number is real and daily, but the table needs a published pass-th
 ## Source trend
 
 https://www.business-standard.com/finance/news/rupee-rises-8-paise-to-92-65-against-us-dollar-on-oil-prices-fpi-inflows-126121100230_1.html (2026-12-11)
+
+## Re-score — 18 December 2026
+
+The rupee is now at 95.7575 to the dollar, up 1% on the day — its biggest gain since April — after the RBI unveiled support measures, and the benchmark 10-year yield rose 5 basis points to 7.35%, the highest since November 2023 (GMT Eight flash, 18 Dec 2026). Traders told the same outlet that the RBI sold dollars in both onshore and offshore markets.
+
+Card refreshed from 21 to 23 out of 45 and re-dated to 22 December 2026. **Revival held at 2.** A 3.5-rupee move since this record was written is exactly the evidence that the number is worth watching and exactly the evidence that the portfolio has nowhere to put it: skmtools sells audits, digipincode sells addresses, and no site sells an import cost. Re-scoring it upward would be scoring the story, not the fit.
+
+**Revisit:** never, as a page. If a markets surface is ever opened, this becomes the currency block inside it, not a page of its own.
