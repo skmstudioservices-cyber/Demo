@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The ₹25,000 board — what RBI will pay for a fraudulent UPI or card transaction from 1 January 2027</title>
+<meta name="description" content="Enter the loss, the date it happened and the date you reported it. This board applies RBI's 24 June 2026 Amendment Directions — 85% of the net loss capped at ₹25,000, once in a lifetime, five calendar days to report — and prints the arithmetic.">
+<style>
+:root{
+  --bg:#f6f2e9; --bg2:#efe9db; --surface:#fffdf7; --surface-2:#f9f5ea;
+  --ink:#1e1b16; --ink-2:#403a30; --dim:#6f6553; --rule:#ddd2bb; --rule-2:#e8dfcc;
+  --accent:#a83a1c; --accent-2:#7d2b14; --accent-soft:#f2e2d8;
+  --green:#3f6b3a; --green-soft:#e2ebdb; --amber:#96650f; --amber-soft:#f5e8ce;
+  --red:#8f2f24; --red-soft:#f4ded9;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:"Gill Sans","Gill Sans MT",Optima,"Segoe UI",Candara,Calibri,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#17150f; --bg2:#1f1c15; --surface:#221e17; --surface-2:#1b1812;
+    --ink:#f2ebdd; --ink-2:#ddd3c1; --dim:#a1957f; --rule:#3a3327; --rule-2:#2c271e;
+    --accent:#e08055; --accent-2:#f0a077; --accent-soft:#3a2419;
+    --green:#9dc08b; --green-soft:#26301f; --amber:#dcb268; --amber-soft:#332816;
+    --red:#e08a7c; --red-soft:#3a211d;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:
+    radial-gradient(1200px 500px at 12% -10%,var(--bg2),transparent 70%),
+    var(--bg);
+  color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+
+/* ---------- masthead ---------- */
+header.top{padding:46px 0 30px;border-bottom:2px solid var(--ink);margin-bottom:34px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.05rem,5.2vw,3.35rem);line-height:1.03;letter-spacing:-.022em;margin:0 0 18px;max-width:19ch}
+.standfirst{font-size:1.12rem;color:var(--ink-2);max-width:62ch;margin:0}
+.standfirst strong{color:var(--ink);font-weight:600}
+.byline{margin-top:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+.byline b{color:var(--ink-2);font-weight:600}
+
+/* ---------- clock strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 40px}
+.cell{background:var(--surface);padding:16px 18px}
+.cell .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.cell .v{font-family:var(--serif);font-size:1.32rem;line-height:1.15;letter-spacing:-.01em}
+.cell .s{font-size:.8rem;color:var(--dim);margin-top:5px}
+
+/* ---------- layout ---------- */
+.split{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:start;margin-bottom:44px}
+.panel{background:var(--surface);border:1px solid var(--rule);padding:22px}
+.panel > h2{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:600}
+
+label{display:block;margin-bottom:16px}
+label .lab{font-size:.82rem;font-weight:600;letter-spacing:.01em;color:var(--ink-2);display:block;margin-bottom:6px}
+label .hint{font-size:.76rem;color:var(--dim);display:block;margin-top:5px;line-height:1.45}
+input[type=number],input[type=date],select{
+  width:100%;padding:10px 11px;font-family:var(--mono);font-size:.95rem;
+  color:var(--ink);background:var(--surface-2);border:1px solid var(--rule);
+  border-radius:0;appearance:none;-webkit-appearance:none;
+}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input[type=date]{min-height:42px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;font-size:.83rem;color:var(--ink-2);line-height:1.45}
+.check input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto}
+.go{width:100%;padding:13px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);border:0;cursor:pointer;font-weight:600}
+.go:hover{background:var(--accent)}
+.tiny{font-size:.74rem;color:var(--dim);line-height:1.5;margin:14px 0 0}
+
+/* ---------- result ---------- */
+.result{border:1px solid var(--rule);background:var(--surface)}
+.verdict{padding:20px 22px;border-bottom:1px solid var(--rule);display:flex;gap:14px;align-items:flex-start}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;white-space:nowrap;font-weight:600;flex:0 0 auto}
+.tag.ok{background:var(--green-soft);color:var(--green)}
+.tag.part{background:var(--amber-soft);color:var(--amber)}
+.tag.no{background:var(--red-soft);color:var(--red)}
+.verdict p{margin:0;font-size:.94rem;line-height:1.5;color:var(--ink-2)}
+.verdict p b{color:var(--ink)}
+.hero{padding:26px 22px 8px}
+.hero .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.hero .n{font-family:var(--serif);font-size:clamp(2.6rem,8vw,4.1rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.hero .sub{font-size:.86rem;color:var(--dim);margin-top:10px}
+.arithmetic{margin:20px 22px 0;padding:16px 18px;background:var(--surface-2);border-left:3px solid var(--accent);font-family:var(--mono);font-size:.82rem;line-height:1.85;overflow-x:auto}
+.arithmetic .l{color:var(--dim)}
+.arithmetic b{color:var(--ink);font-weight:600}
+.arithmetic .strike{color:var(--red)}
+.arithmetic .pass{color:var(--green)}
+.arithmetic .fail{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+.split-table{margin:22px 22px 0}
+.split-table caption{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-bottom:9px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;border-bottom:1px solid var(--rule)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;border-top:1px solid var(--rule);border-bottom:0;background:var(--surface-2)}
+.result .foot{padding:16px 22px 20px;border-top:1px solid var(--rule);font-size:.8rem;color:var(--dim);line-height:1.55}
+.result .foot b{color:var(--ink-2)}
+
+/* ---------- sections ---------- */
+section{margin:0 0 46px}
+h2.sec{font-family:var(--serif);font-size:1.62rem;letter-spacing:-.018em;line-height:1.15;margin:0 0 8px;padding-top:18px;border-top:1px solid var(--rule)}
+.sec-k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.lede{color:var(--ink-2);max-width:68ch;margin:0 0 20px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+.tablewrap table{min-width:620px}
+.tablewrap th:first-child,.tablewrap td:first-child{padding-left:16px}
+.tablewrap th:last-child,.tablewrap td:last-child{padding-right:16px}
+.pill{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border:1px solid var(--rule);color:var(--dim);white-space:nowrap}
+.note{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--amber);padding:16px 18px;margin:22px 0;font-size:.87rem;color:var(--ink-2);line-height:1.55}
+.note b{color:var(--ink)}
+.quote{font-family:var(--serif);font-size:1.28rem;line-height:1.4;letter-spacing:-.01em;color:var(--ink);border-left:2px solid var(--accent);padding:2px 0 2px 20px;margin:26px 0;max-width:40ch}
+details{border:1px solid var(--rule);background:var(--surface);margin-bottom:9px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:.95rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);color:var(--accent);margin-right:12px;font-weight:400}
+details[open] summary::before{content:"–"}
+details .body{padding:0 18px 16px 46px;color:var(--ink-2);font-size:.9rem;line-height:1.6}
+details .body p{margin:0 0 10px}
+details .body p:last-child{margin:0}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;padding:0 0 16px 44px;position:relative;color:var(--ink-2);font-size:.92rem}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--rule);background:var(--surface)}
+ol.steps b{color:var(--ink)}
+.src{font-size:.82rem}
+.src td{padding:10px 12px}
+.src td.d{font-family:var(--mono);white-space:nowrap;color:var(--dim)}
+footer{border-top:2px solid var(--ink);margin-top:56px;padding-top:20px;font-size:.8rem;color:var(--dim);line-height:1.6}
+footer b{color:var(--ink-2)}
+@media (max-width:820px){
+  .split{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  h1{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.go,input,select{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">RBI · Amendment Directions · in force 1 January 2027</div>
+  <h1>₹25,000 for a scam you reported within five days</h1>
+  <p class="standfirst">From 1 January 2027 a bona fide victim of a fraudulent electronic banking transaction can claim <strong>85% of the net loss, capped at ₹25,000</strong> — once in a lifetime, and only if the loss is reported to the bank and to 1930 within <strong>five calendar days</strong>. Enter the numbers and this board applies the rule, then prints the arithmetic.</p>
+  <div class="byline">
+    <span>Rule source: <b>RBI/2026-27/167, 24 June 2026</b></span>
+    <span>Board built: <b>19 December 2026</b></span>
+    <span>Compensation payable on losses occurring <b>1 Jan – 31 Dec 2027</b></span>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="cell"><div class="k">Rule begins</div><div class="v">1 January 2027</div><div class="s">13 days from this build. Applies to transactions on or after this date.</div></div>
+  <div class="cell"><div class="k">Report window</div><div class="v">5 calendar days</div><div class="s">To the bank <em>and</em> to NCRP / 1930, counted from the day of the transaction.</div></div>
+  <div class="cell"><div class="k">Ceiling</div><div class="v">₹25,000</div><div class="s">Reached at a net loss of ₹29,412. Gross loss must be ₹50,000 or less.</div></div>
+</div>
+
+<div class="split">
+
+  <!-- INPUTS -->
+  <div class="panel">
+    <h2>Your transaction</h2>
+
+    <label>
+      <span class="lab">Gross loss (₹)</span>
+      <input type="number" id="gross" value="40000" min="0" step="100" inputmode="numeric">
+      <span class="hint">The amount actually debited. Ceiling for this scheme is ₹50,000.</span>
+    </label>
+
+    <label>
+      <span class="lab">Recoveries so far (₹)</span>
+      <input type="number" id="recoveries" value="0" min="0" step="100" inputmode="numeric">
+      <span class="hint">Anything the bank or the police have already returned. Compensation is paid on the net figure.</span>
+    </label>
+
+    <label>
+      <span class="lab">How the transaction happened</span>
+      <select id="category">
+        <option value="customer">You were tricked into approving it — OTP shared, remote-access app, coercion</option>
+        <option value="thirdparty">Someone used your credentials — third-party breach, you did nothing</option>
+        <option value="bank">The bank's own lapse — a wrong debit, a system error, a negligent bank</option>
+      </select>
+      <span class="hint">This choice decides which paragraph of the Directions applies.</span>
+    </label>
+
+    <div class="field-row">
+      <label>
+        <span class="lab">Transaction date</span>
+        <input type="date" id="txn" value="2027-01-12">
+      </label>
+      <label>
+        <span class="lab">Date you reported</span>
+        <input type="date" id="report" value="2027-01-14">
+      </label>
+    </div>
+
+    <label>
+      <span class="lab">Where the money went</span>
+      <select id="route">
+        <option value="domestic">Domestic — beneficiary account is in India</option>
+        <option value="cross">Cross-border — beneficiary account is outside India</option>
+      </select>
+    </label>
+
+    <div class="check">
+      <input type="checkbox" id="used">
+      <label for="used" style="margin:0">I have already claimed this compensation once in my lifetime (including as a joint-account holder)</label>
+    </div>
+
+    <button class="go" id="run" type="button">Apply the rule</button>
+    <p class="tiny">Nothing leaves this page. No account number, no name, no upload. The arithmetic runs in the browser.</p>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result" id="result" aria-live="polite">
+    <div class="verdict" id="verdict">
+      <span class="tag part" id="vtag">Reading</span>
+      <p id="vtext">Press <b>Apply the rule</b> to see what the bank owes.</p>
+    </div>
+
+    <div class="hero">
+      <div class="k" id="heroK">Compensation payable</div>
+      <div class="n" id="heroN">₹25,000</div>
+      <div class="sub" id="heroSub">on a net loss of ₹40,000, with four eligibility gates passed</div>
+    </div>
+
+    <div class="arithmetic" id="arith"></div>
+
+    <div class="split-table" id="splitWrap">
+      <table id="splitTable">
+        <caption>Who actually funds it — paragraph 76T(2)</caption>
+        <thead><tr><th>Payer</th><th style="text-align:right">Amount</th><th>Rule</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td>Total</td><td class="num" id="splitTotal">—</td><td></td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="foot" id="footNote"></div>
+  </div>
+</div>
+
+<!-- WHICH PARAGRAPH APPLIES -->
+<section>
+  <p class="sec-k">The four routes</p>
+  <h2 class="sec">Which paragraph of the Directions applies to you</h2>
+  <p class="lede">The ₹25,000 is the <em>smallest</em> of the four outcomes, and it is the one that requires the most of the customer. Two of the four routes give a full reversal. Read the row that matches how the money left.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>How it happened</th><th>Paragraph</th><th>What you get</th><th>Reporting deadline</th></tr></thead>
+      <tbody>
+        <tr><td>Bank's negligence or deficiency</td><td><span class="pill">76L</span></td><td>Zero liability — full reversal, whether or not you reported it</td><td>None stated</td></tr>
+        <tr><td>Third-party breach, reported in time</td><td><span class="pill">76M</span></td><td>Zero liability — full reversal</td><td>Within 5 calendar days of the transaction</td></tr>
+        <tr><td>Third-party breach, reported late</td><td><span class="pill">76M</span></td><td>Liability fixed by the bank's own policy — no statutory floor</td><td>After 5 calendar days</td></tr>
+        <tr><td>You were tricked into approving it</td><td><span class="pill">76N · 76T</span></td><td>85% of net loss, capped at ₹25,000, once in a lifetime</td><td>Within 5 calendar days, to the bank and to 1930 / NCRP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>Two clauses that decide most cases.</b> Under 76K the burden of proving customer liability sits with the bank, not with you. Under 76O, any loss that happens <em>after</em> you have reported the fraud is the bank's, in full.</div>
+  <p class="quote">85% of the net loss, or ₹25,000 — whichever is less — and the cap starts biting at a net loss of ₹29,412.</p>
+</section>
+
+<!-- CLOCK -->
+<section>
+  <p class="sec-k">The clock</p>
+  <h2 class="sec">Five dates that decide the claim</h2>
+  <p class="lede">Four of the five run from the transaction, not from the day you noticed. A weekend counts.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Day</th><th>What must happen</th><th>Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><td><b>Day 0</b></td><td>The fraudulent transaction.</td><td>76T(1)(b) — the five days run "from its occurrence"</td></tr>
+        <tr><td><b>Day 1–5</b></td><td>Report to the bank <em>and</em> lodge a complaint on cybercrime.gov.in or on 1930. Both, not either.</td><td>76M, 76T(1)(b)</td></tr>
+        <tr><td><b>Within 5 days of notification</b></td><td>On a credit card, the bank gives a shadow reversal of the disputed amount.</td><td>76R</td></tr>
+        <tr><td><b>45 days (60 if cross-border)</b></td><td>Bank must examine the complaint, fix liability and reply. If it rejects the claim it must give the reason and supporting details.</td><td>76Q, 76S</td></tr>
+        <tr><td><b>5 days from your application</b></td><td>Once the bank is satisfied the complaint is bona fide, it hands you the Annex II(1) form; it must pay within five days of getting it back.</td><td>76T(4), 76T(5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SELF TEST -->
+<section>
+  <p class="sec-k">Proof</p>
+  <h2 class="sec">Four cases, computed on this page</h2>
+  <p class="lede">The same functions that drive the form above, run against fixed inputs. If a result here ever stops matching, the page is broken, not the rule.</p>
+  <div class="tablewrap">
+    <table id="selftest">
+      <thead><tr><th>Case</th><th>Input</th><th style="text-align:right">Expected</th><th style="text-align:right">Computed</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section>
+  <p class="sec-k">Sources</p>
+  <h2 class="sec">Every number on this page, and where it comes from</h2>
+  <div class="tablewrap">
+    <table class="src">
+      <thead><tr><th>Date</th><th>What it gives this page</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td class="d">24 Jun 2026</td><td>85% of net loss, ₹25,000 cap, ₹50,000 gross ceiling, once-in-a-lifetime, five calendar days, funding split, 45/60-day reply clock</td><td>RBI, <em>Commercial Banks — Responsible Business Conduct (Third Amendment) Directions, 2026</em>, RBI/2026-27/167, paras 76K–76T. <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543">rbi.org.in</a></td></tr>
+        <tr><td class="d">24 Jun 2026</td><td>Effective date 1 January 2027</td><td>RBI press release on the Amendment Directions. <a href="https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63011">rbi.org.in</a></td></tr>
+        <tr><td class="d">24 Jun 2026</td><td>The same framework for small finance banks</td><td>RBI/2026-27/168. <a href="https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13544&amp;Mode=0">rbi.org.in</a></td></tr>
+        <tr><td class="d">24 Jun 2026</td><td>Plain-English confirmation of the 85% / ₹25,000 / ₹50,000 shape</td><td>The Indian Express, <em>RBI revamps digital fraud compensation rules</em>. <a href="https://indianexpress.com/article/business/rbi-digital-fraud-compensation-rules-10755889/">indianexpress.com</a></td></tr>
+        <tr><td class="d">2 Nov 2026</td><td>Confirmation the scheme is distinct from the older zero-liability rules</td><td>Gadgets Now, <em>RBI's New Digital Fraud Rules From January 2027</em>. <a href="https://gadgetsnow.indiatimes.com/tech-news/rbis-new-digital-fraud-rules-from-january-2027-who-qualifies-for-compensation-and-how-much-can-you-claim/articleshow/135448830.cms">indiatimes.com</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <p class="sec-k">Questions</p>
+  <h2 class="sec">The eight things people ask first</h2>
+
+  <details><summary>Is ₹25,000 the most I can get?</summary><div class="body"><p>For this scheme, yes. It is 85% of the net loss or ₹25,000, whichever is lower, and only where the gross loss is ₹50,000 or less. It is a floor under small losses, not a full refund scheme.</p></div></details>
+
+  <details><summary>What if my loss was more than ₹50,000?</summary><div class="body"><p>The compensation in 76T does not apply. The zero-liability routes in 76L and 76M still do — a full reversal where the bank was negligent, or where a third-party breach was reported within five calendar days.</p></div></details>
+
+  <details><summary>Do I have to report to the police as well as the bank?</summary><div class="body"><p>Yes. 76T(1)(b) requires the complaint on the National Cyber Crime Reporting Portal or on the 1930 helpline <em>and</em> to the bank, within five calendar days. One without the other does not satisfy the paragraph.</p></div></details>
+
+  <details><summary>Once in a lifetime — does a joint account use it up?</summary><div class="body"><p>It can. Only one holder of a joint account may claim, and that holder cannot later claim again as a single account holder, or the other way round. The choice is made once.</p></div></details>
+
+  <details><summary>Does a recovery later reduce what I keep?</summary><div class="body"><p>The net loss is calculated after reducing recoveries, whether they came before or after the compensation was paid. If money is recovered afterwards, the bank recalculates and pays any shortfall from the recovered amount.</p></div></details>
+
+  <details><summary>Which transactions are covered?</summary><div class="body"><p>Electronic banking transactions on or after 1 January 2027. The compensation itself is payable for losses on fraudulent transactions occurring up to one year from that date — so transactions through 31 December 2027.</p></div></details>
+
+  <details><summary>Who actually pays the ₹25,000?</summary><div class="body"><p>It is split. For a domestic loss of ₹29,412 or more: RBI ₹19,118, your bank ₹2,941, the beneficiary's bank ₹2,941. For a cross-border loss of the same size: RBI ₹19,118 and your bank ₹5,882. Below ₹29,412 the same proportions apply to the net loss.</p></div></details>
+
+  <details><summary>Is this legal or financial advice?</summary><div class="body"><p>No. It is the arithmetic of a published RBI direction, applied to numbers you type. Whether your particular loss is bona fide is decided by your bank under its own policy, and you can escalate to the RBI Ombudsman if the reply does not come.</p></div></details>
+</section>
+
+<footer>
+  <p><b>What this page is.</b> A calculator for paragraphs 76K–76T of the RBI (Commercial Banks — Responsible Business Conduct) Third Amendment Directions, 2026, notified 24 June 2026 and effective 1 January 2027. Every figure is printed from the paragraph it comes from.</p>
+  <p><b>What it is not.</b> Not a guarantee of payment, not legal advice, and not a substitute for your bank's own policy. The bank must establish that the loss is bona fide before anything is paid. Built 19 December 2026 for banksnearme; staging copy, not indexed.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CAP = 25000, RATE = 0.85, GROSS_LIMIT = 50000, WINDOW_DAYS = 5,
+      EFFECTIVE = "2027-01-01", SUNSET = "2027-12-31",
+      CAP_THRESHOLD = 29412;   // RBI's own band boundary in 76T(2)(b)
+
+  function inr(n){
+    var neg = n < 0; n = Math.abs(n);
+    var s = n.toLocaleString("en-IN", {minimumFractionDigits: (Math.round(n*100)%100===0?0:2), maximumFractionDigits:2});
+    return (neg?"−₹":"₹") + s;
+  }
+  function dayDiff(a,b){
+    if(!a || !b) return null;
+    var d1 = new Date(a+"T00:00:00Z"), d2 = new Date(b+"T00:00:00Z");
+    if(isNaN(d1) || isNaN(d2)) return null;
+    return Math.round((d2-d1)/86400000);
+  }
+
+  // ---------- the rule ----------
+  function compute(i){
+    var gross = Math.max(0, Number(i.gross) || 0);
+    var rec   = Math.min(gross, Math.max(0, Number(i.recoveries) || 0));
+    var net   = Math.max(0, gross - rec);
+    var days  = dayDiff(i.txn, i.report);
+
+    var preEffective = i.txn < EFFECTIVE;
+    var pastSunset   = i.txn > SUNSET;
+    var withinWindow = days !== null && days >= 0 && days <= WINDOW_DAYS;
+
+    var raw = net * RATE;
+    var capped = Math.min(raw, CAP);
+    var capBites = raw > CAP;
+
+    var gates = [
+      {name:"gross loss ₹50,000 or less", pass: gross > 0 && gross <= GROSS_LIMIT},
+      {name:"reported within 5 calendar days", pass: withinWindow},
+      {name:"caused by customer negligence (76N)", pass: i.category === "customer"},
+      {name:"lifetime compensation unused", pass: !i.used},
+      {name:"transaction on or after 1 Jan 2027", pass: !preEffective},
+      {name:"loss inside the one-year compensation window", pass: !pastSunset}
+    ];
+
+    var zeroLiability = 0, regime = "", comp = 0;
+    if(preEffective){
+      regime = "outside";
+    } else if(i.category === "bank"){
+      regime = "zero-bank";
+      zeroLiability = gross;
+    } else if(i.category === "thirdparty"){
+      if(withinWindow){ regime = "zero-thirdparty"; zeroLiability = gross; }
+      else { regime = "policy"; }
+    } else {
+      regime = "compensation";
+      var allPass = gates.every(function(g){ return g.pass; });
+      comp = allPass ? capped : 0;
+    }
+
+    // funding split, 76T(2)
+    var split = null;
+    if(comp > 0){
+      if(net < CAP_THRESHOLD){
+        split = (i.route === "cross")
+          ? [{who:"Reserve Bank of India", amt:net*0.65, rule:"65% of net loss"},
+             {who:"Your bank", amt:net*0.20, rule:"20% of net loss"}]
+          : [{who:"Reserve Bank of India", amt:net*0.65, rule:"65% of net loss"},
+             {who:"Your bank", amt:net*0.10, rule:"10% of net loss"},
+             {who:"Beneficiary's bank", amt:net*0.10, rule:"10% of net loss"}];
+      } else {
+        split = (i.route === "cross")
+          ? [{who:"Reserve Bank of India", amt:19118, rule:"fixed, 76T(2)(b)"},
+             {who:"Your bank", amt:5882, rule:"fixed, 76T(2)(b)"}]
+          : [{who:"Reserve Bank of India", amt:19118, rule:"fixed, 76T(2)(b)"},
+             {who:"Your bank", amt:2941, rule:"fixed, 76T(2)(b)"},
+             {who:"Beneficiary's bank", amt:2941, rule:"fixed, 76T(2)(b)"}];
+      }
+    }
+
+    return {gross:gross, rec:rec, net:net, days:days, raw:raw, capped:capped, capBites:capBites,
+            gates:gates, regime:regime, zeroLiability:zeroLiability, comp:comp,
+            split:split, preEffective:preEffective, pastSunset:pastSunset,
+            withinWindow:withinWindow, route:i.route};
+  }
+
+  // ---------- render ----------
+  function render(r){
+    var tag = document.getElementById("vtag"),
+        vt  = document.getElementById("vtext"),
+        hk  = document.getElementById("heroK"),
+        hn  = document.getElementById("heroN"),
+        hs  = document.getElementById("heroSub"),
+        ar  = document.getElementById("arith"),
+        fn  = document.getElementById("footNote"),
+        st  = document.getElementById("splitTable"),
+        sw  = document.getElementById("splitWrap");
+
+    var lines = [];
+    var total = r.comp + r.zeroLiability;
+
+    if(r.regime === "outside"){
+      tag.className = "tag no"; tag.textContent = "Not covered";
+      vt.innerHTML = "This transaction happened before <b>1 January 2027</b>. The Amendment Directions do not reach it — the earlier framework applies, and this board cannot price it.";
+      hk.textContent = "Compensation payable"; hn.textContent = "₹0";
+      hs.textContent = "transaction dated before the effective date";
+      lines.push(["days to report", r.days === null ? "—" : r.days + " calendar days"]);
+      lines.push(["net loss", inr(r.net)]);
+      lines.push(["85% of net loss", inr(r.raw)]);
+      lines.push(["capped at ₹25,000", inr(r.capped)]);
+      lines.push(["result", "not payable — outside the effective date"]);
+    } else if(r.regime === "zero-bank" || r.regime === "zero-thirdparty"){
+      tag.className = "tag ok"; tag.textContent = "Zero liability";
+      vt.innerHTML = (r.regime === "zero-bank")
+        ? "Under <b>76L</b> the bank's own negligence gives you a full reversal, and the direction says so <b>whether or not you reported it</b>. The ₹25,000 compensation is not the better route here — it pays 85%, this pays 100%."
+        : "Under <b>76M</b>, a third-party breach reported within five calendar days gives a full reversal. Do not settle for the 85% compensation when the full amount is available.";
+      hk.textContent = "Full reversal"; hn.textContent = inr(r.zeroLiability);
+      hs.textContent = "100% of the gross loss of " + inr(r.gross) + ", not the 85% route";
+      lines.push(["days to report", r.days + " calendar days (window: 5)"]);
+      lines.push(["gross loss", inr(r.gross)]);
+      lines.push(["reversal", inr(r.gross) + " — full amount"]);
+      lines.push(["compensation route (76T)", "not needed; it would pay only " + inr(r.capped)]);
+      fn.innerHTML = "<b>Why this matters.</b> The ₹25,000 scheme is the weakest of the four outcomes. Claiming it when a full reversal is available costs you the difference — here " + inr(r.gross - r.capped) + " — and it burns the once-in-a-lifetime entitlement.";
+    } else if(r.regime === "policy"){
+      tag.className = "tag part"; tag.textContent = "Bank's policy";
+      vt.innerHTML = "A third-party breach reported <b>after five calendar days</b>. Under 76M the liability is then determined <b>as per the bank's policy</b> — there is no statutory amount to compute, and no floor this board can print.";
+      hk.textContent = "Statutory amount"; hn.textContent = "—";
+      hs.textContent = "your loss was reported " + r.days + " calendar days after the transaction";
+      lines.push(["days to report", r.days + " (window: 5)"]);
+      lines.push(["result", "76M sends you to the bank's own policy"]);
+      lines.push(["what to do", "ask for the policy in writing, then escalate to the RBI Ombudsman"]);
+    } else {
+      var pass = r.comp > 0;
+      tag.className = "tag " + (pass ? "part" : "no");
+      tag.textContent = pass ? "85% route" : "Not eligible";
+      vt.innerHTML = pass
+        ? "Customer negligence under <b>76N</b>, reported in time. You get <b>85% of the net loss, capped at ₹25,000</b>. The rest stays with you."
+        : "One of the six gates fails, so the 85% compensation is not payable on these numbers. The gates are listed below, each with its result.";
+      hk.textContent = "Compensation payable"; hn.textContent = inr(r.comp);
+      hs.textContent = r.capBites
+        ? "85% of " + inr(r.net) + " is " + inr(r.raw) + ", so the ₹25,000 cap applies"
+        : "85% of the net loss of " + inr(r.net) + ", under the ₹25,000 cap";
+
+      lines.push(["gross loss", inr(r.gross)]);
+      lines.push(["less recoveries", "−" + inr(r.rec)]);
+      lines.push(["= net loss", inr(r.net)]);
+      lines.push(["× 0.85", inr(r.raw)]);
+      lines.push(["min(that, ₹25,000)", inr(r.capped) + (r.capBites ? "  ← the cap bites" : "  ← cap not reached")]);
+      r.gates.forEach(function(g){
+        lines.push([g.name, g.pass ? "pass" : "FAIL"]);
+      });
+      lines.push(["compensation", inr(r.comp)]);
+      if(pass){
+        fn.innerHTML = "<b>What stays with you.</b> " + inr(r.net - r.comp) + " of the net loss is not covered by this scheme. Report to 1930 and the bank first — the 76L and 76M routes pay 100% and do not touch the lifetime entitlement.";
+      } else {
+        fn.innerHTML = "<b>What to do instead.</b> A failed gate does not always mean nothing. If the bank was negligent (76L) or it was a third-party breach reported in time (76M), you may still get a full reversal — change the third input and re-run.";
+      }
+    }
+
+    ar.innerHTML = lines.map(function(l){
+      var v = l[1];
+      var cls = v === "pass" ? "pass" : (v === "FAIL" ? "fail" : "");
+      return '<div><span class="l">' + l[0] + '</span> &nbsp;→&nbsp; <b class="' + cls + '">' + v + '</b></div>';
+    }).join("");
+
+    // split table
+    if(r.split){
+      sw.style.display = "";
+      var tb = st.querySelector("tbody"), tot = 0;
+      tb.innerHTML = r.split.map(function(s){
+        tot += s.amt;
+        return "<tr><td>" + s.who + "</td><td class='num'>" + inr(s.amt) + "</td><td>" + s.rule + "</td></tr>";
+      }).join("");
+      document.getElementById("splitTotal").textContent = inr(tot);
+    } else {
+      sw.style.display = "none";
+    }
+  }
+
+  function run(){
+    var i = {
+      gross: document.getElementById("gross").value,
+      recoveries: document.getElementById("recoveries").value,
+      category: document.getElementById("category").value,
+      txn: document.getElementById("txn").value,
+      report: document.getElementById("report").value,
+      route: document.getElementById("route").value,
+      used: document.getElementById("used").checked
+    };
+    render(compute(i));
+  }
+
+  // ---------- self test ----------
+  function selfTest(){
+    var cases = [
+      {label:"A · ₹40,000 loss, 2 days, domestic",
+       input:{gross:40000,recoveries:0,category:"customer",txn:"2027-01-12",report:"2027-01-14",route:"domestic",used:false},
+       expect:25000, key:"comp"},
+      {label:"B · ₹12,000 loss, 2 days, domestic",
+       input:{gross:12000,recoveries:0,category:"customer",txn:"2027-01-12",report:"2027-01-14",route:"domestic",used:false},
+       expect:10200, key:"comp"},
+      {label:"C · ₹40,000 loss, reported on day 6",
+       input:{gross:40000,recoveries:0,category:"customer",txn:"2027-01-12",report:"2027-01-18",route:"domestic",used:false},
+       expect:0, key:"comp"},
+      {label:"D · ₹40,000 loss, lifetime already used",
+       input:{gross:40000,recoveries:0,category:"customer",txn:"2027-01-12",report:"2027-01-14",route:"domestic",used:true},
+       expect:0, key:"comp"},
+      {label:"E · ₹8,000 loss, third-party breach, day 3",
+       input:{gross:8000,recoveries:0,category:"thirdparty",txn:"2027-01-12",report:"2027-01-15",route:"domestic",used:false},
+       expect:8000, key:"zeroLiability"},
+      {label:"F · ₹60,000 loss, 2 days (above the ceiling)",
+       input:{gross:60000,recoveries:0,category:"customer",txn:"2027-01-12",report:"2027-01-14",route:"domestic",used:false},
+       expect:0, key:"comp"}
+    ];
+    var tb = document.querySelector("#selftest tbody");
+    tb.innerHTML = cases.map(function(c){
+      var r = compute(c.input);
+      var got = Math.round(r[c.key]*100)/100;
+      var ok = Math.abs(got - c.expect) < 0.005;
+      return "<tr><td>" + c.label + "</td><td style='font-family:var(--mono);font-size:.78rem'>" +
+        c.input.gross.toLocaleString("en-IN") + " · " + c.input.category + " · " +
+        c.input.txn + "→" + c.input.report + "</td>" +
+        "<td class='num'>" + inr(c.expect) + "</td>" +
+        "<td class='num'>" + inr(got) + "</td>" +
+        "<td><span class='tag " + (ok?"ok":"no") + "'>" + (ok?"pass":"FAIL") + "</span></td></tr>";
+    }).join("");
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+  ["gross","recoveries","category","txn","report","route","used"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("change", run);
+  });
+  run();
+  selfTest();
+})();
+</script>
+</body>
+</html>

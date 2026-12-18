@@ -1,0 +1,28 @@
+{
+  "slug": "rbi-fraud-compensation",
+  "title": "The ₹25,000 board — what RBI pays for a fraudulent UPI or card transaction from 1 January 2027",
+  "concept": "₹25,000 for a scam you reported within five days — the RBI compensation board from 1 January 2027 (banksnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "banksnearme",
+  "target_url_path": "/rbi-fraud-compensation-2027/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-29",
+  "hard_stop": "none — the rule does not expire; news value peaks in the first fortnight of January 2027",
+  "source_trend": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543",
+  "source_date": "2026-06-24",
+  "formula": "net = gross - recoveries; raw = 0.85 x net; capped = min(raw, 25000); comp = capped only if six gates all pass (gross > 0 and gross <= 50000; 0 <= report_date - txn_date <= 5 calendar days; category = customer negligence under 76N; lifetime compensation unused; txn_date >= 2027-01-01; txn_date <= 2027-12-31), else 0. Zero-liability override: 100% of gross where the bank was negligent (76L) or a third-party breach was reported within 5 days (76M). Funding split: below a net loss of 29412, domestic 65% RBI / 10% customer bank / 10% beneficiary bank of net loss, cross-border 65% / 20%; at or above, flat 19118 / 2941 / 2941 domestic or 19118 / 5882 cross-border.",
+  "sample_run": "Gross loss ₹40,000, no recoveries, customer negligence (OTP shared), transaction 2027-01-12, reported 2027-01-14, domestic, lifetime unused. Days = 2, inside the 5-day window. net = 40,000 - 0 = 40,000. raw = 0.85 x 40,000 = 34,000. capped = min(34,000, 25,000) = 25,000. All six gates pass, so compensation = ₹25,000 and the uncovered remainder is 40,000 - 25,000 = ₹15,000. Funding split at a net loss of ₹40,000 (above ₹29,412): RBI ₹19,118 + customer's bank ₹2,941 + beneficiary's bank ₹2,941 = ₹25,000. Checked in Node against the page's own compute(): case A returns 25000, case B (₹12,000 loss) returns 10,200, case C (reported on day 6) returns 0, case D (lifetime used) returns 0, case E (₹8,000 third-party breach on day 3) returns a full ₹8,000 reversal, case F (₹60,000 loss) returns 0.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish on banksnearme as /rbi-fraud-compensation-2027/ with the calculator above the fold and the four-route table immediately below it. Add the WebApplication, FAQPage and BreadcrumbList JSON-LD from spec.md section 7, put the URL in sitemap.xml and llms.txt, wire the six internal links (the bank-sms-alerts-2027 sibling build, the city pages, fd-hike-windfall, fd-rate-ladder, bank-holiday-checker, and 1930), and set a cron reminder for 2 January 2027 to flip the copy from future to present tense. Do not gate it: the page earns links by being quotable.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card that was neither overdue nor brand-safety blocked on 19 December 2026."
+}

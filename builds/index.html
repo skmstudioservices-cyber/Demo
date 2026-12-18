@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The &#8377;25,000 board &mdash; what RBI pays for a fraudulent transaction from 1 January 2027</h2><span class="pill">staging</span></div>
+      <p class="concept">&#8377;25,000 for a scam you reported within five days &mdash; the RBI compensation board from 1 January 2027 (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/rbi-fraud-compensation-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop none (the rule does not expire)</dd></div>
+        <div><dt>Computes</dt><dd>net = gross &minus; recoveries; raw = 0.85 &times; net; capped = min(raw, 25000); comp = capped only if six gates all pass (gross &le; 50000, report within 5 calendar days, category = customer negligence under 76N, lifetime unused, txn on or after 2027-01-01, txn on or before 2027-12-31), else 0; zero-liability override pays 100% of gross where the bank was negligent (76L) or a third-party breach was reported in time (76M); funding split 65/10/10 of net loss below &#8377;29,412, flat &#8377;19,118 / &#8377;2,941 / &#8377;2,941 at or above it</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;40,000 gross, no recoveries, OTP shared, txn 2027-01-12, reported 2027-01-14, domestic. Days = 2, inside the window. net = 40,000; 0.85 &times; 40,000 = 34,000; min(34,000, 25,000) = <b>&#8377;25,000</b>; all six gates pass; &#8377;15,000 stays uncovered. Split: RBI &#8377;19,118 + customer&rsquo;s bank &#8377;2,941 + beneficiary&rsquo;s bank &#8377;2,941 = &#8377;25,000. Six self-test cases run in Node against the page&rsquo;s own compute(): &#8377;40,000&rarr;25,000; &#8377;12,000&rarr;10,200; day 6&rarr;0; lifetime used&rarr;0; &#8377;8,000 third-party day 3&rarr;8,000 reversal; &#8377;60,000&rarr;0.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rbi-fraud-compensation/">Open build</a>
+        <a href="/builds/tools/rbi-fraud-compensation/spec.md">Spec</a>
+        <a href="/builds/tools/rbi-fraud-compensation/draft.md">Draft</a>
+        <a href="/builds/tools/rbi-fraud-compensation/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Vande Bharat Sleeper — 112% occupancy is not a full train</h2><span class="pill">staging</span></div>
       <p class="concept">Vande Bharat sleeper — which stations, which nights, and why the waitlist runs deep (railwaystationnearme)</p>
       <dl>

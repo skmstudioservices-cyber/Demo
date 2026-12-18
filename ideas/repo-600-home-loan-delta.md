@@ -59,3 +59,7 @@ Reason: the arithmetic is trivially reusable and the query spikes on a known sch
 - **Risk:** financial content. Arithmetic only — no advice on whether anyone should refinance, prepay or hold the EMI flat. The page must say it is not a lender's offer.
 - **Source trend:** the RBI monetary policy decision of 4 December 2026, as reported by Moneycontrol on the same day
 - **Notion card:** https://app.notion.com/p/429d732a925f81a6a81ddac1d5bb6714
+
+## Re-scored 19 December 2026
+
+Still not built, and now unbuildable as a trend page: the 10-day window that opened with the 4 December 2026 RBI decision closed on 14 December 2026, and the card carries no due date, so it never appeared in the overdue list. It was the highest-scored Draft on the board (40/45) and it was skipped for that reason. The arithmetic survives as an evergreen tool — the EMI delta by loan size and tenure, sitting beside the shipped `/emi-repricing-clock/` — which is what the existing 4/10 revival score is pricing. Do not build it as news.

@@ -57,3 +57,7 @@ uppsc pcs prelims 2026 result stay; allahabad high court pcs result 16 december;
 ## Risk
 
 Brand safety: live caste-and-reservation litigation. Report an order and a date, never a prediction of the outcome, and never a cutoff the Commission has not published. If the page cannot be written without characterising the dispute, it cannot be written.
+
+## Re-scored 19 December 2026
+
+Skipped again, this time on brand safety rather than window. It was the highest-scored Draft card that was not overdue (39/45, due 19 December 2026), and it was passed over because the whole asset is a live caste-and-reservation litigation clock — the first entry on the off-limits list in `config/brand-safety.md`. The 2/10 revival score stands and is generous. The only version of this that could ever ship is the mechanical one: the Commission's published answer-key objection window and the next listed hearing date, with no characterisation of the dispute and no predicted cut-off. That is a reference table, not a page, and it belongs in the examstatus cluster rather than anywhere with money on it.
