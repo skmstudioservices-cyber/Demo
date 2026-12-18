@@ -1,14 +1,22 @@
-# Bank holiday December 2026: is my branch open on 3 December?
+# Is my bank open today? December 2026 has 7 closed days and two working Saturdays
 
-*Draft for banksnearme — publish at `/bank-holidays/december-2026/`. Word count: 1,186. Every figure below carries its source and the date it was read.*
+*Draft for banksnearme — publish at `/bank-holidays/december-2026/`. Refreshed 18 December 2026; every figure below carries its source and the date it was read.*
 
 ---
 
-Banks are shut in Goa on Thursday, 3 December 2026. If you live anywhere else in India, your branch is open.
+Bank holiday was the most-searched thing in India this morning. (Source: Google Trends India trending list, 18 December 2026, via a third-party aggregator that scores relative interest on a 10,000 band; a third-party estimate, not a volume figure from Google.)
 
-That is the whole of today's bank-holiday story, and it is the shape of every story this month. On 1 December branches were shut in Arunachal Pradesh and Nagaland for Indigenous Faith Day. On 3 December it is Goa's turn, for the Feast of St. Francis Xavier. On 9, 10 and 11 December the Sikkim branches stay shut for Losoong. Each closure is regional; the headlines are national; and somewhere between the two, the reader who needs to know whether *their* branch opens tomorrow gets a list instead of an answer.
+The question underneath it is narrower than the headlines suggest: *is the branch near me open today, and if not, when is it next open?* The answer is arithmetic over a published calendar, and almost nobody publishes it in one place.
 
-This page is the answer. Pick your RBI office and a date, and the checker tells you whether the branch is closed, which holiday closes it, and how many of the country's 34 offices are shut alongside it. Everything below is computed from the Reserve Bank of India's own December 2026 Holiday Matrix, read on 3 December 2026.
+## Why 19 December is the confusing date
+
+Tomorrow is Saturday 19 December 2026. It is the **third** Saturday of the month, so the 2015 rule that closes branches on the second and fourth Saturdays does not touch it. In **33 of the RBI's 34 offices** it is an ordinary working day.
+
+In **Panaji it is Goa Liberation Day**, so that office closes.
+
+A branch in Pune is open tomorrow. A branch in Panaji, 450 km away, is shut. Both answers are correct, and a single national "bank holiday list" cannot express that. A checker built by office can.
+
+The four Saturdays of December 2026 are the 5th, 12th, 19th and 26th. Only the 12th and the 26th close branches.
 
 ## The count nobody states correctly
 
