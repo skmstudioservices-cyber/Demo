@@ -57,3 +57,7 @@ Sold list with base price and winning bid for all 68 players — The Hindu, 16 D
 ## Risk
 
 No legal or brand-safety issue: public auction data, and no named person is accused of anything. The risk is commercial and structural — cricket content on a site whose audience arrived for a pincode or a toilet damages the template that is currently the portfolio's best performer.
+
+## Re-score — 18 December 2026
+
+Pipeline card re-scored **27/45 → 24/45** and the verdict confirmed as WEAK. The auction is now settled fact: all ten franchises spent ₹223.25 crore in total (iplt20.com/auction/2027, auction held 16 December 2026), against a 282-player shortlist competing for 66 slots, 25 of them overseas (iplt20.com media advisory, 3 December 2026). A finished auction has no purchase intent behind it and the portfolio still has no cricket surface. Revival stays **2/10**. Revisit 15 November 2027, ahead of the next auction, and only if a cricket property exists by then.

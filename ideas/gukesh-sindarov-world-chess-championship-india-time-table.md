@@ -65,3 +65,7 @@ https://indianopinion.org/today-in-india-11-december-2026/ (2026-12-11)
 ## Revival score
 
 0 - the fixture the table existed for has been played. Do not re-propose a viewing table for a finished match; a 'next world championship' table is a new idea with a new date, not a revival of this one.
+
+## Re-score — 18 December 2026
+
+Trended again today: Gukesh is India's #2 trending search, Google Trends IN band 2,000+ searches (via gtrends.iamrohit.in, 18 December 2026 — third-party aggregator of Google Trends bands, not an absolute volume). The match itself is over and Sindarov is champion, so this is residual interest in a person, not a fixture. Revival stays **0/10**: no chess or sports property exists, and a named-player search spike with no money page is not a page. Revisit only if a sports property is ever built.
