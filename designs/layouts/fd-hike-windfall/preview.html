@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FD hike windfall calculator — what 25 to 35 basis points is worth on your deposit | SKM Studio</title>
+<meta name="description" content="SBI and HDFC Bank raised fixed deposit rates on 15 and 16 December 2026. Enter your amount and tenor: this page prints the old maturity, the new maturity, the windfall in rupees, what one basis point is worth, and the effective annual yield — quarterly compounding, to the paisa.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --paper:#faf7f1; --card:#fffdf8; --ink:#211d18; --dim:#6d6355; --rule:#e2d9c9;
+    --terra:#b4441f; --terra-soft:#f6e3da; --sage:#41603a; --sage-soft:#e6ecdf;
+    --gold:#8a6a1f; --gold-soft:#f4ecd6; --red:#8f2f1e;
+    --serif:"Spectral","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14120f; --card:#1c1915; --ink:#efe7d8; --dim:#a2957f; --rule:#332d24;
+      --terra:#e08a5f; --terra-soft:#2e1f16; --sage:#93b07f; --sage-soft:#1c2418;
+      --gold:#d5b064; --gold-soft:#2a2416; --red:#e08a7c;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--serif);
+    font-size:16.5px; line-height:1.62; -webkit-text-size-adjust:100%;
+    background-image:radial-gradient(circle at 12% -8%, rgba(180,68,31,.07), transparent 46%),
+                     radial-gradient(circle at 88% 4%, rgba(65,96,58,.06), transparent 42%);
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px 80px}
+
+  /* masthead */
+  header{padding:26px 0 0}
+  .dateline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);padding-bottom:8px}
+  .mast{border-top:3px double var(--ink);border-bottom:1px solid var(--rule);padding:16px 0 18px}
+  .dev{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+  h1{font-size:clamp(28px,5.6vw,46px);line-height:1.04;margin:0 0 14px;letter-spacing:-.024em;font-weight:600}
+  h1 em{font-style:normal;color:var(--terra)}
+  .standfirst{font-size:17.5px;color:var(--dim);margin:0;max-width:62ch}
+  .standfirst b{color:var(--ink);font-weight:600}
+
+  /* answer band */
+  .band{background:var(--ink);color:var(--paper);margin:0 -20px 34px;padding:24px 20px 22px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  .band .cell{padding:0 16px 0 0;border-right:1px solid rgba(250,247,241,.18);min-width:0}
+  .band .cell:last-child{border-right:0;padding-right:0}
+  .band .k{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-bottom:7px}
+  .band .v{font-family:var(--mono);font-size:clamp(18px,3.3vw,25px);font-variant-numeric:tabular-nums;letter-spacing:-.025em;line-height:1.12}
+  .band .v.gain{color:#a8c894}
+  .band .n{font-family:var(--mono);font-size:11px;opacity:.6;margin-top:5px;line-height:1.35}
+  @media (max-width:740px){ .band{grid-template-columns:1fr 1fr;row-gap:18px} .band .cell{border-right:0;padding-right:0} }
+
+  h2{font-size:22px;margin:40px 0 4px;letter-spacing:-.014em;font-weight:600}
+  h2 .num{font-family:var(--mono);font-size:10.5px;color:var(--terra);letter-spacing:.16em;display:block;margin-bottom:8px;font-weight:400}
+  .lede{color:var(--dim);margin:0 0 16px;max-width:68ch;font-size:15.5px}
+
+  /* calculator */
+  .calc{background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--terra);padding:22px 22px 20px;margin:18px 0 10px}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .presets button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 12px;border:1px solid var(--rule);
+    background:var(--paper);color:var(--ink);border-radius:2px;cursor:pointer}
+  .presets button:hover{border-color:var(--terra);color:var(--terra)}
+  .presets button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .fields{display:grid;grid-template-columns:1.1fr .8fr .8fr .8fr;gap:14px}
+  @media (max-width:720px){ .fields{grid-template-columns:1fr 1fr} }
+  label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  input[type=number]{width:100%;padding:10px 11px;font-family:var(--mono);font-size:17px;font-variant-numeric:tabular-nums;
+    border:1px solid var(--rule);border-radius:2px;background:var(--paper);color:var(--ink)}
+  input[type=number]:focus{outline:2px solid var(--terra);outline-offset:1px}
+  .hint{display:block;font-family:var(--serif);font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:5px;line-height:1.4}
+  input[type=range]{width:100%;accent-color:var(--terra);margin-top:8px}
+
+  /* result grid */
+  .res{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin:18px 0 0}
+  @media (max-width:720px){ .res{grid-template-columns:1fr 1fr} }
+  .res div{background:var(--card);padding:14px 15px;min-width:0}
+  .res .k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+  .res .v{font-family:var(--mono);font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .res .v.pos{color:var(--sage)} .res .v.neg{color:var(--red)}
+  .res .s{font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.4}
+
+  /* tables */
+  .tw{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--rule);background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  caption{text-align:left;padding:12px 14px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule)}
+  th{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:right;
+    padding:9px 12px;border-bottom:1px solid var(--ink);font-weight:400;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px}
+  tbody tr:nth-child(even){background:rgba(180,68,31,.028)}
+  tbody tr:hover{background:var(--terra-soft)}
+  tbody tr.now td{background:var(--gold-soft);font-weight:600}
+  tbody tr.now:hover td{background:var(--gold-soft)}
+  .src{font-family:var(--mono);font-size:10.5px;color:var(--dim);line-height:1.55;margin:8px 0 0}
+  .src a{color:var(--terra);text-decoration:none;border-bottom:1px dotted var(--terra)}
+
+  /* bars */
+  .bars{margin:14px 0 4px}
+  .bar{display:grid;grid-template-columns:104px 1fr 110px;align-items:center;gap:10px;margin-bottom:8px;font-family:var(--mono);font-size:12px}
+  .bar .track{height:16px;background:var(--terra-soft);position:relative;overflow:hidden}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--terra);transition:width .35s ease}
+  .bar .lab{color:var(--dim);font-size:10.5px}
+  .bar .val{text-align:right;font-variant-numeric:tabular-nums}
+  @media (max-width:560px){ .bar{grid-template-columns:78px 1fr 92px;font-size:11px} }
+
+  /* weights + working */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  @media (max-width:700px){ .two{grid-template-columns:1fr} }
+  .panel{background:var(--card);border:1px solid var(--rule);padding:16px 17px 14px}
+  .panel.edge{border-left:3px solid var(--sage)}
+  .panel h3{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .panel dl{margin:0;display:grid;gap:7px;font-size:13px}
+  .panel dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule);padding-bottom:5px}
+  .panel dt{color:var(--dim)} .panel dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+  .working{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--terra);padding:16px 18px;margin:16px 0}
+  .working pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:break-word;color:var(--ink)}
+  .working .hl{color:var(--terra);font-weight:700}
+  .check{font-family:var(--mono);font-size:11px;margin:10px 0 0;padding-top:9px;border-top:1px solid var(--rule);color:var(--dim)}
+  .check b{color:var(--sage)}
+
+  .note{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;font-size:13.5px;color:var(--dim);line-height:1.65}
+  .note b{color:var(--ink)}
+  ol.srcs{font-size:12.5px;color:var(--dim);padding-left:20px;line-height:1.7;margin:10px 0 0}
+  ol.srcs a{color:var(--terra);text-decoration:none;border-bottom:1px dotted var(--terra)}
+  .stg{border-top:3px double var(--ink);margin-top:38px;padding-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--terra);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hn{font-family:var(--serif);letter-spacing:0;text-transform:none;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="dateline">
+    <span>Rate revision · SBI 15 Dec 2026 · HDFC Bank 16 Dec 2026</span>
+    <span>Page built 18 Dec 2026 · rates as published, verify before you deposit</span>
+  </div>
+  <div class="mast">
+    <p class="dev">सावधि जमा · term deposit</p>
+    <h1>Two banks added 25 to 35 basis points. Here is what that is <em>actually</em> worth on your deposit.</h1>
+    <p class="standfirst">SBI raised its one-year card rate from <b>6.25% to 6.50%</b> on 15 December. HDFC Bank went from <b>6.25% to 6.60%</b> on 16 December. On ₹5,00,000 for a year that is <b>₹1,311</b> and <b>₹1,836</b> of extra interest — and the same hike, locked for five years, is worth <b>₹11,844</b>. Enter your own amount below and the page does the arithmetic in front of you.</p>
+  </div>
+</header>
+
+<div class="band">
+  <div class="cell"><div class="k">Windfall · ₹5L, 1 year, HDFC</div><div class="v gain" id="b-delta">₹1,835.69</div><div class="n">+35 bps, 6.25% → 6.60%</div></div>
+  <div class="cell"><div class="k">Per ₹1 lakh</div><div class="v" id="b-lakh">₹367.14</div><div class="n">same tenor, same hike</div></div>
+  <div class="cell"><div class="k">Per basis point</div><div class="v" id="b-bps">₹52.45</div><div class="n">one hundredth of a percentage point</div></div>
+  <div class="cell"><div class="k">New maturity</div><div class="v" id="b-mat">₹5,33,825.77</div><div class="n">quarterly compounding</div></div>
+</div>
+
+<h2><span class="num">01 — your deposit</span>Put your own numbers in</h2>
+<p class="lede">The default is the published HDFC Bank one-year move. Switch the preset to SBI's 25 basis points, or type the two rates your own bank quoted you — before and after the revision.</p>
+
+<div class="calc">
+  <div class="presets" role="group" aria-label="Rate presets">
+    <button type="button" data-preset="hdfc1y" aria-pressed="true">HDFC Bank · 1 year · 6.25 → 6.60 (+35 bps)</button>
+    <button type="button" data-preset="sbi1y" aria-pressed="false">SBI · 1 year · 6.25 → 6.50 (+25 bps)</button>
+    <button type="button" data-preset="custom" aria-pressed="false">Custom — my own two rates</button>
+  </div>
+  <div class="fields">
+    <div>
+      <label for="p">Deposit amount (₹)</label>
+      <input type="number" id="p" value="500000" min="1000" step="1000" inputmode="numeric">
+      <input type="range" id="pr" min="10000" max="5000000" step="10000" value="500000" aria-label="Deposit amount slider">
+      <span class="hint" id="p-hint">₹5,00,000</span>
+    </div>
+    <div>
+      <label for="m">Tenor (months)</label>
+      <input type="number" id="m" value="12" min="3" max="120" step="3">
+      <span class="hint">quarters = months ÷ 3</span>
+    </div>
+    <div>
+      <label for="ro">Rate before (%, p.a.)</label>
+      <input type="number" id="ro" value="6.25" min="0" max="15" step="0.05">
+      <span class="hint">old card rate</span>
+    </div>
+    <div>
+      <label for="rn">Rate now (%, p.a.)</label>
+      <input type="number" id="rn" value="6.60" min="0" max="15" step="0.05">
+      <span class="hint">new card rate</span>
+    </div>
+  </div>
+
+  <div class="res">
+    <div><div class="k">Maturity at the old rate</div><div class="v" id="r-mo">—</div><div class="s" id="r-mo-s">—</div></div>
+    <div><div class="k">Maturity at the new rate</div><div class="v" id="r-mn">—</div><div class="s" id="r-mn-s">—</div></div>
+    <div><div class="k">The windfall</div><div class="v" id="r-d">—</div><div class="s" id="r-d-s">—</div></div>
+    <div><div class="k">Basis points moved</div><div class="v" id="r-bps">—</div><div class="s">1 bp = 0.01 percentage point</div></div>
+    <div><div class="k">Value of one basis point</div><div class="v" id="r-pb">—</div><div class="s">marginal, at the new rate</div></div>
+    <div><div class="k">Effective annual yield, new</div><div class="v" id="r-y">—</div><div class="s">what the compounding adds</div></div>
+  </div>
+</div>
+
+<h2><span class="num">02 — the same hike, four tenors</span>The longer you lock it, the bigger it gets</h2>
+<p class="lede">A rate move is a per-year gift. Compounded quarterly and left in for five years, the HDFC move is worth more than six times what it is worth for one year — on the same ₹5,00,000. Bars are on one scale.</p>
+<div class="bars" id="bars"></div>
+<div class="tw">
+  <table id="tenor-table">
+    <caption>The windfall at your amount, four tenors — computed live</caption>
+    <thead><tr><th>Tenor</th><th>Old maturity</th><th>New maturity</th><th>Windfall</th><th>Per ₹1 lakh</th><th>Per bp</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p class="src">Computed from the two rates in the boxes above, quarterly compounding: M = P × (1 + r/400)<sup>months ÷ 3</sup>. Your tenor is highlighted.</p>
+
+<h2><span class="num">03 — what each input is worth</span>The weights, one at a time</h2>
+<p class="lede">Every figure below is a partial difference on your own inputs, not a rule of thumb. Principal moves the windfall in exact proportion; a basis point and a quarter of tenor do not.</p>
+<div class="two">
+  <div class="panel">
+    <h3>Sensitivity at your numbers</h3>
+    <dl id="weights"></dl>
+  </div>
+  <div class="panel edge">
+    <h3>Working, printed in full</h3>
+    <div class="working" style="border:0;padding:0;margin:0;background:transparent">
+      <pre id="working">—</pre>
+    </div>
+  </div>
+</div>
+<p class="check" id="checkline">Self-test running…</p>
+
+<h2><span class="num">04 — the rate card</span>What the two banks now publish</h2>
+<p class="lede">These are the card rates as each bank published them, with the effective date. The peak general rate across SBI, HDFC Bank, ICICI Bank and Bank of Baroda is 6.75% to 6.95%. Rates change without notice — check the bank's own page before you deposit.</p>
+<div class="tw">
+  <table>
+    <caption>Retail term deposit card rates, general public (senior citizen add-ons noted separately)</caption>
+    <thead><tr><th>Bank</th><th>Tenor</th><th>Rate</th><th>Effective</th><th>Maturity on ₹5,00,000</th></tr></thead>
+    <tbody>
+      <tr><td>SBI</td><td>91–179 days</td><td>5.20%</td><td>15 Dec 2026</td><td>₹5,26,511.41</td></tr>
+      <tr class="now"><td>SBI</td><td>1 year to under 2 years</td><td>6.50%</td><td>15 Dec 2026</td><td>₹5,33,300.80</td></tr>
+      <tr><td>SBI</td><td>2 to under 3 years</td><td>6.65%</td><td>15 Dec 2026</td><td>₹5,34,088.40</td></tr>
+      <tr><td>SBI</td><td>444 days (Amrit Vrishti)</td><td>6.60%</td><td>15 Dec 2026</td><td>₹5,33,825.77</td></tr>
+      <tr><td>SBI</td><td>777 days (Sapta Nidhi-777)</td><td>6.75%</td><td>15 Dec 2026</td><td>₹5,34,613.95</td></tr>
+      <tr class="now"><td>HDFC Bank</td><td>1 year</td><td>6.60%</td><td>16 Dec 2026</td><td>₹5,33,825.77</td></tr>
+      <tr><td>HDFC Bank</td><td>18 to 24 months</td><td>6.75%</td><td>16 Dec 2026</td><td>₹5,34,613.95</td></tr>
+      <tr><td>HDFC Bank</td><td>2 years 1 day to 3 years</td><td>6.90%</td><td>16 Dec 2026</td><td>₹5,35,403.00</td></tr>
+      <tr><td>HDFC Bank</td><td>1 year, senior citizen</td><td>7.10%</td><td>16 Dec 2026</td><td>₹5,36,456.42</td></tr>
+      <tr><td>HDFC Bank</td><td>2 years 1 day to 3 years, senior citizen</td><td>7.50%</td><td>16 Dec 2026</td><td>₹5,38,567.93</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="src">Maturity column is one year of quarterly compounding at that rate on ₹5,00,000, shown for comparison only — a 777-day scheme does not mature in 12 months. Sources: SBI retail term deposit rate page, last updated 14 Dec 2026 (effective 15 Dec 2026); HDFC Bank rate revision reported by The Hindu BusinessLine, 16 Dec 2026, and Mint, 17 Dec 2026. Senior citizen premium at SBI is 50 bps across these tenors.</p>
+
+<div class="note">
+  <p><b>What this page is.</b> Arithmetic, and a record of what two banks published. It is not advice and it does not tell you where to deposit. Every rate carries the date it took effect; the windfall is pre-tax and ignores TDS, which depends on your own interest income across all deposits.</p>
+  <p><b>Why the number is small.</b> A basis point is one hundredth of a percentage point. On ₹5,00,000 a 35 basis point move for one year is ₹1,836 — about ₹5 a day. The same move over five years is ₹11,844, because the extra rate compounds on itself four times a year for twenty quarters. That gap, not the headline rate, is the thing worth knowing.</p>
+  <p><b>Sources.</b></p>
+  <ol class="srcs">
+    <li>SBI retail term deposit rates, effective 15 December 2026 — SBI rate page, last updated 14 Dec 2026.</li>
+    <li>HDFC Bank rate revision effective 16 December 2026 — The Hindu BusinessLine, 16 Dec 2026; Mint, 17 Dec 2026.</li>
+    <li>Pre-revision one-year rates (SBI 6.25%, HDFC Bank 6.25%) — fds.money rate change log, data as of 17 Dec 2026.</li>
+    <li>Peak general rate across SBI, HDFC Bank, ICICI Bank and Bank of Baroda, 6.75%–6.95% — Economic Times, 17 Dec 2026.</li>
+    <li>Search demand for सावधि जमा — Google Trends India, 18 Dec 2026, read through a third-party aggregator; a third-party estimate, not a bank figure.</li>
+  </ol>
+</div>
+
+<div class="stg">
+  <span>Staging · not indexed · built 18 Dec 2026</span>
+  <span class="hn">Promotes to banksnearme · /fd-hike-windfall/</span>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){
+    if (!isFinite(n)) return "—";
+    return new Intl.NumberFormat("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+  };
+  var inr = function(n){ return "₹" + fmt(n); };
+  var pct = function(n){ return (n*100).toFixed(2) + "%"; };
+  /* maturity: quarterly compounding, months must be a multiple of 3 */
+  function mat(P, r, months){ return P * Math.pow(1 + r/400, months/3); }
+
+  var PRESETS = {
+    hdfc1y: {ro:6.25, rn:6.60, m:12},
+    sbi1y:  {ro:6.25, rn:6.50, m:12},
+    custom: null
+  };
+  var state = {preset:"hdfc1y"};
+
+  function readInputs(){
+    var P = Math.max(1000, parseFloat($("p").value) || 0);
+    var m = Math.max(3, Math.round((parseFloat($("m").value) || 12)/3)*3);
+    var ro = Math.min(15, Math.max(0, parseFloat($("ro").value) || 0));
+    var rn = Math.min(15, Math.max(0, parseFloat($("rn").value) || 0));
+    return {P:P, m:m, ro:ro, rn:rn};
+  }
+
+  function compute(v){
+    var Mo = mat(v.P, v.ro, v.m);
+    var Mn = mat(v.P, v.rn, v.m);
+    var delta = Mn - Mo;
+    var bps = (v.rn - v.ro) * 100;
+    var perBps = bps !== 0 ? delta / bps : (Mn - mat(v.P, v.rn - 0.01, v.m));
+    var perLakh = delta * 100000 / v.P;
+    var yOld = Math.pow(Mo/v.P, 12/v.m) - 1;
+    var yNew = Math.pow(Mn/v.P, 12/v.m) - 1;
+    var senior = mat(v.P, v.rn + 0.5, v.m) - Mn;
+    var dNextQ = (mat(v.P, v.rn, v.m + 3) - mat(v.P, v.ro, v.m + 3)) - delta;
+    var perYear = delta * 12 / v.m;
+    return {Mo:Mo, Mn:Mn, delta:delta, bps:bps, perBps:perBps, perLakh:perLakh,
+            yOld:yOld, yNew:yNew, senior:senior, dNextQ:dNextQ, perYear:perYear};
+  }
+
+  function render(){
+    var v = readInputs();
+    var c = compute(v);
+    $("p-hint").textContent = inr(v.P);
+    $("pr").value = Math.min(5000000, Math.max(10000, v.P));
+
+    $("r-mo").textContent = inr(c.Mo);
+    $("r-mo-s").textContent = "interest " + inr(c.Mo - v.P) + " · yield " + pct(c.yOld);
+    $("r-mn").textContent = inr(c.Mn);
+    $("r-mn-s").textContent = "interest " + inr(c.Mn - v.P) + " · yield " + pct(c.yNew);
+
+    var dEl = $("r-d");
+    dEl.textContent = inr(c.delta);
+    dEl.className = "v " + (c.delta > 0 ? "pos" : (c.delta < 0 ? "neg" : ""));
+    $("r-d-s").textContent = c.delta > 0
+      ? inr(c.delta*12/v.m) + " a year · " + pct(c.delta/c.Mo) + " more than before"
+      : "the new rate is not higher than the old one";
+
+    $("r-bps").textContent = (c.bps > 0 ? "+" : "") + c.bps.toFixed(0);
+    $("r-pb").textContent = c.bps !== 0 ? inr(Math.abs(c.perBps)) : inr(c.perBps);
+    $("r-y").textContent = pct(c.yNew);
+
+    /* hero band mirrors the live answer for the default card */
+    $("b-delta").textContent = inr(c.delta);
+    $("b-lakh").textContent = inr(Math.abs(c.perLakh));
+    $("b-bps").textContent = inr(Math.abs(c.perBps));
+    $("b-mat").textContent = inr(c.Mn);
+
+    /* tenor table */
+    var rows = [12,24,36,60], body = $("tenor-table").querySelector("tbody"), html = "";
+    rows.forEach(function(m){
+      var Mo = mat(v.P, v.ro, m), Mn = mat(v.P, v.rn, m), d = Mn - Mo;
+      var bps = (v.rn - v.ro)*100;
+      html += "<tr" + (m === v.m ? ' class="now"' : "") + ">"
+        + "<td>" + (m/12) + (m === 12 ? " year" : " years") + " (" + m + " months)</td>"
+        + "<td>" + fmt(Mo) + "</td>"
+        + "<td>" + fmt(Mn) + "</td>"
+        + "<td>" + fmt(d) + "</td>"
+        + "<td>" + fmt(d*100000/v.P) + "</td>"
+        + "<td>" + (bps !== 0 ? fmt(d/bps) : "—") + "</td></tr>";
+    });
+    body.innerHTML = html;
+
+    /* bars */
+    var max = 0, vals = rows.map(function(m){ return mat(v.P, v.rn, m) - mat(v.P, v.ro, m); });
+    vals.forEach(function(x){ if (x > max) max = x; });
+    var bars = "";
+    rows.forEach(function(m, i){
+      var w = max > 0 ? (vals[i]/max*100) : 0;
+      bars += '<div class="bar"><span class="lab">' + (m/12) + (m===12?" yr":" yrs") + '</span>'
+        + '<span class="track"><span class="fill" style="width:' + w.toFixed(2) + '%"></span></span>'
+        + '<span class="val">' + inr(vals[i]) + '</span></div>';
+    });
+    $("bars").innerHTML = bars;
+
+    /* weights */
+    var w = "";
+    w += '<div><dt>+ ₹1,00,000 of principal</dt><dd>+ ' + inr(c.delta*100000/v.P) + '</dd></div>';
+    w += '<div><dt>+ 1 basis point of rate</dt><dd>+ ' + inr(Math.abs(c.perBps)) + '</dd></div>';
+    w += '<div><dt>+ 3 months of tenor</dt><dd>+ ' + inr(c.dNextQ) + '</dd></div>';
+    w += '<div><dt>Senior citizen add-on, +50 bps</dt><dd>+ ' + inr(c.senior) + '</dd></div>';
+    w += '<div><dt>Windfall per year of tenor</dt><dd>' + inr(c.perYear) + '</dd></div>';
+    $("weights").innerHTML = w;
+
+    /* working */
+    var q = v.m/3;
+    var lines = [];
+    lines.push("P = " + fmt(v.P) + "   months = " + v.m + "   quarters = " + q);
+    lines.push("M = P x (1 + r/400)^" + q);
+    lines.push("");
+    lines.push("old: " + fmt(v.P) + " x (1 + " + (v.ro/400).toFixed(8) + ")^" + q + " = " + fmt(c.Mo));
+    lines.push("new: " + fmt(v.P) + " x (1 + " + (v.rn/400).toFixed(8) + ")^" + q + " = " + fmt(c.Mn));
+    lines.push("windfall = " + fmt(c.Mn) + " - " + fmt(c.Mo) + " = <span class='hl'>" + fmt(c.delta) + "</span>");
+    lines.push("");
+    lines.push("bps = (" + v.rn + " - " + v.ro + ") x 100 = " + c.bps.toFixed(0));
+    lines.push("per bp = " + fmt(c.delta) + " / " + c.bps.toFixed(0) + " = " + fmt(Math.abs(c.perBps)));
+    lines.push("per lakh = " + fmt(c.delta) + " x 100000 / " + fmt(v.P) + " = " + fmt(c.perLakh));
+    lines.push("yield = (M/P)^(12/" + v.m + ") - 1 = " + pct(c.yNew));
+    $("working").innerHTML = lines.join("\n");
+  }
+
+  /* self-test: the published HDFC one-year move must reproduce to the paisa */
+  function selfTest(){
+    var P = 500000, Mo = mat(P, 6.25, 12), Mn = mat(P, 6.60, 12);
+    var ok = Math.abs(Mo - 531990.08) < 0.01 && Math.abs(Mn - 533825.77) < 0.01 && Math.abs((Mn-Mo) - 1835.69) < 0.01;
+    var ok2 = Math.abs(mat(P, 6.50, 12) - 533300.80) < 0.01;
+    var el = $("checkline");
+    el.innerHTML = ok && ok2
+      ? "Self-test <b>PASS</b> — ₹5,00,000 at 6.25% for 12 months = ₹5,31,990.08; at 6.60% = ₹5,33,825.77; windfall ₹1,835.69. SBI's 6.50% reproduces ₹5,33,300.80 (windfall ₹1,310.72). Recomputed on load from the same function the boxes use."
+      : "Self-test <b style='color:var(--red)'>FAIL</b> — the published sample did not reproduce. Do not cite this page.";
+  }
+
+  /* events */
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-preset");
+      state.preset = key;
+      document.querySelectorAll("[data-preset]").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var p = PRESETS[key];
+      if (p){ $("ro").value = p.ro; $("rn").value = p.rn; $("m").value = p.m; }
+      render();
+    });
+  });
+  ["p","m","ro","rn"].forEach(function(id){ $(id).addEventListener("input", render); });
+  $("pr").addEventListener("input", function(){ $("p").value = this.value; render(); });
+
+  render();
+  selfTest();
+})();
+</script>
+</body>
+</html>

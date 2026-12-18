@@ -1,0 +1,28 @@
+{
+  "slug": "fd-hike-windfall",
+  "title": "Two banks added 25 to 35 basis points — what that is actually worth on your deposit",
+  "concept": "सावधि जमा was India's #1 search today — the FD hike windfall calculator, and what 25-35 bps is actually worth on your deposit (banksnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "banksnearme",
+  "target_url_path": "/fd-hike-windfall/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-18",
+  "publish_by": "2026-12-21",
+  "hard_stop": "2027-01-08",
+  "source_trend": "https://www.thehindubusinessline.com/money-and-banking/sbi-hdfc-bank-hike-fd-rate-on-select-maturities-up-to-35-basis-points/article71823170.ece",
+  "source_date": "2026-12-16",
+  "formula": "M = P x (1 + r/400)^(months/3), quarterly compounding, r in per cent per annum; windfall = M(r_new) - M(r_old); basis points = (r_new - r_old) x 100; value of one basis point = windfall / bps; windfall per lakh = windfall x 100000 / P; effective annual yield = (M/P)^(12/months) - 1; senior add-on = M(r_new + 0.50) - M(r_new); per extra quarter = [M(r_new, months+3) - M(r_old, months+3)] - windfall",
+  "sample_run": "P = Rs 5,00,000, 12 months, HDFC Bank 6.25% -> 6.60% (+35 bps). M_old = 5,00,000 x (1 + 0.015625)^4 = 5,00,000 x 1.06398016 = Rs 5,31,990.08; M_new = 5,00,000 x (1 + 0.0165)^4 = 5,00,000 x 1.06765154 = Rs 5,33,825.77; windfall = Rs 1,835.69. Per lakh Rs 367.14; per basis point Rs 52.45; effective annual yield 6.7652% against 6.3980% before; senior add-on of 50 bps Rs 2,630.65; one more quarter of tenor Rs 495.78. SBI's 25 bps on the same amount: M_new = Rs 5,33,300.80, windfall Rs 1,310.72, Rs 52.43 per basis point. At 60 months the HDFC windfall is Rs 11,844.06 (6.45x the one-year figure). Cross-check: simple interest on 35 bps for one year = Rs 1,750.00, so quarterly compounding adds Rs 85.69 to the windfall.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild index.html in banksnearme's own Astro stack at /fd-hike-windfall/, remove the noindex meta and the staging footer, add the site header, analytics and the JSON-LD @graph from spec.md section 5. Keep the self-test line — it reprints the published HDFC and SBI samples on load and fails loudly if a rate is mistyped. Move the ten-row rate card into the site's shared data file so a revision is one edit. Link from every city page with the anchor 'banks near me' and from /fd-rate-ladder/ in both directions. Refresh at the February 2027 MPC and on any intra-cycle revision, using the fds.money change log as the trigger; retire the page into the ladder if the card rates go stale by more than one revision.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

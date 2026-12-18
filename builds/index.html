@@ -41,6 +41,24 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Two banks added 25 to 35 basis points &mdash; what that is actually worth on your deposit</h2><span class="pill">staging</span></div>
+      <p class="concept">&ldquo;सावधि जमा&rdquo; was India&rsquo;s top search on 18 December 2026, and the story behind it was two rate revisions in two days: SBI took its one-year card rate from 6.25% to 6.50% on 15 December, HDFC Bank from 6.25% to 6.60% on 16 December (SBI rate page, 14 Dec 2026; The Hindu BusinessLine, 16 Dec 2026). The announcements print the rate; nobody prints what it is worth. On ₹5,00,000 for a year the HDFC move is ₹1,835.69 and SBI&rsquo;s is ₹1,310.72 &mdash; and the same HDFC move locked for five years is ₹11,844.06. The page takes four inputs, prints six outputs, recomputes two published samples on load and says PASS or FAIL in public.</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-hike-windfall/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-08 (re-read both rate cards before promoting)</dd></div>
+        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>months&divide;3</sup>, quarterly compounding &middot; windfall = M(r_new) &minus; M(r_old) &middot; per basis point = windfall &divide; bps &middot; per lakh = windfall &times; 100000 &divide; P &middot; effective annual yield = (M/P)<sup>12/months</sup> &minus; 1 &middot; senior add-on = M(r+0.50) &minus; M(r). P, tenor and the two rates are the reader&rsquo;s; the rates arrive pre-filled from the two banks&rsquo; published cards.</dd></div>
+        <div><dt>Sample</dt><dd>₹5,00,000, 12 months, 6.25% &rarr; 6.60% (+35 bps): M_old = 5,00,000 &times; 1.015625<sup>4</sup> = <strong>₹5,31,990.08</strong>; M_new = 5,00,000 &times; 1.0165<sup>4</sup> = <strong>₹5,33,825.77</strong>; windfall <strong>₹1,835.69</strong>. Weights: ₹367.14 per lakh, ₹52.45 per basis point, ₹495.78 per extra quarter of tenor, ₹2,630.65 for the 50 bps senior add-on. Simple interest on the same 35 bps would be ₹1,750.00, so compounding adds ₹85.69.</dd></div>
+        <div><dt>Risk</dt><dd>A rate table and a calculator, not advice. Every cell carries the bank&rsquo;s own effective date and a &ldquo;verify before you deposit&rdquo; line; no row is ranked, no forecast is made, tax is deliberately not modelled. The Hindi query is a third-party Trends estimate, labelled as one. No named person, no allegation.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fd-hike-windfall/">Open build</a>
+        <a href="/builds/tools/fd-hike-windfall/spec.md">Spec</a>
+        <a href="/builds/tools/fd-hike-windfall/draft.md">Draft</a>
+        <a href="/builds/tools/fd-hike-windfall/meta.json">meta.json</a>
+        <a href="/designs/layouts/fd-hike-windfall/">Design</a></p>
+    </article>
+
+    <article class="card">
       <div class="card-head"><h2>The genuine part costs more than the whole repair &mdash; Apple self-repair vs the shop</h2><span class="pill">staging</span></div>
       <p class="concept">On 17 December 2026 Apple opened Self Service Repair in India through Servify (Apple Newsroom India, 17 Dec 2026). Three outlets priced the same nine model-and-repair pairs that day and they agree on the finding nobody printed: the genuine part costs the same as, or Rs 100 more than, Apple&rsquo;s own fitted repair &mdash; in six pairs dearer, in three identical, in none cheaper (Gadgets Now, Beebom, Geekman, all 17 Dec 2026). So the page adds the four costs the price list omits &mdash; tools spread over the jobs you will do, shipping, your hours, and a buffer for a ruined part &mdash; and prints the DIY total against Apple&rsquo;s counter and a neighbourhood shop, with a self-test that recomputes the claim across all nine rows on load (mobilerepairnearme).</p>
       <dl>
