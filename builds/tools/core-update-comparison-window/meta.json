@@ -1,0 +1,28 @@
+{
+  "slug": "core-update-comparison-window",
+  "title": "The comparison-window planner — did the December 2026 core update move you, or did Christmas?",
+  "concept": "December 2026 core update — the post-flip checklist for an Indian SMB site (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/core-update-comparison-window/",
+  "tier": "T1",
+  "score": 34,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-22",
+  "hard_stop": "2027-01-20",
+  "source_trend": "https://www.searchenginejournal.com/google-december-2026-core-update-complete/602140/",
+  "source_date": "2026-12-18",
+  "formula": "For each candidate window [s,e]: days = diff(e,s)+1; contaminated = count of national holidays inside [s,e]; overlaps = known core-update windows [u_s,u_e] where s<=u_e and e>=u_s, excluding the update being measured. Verdict: Clean if contaminated=0 and overlaps=0; Weak if contaminated/days < 0.25 and overlaps=0; Invalid otherwise. Windows scored: Google's after-week = [done+1, done+7]; Google's before-week = [start-7, start-1]; 14 days before = [start-14, start-1]; length-matched before = [start-rollout_days, start-1]; 14 days ending on the previous completion = [prev-13, prev]; 28 days after = [done+1, done+28]; prior-year same window = [start-1y, done-1y]. Core-update windows tested against: Dec 2025 (11-29 Dec 2025), Nov 2026 (4-24 Nov 2026), Dec 2026 (2-18 Dec 2026). Rollout dates from the Google Search Status Dashboard.",
+  "sample_run": "Inputs: rollout start 2026-12-02, rollout complete 2026-12-18, previous update complete 2026-11-24, holiday calendar India. Rollout length = 17 days. Google's after-week = 2026-12-19 to 2026-12-25, 7 days, 1 holiday (Christmas Day) = 14%, verdict Weak. Google's before-week = 2026-11-25 to 2026-12-01, 7 days, 0 holidays, but it starts the day after the November 2026 core update completed = Invalid. 14 days before = 18 Nov to 1 Dec, overlaps the November 2026 core update = Invalid. Length-matched before = 15 Nov to 1 Dec, overlaps = Invalid. 14 days ending on the November completion = 11-24 Nov, overlaps = Invalid. 28 days after = 19 Dec to 15 Jan 2027, 3 holidays of 28 = 11%, Weak. Prior-year same window = 2-18 Dec 2025, overlaps the December 2025 core update (11-29 Dec 2025) = Invalid. Clean windows: 0 of 7. Verified by re-running the same algorithm in Node against the same inputs.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /core-update-comparison-window/, drop the noindex meta, add the WebApplication + FAQPage JSON-LD from spec.md, add the URL to sitemap.xml and llms.txt with the 0-of-7 line as the description, and point the CTA at the skmtools audit enquiry. On the day Google releases the January 2027 core update, add its window to the UPDATES table and re-run — the tool is designed to be refreshed, not rebuilt.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The page measures; it never claims a site was or was not hit, and it says Google's method is unusable on these dates rather than wrong. Holiday dates are computed from fixed-date national holidays, not observed from a calendar service, and the page says so."
+}

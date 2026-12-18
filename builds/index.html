@@ -431,6 +431,20 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-circle-rate-delta/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The comparison-window planner — did the December 2026 core update move you, or did Christmas?</h2><span class="pill">staging</span></div>
+      <p class="concept">December 2026 core update — the post-flip checklist for an Indian SMB site (skmtools)</p>
+      <dl>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/core-update-comparison-window/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2027-01-20</dd></div>
+        <div><dt>Computes</dt><dd>For each candidate window [s,e]: days = diff(e,s)+1; contaminated = national holidays inside the window; overlaps = known core-update windows intersecting it, excluding the update being measured. Clean if 0 and 0; Weak if under 25% of days contaminated; Invalid otherwise. Seven windows scored: Google's after-week and before-week, 14 days before, length-matched before, 14 days ending on the previous completion, 28 days after, and the prior-year same window. Tested against the December 2025, November 2026 and December 2026 core-update windows.</dd></div>
+        <div><dt>Sample</dt><dd>Rollout 2026-12-02 to 2026-12-18 = 17 days. After-week 19-25 Dec: 1 holiday of 7 = 14%, Weak. Before-week 25 Nov-1 Dec: 0 holidays but starts the day after the November update completed, Invalid. 14 days before, length-matched before and 14 days ending on the November completion all overlap the November 2026 update, Invalid. 28 days after 19 Dec-15 Jan: 3 holidays of 28 = 11%, Weak. Prior-year 2-18 Dec 2025 overlaps the December 2025 update (11-29 Dec), Invalid. Clean windows: 0 of 7. Verified by re-running the same algorithm in Node.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/core-update-comparison-window/">Open build</a>
+        <a href="/builds/tools/core-update-comparison-window/spec.md">Spec</a>
+        <a href="/builds/tools/core-update-comparison-window/draft.md">Draft</a>
+        <a href="/builds/tools/core-update-comparison-window/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi's last CNG auto — the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's last CNG auto — 1 January 2027 is the final day a new CNG three-wheeler can be registered (EVchargersnearme)</p>
       <dl>
