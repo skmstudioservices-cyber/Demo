@@ -42,7 +42,7 @@ No financial or legal advice. The page must state that the percentage is announc
 https://en.trendomap.com/country/india (2026-12-18)
 
 ## Notion
-PENDING
+https://app.notion.com/p/43ad732a925f813aaf58d62edaaf9dbe
 
 ## Revival reasoning
 The arithmetic is trivial and the audience is huge, but the number that matters - the January 2027 DA percentage - is not announced yet. It becomes a good free tool the day the Cabinet approves the instalment, and a bad page every day before that. Revival 7 because the window is guaranteed to arrive, twice a year, forever.
