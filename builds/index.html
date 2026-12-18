@@ -41,389 +41,14 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
-      <div class="card-head"><h2>Two banks added 25 to 35 basis points &mdash; what that is actually worth on your deposit</h2><span class="pill">staging</span></div>
-      <p class="concept">&ldquo;सावधि जमा&rdquo; was India&rsquo;s top search on 18 December 2026, and the story behind it was two rate revisions in two days: SBI took its one-year card rate from 6.25% to 6.50% on 15 December, HDFC Bank from 6.25% to 6.60% on 16 December (SBI rate page, 14 Dec 2026; The Hindu BusinessLine, 16 Dec 2026). The announcements print the rate; nobody prints what it is worth. On ₹5,00,000 for a year the HDFC move is ₹1,835.69 and SBI&rsquo;s is ₹1,310.72 &mdash; and the same HDFC move locked for five years is ₹11,844.06. The page takes four inputs, prints six outputs, recomputes two published samples on load and says PASS or FAIL in public.</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-hike-windfall/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-08 (re-read both rate cards before promoting)</dd></div>
-        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>months&divide;3</sup>, quarterly compounding &middot; windfall = M(r_new) &minus; M(r_old) &middot; per basis point = windfall &divide; bps &middot; per lakh = windfall &times; 100000 &divide; P &middot; effective annual yield = (M/P)<sup>12/months</sup> &minus; 1 &middot; senior add-on = M(r+0.50) &minus; M(r). P, tenor and the two rates are the reader&rsquo;s; the rates arrive pre-filled from the two banks&rsquo; published cards.</dd></div>
-        <div><dt>Sample</dt><dd>₹5,00,000, 12 months, 6.25% &rarr; 6.60% (+35 bps): M_old = 5,00,000 &times; 1.015625<sup>4</sup> = <strong>₹5,31,990.08</strong>; M_new = 5,00,000 &times; 1.0165<sup>4</sup> = <strong>₹5,33,825.77</strong>; windfall <strong>₹1,835.69</strong>. Weights: ₹367.14 per lakh, ₹52.45 per basis point, ₹495.78 per extra quarter of tenor, ₹2,630.65 for the 50 bps senior add-on. Simple interest on the same 35 bps would be ₹1,750.00, so compounding adds ₹85.69.</dd></div>
-        <div><dt>Risk</dt><dd>A rate table and a calculator, not advice. Every cell carries the bank&rsquo;s own effective date and a &ldquo;verify before you deposit&rdquo; line; no row is ranked, no forecast is made, tax is deliberately not modelled. The Hindi query is a third-party Trends estimate, labelled as one. No named person, no allegation.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/fd-hike-windfall/">Open build</a>
-        <a href="/builds/tools/fd-hike-windfall/spec.md">Spec</a>
-        <a href="/builds/tools/fd-hike-windfall/draft.md">Draft</a>
-        <a href="/builds/tools/fd-hike-windfall/meta.json">meta.json</a>
-        <a href="/designs/layouts/fd-hike-windfall/">Design</a></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head"><h2>The genuine part costs more than the whole repair &mdash; Apple self-repair vs the shop</h2><span class="pill">staging</span></div>
-      <p class="concept">On 17 December 2026 Apple opened Self Service Repair in India through Servify (Apple Newsroom India, 17 Dec 2026). Three outlets priced the same nine model-and-repair pairs that day and they agree on the finding nobody printed: the genuine part costs the same as, or Rs 100 more than, Apple&rsquo;s own fitted repair &mdash; in six pairs dearer, in three identical, in none cheaper (Gadgets Now, Beebom, Geekman, all 17 Dec 2026). So the page adds the four costs the price list omits &mdash; tools spread over the jobs you will do, shipping, your hours, and a buffer for a ruined part &mdash; and prints the DIY total against Apple&rsquo;s counter and a neighbourhood shop, with a self-test that recomputes the claim across all nine rows on load (mobilerepairnearme).</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 42/45</dd></div>
-        <div><dt>Target</dt><dd><code>mobilerepairnearme</code> &rarr; <code>/apple-repair-cost/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-31 (re-read Servify and Apple&rsquo;s estimator before promoting)</dd></div>
-        <div><dt>Computes</dt><dd>E = P + T&divide;N + S + (H &times; W) + (f &times; P) &middot; premium = E &minus; D against Apple&rsquo;s fitted price D &middot; break-even jobs N* = T &divide; (D &minus; P &minus; S &minus; H&times;W &minus; f&times;P), printed as &ldquo;never&rdquo; when that denominator is zero or below &middot; genuine-part floor = P. P and D come from the nine published pairs; the three tool presets are published figures (Rs 0, Rs 94,400 of display fixtures, Rs 1,16,100 of top-five tools); H, W, N, S and f are the reader&rsquo;s own, and f is labelled an assumption, not a measurement.</dd></div>
-        <div><dt>Sample</dt><dd>iPhone 17 display: P Rs 37,000, D Rs 36,900, T Rs 1,16,100 over N=1, S 0, 2 h at Rs 500/h, f 15% &rarr; E = 37,000 + 1,16,100 + 0 + 1,000 + 5,550 = <strong>Rs 1,59,650</strong>, a premium of <strong>Rs 1,22,750</strong> (+332.7% on the fitted price), break-even <strong>never</strong> (36,900 &minus; 37,000 &minus; 0 &minus; 1,000 &minus; 5,550 = &minus;6,650). Weights: part 23.18%, tools 72.72%, shipping 0.00%, labour 0.63%, buffer 3.48%.</dd></div>
-        <div><dt>Risk</dt><dd>A price comparison, not a criticism of Apple. Every price attributed to Servify or Apple with the date and time read; prices change without notice and the page says so above every figure. The failure buffer is the reader&rsquo;s own estimate, labelled as one. The warranty gap is quoted to India Today (17 Dec 2026), and Apple&rsquo;s &ldquo;for people with repair experience&rdquo; wording is quoted, not turned into advice. No allegation against any named company or person.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/apple-self-repair-cost/">Open build</a>
-        <a href="/builds/tools/apple-self-repair-cost/spec.md">Spec</a>
-        <a href="/builds/tools/apple-self-repair-cost/draft.md">Draft</a>
-        <a href="/builds/tools/apple-self-repair-cost/meta.json">meta.json</a>
-        <a href="/designs/layouts/apple-self-repair-cost/">Design</a></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head"><h2>The AI click haircut &mdash; what an AI answer takes off your clicks</h2><span class="pill">staging</span></div>
-      <p class="concept">On 16 December 2026 Google agreed to pay $1 billion and let schools and parents run Search with no AI Overviews, AI Mode or Lens, settling FTC claims (Reuters, 16 Dec 2026). The AI layer is therefore a setting, not weather &mdash; so what it costs a site is a number. Enter impressions, position, the share of impressions showing an AI answer, your baseline CTR, click-to-enquiry rate and value per enquiry; the page prints clicks lost, enquiries lost, rupees a month and a year, the extra impressions needed to hold clicks level, and the CTR you would need instead &mdash; with every substitution reprinted underneath (skmtools).</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/ai-click-haircut/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-02-15 (refresh once Google dates the rollout)</dd></div>
-        <div><dt>Computes</dt><dd>haircut H = A &times; h(pos) &middot; clicks lost L = I &times; A &times; CTR<sub>0</sub> &times; h(pos) &middot; enquiries = L &times; R &middot; rupees = L &times; R &times; V &middot; extra impressions = I &times; H &divide; (1 &minus; H) &middot; CTR needed = CTR<sub>0</sub> &divide; (1 &minus; H). h(pos) is Ahrefs' position table (4 Feb 2026): 58.0 / 50.8 / 46.4 / 38.8 / 32.6 / 30.5 / 29.7 / 28.8 / 29.7 / 19.4% for positions 1&ndash;10. A, R and V are the reader's own; only CTR<sub>0</sub> and h carry study defaults.</dd></div>
-        <div><dt>Sample</dt><dd>10,000 impressions, position 1 (h 58.0%), A 100%, CTR<sub>0</sub> 7.6%, R 3%, V Rs 5,000 &rarr; 760 clicks without AI, <strong>440.8 lost</strong>, 319.2 kept, haircut 58.0%, 13.224 enquiries, <strong>Rs 66,120 a month / Rs 7,93,440 a year</strong>, +13,810 impressions needed (+138%), CTR needed 18.10%, 44.08 clicks lost per 1,000 impressions.</dd></div>
-        <div><dt>Risk</dt><dd>Arithmetic only, never advice. FTC allegations attributed to the FTC; Google denies wrongdoing and the settlement records no admission. No Indian rollout date printed &mdash; Google said &quot;in the coming months&quot;. No Indian AI-Overview coverage figure exists, so the page prints none and makes that share an editable input.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-click-haircut/">Open build</a>
-        <a href="/builds/tools/ai-click-haircut/spec.md">Spec</a>
-        <a href="/builds/tools/ai-click-haircut/draft.md">Draft</a>
-        <a href="/builds/tools/ai-click-haircut/meta.json">meta.json</a>
-        <a href="/designs/layouts/ai-click-haircut/">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The GSTR-9 late-fee clock &mdash; what one late day costs, by slab</h2><span class="pill">staging</span></div>
-      <p class="concept">The GST annual return for FY 2025-26 is due 31 December 2026. The fee for missing it is Rs 50, Rs 100 or Rs 200 a day by turnover band, capped at 0.04% or 0.50% of State turnover (Notification 07/2023-CT, via Taxmann, 6 Dec 2026). Enter aggregate turnover, State turnover and a filing date; the page prints the daily rate, the days late, the cap, the day the cap starts biting, the payable fee and the CGST/SGST split &mdash; and runs three published examples on load to show its own arithmetic matches them (skmtools).</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/gstr-9-late-fee-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-28 &middot; hard stop 2026-12-31 (the due date itself; flip the stamp if CBIC extends)</dd></div>
-        <div><dt>Computes</dt><dd>days = filing date &minus; 2026-12-31 &middot; rate = Rs 50 (A &le; 5 cr) / Rs 100 (A &le; 20 cr) / Rs 200 &middot; cap = 0.04% or 0.50% of State turnover S &middot; fee = min(rate &times; days, cap) &middot; CGST = SGST = fee &divide; 2. A is aggregate turnover under s.2(6); S is turnover in the State or UT of that GSTIN.</dd></div>
-        <div><dt>Sample</dt><dd>A = Rs 3 crore, S = Rs 3 crore, filed 4 Feb 2027 &rarr; 35 days &times; Rs 50 = Rs 1,750 against a 0.04% &times; Rs 3 crore = Rs 12,000 cap &rarr; <strong>Rs 1,750</strong> (Rs 875 + Rs 875). The cap is reached on day 240, 28 Aug 2027. The same Rs 3 crore filed 4 Feb 2028 is 400 days: Rs 20,000 before the cap, Rs 12,000 after.</dd></div>
-        <div><dt>Risk</dt><dd>Arithmetic only, never advice; the page never says whether you must file. The extension answer carries its check date (none notified as on 16 Dec 2026, Taxguru 17 Dec 2026) because it changes the day CBIC notifies. State-side waivers were not checked one by one and the page says so.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/gstr9-late-fee-clock/">Open build</a>
-        <a href="/builds/tools/gstr9-late-fee-clock/spec.md">Spec</a>
-        <a href="/builds/tools/gstr9-late-fee-clock/draft.md">Draft</a>
-        <a href="/builds/tools/gstr9-late-fee-clock/meta.json">meta.json</a>
-        <a href="/designs/layouts/gstr9-late-fee-clock/">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The EU car quota ladder &mdash; do you fit inside the 1 lakh slots?</h2><span class="pill">staging</span></div>
-      <p class="concept">Two car quotas in one deal &mdash; 250,000 vehicles a year, or 1 lakh rising to 1.6 lakh? (skmtools). The EU Council's 9 December 2026 release puts the annual car quota at 250,000 with duty cut from up to 110% to 10%; the schedule reported on 16 December puts the year-one petrol and diesel pool at 100,000, split 34,000 / 33,000 / 33,000 by CIF band, reaching 160,000 by year ten, with a separate electric pool from year five. Enter a CIF value and the page names your band, the duty in each year, and what one car outside the quota costs in rupees.</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 41/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/eu-car-quota-ladder/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-31 (refresh when provisional application is notified)</dd></div>
-        <div><dt>Computes</dt><dd>landed = CIF<sub>inr</sub> &times; (1 + duty) &times; (1 + GST) &middot; quota premium = CIF<sub>inr</sub> &times; (duty<sub>out</sub> &minus; duty<sub>in</sub>) &times; (1 + GST). Band A &euro;15&ndash;35k pays 35/28.75/22.5/16.25/10% over years 1&ndash;5; bands B and C 30/25/20/15/10%; EV and PHEV get nothing until year 5, then 30% to 10% by year 10. duty<sub>out</sub> = 70% BCD + 40% AIDC. Pool = published total &times; year-one band share (34/33/33%), interpolated through 1,00,000 &rarr; 1,07,500 &rarr; 1,30,000 &rarr; 1,60,000.</dd></div>
-        <div><dt>Sample</dt><dd>&euro;45,000 CIF at Rs 100, 1,998 cc petrol, 4,700 mm, year 1. GST 40%; AIDC triggers at US$52,200. In-quota duty 30% = Rs 13,50,000; IGST 40% of Rs 58,50,000 = Rs 23,40,000; landed Rs 81,90,000. Out of quota: duty 110% = Rs 49,50,000; IGST Rs 37,80,000; landed Rs 1,32,30,000. The slot is worth Rs 50,40,000. Band B pool 33,000; 31,000 claimed leaves 2,000, so 500 of 2,500 planned cars pay out &mdash; Rs 2,52,00,00,000 unrecoverable. Year 5 at 10%: landed Rs 69,30,000.</dd></div>
-        <div><dt>Risk</dt><dd>Two credible quota numbers, both printed and attributed (Council 250,000; Autocar India 1,00,000 &rarr; 1,60,000) and the transition length is disputed between Indian and EU officials (Reuters, 27 Jan 2026). No price promise, no carmaker named. Quota allocation between importers is not public and the page says so.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/eu-car-quota-ladder/">Open build</a>
-        <a href="/builds/tools/eu-car-quota-ladder/spec.md">Spec</a>
-        <a href="/builds/tools/eu-car-quota-ladder/draft.md">Draft</a>
-        <a href="/builds/tools/eu-car-quota-ladder/meta.json">meta.json</a>
-        <a href="/designs/layouts/eu-car-quota-ladder/">Design</a></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head"><h2>The EU FTA price clock &mdash; what a &euro;50,000 car costs at the port, year by year</h2><span class="pill">staging</span></div>
-      <p class="concept">The EU FTA price clock &mdash; what a &euro;50,000 car and a &euro;20 wine cost when the duty actually falls (skmtools). India and the EU signed on 16 December 2026; the car duty falls 110% &rarr; 30% &rarr; 25% &rarr; 20% &rarr; 15% &rarr; 10% over five years from entry into force, inside an annual quota, and wine falls once after seven years. Enter a CIF value and the page prints the landed cost at the Indian port in every year of the schedule, with every line of the arithmetic shown.</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/eu-fta-car-price-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2027-04-15 (refresh at European Parliament consent, Council adoption, entry into force)</dd></div>
-        <div><dt>Computes</dt><dd>CIF<sub>inr</sub> = CIF<sub>eur</sub> &times; FX &middot; AV = CIF &times; 1.01 &middot; duty(y) = AV &times; d(y) &middot; IGST = (AV + duty) &times; g &middot; landed(y) = AV + duty(y) + IGST(y) &middot; saving(y) = landed(0) &minus; landed(y). d(0) = 110% above the US$40,000 CIF line, else 77%. d(y) for y = 1&hellip;5 from Annex 2-A TRQ Cars: 35/28.75/22.5/16.25/10% in the &euro;15&ndash;35k band, 30/25/20/15/10% above &euro;35k, no concession below &euro;15k. Wine duty = CIF &times; r, r = 150% today, then 30% (&euro;2.50&ndash;10) or 20% (above &euro;10) after year 7; headroom = CIF &times; (150% &minus; r)</dd></div>
-        <div><dt>Sample</dt><dd>&euro;50,000 CIF at Rs 98.5785 (ECB, 16 Dec 2026), IGST 40%. CIF = Rs 49,29,000; AV = &times;1.01 = Rs 49,78,290; duty 110% = Rs 54,76,119; IGST 40% of (Rs 49,78,290 + Rs 54,76,119) = Rs 41,81,763.60; landed Rs 1,46,36,172.60. Year 1 at 30%: duty Rs 14,93,487, landed Rs 90,60,487.80, saving Rs 55,75,684.80 (38.10%). Year 5 at 10%: duty Rs 4,97,829, landed Rs 76,66,566.60, saving Rs 69,69,606.00 (47.62%). Worst reading (AIDC kept, year 1 = 70%): landed Rs 1,18,48,330.20. Wine &euro;20: duty &euro;30.00 &rarr; &euro;4.00, headroom &euro;26.00. Self-check on load asserts 6/6.</dd></div>
-        <div><dt>Risk</dt><dd>No price promise: duty is not retail price, and the quota caps eligibility. The quota figure is contested &mdash; EU Council 2,50,000, schedule and Indian reporting 1,00,000 &rarr; 1,60,000 &mdash; both printed with attribution. No carmaker is named or said to be cutting prices.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/eu-fta-car-price-clock/">Open build</a>
-        <a href="/builds/tools/eu-fta-car-price-clock/spec.md">Spec</a>
-        <a href="/builds/tools/eu-fta-car-price-clock/draft.md">Draft</a>
-        <a href="/builds/tools/eu-fta-car-price-clock/meta.json">meta.json</a>
-        <a href="/designs/layouts/eu-fta-car-price-clock/">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>SBI moved two benchmarks by 50 basis points and seven by 10 &mdash; the same &#8377;50 lakh loan, five times apart</h2><span class="pill">staging</span></div>
-      <p class="concept">SBI raised EBLR 8.15% &rarr; 8.65% and RLLR 7.75% &rarr; 8.25%, but moved its seven MCLR tenures by only 10&ndash;15 bps, effective 15 December 2026. Pick your benchmark line, outstanding principal, months left and next reset date: the page runs the same loan against all ten benchmark lines, prints the EMI before and after, the months added if you hold the EMI, the extra interest either way, and the days you still pay the old rate &mdash; then shows every intermediate step of the formula (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-reset-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-05 (then refresh at the 3&ndash;5 Feb 2027 MPC)</dd></div>
-        <div><dt>Computes</dt><dd>EMI = P &times; r &times; (1+r)<sup>n</sup> / ((1+r)<sup>n</sup> &minus; 1), r = annual &divide; 1200 &middot; months to clear at the new rate with the old EMI n&prime; = &minus;ln(1 &minus; P&middot;r&prime;/EMI) / ln(1+r&prime;) &middot; extra, tenure held = (EMI&prime; &minus; EMI) &times; n &middot; extra, EMI held = EMI &times; (n&prime; &minus; n) &middot; board row = the same loan re-priced at each benchmark, spread held constant</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;50,00,000 over 240 months, 1-year MCLR 8.85% &rarr; 8.95%: EMI <b>&#8377;44,505</b> &rarr; <b>&#8377;44,826</b>, <b>+&#8377;321/month</b>, &#8377;76,934 extra over the term; hold the EMI and it clears in 244.89 months, <b>+5 months</b>, &#8377;2,17,435 more paid. Same loan on EBLR 8.15% &rarr; 8.65%: &#8377;42,290 &rarr; &#8377;43,867, <b>+&#8377;1,577/month</b>. Weights at the sample point: 1 bp &rarr; +&#8377;32.11/month, &#8377;1 lakh principal &rarr; +&#8377;896.51/month, 12 more months &rarr; &minus;&#8377;759.46/month</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/sbi-reset-board/">Open build</a>
-        <a href="/builds/tools/sbi-reset-board/spec.md">Spec</a>
-        <a href="/builds/tools/sbi-reset-board/draft.md">Draft</a>
-        <a href="/builds/tools/sbi-reset-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/sbi-reset-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Seven roll schedules, four dates each &mdash; and the one number that changes every day</h2><span class="pill">staging</span></div>
-      <p class="concept">The Commission's 15 October 2026 letter put 17 states and union territories on one schedule; two of them have since moved, six more are on a 4 November schedule, and five states have published nothing at all. Pick a state and the page prints its draft-roll date, the last day for a claim or objection, the disposal date and the final-roll date, with the days left in the window, the share of the window already gone, and a published act-now index of 0.5 &times; proximity + 0.3 &times; openness + 0.2 &times; buffer pressure. Uttar Pradesh closes today, 16 December 2026; West Bengal runs to 14 January 2027 (digipincode-india)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/electoral-roll-deadline/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-02-08 (West Bengal's final roll)</dd></div>
-        <div><dt>Computes</dt><dd>days_left = milestone &minus; today in calendar days at local midnight &middot; used% = elapsed &divide; (elapsed + days_left) &times; 100 &middot; index = 0.5 &times; proximity + 0.3 &times; openness + 0.2 &times; buffer, proximity = 100 &times; max(0, 1 &minus; |days_left|/30), openness = 100 while days_left &ge; 0 else 0, buffer = 100 &times; max(0, 1 &minus; (final &minus; close)/45)</dd></div>
-        <div><dt>Sample</dt><dd>Karnataka read on 2026-12-16, claims 1&ndash;31 Dec 2026, final roll 20 Jan 2027: elapsed 15, days_left 15 &rarr; used 15&divide;30 = <b>50.0%</b>; buffer 20 d; proximity 100&times;(1&minus;0.5) = <b>50.0</b>, openness <b>100</b>, buffer 100&times;(1&minus;0.444) = <b>55.6</b> &rarr; 0.5&times;50.0 + 0.3&times;100 + 0.2&times;55.6 = 25.0 + 30.0 + 11.1 = <b>66.1 &rarr; 66/100</b>. Uttar Pradesh the same day: days_left 0, buffer 19 &rarr; 50 + 30 + 11.6 = <b>91.6 &rarr; 92/100</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/sir-roll-deadline-board/">Open build</a>
-        <a href="/builds/trackers/sir-roll-deadline-board/spec.md">Spec</a>
-        <a href="/builds/trackers/sir-roll-deadline-board/draft.md">Draft</a>
-        <a href="/builds/trackers/sir-roll-deadline-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/sir-roll-deadline-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>777 days at 6.75%, or five years at 6.05% &mdash; SBI's own two numbers, to the rupee</h2><span class="pill">staging</span></div>
-      <p class="concept">SBI introduced Sapta Nidhi-777 at 6.75% on 15 December 2026 and left its five-year card rate at 6.05%. Enter an amount and a category: the page prices every SBI tenor with quarterly compounding on completed quarters, prints the effective annual yield and the real yield after November's 6.17% CPI, then solves the reinvestment rate the 444-day Amrit Vrishti needs on the 333 days in between to beat the 777-day scheme &mdash; and shows SBI mid-table against four banks that moved in the same fortnight (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-777-day-fd-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2027-01-15 (then refresh at the February 2027 MPC)</dd></div>
-        <div><dt>Computes</dt><dd>M = P &times; (1 + r/400)<sup>q</sup> &times; (1 + (r/100) &times; rem/365), q = floor(days/91.25), rem = days &minus; 91.25q &middot; y = (M/P)<sup>365/days</sup> &minus; 1 &middot; real = (1+y)/(1+0.0617) &minus; 1 &middot; break-even b solved by bisection so maturity(M444, b, 333) = M777</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;5,00,000, general, 777 days at 6.75%: q = 8, rem = 47 &rarr; 5,00,000 &times; 1.016875<sup>8</sup> &times; (1 + 0.0675 &times; 47/365) = 5,00,000 &times; 1.14324829 &times; 1.00869178 = <b>&#8377;5,76,592.58</b>, interest &#8377;76,592.58, y = <b>6.9245%</b>, real <b>+0.7107%</b>. Same 777 days at 6.05% = &#8377;5,68,194, so <b>&#8377;8,399</b> ahead. Break-even vs Amrit Vrishti-444 (&#8377;5,41,451.44) = <b>6.9485%</b>; the check line reprints &#8377;5,76,592.58 at that rate. Weights: +&#8377;1 lakh &rarr; +&#8377;15,318.52; 1 bp &rarr; &#8377;120.78; 1 day &rarr; &#8377;105.71; senior +50 bps &rarr; +&#8377;6,066.36</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/sbi-777-day-fd-calculator/">Open build</a>
-        <a href="/builds/tools/sbi-777-day-fd-calculator/spec.md">Spec</a>
-        <a href="/builds/tools/sbi-777-day-fd-calculator/draft.md">Draft</a>
-        <a href="/builds/tools/sbi-777-day-fd-calculator/meta.json">meta.json</a>
-        <a href="/designs/layouts/sbi-777-day-fd-calculator/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Delhi's circle rates rose 20% after 12 years &mdash; the registry-bill delta, to the rupee</h2><span class="pill">staging</span></div>
-      <p class="concept">The Delhi cabinet approved a 20% circle rate rise for categories A&ndash;G and 10% for H on 15 December 2026, the first residential revision since 2014, effective from a notification date nobody has published. Pick the category, area, property type and buyer: the page prints the stamp duty and registration bill on the 2014 table and on the revised table, the difference, and the case every news story missed &mdash; a price already above the circle rate makes the delta zero (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/delhi-circle-rate-delta/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-15 (then flip to the notified date and add the 1 April 2027 escalator)</dd></div>
-        <div><dt>Computes</dt><dd>circle_value = area &times; land_rate[cat] &middot; built-up = area &times; land_rate + covered &times; construction_rate[cat, use] &middot; flat &le;4 storeys = plinth &times; flat_rate[band] (&times; 1.10&ndash;1.25 private) &middot; base = max(price, circle_value) &middot; bill = base &times; (stamp + 1%) + &#8377;100 &middot; stamp = 6% male / 4% female / 5% joint &middot; delta = bill(revised) &minus; bill(2014)</dd></div>
-        <div><dt>Sample</dt><dd>Category D, vacant plot, 200 sq m, male buyer: 200 &times; 1,27,680 = <b>&#8377;2,55,36,000</b> &rarr; bill 2,55,36,000 &times; 7% + 100 = <b>&#8377;17,87,620</b>; revised 200 &times; 1,53,216 = <b>&#8377;3,06,43,200</b> &rarr; bill <b>&#8377;21,45,124</b>; <b>delta &#8377;3,57,504</b>, exactly 20% of the old bill. Same 200 sq m in category H: &#8377;32,592. In category A: &#8377;21,67,200. A 60 sq m DDA flat: &#8377;55,642. Price at &#8377;5 crore, or a flat above four storeys: &#8377;0</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/delhi-circle-rate-delta/">Open build</a>
-        <a href="/builds/tools/delhi-circle-rate-delta/spec.md">Spec</a>
-        <a href="/builds/tools/delhi-circle-rate-delta/draft.md">Draft</a>
-        <a href="/builds/tools/delhi-circle-rate-delta/meta.json">meta.json</a>
-        <a href="/designs/layouts/delhi-circle-rate-delta/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Delhi's 99 services now have a deadline &mdash; the clock and the &#8377;250 a day</h2><span class="pill">staging</span></div>
-      <p class="concept">The IT department notified 1&ndash;82 day limits for 99 Delhi services on 14 December 2026 under Delhi Act No. 10 of 2026. Enter the limit and the date your complete application was received: the page prints the statutory deadline, days over, the &#8377;250-a-day penalty capped at &#8377;5,000 on day 20, and the date the appeal is deemed filed (rationcardofficernearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/delhi-service-deadline/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-12-14 (the Act has no expiry)</dd></div>
-        <div><dt>Computes</dt><dd>D = R + L &middot; U = C &minus; R &middot; O = max(0, U &minus; L) &middot; P = min(250 &times; O, 5000) &middot; A = D + 1 &middot; decision due A + 30</dd></div>
-        <div><dt>Sample</dt><dd>L = 7 (Hindu Marriage Act registration), R = 2026-12-01, C = 2026-12-15 &rarr; deadline <b>8 Dec 2026</b>, U = 14, O = 14 &minus; 7 = 7, P = min(250 &times; 7, 5000) = <b>&#8377;1,750</b>, appeal deemed filed 9 Dec 2026, Authority decision due 8 Jan 2027. At the 82-day limit the same application has <b>68 days left</b> and &#8377;0 accrued</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/delhi-service-deadline-clock/">Open build</a>
-        <a href="/builds/tools/delhi-service-deadline-clock/spec.md">Spec</a>
-        <a href="/builds/tools/delhi-service-deadline-clock/draft.md">Draft</a>
-        <a href="/builds/tools/delhi-service-deadline-clock/meta.json">meta.json</a>
-        <a href="/designs/layouts/delhi-service-deadline-clock/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AI visibility error bars &mdash; what your citation rate can actually resolve</h2><span class="pill">staging</span></div>
-      <p class="concept">Six tools now sell a citation rate for AI answers and none of them prints the error bar. Google's own AI impression share arrives in 20-point bands, so a 4.5%&rarr;7.3% gain is invisible in its report. Load a published plan &mdash; Peec $95, Scrunch $250, Otterly $29, Profound trial, AthenaHQ $295 &mdash; or type your own prompts, engines and answer cap: the page prints the 95% interval, the smallest detectable lift, how much of the advertised grid is actually sampled, and every substitution in the working (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-error-bars/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-29 (then a quarterly price re-read)</dd></div>
-        <div><dt>Computes</dt><dd>grid = prompts &times; engines &times; runs &middot; n = min(grid, cap) &middot; SE = &radic;(p(1&minus;p)/n) &middot; MOE&#8329;&#8325; = 1.96 &times; SE &middot; MDD&#8328;&#8320; = 2.80 &times; &radic;(2p(1&minus;p)/n) &middot; Google band half-width = 10 points</dd></div>
-        <div><dt>Sample</dt><dd>50 prompts &times; 3 engines &times; 30 runs = <b>4,500 answers</b>; cap 4,500 &rarr; n = 4,500; p = 0.34 &rarr; SE = &radic;(0.2244 &divide; 4500) = 0.007062; MOE = 1.96 &times; 0.007062 = <b>&plusmn;1.384 points</b>, so 34.00% is really <b>32.62&ndash;35.38%</b>; MDD = 2.80 &times; &radic;(0.4488 &divide; 4500) = <b>2.796 points</b>; 10 &divide; 1.384 = <b>7.23&times; finer</b> than Google's band. Scrunch Core needs 15,000 against a 5,000 cap &mdash; <b>33.3% sampled</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-error-bars/">Open build</a>
-        <a href="/builds/tools/ai-visibility-error-bars/spec.md">Spec</a>
-        <a href="/builds/tools/ai-visibility-error-bars/draft.md">Draft</a>
-        <a href="/builds/tools/ai-visibility-error-bars/meta.json">meta.json</a>
-        <a href="/designs/layouts/ai-visibility-error-bars/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The ₹1-a-litre test &mdash; how far Brent must fall before the pump price can move</h2><span class="pill">staging</span></div>
-      <p class="concept">Brent is $85.39 and Delhi petrol is still ₹102.12, unchanged for 204 days. Type your own crude price, rupee rate, breakeven and VAT: the page prints the paise per dollar, the Brent level at which a ₹1 a litre cut becomes affordable, a $75&ndash;$105 ladder, the EBITDA cost of a rupee to IOC, BPCL and HPCL, and every line of the working. At $85.39 a ₹1 cut is affordable by ₹0.11; the threshold is $85.55 (petrolpumpsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-cut-threshold/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2026-12-31 (then refresh weekly as a rate calendar)</dd></div>
-        <div><dt>Computes</dt><dd>k = FX &divide; 158.987 &middot; pumpPer$1 = k &times; (1 + VAT%) &middot; $ per ₹1 cut = 1 &divide; pumpPer$1 &middot; margin = (breakeven &minus; Brent) &times; k &middot; affordable cut = margin &times; (1 + VAT%) &middot; threshold Brent = breakeven &minus; $ per ₹1 cut</dd></div>
-        <div><dt>Sample</dt><dd>Brent $85.39, ₹92.1225/$, breakeven $87.00, Delhi petrol VAT 19.397%: k = 0.579434; &times; 1.193970 = <b>₹0.6918 at the pump per $1</b>; 1 &divide; 0.691827 = <b>$1.4454 per ₹1 cut</b>; threshold 87.00 &minus; 1.4454 = <b>$85.5546</b>; margin (87.00 &minus; 85.39) &times; 0.579434 = ₹0.9329; affordable cut = <b>₹1.1139</b> &mdash; a ₹1 cut clears by <b>₹0.11</b>. At Friday's $84.77 close it was <b>₹1.5428</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/petrol-price-cut-threshold/">Open build</a>
-        <a href="/builds/tools/petrol-price-cut-threshold/spec.md">Spec</a>
-        <a href="/builds/tools/petrol-price-cut-threshold/draft.md">Draft</a>
-        <a href="/builds/tools/petrol-price-cut-threshold/meta.json">meta.json</a>
-        <a href="/designs/layouts/petrol-price-cut-threshold/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The real-rate board &mdash; what a deposit earns after inflation and tax</h2><span class="pill">staging</span></div>
-      <p class="concept">CPI printed 6.17% on 14 December 2026, the second month above the RBI's ceiling, ten days after the repo went to 6.00%. Type your own deposit rate, tax slab and amount: the page prints the exact real return, the nominal rate you need to break even, the rupees of purchasing power at stake, a 13-rate &times; 4-slab board and the working line by line. At a 30% slab a 7% deposit returns &minus;1.20% real and needs 8.81% to stand still (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/real-rate-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-12 (next CPI print &mdash; refresh, do not retire)</dd></div>
-        <div><dt>Computes</dt><dd>n&prime; = n &times; (1 &minus; t); real = (1 + n&prime;) &divide; (1 + i) &minus; 1 (exact Fisher, not n &minus; i); break-even n* = i &divide; (1 &minus; t); value V = P &times; [(1 + n&prime;) &divide; (1 + i)]^y</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;5,00,000 at 7.00%, 30% slab, CPI 6.17%, 1 year: n&prime; = 4.90%; 1.0490 &divide; 1.0617 &minus; 1 = <b>&minus;1.20%</b>; break-even 6.17 &divide; 0.70 = <b>8.81%</b>; V = <b>&#8377;4,94,019</b>, a shortfall of <b>&#8377;5,981</b> (&#8377;1,196 per &#8377;1 lakh). Same 7% at a 0% slab = <b>+0.78%</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/real-rate-board/">Open build</a>
-        <a href="/builds/tools/real-rate-board/spec.md">Spec</a>
-        <a href="/builds/tools/real-rate-board/draft.md">Draft</a>
-        <a href="/builds/tools/real-rate-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/real-rate-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AI visibility price index &mdash; eleven plans in rupees per 1,000 AI answers</h2><span class="pill">staging</span></div>
-      <p class="concept">Four vendors, four billing units &mdash; prompts, credits, checks, responses &mdash; and one exchange rate. Set your prompts, engines and check frequency; the page prices all eleven published AI-visibility plans at your volume, prints the five lines of arithmetic, and flags the plans that cannot hold your volume on one subscription. At 25 prompts across 4 engines the covering plans spread 8.25&times; (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-price-index/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-13 (prices go stale)</dd></div>
-        <div><dt>Computes</dt><dd>A = prompts &times; engines &times; checks; cost_usd = published price when allowance C &ge; A, else price + overage &times; (A &minus; C) when an overage is published, else price &times; ceil(A &divide; C) as a flagged estimate; cost_inr = cost_usd &times; 92.5412; &#8377;/1,000 = cost_inr &divide; A &times; 1,000; fit = 0.55 &times; cost_score + 0.30 &times; engine_score + 0.15 &times; trial_score</dd></div>
-        <div><dt>Sample</dt><dd>25 prompts &times; 4 engines &times; 30 = 3,000 answers/month. Ahrefs Basic: $50 + 500 &times; $0.020 = $60; &times; 92.5412 = <b>&#8377;5,552.47</b>; &divide; 3,000 &times; 1,000 = <b>&#8377;1,850.82</b> per 1,000; fit 0.55 &times; 100 + 0.30 &times; 100 + 0.15 &times; 0 = <b>85.00</b>. Dearest covering plan Peec Advanced: &#8377;45,807.89 &rarr; &#8377;15,269.30. Spread <b>8.25&times;</b></dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-price-index/">Open build</a>
-        <a href="/builds/tools/ai-visibility-price-index/spec.md">Spec</a>
-        <a href="/builds/tools/ai-visibility-price-index/draft.md">Draft</a>
-        <a href="/builds/tools/ai-visibility-price-index/meta.json">meta.json</a>
-        <a href="/designs/layouts/ai-visibility-price-index/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The 8th CPC fitment ladder &mdash; what each proposed factor does to your basic pay</h2><span class="pill">staging</span></div>
-      <p class="concept">Seven fitment factors are being quoted for the 8th Pay Commission, from MOFSL's 1.50 to IRTSA's 4.38, and none is approved. Enter your 7th CPC basic pay or basic pension; the page multiplies it by every published factor, divides by 1 plus the DA you already draw, and prints the real change in today's money &mdash; plus the break-even factor, which at the statutory 63% DA is 1.63 (NEW NICHE &rarr; skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; first promotion to <code>skmtools</code> <code>/eighth-cpc-fitment-factor-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-05-03 (report deadline)</dd></div>
-        <div><dt>Computes</dt><dd>M = 1 + DA/100; revised = F &times; basic; realBasic = revised &divide; M; realPct = F &divide; M &minus; 1; realGain = realBasic &minus; basic; break-even F = M</dd></div>
-        <div><dt>Sample</dt><dd>&#8377;44,900 at DA 63% &rarr; 1.83 &times; 44,900 = <b>&#8377;82,167</b>; &divide;1.63 = &#8377;50,409.20 in today's money; <b>+12.27% real</b>, +&#8377;5,509.20 a month; break-even <b>1.63</b>; 1.50 = &minus;7.98%</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/eighth-cpc-fitment-ladder/">Open build</a>
-        <a href="/builds/tools/eighth-cpc-fitment-ladder/spec.md">Spec</a>
-        <a href="/builds/tools/eighth-cpc-fitment-ladder/draft.md">Draft</a>
-        <a href="/builds/tools/eighth-cpc-fitment-ladder/meta.json">meta.json</a>
-        <a href="/designs/layouts/eighth-cpc-fitment-ladder/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Which app pays at that charger &mdash; EV cost by network and city</h2><span class="pill">staging</span></div>
-      <p class="concept">Fourteen Indian charging networks publish a DC price and none of them shares an app. Enter a battery, a state of charge and a city; the board prices the same charge at every network that lists a tariff there, ranks them in rupees, and names the app you have to install to pay at each one &mdash; with eight payment apps left honestly marked unverified rather than guessed (EVchargersnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-cost/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2027-06-30</dd></div>
-        <div><dt>Computes</dt><dd>E = batt &times; (to &minus; from) &divide; 100; cost = E &times; city-median &#8377;/kWh (all-India median when a city lists fewer than three prices); &times;1.18 on GST; minutes = 60 &times; E &divide; kW; delta to the cheapest row</dd></div>
-        <div><dt>Sample</dt><dd>45 kWh, 20&rarr;80%, Bengaluru, 60 kW &rarr; 27.0 kWh; BPCL 27 &times; 14.00 = <b>&#8377;378.00</b> cheapest; BLT 27 &times; 24.58 = &#8377;663.66 dearest; spread <b>&#8377;285.66</b>; 27 min at 60 kW; home &#8377;162&ndash;&#8377;216</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ev-charger-app-board/">Open build</a>
-        <a href="/builds/tools/ev-charger-app-board/spec.md">Spec</a>
-        <a href="/builds/tools/ev-charger-app-board/draft.md">Draft</a>
-        <a href="/builds/tools/ev-charger-app-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/ev-charger-app-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>One geriatrician for every 560,000 people over 65 &mdash; the elder-care gap calculator</h2><span class="pill">staging</span></div>
-      <p class="concept">India has fewer than 200 MD geriatricians for about 112 million people aged 65 and over, and trains 50&ndash;75 a year. Enter a population, a benchmark and a training rate; the page prints all ten steps of the sum, and shows why the shortfall is a fact about the benchmark as much as about the country (NEW NICHE &rarr; skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> (elder-care directory) &rarr; first promotion to <code>skmtools</code> <code>/geriatrician-shortage-india/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-06-30</dd></div>
-        <div><dt>Computes</dt><dd>ratio = P65 &divide; G; required = ceil(P65 &divide; B); shortfall = required &minus; G; net = trained &minus; retirements; years = shortfall &divide; net (never when net &le; 0); per-year needed to close by 2050 = shortfall &divide; 24 + retirements</dd></div>
-        <div><dt>Sample</dt><dd>112,000,000 aged 65+, 200 specialists, 1 per 8,000, 62.5 trained a year, 0% retirement &rarr; 560,000 per specialist; 14,000 required; <b>13,800 short</b>; 13,800 &divide; 62.5 = <b>220.8 years</b>; 575 a year to close by 2050 = 9.2&times; current output; at the 340 m 2050 scenario, 677 years</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/elder-care-geriatrician-gap/">Open build</a>
-        <a href="/builds/tools/elder-care-geriatrician-gap/spec.md">Spec</a>
-        <a href="/builds/tools/elder-care-geriatrician-gap/draft.md">Draft</a>
-        <a href="/builds/tools/elder-care-geriatrician-gap/meta.json">meta.json</a>
-        <a href="/designs/layouts/elder-care-geriatrician-gap/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>AI price quote check — what the model says you charge</h2><span class="pill">staging</span></div>
-      <p class="concept">On 8 December a researcher showed that AI agents asked for an unpublished number guess it first, then search for pages that agree. A shop does not care about the mechanism; it cares that a customer arrives holding a price it never set. Paste five AI answers about your business and get a 0&ndash;100 Quote Integrity Score (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/quote-integrity-check/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-10</dd></div>
-        <div><dt>Computes</dt><dd>drift = (quoted &minus; published) / published &times; 100; PASS within 10%, WARN to 25%, FAIL beyond or when no price is stated; score = 100 &times; &Sigma;(w &times; score), weights 0.30 / 0.20 / 0.20 / 0.15 / 0.15; weighted drift over priced questions; anchors overwritten = questions past 10%</dd></div>
-        <div><dt>Sample</dt><dd>published &#8377;1,200; answers &#8377;999, &#8377;1,100, &#8377;1,450, &#8377;1,000 and none: drifts &minus;16.75% / &minus;8.33% / +20.83% / &minus;16.67% / none &rarr; 0.15 + 0.20 + 0.10 + 0.075 + 0 = 0.525 &rarr; <b>52.5, leaking</b>; weighted drift 13.3575 / 0.85 = 15.72%; 3 anchors overwritten</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/ai-quote-integrity-check/">Open build</a>
-        <a href="/builds/tools/ai-quote-integrity-check/spec.md">Spec</a>
-        <a href="/builds/tools/ai-quote-integrity-check/draft.md">Draft</a>
-        <a href="/builds/tools/ai-quote-integrity-check/meta.json">meta.json</a>
-        <a href="/designs/layouts/ai-quote-integrity-check/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Section 425 interest — what a missed 15 December instalment costs</h2><span class="pill">staging</span></div>
-      <p class="concept">The 15 December 2026 instalment is 75% of the year's tax, cumulative, and it is the first December instalment under the Income-tax Act 2025. Section 425 (old 234C) charges 3% of the shortfall at each of the June, September and December dates — and December has no 12%/36% tolerance margin (skmtools)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 41/45</dd></div>
-        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-interest-calculator/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>req_i = pct_i &times; T (0.15 / 0.45 / 0.75 / 1.00, s.408(1)); short_i = max(0, req_i &minus; paid_i); interest 3% of each shortfall at June, September and December, 1% at March; June and September waived when 12% / 36% of T is paid (s.425(2)); presumptive keeps the March row only (s.425(3))</dd></div>
-        <div><dt>Sample</dt><dd>T 5,00,000, paid 50,000 / 1,50,000 / 2,00,000: June short 25,000 &rarr; 750 (10% &lt; 12% harbour); September short 75,000 &rarr; 2,250 (30% &lt; 36%); December short 1,75,000 &rarr; 5,250; March cleared &rarr; 0. Total 8,250, with 1,75,000 still due on 15 December.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/advance-tax-425-interest/">Open build</a>
-        <a href="/builds/tools/advance-tax-425-interest/spec.md">Spec</a>
-        <a href="/builds/tools/advance-tax-425-interest/draft.md">Draft</a>
-        <a href="/builds/tools/advance-tax-425-interest/meta.json">meta.json</a>
-        <a href="/designs/layouts/advance-tax-425-interest/preview.html">Design</a></p>
-    </article>
-
-    <article class="card">
-      <div class="card-head"><h2>NEET UG 2027 mode clock — online or offline, and how many CBT centres it needs</h2><span class="pill">staging</span></div>
-      <p class="concept">On 11 December the Education Minister gave himself seven to ten days to decide whether NEET goes online. This page holds the clock, and the centre arithmetic that decides it (examstatus)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/neet-ug-2027-mode-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2026-12-21</dd></div>
-        <div><dt>Computes</dt><dd>centres = ceil(candidates / (seats_per_centre x shifts_per_day x exam_days)); gap = centres - paper_centres_2026; load = candidates / (centres x shifts x days); seats default 198.3 = 1304653 / 658 / 10 from NTA's JEE Main 2026 S1 releases; day = 2026-12-21 - today</dd></div>
-        <div><dt>Sample</dt><dd>2,279,000 candidates, 198 seats, 2 shifts, 1 day: capacity 198 x 2 x 1 = 396; 2,279,000 / 396 = 5,755.05 &rarr; 5,756 centres; 5,756 - 5,440 paper centres = +316 rooms (+5.8%); load 2,279,000 / (5,756 x 2) = 198.0 a centre-shift; two days 2,878, three days 1,919; clock 21 Dec - 12 Dec = 9 days left.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/neet-2027-mode-clock/">Open build</a>
-        <a href="/builds/tools/neet-2027-mode-clock/spec.md">Spec</a>
-        <a href="/builds/tools/neet-2027-mode-clock/draft.md">Draft</a>
-        <a href="/builds/tools/neet-2027-mode-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The pump pass-through clock — what Brent's 6% slide is worth per litre</h2><span class="pill">staging</span></div>
-      <p class="concept">The $85 line was crossed — Brent slipped below $85 on 11 December, its lowest since August, and the pump price has not moved (petrolpumpsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-pass-through-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-26</dd></div>
-        <div><dt>Computes</dt><dd>pre_tax = (brent_then - brent_now) / 158.987294928 x usd_inr; at_pump = pre_tax x (1 + vat/100); tank = at_pump x litres; month = tank x fills; new_rsp = rsp - at_pump; crude_per_litre = brent_now / 158.987294928 x usd_inr; day = today - 2026-12-11</dd></div>
-        <div><dt>Sample</dt><dd>Brent 90.18 -&gt; 84.77, USD/INR 92.7024, Delhi VAT 19.40%, 45-litre tank, 4 fills, pump Rs 102.12 -&gt; pre-tax (5.41 / 158.987294928) x 92.7024 = Rs 3.1545/l; at the pump 3.1545 x 1.1940 = Rs 3.7664/l; one tank Rs 169; a month Rs 678; a year Rs 8,135; new Delhi price Rs 98.35; crude in a litre Rs 49.43 = 48.4% of the pump price; clock = day 1 of 15.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/pump-pass-through-clock/">Open build</a>
-        <a href="/builds/tools/pump-pass-through-clock/spec.md">Spec</a>
-        <a href="/builds/tools/pump-pass-through-clock/draft.md">Draft</a>
-        <a href="/builds/tools/pump-pass-through-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The CNG price ladder</h2><span class="pill">staging</span></div>
-      <p class="concept">The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW &middot; 40/45</dd></div>
-        <div><dt>Target</dt><dd><code>cngpumpsnearme</code> &rarr; <code>/cng-price-hike-december-2026/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-29</dd></div>
-        <div><dt>Computes</dt><dd>cng_per_km = cng_price / cng_km_per_kg; petrol_per_km = petrol_price / petrol_km_per_l; saving_per_km = the difference; monthly_saving = saving_per_km x km_per_month; hike_cost = hike_per_kg x (km_per_month / cng_km_per_kg); break_even_km = cng_premium / saving_per_km</dd></div>
-        <div><dt>Sample</dt><dd>Mumbai, CNG 91.50/kg, petrol 111.21/l, 25 km/kg, 18 km/l, 1,200 km a month, hike 1.50/kg, premium 85,000 -&gt; 3.6600 and 6.1783 per km, gap 2.5183 x 1,200 = 3,022 a month; 48.0 kg a month so the hike costs 72 a month and 864 a year (1.64% of the bill); break-even 85,000 / 2.5183 = 33,752 km, 28.1 months.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/cng-price-ladder/">Open build</a>
-        <a href="/builds/tools/cng-price-ladder/spec.md">Spec</a>
-        <a href="/builds/tools/cng-price-ladder/draft.md">Draft</a>
-        <a href="/builds/tools/cng-price-ladder/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>Aadhaar document rule checker — what to carry, what it costs, how many trips</h2><span class="pill">staging</span></div>
-      <p class="concept">Marriage certificate, QR birth certificate, no PAN - the December 2026 Aadhaar document rules, sorted by the change you need (digipincode-india)</p>
+      <p class="concept">Marriage certificate, QR birth certificate, no PAN — the December 2026 Aadhaar document rules, sorted by the change you need (digipincode-india)</p>
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/aadhaar-document-rule-checker/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-26</dd></div>
-        <div><dt>Computes</dt><dd>required_weight = sum of the weight of every document the chosen case needs (List IV proof 1.0, secondary photo ID 1.0, affidavit 1.5, Gazette 2.0; the counter form is a note, not a checklist item). readiness_% = 100 x held_weight / required_weight. fee = the applicable UIDAI charge-sheet line (demographic 75 separate, address 50 online vs 75 centre, document update 0 to 14 Jun 2027 vs 75, biometric 125, enrolment 0). trips = 1 + (anything missing ? 1 : 0) + (name change and two name updates already used ? 1 : 0).</dd></div>
-        <div><dt>Sample</dt><dd>Surname after marriage, 18+, certificate has no photograph, no name updates used, certificate and old-name photo ID in hand: required = 1.0 + 1.0 + 1.5 = 3.5; held = 2.0; readiness = 100 x 2.0 / 3.5 = 57.1%; fee = Rs 75; trips = 1 + 1 = 2. Second run, Gazette case with two name updates already used and only the Gazette in hand: 100 x 2.0 / 3.0 = 66.7%, Rs 75, trips 3.</dd></div>
+        <div><dt>Computes</dt><dd>required_weight = sum of weight(d) for every document the chosen case needs, where a List IV proof document weighs 1.0, a secondary supporting photo ID weighs 1.0, an affidavit weighs 1.5 and a Gazette notification weighs 2.0 (the form at the counter weighs 0.25 and is shown as a note, not a checklist item). held_weight = sum of the weights the user ticks. readiness_% = 100 x held_weight / required_weight, to one decimal. fee = sum of the applicable UIDAI charge-sheet lines: demographic 75 when separate, address 50 online vs 75 at a centre, document update 0 through myAadhaar to 14 Jun 2027 vs 75 at a centre, biometric 125 (free as the first MBU at 5-7 and the first or second at 15-17), enrolment 0. trips = 1 + (missing &gt; 0 ? 1 : 0) + (name change and name updates already used &gt;= 2 ? 1 : 0).</dd></div>
+        <div><dt>Sample</dt><dd>Surname change after marriage, 18+, marriage certificate carries no photograph, no name updates used, user holds the certificate and an old-name photo ID. required = 1.0 + 1.0 + 1.5 = 3.5; held = 1.0 + 1.0 = 2.0; readiness = 100 x 2.0 / 3.5 = 57.1%; fee = Rs 75 (demographic update done separately); trips = 1 + 1 = 2. Verified by running the page's own script in Node against a stubbed DOM. Second run (Gazette case, two name updates already used, only the Gazette in hand): 100 x 2.0 / 3.0 = 66.7%, Rs 75, trips = 1 + 1 + 1 = 3.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/aadhaar-document-rule-checker/">Open build</a>
         <a href="/builds/tools/aadhaar-document-rule-checker/spec.md">Spec</a>
@@ -444,6 +69,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/aadhaar-fee-clock/spec.md">Spec</a>
         <a href="/builds/tools/aadhaar-fee-clock/draft.md">Draft</a>
         <a href="/builds/tools/aadhaar-fee-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Section 425 interest — what a missed 15 December instalment costs</h2><span class="pill">staging</span></div>
+      <p class="concept">Section 234C — what missing the 15 December instalment costs in interest (companion to the 75% board, skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/advance-tax-interest-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>T = tax due on returned income (s.425(5)); req_i = pct_i x T with pct 0.15 / 0.45 / 0.75 / 1.00 (s.408(1)); short_i = max(0, req_i - paid_i); interest_Jun = 0 if paid_Jun &gt;= 0.12T else 0.03 x short_Jun; interest_Sep = 0 if paid_Sep &gt;= 0.36T else 0.03 x short_Sep; interest_Dec = 0.03 x short_Dec (no harbour); interest_Mar = 0.01 x short_Mar; total = sum. Presumptive (s.58(2) Table Sl 1/3) keeps only the March row; resident senior citizen 60+ with no business income (s.403(3)) zeroes every row; T &lt; 10000 zeroes the page (s.404).</dd></div>
+        <div><dt>Sample</dt><dd>T 5,00,000, paid 50,000 / 1,50,000 / 2,00,000, March cleared. June req 0.15 x 5,00,000 = 75,000, short 25,000, paid 10% &lt; the 12% harbour, so 0.03 x 25,000 = 750. September req 2,25,000, short 75,000, paid 30% &lt; the 36% harbour, so 0.03 x 75,000 = 2,250. December req 3,75,000, short 1,75,000, 0.03 x 1,75,000 = 5,250. March req 5,00,000, paid 5,00,000, 0. Total 750 + 2,250 + 5,250 = 8,250, with 1,75,000 still due on 15 December. Second state: presumptive, T 3,00,000, nothing paid -&gt; 0.01 x 3,00,000 = 3,000 on the March row alone.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/advance-tax-425-interest/">Open build</a>
+        <a href="/builds/tools/advance-tax-425-interest/spec.md">Spec</a>
+        <a href="/builds/tools/advance-tax-425-interest/draft.md">Draft</a>
+        <a href="/builds/tools/advance-tax-425-interest/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>The 15 December board — advance tax, 75% cumulative</h2><span class="pill">staging</span></div>
@@ -481,7 +121,7 @@ footer a{color:var(--accent);text-decoration:none}
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-click-gap/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2027-03-31</dd></div>
         <div><dt>Computes</dt><dd>factor = share x 0.398; clicks_before_ai = clicks / (1 - factor); clicks_lost = clicks_before_ai - clicks; money_lost = clicks_lost x value_per_click. 0.398 is the click reduction on searches showing an AI Overview (Agarwal &amp; Sen RCT, 0.37 vs 0.62 clicks per search)</dd></div>
         <div><dt>Sample</dt><dd>120,000 impressions, 2,400 clicks (CTR 2.00%), 45% AI-answer share, Rs 18 a click: factor = 0.45 x 0.398 = 0.1791; clicks_before = 2400 / 0.8209 = 2923.62 -&gt; 2,924; lost = 524, which is 17.91% of 2,924; money = 524 x 18 = Rs 9,425 a month, Rs 1,13,102 a year</dd></div>
       </dl>
@@ -489,6 +129,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ai-click-gap/spec.md">Spec</a>
         <a href="/builds/tools/ai-click-gap/draft.md">Draft</a>
         <a href="/builds/tools/ai-click-gap/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The AI click haircut — what an AI answer takes off your clicks</h2><span class="pill">staging</span></div>
+      <p class="concept">Google pays $1B and lets schools turn AI Mode off — the opt-out list, and what it does to an Indian shop's clicks (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/ai-click-haircut/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-02-15</dd></div>
+        <div><dt>Computes</dt><dd>haircut H = A x h(pos); clicks lost L = I x A x CTR0 x h(pos); enquiries lost = L x R; rupees/month = L x R x V; extra impressions = I x H / (1 - H); CTR needed = CTR0 / (1 - H). h(pos) is the published Ahrefs position table (4 Feb 2026): 58.0 / 50.8 / 46.4 / 38.8 / 32.6 / 30.5 / 29.7 / 28.8 / 29.7 / 19.4 per cent for positions 1-10.</dd></div>
+        <div><dt>Sample</dt><dd>I = 10,000 impressions, position 1 (h = 58.0%), A = 100% of impressions show an AI answer, CTR0 = 7.6% (Ahrefs Dec 2023 position-1 informational), R = 3%, V = Rs 5,000. Clicks without AI = 10,000 x 0.076 = 760. Clicks lost = 10,000 x 1.0 x 0.076 x 0.58 = 440.8. Clicks kept = 319.2. Haircut = 58.0%. Enquiries lost = 440.8 x 0.03 = 13.224. Value = 13.224 x 5,000 = Rs 66,120 a month, Rs 7,93,440 a year. Extra impressions needed = 10,000 x 0.58 / 0.42 = +13,809.5, i.e. +138%. CTR needed = 7.6% / 0.42 = 18.10%. Clicks lost per 1,000 impressions = 44.08.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-click-haircut/">Open build</a>
+        <a href="/builds/tools/ai-click-haircut/spec.md">Spec</a>
+        <a href="/builds/tools/ai-click-haircut/draft.md">Draft</a>
+        <a href="/builds/tools/ai-click-haircut/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>AI Click Share — the Search Console baseline board</h2><span class="pill">staging</span></div>
@@ -506,6 +161,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ai-mode-baseline/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>AI price quote check — what the model says you charge</h2><span class="pill">staging</span></div>
+      <p class="concept">Is the AI quoting your price right? The 11-model 'search smuggling' test (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/quote-integrity-check/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-10</dd></div>
+        <div><dt>Computes</dt><dd>drift_i = (quoted_i - published) / published x 100; PASS = |drift| &lt;= 10% (1.0), WARN = 10% &lt; |drift| &lt;= 25% (0.5), FAIL = |drift| &gt; 25% or no price stated (0); Quote Integrity Score = 100 x sum(w_i x score_i) with weights 0.30 / 0.20 / 0.20 / 0.15 / 0.15; weighted drift = sum(w_i x |drift_i|) / sum(w_i over priced questions); anchors overwritten = count of questions with |drift| &gt; 10%; bands 85-100 consistent, 60-84.9 drifting, 40-59.9 leaking, 0-39.9 rewritten</dd></div>
+        <div><dt>Sample</dt><dd>published Rs 1,200; answers 999, 1100, 1450, 1000, and one with no price. Drift -16.75% / -8.33% / +20.83% / -16.67% / none -&gt; WARN 0.5, PASS 1.0, WARN 0.5, WARN 0.5, FAIL 0. Weighted sum 0.30x0.5 + 0.20x1.0 + 0.20x0.5 + 0.15x0.5 + 0.15x0 = 0.15 + 0.20 + 0.10 + 0.075 + 0 = 0.525 -&gt; score 52.5, band leaking. Weighted drift (0.30x16.75 + 0.20x8.33 + 0.20x20.83 + 0.15x16.67) / 0.85 = 13.3575 / 0.85 = 15.72%. Anchors overwritten 3 of 4 priced questions; 4 of 5 answers carried a price.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-quote-integrity-check/">Open build</a>
+        <a href="/builds/tools/ai-quote-integrity-check/spec.md">Spec</a>
+        <a href="/builds/tools/ai-quote-integrity-check/draft.md">Draft</a>
+        <a href="/builds/tools/ai-quote-integrity-check/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>AI Search Visibility Check</h2><span class="pill">staging</span></div>
       <p class="concept">AI Mode took 40% of the clicks — the free GEO check for an Indian local business (skmtools)</p>
       <dl>
@@ -519,6 +189,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ai-visibility-check/spec.md">Spec</a>
         <a href="/builds/tools/ai-visibility-check/draft.md">Draft</a>
         <a href="/builds/tools/ai-visibility-check/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AI visibility error bars — what your citation rate can actually resolve</h2><span class="pill">staging</span></div>
+      <p class="concept">The AI-search console landscape — six tools, what each counts, and the one number none of them can see (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-error-bars/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-29</dd></div>
+        <div><dt>Computes</dt><dd>grid = prompts x engines x runs_per_month; n = min(grid, monthly_answer_cap) when a cap is published, else grid; SE = sqrt(p(1-p)/n); MOE95 = 1.96 x SE; MDD80 = 2.80 x sqrt(2p(1-p)/n); coverage = n / grid; effective_prompts_per_day = cap / (engines x 30); google_ratio = 10 points / (MOE95 x 100)</dd></div>
+        <div><dt>Sample</dt><dd>50 prompts x 3 engines x 30 runs = 4,500 answers/month; cap 4,500 so n = 4,500; p = 0.34, p(1-p) = 0.2244; SE = sqrt(0.2244 / 4500) = 0.007062; MOE95 = 1.96 x 0.007062 = 1.384 points, so 34.00% is really 32.62%-35.38%; MDD80 = 2.80 x sqrt(0.4488 / 4500) = 2.796 points; coverage 4,500/4,500 = 100%; Google's band half-width 10 points / 1.384 = 7.23x finer. Scrunch Core: 125 x 4 x 30 = 15,000 needed against a 5,000 cap, so n = 5,000, coverage 33.3%, 41.67 effective prompts a day, MOE95 = 1.313 points.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-error-bars/">Open build</a>
+        <a href="/builds/tools/ai-visibility-error-bars/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-error-bars/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-error-bars/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>AI Visibility Price Index — rupees per 1,000 AI answers</h2><span class="pill">staging</span></div>
+      <p class="concept">AI visibility, priced — what Brandy, Profound and the rest charge to tell an Indian shop what ChatGPT says about it (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-visibility-price-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-01-13</dd></div>
+        <div><dt>Computes</dt><dd>A = prompts x engines x checks_per_month; cost_usd = published_price when allowance C &gt;= A, else published_price + overage x (A - C) when an overage is published, else published_price x ceil(A / C) as a flagged estimate; cost_inr = cost_usd x 92.5412; rupees_per_1000 = cost_inr / A x 1000; fit = 0.55 x cost_score + 0.30 x engine_score + 0.15 x trial_score where cost_score = cheapest_covering_per1000 / this_per1000 x 100 (capped at 100, 0 if the plan cannot cover A), engine_score = min(1, engines_on_plan / engines_needed) x 100, trial_score = 100 if a free tier or trial is published else 0</dd></div>
+        <div><dt>Sample</dt><dd>25 prompts x 4 engines x 30 checks = 3,000 answers/month. Ahrefs Custom Prompts Basic: $50 + 500 x $0.020 = $60; $60 x 92.5412 = Rs 5,552.47; 5,552.47 / 3,000 x 1,000 = Rs 1,850.82 per 1,000 answers; fit = 0.55 x 100 + 0.30 x 100 + 0.15 x 0 = 85.00. Dearest covering plan Peec AI Advanced: $495 x 92.5412 = Rs 45,807.89; / 3,000 x 1,000 = Rs 15,269.30. Spread 15,269.30 / 1,850.82 = 8.25x.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-visibility-price-index/">Open build</a>
+        <a href="/builds/tools/ai-visibility-price-index/spec.md">Spec</a>
+        <a href="/builds/tools/ai-visibility-price-index/draft.md">Draft</a>
+        <a href="/builds/tools/ai-visibility-price-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Air purifier CADR sizing calculator</h2><span class="pill">staging</span></div>
@@ -549,6 +249,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ap-police-2027-application-clock/spec.md">Spec</a>
         <a href="/builds/tools/ap-police-2027-application-clock/draft.md">Draft</a>
         <a href="/builds/tools/ap-police-2027-application-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The genuine part costs more than the whole repair — Apple self-repair vs the shop</h2><span class="pill">staging</span></div>
+      <p class="concept">Apple now sells you the parts — the ₹ price table that decides self-repair vs your neighbourhood shop (mobilerepairnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>mobilerepairnearme</code> &rarr; <code>/apple-repair-cost/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>DIY expected total E = P + T/N + S + (H x W) + (f x P), where P is the genuine part price, T the tool spend divided by N jobs the tools last, S shipping, H the reader's hours at W rupees an hour, and f the reader's own estimate of the chance of destroying the part (buffer = f x P). Premium = E - D against Apple's fitted price D. Break-even jobs N* = T / (D - P - S - H*W - f*P), printed as 'never' when that denominator is zero or below. Genuine-part floor = P.</dd></div>
+        <div><dt>Sample</dt><dd>iPhone 17 display: P = Rs 37,000, D = Rs 36,900, T = Rs 1,16,100 (top five tools, Beebom 17 Dec 2026), N = 1, S = 0, H = 2 h at W = Rs 500/h, f = 0.15. T/N = 1,16,100. H x W = 1,000. f x P = 5,550. E = 37,000 + 1,16,100 + 0 + 1,000 + 5,550 = Rs 1,59,650. Premium over D = 1,59,650 - 36,900 = Rs 1,22,750, i.e. +332.7% on the fitted price. Break-even denominator = 36,900 - 37,000 - 0 - 1,000 - 5,550 = -6,650, so N* = never. Weights of E: part 23.18%, tools 72.72%, shipping 0.00%, labour 0.63%, buffer 3.48%, summing to 100.00%.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/apple-self-repair-cost/">Open build</a>
+        <a href="/builds/tools/apple-self-repair-cost/spec.md">Spec</a>
+        <a href="/builds/tools/apple-self-repair-cost/draft.md">Draft</a>
+        <a href="/builds/tools/apple-self-repair-cost/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Two Delhies — the CPCB vs US AQI scale converter</h2><span class="pill">staging</span></div>
@@ -617,8 +332,8 @@ footer a{color:var(--accent);text-decoration:none}
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>bharatlive</code> &rarr; <code>/chennai-water/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-13 &middot; hard stop 2027-06-30</dd></div>
-        <div><dt>Computes</dt><dd>runway_days = storage_mcft / (drawdown_mcft_per_day - offset_mcft_per_day); zero_date = reading_date + floor(runway_days); supply_days_left = floor(runway_days / 2); day_label = (((date - 2026-12-10) mod 2) + 2) mod 2 == 0 ? 1 : 2; tankers_per_day = (normal_mld - today_mld) x 1000000 / tanker_litres</dd></div>
-        <div><dt>Sample</dt><dd>4,684 mcft / 47.34 mcft a day = 98.9 days -&gt; 8 Dec 2026 + 98 days = 16 Mar 2027; 49 supply days at one delivery every second day; 11 Dec 2026 = Day 2; gap to a 1 Jun 2027 monsoon = 77 days. Weights: +0.0211 days per mcft of storage, -2.090 days per mcft/day of drawdown. Counterfactual: offset 7.59 mcft/day (the 215 MLD plan) -&gt; 117.8 days -&gt; 4 Apr 2027.</dd></div>
+        <div><dt>Computes</dt><dd>runway_days = storage_mcft / (drawdown_mcft_per_day - offset_mcft_per_day); zero_date = reading_date + floor(runway_days); supply_days_left = floor(runway_days / 2); day_label = (((date - 2026-12-10) mod 2) + 2) mod 2 == 0 ? 1 : 2; tankers_per_day = (normal_mld - today_mld) * 1000000 / tanker_litres</dd></div>
+        <div><dt>Sample</dt><dd>Input: storage 4,684 mcft, capacity 13,222 mcft, drawdown 47.34 mcft/day, offset 0, reading 2026-12-08, today 2026-12-11. Fill 4,684/13,222 = 35.43% (release prints 35.42%). Net 47.34. Runway 4,684/47.34 = 98.9 days. Zero date 8 Dec 2026 + 98 days = 16 Mar 2027. Days left from today = 95. Supply days floor(98.94/2) = 49. Gap to 1 Jun 2027 = 77 days. Rain to refill = 8,538 mcft. Shortfall 1,240 - 943.68 = 296.32 MLD = 49,387 tankers at 6,000 L. Counterfactual: offset 7.59 (the 215 MLD) -&gt; net 39.75 -&gt; 117.8 days -&gt; 4 Apr 2027.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/chennai-water-clock/">Open build</a>
         <a href="/builds/tools/chennai-water-clock/spec.md">Spec</a>
@@ -641,6 +356,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/cng-bike-math/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The CNG price ladder — what 1 December costs you a month</h2><span class="pill">staging</span></div>
+      <p class="concept">The CNG price ladder — every hike since January, and what 1 December adds (cngpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>cngpumpsnearme</code> &rarr; <code>/cng-price-hike-december-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2027-01-29</dd></div>
+        <div><dt>Computes</dt><dd>cost_per_km = price / efficiency; saving_per_km = petrol_price/petrol_km_per_l - cng_price/cng_km_per_kg; monthly_saving = saving_per_km x km_per_month; hike_cost = hike_per_kg x (km_per_month / cng_km_per_kg); break_even_km = cng_premium / saving_per_km</dd></div>
+        <div><dt>Sample</dt><dd>Mumbai, CNG Rs 91.50/kg, petrol Rs 111.21/l, 25 km/kg, 18 km/l, 1200 km a month, hike Rs 1.50/kg, premium Rs 85,000: CNG 91.50/25 = 3.6600 Rs/km; petrol 111.21/18 = 6.1783 Rs/km; gap 2.5183 x 1200 = Rs 3,022 a month; 1200/25 = 48.0 kg, so the hike costs 1.50 x 48.0 = Rs 72 a month and Rs 864 a year, 1.64% of the CNG bill; break-even 85,000/2.5183 = 33,752 km, 28.1 months.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/cng-price-ladder/">Open build</a>
+        <a href="/builds/tools/cng-price-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/cng-price-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/cng-price-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi AQI Station Board — 59 monitors, and the CPCB arithmetic behind the number</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi's 59-station AQI map — 311 on Sunday, up from 293, and the 19.3% that is vehicles (airqualitynearme)</p>
       <dl>
@@ -654,6 +384,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-aqi-station-board/spec.md">Spec</a>
         <a href="/builds/tools/delhi-aqi-station-board/draft.md">Draft</a>
         <a href="/builds/tools/delhi-aqi-station-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Delhi circle rate delta calculator — what the 20% hike adds to your stamp duty</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi circle rate hike 2026 — the registry-bill delta calculator</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/delhi-circle-rate-delta/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-15</dd></div>
+        <div><dt>Computes</dt><dd>circle_value = area_sqm x land_rate[category] for a plot; area_sqm x land_rate + covered_sqm x construction_rate[category, use] for a built-up house; plinth_sqm x flat_rate[size band] (x private factor 1.10-1.25 when the flat is in a private colony) for a flat up to four storeys; unchanged for a flat above four storeys. base = max(agreed price, circle_value). bill = base x (stamp_rate + 0.01) + 100, plus base x 0.01 when the MCD box is ticked and base &gt; 2,500,000. stamp_rate = 0.06 male / 0.04 female / 0.05 joint. delta = bill(revised table) - bill(2014 table). escalated_value = revised circle value x 1.03 from 1 April 2027. All rates in rupees per square metre from CNBC TV18, 15 December 2026; duty schedule from the Delhi Department of Revenue, page read 15 December 2026.</dd></div>
+        <div><dt>Sample</dt><dd>Category D (Pitampura / Karol Bagh), vacant plot, 200 sq m, male buyer, no agreed price entered, MCD box off. Old circle value = 200 x 1,27,680 = Rs 2,55,36,000; new = 200 x 1,53,216 = Rs 3,06,43,200. Old bill = 2,55,36,000 x 7% + 100 = Rs 17,87,520 + 100 = Rs 17,87,620; new bill = 3,06,43,200 x 7% + 100 = Rs 21,45,024 + 100 = Rs 21,45,124. Delta = Rs 3,57,504, which is exactly 20% of the old bill. Verified by running the page's own engine block in Node: the same input returned oldValue 25536000, newValue 30643200, oldTotal 1787620, newTotal 2145124, delta 357504. Second run, 60 sq m DDA flat in a building up to four storeys, male buyer: 60 x 66,240 = 39,74,400 and 60 x 79,488 = 47,69,280; bills 2,78,308 and 3,33,950; delta Rs 55,642. Third run, agreed price Rs 5,00,00,000 on the same plot: delta 0, because duty was already charged on the price. Fourth run, flat above four storeys: delta 0, rates unchanged.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-circle-rate-delta/">Open build</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-circle-rate-delta/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Delhi's last CNG auto — the 2027 cut-off and the five-year bill</h2><span class="pill">staging</span></div>
@@ -684,6 +429,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/delhi-outdoor-window/spec.md">Spec</a>
         <a href="/builds/tools/delhi-outdoor-window/draft.md">Draft</a>
         <a href="/builds/tools/delhi-outdoor-window/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Delhi's 99 services now have a deadline — the clock and the ₹250 a day</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi's 99 services now have a deadline — the 1-to-82-day board and the officer who pays ₹250 a day</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/delhi-service-deadline/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-18 &middot; hard stop 2027-12-14</dd></div>
+        <div><dt>Computes</dt><dd>D = R + L (statutory deadline) · U = C − R (calendar days since receipt) · O = max(0, U − L) (days over) · P = min(250 × O, 5000) (penalty, Act s.8(i)) · A = D + 1 (appeal deemed filed, s.7(1)-(2)) · AD = A + 30 (Authority decision, s.7(7)) · RD = A + 7 (direction to deliver, s.7(5)) · CAPDAY = 5000/250 = 20</dd></div>
+        <div><dt>Sample</dt><dd>L = 7 days (marriage registration under the Hindu Marriage Act), R = 2026-12-01, C = 2026-12-15. D = 2026-12-01 + 7 = 8 Dec 2026. U = 15 Dec − 1 Dec = 14. O = max(0, 14 − 7) = 7. P = min(250 × 7, 5000) = min(1750, 5000) = ₹1,750. A = 9 Dec 2026. AD = 9 Dec + 30 = 8 Jan 2027. RD = 16 Dec 2026. Same application at the 82-day limit: deadline 21 Feb 2027, 68 days still to run, ₹0 accrued — an 81-day spread between the fastest and slowest notified service.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-service-deadline-clock/">Open build</a>
+        <a href="/builds/tools/delhi-service-deadline-clock/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-service-deadline-clock/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-service-deadline-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The 30-result wall — how much of your rank data is still measurable</h2><span class="pill">staging</span></div>
+      <p class="concept">Google now makes you log in after 30 results — the referral cliff nobody has measured yet (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/depth-wall/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>rows = parsed query rows; frozen_rows = rows where average position &gt; 30; measurable_rows = rows - frozen_rows; total_impressions = sum(impressions); measurable_impr = sum(impressions where position &lt;= 30); frozen_impr = total_impressions - measurable_impr; frozen_query_share = frozen_rows / rows x 100; frozen_impr_share = frozen_impr / total_impressions x 100. Every input enters at weight 1.0, unscaled. No click-through curve is assumed and no forecast is made.</dd></div>
+        <div><dt>Sample</dt><dd>10 pasted rows. Total impressions 10021+9980+5409+229+128+9+2+1+3+2 = 25784. Rows with position &gt; 30: 'aadhaar card centre nearby' (1 impression, pos 33), 'banks around me' (3, pos 42), 'banks close by me' (2, pos 53.5) = 3 rows, 6 impressions. measurable_impr = 25784 - 6 = 25778. frozen_query_share = 3/10 x 100 = 30.0%. frozen_impr_share = 6/25784 x 100 = 0.0233%, printed as 0.02%. Days since the wall = today minus 2026-12-16 00:25 UTC.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/depth-wall/">Open build</a>
+        <a href="/builds/tools/depth-wall/spec.md">Spec</a>
+        <a href="/builds/tools/depth-wall/draft.md">Draft</a>
+        <a href="/builds/tools/depth-wall/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Cancelled Flight — What You Are Owed</h2><span class="pill">staging</span></div>
@@ -731,6 +506,51 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/e-auto-vs-cng-auto-five-year-bill/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The 8th Pay Commission arrears table — 18 months at 30% and 40%</h2><span class="pill">staging</span></div>
+      <p class="concept">The 8th CPC arrears table — what 18 months of arrears looks like at 30% and 40% (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/eighth-cpc-arrears/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-31</dd></div>
+        <div><dt>Computes</dt><dd>revised basic = basic x (1+r); monthly increase = basic x r; arrears = basic x r x months, at r = 0.30 and 0.40 and months = 18</dd></div>
+        <div><dt>Sample</dt><dd>basic 44900, r=0.30: revised 58370, monthly 13470, arrears 13470 x 18 = 242460. r=0.40: revised 62860, monthly 17960, arrears 17960 x 18 = 323280.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eighth-cpc-arrears-scenario/">Open build</a>
+        <a href="/builds/tools/eighth-cpc-arrears-scenario/spec.md">Spec</a>
+        <a href="/builds/tools/eighth-cpc-arrears-scenario/draft.md">Draft</a>
+        <a href="/builds/tools/eighth-cpc-arrears-scenario/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The 8th CPC fitment ladder — what each proposed factor does to your basic pay</h2><span class="pill">staging</span></div>
+      <p class="concept">8th Pay Commission — what your salary and pension actually become (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools (NEW NICHE card; first promotion to the calculator surface)</code> &rarr; <code>/eighth-cpc-fitment-factor-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-05-03</dd></div>
+        <div><dt>Computes</dt><dd>M = 1 + DA/100; revised = F × basic; realBasic = revised ÷ M; realPct = F ÷ M − 1; realGain = realBasic − basic; break-even F = M</dd></div>
+        <div><dt>Sample</dt><dd>basic ₹44,900 (Level 7), DA 63% → M = 1.63; 1.83 × 44,900 = ₹82,167 revised; 82,167 ÷ 1.63 = ₹50,409.20 DA-neutral; 1.83 ÷ 1.63 − 1 = +12.27% real, +₹5,509.20 a month; break-even 1.63; 1.50 gives 1.50 ÷ 1.63 − 1 = −7.98% (−₹3,580.98)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eighth-cpc-fitment-ladder/">Open build</a>
+        <a href="/builds/tools/eighth-cpc-fitment-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/eighth-cpc-fitment-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/eighth-cpc-fitment-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>One geriatrician for every 560,000 people over 65 — the elder-care gap calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">Elder care near me — the 1-in-560,000 board (NEW NICHE: old-age homes, geriatric clinics, home care)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE (elder-care directory); first promotion to skmtools</code> &rarr; <code>/geriatrician-shortage-india/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-06-30</dd></div>
+        <div><dt>Computes</dt><dd>ratio = P65 / G; required = ceil(P65 / B); shortfall = max(0, required - G); attrition = G x A/100; net = N - attrition; years = shortfall / net (never when net &lt;= 0); req2050 = ceil(P2050 / B); years2050 = max(0, req2050 - G) / net; perYearToCloseBy2050 = shortfall / (2050 - 2026) + attrition; multiple = perYearToCloseBy2050 / N</dd></div>
+        <div><dt>Sample</dt><dd>P65 112,000,000; G 200; B 8,000; N 62.5; A 0; P2050 340,000,000 -&gt; ratio 112,000,000/200 = 560,000; required 112,000,000/8,000 = 14,000; shortfall 14,000-200 = 13,800; net 62.5-0 = 62.5; years 13,800/62.5 = 220.8; req2050 340,000,000/8,000 = 42,500; years2050 42,300/62.5 = 676.8; perYearToCloseBy2050 13,800/24 = 575.0 = 9.2x the 62.5 trained today</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/elder-care-geriatrician-gap/">Open build</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/spec.md">Spec</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/draft.md">Draft</a>
+        <a href="/builds/tools/elder-care-geriatrician-gap/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The EMI Repricing Clock</h2><span class="pill">staging</span></div>
       <p class="concept">The repricing calendar — which banks move your EMI on 5 December, and which wait until April (banksnearme)</p>
       <dl>
@@ -746,21 +566,64 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/emi-repricing-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>India&ndash;EU FTA landed-cost calculator &mdash; what the 16 December signature is worth on one shipment</h2><span class="pill">staging</span></div>
-      <p class="concept">India-EU FTA landed-cost calculator - what the 16-17 December signing is worth on one shipment (NEW NICHE, exporter tools) &middot; refreshed 17 Dec 2026 for the signed deal</p>
+      <div class="card-head"><h2>The EU car quota ladder — do you fit inside the 1 lakh slots?</h2><span class="pill">staging</span></div>
+      <p class="concept">Two car quotas in one deal — 250,000 vehicles a year, or 1 lakh rising to 1.6 lakh? (skmtools)</p>
       <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; score 39</dd></div>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/eu-car-quota-ladder/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-03-31</dd></div>
+        <div><dt>Computes</dt><dd>band = A if 15000 &lt; CIF_eur &lt;= 35000, B if &lt;= 50000, C above; none at or below 15000. GST = 5% (BEV) | 18% if (petrol/LPG/CNG &lt;=1200cc or diesel &lt;=1500cc) AND length &lt;=4000mm | 40% otherwise. duty_out = 0.70 + 0.40 if AIDC triggers (CIF_eur x 1.16 &gt; 40000, or petrol &gt; 3000cc, or diesel &gt; 2500cc) else 0.70. duty_in(y): ICE band A = 35/28.75/22.5/16.25/10% for y=1..5 then 10%; bands B and C = 30/25/20/15/10% then 10%; EV/PHEV = none until y=5, then 30 - 0.20 x (y-5)/5, 10% from y=10. landed = CIF_inr x (1 + duty) x (1 + GST). quota_premium = CIF_inr x (duty_out - duty_in) x (1 + GST). pool_total(y) = linear interpolation through 100000 (y1), 107500 (y2), 130000 (y5), 160000 (y10); EV pool through 20000 (y5) and 90000 (y14). band_pool = pool_total x year-one band share (34%/33%/33%). slots_left = band_pool - claimed; shortfall = max(0, units - slots_left); unrecoverable = shortfall x quota_premium.</dd></div>
+        <div><dt>Sample</dt><dd>Sample input: CIF EUR 45,000, EUR-INR 100, petrol, 1,998 cc, 4,700 mm, year 1, 2,500 cars planned, 31,000 already claimed in band, AIDC on. CIF_inr = 45,000 x 100 = INR 45,00,000. GST: 1,998 cc petrol and 4,700 mm is above both limits, so 40%. AIDC: 45,000 x 1.16 = USD 52,200 &gt; 40,000, so 40%, and duty_out = 0.70 + 0.40 = 110%. Band: 35,000 &lt; 45,000 &lt;= 50,000, so band B, year-one duty_in = 30%. In-quota: duty = 45,00,000 x 0.30 = INR 13,50,000; IGST base = 45,00,000 + 13,50,000 = INR 58,50,000; IGST = 58,50,000 x 0.40 = INR 23,40,000; landed = INR 81,90,000. Out-of-quota: duty = 45,00,000 x 1.10 = INR 49,50,000; IGST = 94,50,000 x 0.40 = INR 37,80,000; landed = INR 1,32,30,000. Quota premium = 1,32,30,000 - 81,90,000 = INR 50,40,000 per car (38.09% of the in-quota landed cost; closed form 45,00,000 x 0.80 x 1.40 = 50,40,000, difference INR 0). Pool: band B share 33% of 1,00,000 = 33,000; slots left = 33,000 - 31,000 = 2,000. Shortfall = 2,500 - 2,000 = 500 cars; unrecoverable duty = 500 x 50,40,000 = INR 2,52,00,00,000. Year 5 check: duty_in = 10%, duty = INR 4,50,000, IGST = 49,50,000 x 0.40 = INR 19,80,000, landed = INR 69,30,000, premium = INR 63,00,000. Cross-checks run in node: band A at EUR 34,000 gives 35% duty and landed INR 64,26,000 (no AIDC below USD 40,000, duty_out 70%, landed out INR 80,92,000); EUR 12,000 gets no concession and both columns read INR 24,07,200; BEV EUR 45,000 in year 7 gives 22% and landed INR 57,64,500 (5% GST).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-car-quota-ladder/">Open build</a>
+        <a href="/builds/tools/eu-car-quota-ladder/spec.md">Spec</a>
+        <a href="/builds/tools/eu-car-quota-ladder/draft.md">Draft</a>
+        <a href="/builds/tools/eu-car-quota-ladder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The EU FTA price clock — what a €50,000 car costs at the port, year by year</h2><span class="pill">staging</span></div>
+      <p class="concept">The EU FTA price clock — what a €50,000 car and a €20 wine cost when the duty actually falls (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/eu-fta-car-price-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2027-04-15</dd></div>
+        <div><dt>Computes</dt><dd>CIF_inr = CIF_eur x FX; AV = CIF_inr x 1.01; duty(y) = AV x d(y); IGST = (AV + duty) x g; landed(y) = AV + duty(y) + IGST(y); saving(y) = landed(0) - landed(y). d(0) = 1.10 when CIF_inr &gt; INR 36,83,200 (US$40,000), else 0.77. d(y) for y=1..5 = in-quota schedule rate: band 15k-35k = 35/28.75/22.50/16.25/10%, band 35k-50k and above 50k = 30/25/20/15/10%, band below 15k = no concession. Wine duty = CIF_eur x r, r = 1.50 today, then 0.30 (2.50-10) or 0.20 (above 10) after year 7, no concession below 2.50; headroom = CIF x (1.50 - r).</dd></div>
+        <div><dt>Sample</dt><dd>CIF EUR 50,000, FX 98.5785 (ECB, 16 Dec 2026), IGST 40%, AIDC subsumed. CIF_inr = 50,000 x 98.5785 = INR 49,29,000.00. AV = 49,29,000 x 1.01 = INR 49,78,290.00. Duty today = 49,78,290 x 110% = INR 54,76,119.00. IGST = (49,78,290 + 54,76,119) x 40% = 1,04,54,409 x 0.40 = INR 41,81,763.60. Landed today = 49,78,290 + 54,76,119 + 41,81,763.60 = INR 1,46,36,172.60. Year 1 (30%): duty 14,93,487.00, IGST 25,88,710.80, landed INR 90,60,487.80, saving INR 55,75,684.80 (38.10%). Year 2 (25%): landed INR 87,12,007.50. Year 3 (20%): INR 83,63,527.20. Year 4 (15%): INR 80,15,046.90. Year 5 (10%): duty 4,97,829.00, IGST 21,90,447.60, landed INR 76,66,566.60, saving INR 69,69,606.00 (47.62%). Worst reading (AIDC kept on top, year 1 = 70%): landed INR 1,18,48,330.20, saving 19.05%. Wine, CIF EUR 20: duty 20 x 150% = EUR 30.00 today, 20 x 20% = EUR 4.00 after year 7, headroom EUR 26.00. EUR 2: no concession, headroom EUR 0.00. EUR 6: EUR 9.00 -&gt; EUR 1.80, headroom EUR 7.20.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eu-fta-car-price-clock/">Open build</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/spec.md">Spec</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/draft.md">Draft</a>
+        <a href="/builds/tools/eu-fta-car-price-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>India–EU FTA Landed-Cost Calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">India-EU FTA landed-cost calculator - what the 16-17 December signing is worth on one shipment (NEW NICHE, exporter tools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/india-eu-fta-landed-cost-calculator/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2027-01-31</dd></div>
-        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x rate, once at the MFN rate and once at the FTA rate; VAT = (CIF + duty) x standard VAT; landed = CIF + duty + VAT + CBAM; saving = landed(MFN) - landed(FTA); saving/CIF = (r_mfn - r_fta) x (1 + VAT); duty-only headroom = (1 + r_mfn)/(1 + r_fta) - 1; full headroom = (1 + r_mfn(1+VAT))/(1 + r_fta(1+VAT)) - 1</dd></div>
-        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, textiles at 12% MFN and 0% under the FTA, German VAT 19%, CBAM 0, share 50%. CIF = Rs 11,00,000. Duty today = 11,00,000 x 0.12 = Rs 1,32,000; VAT today = 12,32,000 x 0.19 = Rs 2,34,080; landed today Rs 14,66,080. Duty under the FTA = 0; VAT = 11,00,000 x 0.19 = Rs 2,09,000; landed Rs 13,09,000. Saving = Rs 1,57,080 = 14.28% of CIF (Rs 1,32,000 duty + Rs 25,080 VAT on that duty). Duty-only headroom 12.00%, full headroom 14.28%. Price cut at 50% = Rs 78,540, margin kept Rs 78,540. Closed-form check 11,00,000 x 0.12 x 1.19 = Rs 1,57,080, difference Rs 0.00.</dd></div>
-        <div><dt>Rates</dt><dd>Prefilled only where published: textiles up to 12%, leather and footwear up to 17%, chemicals up to 22%, the rest of the day-one group at zero. Lines with no published rate leave the field empty rather than guess.</dd></div>
+        <div><dt>Computes</dt><dd>CIF = FOB + freight + insurance; duty = CIF x rate; VAT = (CIF + duty) x standard VAT; landed = CIF + duty + VAT + CBAM; saving = landed(MFN) - landed(FTA); saving/CIF = (r_mfn - r_fta) x (1 + VAT); duty-only headroom = (1 + r_mfn)/(1 + r_fta) - 1; full headroom = (1 + r_mfn(1+VAT))/(1 + r_fta(1+VAT)) - 1</dd></div>
+        <div><dt>Sample</dt><dd>FOB Rs 10,00,000, freight Rs 80,000, insurance Rs 20,000, textiles at 12% MFN, 0% FTA, German VAT 19%, CBAM 0, share 50%. CIF = 10,00,000 + 80,000 + 20,000 = Rs 11,00,000. Duty today = 11,00,000 x 0.12 = Rs 1,32,000. VAT today = (11,00,000 + 1,32,000) x 0.19 = 12,32,000 x 0.19 = Rs 2,34,080. Landed today = 11,00,000 + 1,32,000 + 2,34,080 = Rs 14,66,080. Duty under FTA = 0. VAT under FTA = 11,00,000 x 0.19 = Rs 2,09,000. Landed under FTA = Rs 13,09,000. Saving = 14,66,080 - 13,09,000 = Rs 1,57,080 = 14.28% of CIF (duty 1,32,000 + VAT on that duty 25,080). Duty-only headroom = 1.12/1.00 - 1 = 12.00%; full headroom = 1.1428/1.00 - 1 = 14.28%. Price cut at 50% = Rs 78,540, margin retained Rs 78,540. Closed-form check: 11,00,000 x (0.12 - 0) x 1.19 = Rs 1,57,080, difference Rs 0.00.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/eu-fta-landed-cost/">Open build</a>
         <a href="/builds/tools/eu-fta-landed-cost/spec.md">Spec</a>
         <a href="/builds/tools/eu-fta-landed-cost/draft.md">Draft</a>
-        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a>
-        <a href="/designs/layouts/eu-fta-landed-cost/">Design</a></p>
+        <a href="/builds/tools/eu-fta-landed-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Which app pays at that charger — EV cost by network and city</h2><span class="pill">staging</span></div>
+      <p class="concept">One app, eight networks — which app actually pays at the EV charger you are standing at (EVchargersnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>EVchargersnearme</code> &rarr; <code>/ev-charging-cost/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2027-06-30</dd></div>
+        <div><dt>Computes</dt><dd>E = batt x (socTo - socFrom)/100; cost_n = E x rate_n (city median DC Rs/kWh, all-India median when the city has fewer than three published prices); cost x 1.18 when GST is ticked; minutes = 60 x E / charger_kW; delta_n = cost_n - cheapest</dd></div>
+        <div><dt>Sample</dt><dd>45 kWh battery, 20% to 80%, Bengaluru, 60 kW, GST off -&gt; E = 45 x 60/100 = 27.0 kWh. BPCL 27 x 14.00 = 378.00 (cheapest). GMR 27 x 16.51 = 445.77. GLIDA 27 x 18.99 = 512.73. Statiq 27 x 21.99 = 593.73. ChargeZone and TCZ 27 x 22.00 = 594.00 each. Kia 27 x 24.00 = 648.00. BLT 27 x 24.58 = 663.66 (dearest). Spread = 663.66 - 378.00 = 285.66. Minutes = 60 x 27 / 60 = 27. Home at Rs 6-8/kWh = 162.00 to 216.00.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ev-charger-app-board/">Open build</a>
+        <a href="/builds/tools/ev-charger-app-board/spec.md">Spec</a>
+        <a href="/builds/tools/ev-charger-app-board/draft.md">Draft</a>
+        <a href="/builds/tools/ev-charger-app-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>EV charger capacity index — how many of India's chargers can actually charge a car</h2><span class="pill">staging</span></div>
@@ -785,12 +648,27 @@ footer a{color:var(--accent);text-decoration:none}
         <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/fastag-local-pass-calculator/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-05 &middot; hard stop 2026-12-20</dd></div>
         <div><dt>Computes</dt><dd>C_trip = 12*c*T; C_month = 12*M; C_annual = A (1500 outside municipal limits, 3000 inside); cheapest = min of the three. Break-even annual = A/(12*T) crossings/month, monthly = M/T. WIS = 100*(0.50*Sv + 0.30*Br + 0.20*Cv) with Sv = (C_month-A)/C_month capped 1, Br = (c - A/(12T))/(A/(12T)) capped 1, Cv = C_trip/A capped 1.</dd></div>
-        <div><dt>Sample</dt><dd>T=Rs 85, c=40, M=Rs 350, plaza outside municipal limits: C_trip = 12*40*85 = Rs 40,800; C_month = 12*350 = Rs 4,200; C_annual = Rs 1,500. Break-even annual = 1500/1020 = 1.4706 crossings/month, monthly = 350/85 = 4.1176. Sv = (4200-1500)/4200 = 0.642857 -&gt; 32.14; Br = (40-1.4706)/1.4706 = 26.2 capped 1 -&gt; 30.00; Cv = 40800/1500 = 27.2 capped 1 -&gt; 20.00. WIS = 82.14 -&gt; 82. Verdict: buy the annual local pass; saves Rs 2,700/year vs the monthly pass and Rs 39,300/year vs paying per trip.</dd></div>
+        <div><dt>Sample</dt><dd>T=Rs85, c=40, M=Rs350, plaza outside municipal limits: C_trip = 12*40*85 = Rs40,800; C_month = 12*350 = Rs4,200; C_annual = Rs1,500. Break-even annual = 1500/1020 = 1.4706 crossings/month, monthly = 350/85 = 4.1176. Sv = (4200-1500)/4200 = 0.642857 -&gt; 32.14; Br = (40-1.4706)/1.4706 = 26.2 capped 1 -&gt; 30.00; Cv = 40800/1500 = 27.2 capped 1 -&gt; 20.00. WIS = 82.14 -&gt; 82. Verdict: buy the annual local pass; saves Rs2,700/year vs the monthly pass and Rs39,300/year vs paying per trip.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/fastag-local-pass-calculator/">Open build</a>
         <a href="/builds/tools/fastag-local-pass-calculator/spec.md">Spec</a>
         <a href="/builds/tools/fastag-local-pass-calculator/draft.md">Draft</a>
         <a href="/builds/tools/fastag-local-pass-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Two banks added 25 to 35 basis points — what that is actually worth on your deposit</h2><span class="pill">staging</span></div>
+      <p class="concept">सावधि जमा was India's #1 search today — the FD hike windfall calculator, and what 25-35 bps is actually worth on your deposit (banksnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>banksnearme</code> &rarr; <code>/fd-hike-windfall/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-21 &middot; hard stop 2027-01-08</dd></div>
+        <div><dt>Computes</dt><dd>M = P x (1 + r/400)^(months/3), quarterly compounding, r in per cent per annum; windfall = M(r_new) - M(r_old); basis points = (r_new - r_old) x 100; value of one basis point = windfall / bps; windfall per lakh = windfall x 100000 / P; effective annual yield = (M/P)^(12/months) - 1; senior add-on = M(r_new + 0.50) - M(r_new); per extra quarter = [M(r_new, months+3) - M(r_old, months+3)] - windfall</dd></div>
+        <div><dt>Sample</dt><dd>P = Rs 5,00,000, 12 months, HDFC Bank 6.25% -&gt; 6.60% (+35 bps). M_old = 5,00,000 x (1 + 0.015625)^4 = 5,00,000 x 1.06398016 = Rs 5,31,990.08; M_new = 5,00,000 x (1 + 0.0165)^4 = 5,00,000 x 1.06765154 = Rs 5,33,825.77; windfall = Rs 1,835.69. Per lakh Rs 367.14; per basis point Rs 52.45; effective annual yield 6.7652% against 6.3980% before; senior add-on of 50 bps Rs 2,630.65; one more quarter of tenor Rs 495.78. SBI's 25 bps on the same amount: M_new = Rs 5,33,300.80, windfall Rs 1,310.72, Rs 52.43 per basis point. At 60 months the HDFC windfall is Rs 11,844.06 (6.45x the one-year figure). Cross-check: simple interest on 35 bps for one year = Rs 1,750.00, so quarterly compounding adds Rs 85.69 to the windfall.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fd-hike-windfall/">Open build</a>
+        <a href="/builds/tools/fd-hike-windfall/spec.md">Spec</a>
+        <a href="/builds/tools/fd-hike-windfall/draft.md">Draft</a>
+        <a href="/builds/tools/fd-hike-windfall/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Seven banks moved their deposit rates in five days — here is what the move is worth</h2><span class="pill">staging</span></div>
@@ -868,6 +746,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/geminids-90-minute-window/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The gold bill decoder</h2><span class="pill">staging</span></div>
+      <p class="concept">Seven boards, one day, Rs 3,219 apart - what a quoted gold rate actually costs once making charge, wastage and GST are added (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gold-bill-decoder/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop None</dd></div>
+        <div><dt>Computes</dt><dd>metal = rate_per_gram * weight; making = metal * making_pct; wastage = metal * wastage_pct; subtotal = metal + making + wastage; gst = subtotal * gst_pct; total = subtotal + gst; effective_per_gram = total / weight; resale = metal * (1 - buyback_pct); day1_loss = total - resale; loss_pct = day1_loss / total * 100</dd></div>
+        <div><dt>Sample</dt><dd>rate 11900 Rs/g (22K, ET Markets 14 Dec 2026), weight 10 g, making 12%, wastage 0%, GST 3%, buyback 3%. metal = 11900*10 = 119000. making = 119000*0.12 = 14280. wastage = 0. subtotal = 133280. gst = 133280*0.03 = 3998.40. total = 137278.40. effective = 137278.40/10 = 13727.84 per g (1827.84 above the board rate). resale = 119000*0.97 = 115430. day1_loss = 137278.40 - 115430 = 21848.40, which is 15.92% of the bill. Spread check: highest published 24K on 14 Dec 2026 was 130049 per 10 g (Paytm), lowest 126830 (Mint Delhi) - 3219 per 10 g apart. 22K cross-check: 12801 * 22/24 = 11734.25, i.e. 165.75 below the quoted 22K rate of 11900.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-bill-decoder/">Open build</a>
+        <a href="/builds/tools/gold-bill-decoder/spec.md">Spec</a>
+        <a href="/builds/tools/gold-bill-decoder/draft.md">Draft</a>
+        <a href="/builds/tools/gold-bill-decoder/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Gold-loan LTV rescue calculator</h2><span class="pill">staging</span></div>
       <p class="concept">The gold-loan LTV rescue calculator - how much gold or cash you must add before the bank auctions (skmtools)</p>
       <dl>
@@ -883,21 +776,6 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/gold-loan-ltv-rescue/meta.json">meta.json</a></p>
     </article>
     <article class="card">
-      <div class="card-head"><h2>Gold rate today: the round-trip loss</h2><span class="pill">staging</span></div>
-      <p class="concept">Gold rate today - the 2M-a-day India search the portfolio does not own (NEW NICHE)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-today/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>metal = rate_per_10g * grams / 10; wastage = metal * w; making = metal * m; gst = 0.03 * (metal + wastage) + 0.05 * making; bill = metal + wastage + making + gst + hallmark; buyback = metal * (1 - d); loss = bill - buyback; loss_pct = loss / bill; break_even_rise = bill / (1 - d) / metal - 1</dd></div>
-        <div><dt>Sample</dt><dd>Delhi, 10 g, 22K at Rs 1,18,938 per 10 g (Bullion.co.in via NDTV Profit, 10 Dec 2026, 06:10 IST), making 12%, wastage 5%, hallmark Rs 75, buyback deduction 3%: metal = 118938.00; wastage = 5946.90; making = 14272.56; GST = 0.03 x 124884.90 (3746.55) + 0.05 x 14272.56 (713.63) = 4460.18; bill = Rs 1,43,692.63; buyback = 118938 x 0.97 = Rs 1,15,369.86; loss = Rs 28,322.77 = 19.71% of the bill; break-even rate = 143692.63 / 0.97 = Rs 1,48,136.74 per 10 g = +24.55%.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/tools/gold-rate-today/">Open build</a>
-        <a href="/builds/tools/gold-rate-today/spec.md">Spec</a>
-        <a href="/builds/tools/gold-rate-today/draft.md">Draft</a>
-        <a href="/builds/tools/gold-rate-today/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>Same morning, seven prices — does your jeweller's quote sit inside the band?</h2><span class="pill">staging</span></div>
       <p class="concept">Same day, seven prices — the gold-rate spread board (NEW NICHE, winner)</p>
       <dl>
@@ -911,6 +789,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/gold-quote-band-checker/spec.md">Spec</a>
         <a href="/builds/tools/gold-quote-band-checker/draft.md">Draft</a>
         <a href="/builds/tools/gold-quote-band-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Gold rate today: the round-trip loss</h2><span class="pill">staging</span></div>
+      <p class="concept">Gold rate today - the 2M-a-day India search the portfolio does not own (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-rate-today/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>metal = rate_per_10g * grams / 10; wastage = metal * w; making = metal * m; gst = 0.03 * (metal + wastage) + 0.05 * making; bill = metal + wastage + making + gst + hallmark; buyback = metal * (1 - d); loss = bill - buyback; loss_pct = loss / bill; break_even_rise = bill / (1 - d) / metal - 1</dd></div>
+        <div><dt>Sample</dt><dd>Delhi, 10 g, 22K at Rs 1,18,938 per 10 g (Bullion.co.in via NDTV Profit, 10 Dec 2026, 06:10 IST), making 12%, wastage 5%, hallmark Rs 75 (BIS, 14 Sep 2026), buyback deduction 3%: metal = 118938.00; wastage = 118938 x 0.05 = 5946.90; making = 118938 x 0.12 = 14272.56; GST = 0.03 x 124884.90 (3746.55) + 0.05 x 14272.56 (713.63) = 4460.18; bill = 118938.00 + 5946.90 + 14272.56 + 4460.18 + 75 = Rs 1,43,692.63; buyback = 118938 x 0.97 = Rs 1,15,369.86; loss = Rs 28,322.77 = 19.71% of the bill; break-even rate = 143692.63 / 0.97 = Rs 1,48,136.74 per 10 g = +24.55%.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-rate-today/">Open build</a>
+        <a href="/builds/tools/gold-rate-today/spec.md">Spec</a>
+        <a href="/builds/tools/gold-rate-today/draft.md">Draft</a>
+        <a href="/builds/tools/gold-rate-today/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The GSTR-9 late-fee clock</h2><span class="pill">staging</span></div>
+      <p class="concept">The GSTR-9 late-fee clock - 14 days, three turnover slabs (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/gstr-9-late-fee-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-28 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>days = max(0, filing_date - 2026-12-31); rate = 50 if A&lt;=5cr, 100 if A&lt;=20cr, else 200; capPct = 0.04 if A&lt;=20cr else 0.50; cap = capPct/100 * S; fee = min(rate*days, cap); cgst = sgst = fee/2. A = aggregate turnover (PAN-wide, s.2(6)); S = turnover in the State/UT of that GSTIN.</dd></div>
+        <div><dt>Sample</dt><dd>A = Rs 3 crore, S = Rs 3 crore, filed 4 Feb 2027. days = 31 (Jan) + 4 (Feb) = 35. A &lt;= 5cr so rate = Rs 50/day. raw = 35 x 50 = Rs 1,750. cap = 0.04% x Rs 3,00,00,000 = Rs 12,000. fee = min(1,750, 12,000) = Rs 1,750, split Rs 875 CGST + Rs 875 SGST. Cap is reached exactly on day 240 (240 x 50 = 12,000), i.e. 28 August 2027. Same Rs 3 crore filed 4 Feb 2028 = 400 days: raw 400 x 50 = Rs 20,000, capped to Rs 12,000. Both figures match Taxmann's published examples (6 Dec 2026). Third self-test: A = Rs 12 crore, 40 days: 40 x 100 = Rs 4,000 against a 0.04% x 12cr = Rs 48,000 cap, payable Rs 4,000.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gstr9-late-fee-clock/">Open build</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/spec.md">Spec</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/draft.md">Draft</a>
+        <a href="/builds/tools/gstr9-late-fee-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>The 50-km promise, priced in minutes — what one highway EV charging stop costs</h2><span class="pill">staging</span></div>
@@ -1048,6 +956,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/near-me-ai-proof/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>NEET UG 2027 mode clock — online or offline, and how many CBT centres it needs</h2><span class="pill">staging</span></div>
+      <p class="concept">NEET UG 2027 — the mode decision clock: 7 to 10 days from 11 December, so a CBT-or-paper call lands by 21 December (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/neet-ug-2027-mode-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-16 &middot; hard stop 2026-12-21</dd></div>
+        <div><dt>Computes</dt><dd>centres_required = ceil(candidates / (seats_per_centre * shifts_per_day * exam_days)); gap_vs_paper = centres_required - paper_centres_2026; seats_per_centre default 198.3 derived as 1304653 / 658 / 10 from NTA's JEE Main 2026 Session 1 releases</dd></div>
+        <div><dt>Sample</dt><dd>Candidates 2,279,000, 198 seats a centre, 2 shifts, 1 day: capacity = 198 x 2 x 1 = 396; 2,279,000 / 396 = 5,755.05, rounded up = 5,756 centres; 5,756 - 5,440 paper centres = +316 rooms (+5.8%); load = 2,279,000 / (5,756 x 2 x 1) = 198.0 candidates per centre-shift. Two days: 2,878. Three days: 1,919. At 300 seats and one day: 3,799. Clock: 21 Dec 2026 minus 12 Dec 2026 = 9 days left.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/neet-2027-mode-clock/">Open build</a>
+        <a href="/builds/tools/neet-2027-mode-clock/spec.md">Spec</a>
+        <a href="/builds/tools/neet-2027-mode-clock/draft.md">Draft</a>
+        <a href="/builds/tools/neet-2027-mode-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>NTA date conflict checker — do the official exam dates agree?</h2><span class="pill">staging</span></div>
       <p class="concept">The NTA date ledger — one table for the three dates NTA publishes for the same exam</p>
       <dl>
@@ -1123,6 +1046,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/pcs-prelims-score-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The ₹1-a-litre test — how far Brent must fall before the pump price can move</h2><span class="pill">staging</span></div>
+      <p class="concept">The refiners' per-litre margin ledger — what IOC, BPCL and HPCL keep when crude falls 6% (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-cut-threshold/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-19 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>k = FX / 158.987 (₹ per litre per $1/bbl); pumpPerDollar = k × (1 + VAT/100); brentPerRupeeCut = 1 / pumpPerDollar; marginPCD = (breakevenBrent − brent) × k; affordableCut = marginPCD × (1 + VAT/100); thresholdBrent = breakevenBrent − brentPerRupeeCut</dd></div>
+        <div><dt>Sample</dt><dd>Inputs: Brent $85.39/bbl, USD/INR 92.1225, breakeven $87.00, Delhi petrol VAT 19.397%, 158.987 L/bbl. k = 92.1225 / 158.987 = 0.579434 ₹/L per $/bbl. VAT multiplier = 1.193970. ₹ at the pump per $1 = 0.579434 × 1.193970 = ₹0.691827. $ per ₹1 cut = 1 / 0.691827 = $1.445448. Threshold Brent = 87.00 − 1.445448 = $85.5546. Margin today = (87.00 − 85.39) × 0.579434 = ₹0.932898/L. Affordable cut = 0.932898 × 1.193970 = ₹1.113925/L. Output: a ₹1/litre Delhi petrol cut is affordable by ₹0.11, with Brent 16 cents under the $85.55 threshold; at Friday's $84.77 close the affordable cut was ₹1.5428.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/petrol-price-cut-threshold/">Open build</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/spec.md">Spec</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/draft.md">Draft</a>
+        <a href="/builds/tools/petrol-price-cut-threshold/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Is your SSH key on the list?</h2><span class="pill">staging</span></div>
       <p class="concept">Is your SSH key on the list? — the post-quantum key decoder (skmtools)</p>
       <dl>
@@ -1168,6 +1106,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/pucc-validity-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The pump pass-through clock — what Brent's 6% slide is worth per litre</h2><span class="pill">staging</span></div>
+      <p class="concept">The $85 line was crossed — Brent slipped below $85 on 11 December, its lowest since August, and the pump price has not moved (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/petrol-price-pass-through-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-15 &middot; hard stop 2026-12-26</dd></div>
+        <div><dt>Computes</dt><dd>pre_tax = (brent_then - brent_now) / 158.987294928 * usd_inr; at_pump = pre_tax * (1 + vat/100); tank = at_pump * litres; month = tank * fills; new_rsp = rsp - at_pump; crude_per_litre = brent_now / 158.987294928 * usd_inr; day = today - 2026-12-11</dd></div>
+        <div><dt>Sample</dt><dd>Brent 90.18 -&gt; 84.77, USD/INR 92.7024, Delhi VAT 19.40%, 45-litre tank, 4 fills, pump Rs 102.12: pre-tax (5.41 / 158.987294928) x 92.7024 = Rs 3.1545 a litre; at the pump 3.1545 x 1.1940 = Rs 3.7664; one tank 3.7664 x 45 = Rs 169; a month 169.49 x 4 = Rs 678; a year Rs 8,135; new Delhi price 102.12 - 3.77 = Rs 98.35; crude in a litre 84.77 / 158.987294928 x 92.7024 = Rs 49.43, 48.4% of the pump price; clock 12 Dec - 11 Dec = day 1 of 15.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pump-pass-through-clock/">Open build</a>
+        <a href="/builds/tools/pump-pass-through-clock/spec.md">Spec</a>
+        <a href="/builds/tools/pump-pass-through-clock/draft.md">Draft</a>
+        <a href="/builds/tools/pump-pass-through-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Ration e-KYC Shop Throughput Check</h2><span class="pill">staging</span></div>
       <p class="concept">Karnataka ration card e-KYC closes 30 November — the fair-price-shop finder (rationcardofficernearme)</p>
       <dl>
@@ -1183,6 +1136,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ration-ekyc-throughput/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The real-rate board — what your deposit earns after inflation and tax</h2><span class="pill">staging</span></div>
+      <p class="concept">The real-rate board - the repo is 6.00% and November's CPI came in at 6.17% (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/real-rate-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-12</dd></div>
+        <div><dt>Computes</dt><dd>n' = n x (1 - t); real = (1 + n')/(1 + i) - 1 (exact Fisher); break-even n* = i/(1 - t); real value V = P x [(1 + n')/(1 + i)]^y; weights per +1pp: d/dn = (1-t)/(1+i), d/di = -(1+n')/(1+i)^2, d/dt = -n/(1+i)</dd></div>
+        <div><dt>Sample</dt><dd>P = Rs 5,00,000, n = 7.00%, t = 30%, i = 6.17% (CPI Nov 2026, NSO 14 Dec 2026), y = 1. n' = 7.00 x 0.70 = 4.90%. real = 1.0490 / 1.0617 - 1 = -0.011962 = -1.20% (the n - i shortcut says -1.27%, so the board uses Fisher). Break-even n* = 6.17 / 0.70 = 8.8143% -&gt; 8.81%. V = 5,00,000 x 0.988032 = Rs 4,94,019.03; shortfall = Rs 5,980.97 -&gt; Rs 5,981, i.e. Rs 1,196 per Rs 1 lakh. Same 7% at a 0% slab = 1.07 / 1.0617 - 1 = +0.7818%. Weights at this sample: +1pp nominal = +0.6593pp; +1pp inflation = -0.9306pp; +1pp tax = -0.0659pp. Ten years: 5,00,000 x 0.988032^10 = Rs 4,43,309, a loss of Rs 56,691 in today's rupees. Prototype re-run headless in jsdom: verdict -1.20%, post-tax 4.90%, pre-tax real +0.78%, break-even 8.81%, value Rs 4,94,019, board 13 rows x 4 slabs, 10-year caption Rs 4,43,309.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/real-rate-board/">Open build</a>
+        <a href="/builds/tools/real-rate-board/spec.md">Spec</a>
+        <a href="/builds/tools/real-rate-board/draft.md">Draft</a>
+        <a href="/builds/tools/real-rate-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Your December drive has a stop budget — the highway rest-stop planner</h2><span class="pill">staging</span></div>
       <p class="concept">Year-end rest-stop planner — December is the month India drives and 1,502 searches a month already ask where to stop (restareanearme)</p>
       <dl>
@@ -1196,6 +1164,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/rest-stop-planner/spec.md">Spec</a>
         <a href="/builds/tools/rest-stop-planner/draft.md">Draft</a>
         <a href="/builds/tools/rest-stop-planner/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>777 days at 6.75%, or five years at 6.05% — SBI's own two numbers, to the rupee</h2><span class="pill">staging</span></div>
+      <p class="concept">The FD rate ladder, second wave — SBI's 777-day deposit pays 6.75% while its own five-year pays 6.05%</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-777-day-fd-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2027-01-15</dd></div>
+        <div><dt>Computes</dt><dd>M = P x (1 + r/400)^q x (1 + (r/100) x rem/365), q = floor(days/91.25), rem = days - 91.25q, quarterly compounding on completed quarters and simple interest on the leftover days; effective annual yield y = (M/P)^(365/days) - 1; real yield = (1+y)/(1+CPI) - 1 with CPI = 6.17%; break-even reinvestment rate b solved by bisection so that maturity(M444, b, 333) = M777, closed form b = 400 x ((M777/M444)^(91.25/333) - 1)</dd></div>
+        <div><dt>Sample</dt><dd>P = Rs 5,00,000, general public, 777 days at 6.75%. q = floor(777/91.25) = 8, rem = 47. M = 5,00,000 x 1.016875^8 x (1 + 0.0675 x 47/365) = 5,00,000 x 1.14324829 x 1.00869178 = Rs 5,76,592.58; interest Rs 76,592.58. y = 1.15318516^(365/777) - 1 = 6.9245%. Real = 1.069245/1.0617 - 1 = +0.7107%. Same 777 days at SBI's 6.05% card rate = Rs 5,68,194, so the 777-day scheme is Rs 8,399 ahead. Break-even against Amrit Vrishti-444 (M444 = Rs 5,41,451.44) = 6.9485% by bisection, 6.9523% closed form; the check line reprints Rs 5,76,592.58 at that rate. Weights: each extra Rs 1,00,000 adds Rs 15,318.52; 1 bp adds Rs 120.78; 1 day adds Rs 105.71; the senior add-on of 50 bps adds Rs 6,066.36.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/sbi-777-day-fd-calculator/">Open build</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/sbi-777-day-fd-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The SBI Reset Board</h2><span class="pill">staging</span></div>
+      <p class="concept">The 15 December reset board — which SBI loans actually got dearer, and by how much (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sbi-reset-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>EMI = P*r*(1+r)^n/((1+r)^n-1), r = annual rate/1200; months to clear at the new rate with the old EMI n' = -ln(1 - P*r'/EMI_old)/ln(1+r'); extra cost with tenure held = (EMI_new - EMI_old)*n; extra cost with EMI held = EMI_old*(n'-n); board row = same loan re-priced at each of SBI's ten benchmark lines, spread over the benchmark held constant</dd></div>
+        <div><dt>Sample</dt><dd>P = 50,00,000, n = 240, 1-year MCLR 8.85% -&gt; 8.95%. r = 0.007375, (1+r)^240 = 5.8379. EMI = 5,000,000 x 0.007375 x 5.8379 / 4.8379 = 44,505.08 -&gt; Rs 44,505. At 8.95%: 44,825.64 -&gt; Rs 44,826. Delta = +Rs 320.56/month = Rs 76,934 over 240 months. Holding the EMI at 44,505 at 8.95% gives n' = 244.89 months, +4.89 months, Rs 2,17,435 of extra payments. Same loan on EBLR 8.15% -&gt; 8.65%: 42,289.97 -&gt; 43,867.01, +Rs 1,577.04/month. Weights at the sample point: 1 bp = +Rs 32.11/month, Rs 1 lakh principal = +Rs 896.51/month, 12 more months = -Rs 759.46/month.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/sbi-reset-board/">Open build</a>
+        <a href="/builds/tools/sbi-reset-board/spec.md">Spec</a>
+        <a href="/builds/tools/sbi-reset-board/draft.md">Draft</a>
+        <a href="/builds/tools/sbi-reset-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>RBI says two-thirds of Indian financial firms cannot list their own encryption</h2><span class="pill">staging</span></div>
@@ -1235,7 +1233,7 @@ footer a{color:var(--accent);text-decoration:none}
         <div><dt>Target</dt><dd><code>hotelnearme</code> &rarr; <code>/khelo-india-2026/</code></dd></div>
         <div><dt>Window</dt><dd>publish by 2026-12-08 &middot; hard stop 2026-12-22</dd></div>
         <div><dt>Computes</dt><dd>depart = start - (km/speed + 1.5h); home = end + km/speed + 0.5h; night = 1 if depart&lt;05:00 or home&gt;22:30; fuel = 2*km*(price/mileage); stay = fuel + room + party*2*meal; score = 40*night + 25*min(awake/14,1) + 20*[stay/head&lt;=fuel/head] + 15*min(party,4)/4</dd></div>
-        <div><dt>Sample</dt><dd>Khammam 180 km, 09:00-17:00, 3 people, 15 km/l at Rs 107, room Rs 1800, meal Rs 250, 55 km/h: drive 3.27h -&gt; depart 04:14 (night=1 -&gt; 40); awake 16.55h -&gt; 25; fuel 360km*Rs 7.13=Rs 2568 (Rs 856/head) vs stay Rs 5868 (Rs 1956/head) -&gt; 0; party 15*3/4=11.25. Score 76.25 = book the bed. Mahabubnagar 90 km same inputs: depart 05:51, awake 13.28h, score 34.95 = drive it.</dd></div>
+        <div><dt>Sample</dt><dd>Khammam 180 km, 09:00-17:00, 3 people, 15 km/l at Rs107, room Rs1800, meal Rs250, 55 km/h: drive 3.27h -&gt; depart 04:14 (night=1 -&gt; 40); awake 16.55h -&gt; 25; fuel 360km*Rs7.13=Rs2568 (Rs856/head) vs stay Rs5868 (Rs1956/head) -&gt; 0; party 15*3/4=11.25. Score 76.25 = book the bed. Mahabubnagar 90 km same inputs: depart 05:51, awake 13.28h, score 34.95 = drive it.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/stadium-to-bed/">Open build</a>
         <a href="/builds/tools/stadium-to-bed/spec.md">Spec</a>
@@ -1349,68 +1347,6 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
-      <div class="card-head"><h2>The second-Saturday ration camp board &mdash; 1,19,813 cards per Chennai zone</h2><span class="pill">staging</span></div>
-      <p class="concept">Tamil Nadu runs a family-card grievance camp on the second Saturday of every month, 10 am to 1 pm, at every taluk office and at Chennai's 19 zonal offices. The dates are never announced one at a time &mdash; they follow a rule. This page applies the rule, prints the next twelve camps, and divides the state's 2,28,83,336 cards by the desks that must serve them (rationcardofficernearme)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T3 &middot; SHIP NOW &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/ration-card-camp-second-saturday/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-28</dd></div>
-        <div><dt>Computes</dt><dd>firstSat = 1 + ((6 &minus; dow(1st)) mod 7); camp = firstSat + 7; nextCamp = this month's if not yet passed, else next month's; days = nextCamp &minus; today; perDesk = district cards &divide; desks; minutesPerCard = 180 &divide; perDesk; share = cards &divide; 2,28,83,336</dd></div>
-        <div><dt>Sample</dt><dd>14 Dec 2026, Chennai, 19 desks: 1 Jan 2027 is a Friday (dow 5) &rarr; firstSat = 1 + ((6&minus;5) mod 7) = 2 &rarr; camp = <b>9 Jan 2027</b>, 26 days out. Cards 10,95,507 + 11,80,936 = 22,76,443 &divide; 19 = <b>1,19,813 per desk</b>, against a 71,960 state average (2,28,83,336 &divide; 318) = 1.66&times;. 180 &divide; 1,19,813 = 0.090 s of camp time per card.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/ration-camp-board/">Open build</a>
-        <a href="/builds/trackers/ration-camp-board/spec.md">Spec</a>
-        <a href="/builds/trackers/ration-camp-board/draft.md">Draft</a>
-        <a href="/builds/trackers/ration-camp-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/ration-camp-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>Small savings reset board — 7.10% PPF against 6.09% inflation</h2><span class="pill">staging</span></div>
-      <p class="concept">The post office left every rate unchanged for ten quarters on 30 September 2026, then the RBI took the repo to 6.00% on 4 December and October inflation printed at 6.09%. Deflate all eleven schemes to today's rupees and apply the reader's slab (digipincode-india)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T2 &middot; BUILD NEXT &middot; 38/45</dd></div>
-        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/small-savings-reset-board/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2026-12-31</dd></div>
-        <div><dt>Computes</dt><dd>eff = (1 + r/m)^m - 1; V = P x (1 + eff)^n; R = V / (1 + i)^n; g = R/P - 1; gt = ((1 + eff x (1 - t)) / (1 + i))^n - 1; s = (eff - repo) x 10000. Payout schemes (SCSS quarterly, POMIS monthly) deflate each payout and the principal returned at maturity instead. i defaults to 6.09% (Oct 2026 CPI), repo to 6.00% (4 Dec 2026), slab to 20%.</dd></div>
-        <div><dt>Sample</dt><dd>P 1,00,000, i 6.09%, slab 20%: PPF 1.071^15 = 2.79796, V = 2,79,796, R = 2,79,796 / 1.0609^15 (2.42726) = 1,15,272, g = 15.27%, annualised real = 1.071/1.0609 - 1 = 0.95%. Five-year TD: eff = 7.7136%, post-tax 6.1709%, gt = 0.38%. Savings account 4.00%: g = -1.97%. Sensitivity on PPF: rate +100 bps = +17.24 pp, CPI +100 bps = -15.13 pp over 15 years.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/small-savings-reset-board/">Open build</a>
-        <a href="/builds/trackers/small-savings-reset-board/spec.md">Spec</a>
-        <a href="/builds/trackers/small-savings-reset-board/draft.md">Draft</a>
-        <a href="/builds/trackers/small-savings-reset-board/meta.json">meta.json</a>
-        <a href="/designs/layouts/small-savings-reset-board/preview.html">Design</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The gold drawdown clock — 26.73% below the January peak, in rupees</h2><span class="pill">staging</span></div>
-      <p class="concept">The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city (NEW NICHE)</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT &middot; 39/45</dd></div>
-        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-drawdown-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2026-12-19</dd></div>
-        <div><dt>Computes</dt><dd>drawdown_pct = (peak - today) / peak x 100; fall_per_gram = (peak - today) / 10; loss_on_weight = grams x fall_per_gram; grams_today = order / (today / 10); grams_at_peak = order / (peak / 10); extra_grams = the difference; recovery_pct = (peak - today) / today x 100; k22 = today x 22/24; k18 = today x 18/24</dd></div>
-        <div><dt>Sample</dt><dd>Peak Rs 1,75,340 per 10 g (29 Jan 2026), today Rs 1,28,470 (11 Dec 2026): 46,870 / 1,75,340 = 26.73%; fall per gram 4,687; 8 g sovereign loses 8 x 4,687 = Rs 37,496 (peak 1,40,272, today 1,02,776); Rs 3,00,000 buys 23.352 g today against 17.110 g at the peak, +6.242 g; recovery 46,870 / 1,28,470 = 36.48%; 22K = 1,28,470 x 22/24 = Rs 1,17,764 against a published Rs 1,17,764, 18K = Rs 96,353 against Rs 96,353.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/gold-drawdown-clock/">Open build</a>
-        <a href="/builds/trackers/gold-drawdown-clock/spec.md">Spec</a>
-        <a href="/builds/trackers/gold-drawdown-clock/draft.md">Draft</a>
-        <a href="/builds/trackers/gold-drawdown-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
-      <div class="card-head"><h2>The inflation-mandate clock — 6.07% against a 6.00% ceiling</h2><span class="pill">staging</span></div>
-      <p class="concept">The inflation-mandate clock — on the RBI's own 4 December forecasts three quarters average 6.07%, and the first failure report falls due after the July 2027 CPI print</p>
-      <dl>
-        <div><dt>Type</dt><dd><code>tracker</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
-        <div><dt>Target</dt><dd><code>bharatlive</code> &rarr; <code>/macro/inflation-mandate-clock/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-08-31</dd></div>
-        <div><dt>Computes</dt><dd>window_avg = (q1 + q2 + q3) / 3, each quarter weighted 1/3; the notified failure test is met when that average exceeds 6.00% for three consecutive quarters; max_q3 = 18.00 - (q1 + q2)</dd></div>
-        <div><dt>Sample</dt><dd>RBI path, 4 Dec 2026: 6.30 + 6.10 + 5.80 = 18.20; 18.20 / 3 = 6.0667 = 6.07% against a 6.00% ceiling, over by 0.07 pp. Max Q3 that still passes = 18.00 - 12.40 = 5.60%, so the 5.80% projection is 0.20 pp too high. Next window 6.10 + 5.80 + 5.30 = 17.20 / 3 = 5.73%, 0.27 pp inside.</dd></div>
-      </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/inflation-mandate-clock/">Open build</a>
-        <a href="/builds/trackers/inflation-mandate-clock/spec.md">Spec</a>
-        <a href="/builds/trackers/inflation-mandate-clock/draft.md">Draft</a>
-        <a href="/builds/trackers/inflation-mandate-clock/meta.json">meta.json</a></p>
-    </article>
-    <article class="card">
       <div class="card-head"><h2>EV ledger — 3,45,026 November registrations and the 67,702 chargers behind them</h2><span class="pill">staging</span></div>
       <p class="concept">The November EV ledger — 3,44,725 registrations, and the charger count behind them</p>
       <dl>
@@ -1424,6 +1360,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/ev-ledger/spec.md">Spec</a>
         <a href="/builds/trackers/ev-ledger/draft.md">Draft</a>
         <a href="/builds/trackers/ev-ledger/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>The gold drawdown clock — 26.73% below the January peak, in rupees</h2><span class="pill">staging</span></div>
+      <p class="concept">The gold drawdown clock — how much a sovereign has lost since the 2026 peak, city by city (NEW NICHE)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE</code> &rarr; <code>/gold-drawdown-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-14 &middot; hard stop 2026-12-19</dd></div>
+        <div><dt>Computes</dt><dd>drawdown_pct = (peak_per_10g - today_per_10g) / peak_per_10g x 100; fall_per_gram = (peak - today) / 10; loss_on_weight = grams x fall_per_gram; grams_today = order / (today / 10); grams_at_peak = order / (peak / 10); extra_grams = grams_today - grams_at_peak; recovery_pct = (peak - today) / today x 100; k22 = today x 22/24; k18 = today x 18/24</dd></div>
+        <div><dt>Sample</dt><dd>peak Rs 1,75,340 per 10 g (29 Jan 2026), today Rs 1,28,470 per 10 g (11 Dec 2026): 46,870 / 1,75,340 = 26.73% drawdown; fall per gram = 4,687; 8 g sovereign loses 8 x 4,687 = Rs 37,496 (peak value 1,40,272, today 1,02,776); Rs 3,00,000 buys 23.352 g today against 17.110 g at the peak, so +6.242 g; recovery = 46,870 / 1,28,470 = 36.48%; 22K = 1,28,470 x 22/24 = Rs 1,17,764 (published Rs 1,17,764), 18K = Rs 96,353 (published Rs 96,353).</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/gold-drawdown-clock/">Open build</a>
+        <a href="/builds/trackers/gold-drawdown-clock/spec.md">Spec</a>
+        <a href="/builds/trackers/gold-drawdown-clock/draft.md">Draft</a>
+        <a href="/builds/trackers/gold-drawdown-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Five gold rate sites, five numbers, one morning</h2><span class="pill">staging</span></div>
@@ -1456,6 +1407,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/grap-stage-gap/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The inflation-mandate clock — 6.07% against a 6.00% ceiling</h2><span class="pill">staging</span></div>
+      <p class="concept">The inflation-mandate clock — on the RBI's own 4 December forecasts three quarters average 6.07%, and the first failure report falls due after the July 2027 CPI print (bharatlive)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>bharatlive</code> &rarr; <code>/macro/inflation-mandate-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-08-31</dd></div>
+        <div><dt>Computes</dt><dd>window_avg = (cpi_q1 + cpi_q2 + cpi_q3) / 3, each quarter weighted 1/3; verdict = failure condition met when window_avg &gt; 6.00 (or &lt; 2.00) for three consecutive quarters; max_q3 = 18.00 - (cpi_q1 + cpi_q2)</dd></div>
+        <div><dt>Sample</dt><dd>RBI path of 4 Dec 2026: Q3 FY27 6.30, Q4 FY27 6.10, Q1 FY28 5.80 -&gt; 6.30+6.10+5.80 = 18.20; 18.20/3 = 6.0667 -&gt; 6.07% against a 6.00% ceiling, over by 0.0667 pp. Max Q3 that still passes = 18.00-12.40 = 5.60%, so the 5.80% projection sits 0.20 pp above it. Next window (6.10, 5.80, 5.30) = 17.20/3 = 5.73%, 0.27 pp inside the band. October 2026 actual 6.09% implies November+December must average (3x6.30-6.09)/2 = 6.405% for Q3 to land on the 6.30% projection.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/inflation-mandate-clock/">Open build</a>
+        <a href="/builds/trackers/inflation-mandate-clock/spec.md">Spec</a>
+        <a href="/builds/trackers/inflation-mandate-clock/draft.md">Draft</a>
+        <a href="/builds/trackers/inflation-mandate-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The post-quantum deadline board — 0 of 5 Indian regulators have published a date</h2><span class="pill">staging</span></div>
       <p class="concept">The post-quantum deadline board — OpenAI and Anthropic pulled their own migration to H1 2027, and Indian regulators still have not published (skmtools)</p>
       <dl>
@@ -1471,6 +1437,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/pq-deadline-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The second-Saturday ration camp board — next date, and 1,19,813 cards per Chennai zone</h2><span class="pill">staging</span></div>
+      <p class="concept">Tamil Nadu's second-Saturday ration camp — the monthly board of 19 Chennai zones and every taluk office (rationcardofficernearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>rationcardofficernearme</code> &rarr; <code>/ration-card-camp-second-saturday/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2027-01-28</dd></div>
+        <div><dt>Computes</dt><dd>firstSat(y,m) = 1 + ((6 - dow(1st of month)) mod 7); camp(y,m) = firstSat + 7; nextCamp(t) = camp(t.y,t.m) if camp &gt;= t else camp(next month); days = nextCamp - t; perDesk = districtCards / desks; minutesPerCard = 180 / perDesk; share = districtCards / 22883336 x 100; stateAverage = 22883336 / 318</dd></div>
+        <div><dt>Sample</dt><dd>14 Dec 2026, Chennai (North 10,95,507 + South 11,80,936), 19 desks: 1 Jan 2027 is a Friday (dow 5) -&gt; firstSat = 1 + ((6-5) mod 7) = 2 Jan -&gt; camp = 9 Jan 2027; days = 17 + 9 = 26; cards = 22,76,443; perDesk = 22,76,443 / 19 = 1,19,812.79 -&gt; 1,19,813; minutesPerCard = 180 / 119,813 = 0.001502 min = 0.090 s; share = 9.95%; ratio to the 71,960 state average (22,883,336 / 318) = 1.66x</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/ration-camp-board/">Open build</a>
+        <a href="/builds/trackers/ration-camp-board/spec.md">Spec</a>
+        <a href="/builds/trackers/ration-camp-board/draft.md">Draft</a>
+        <a href="/builds/trackers/ration-camp-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The Consensus Miss Index — who called the 4 December repo decision</h2><span class="pill">staging</span></div>
       <p class="concept">Who called 4 December right - the repo-rate forecaster scoreboard</p>
       <dl>
@@ -1484,6 +1465,36 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/trackers/repo-rate-forecaster-scoreboard/spec.md">Spec</a>
         <a href="/builds/trackers/repo-rate-forecaster-scoreboard/draft.md">Draft</a>
         <a href="/builds/trackers/repo-rate-forecaster-scoreboard/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Electoral roll deadline board — days left in your state's claims window</h2><span class="pill">staging</span></div>
+      <p class="concept">Claims close tonight — the 16 December UP roll deadline, and the four final-roll dates after it</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/electoral-roll-deadline/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-17 &middot; hard stop 2027-02-08</dd></div>
+        <div><dt>Computes</dt><dd>days_left = milestone_date − today in calendar days at local midnight; window_used% = elapsed ÷ (elapsed + days_left) × 100; act_now = 0.5×proximity + 0.3×openness + 0.2×buffer_pressure, where proximity = 100×max(0,1−|days_left|/30), openness = 100 while days_left ≥ 0 else 0, buffer_pressure = 100×max(0,1−buffer/45) and buffer = final_roll − claims_close in days</dd></div>
+        <div><dt>Sample</dt><dd>Karnataka read on 2026-12-16 (claims 1 Dec to 31 Dec 2026, final roll 20 Jan 2027): elapsed 15, days_left 15, window_used 15÷(15+15)×100 = 50.0%; buffer 20 days; proximity 100×(1−15/30) = 50.0; openness 100; buffer_pressure 100×(1−20/45) = 55.6; index = 0.5×50.0 + 0.3×100 + 0.2×55.6 = 25.0 + 30.0 + 11.1 = 66.1 → 66/100. Uttar Pradesh the same day: days_left 0, buffer 19, index 0.5×100 + 0.3×100 + 0.2×57.8 = 91.6 → 92/100</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/sir-roll-deadline-board/">Open build</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/spec.md">Spec</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/draft.md">Draft</a>
+        <a href="/builds/trackers/sir-roll-deadline-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
+      <div class="card-head"><h2>Small savings reset board — PPF at 7.10% against 6.09% inflation</h2><span class="pill">staging</span></div>
+      <p class="concept">1 January 2027 is the quarter the post office stayed at 7.1% while the repo went to 5.75% - the small-savings reset board (digipincode-india)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T2 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>digipincode-india</code> &rarr; <code>/small-savings-reset-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2026-12-31</dd></div>
+        <div><dt>Computes</dt><dd>eff = (1 + r/m)^m - 1; V = P x (1 + eff)^n; R = V / (1 + i)^n; g = R/P - 1; gt = ((1 + eff x (1 - t)) / (1 + i))^n - 1; s = (eff - repo) x 10000. Payout schemes (SCSS quarterly, POMIS monthly) instead deflate each payout and the principal returned at maturity: R = sum(P x r/per / (1+i)^(k/per), k=1..n x per) + P/(1+i)^n, and gt is the annualised real return (1 + r(1-t))/(1+i) - 1. i defaults to 6.09% (October 2026 CPI), repo to 6.00% (4 Dec 2026), t to 20%.</dd></div>
+        <div><dt>Sample</dt><dd>P = 1,00,000, i = 6.09%, repo = 6.00%, t = 20%. PPF (r 7.10%, m 1, n 15): eff = 7.10%; V = 100000 x 1.071^15 = 2,79,796.36; R = 2,79,796.36 / 1.0609^15 = 2,79,796.36 / 2.4272625 = 1,15,272.40; g = 15.27%; annualised real = 1.071 / 1.0609 - 1 = 0.952% a year. Five-year TD (r 7.50%, m 4, n 5): eff = (1 + 0.075/4)^4 - 1 = 7.7136%; V = 1,44,995; R = 1,07,890; g = 7.89%; gt = ((1 + 0.077136 x 0.8) / 1.0609)^5 - 1 = 0.38%. Savings account (4.00%, n 1): g = -1.97%. Sensitivity on PPF: rate +100 bps moves the 15-year real gain +17.24 pp, CPI +100 bps moves it -15.13 pp, slab has no effect because PPF is exempt.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/small-savings-reset-board/">Open build</a>
+        <a href="/builds/trackers/small-savings-reset-board/spec.md">Spec</a>
+        <a href="/builds/trackers/small-savings-reset-board/draft.md">Draft</a>
+        <a href="/builds/trackers/small-savings-reset-board/meta.json">meta.json</a></p>
     </article>
     <article class="card">
       <div class="card-head"><h2>Vaikuntha Dwara Darshan Ticket Clock</h2><span class="pill">staging</span></div>
