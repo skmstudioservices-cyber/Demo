@@ -41,6 +41,8 @@ Deliberately absent: any GMP figure, any listing-gain estimate, any named broker
 | Advisory on GMP publication issued | Extends the 23 Nov 2026 warning to agents, distributors, employees and representatives of regulated entities; bars regulated entities from associating with platforms that publish GMP | SEBI, advisory on publication and dissemination of information relating to grey market premium | 2026-12-16 | Section 1 card 1; the conduct the audit scores |
 | Earlier warning | GMP publication warning to regulated entities | SEBI | 2026-11-23 | Section 1 card 1, as the thing being extended |
 | Independent media not banned | The advisory does not ban independent media | SEBI advisory as reported by Economic Times | 2026-12-16 | Section 1 card 3; the scope split in section 4 |
+| Who is bound | Market infrastructure institutions, SEBI-registered intermediaries and other regulated entities, plus their agents, distributors, employees and representatives | Economic Times report on the advisory | 2026-12-16 | Section 1 card 1 and the in-scope panel |
+| What "association" covers | Links, feeds, widgets and content-sharing — one outbound link to a GMP-publishing platform is enough | Economic Times report on clause 5(b) | 2026-12-16 | Section 1 card 1; the S5 signal |
 | Effective count-from date | 17 December 2026 | Derived: the day after the advisory | — | Days-live and page-days arithmetic |
 | Weights S1–S8 | 18, 14, 12, 12, 10, 10, 12, 12 | This build's own scoring model | 2026-12-19 | Sum = 100; the score is a percentage of conduct |
 | Bands | 0–19 clear · 20–44 watch · 45–69 high · 70–100 highest | This build's own model | 2026-12-19 | Band label and bar colour |
@@ -95,7 +97,7 @@ No search-volume figure is printed on the page or in this spec. None was obtaine
 | gmp publication rules | decision | No volume source obtained this run |
 | can I publish ipo gmp | decision, publisher-side | No volume source obtained this run |
 | gmp disclaimer | purchase-adjacent (wants the fix, not the story) | No volume source obtained this run |
-| ipo gmp today | traffic only — not the target | No volume source obtained this run |
+| ipo gmp today | traffic only — not the target | Google Trends mirror via trendoday.com, 17 Dec 2026: 5,000+ searches in India — third-party estimate, not a measured figure |
 | is gmp reliable | traffic, investor-side | No volume source obtained this run |
 
 ## 7. Schema markup

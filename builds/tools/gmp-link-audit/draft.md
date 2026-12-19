@@ -2,11 +2,11 @@
 
 **Draft for skmtools · `/gmp-link-audit/` · 1,196 words · every figure dated**
 
-On 16 December 2026, SEBI published an advisory on the publication and dissemination of information relating to grey market premium. It does two things: it extends an earlier warning of 23 November 2026 to agents, distributors, employees and representatives of regulated entities, and it bars regulated entities from associating with platforms that publish GMP. (SEBI advisory, 16 December 2026; Economic Times, 16 December 2026.)
+On 16 December 2026, SEBI published an advisory on the publication and dissemination of information relating to grey market premium. It binds market infrastructure institutions, SEBI-registered intermediaries and other regulated entities, extends an earlier warning of 23 November 2026 to their agents, distributors, employees and representatives, and bars them from associating with platforms that publish GMP — where association includes a link, a feed, a widget or content-sharing. (SEBI advisory, 16 December 2026; Economic Times, 16 December 2026.)
 
 It does not ban independent media. That sentence splits the audience into two groups with two different problems.
 
-If you are a broker, a distributor, an authorised person, or an employee or representative of one, the advisory was written for you. The question is not whether GMP is a legitimate thing to discuss. It is whether the site you advertise on, sponsor or appear beside publishes one.
+If you are an intermediary, an exchange or depository, a distributor or an authorised person, the advisory was written for you. The question is not whether GMP is a legitimate thing to discuss. It is whether the site you advertise on, sponsor, link to or appear beside publishes one.
 
 If you are an independent publisher — an IPO blog, a markets newsletter, a finfluencer with a broker affiliate — the advisory was not written for you, and that is not the same as being safe. Your exposure is commercial: the advertiser on your page is now the party in the wrong, and an advertiser choosing between a compliance note and a banner will choose the note.
 
@@ -22,7 +22,7 @@ That step — from an unofficial quote to an expectation — is where the adviso
 
 ## The audit: eight signals, one hundred points
 
-Every business desk covered the advisory on 16 and 17 December. The coverage answers "what did SEBI say". It does not answer "am I affected", the only question a publisher with a live page needs answered before Monday — so we built the checklist and published its arithmetic.
+Every business desk covered the advisory on 16 and 17 December. The coverage answers "what did SEBI say". It does not answer "am I affected" — so we built the checklist and published its arithmetic.
 
 | Signal | Weight |
 |---|---|
