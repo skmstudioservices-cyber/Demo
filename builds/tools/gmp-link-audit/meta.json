@@ -1,0 +1,28 @@
+{
+  "slug": "gmp-link-audit",
+  "title": "The GMP link audit — 8 signals, 100 points, and the conduct SEBI named on 16 December",
+  "concept": "The GMP link audit — from 17 December a broker's GMP widget is the breach (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/gmp-link-audit/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-01-06",
+  "source_trend": "https://www.sebi.gov.in/legal/advisory-guidance/dec-2026/advisory-on-publication-and-dissemination-of-information-relating-to-grey-market-premium_106308.html",
+  "source_date": "2026-12-16",
+  "formula": "score = sum of the weights of the ticked signals, where S1 (a GMP figure on the page) = 18, S2 (GMP turned into a listing-gain estimate) = 14, S3 (no 'unofficial / not a forecast' label) = 12, S4 (premium or discount against the issue price, refreshed) = 12, S5 (a SEBI-regulated advertiser or its agent on the same site) = 10, S6 (reader is a regulated entity or its agent, distributor, employee or representative) = 10, S7 (content funnels to an application or trade) = 12, S8 (no dated source line and no as-of time) = 12; the eight weights sum to exactly 100. band = clear below 20, watch 20-44, high 45-69, highest 70 and above. fixes = the ticked signals sorted by weight descending; after = score minus the sum of the top three weights. days = whole days from 2026-12-17 to the as-of date; page_days = days x pages. scope verdict = in scope if S6 is ticked, else not directly in scope.",
+  "sample_run": "Sample input: S1, S2, S3, S4, S5 and S8 ticked; S6 and S7 not; 42 pages; as of 2026-12-19. score = 18 + 14 + 12 + 12 + 10 + 12 = 78/100 -> highest exposure, 6 of 8 signals. days = 2026-12-19 minus 2026-12-17 = 2; page_days = 2 x 42 = 84. top three fixes = S1 18, S2 14, S3 12 = 44 removed; after = 78 - 44 = 34/100 -> watch. scope = not directly in scope (S6 unticked). Verified by running the page's own script in Node against a stubbed DOM: all eight ticked = 100 -> 100 - 44 = 56 high, in scope; none ticked = 0 -> clear; S1 alone at 10 pages as of 2026-12-20 = 18 -> clear with 30 page-days and 3 days live; S6 alone = 10 -> clear but in scope.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /gmp-link-audit/, drop the noindex meta and the 'Staging - not indexed' kicker, add the WebApplication + FAQPage + HowTo JSON-LD from spec.md section 7, add the URL to sitemap.xml and llms.txt, point the secondary CTA at the live audit enquiry page, keep the sources block and the disclaimer verbatim, and re-stamp the built date whenever the advisory, the label or the advertiser mix changes.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The page quotes SEBI's categories and attributes every claim to the advisory with a date; it names no broker, distributor or platform as in breach; it publishes no GMP figure and no listing estimate; it states three times that it is arithmetic, not legal advice. If SEBI clarifies the advisory, correct or pull the page the same day."
+}

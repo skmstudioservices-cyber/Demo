@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The GMP link audit &mdash; does your page carry the conduct SEBI named on 16 December?</h2><span class="pill">staging</span></div>
+      <p class="concept">The GMP link audit &mdash; from 17 December a broker&rsquo;s GMP widget is the breach (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gmp-link-audit/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-01-06 (20 days from the advisory)</dd></div>
+        <div><dt>Computes</dt><dd>score = &Sigma; weight over the ticked signals &mdash; S1 figure on the page 18, S2 listing-gain estimate 14, S3 no &ldquo;not a forecast&rdquo; label 12, S4 premium % against the issue price 12, S5 regulated advertiser on the site 10, S6 reader is in scope 10, S7 funnels to an application 12, S8 no dated source line 12 (&Sigma; = 100); band clear &lt;20 / watch 20&ndash;44 / high 45&ndash;69 / highest &ge;70; after = score &minus; &Sigma; top three weights; page-days = days since 2026-12-17 &times; pages</dd></div>
+        <div><dt>Sample</dt><dd>Six signals ticked (18+14+12+12+10+12), 42 pages, as of 2026-12-19: score <b>78/100</b>, highest band, 2 days live, 84 page-days; top three fixes remove 18+14+12 = 44 &rarr; <b>34/100</b>, watch. All eight ticked = 100 &rarr; 56 after fixes, in scope; none = 0, clear; S1 alone at 10 pages on 2026-12-20 = 18, 30 page-days, 3 days live. Five self-tests run in Node against the page&rsquo;s own script.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gmp-link-audit/">Open build</a>
+        <a href="/builds/tools/gmp-link-audit/spec.md">Spec</a>
+        <a href="/builds/tools/gmp-link-audit/draft.md">Draft</a>
+        <a href="/builds/tools/gmp-link-audit/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The &#8377;25,000 board &mdash; what RBI pays for a fraudulent transaction from 1 January 2027</h2><span class="pill">staging</span></div>
       <p class="concept">&#8377;25,000 for a scam you reported within five days &mdash; the RBI compensation board from 1 January 2027 (banksnearme)</p>
       <dl>

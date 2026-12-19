@@ -60,3 +60,7 @@ NHAI plaza master (ID, name, NH, lanes, transactions); the MLFF first-tranche ci
 ## Risk
 
 Low. Attribute the rollout order to NHAI; never describe a named plaza's compliance status without the NHAI document, and never imply a concessionaire is delaying.
+
+## Re-scored 19 December 2026
+
+Tied at 38/45 with the GMP audit and lost the tie-break, not the argument. The reason is data shape: the two named priority plazas have no completion date, so the page's only live number would be a queue-time estimate the reader supplies. The GMP audit computes from eight answers the reader already knows. Revival 6/10 stands; re-read it when NHAI publishes a plaza-by-plaza notification rather than a reported priority list.

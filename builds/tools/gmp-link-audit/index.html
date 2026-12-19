@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The GMP link audit — does your page carry the conduct SEBI named on 16 December?</title>
+<meta name="description" content="A weighted, offline audit of a page that publishes grey market premium: 8 signals, 100 points, a dated source line and the fixes ranked by what they remove. Arithmetic only, not legal advice.">
+<style>
+:root{
+  --paper:#f2f3ee; --paper-2:#e8eae2; --card:#fbfcf7;
+  --ink:#191c18; --ink-2:#3d443c; --dim:#6c7268;
+  --rule:#cfd3c6; --rule-2:#dfe3d8;
+  --stamp:#8f2318; --stamp-soft:#f2ded9;
+  --rule-green:#2f5348; --green-soft:#dde8e1;
+  --amber:#8a5a00; --amber-soft:#f4e8cc;
+  --serif:"Constantia","Cambria","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141712; --paper-2:#1a1e18; --card:#1d221c;
+    --ink:#e9ece3; --ink-2:#c2c8bc; --dim:#8b9184;
+    --rule:#31372e; --rule-2:#282e26;
+    --stamp:#e08b7d; --stamp-soft:#3a211d;
+    --rule-green:#8fc3ae; --green-soft:#1d302a;
+    --amber:#dcaa5a; --amber-soft:#3a2d15;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:400 16px/1.62 var(--serif);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.028) 1px,transparent 1px);
+  background-size:34px 100%;
+}
+@media (prefers-color-scheme:dark){ body{background-image:linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)} }
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+header.masthead{padding:38px 0 22px;border-bottom:2px solid var(--rule-green)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rule-green);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .stamp{color:var(--stamp);border:1px solid currentColor;padding:4px 7px;border-radius:2px;letter-spacing:.14em}
+h1{font-size:clamp(1.85rem,4.4vw,2.95rem);line-height:1.05;margin:16px 0 12px;letter-spacing:-.022em;font-weight:600}
+h1 em{font-style:italic;color:var(--stamp)}
+.standfirst{max-width:62ch;margin:0;color:var(--ink-2);font-size:1.03rem}
+.byline{margin:16px 0 0;font:11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+h2{font-size:1.32rem;margin:0 0 6px;letter-spacing:-.01em;font-weight:600;display:flex;gap:12px;align-items:baseline}
+h2 .num{font:600 11px/1 var(--mono);color:var(--rule-green);letter-spacing:.12em;border:1px solid var(--rule-green);padding:4px 6px;border-radius:2px;flex:none}
+h3{font-size:1rem;margin:0 0 6px;font-weight:600}
+section{margin-top:38px}
+.section-note{color:var(--dim);font-size:.92rem;margin:0 0 16px;max-width:74ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:14px}
+.fact{background:var(--card);padding:15px 16px}
+.fact .d{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--stamp);margin-bottom:7px}
+.fact p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.fact p b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start;margin-top:6px}
+@media (max-width:860px){ .cols{grid-template-columns:1fr} }
+.docket{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:0;overflow:hidden}
+.docket-head{padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--paper-2);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.docket-head span{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.docket-head b{font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--rule-green)}
+.sig{display:grid;grid-template-columns:30px 1fr 44px;gap:12px;padding:12px 18px;border-bottom:1px solid var(--rule-2);align-items:start;cursor:pointer}
+.sig:hover{background:var(--paper-2)}
+.sig input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--rule-green);cursor:pointer}
+.sig .label{font-size:.95rem;line-height:1.45}
+.sig .label small{display:block;color:var(--dim);font-size:.82rem;margin-top:3px}
+.sig .w{font:600 13px/1.4 var(--mono);text-align:right;color:var(--rule-green);font-variant-numeric:tabular-nums}
+.sig.on .w{color:var(--stamp)}
+.inputs{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--paper-2);border-bottom:1px solid var(--rule)}
+@media (max-width:520px){ .inputs{grid-template-columns:1fr} }
+.field label{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.field input,.field select{width:100%;padding:8px 9px;border:1px solid var(--rule);border-radius:2px;background:var(--card);color:var(--ink);font:14px/1.3 var(--mono)}
+.field input:focus,.field select:focus{outline:2px solid var(--rule-green);outline-offset:1px}
+.btnrow{padding:14px 18px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:var(--card);border-bottom:1px solid var(--rule)}
+button{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;border-radius:2px;border:1px solid var(--rule-green);background:var(--rule-green);color:var(--paper);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+button:hover{opacity:.88}
+button:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+.out{padding:20px 18px}
+.scoreline{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.big{font:600 3.5rem/.9 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:1.05rem;color:var(--dim);letter-spacing:0;margin-left:4px}
+.band{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;border-radius:2px;margin-bottom:8px}
+.b-clear{background:var(--green-soft);color:var(--rule-green)}
+.b-watch{background:var(--amber-soft);color:var(--amber)}
+.b-high{background:var(--stamp-soft);color:var(--stamp)}
+.b-max{background:var(--stamp);color:var(--paper)}
+.meter{height:9px;background:var(--paper-2);border:1px solid var(--rule);border-radius:1px;margin:14px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rule-green);transition:width .25s ease}
+.meter i.warn{background:var(--amber)}
+.meter i.bad{background:var(--stamp)}
+.scale{display:flex;justify-content:space-between;font:10px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+.verdict{margin:18px 0 0;padding:13px 14px;border-left:3px solid var(--rule-green);background:var(--paper-2);font-size:.93rem;color:var(--ink-2)}
+.verdict b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:.9rem}
+.kv dt{font:600 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.fixes{margin:18px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+.fixes ol{margin:8px 0 0;padding-left:20px;font-size:.92rem}
+.fixes li{margin-bottom:7px}
+.fixes li b{font-family:var(--mono);font-size:.86rem;color:var(--stamp)}
+.after{margin-top:12px;font:12.5px/1.6 var(--mono);color:var(--ink-2);background:var(--paper-2);padding:10px 12px;border-radius:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:620px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule-2);vertical-align:top}
+thead th{background:var(--paper-2);font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--paper-2)}
+td.n{font:600 13px/1.4 var(--mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--rule-green)}
+td.code{font:12px/1.4 var(--mono);color:var(--dim);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+@media (max-width:720px){ .two{grid-template-columns:1fr} }
+.panel{border:1px solid var(--rule);border-radius:3px;padding:16px 18px;background:var(--card)}
+.panel.in{border-top:3px solid var(--rule-green)}
+.panel.out{border-top:3px solid var(--stamp)}
+.panel ul{margin:8px 0 0;padding-left:18px;font-size:.93rem;color:var(--ink-2)}
+.panel li{margin-bottom:6px}
+details{border:1px solid var(--rule);border-radius:3px;background:var(--card);margin-bottom:9px;padding:0 16px}
+summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:.97rem}
+details p{margin:0 0 14px;color:var(--ink-2);font-size:.93rem}
+.sources{border-top:2px solid var(--rule-green);margin-top:44px;padding-top:18px;font-size:.87rem;color:var(--ink-2)}
+.sources ol{padding-left:20px;margin:10px 0 0}
+.sources li{margin-bottom:7px}
+.sources a{color:var(--rule-green);text-decoration:none;border-bottom:1px solid var(--rule)}
+.sources a:hover{color:var(--stamp)}
+.disclaimer{margin-top:18px;padding:13px 15px;border:1px dashed var(--rule);border-radius:2px;font-size:.85rem;color:var(--dim)}
+.foot{margin-top:26px;font:11px/1.7 var(--mono);color:var(--dim);letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker"><span class="stamp">Staging · not indexed</span><span>SKM Lab · tools</span><span>Built 19 Dec 2026</span></div>
+  <h1>Does your page carry the conduct SEBI named on <em>16 December</em>?</h1>
+  <p class="standfirst">Eight signals, one hundred points. Tick what your page actually does, and the audit tells you how much of the conduct the advisory describes it carries, which fixes remove the most points, and how long the page has been live under the advisory. Arithmetic only — it is not a legal opinion and it does not replace your compliance team.</p>
+  <p class="byline">For publishers, IPO blogs, brokers, distributors and finfluencers who publish a grey market premium</p>
+</header>
+
+<section>
+  <h2><span class="num">01</span>What changed, and what did not</h2>
+  <p class="section-note">Three facts, each dated. The audit scores conduct against the first one only. Everything the advisory does not say is marked as not said.</p>
+  <div class="facts">
+    <div class="fact"><div class="d">16 December 2026</div><p>SEBI issued an advisory on the <b>publication and dissemination of grey market premium</b> information. It extends an earlier warning of 23 November 2026 to <b>agents, distributors, employees and representatives</b> of regulated entities, and bars regulated entities from associating with platforms that publish GMP. <b>(SEBI advisory, 16 Dec 2026; Economic Times, 16 Dec 2026)</b></p></div>
+    <div class="fact"><div class="d">17 December 2026</div><p>The date this audit counts from. Every day since is a day your page has been live under the advisory, and the page-days figure below is that count multiplied by the number of pages you say carry a GMP figure.</p></div>
+    <div class="fact"><div class="d">Not in the advisory</div><p>The advisory <b>does not ban independent media</b>. It restrains regulated entities and the people acting for them. That distinction is the whole reason this audit asks who you are before it scores what you publish.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>The audit</h2>
+  <p class="section-note">Tick every signal your page carries today. The weight on the right is what that signal contributes; the eight weights add to 100.</p>
+  <div class="cols">
+    <div>
+      <div class="docket">
+        <div class="docket-head"><span>Signals — tick what is true</span><b id="ticked">0 of 8 · 0 pts</b></div>
+
+        <label class="sig" data-w="18"><input type="checkbox" data-key="S1"><span class="label">A GMP figure appears on the page<small>Any number, band or "GMP today" row for a live issue.</small></span><span class="w">18</span></label>
+        <label class="sig" data-w="14"><input type="checkbox" data-key="S2"><span class="label">GMP is turned into a listing-gain estimate<small>"Expected listing at ₹X", "listing gain 12%", "listing day profit".</small></span><span class="w">14</span></label>
+        <label class="sig" data-w="12"><input type="checkbox" data-key="S3"><span class="label">The figure carries no "not an official price" label<small>No line saying GMP is unofficial, unregulated and not a forecast.</small></span><span class="w">12</span></label>
+        <label class="sig" data-w="12"><input type="checkbox" data-key="S4"><span class="label">A premium or discount against the issue price, per issue, refreshed<small>The percentage version of the number, updated as the issue runs.</small></span><span class="w">12</span></label>
+        <label class="sig" data-w="10"><input type="checkbox" data-key="S5"><span class="label">A SEBI-regulated entity or its agent advertises or earns on the same site<small>Broker banner, distributor affiliate link, AMC sponsorship.</small></span><span class="w">10</span></label>
+        <label class="sig" data-w="10"><input type="checkbox" data-key="S6"><span class="label">You are a regulated entity, or an agent, distributor, employee or representative of one<small>This is the scope test. It changes the verdict, not only the score.</small></span><span class="w">10</span></label>
+        <label class="sig" data-w="12"><input type="checkbox" data-key="S7"><span class="label">The GMP content funnels to an application or a trade<small>"Apply now", "open a demat account to apply", an allotment check that ends in a broker signup.</small></span><span class="w">12</span></label>
+        <label class="sig" data-w="12"><input type="checkbox" data-key="S8"><span class="label">No dated source line and no "as of" time on the figure<small>A number with no timestamp and no attribution cannot be checked by anyone.</small></span><span class="w">12</span></label>
+
+        <div class="inputs">
+          <div class="field"><label for="pages">Pages that carry a GMP figure</label><input id="pages" type="number" min="0" max="100000" step="1" value="42"></div>
+          <div class="field"><label for="asof">Counted as of</label><input id="asof" type="date" value="2026-12-19"></div>
+        </div>
+        <div class="btnrow">
+          <button id="recalc" type="button">Recompute</button>
+          <button id="sample" class="ghost" type="button">Load the worked example</button>
+          <button id="clear" class="ghost" type="button">Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="docket">
+        <div class="docket-head"><span>The result</span><b id="stamp">LIVE</b></div>
+        <div class="out">
+          <div class="scoreline"><div class="big" id="score">78<small>/100</small></div><div class="band b-max" id="band">Highest exposure</div></div>
+          <div class="meter"><i class="bad" id="bar" style="width:78%"></i></div>
+          <div class="scale"><span>0 clear</span><span>20</span><span>45</span><span>70</span><span>100</span></div>
+          <div class="verdict" id="scope"></div>
+          <dl class="kv">
+            <div><dt>Signals ticked</dt><dd id="k-ticked">6 of 8</dd></div>
+            <div><dt>Pages</dt><dd id="k-pages">42</dd></div>
+            <div><dt>Days under the advisory</dt><dd id="k-days">2</dd></div>
+            <div><dt>Page-days</dt><dd id="k-pagedays">84</dd></div>
+          </dl>
+          <div class="fixes">
+            <h3>The three fixes that remove the most points</h3>
+            <ol id="fixlist"></ol>
+            <div class="after" id="after"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>The weights, and why each is that size</h2>
+  <p class="section-note">The eight weights sum to exactly 100, so the score is a percentage of the conduct the advisory describes, not an arbitrary index. The heaviest three are the ones the advisory is actually about: the number, the listing-gain inference drawn from it, and an unlabelled figure that a reader takes for a price.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Signal</th><th>What it looks like on a page</th><th style="text-align:right">Weight</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="code">S1</td><td>The GMP figure itself</td><td class="n">18</td><td>The conduct the advisory is about. Without it nothing else scores.</td></tr>
+        <tr><td class="code">S2</td><td>A listing-gain estimate derived from GMP</td><td class="n">14</td><td>This is the step that turns an unofficial quote into an expectation of price.</td></tr>
+        <tr><td class="code">S3</td><td>No "unofficial / not a forecast" label</td><td class="n">12</td><td>The label is the only thing separating a rumour from a claim on the reader.</td></tr>
+        <tr><td class="code">S4</td><td>Premium or discount against the issue price, refreshed</td><td class="n">12</td><td>A percentage is read as a return; a raw premium is read as trivia.</td></tr>
+        <tr><td class="code">S5</td><td>A regulated advertiser or affiliate on the same site</td><td class="n">10</td><td>The association runs from them to you, which is the direction the advisory bars.</td></tr>
+        <tr><td class="code">S6</td><td>You are in scope yourself</td><td class="n">10</td><td>Scored, but also a gate: it changes the verdict, not only the number.</td></tr>
+        <tr><td class="code">S7</td><td>The content funnels to an application or trade</td><td class="n">12</td><td>GMP next to "apply now" is a solicitation, not a report.</td></tr>
+        <tr><td class="code">S8</td><td>No dated source line, no "as of" time</td><td class="n">12</td><td>An unattributable number cannot be corrected, which is the harm.</td></tr>
+        <tr><td></td><td><b>Total</b></td><td class="n"><b>100</b></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>Who the advisory reaches, and who it leaves alone</h2>
+  <div class="two">
+    <div class="panel in">
+      <h3>In scope</h3>
+      <ul>
+        <li>Regulated entities: brokers, depository participants, AMCs, RTAs, investment advisers.</li>
+        <li>Their agents, distributors, employees and representatives — the extension the 16 December advisory makes.</li>
+        <li>Any of the above associating with a platform that publishes GMP, which is what the bar on association means in practice.</li>
+      </ul>
+    </div>
+    <div class="panel out">
+      <h3>Not in scope</h3>
+      <ul>
+        <li>Independent media, blogs and forums with no registration and no agency relationship. The advisory does not ban them.</li>
+        <li>Their exposure is commercial, not regulatory: an advertiser that is in scope may have to stop associating with the page.</li>
+        <li>None of this is a defence for a page that turns GMP into a listing-gain claim. That is a separate problem with a separate regulator.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>Questions this page gets asked</h2>
+  <details open><summary>Is publishing GMP illegal now?</summary><p>The advisory is addressed to regulated entities and the people acting for them, and it bars them from associating with platforms that publish GMP. It does not, as reported, ban independent media. What changes is the commercial position of an independent page: the broker or distributor advertising on it is now the party in the wrong. Read the advisory text yourself before you rely on any summary, including this one.</p></details>
+  <details><summary>What does the score actually measure?</summary><p>It measures how much of the conduct the advisory describes your page carries — the eight signals in the table above, weighted to 100. It is a checklist with arithmetic, not a legal risk model. A score of 78 says your page carries most of the conduct; it does not say anyone will act against you.</p></details>
+  <details><summary>Why is "you are in scope" only worth 10 points?</summary><p>Because it is worth more than 10 in consequence. It is scored lightly so the number stays a measure of conduct, and it is applied as a gate in the verdict, so a regulated entity sees a different sentence from an independent blog at the same score.</p></details>
+  <details><summary>What do I do first?</summary><p>Remove the listing-gain estimate (14 points) and put a dated "as of" line and a plain "unofficial, not a forecast" label on whatever number remains (12 + 12 points). Those three take a page from the top band to the middle in one edit, and they are the three the advisory's concern actually turns on.</p></details>
+  <details><summary>How often should this be re-run?</summary><p>Every time the advisory, the label or the advertiser mix changes, and at least once a month while the page is live. The page-days figure is there to make the interval visible: 42 pages left unchanged for 30 days is 1,260 page-days of a number nobody can check.</p></details>
+</section>
+
+<div class="sources">
+  <h3>Sources</h3>
+  <ol>
+    <li>SEBI, <i>Advisory on publication and dissemination of information relating to grey market premium</i>, 16 December 2026. <a href="https://www.sebi.gov.in/legal/advisory-guidance/dec-2026/advisory-on-publication-and-dissemination-of-information-relating-to-grey-market-premium_106308.html" rel="nofollow noopener">sebi.gov.in</a></li>
+    <li>SEBI's earlier warning on GMP publication, 23 November 2026, as extended by the 16 December advisory.</li>
+    <li>Economic Times, report on the 16 December 2026 advisory, 16 December 2026.</li>
+  </ol>
+  <div class="disclaimer">Arithmetic only. This page scores conduct against a published advisory and prints its own working; it is not legal or investment advice, it does not name any broker as in breach, and it does not republish a GMP figure or a listing estimate. Every number above is either an input you typed or a weight printed in the table.</div>
+  <div class="foot">SKM Lab · staging build · noindex · the audit runs in this file, with no network call. Built 19 December 2026.</div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var W = {S1:18, S2:14, S3:12, S4:12, S5:10, S6:10, S7:12, S8:12};
+  var NAMES = {
+    S1:"Remove the GMP figure, or move it behind a dated source line",
+    S2:"Delete the listing-gain estimate",
+    S3:"Add the plain line: unofficial, unregulated, not a forecast",
+    S4:"Drop the premium or discount percentage against the issue price",
+    S5:"Separate the GMP content from regulated advertising",
+    S6:"Escalate to compliance before the next publication",
+    S7:"Remove the apply-now or account-opening funnel from the GMP block",
+    S8:"Print an as-of time and a named source on every figure"
+  };
+  var ADVISORY = Date.UTC(2026,11,17);
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.sig input'));
+  var $ = function(id){ return document.getElementById(id); };
+
+  function daysSince(asofStr){
+    var d = asofStr ? new Date(asofStr + 'T00:00:00Z') : new Date();
+    var t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    return Math.max(0, Math.round((t - ADVISORY) / 86400000));
+  }
+
+  function band(score){
+    if (score >= 70) return {cls:'b-max', label:'Highest exposure', bar:'bad'};
+    if (score >= 45) return {cls:'b-high', label:'High exposure', bar:'bad'};
+    if (score >= 20) return {cls:'b-watch', label:'Watch', bar:'warn'};
+    return {cls:'b-clear', label:'Clear of the conduct', bar:''};
+  }
+
+  function compute(state){
+    var score = 0, ticked = [], i;
+    for (i = 0; i < boxes.length; i++){
+      var key = boxes[i].getAttribute('data-key');
+      if (state[key]) { score += W[key]; ticked.push(key); }
+    }
+    var b = band(score);
+    var fixes = ticked.slice().sort(function(a,c){ return W[c] - W[a]; });
+    var top3 = fixes.slice(0,3);
+    var removed = top3.reduce(function(s,k){ return s + W[k]; }, 0);
+    var days = daysSince(state.asof);
+    var pages = Math.max(0, parseInt(state.pages, 10) || 0);
+    return {
+      score: score, band: b, ticked: ticked, fixes: fixes, top3: top3,
+      after: Math.max(0, score - removed), removed: removed,
+      days: days, pages: pages, pagedays: days * pages,
+      inScope: !!state.S6
+    };
+  }
+
+  function read(){
+    var s = {pages: $('pages').value, asof: $('asof').value};
+    boxes.forEach(function(b){ s[b.getAttribute('data-key')] = b.checked; });
+    return s;
+  }
+
+  function render(){
+    var state = read();
+    var r = compute(state);
+
+    boxes.forEach(function(b){
+      b.closest('.sig').classList.toggle('on', b.checked);
+    });
+
+    $('score').innerHTML = r.score + '<small>/100</small>';
+    var bd = $('band');
+    bd.className = 'band ' + r.band.cls;
+    bd.textContent = r.band.label;
+    var bar = $('bar');
+    bar.style.width = r.score + '%';
+    bar.className = r.band.bar;
+
+    $('scope').innerHTML = r.inScope
+      ? '<b>In scope.</b> The bar on associating with GMP-publishing platforms applies to you directly (advisory, 16 Dec 2026). The score measures conduct; the scope means the advisory was written for you.'
+      : '<b>Not directly in scope.</b> The advisory restrains regulated entities and the people acting for them. Your exposure is commercial: an advertiser that is in scope may have to stop associating with this page.';
+
+    $('ticked').textContent = r.ticked.length + ' of 8 · ' + r.score + ' pts';
+    $('k-ticked').textContent = r.ticked.length + ' of 8';
+    $('k-pages').textContent = r.pages;
+    $('k-days').textContent = r.days;
+    $('k-pagedays').textContent = r.pagedays.toLocaleString('en-IN');
+
+    var ol = $('fixlist');
+    ol.innerHTML = '';
+    if (!r.fixes.length){
+      var li0 = document.createElement('li');
+      li0.textContent = 'Nothing to fix: no signal is ticked.';
+      ol.appendChild(li0);
+    } else {
+      r.fixes.forEach(function(k){
+        var li = document.createElement('li');
+        li.innerHTML = '<b>−' + W[k] + '</b> ' + NAMES[k];
+        ol.appendChild(li);
+      });
+    }
+
+    $('after').textContent = r.fixes.length
+      ? 'Score after the top three fixes: ' + r.score + ' − (' + r.top3.map(function(k){return W[k];}).join(' + ') + ') = ' + r.after + '/100 → ' + band(r.after).label + '.'
+      : 'Score is 0. Nothing to remove.';
+    $('stamp').textContent = r.days + ' DAYS LIVE';
+  }
+
+  boxes.forEach(function(b){ b.addEventListener('change', render); });
+  $('pages').addEventListener('input', render);
+  $('asof').addEventListener('change', render);
+  $('recalc').addEventListener('click', render);
+  $('clear').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    $('pages').value = 0;
+    render();
+  });
+  $('sample').addEventListener('click', function(){
+    var set = {S1:1,S2:1,S3:1,S4:1,S5:1,S6:0,S7:0,S8:1};
+    boxes.forEach(function(b){ b.checked = !!set[b.getAttribute('data-key')]; });
+    $('pages').value = 42;
+    $('asof').value = '2026-12-19';
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

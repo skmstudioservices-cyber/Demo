@@ -62,3 +62,7 @@ WBBSE and WBCHSE approved routine (3 December 2026); West Bengal government holi
 ## Risk
 
 Low on brand safety, medium on accuracy: the entire page is dates, and a wrong date is the only way it fails. Cite the board notification, never a news report of it, and timestamp the page against the routine it used.
+
+## Re-scored 19 December 2026
+
+Tied at 38/45 and lost the tie-break to a T0 story with three days of coverage left. It stays the better page of the two: the dates are 90 days out, the audience is large and the centre search is real. The reason it waited is that WBBSE and WBCHSE have not published the subject-wise routine, so the table would carry a proposal, not a notification. Build it the week the routine appears, not before.
