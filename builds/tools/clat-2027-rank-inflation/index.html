@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CLAT 2027 rank calculator — what one mark is worth, and what a 95 actually buys</title>
+<meta name="description" content="A rank ladder built from six published CLAT 2027 marks-to-rank points. Type your marks: get an estimated AIR, the ranks one more mark buys, and the seats it does not reach.">
+<style>
+:root{
+  --bg:#eef1f4;
+  --bg2:#e3e8ee;
+  --surface:#fbfcfd;
+  --surface-2:#f1f4f7;
+  --ink:#0f2231;
+  --dim:#5a6b78;
+  --rule:rgba(15,34,49,.16);
+  --rule-soft:rgba(15,34,49,.08);
+  --ladder:#1d4f70;
+  --ladder-soft:#dce7ef;
+  --you:#b23320;
+  --you-soft:#f7e2dd;
+  --seat:#9a7408;
+  --seat-soft:#f4ecd2;
+  --ok:#2c6b4f;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --font-body:"Gill Sans","Gill Sans MT",Candara,"Trebuchet MS",Calibri,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1218;
+    --bg2:#0a0f14;
+    --surface:#131b22;
+    --surface-2:#0f171d;
+    --ink:#e6edf2;
+    --dim:#93a4b1;
+    --rule:rgba(230,237,242,.16);
+    --rule-soft:rgba(230,237,242,.08);
+    --ladder:#7fb3d4;
+    --ladder-soft:#16252f;
+    --you:#ef8a72;
+    --you-soft:#2d1a15;
+    --seat:#d9b357;
+    --seat-soft:#2a2312;
+    --ok:#6fbf96;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--font-body);
+  background:
+    linear-gradient(var(--rule-soft) 1px,transparent 1px) 0 0/100% 28px,
+    radial-gradient(1100px 520px at 12% -12%,var(--bg2),transparent 70%),
+    var(--bg);
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--ladder)}
+code,.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* masthead */
+header{padding:34px 0 22px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.stamp{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font:600 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+.stamp b{color:var(--ink);font-weight:600}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h1 em{font-style:normal;color:var(--you);border-bottom:3px solid var(--you);padding-bottom:1px}
+.dek{color:var(--dim);max-width:60ch;margin:0;font-size:1.02rem}
+.dek b{color:var(--ink);font-weight:600}
+
+/* hero result */
+.hero{display:grid;grid-template-columns:340px 1fr;gap:22px;margin:26px 0 30px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--rule);padding:18px}
+.panel h2,.block h2{font:600 10.5px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+label{display:block;font:600 10.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+input[type=number]{width:100%;font:600 2.5rem/1 var(--font-mono);letter-spacing:-.02em;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--rule);padding:10px 12px;border-radius:0}
+input[type=number]:focus{outline:2px solid var(--ladder);outline-offset:1px}
+input[type=range]{width:100%;margin:16px 0 4px;accent-color:var(--you)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.presets button{font:600 11px/1 var(--font-mono);letter-spacing:.06em;padding:8px 9px;min-width:46px;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--rule);cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.hint{font-size:.8rem;color:var(--dim);margin:12px 0 0}
+
+.result{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--you);padding:20px 22px}
+.airline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-family:var(--font-mono);font-size:clamp(2.6rem,7vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--you);font-variant-numeric:tabular-nums}
+.bigcap{font:600 10.5px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.verdict{font-family:var(--font-display);font-size:1.22rem;line-height:1.4;margin:16px 0 0;max-width:52ch}
+.verdict b{color:var(--ink)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:18px;border:1px solid var(--rule)}
+.cell{background:var(--surface);padding:11px 12px;min-width:0}
+.cell dt{font:600 9.5px/1.4 var(--font-mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.cell dd{margin:0;font-family:var(--font-mono);font-size:1.12rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cell dd small{display:block;font-size:.72rem;color:var(--dim);letter-spacing:0}
+
+/* blocks */
+.block{background:var(--surface);border:1px solid var(--rule);padding:20px 22px;margin-bottom:22px}
+.block > h2{color:var(--ink);font-size:11px}
+.lede{font-family:var(--font-display);font-size:1.16rem;line-height:1.5;margin:0 0 16px;max-width:62ch}
+p{margin:0 0 12px}
+.note{font-size:.84rem;color:var(--dim);border-left:2px solid var(--rule);padding-left:12px;margin:14px 0 0}
+
+/* chart */
+.chart-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface-2)}
+svg{display:block;min-width:640px;width:100%;height:auto}
+.axis{stroke:var(--rule);stroke-width:1}
+.axislabel{font:600 9.5px var(--font-mono);letter-spacing:.06em;fill:var(--dim)}
+.anchorlabel{font:600 10px var(--font-mono);fill:var(--ink)}
+.ladderline{fill:none;stroke:var(--ladder);stroke-width:2.4;stroke-linejoin:round}
+.seatline{stroke:var(--seat);stroke-width:1.4;stroke-dasharray:5 4}
+.youline{stroke:var(--you);stroke-width:1.2;stroke-dasharray:3 3}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font:600 10px/1.6 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+.legend i{display:inline-block;width:18px;height:0;border-top-width:3px;border-top-style:solid;vertical-align:middle;margin-right:6px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface)}
+thead th{background:var(--surface-2);text-align:left;font:600 9.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:10px 11px;border-bottom:1px solid var(--rule);white-space:nowrap}
+tbody td{padding:9px 11px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--ladder-soft)}
+td.n,th.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.hi{color:var(--you);font-weight:600}
+td.up{color:var(--seat);font-weight:600}
+caption{caption-side:top;text-align:left;font:600 10px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:0 0 8px}
+
+/* method / sources */
+.srclist{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:.88rem}
+.srclist li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-soft)}
+.srclist li:last-child{border-bottom:0}
+.srclist time{font:600 10px/1.6 var(--font-mono);letter-spacing:.05em;color:var(--dim)}
+.srclist a{overflow-wrap:anywhere}
+
+/* self test */
+.test{background:var(--surface-2);border:1px solid var(--rule);padding:14px 16px;font-family:var(--font-mono);font-size:.82rem;line-height:1.9}
+.test div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--rule);padding:2px 0}
+.test div:last-child{border-bottom:0;margin-top:6px;padding-top:8px;border-top:1px solid var(--rule);font-weight:600}
+.pass{color:var(--ok);font-weight:600}
+.fail{color:var(--you);font-weight:600}
+
+/* faq */
+details{border-top:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--font-mono);color:var(--ladder);font-weight:600}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--dim);font-size:.94rem}
+
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:16px;font-size:.84rem;color:var(--dim)}
+footer b{color:var(--ink)}
+@media (max-width:840px){
+  .hero{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .grid4{grid-template-columns:1fr}
+  .srclist li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="stamp">
+    <span><b>CLAT 2027</b> &middot; rank ladder</span>
+    <span>results declared <b>18 Dec 2026</b></span>
+    <span>model built <b>19 Dec 2026</b></span>
+  </div>
+  <h1>One mark is worth about <em>1,270 ranks</em> at 95</h1>
+  <p class="dek">Six published marks-to-rank points, plotted on a log ladder. Type your score and the page gives you an estimated all-India rank, the ranks one more mark buys, and how far that leaves you from the <b>1,594</b> all-India general seats. Every figure on this page is arithmetic on numbers published between 18 and 19 December 2026.</p>
+</header>
+
+<section class="hero" aria-label="The calculator">
+  <div class="panel">
+    <h2>Your marks</h2>
+    <label for="marks">CLAT 2027 score, out of 120</label>
+    <input type="number" id="marks" value="95" min="0" max="120" step="0.25" inputmode="decimal" aria-describedby="markshelp">
+    <input type="range" id="slider" min="60" max="120" step="0.25" value="95" aria-label="Score slider">
+    <div class="presets" id="presets" role="group" aria-label="Common scores">
+      <button type="button" data-m="77">77</button>
+      <button type="button" data-m="85">85</button>
+      <button type="button" data-m="90">90</button>
+      <button type="button" data-m="95" aria-pressed="true">95</button>
+      <button type="button" data-m="100">100</button>
+      <button type="button" data-m="101">101</button>
+      <button type="button" data-m="109">109</button>
+    </div>
+    <p class="hint" id="markshelp">Marks move in quarter-mark steps. The ladder interpolates in log space between the six published points, so every value below is computed, not read off a table.</p>
+  </div>
+
+  <div class="result">
+    <div class="airline">
+      <span class="big" id="air">&mdash;</span>
+      <span class="bigcap">estimated all-India rank<br>at <span id="airmarks">95</span> marks</span>
+    </div>
+    <p class="verdict" id="verdict">&nbsp;</p>
+    <dl class="grid4">
+      <div class="cell"><dt>One more mark buys</dt><dd id="permark">&mdash;<small>ranks</small></dd></div>
+      <div class="cell"><dt>Percentile</dt><dd id="pct">&mdash;</dd></div>
+      <div class="cell"><dt>Same marks, 2026</dt><dd id="r26">&mdash;</dd></div>
+      <div class="cell"><dt>Inflation vs 2026</dt><dd id="infl">&mdash;</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block" aria-label="The ladder">
+  <h2>The ladder &mdash; rank on a log scale, marks on the line</h2>
+  <p class="lede">The blue line is the model. The six dots are the only points anybody has published. The gold dashes are the last all-India general seat at 1,594; the red cross is you.</p>
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 720 400" role="img" aria-labelledby="charttitle">
+      <title id="charttitle">Estimated CLAT 2027 all-India rank against marks, plotted on a logarithmic scale from rank 1 to rank 100,000</title>
+      <g id="chartgrid"></g>
+      <g id="chartplot"></g>
+    </svg>
+  </div>
+  <div class="legend">
+    <span><i style="border-color:var(--ladder)"></i>Model ladder</span>
+    <span><i style="border-color:var(--ink);border-top-style:dotted"></i>Published point</span>
+    <span><i style="border-color:var(--seat);border-top-style:dashed"></i>Last general seat, 1,594</span>
+    <span><i style="border-color:var(--you);border-top-style:dashed"></i>You</span>
+  </div>
+  <p class="note">Above 109 marks the model extends the 101&ndash;109 slope and stops being reliable: 466 candidates in eight marks means the top of the ladder cannot be resolved from published data. Below 77 marks it extends the 95&ndash;77 slope and caps at 1,00,000.</p>
+</section>
+
+<section class="block" aria-label="One mark's worth">
+  <h2>What one mark is worth, band by band</h2>
+  <p class="lede">One mark is worth 2,181 ranks at 77 and 162 at 109. That is the whole story of this paper: the paper was easy, the top of the distribution bunched, and the price of a mark collapsed as you climbed.</p>
+  <div class="tw">
+    <table id="bandtable">
+      <caption>Computed from the six anchors below; one mark = (rank at m&minus;1 &minus; rank at m+1) &divide; 2</caption>
+      <thead><tr><th>Marks</th><th class="n">Est. rank</th><th class="n">One mark</th><th class="n">Percentile</th><th class="n">2026 rank</th><th class="n">Gap to 1,594 seats</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="block" aria-label="The seat line">
+  <h2>The seat line moved 17 marks</h2>
+  <p class="lede">There are <b>3,809</b> undergraduate seats in the CLAT pool, and <b>1,594</b> of them are all-India general. The number of seats did not change between the two cycles. The marks needed to reach them did.</p>
+  <div class="tw">
+    <table>
+      <caption>Marks needed to land on a given rank, this cycle against last</caption>
+      <thead><tr><th>The line</th><th class="n">Rank</th><th class="n">Marks needed, CLAT 2027</th><th class="n">Marks needed, CLAT 2026</th><th class="n">Shift</th></tr></thead>
+      <tbody id="seattable"></tbody>
+    </table>
+  </div>
+  <p class="note">The 2026 marks are read from a third-party reconstruction of that cycle's ladder (LawPrep Tutorial, 9 December 2026). The seat counts are the CLAT 2026 fifth allotment list as compiled by Careers360 on 18 December 2026, and are used for both cycles because no 2027 allotment has run.</p>
+</section>
+
+<section class="block" aria-label="NLU closing ranks">
+  <h2>What each NLU's last seat now costs in marks</h2>
+  <p class="lede">Take each NLU's general-category closing rank from the 2026 counselling, then ask the 2027 ladder what score reaches that rank. Nobody has to guess a cut-off: the cut-off is last year's rank, and the ladder does the rest.</p>
+  <div class="tw">
+    <table>
+      <caption>General category, final round, CLAT 2026 closing ranks</caption>
+      <thead><tr><th>NLU</th><th class="n">2026 closing rank</th><th class="n">Marks for that rank, 2027</th><th class="n">Marks for that rank, 2026</th><th class="n">Shift</th></tr></thead>
+      <tbody id="nlutable"></tbody>
+    </table>
+  </div>
+  <p class="note">Closing ranks are from a third-party compilation of the 2026 final round (LawPrep Tutorial, 9 December 2026). A closing rank is a rank, not a promise: state quota, category, supernumerary seats and preference order all move the seat. This table answers one question only &mdash; what score produced that rank.</p>
+</section>
+
+<section class="block" aria-label="Self test">
+  <h2>Self-test &mdash; the page checks itself on load</h2>
+  <p class="lede">Six published points, two published claims. If the ladder cannot reproduce them, the page says FAIL and you should not trust a number above.</p>
+  <div class="test" id="selftest"></div>
+</section>
+
+<section class="block" aria-label="Method and sources">
+  <h2>Method, and every number's source and date</h2>
+  <p>The model is six published marks-to-rank points, joined by straight lines in log space. Rank is interpolated as <code>log&#8321;&#8320;(AIR) = log&#8321;&#8320;(AIR&#8321;) + (m &minus; m&#8321;) &times; [log&#8321;&#8320;(AIR&#8322;) &minus; log&#8321;&#8320;(AIR&#8321;)] &divide; (m&#8322; &minus; m&#8321;)</code>. Log space, not linear, because rank compresses at the top: a straight line between 109 marks and 466 ranks and 101 marks and 7,147 ranks would predict a negative rank at 120.</p>
+  <p>One mark is valued as the symmetric difference, <code>(rank at m&minus;1 &minus; rank at m+1) &divide; 2</code>, so a single noisy anchor cannot move it. Percentile is <code>(1 &minus; AIR &divide; 1,00,000) &times; 100</code>, using the &ldquo;nearly one lakh&rdquo; candidates New Indian Express reported as having appeared on 6 December 2026.</p>
+  <ul class="srclist">
+    <li><time>19 Dec 2026</time><span>8,500 candidates above 100 marks; one mark shifts rank by over 1,000 in the 90&ndash;100 band; 105 to 95 fell more than 12,000 places; 95 marks reported at about rank 15,000. <a href="https://www.thehindu.com/news/national/clat-2027-candidates-demand-re-test-after-allegations-of-answer-key-errors/article71832574.ece">The Hindu, 19 December 2026</a></span></li>
+    <li><time>18 Dec 2026</time><span>101 marks, AIR 7,147 (a named candidate); 109 marks, AIR 466 (a law professor's cited example); nearly one lakh appeared on 6 December; about 4,000 UG and 1,900 PG seats at 27 NLUs. <a href="https://www.newindianexpress.com/india/2026/Dec/18/clat-2027-results-spark-protests-over-rank-inflation-alleged-errors-in-final-answer-key">New Indian Express, 18 December 2026</a></span></li>
+    <li><time>18 Dec 2026</time><span>96 marks reported at AIR 13,000&ndash;13,600; 77 marks at about rank 40,000. <a href="https://law.careers360.com/articles/clat-2027-result-is-a-mental-breakdown-unprecedented-rank-inflation-leaves-students-devastated">Careers360, 18 December 2026</a></span></li>
+    <li><time>18 Dec 2026</time><span>3,809 UG seats across 26 NLUs plus IIULER Goa; 1,594 all-India general seats; seat table taken from the CLAT 2026 fifth allotment list. <a href="https://law.careers360.com/articles/clat-2027-nlu-list">Careers360, 18 December 2026</a></span></li>
+    <li><time>18 Dec 2026</time><span>Four UG and three PG answers changed in the final key; provisional key released 9 December. <a href="https://indianexpress.com/article/education/clat-2027-scorecard-final-answer-key-out-consortiumofnlus-ac-in-four-ug-three-pg-answers-changed-check-steps-download-pdf-direct-link-11011514/">The Indian Express, 18 December 2026</a></span></li>
+    <li><time>19 Dec 2026</time><span>Grievance portal open 5 pm 18 December to 5 pm 24 December; committee chaired by former Supreme Court judge Justice M.R. Shah; the notification states the committee will not consider the correctness of the final answer keys. <a href="https://news.careers360.com/clat-2027-result-final-key-controversy-aspirants-fume-over-rank-discrepancies-errors-ai-generated-questions">Careers360, 19 December 2026</a></span></li>
+    <li><time>9 Dec 2026</time><span>2026 comparison ladder (100&rarr;185, 95&rarr;554, 90&rarr;1,224, 85&rarr;2,412) and 2026 general closing ranks by NLU. Third-party estimate. <a href="https://www.lawpreptutorial.com/clat-rank-predictor">LawPrep Tutorial, 9 December 2026</a></span></li>
+  </ul>
+  <p class="note">Attribution. Rank inflation, answer-key errors and a re-test are allegations made by candidates and coaching centres, reported as such by the outlets above. The Consortium has not accepted them, has opened a grievance window, and has published its own account of the revisions. Nothing on this page asserts that the Consortium erred, and no official is named as accused. The ladder is arithmetic on reported scores; it is not a finding about the paper.</p>
+</section>
+
+<section class="block" aria-label="FAQ">
+  <h2>Questions this page is built to answer</h2>
+  <details open><summary>Is 95 marks a good CLAT 2027 score?</summary>
+    <p>It is the 85th percentile and about rank 15,000 on this model. Against 1,594 all-India general seats, it is roughly 13,400 places short of the last seat. A 95 was a strong score in the 2026 cycle, where it sat near rank 554; in this cycle it does not reach an NLU seat in the general pool.</p></details>
+  <details><summary>Why is one mark worth more at 77 than at 109?</summary>
+    <p>Because the distribution is denser at the top. 8,500 candidates scored above 100, so a mark near 105 separates a few hundred people; a mark near 77 separates a couple of thousand. The value of a mark is a property of the crowd, not of the paper.</p></details>
+  <details><summary>Does this predict the cut-offs?</summary>
+    <p>No. It converts a rank into marks and marks into a rank, using published points. Cut-offs depend on how many candidates accept which seat in which round, and no ladder can know that. What the page can say is what score produced last year's closing rank this year.</p></details>
+  <details><summary>My score is 101 and my rank is 7,147. Why does the page show a different number?</summary>
+    <p>Because the ladder is a fit, not a lookup, and ties are broken inside the Consortium's merit list. At 101 exactly, the page returns the published 7,147. Between anchors it interpolates, so a reported rank can sit a few hundred places either side of the line.</p></details>
+  <details><summary>What happens if the result is revised?</summary>
+    <p>The six anchors change and the whole ladder moves with them. The model is written as data at the top of the page's script, so a revised set of points is a one-line edit, not a rebuild.</p></details>
+</section>
+
+<footer>
+  <p><b>Built 19 December 2026</b> for examstatus. Six published anchors, one log ladder, no external requests &mdash; this file opens offline and computes in the browser. Every number carries its source and date above. Not affiliated with the Consortium of National Law Universities.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- the only data in the page: published marks -> rank points ---- */
+  var A27 = [[77,40000],[95,15000],[96,13300],[100,8500],[101,7147],[109,466]];
+  var A26 = [[85,2412],[90,1224],[95,554],[100,185]];
+  var CANDIDATES = 100000;   /* "nearly one lakh appeared", New Indian Express, 18 Dec 2026 */
+  var GEN_SEATS  = 1594;     /* all-India general UG seats, Careers360, 18 Dec 2026 */
+  var ALL_SEATS  = 3809;     /* all UG seats, same source */
+
+  function ladder(a, m){
+    var i, n = a.length;
+    if (m <= a[0][0]) i = 0;
+    else if (m >= a[n-1][0]) i = n-2;
+    else { for (i=0; i<n-1; i++){ if (m >= a[i][0] && m <= a[i+1][0]) break; } }
+    var m1=a[i][0], r1=a[i][1], m2=a[i+1][0], r2=a[i+1][1];
+    var l1=Math.log10(r1), l2=Math.log10(r2);
+    var lr = l1 + (m-m1)*(l2-l1)/(m2-m1);
+    return Math.pow(10, lr);
+  }
+  function inverse(a, r){
+    var i, n = a.length;
+    if (r >= a[0][1]) i = 0;
+    else if (r <= a[n-1][1]) i = n-2;
+    else { for (i=0; i<n-1; i++){ if (a[i][1] >= r && r >= a[i+1][1]) break; } }
+    var m1=a[i][0], r1=a[i][1], m2=a[i+1][0], r2=a[i+1][1];
+    var l1=Math.log10(r1), l2=Math.log10(r2);
+    return m1 + (Math.log10(r)-l1)*(m2-m1)/(l2-l1);
+  }
+  function rank(m){ return Math.min(CANDIDATES, Math.max(1, ladder(A27, m))); }
+  function oneMark(m){ return Math.max(0, (rank(m-1) - rank(m+1))/2); }
+  function fmt(x){ return Math.round(x).toLocaleString('en-IN'); }
+  function fmt1(x){ return (Math.round(x*10)/10).toLocaleString('en-IN',{minimumFractionDigits:1,maximumFractionDigits:1}); }
+
+  /* ---- the calculator ---- */
+  var marksEl = document.getElementById('marks');
+  var slider  = document.getElementById('slider');
+  var presets = document.getElementById('presets');
+
+  function paintPresets(v){
+    [].forEach.call(presets.children, function(b){
+      b.setAttribute('aria-pressed', Number(b.dataset.m) === v ? 'true' : 'false');
+    });
+  }
+
+  function update(raw){
+    var m = Math.min(120, Math.max(0, Number(raw)));
+    if (isNaN(m)) m = 0;
+    var r  = rank(m);
+    var r26 = ladder(A26, m);
+    var per = oneMark(m);
+    var pct = (1 - r/CANDIDATES) * 100;
+    var gapGen = r - GEN_SEATS;
+    var gapAll = r - ALL_SEATS;
+
+    document.getElementById('air').textContent = fmt(r);
+    document.getElementById('airmarks').textContent = (m % 1 === 0) ? m : m.toFixed(2).replace(/0$/,'');
+    document.getElementById('permark').innerHTML = fmt(per) + '<small>ranks per mark at ' + m + '</small>';
+    document.getElementById('pct').textContent = fmt1(pct) + 'th';
+    document.getElementById('r26').textContent = fmt(r26);
+    document.getElementById('infl').textContent = fmt1(r/r26) + '\u00d7';
+
+    var seatLine;
+    if (gapGen > 0){
+      seatLine = 'That is <b>' + fmt(gapGen) + '</b> places outside the last all-India general seat (1,594) and <b>' + fmt(Math.max(0,gapAll)) + '</b> outside every UG seat in the pool (3,809).';
+    } else {
+      seatLine = 'That is <b>inside</b> the 1,594 all-India general seats by ' + fmt(-gapGen) + ' places &mdash; on rank alone, and rank alone is not a seat.';
+    }
+    document.getElementById('verdict').innerHTML =
+      'At ' + m + ' marks the ladder puts you near rank <b>' + fmt(r) + '</b>, against <b>' + fmt(r26) + '</b> for the same score in the 2026 cycle. ' + seatLine;
+
+    paintPresets(m);
+    drawChart(m);
+  }
+
+  marksEl.addEventListener('input', function(){ slider.value = marksEl.value; update(marksEl.value); });
+  slider.addEventListener('input', function(){ marksEl.value = slider.value; update(slider.value); });
+  presets.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    marksEl.value = b.dataset.m; slider.value = b.dataset.m; update(b.dataset.m);
+  });
+
+  /* ---- the chart: computed, not decorative ---- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var grid = document.getElementById('chartgrid');
+  var plot = document.getElementById('chartplot');
+  var PAD = {l:64, r:22, t:40, b:44};
+  var W = 720, H = 400;
+  var X0 = 70, X1 = 120;              /* marks shown */
+  var Y0 = 0, Y1 = 5;                 /* log10 rank: 1 .. 1,00,000 */
+
+  function px(m){ return PAD.l + (m - X0)/(X1 - X0) * (W - PAD.l - PAD.r); }
+  function py(r){ return PAD.t + (Y1 - Math.log10(Math.max(1,r)))/(Y1 - Y0) * (H - PAD.t - PAD.b); }
+
+  function el(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function drawGrid(){
+    grid.textContent = '';
+    var ticks = [1,10,100,1000,10000,100000];
+    var names = ['1','10','100','1,000','10,000','1,00,000'];
+    ticks.forEach(function(t,i){
+      var y = py(t);
+      grid.appendChild(el('line',{x1:PAD.l, y1:y, x2:W-PAD.r, y2:y, 'class':'axis'}));
+      var lab = el('text',{x:PAD.l-10, y:y+3.5, 'class':'axislabel','text-anchor':'end'});
+      lab.textContent = names[i];
+      grid.appendChild(lab);
+    });
+    [70,80,90,100,110,120].forEach(function(m){
+      var x = px(m);
+      grid.appendChild(el('line',{x1:x, y1:PAD.t, x2:x, y2:H-PAD.b, 'class':'axis'}));
+      var lab = el('text',{x:x, y:H-PAD.b+18, 'class':'axislabel','text-anchor':'middle'});
+      lab.textContent = m;
+      grid.appendChild(lab);
+    });
+    var yl = el('text',{x:PAD.l-52, y:16, 'class':'axislabel','text-anchor':'start'});
+    yl.textContent = 'ALL-INDIA RANK (LOG)';
+    grid.appendChild(yl);
+    var xl = el('text',{x:W-PAD.r, y:H-PAD.b+34, 'class':'axislabel','text-anchor':'end'});
+    xl.textContent = 'marks out of 120';
+    grid.appendChild(xl);
+  }
+
+  function drawChart(m){
+    plot.textContent = '';
+    /* seat line */
+    plot.appendChild(el('line',{x1:PAD.l, y1:py(GEN_SEATS), x2:W-PAD.r, y2:py(GEN_SEATS), 'class':'seatline'}));
+    var sl = el('text',{x:W-PAD.r, y:py(GEN_SEATS)-6, 'class':'anchorlabel','text-anchor':'end'});
+    sl.textContent = '1,594 all-India general seats';
+    plot.appendChild(sl);
+
+    /* ladder */
+    var d = '';
+    for (var mm = X0; mm <= X1; mm += 0.5){
+      d += (d ? 'L' : 'M') + px(mm).toFixed(1) + ' ' + py(rank(mm)).toFixed(1);
+    }
+    plot.appendChild(el('path',{d:d, 'class':'ladderline'}));
+
+    /* anchors */
+    var OFF = [
+      {dx: 9,  dy: 4,  a:'start'},
+      {dx:-9,  dy:-9,  a:'end'},
+      {dx: 9,  dy:-9,  a:'start'},
+      {dx:-9,  dy:30,  a:'end'},
+      {dx: 9,  dy:30,  a:'start'},
+      {dx: 9,  dy:4,   a:'start'}
+    ];
+    A27.forEach(function(a, idx){
+      var o = OFF[idx] || OFF[0];
+      plot.appendChild(el('circle',{cx:px(a[0]), cy:py(a[1]), r:4.2, fill:'var(--ink)'}));
+      var t = el('text',{x:px(a[0])+o.dx, y:py(a[1])+o.dy, 'class':'anchorlabel','text-anchor':o.a});
+      t.textContent = a[0] + '\u2192' + a[1].toLocaleString('en-IN');
+      plot.appendChild(t);
+    });
+
+    /* you */
+    var r = rank(m);
+    plot.appendChild(el('line',{x1:px(m), y1:PAD.t, x2:px(m), y2:H-PAD.b, 'class':'youline'}));
+    plot.appendChild(el('circle',{cx:px(m), cy:py(r), r:6.5, fill:'var(--you)'}));
+    plot.appendChild(el('circle',{cx:px(m), cy:py(r), r:11, fill:'none', stroke:'var(--you)','stroke-width':1}));
+  }
+
+  /* ---- band table ---- */
+  function buildBands(){
+    var tb = document.querySelector('#bandtable tbody');
+    var rows = '';
+    for (var m = 80; m <= 112; m += 4){
+      var r = rank(m), r26 = ladder(A26,m), gap = r - GEN_SEATS;
+      rows += '<tr' + (m===96?' style="background:var(--ladder-soft)"':'') + '>' +
+        '<td>' + m + '</td>' +
+        '<td class="n">' + fmt(r) + '</td>' +
+        '<td class="n hi">' + fmt(oneMark(m)) + '</td>' +
+        '<td class="n">' + fmt1((1-r/CANDIDATES)*100) + 'th</td>' +
+        '<td class="n">' + fmt(r26) + '</td>' +
+        '<td class="n">' + (gap>0 ? '+' + fmt(gap) : '&minus;' + fmt(-gap)) + '</td></tr>';
+    }
+    tb.innerHTML = rows;
+  }
+
+  /* ---- seat line table ---- */
+  function buildSeats(){
+    var rows = [
+      ['All-India general seats', GEN_SEATS],
+      ['Every UG seat in the pool', ALL_SEATS]
+    ];
+    var html = '';
+    rows.forEach(function(row){
+      var m27 = inverse(A27, row[1]), m26 = inverse(A26, row[1]);
+      html += '<tr><td>' + row[0] + '</td><td class="n">' + fmt(row[1]) + '</td>' +
+        '<td class="n hi">' + fmt1(m27) + '</td><td class="n">' + fmt1(m26) + '</td>' +
+        '<td class="n up">+' + fmt1(m27-m26) + '</td></tr>';
+    });
+    document.getElementById('seattable').innerHTML = html;
+  }
+
+  /* ---- NLU table ---- */
+  var NLUS = [
+    ['NLSIU Bengaluru', 120],
+    ['NALSAR Hyderabad', 168],
+    ['WBNUJS Kolkata', 343],
+    ['NLU Jodhpur', 364],
+    ['GNLU Gandhinagar', 398],
+    ['NLIU Bhopal', 459],
+    ['RMLNLU Lucknow', 799],
+    ['HNLU Raipur', 806],
+    ['RGNUL Patiala', 1141],
+    ['CNLU Patna', 1235]
+  ];
+  function buildNLU(){
+    var html = '';
+    NLUS.forEach(function(n){
+      var m27 = inverse(A27, n[1]), m26 = inverse(A26, n[1]);
+      html += '<tr><td>' + n[0] + '</td><td class="n">' + fmt(n[1]) + '</td>' +
+        '<td class="n hi">' + fmt1(m27) + '</td><td class="n">' + fmt1(m26) + '</td>' +
+        '<td class="n up">+' + fmt1(m27-m26) + '</td></tr>';
+    });
+    document.getElementById('nlutable').innerHTML = html;
+  }
+
+  /* ---- self test ---- */
+  function buildTest(){
+    var checks = [
+      ['anchor 109 marks \u2192 466', fmt(rank(109)), '466'],
+      ['anchor 101 marks \u2192 7,147', fmt(rank(101)), '7,147'],
+      ['anchor 96 marks \u2192 13,300', fmt(rank(96)), '13,300'],
+      ['anchor 95 marks \u2192 15,000', fmt(rank(95)), '15,000'],
+      ['anchor 100 marks \u2192 8,500', fmt(rank(100)), '8,500'],
+      ['anchor 77 marks \u2192 40,000', fmt(rank(77)), '40,000'],
+      ['published: 105\u219295 falls > 12,000', fmt(rank(95)-rank(105)), '> 12,000'],
+      ['published: 1 mark in 90\u2013100 > 1,000', fmt(oneMark(95)), '> 1,000']
+    ];
+    var all = true, html = '';
+    checks.forEach(function(c){
+      var got = c[1], want = c[2];
+      var ok;
+      if (want.indexOf('>') === 0){
+        ok = Number(got.replace(/,/g,'')) > Number(want.replace(/[>,\s]/g,''));
+      } else {
+        ok = got === want;
+      }
+      if (!ok) all = false;
+      html += '<div><span>' + c[0] + '</span><span>' + got + ' &nbsp;<span class="' +
+        (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</span></span></div>';
+    });
+    html += '<div><span>All checks</span><span class="' + (all?'pass':'fail') + '">' +
+      (all ? 'PASS \u2014 8 of 8' : 'FAIL') + '</span></div>';
+    document.getElementById('selftest').innerHTML = html;
+  }
+
+  drawGrid(); buildBands(); buildSeats(); buildNLU(); buildTest(); update(95);
+})();
+</script>
+</body>
+</html>

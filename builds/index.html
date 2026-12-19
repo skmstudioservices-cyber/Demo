@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>One mark is worth 1,270 ranks &mdash; the CLAT 2027 rank ladder</h2><span class="pill">staging</span></div>
+      <p class="concept">CLAT 2027 rank inflation &mdash; what one mark is worth, and which NLU a 95 actually buys (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/clat/rank-vs-marks-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-22 &middot; hard stop 2026-12-31 (roll to the revised result if one is ordered)</dd></div>
+        <div><dt>Computes</dt><dd>rank from marks by log-space interpolation between six published anchors &mdash; 77&rarr;40,000, 95&rarr;15,000, 96&rarr;13,300, 100&rarr;8,500, 101&rarr;7,147, 109&rarr;466; one mark = (rank(m&minus;1) &minus; rank(m+1)) &divide; 2; percentile = (1 &minus; rank &divide; 1,00,000) &times; 100; the inverse solves marks for a rank, against the 1,594 all-India general seats, the 3,809 UG seats and ten NLU closing ranks</dd></div>
+        <div><dt>Sample</dt><dd>95 marks: rank 15,000; one mark = (15,840 &minus; 13,300) &divide; 2 = <b>1,270 ranks</b>; 85.0th percentile; 2026 rank at the same score 554, so <b>27.1&times;</b>; 13,406 places outside the last general seat. Checked against The Hindu's &ldquo;105 to 95 fell more than 12,000&rdquo; &mdash; the ladder gives 15,000 &minus; 1,825 = <b>13,175</b>. Eight self-tests run on load, all PASS.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/clat-2027-rank-inflation/">Open build</a>
+        <a href="/builds/tools/clat-2027-rank-inflation/spec.md">Spec</a>
+        <a href="/builds/tools/clat-2027-rank-inflation/draft.md">Draft</a>
+        <a href="/builds/tools/clat-2027-rank-inflation/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The GMP link audit &mdash; does your page carry the conduct SEBI named on 16 December?</h2><span class="pill">staging</span></div>
       <p class="concept">The GMP link audit &mdash; from 17 December a broker&rsquo;s GMP widget is the breach (skmtools)</p>
       <dl>

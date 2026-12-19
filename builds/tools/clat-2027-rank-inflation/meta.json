@@ -1,0 +1,28 @@
+{
+  "slug": "clat-2027-rank-inflation",
+  "title": "One mark is worth 1,270 ranks — the CLAT 2027 rank ladder, from six published points",
+  "concept": "CLAT 2027 rank inflation — what one mark is worth, and which NLU a 95 actually buys (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/clat/rank-vs-marks-2027/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-22",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.thehindu.com/news/national/clat-2027-candidates-demand-re-test-after-allegations-of-answer-key-errors/article71832574.ece",
+  "source_date": "2026-12-19",
+  "formula": "log10(AIR) = log10(AIR1) + (m - m1) * [log10(AIR2) - log10(AIR1)] / (m2 - m1), interpolated between six published anchors (77->40,000; 95->15,000; 96->13,300; 100->8,500; 101->7,147; 109->466); one_mark(m) = (rank(m-1) - rank(m+1)) / 2; percentile = (1 - AIR / 100,000) * 100; inverse solves the same line for marks at a given rank (seat line at 1,594 all-India general seats and 3,809 UG seats, and each NLU's 2026 closing rank)",
+  "sample_run": "95 marks: rank = 15,000 (anchor, The Hindu 19 Dec 2026); rank(94) = 10^(4.17609 + 0.023665) = 15,840.0 and rank(96) = 13,300, so one mark = (15,840.0 - 13,300) / 2 = 1,270 ranks; percentile = (1 - 15,000/100,000) * 100 = 85.0; 2026 rank at 95 = 554, so inflation = 15,000/554 = 27.1x; seat gap = 15,000 - 1,594 = 13,406 places outside the last all-India general seat and 15,000 - 3,809 = 11,191 outside every UG seat. Checks: 105 marks = 1,825 so 105->95 = 15,000 - 1,825 = 13,175 places, matching The Hindu's 'more than 12,000'; marks needed for rank 1,594 = 105.4 this cycle vs 88.1 last (inverse of the 2026 ladder), a +17.3 mark shift; NLSIU's 2026 closing rank of 120 needs 113.0 marks vs 102.0. Eight self-tests run in the page on load: six anchors exact, two published claims as inequalities.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish at examstatus under /clat/rank-vs-marks-2027/ with the page's style block as the template override, drop the staging noindex, add the WebApplication and FAQPage JSON-LD from spec.md section 7, and link the five money pages in spec.md section 8. Refresh trigger: a revised result, an order on the answer key, or the first counselling round — edit the six anchors at the top of the script and the ladder, both tables, the chart and the self-test all move with them.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
