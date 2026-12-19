@@ -1,0 +1,29 @@
+{
+  "slug": "consent-audit",
+  "title": "Reject-All Audit",
+  "concept": "The reject-all audit - what your site still loads after the banner says no",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/reject-all-audit/",
+  "tier": "T4",
+  "score": 31,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-01-09",
+  "source_trend": "https://news.ycombinator.com/front",
+  "source_date": "2026-12-19",
+  "formula": "tag_score = max(0, 60 - sum w(tag) over six tag families still firing); mechanism_score = max(0, 40 - sum w(check) over five mechanism faults); total = tag_score + mechanism_score, range 0-100; bands 90+ clean, 70-89 leaky, 45-69 broken, under 45 consent not actually given",
+  "sample_run": "GA4 (14) + ad network (18) + hidden reject (14) + unequal clicks (10) + ungated (10) => tags 60-32=28, mechanism 40-34=6, total 34, band 'consent not actually given'. Second state: GA4 only + no exportable log => tags 46, mechanism 36, total 82, band 'leaky'. Third state, all eleven ticked => 0. All three computed by running the page's own script in Node against a stubbed DOM.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy sections 1-3 into the skmtools Astro page as an inline island, keep the design tokens, add the FAQPage schema and the four FAQ answers, wire the CTA to the audit enquiry form, strip noindex only on the production copy.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/consent-audit/"
+}

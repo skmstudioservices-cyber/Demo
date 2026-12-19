@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reject-All Audit — what your site still loads after the banner says no</title>
+<meta name="description" content="A 9-check self-audit that scores your site out of 100 on what still loads after a visitor clicks Reject all. Every weight is printed, and the arithmetic runs in the page.">
+<style>
+:root{
+  --paper:#f7f3ec; --paper-2:#efe8dc; --card:#fffdf8; --ink:#1a1815; --dim:#6d655a;
+  --rule:#ddd3c2; --rule-2:#c9bda7; --accent:#a83f22; --accent-soft:#f2e0d7;
+  --good:#3d6b4a; --good-soft:#e2ecdf; --warn:#9a6a10; --warn-soft:#f6ecd6; --bad:#8b2a1a; --bad-soft:#f6e0da;
+  --serif:"Instrument Serif","Iowan Old Style",Charter,Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#161513; --paper-2:#1e1c19; --card:#211f1c; --ink:#f2ece1; --dim:#a2988a;
+    --rule:#332e28; --rule-2:#463f36; --accent:#e07347; --accent-soft:#3a241c;
+    --good:#8fbd94; --good-soft:#22301f; --warn:#dfae54; --warn-soft:#332a15; --bad:#e0836d; --bad-soft:#33211b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(900px 420px at 88% -8%, rgba(168,63,34,.07), transparent 70%);}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--accent)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+header.mast{padding:44px 0 26px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.05rem,5.2vw,3.4rem);line-height:1.02;letter-spacing:-.015em;margin:14px 0 14px}
+.dek{max-width:62ch;color:var(--dim);font-size:1.06rem;margin:0}
+.stamp{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.9vw,1.95rem);letter-spacing:-.01em;margin:42px 0 6px;line-height:1.15}
+h2 .num{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:8px}
+.lede{color:var(--dim);margin:0 0 18px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px}
+.grid{display:grid;gap:14px}
+@media(min-width:820px){.split{grid-template-columns:1.15fr .85fr;align-items:start}}
+fieldset{border:0;margin:0;padding:0}
+legend{font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.check{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.check:last-child{border-bottom:0}
+.check input{margin:4px 0 0;width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto}
+.check label{flex:1;cursor:pointer}
+.check .w{font:600 11px/1 var(--mono);color:var(--dim);white-space:nowrap;padding-top:4px}
+.check small{display:block;color:var(--dim);font-size:.86rem;line-height:1.45;margin-top:2px}
+.score{position:sticky;top:16px;background:var(--card);border:1px solid var(--rule-2);border-radius:12px;padding:20px}
+.big{font-family:var(--serif);font-size:3.6rem;line-height:1;letter-spacing:-.02em}
+.big span{font-size:1.2rem;color:var(--dim);font-family:var(--sans)}
+.band{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:6px;display:inline-block;margin-top:10px}
+.b-good{background:var(--good-soft);color:var(--good)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+table{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:.92rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.bar{height:6px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin:10px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .18s ease}
+.fix{margin:14px 0 0;padding:0;list-style:none;font-size:.94rem}
+.fix li{padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--rule)}
+.fix li:before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:700}
+.fix li:last-child{border-bottom:0}
+.note{font-size:.86rem;color:var(--dim);margin:14px 0 0}
+.formula{font-family:var(--mono);font-size:.82rem;line-height:1.7;background:var(--paper-2);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap}
+footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--dim)}
+.cta{display:inline-block;margin-top:12px;background:var(--accent);color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.94rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">skmtools · self-audit · 19 December 2026</p>
+  <h1>Your banner says Reject all. Your tags did not hear it.</h1>
+  <p class="dek">A nine-check audit that scores a site out of 100 on what it still loads after a visitor declines. Every weight is printed below, the arithmetic runs in this page, and nothing leaves your browser.</p>
+  <div class="stamp">
+    <span>Study basis: 40,215 sites</span>
+    <span>42% still tracked after reject</span>
+    <span>Source: OpenDingo, 19 Dec 2026</span>
+  </div>
+</header>
+
+<section>
+  <h2><span class="num">01 — the finding</span>What the measurement actually says</h2>
+  <p class="lede">OpenDingo, a privacy research project, published an audit of 40,215 websites visited from the EU and reported that 42% of sites whose visitors clicked &ldquo;Reject all&rdquo; still loaded trackers afterwards. The same report measured pre-consent tracking, stale JavaScript and weak transport settings. The numbers are the study&rsquo;s own and are not independently re-verified here. What matters for a site owner is narrower: the banner is a promise, and the tag manager is what keeps it.</p>
+</section>
+
+<section>
+  <h2><span class="num">02 — the audit</span>Nine checks, two sub-scores</h2>
+  <p class="lede">Tick what is true for your site <em>after</em> a visitor clicks Reject all. Leave unticked anything you have not actually opened DevTools to confirm &mdash; a guess here is worth less than a blank.</p>
+
+  <div class="grid split">
+    <div class="card">
+      <fieldset>
+        <legend>A — tags still firing (60 points)</legend>
+        <div class="check"><input type="checkbox" id="t1" data-w="14"><label for="t1">Google Analytics / GA4 still fires<small>Check the Network panel after rejecting. A page_view after the click is a fail.</small></label><span class="w">−14</span></div>
+        <div class="check"><input type="checkbox" id="t2" data-w="18"><label for="t2">Google Ads, Meta Pixel or another ad network still fires<small>Any request to a conversion or audience endpoint.</small></label><span class="w">−18</span></div>
+        <div class="check"><input type="checkbox" id="t3" data-w="12"><label for="t3">Session replay still records<small>Hotjar, Clarity, Smartlook and similar.</small></label><span class="w">−12</span></div>
+        <div class="check"><input type="checkbox" id="t4" data-w="7"><label for="t4">A social pixel still fires<small>LinkedIn Insight, X pixel, Pinterest tag.</small></label><span class="w">−7</span></div>
+        <div class="check"><input type="checkbox" id="t5" data-w="5"><label for="t5">A third-party font, script or CDN call remains after reject<small>Usually Google Fonts, jsDelivr or an embed widget.</small></label><span class="w">−5</span></div>
+        <div class="check"><input type="checkbox" id="t6" data-w="4"><label for="t6">An embedded YouTube or Vimeo player loads on page open<small>A player load sets cookies before any click on play.</small></label><span class="w">−4</span></div>
+      </fieldset>
+
+      <fieldset style="margin-top:22px">
+        <legend>B — the mechanism (40 points)</legend>
+        <div class="check"><input type="checkbox" id="m1" data-w="14"><label for="m1">Reject is not on the first banner layer<small>Buried behind &ldquo;Manage preferences&rdquo; or &ldquo;More options&rdquo;.</small></label><span class="w">−14</span></div>
+        <div class="check"><input type="checkbox" id="m2" data-w="10"><label for="m2">Reject takes more clicks than Accept<small>One click to accept, two or more to refuse.</small></label><span class="w">−10</span></div>
+        <div class="check"><input type="checkbox" id="m3" data-w="10"><label for="m3">Scripts are not gated until consent<small>They load with the page and are switched off afterwards, if at all.</small></label><span class="w">−10</span></div>
+        <div class="check"><input type="checkbox" id="m4" data-w="4"><label for="m4">You cannot export a dated consent record per visitor<small>Who, when, what they were shown, what they chose.</small></label><span class="w">−4</span></div>
+        <div class="check"><input type="checkbox" id="m5" data-w="2"><label for="m5">The visitor is not re-asked when your tag list changes<small>Old consent is reused against new tags.</small></label><span class="w">−2</span></div>
+      </fieldset>
+    </div>
+
+    <div class="score" aria-live="polite">
+      <p class="kicker" style="margin:0 0 6px">Your score</p>
+      <div class="big"><span id="total">100</span><span>/100</span></div>
+      <div class="bar"><i id="bar" style="width:100%"></i></div>
+      <span class="band b-good" id="band">Clean</span>
+      <table>
+        <tr><th>Sub-score</th><th class="n">Value</th></tr>
+        <tr><td>Tags — 60 minus penalties</td><td class="n" id="tagScore">60</td></tr>
+        <tr><td>Mechanism — 40 minus penalties</td><td class="n" id="mechScore">40</td></tr>
+        <tr><td>Total penalty</td><td class="n" id="penalty">0</td></tr>
+      </table>
+      <ul class="fix" id="fixes"><li>Nothing to fix on these nine checks. Confirm with a fresh DevTools session before you believe it.</li></ul>
+      <a class="cta" href="/builds/tools/ai-visibility-check/">Run the visibility audit too</a>
+      <p class="note">This is a self-audit, not a legal opinion. It says what your site does; it does not say what your jurisdiction requires.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03 — the arithmetic</span>So you can check it by hand</h2>
+  <p class="lede">Two independent sub-scores, each floored at zero, added to a total out of 100.</p>
+  <div class="formula">tag_score        = max(0, 60 − Σ w(tag) for every tag family still firing)
+mechanism_score  = max(0, 40 − Σ w(check) for every mechanism fault present)
+total            = tag_score + mechanism_score          // range 0–100
+
+weights: GA4 14 · ads 18 · replay 12 · social 7 · third-party call 5 · embed 4   (sum 60)
+         no first-layer reject 14 · reject harder 10 · not gated 10 · no log 4 · no re-ask 2   (sum 40)
+
+bands:  90–100 clean · 70–89 leaky · 45–69 broken · 0–44 consent not actually given</div>
+  <p class="note">Worked sample: GA4 firing (14) and a Meta Pixel firing (18), reject hidden behind Manage preferences (14), reject needing three clicks against one (10), scripts not gated (10). Tags = 60 − 32 = 28. Mechanism = 40 − 34 = 6. Total = 34 &mdash; band: consent not actually given. Second sample, GA4 only, reject on the first layer, equal effort, scripts gated, no exportable log: 60 − 14 = 46 and 40 − 4 = 36, total 82 &mdash; band: leaky.</p>
+</section>
+
+<footer>
+  <p><strong>Sources.</strong> OpenDingo, audit of 40,215 EU-visited websites, reported 19 December 2026 (42% still loaded trackers after &ldquo;Reject all&rdquo;). Weights in this audit are ours, chosen to rank by cost of being wrong, and printed above so they can be argued with.</p>
+  <p>Built 19 December 2026 for skmtools. Staging copy, noindex. The agent does not promote builds; the owner does.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var inputs = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var totalEl = document.getElementById('total');
+  var tagEl = document.getElementById('tagScore');
+  var mechEl = document.getElementById('mechScore');
+  var penEl = document.getElementById('penalty');
+  var bandEl = document.getElementById('band');
+  var barEl = document.getElementById('bar');
+  var fixEl = document.getElementById('fixes');
+
+  var LABEL = {
+    t1:'GA4 fires after reject — gate the tag behind the consent state, do not switch it off after load.',
+    t2:'An ad network fires after reject — this is the line a regulator reads first. Remove it from the post-reject state entirely.',
+    t3:'Session replay still records — replay captures form fields and is the highest-harm tag in the list.',
+    t4:'A social pixel fires — usually added by a marketing team, forgotten by engineering.',
+    t5:'A third-party call remains — self-host the font, or route it through a domain you control.',
+    t6:'An embed loads on page open — swap to a click-to-load placeholder with the thumbnail served locally.',
+    m1:'Reject is not on the first layer — put it beside Accept at the same size.',
+    m2:'Reject costs more clicks than Accept — make the counts equal.',
+    m3:'Scripts are not gated — load nothing until consent resolves, then inject.',
+    m4:'No exportable consent log — you cannot prove what a visitor chose.',
+    m5:'Consent is not re-asked when the tag list changes — version your tag list.'
+  };
+
+  function compute(){
+    var tagPen = 0, mechPen = 0, fixes = [];
+    inputs.forEach(function(el){
+      if(!el.checked) return;
+      var w = parseInt(el.getAttribute('data-w'), 10);
+      if(el.id.charAt(0) === 't'){ tagPen += w; } else { mechPen += w; }
+      fixes.push(LABEL[el.id]);
+    });
+    var tag = Math.max(0, 60 - tagPen);
+    var mech = Math.max(0, 40 - mechPen);
+    var total = tag + mech;
+    totalEl.textContent = total;
+    tagEl.textContent = tag;
+    mechEl.textContent = mech;
+    penEl.textContent = tagPen + mechPen;
+    barEl.style.width = total + '%';
+    bandEl.className = 'band ' + (total >= 90 ? 'b-good' : total >= 70 ? 'b-warn' : 'b-bad');
+    bandEl.textContent = total >= 90 ? 'Clean' : total >= 70 ? 'Leaky' : total >= 45 ? 'Broken' : 'Consent not actually given';
+    if(fixes.length === 0){
+      fixEl.innerHTML = '<li>Nothing to fix on these nine checks. Confirm with a fresh DevTools session before you believe it.</li>';
+    } else {
+      fixEl.innerHTML = fixes.map(function(f){ return '<li>' + f + '</li>'; }).join('');
+    }
+  }
+  inputs.forEach(function(el){ el.addEventListener('change', compute); });
+  compute();
+})();
+</script>
+</body>
+</html>

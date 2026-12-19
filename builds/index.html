@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Reject-All Audit</h2><span class="pill">staging</span></div>
+      <p class="concept">The reject-all audit - what your site still loads after the banner says no (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T4 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/reject-all-audit/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-01-09</dd></div>
+        <div><dt>Computes</dt><dd>tag_score = max(0, 60 &minus; &Sigma; w(tag) over six tag families still firing after a Reject-all click); mechanism_score = max(0, 40 &minus; &Sigma; w(check) over five mechanism faults); total = tag_score + mechanism_score, 0&ndash;100; bands 90+ clean, 70&ndash;89 leaky, 45&ndash;69 broken, under 45 consent not actually given</dd></div>
+        <div><dt>Sample</dt><dd>GA4 14 + ad network 18 + hidden reject 14 + unequal clicks 10 + ungated scripts 10 = tags 28, mechanism 6, total 34, band &quot;consent not actually given&quot;. Second state, GA4 only plus no exportable log = 46 + 36 = 82, band &quot;leaky&quot;. Third state, all eleven ticked = 0. All three run through the page's own script in Node against a stubbed DOM.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/consent-audit/">Open build</a>
+        <a href="/builds/tools/consent-audit/spec.md">Spec</a>
+        <a href="/builds/tools/consent-audit/draft.md">Draft</a>
+        <a href="/builds/tools/consent-audit/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Two plazas go barrier-free first &mdash; and what a toll stop costs you a year</h2><span class="pill">staging</span></div>
       <p class="concept">The MLFF priority list &mdash; city-limit and high-traffic toll plazas go barrier-free first, and Bengaluru's two are named (tollplazanearme)</p>
       <dl>
