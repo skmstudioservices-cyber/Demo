@@ -64,3 +64,11 @@ Deceased persons' records. No list, no district breakdown, no names, no tool tha
 ## Revival score
 
 **3/10** — the accessibility strip is worth an hour and nothing more. It scores 3 rather than 0 because a real, dated, attributable hook exists inside the story. It stays low because the only version with traffic is the one that must not be built.
+
+## REFRESH 19 December 2026, 18:09 IST — the pace is the story, and it is computable
+
+The 18 December PIB release adds what the card did not have: the death-data sources behind the exercise — the Registrar General of India, states and UTs, the Public Distribution System, major banks and the National Social Assistance Programme — and the myAadhaar route for a family to report a death without visiting a centre.
+
+NewsDrum (19 December 2026) then assembled the series from UIDAI's own rounded "more than" figures: about 1.17 crore deactivated by July 2025; past 2 crore on 26 November 2025 (roughly 20 lakh a month); 2.5 crore told to the Lok Sabha on 4 February 2026; 3 crore on 18 December 2026. That last leg is the same 50 lakh spread over ten and a half months — under 5 lakh a month. India registered 86,59,679 deaths in 2023, the Registrar General's latest annual report, which is about 7.2 lakh a month. The clean-up has gone from roughly three times the death rate to below it.
+
+That is a chart with an axis, which is the one thing this idea was missing. Revival moves 3 → 5. The verdict stays WEAK: the honest asset is a four-row pace reference, not a page, and the checker people actually want cannot be built without the holder's own authentication.
