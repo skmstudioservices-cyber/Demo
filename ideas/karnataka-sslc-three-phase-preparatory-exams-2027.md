@@ -1,7 +1,7 @@
 # Karnataka's three-phase SSLC preparatory exams - 4-9 January, 28 January-3 February and 22-27 February 2027, with no centre search to catch (examstatus) (WEAK)
 
 **Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 4/10 · **Tier:** T2 · **Window:** 20 days
-**Notion card:** https://app.notion.com/p/43bd732a925f81d589f2f038d4df0dc0
+**Notion card:** https://app.notion.com/p/43bd732a925f8184a8f3c3bb358aecef
 **Source trend:** https://www.thehindu.com/news/national/karnataka/preparatory-exams-for-sslc-in-three-phases-starting-from-january-4/article71831977.ece (2026-12-18)
 
 ## Where it would live
