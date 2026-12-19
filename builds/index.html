@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Two plazas go barrier-free first &mdash; and what a toll stop costs you a year</h2><span class="pill">staging</span></div>
+      <p class="concept">The MLFF priority list &mdash; city-limit and high-traffic toll plazas go barrier-free first, and Bengaluru's two are named (tollplazanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/mlff/barrier-free-toll-plazas/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-20 &middot; hard stop 2026-12-31 (the IHMCL bid date)</dd></div>
+        <div><dt>Computes</dt><dd>H = C &times; 12 &times; s &divide; 3600 and M = H &times; V &mdash; weights: crossings &times;12, seconds &divide;3600, value of an hour &times;1, so the bill is linear on each axis; derived plaza yield = FY2025-26 collection &divide; (reported PCU a day &times; 365), a ceiling because the PCU figure is a reported floor; per-plaza operator saving = midpoint(1.5, 2.5) &minus; midpoint(0.3, 0.8) crore</dd></div>
+        <div><dt>Sample</dt><dd>44 crossings a month, 45 seconds a stop, &#8377;150 an hour: 44 &times; 12 = 528; 528 &times; 45 = 23,760 s; &divide; 3600 = <b>6.6 hours a year</b>; 6.6 &times; 150 = <b>&#8377;990 a year</b>. Electronic City: 9,45,90,000 &divide; 3,65,00,000 = <b>&#8377;25.92 per PCU a day</b>; Attibele <b>&#8377;31.68</b>. Pass break-even 785 &divide; 25 = <b>31.4 crossings</b>. Twelve checks print PASS on load; all twelve re-run in Node on 19 Dec 2026.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/mlff-priority-board/">Open build</a>
+        <a href="/builds/tools/mlff-priority-board/spec.md">Spec</a>
+        <a href="/builds/tools/mlff-priority-board/draft.md">Draft</a>
+        <a href="/builds/tools/mlff-priority-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>One mark is worth 1,270 ranks &mdash; the CLAT 2027 rank ladder</h2><span class="pill">staging</span></div>
       <p class="concept">CLAT 2027 rank inflation &mdash; what one mark is worth, and which NLU a 95 actually buys (examstatus)</p>
       <dl>

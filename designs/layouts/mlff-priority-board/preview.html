@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Barrier-Free Toll Plaza List India | The 11 Plazas and Your Stop Bill</title>
+<meta name="description" content="Nine plazas already toll without a barrier and two Bengaluru plazas go first. Check your plaza, and compute what a 45-second stop costs you in a year.">
+<style>
+:root{
+  --bg:#eceae4;
+  --surface:#ffffff;
+  --surface-2:#f4f2ec;
+  --ink:#14161a;
+  --dim:#5d646e;
+  --rule:#ccd1d6;
+  --rule-strong:#a9b1b9;
+  --barrier:#c2410c;
+  --barrier-soft:#fbe7dd;
+  --flow:#0e7a4a;
+  --flow-soft:#dff0e7;
+  --lane:#d9d4c8;
+  --font-display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121417;--surface:#191c20;--surface-2:#20242a;--ink:#eceae4;--dim:#9aa2ac;
+    --rule:#2c3138;--rule-strong:#3d444d;--barrier:#e8763f;--barrier-soft:#33211a;
+    --flow:#4fbf8b;--flow-soft:#172b22;--lane:#2a2f36;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+a{color:inherit}
+
+/* ---------- masthead ---------- */
+header.top{padding:34px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{
+  font:700 10.5px/1 var(--font-mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--barrier);margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center
+}
+.kicker span.dot{width:5px;height:5px;background:var(--barrier);display:inline-block;border-radius:50%}
+h1{
+  font:800 clamp(1.85rem,4.6vw,3.05rem)/1.02 var(--font-display);
+  letter-spacing:-.035em;margin:0 0 16px;max-width:22ch;text-transform:none
+}
+.standfirst{font-size:1.03rem;color:var(--dim);max-width:62ch;margin:0 0 20px}
+.standfirst b{color:var(--ink);font-weight:600}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin:0;padding:16px 0 0;border-top:1px solid var(--rule)}
+.fact{min-width:120px}
+.fact dt{font:700 9.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.fact dd{margin:0;font:700 1.35rem/1 var(--font-mono);letter-spacing:-.02em}
+.fact dd small{font-size:.62em;font-weight:600;color:var(--dim);letter-spacing:0}
+
+/* ---------- lane rule motif ---------- */
+.lane{
+  border-left:8px solid transparent;
+  border-image:repeating-linear-gradient(180deg,var(--lane) 0 14px,transparent 14px 26px) 8;
+  padding-left:18px;
+}
+
+/* ---------- section heads ---------- */
+h2{
+  font:800 clamp(1.25rem,2.6vw,1.6rem)/1.12 var(--font-display);
+  letter-spacing:-.025em;margin:0 0 6px
+}
+.sec{padding:34px 0 6px}
+.sec > .sub{color:var(--dim);margin:0 0 20px;max-width:66ch;font-size:.95rem}
+
+/* ---------- instrument ---------- */
+.instrument{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:880px){.instrument{grid-template-columns:340px 1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel h3{
+  font:700 10px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dim);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)
+}
+label{display:block;margin-bottom:16px}
+label .lab{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font:700 10px/1 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px
+}
+label .lab em{font-style:normal;color:var(--barrier)}
+select,input[type=number]{
+  width:100%;padding:10px 11px;border:1px solid var(--rule-strong);border-radius:2px;
+  background:var(--surface-2);color:var(--ink);font:600 14.5px/1.3 var(--font-mono);
+  -webkit-appearance:none;appearance:none
+}
+select{padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 51%,calc(100% - 11px) 51%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+input:focus,select:focus{outline:2px solid var(--flow);outline-offset:1px}
+.hint{font-size:.76rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+
+/* result */
+.result{border-top:4px solid var(--flow);display:flex;flex-direction:column;gap:0}
+.verdict{font:800 clamp(2.1rem,5.4vw,3.4rem)/1 var(--font-mono);letter-spacing:-.045em;margin:0 0 4px}
+.verdict .cur{font-size:.5em;vertical-align:.22em;color:var(--dim);margin-right:2px}
+.verdict-sub{font-size:.92rem;color:var(--dim);margin:0 0 18px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:18px}
+@media(min-width:520px){.grid4{grid-template-columns:repeat(4,1fr)}}
+.cell{background:var(--surface);padding:12px 12px 13px}
+.cell dt{font:700 9px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;min-height:2.4em}
+.cell dd{margin:0;font:700 1.06rem/1 var(--font-mono);letter-spacing:-.02em}
+.cell dd small{font-size:.68em;color:var(--dim);font-weight:600}
+.plaza-line{
+  font-size:.9rem;margin:0;padding:12px 14px;background:var(--surface-2);
+  border-left:3px solid var(--barrier);line-height:1.5
+}
+.plaza-line b{font-family:var(--font-mono);font-size:.95em}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:720px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{
+  font:700 9px/1.2 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--dim);background:var(--surface-2);position:sticky;top:0;white-space:nowrap
+}
+tbody tr:last-child td{border-bottom:none}
+td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.pri td{background:var(--barrier-soft)}
+.tag{
+  display:inline-block;font:700 8.5px/1 var(--font-mono);letter-spacing:.11em;text-transform:uppercase;
+  padding:4px 6px;border-radius:2px;white-space:nowrap
+}
+.tag.live{background:var(--flow-soft);color:var(--flow)}
+.tag.pri{background:var(--barrier);color:#fff}
+.tag.na{background:var(--surface-2);color:var(--dim);border:1px solid var(--rule)}
+.cap{font-size:.78rem;color:var(--dim);margin:10px 0 0;max-width:74ch}
+
+/* ---------- method ---------- */
+.method{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:22px}
+.formula{
+  font:700 1rem/1.7 var(--font-mono);background:var(--surface-2);border:1px dashed var(--rule-strong);
+  padding:16px;border-radius:2px;margin:0 0 18px;overflow-x:auto;white-space:nowrap
+}
+.formula .hi{color:var(--flow)}
+.formula .lo{color:var(--barrier)}
+table.w{min-width:0;font-size:.84rem}
+table.w th{background:none}
+table.w td:last-child{font-family:var(--font-mono);white-space:nowrap;color:var(--barrier);font-weight:700}
+.sample{
+  border-left:3px solid var(--flow);background:var(--flow-soft);padding:14px 16px;border-radius:0 2px 2px 0;
+  font:600 .86rem/1.7 var(--font-mono);margin:18px 0 0;overflow-x:auto
+}
+.sample b{color:var(--flow)}
+
+/* ---------- ledger ---------- */
+.ledger{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.ledger{grid-template-columns:repeat(2,1fr)}}
+.lcard{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;border-top:3px solid var(--rule-strong)}
+.lcard .n{font:800 1.6rem/1 var(--font-mono);letter-spacing:-.03em;margin:0 0 6px}
+.lcard p{margin:0;font-size:.86rem;color:var(--dim);line-height:1.55}
+.lcard p b{color:var(--ink)}
+.lcard .src{font:600 9px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:10px;display:block}
+
+/* ---------- self test ---------- */
+.tests{background:#0f1114;color:#c9d3cf;border-radius:3px;padding:16px 18px;font:12.5px/1.75 var(--font-mono);overflow-x:auto}
+.tests .h{color:#8b979b;letter-spacing:.12em;text-transform:uppercase;font-size:10px;margin-bottom:8px}
+.pass{color:#5ec98d}.fail{color:#ff7a5c}
+.tests b{color:#eae4d8;font-weight:600}
+
+/* ---------- sources ---------- */
+ol.srcs{margin:0;padding-left:22px;font-size:.86rem;color:var(--dim);line-height:1.7}
+ol.srcs a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:2px}
+ol.srcs b{color:var(--ink)}
+
+/* ---------- cta ---------- */
+.cta{
+  margin-top:34px;background:var(--ink);color:var(--bg);border-radius:3px;padding:24px 26px;
+  display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap
+}
+.cta p{margin:0;font-size:.92rem;max-width:52ch;opacity:.85}
+.cta strong{display:block;font:800 1.15rem/1.2 var(--font-display);letter-spacing:-.02em;margin-bottom:4px;opacity:1}
+.cta a{
+  display:inline-block;background:var(--flow);color:#fff;text-decoration:none;
+  font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;padding:13px 18px;border-radius:2px;white-space:nowrap
+}
+footer{border-top:1px solid var(--rule);margin-top:38px;padding-top:18px;font-size:.8rem;color:var(--dim)}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker"><span class="dot"></span> NHAI &middot; MLFF &middot; checked 19 December 2026</div>
+  <h1>Two Bengaluru plazas go barrier-free first. Here is what a stop costs you.</h1>
+  <p class="standfirst">Nine toll plazas in India already deduct the fee without a barrier. On 9 December the road transport ministry told NHAI to put <b>city-limit plazas and plazas with long queues first</b>, and named Electronic City and Attibele on NH-44. This page lists every plaza, and turns one published figure — your crossings — into the hours and rupees a stop takes from you each year.</p>
+  <dl class="facts">
+    <div class="fact"><dt>Live plazas</dt><dd>9</dd></div>
+    <div class="fact"><dt>Priority plazas</dt><dd>2</dd></div>
+    <div class="fact"><dt>PCU a day, each</dt><dd>1<small> lakh+</small></dd></div>
+    <div class="fact"><dt>Bids close</dt><dd>31<small> Dec 2026</small></dd></div>
+    <div class="fact"><dt>Free-flow target</dt><dd>Mar<small> 2027</small></dd></div>
+  </dl>
+</header>
+
+<section class="sec lane">
+  <h2>Your stop bill</h2>
+  <p class="sub">One barrier costs you two things: time and money. Set your plaza, your crossings and what an hour is worth to you. The page recomputes on every keystroke — nothing is pre-typed.</p>
+
+  <div class="instrument">
+    <div class="panel">
+      <h3>Inputs</h3>
+
+      <label>
+        <span class="lab">Your plaza <em>11 rows</em></span>
+        <select id="plaza"></select>
+      </label>
+
+      <label>
+        <span class="lab">Crossings a month <em>default 44</em></span>
+        <input type="number" id="cross" value="44" min="0" max="2000" step="1">
+        <p class="hint">A return journey is two crossings. 44 is 22 working days &times; 2.</p>
+      </label>
+
+      <label>
+        <span class="lab">Seconds lost a stop <em>default 45</em></span>
+        <input type="number" id="secs" value="45" min="0" max="600" step="1">
+        <p class="hint">Queue plus tag read plus barrier lift. No Indian per-stop figure is published, so this is your number, not ours.</p>
+      </label>
+
+      <label>
+        <span class="lab">Value of your hour <em>default ₹150</em></span>
+        <input type="number" id="vot" value="150" min="0" max="10000" step="10">
+        <p class="hint">Your own cost of time. The page claims no published value-of-time figure.</p>
+      </label>
+    </div>
+
+    <div class="panel result">
+      <h3>Output</h3>
+      <p class="verdict"><span class="cur">₹</span><span id="money">990</span></p>
+      <p class="verdict-sub" id="verdictSub">a year, at 44 crossings a month and 45 seconds a stop</p>
+
+      <dl class="grid4">
+        <div class="cell"><dt>Hours a year</dt><dd id="hours">6.6</dd></div>
+        <div class="cell"><dt>Hours a month</dt><dd id="hm">0.55</dd></div>
+        <div class="cell"><dt>Seconds a year</dt><dd id="sy">23,760</dd></div>
+        <div class="cell"><dt>Crossings a year</dt><dd id="cy">528</dd></div>
+      </dl>
+
+      <p class="plaza-line" id="plazaLine"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec lane">
+  <h2>Every plaza on the list</h2>
+  <p class="sub">Nine plazas already run MLFF. Two more were named for priority on 9 December. Where a number is published, the page divides it; where it is not, the cell says so rather than guessing.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Plaza</th><th>State</th><th>Highway</th><th>Status</th>
+        <th>PCU a day</th><th>FY26 collection</th><th>₹ a PCU a day</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="cap">Collection per PCU a day = FY2025-26 indicative electronic collection &divide; (PCU a day &times; 365). The PCU figure is reported as <em>at least</em> one lakh, so every ₹-per-PCU figure here is a ceiling, not a point estimate. Dashes mean the number is not in the public release — not that it is zero.</p>
+</section>
+
+<section class="sec lane">
+  <h2>What a two-wheeler pays, and when it stops</h2>
+  <p class="sub">This is the only place on the page where the arithmetic rests entirely on published prices, with no assumption of ours.</p>
+
+  <div class="ledger">
+    <div class="lcard">
+      <p class="n">₹785</p>
+      <p>The monthly pass most two-wheeler commuters buy on the Electronics City elevated corridor today. <b>A single journey is ₹25 and a return ₹40.</b></p>
+      <span class="src">Times of India, 12 Dec 2026</span>
+    </div>
+    <div class="lcard">
+      <p class="n" id="passBE">31.4</p>
+      <p>Crossings a month at which the ₹785 pass is cheaper than paying ₹25 a single journey: <b>785 &divide; 25 = 31.4</b>. On a ₹40 return it is 19.6 returns.</p>
+      <span class="src">Computed from the ToI prices above</span>
+    </div>
+    <div class="lcard">
+      <p class="n">₹9,420</p>
+      <p>A year of passes: <b>785 &times; 12</b>. Two-wheelers are likely to be exempt when free-flow starts, because they carry no FASTag — from April 2027 on current reporting.</p>
+      <span class="src">ToI, 12 Dec 2026</span>
+    </div>
+    <div class="lcard">
+      <p class="n">~30,000</p>
+      <p>Two-wheelers using that road every day, which is the population the exemption reaches. Cars are about <b>76%</b> of vehicle movement there; buses and trucks about <b>16%</b>.</p>
+      <span class="src">ToI, 12 Dec 2026 &middot; Asianet Newsable, 15 Dec 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec lane">
+  <h2>The method, with the weights</h2>
+  <div class="method">
+    <p class="formula">
+      H = <span class="lo">C</span> &times; 12 &times; <span class="lo">s</span> &divide; 3600&nbsp;&nbsp;&middot;&nbsp;&nbsp;M = <span class="hi">H</span> &times; <span class="hi">V</span>
+    </p>
+
+    <table class="w">
+      <thead><tr><th>Input</th><th>Meaning</th><th>Weight in the formula</th></tr></thead>
+      <tbody>
+        <tr><td>C</td><td>crossings a month</td><td>&times; 12</td></tr>
+        <tr><td>s</td><td>seconds lost a stop</td><td>&divide; 3600</td></tr>
+        <tr><td>V</td><td>value of your hour</td><td>&times; 1</td></tr>
+        <tr><td>H</td><td>hours a year</td><td>intermediate</td></tr>
+        <tr><td>M</td><td>rupees a year</td><td>output</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Every input carries weight 1 on its own axis: the model is linear in crossings, linear in seconds, and linear in the value of an hour. Doubling your crossings doubles the bill. Twelve is the only constant, and it is months to a year.</p>
+
+    <p class="sample" id="sample">
+      <b>Sample run.</b> C = 44 crossings a month, s = 45 seconds, V = ₹150 an hour.<br>
+      H = 44 &times; 12 = 528 crossings; 528 &times; 45 = 23,760 seconds; 23,760 &divide; 3600 = <b>6.6 hours</b> a year.<br>
+      M = 6.6 &times; 150 = <b>₹990</b> a year.
+    </p>
+  </div>
+</section>
+
+<section class="sec lane">
+  <h2>What the operator gets, per plaza</h2>
+  <p class="sub">The same stop that costs you 45 seconds costs the operator staff, a booth and a barrier. ICRA put a range on both sides of the switch.</p>
+
+  <div class="ledger">
+    <div class="lcard">
+      <p class="n">₹1,500&ndash;2,000 cr</p>
+      <p>Annual operating saving ICRA expects across all National Highway plazas once MLFF is nationwide.</p>
+      <span class="src">ICRA thematic report, 3 Dec 2026</span>
+    </div>
+    <div class="lcard">
+      <p class="n" id="perPlaza">₹1.45 cr</p>
+      <p>Our arithmetic on ICRA's two ranges: cost a plaza a year falls from <b>₹1.5&ndash;2.5 crore</b> (midpoint ₹2.0 cr) to <b>₹0.3&ndash;0.8 crore</b> (midpoint ₹0.55 cr). The difference is ₹1.45 crore a plaza.</p>
+      <span class="src">Computed from ICRA, 3 Dec 2026</span>
+    </div>
+    <div class="lcard">
+      <p class="n" id="enotice">7.1%</p>
+      <p>E-notices as a share of traffic at the pilot plazas in October 2026, down from <b>13.4%</b> in May 2026 — a fall of 6.3 percentage points, or <b>47.0%</b> relative.</p>
+      <span class="src">ICRA, 3 Dec 2026</span>
+    </div>
+    <div class="lcard">
+      <p class="n">98.9%</p>
+      <p>Of e-notice value recovered in October 2026, against 89.8% when the pilot started in May — up 9.1 points. Miss the 72-hour window at the base fee and penalties and vehicle-linked restrictions follow.</p>
+      <span class="src">ICRA, 3 Dec 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec lane">
+  <h2>Self-test</h2>
+  <p class="sub">Every figure on this page is recomputed when it loads. If an arithmetic check fails, it says so here rather than printing a wrong number.</p>
+  <div class="tests" id="tests"><div class="h">running</div></div>
+</section>
+
+<section class="sec lane">
+  <h2>Sources, each with its date</h2>
+  <ol class="srcs">
+    <li><b>The Times of India</b>, 9 December 2026 — high-traffic plazas to get priority for barrierless tolling; Electronic City and Attibele named; nine plazas operational; at least one lakh PCU a day each. <a href="https://timesofindia.indiatimes.com/india/high-traffic-toll-plazas-to-get-priority-for-barrierless-tolling/articleshow/136576189.cms">Article</a></li>
+    <li><b>The Times of India</b>, 11 December 2026 — what barrier-free tolling is, the 72-hour e-notice window, the nine live plazas by state.</li>
+    <li><b>The Times of India</b>, 12 December 2026 — two-wheelers likely exempt from April 2027; ₹785 monthly pass, ₹25 single, ₹40 return; ~30,000 two-wheelers a day; IHMCL tender of 11 December; 14 lanes at Electronic City; ready by end-March 2027.</li>
+    <li><b>Asianet Newsable</b>, 15 December 2026 — FY2025-26 indicative collection ₹94.59 crore (Electronic City) and ₹115.63 crore (Attibele); bids close 31 December 2026, technical bids open 1 January 2027; cars 76% and buses-plus-trucks 16% of movement.</li>
+    <li><b>ICRA</b> thematic report and press release, 3 December 2026 — ₹1,500&ndash;2,000 crore annual saving; per-plaza operating cost ₹1.5&ndash;2.5 crore to ₹0.3&ndash;0.8 crore; e-notices 13.4% to 7.1%; recovery 89.8% to 98.9%; FASTag penetration 99% in FY2026; electronic collections ₹82,342 crore.</li>
+    <li><b>IHMCL tender list</b>, 11 December 2026 — RFP IHMCL/MLFF-KA-01/2026 for Electronic City and Attibele, bundle KA-01. <a href="https://ihmcl.co.in/tenders/">Tender page</a></li>
+    <li><b>The Indian Express</b>, 4 December 2026 — MLFF projected across all four-lane-and-above national highways and expressways by March 2029.</li>
+  </ol>
+</section>
+
+<div class="cta">
+  <p><strong>Find the plaza you actually cross</strong>Every rate on this page depends on your vehicle class, and the plaza near you may not be on the list yet. Look up the plaza, its lanes and its rate before you plan around free-flow.</p>
+  <a href="https://tollplazanearme.pages.dev/">Toll plaza near me &rarr;</a>
+</div>
+
+<footer>
+  <b>Prototype</b> &middot; Newsjack Radar run of 19 December 2026, for <b>tollplazanearme</b>. Every figure is recomputed in the browser from the sources above; the value of time and the seconds a stop are your inputs, not published numbers. Companion page: the MLFF penalty calculator. Dates are reported, not notified — the tender closes 31 December 2026 and no completion date has been issued.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- data: only what a source states, plus its date -------------------
+  var PLAZAS = [
+    {n:"Electronic City", st:"Karnataka", hw:"NH-44, Hosur Road", status:"pri", pcu:100000, coll:94.59, note:"Two gantries each direction on the main carriageway; 14 lanes including two standby."},
+    {n:"Attibele", st:"Karnataka", hw:"NH-44, Hosur Road, near the Karnataka\u2013Tamil Nadu border", status:"pri", pcu:100000, coll:115.63, note:"One gantry on either side of the existing canopy, covering all lanes."},
+    {n:"Choryasi", st:"Gujarat", hw:"NH-48, Surat\u2013Bharuch", status:"live", note:"First MLFF plaza in India, live since 1 May 2026."},
+    {n:"Mundka", st:"Delhi", hw:"\u2014", status:"live", note:"Live. Highway not stated in the ministry release."},
+    {n:"Gharaunda", st:"Haryana", hw:"\u2014", status:"live", note:"Live. Highway not stated in the ministry release."},
+    {n:"Delhi\u2013Jaipur plaza 1", st:"Rajasthan", hw:"Delhi\u2013Jaipur highway", status:"live", note:"One of three live plazas on this corridor; names not published."},
+    {n:"Delhi\u2013Jaipur plaza 2", st:"Rajasthan", hw:"Delhi\u2013Jaipur highway", status:"live", note:"One of three live plazas on this corridor; names not published."},
+    {n:"Delhi\u2013Jaipur plaza 3", st:"Rajasthan", hw:"Delhi\u2013Jaipur highway", status:"live", note:"One of three live plazas on this corridor; names not published."},
+    {n:"Paranur", st:"Tamil Nadu", hw:"\u2014", status:"live", note:"Live. Highway not stated in the ministry release."},
+    {n:"Nemili", st:"Tamil Nadu", hw:"\u2014", status:"live", note:"Live. Highway not stated in the ministry release."},
+    {n:"Chennasamudram", st:"Tamil Nadu", hw:"\u2014", status:"live", note:"Live. Highway not stated in the ministry release."}
+  ];
+
+  var MONTHS = 12, SECS_IN_HOUR = 3600;
+
+  // ---- pure maths -------------------------------------------------------
+  function hoursYear(C, s){ return C * MONTHS * s / SECS_IN_HOUR; }
+  function moneyYear(C, s, V){ return hoursYear(C, s) * V; }
+  function perPcu(collCrore, pcuDay){
+    if(!collCrore || !pcuDay) return null;
+    return collCrore * 1e7 / (pcuDay * 365);
+  }
+
+  // derived national figures
+  var PER_PLAZA = (2.0 - 0.55);                       // crore, midpoint of ICRA's two ranges
+  var ENOTICE_REL = (13.4 - 7.1) / 13.4 * 100;        // %
+  var PASS = 785, SINGLE = 25, RETURN = 40;
+  var PASS_BE = PASS / SINGLE;                        // crossings
+  var PASS_BE_RETURN = PASS / RETURN;                 // return journeys
+  var PASS_YEAR = PASS * 12;
+
+  function fmt(n, d){
+    d = (d === undefined) ? 2 : d;
+    return Number(n).toLocaleString("en-IN", {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function fmtInt(n){ return Number(n).toLocaleString("en-IN", {maximumFractionDigits:0}); }
+
+  // ---- build the select and the table -----------------------------------
+  var sel = document.getElementById("plaza");
+  var rows = document.getElementById("rows");
+  var rank = 0;
+  PLAZAS.forEach(function(p, i){
+    var o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = p.n + " \u00b7 " + p.st + (p.status === "pri" ? " \u00b7 priority" : " \u00b7 live");
+    sel.appendChild(o);
+
+    var pp = perPcu(p.coll, p.pcu);
+    if(pp !== null) rank++;
+    var tr = document.createElement("tr");
+    if(p.status === "pri") tr.className = "pri";
+    tr.innerHTML =
+      "<td class='num'>" + (i + 1) + "</td>" +
+      "<td><b>" + p.n + "</b></td>" +
+      "<td>" + p.st + "</td>" +
+      "<td>" + p.hw + "</td>" +
+      "<td><span class='tag " + (p.status === "pri" ? "pri" : "live") + "'>" +
+        (p.status === "pri" ? "priority" : "live") + "</span></td>" +
+      "<td class='num'>" + (p.pcu ? "\u2265 " + fmtInt(p.pcu) : "\u2014") + "</td>" +
+      "<td class='num'>" + (p.coll ? "\u20b9" + fmt(p.coll) + " cr" : "\u2014") + "</td>" +
+      "<td class='num'>" + (pp === null ? "<span class='tag na'>not published</span>" : "\u2264 \u20b9" + fmt(pp)) + "</td>";
+    rows.appendChild(tr);
+  });
+
+  // ---- the instrument ---------------------------------------------------
+  var cross = document.getElementById("cross");
+  var secs  = document.getElementById("secs");
+  var vot   = document.getElementById("vot");
+
+  function render(){
+    var C = Math.max(0, Number(cross.value) || 0);
+    var s = Math.max(0, Number(secs.value) || 0);
+    var V = Math.max(0, Number(vot.value) || 0);
+    var p = PLAZAS[Number(sel.value)] || PLAZAS[0];
+
+    var H = hoursYear(C, s);
+    var M = moneyYear(C, s, V);
+
+    document.getElementById("money").textContent = fmtInt(M);
+    document.getElementById("hours").textContent = fmt(H, 2);
+    document.getElementById("hm").textContent = fmt(H / 12, 2);
+    document.getElementById("sy").textContent = fmtInt(C * 12 * s);
+    document.getElementById("cy").textContent = fmtInt(C * 12);
+    document.getElementById("verdictSub").textContent =
+      "a year, at " + fmtInt(C) + " crossings a month and " + fmtInt(s) + " seconds a stop, at \u20b9" + fmtInt(V) + " an hour";
+
+    var pp = perPcu(p.coll, p.pcu);
+    var line;
+    if(p.status === "pri"){
+      line = "<b>" + p.n + "</b> is on the priority list. " + p.note +
+        (pp === null ? "" : " At the reported floor of one lakh PCU a day it collects at most <b>\u20b9" + fmt(pp) +
+        "</b> per PCU per day \u2014 and a stop there costs you <b>\u20b9" + fmtInt(M) + "</b> a year.");
+    } else {
+      line = "<b>" + p.n + "</b> already runs barrier-free. " + p.note +
+        " The \u20b9" + fmtInt(M) + " above is what the barrier you no longer queue at used to cost you.";
+    }
+    document.getElementById("plazaLine").innerHTML = line;
+  }
+
+  sel.addEventListener("change", render);
+  [cross, secs, vot].forEach(function(el){ el.addEventListener("input", render); });
+
+  // ---- derived national figures ----------------------------------------
+  document.getElementById("perPlaza").textContent = "\u20b9" + fmt(PER_PLAZA) + " cr";
+  document.getElementById("enotice").textContent = fmt(7.1, 1) + "%";
+  document.getElementById("passBE").textContent = fmt(PASS_BE, 1);
+
+  // ---- self-tests -------------------------------------------------------
+  var out = [], ok = true;
+  function t(name, got, want, tol){
+    var pass = Math.abs(got - want) <= (tol === undefined ? 1e-9 : tol);
+    if(!pass) ok = false;
+    out.push("<div><span class='" + (pass ? "pass" : "fail") + "'>" + (pass ? "PASS" : "FAIL") +
+      "</span>  " + name + " \u2192 <b>" + got + "</b>" + (pass ? "" : " (expected " + want + ")") + "</div>");
+  }
+
+  t("H(44, 45) = 44\u00d712\u00d745\u00f73600", hoursYear(44, 45), 6.6);
+  t("M(44, 45, 150) = 6.6\u00d7150", moneyYear(44, 45, 150), 990);
+  t("H(44, 0) = 0", hoursYear(44, 0), 0);
+  t("M doubles when C doubles: M(88,45,150) = 2\u00d7990", moneyYear(88, 45, 150), 1980);
+  t("\u20b9/PCU/day, Electronic City = 94.59e7 \u00f7 3.65e7", perPcu(94.59, 100000), 25.9151, 0.001);
+  t("\u20b9/PCU/day, Attibele = 115.63e7 \u00f7 3.65e7", perPcu(115.63, 100000), 31.6795, 0.001);
+  t("Pass break-even = 785 \u00f7 25", PASS_BE, 31.4, 0.001);
+  t("Return break-even = 785 \u00f7 40", PASS_BE_RETURN, 19.625, 0.001);
+  t("Year of passes = 785 \u00d7 12", PASS_YEAR, 9420);
+  t("Per-plaza saving = (2.0 \u2212 0.55) crore", PER_PLAZA, 1.45, 1e-9);
+  t("E-notice relative fall = (13.4\u22127.1)\u00f713.4\u00d7100", ENOTICE_REL, 47.0149, 0.001);
+  t("Recovery gain = 98.9 \u2212 89.8 points", 98.9 - 89.8, 9.1, 0.001);
+  t("Plazas with a published \u20b9/PCU figure", rank, 2);
+
+  document.getElementById("tests").innerHTML =
+    "<div class='h'>" + (ok ? "13 checks \u00b7 all pass" : "checks failed \u2014 do not use the numbers above") + "</div>" + out.join("");
+
+  render();
+})();
+</script>
+</body>
+</html>

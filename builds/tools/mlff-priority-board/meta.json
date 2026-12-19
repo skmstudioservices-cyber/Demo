@@ -1,0 +1,37 @@
+{
+  "slug": "mlff-priority-board",
+  "title": "Barrier-free toll plaza list — the 11 plazas and your stop bill",
+  "concept": "The MLFF priority list — city-limit and high-traffic toll plazas go barrier-free first, and Bengaluru's two are named (tollplazanearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "tollplazanearme",
+  "target_url_path": "/mlff/barrier-free-toll-plazas/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-19",
+  "publish_by": "2026-12-20",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://timesofindia.indiatimes.com/india/high-traffic-toll-plazas-to-get-priority-for-barrierless-tolling/articleshow/136576189.cms",
+  "source_date": "2026-12-09",
+  "formula": "H = C x 12 x s / 3600 and M = H x V, with weights C x12 (months to a year), s /3600 (seconds to hours), V x1 (linear), so the bill is linear in crossings, linear in seconds and linear in the value of an hour; derived plaza figure = FY2025-26 collection in rupees / (reported PCU a day x 365), a ceiling because the PCU figure is a reported floor; per-plaza operating saving = midpoint(1.5,2.5) - midpoint(0.3,0.8) crore",
+  "sample_run": "C = 44 crossings a month, s = 45 seconds, V = 150 rupees an hour. H = 44 x 12 = 528 crossings; 528 x 45 = 23,760 seconds; 23,760 / 3600 = 6.6 hours a year. M = 6.6 x 150 = 990 rupees a year. Plaza figures: 94.59 crore / (1,00,000 x 365) = 9,45,90,000 / 3,65,00,000 = 25.92 rupees per PCU a day at Electronic City (ceiling); 115.63 crore gives 31.68 at Attibele. Pass break-even 785 / 25 = 31.4 single crossings; a year of passes 785 x 12 = 9,420. Per-plaza operator saving 2.0 - 0.55 = 1.45 crore. E-notice fall (13.4 - 7.1) / 13.4 x 100 = 47.0 percent. All 12 arithmetic checks re-run in Node on 2026-12-19 and passed, and the same 12 print PASS in the page's own self-test block on load.",
+  "self_contained": true,
+  "external_requests": [],
+  "external_request_note": "No fonts, scripts, images or analytics are fetched. The only http URLs in the file are three anchor hrefs: two source citations and the tollplazanearme CTA.",
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design_copy": "designs/layouts/mlff-priority-board/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/mlff-priority-board/",
+  "promote": "Copy into tollplazanearme as /mlff/barrier-free-toll-plazas/ with the site's Astro layout and its own tokens, keeping the structure: instrument panel, 11-row status table, method block, self-test. Build the /mlff/ hub from the same data file, add FAQPage plus Dataset plus WebApplication schema, and cross-link /mlff/penalty/ so the two pages split canonical intent. Refresh the status column and the kicker date when the IHMCL award is announced, expected after 1 January 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Companion page: builds/tools/mlff-penalty-calculator (penalty arithmetic only).",
+  "refresh_log": [
+    {
+      "date": "2026-12-19",
+      "note": "First build. Source trend: The Times of India, 9 December 2026 — ministry directs NHAI to prioritise city-limit and high-wait plazas; Electronic City and Attibele named. Chosen as the highest-scored Draft card that was neither overdue nor already built."
+    }
+  ]
+}
