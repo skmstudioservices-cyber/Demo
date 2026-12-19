@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Will your PM Surya Ghar application be archived? The 15-day and 45-day clock</title>
+<meta name="description" content="Enter your application date and the page computes the date your PM Surya Ghar application becomes archivable under MNRE's 15-day and 45-day rules, the days you have left, and which archiving round catches it. Arithmetic only, no scheme status.">
+<style>
+:root{
+  --bg:#edeee8; --surface:#fbfcf8; --surface-2:#e2e5da; --surface-3:#d6dacd;
+  --ink:#141a17; --dim:#5c665f; --rule:#cdd2c6; --rule-strong:#aeb6a6;
+  --sulphur:#9a6b00; --sulphur-soft:#f2e6c4;
+  --pine:#0b6b4f; --pine-soft:#d8e9df;
+  --oxide:#a8331b; --oxide-soft:#f3dcd5;
+  --shadow:0 1px 0 rgba(20,26,23,.05), 0 8px 24px -18px rgba(20,26,23,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11140f; --surface:#181c16; --surface-2:#20251d; --surface-3:#2a3026;
+    --ink:#e9ede2; --dim:#9aa597; --rule:#2c3227; --rule-strong:#3d4536;
+    --sulphur:#e0b13a; --sulphur-soft:#2f2713;
+    --pine:#4fc79b; --pine-soft:#14291f;
+    --oxide:#f0795c; --oxide-soft:#2e1a15;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 8px 24px -18px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 "Gill Sans","Gill Sans MT","Trebuchet MS","Segoe UI","Noto Sans",sans-serif;
+  background-image:linear-gradient(180deg,rgba(154,107,0,.055),transparent 320px);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-weight:700;letter-spacing:-.018em;margin:0}
+code,.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:34px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--sulphur);margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;background:var(--sulphur);border-radius:50%;display:inline-block}
+h1{font-size:clamp(1.65rem,4.1vw,2.6rem);line-height:1.08;max-width:22ch}
+h1 em{font-style:normal;color:var(--sulphur)}
+.standfirst{color:var(--dim);max-width:66ch;margin:14px 0 0;font-size:1.02rem}
+.stampbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border:1px solid var(--rule-strong);border-radius:2px;color:var(--dim);background:var(--surface)}
+
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;margin-top:26px}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;box-shadow:var(--shadow)}
+.panel-head{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--surface-2);display:flex;justify-content:space-between;gap:8px}
+.panel-body{padding:16px}
+
+/* form */
+label{display:block;font:600 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
+input[type=date]{
+  width:100%;padding:9px 10px;font:15px/1.2 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;
+}
+input[type=date]:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--sulphur);outline-offset:1px}
+.field{margin-bottom:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden}
+.seg button{
+  appearance:none;border:0;background:var(--surface);color:var(--dim);padding:9px 6px;cursor:pointer;
+  font:600 10.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;
+}
+.seg button+button{border-left:1px solid var(--rule-strong)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{font-size:.8rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+.samples{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule-strong)}
+.samples button{
+  appearance:none;cursor:pointer;background:var(--surface-2);border:1px solid var(--rule);border-radius:2px;
+  padding:6px 9px;font:600 10px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)
+}
+.samples button:hover{background:var(--surface-3)}
+
+/* verdict */
+.verdict{border-top:4px solid var(--pine)}
+.verdict[data-state=risk]{border-top-color:var(--oxide)}
+.verdict[data-state=warn]{border-top-color:var(--sulphur)}
+.vtop{padding:20px 20px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start}
+@media (max-width:520px){.vtop{grid-template-columns:minmax(0,1fr)}}
+.vlabel{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.vhead{font-size:clamp(1.2rem,2.6vw,1.6rem);line-height:1.15;margin:0}
+.vhead b{font-weight:700}
+.vstate{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:8px 11px;border-radius:2px;white-space:nowrap;border:1px solid}
+.verdict[data-state=ok] .vstate{color:var(--pine);background:var(--pine-soft);border-color:var(--pine)}
+.verdict[data-state=warn] .vstate{color:var(--sulphur);background:var(--sulphur-soft);border-color:var(--sulphur)}
+.verdict[data-state=risk] .vstate{color:var(--oxide);background:var(--oxide-soft);border-color:var(--oxide)}
+.vsentence{margin:12px 0 0;font-size:.95rem;color:var(--dim);max-width:60ch}
+.vsentence b{color:var(--ink)}
+
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule)}
+@media (max-width:520px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--surface);padding:14px 16px;min-width:0}
+.kpi dt{font:600 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.kpi dd{margin:0;font:700 1.32rem/1.15 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.kpi dd small{display:block;font:400 10.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;margin-top:4px}
+
+.grace{padding:16px 20px 20px;border-top:1px solid var(--rule)}
+.grace-top{display:flex;justify-content:space-between;gap:10px;font:600 10px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.bar{height:12px;background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width .45s ease}
+.verdict[data-state=ok] .bar i{background:var(--pine)}
+.verdict[data-state=warn] .bar i{background:var(--sulphur)}
+.verdict[data-state=risk] .bar i{background:var(--oxide)}
+
+/* sections */
+section{margin-top:38px}
+.slabel{display:flex;align-items:center;gap:9px;font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sulphur);margin:0 0 10px}
+.slabel::before{content:"";width:16px;height:2px;background:var(--sulphur);flex:none}
+h2{font-size:clamp(1.2rem,2.6vw,1.5rem);margin:0 0 10px}
+h3{font-size:1.02rem;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:1.02rem;color:var(--dim);max-width:70ch}
+
+/* lanes */
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media (max-width:700px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--rule-strong);border-radius:2px;padding:16px}
+.lane.a{border-left-color:var(--sulphur)}
+.lane.b{border-left-color:var(--pine)}
+.lane .n{font:700 1.6rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.02em;margin:0 0 4px}
+.lane .u{font:600 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+.lane p{font-size:.9rem;margin:0 0 8px;color:var(--dim)}
+.lane p:last-child{margin:0}
+.lane code{background:var(--surface-2);padding:1px 5px;border-radius:2px;font-size:.86em}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface);margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:640px}
+th{text-align:left;font:600 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--rule-strong);background:var(--surface-2);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+td.src{color:var(--dim);font-size:.83rem}
+.tag{font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border:1px solid var(--rule-strong);border-radius:2px;color:var(--dim);white-space:nowrap}
+.tag.derived{color:var(--sulphur);border-color:var(--sulphur)}
+
+/* formula */
+.formula{background:var(--surface-2);border-left:3px solid var(--sulphur);padding:16px 18px;margin-top:14px;border-radius:0 2px 2px 0;overflow-x:auto}
+.formula pre{margin:0;font:12.5px/1.75 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre;color:var(--ink)}
+.formula .c{color:var(--dim)}
+
+/* selftest */
+.selftest{background:#12160f;color:#dfe6d6;border-radius:3px;padding:16px 18px;margin-top:14px;overflow-x:auto}
+@media (prefers-color-scheme:light){.selftest{background:#12160f}}
+.selftest h3{color:#e9ede2;font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.selftest table{min-width:560px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#dfe6d6;border-collapse:collapse;width:100%}
+.selftest th{background:transparent;color:#8b967f;border-bottom:1px solid #333c2c;padding:0 10px 6px 0;font-size:10px;letter-spacing:.1em}
+.selftest td{padding:5px 10px 5px 0;border-bottom:1px solid #222a1c;color:#dfe6d6}
+.selftest tr:nth-child(even){background:transparent}
+.pass{color:#6fd39b;font-weight:700}
+.fail{color:#f0795c;font-weight:700}
+.selftest .sum{margin:12px 0 0;font-size:11.5px;color:#8b967f;letter-spacing:.06em}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--rule);border-radius:2px;margin-bottom:8px}
+details[open]{border-color:var(--rule-strong)}
+summary{cursor:pointer;padding:13px 16px;font-weight:700;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:ui-monospace,Menlo,monospace;color:var(--sulphur);font-weight:700;flex:none}
+details[open] summary::after{content:"\2212"}
+details .ans{padding:0 16px 15px;color:var(--dim);font-size:.93rem;max-width:74ch}
+details .ans p{margin:0 0 9px}
+details .ans p:last-child{margin:0}
+
+/* sources */
+ol.src{margin:14px 0 0;padding-left:20px;font-size:.88rem;color:var(--dim)}
+ol.src li{margin-bottom:9px}
+ol.src a{color:var(--sulphur);text-decoration:none;border-bottom:1px solid var(--sulphur-soft)}
+ol.src a:hover{border-bottom-color:var(--sulphur)}
+ol.src b{color:var(--ink)}
+.note{font-size:.85rem;color:var(--dim);border-left:2px solid var(--rule-strong);padding:2px 0 2px 12px;margin:16px 0 0;max-width:70ch}
+
+footer{border-top:1px solid var(--rule);margin-top:44px;padding-top:16px;font-size:.83rem;color:var(--dim)}
+footer a{color:var(--sulphur);text-decoration:none}
+.noscript{background:var(--oxide-soft);border:1px solid var(--oxide);color:var(--oxide);padding:12px 14px;border-radius:2px;margin-top:16px;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker"><span class="dot"></span> PM Surya Ghar · archiving rule<span class="dot"></span> Office Memorandum, 23 November 2026</p>
+  <h1>Will your PM Surya Ghar application be <em>archived</em>?</h1>
+  <p class="standfirst">Two dates decide it: fifteen days after you submitted without naming a vendor, or forty-five days after you named one without the installation finishing. Enter your dates and this page computes the day your application becomes archivable, how many days are left, and which of the announced rounds catches it. It is arithmetic on a published rule — it does not tell you whether the scheme is open.</p>
+  <div class="stampbar">
+    <span class="chip">Arithmetic only</span>
+    <span class="chip">No scheme status</span>
+    <span class="chip">No reopening date claimed</span>
+    <span class="chip">Works offline</span>
+  </div>
+</header>
+
+<div class="cols">
+
+  <!-- INPUT -->
+  <div class="panel" aria-label="Your application dates">
+    <div class="panel-head"><span>The docket</span><span id="docket-state">4 fields</span></div>
+    <div class="panel-body">
+      <div class="field">
+        <label for="sub">Date you submitted the application</label>
+        <input type="date" id="sub" value="2026-12-01" min="2024-02-01" max="2027-12-31">
+      </div>
+
+      <div class="field">
+        <label>Has a vendor been selected?</label>
+        <div class="seg" role="group" aria-label="Vendor selected">
+          <button type="button" id="btnNo" aria-pressed="true">Not yet</button>
+          <button type="button" id="btnYes" aria-pressed="false">Yes, selected</button>
+        </div>
+        <p class="hint" id="vendoHint">No vendor: the clock is 15 days from the submission date.</p>
+      </div>
+
+      <div class="field" id="vendField" hidden>
+        <label for="vend">Date the vendor was selected</label>
+        <input type="date" id="vend" value="2026-12-05" min="2024-02-01" max="2027-12-31">
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label for="ref">Count the days from</label>
+        <input type="date" id="ref" value="2026-12-20" min="2024-02-01" max="2027-12-31">
+        <p class="hint">Defaults to today. Change it to ask "what happens by 30 December?".</p>
+      </div>
+
+      <div class="samples" role="group" aria-label="Load a worked example">
+        <button type="button" data-s="0">Example 1</button>
+        <button type="button" data-s="1">Example 2</button>
+        <button type="button" data-s="2">Example 3</button>
+        <button type="button" data-s="3">Example 4</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="panel verdict" id="verdict" data-state="ok" aria-live="polite">
+    <div class="vtop">
+      <div>
+        <p class="vlabel">Computed result</p>
+        <p class="vhead" id="vhead">Your application becomes archivable on <b>19 January 2027</b>.</p>
+        <p class="vsentence" id="vsentence"></p>
+      </div>
+      <span class="vstate" id="vstate">Protected</span>
+    </div>
+
+    <dl class="kpis">
+      <div class="kpi"><dt>Days remaining</dt><dd id="kRem">30<small>days of grace left</small></dd></div>
+      <div class="kpi"><dt>Archivable on</dt><dd id="kArch">2027-01-19<small>vendor date + 45</small></dd></div>
+      <div class="kpi"><dt>Next round</dt><dd id="kRound">none named<small>after 30 Dec 2026</small></dd></div>
+    </dl>
+
+    <div class="grace">
+      <div class="grace-top"><span id="graceLabel">Grace used</span><span id="gracePct">33.3%</span></div>
+      <div class="bar"><i id="graceBar" style="width:33.3%"></i></div>
+      <p class="hint" id="graceNote"></p>
+    </div>
+  </div>
+</div>
+
+<noscript><p class="noscript">This page computes in your browser. With JavaScript off, the worked examples in the self-test block below still show every number the calculator produces.</p></noscript>
+
+<!-- THE RULE -->
+<section>
+  <p class="slabel">The rule</p>
+  <h2>Two clocks, and only one of them is running on your file</h2>
+  <p class="lead">MNRE's Office Memorandum of 23 November 2026 sets two archiving conditions. Whichever applies to your application is the only one that counts — you are never in both at once.</p>
+  <div class="lanes">
+    <div class="lane a">
+      <p class="n">15</p>
+      <p class="u">days · no vendor named</p>
+      <h3>Submitted, still unmatched</h3>
+      <p>If no vendor is selected within fifteen days of submission, the application becomes archivable. Your basis date is the submission date, and the deadline is <code>submission + 15</code>.</p>
+      <p>This is the clock that catches most files, because a household waiting for a slot keeps waiting.</p>
+    </div>
+    <div class="lane b">
+      <p class="n">45</p>
+      <p class="u">days · vendor named</p>
+      <h3>Matched, not installed</h3>
+      <p>If a vendor is selected but the installation is not done within forty-five days of that selection, the application becomes archivable. Your basis date moves to the vendor-selection date, and the deadline is <code>vendor date + 45</code>.</p>
+      <p>Naming a vendor does not restart the fifteen days — it replaces them.</p>
+    </div>
+  </div>
+  <p class="note">Archiving is not deletion, and this page does not claim what happens to an archived file beyond the one fact the memorandum states: an archived applicant loses the original application date. Rounds of archiving ran on 30 November 2026 and were scheduled for 10, 20 and 30 December 2026 (Livemint, 19 December 2026, reporting the memorandum).</p>
+</section>
+
+<!-- NUMBERS -->
+<section>
+  <p class="slabel">The queue</p>
+  <h2>What is actually in front of those dates</h2>
+  <p class="lead">Every figure below carries its publication and its date. The last two rows are this page's own arithmetic on the sourced rows above them, and they are tagged as such.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Figure</th><th>Value</th><th>Source and date</th><th>Kind</th></tr></thead>
+      <tbody>
+        <tr><td>Households targeted by 31 March 2027</td><td class="num">1,00,00,000</td><td class="src">MNRE press release, PIB, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Active non-ULA applications</td><td class="num">72,00,000</td><td class="src">MNRE press release, PIB, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Households sanctioned under the ULA model</td><td class="num">28,00,000</td><td class="src">MNRE press release, PIB, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>New non-ULA applications being accepted</td><td class="num">none</td><td class="src">MNRE press release, PIB, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Rooftop installations facilitated, as of 17 Dec 2026</td><td class="num">62,90,000</td><td class="src">The Hindu, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Applications showing on the dashboard</td><td class="num">93,00,000+</td><td class="src">The Hindu, 18 Dec 2026</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Archiving grace, no vendor named</td><td class="num">15 days</td><td class="src">Office Memorandum, 23 Nov 2026 (via Livemint, 19 Dec 2026)</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>Archiving grace, vendor named</td><td class="num">45 days</td><td class="src">Office Memorandum, 23 Nov 2026 (via Livemint, 19 Dec 2026)</td><td><span class="tag">stated</span></td></tr>
+        <tr><td>72 lakh + 28 lakh</td><td class="num">1,00,00,000</td><td class="src">This page's addition of rows 2 and 3 — it lands exactly on the 1 crore target</td><td><span class="tag derived">derived</span></td></tr>
+        <tr><td>Applications not yet installed</td><td class="num">30,10,000</td><td class="src">This page's subtraction: 93,00,000 &minus; 62,90,000</td><td><span class="tag derived">derived</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">No search-volume figure is printed for these queries. No named volume source was obtained, so no number is claimed — an unsourced figure would be worse than none.</p>
+</section>
+
+<!-- FORMULA -->
+<section>
+  <p class="slabel">Method</p>
+  <h2>The whole computation, so you can check it by hand</h2>
+  <div class="formula"><pre><span class="c">// inputs</span>
+S = submission date          V = vendor-selection date (only if a vendor was named)
+R = the date you count from  g = the grace period, 15 or 45 days
+
+<span class="c">// weights — exactly one lane is active, the other four weights are zero</span>
+no vendor named :  w_S=1  w_V=0  w_15=1  w_45=0
+vendor named    :  w_S=0  w_V=1  w_15=0  w_45=1
+
+<span class="c">// the one line that matters</span>
+archive_date   = S·w_S + V·w_V + 15·w_15 + 45·w_45
+basis_date     = S·w_S + V·w_V
+days_remaining = archive_date − R          <span class="c">// each date weight 1 day</span>
+grace_used_%   = clamp( 0, 100, 100 × (R − basis_date) ÷ g )
+
+<span class="c">// the round that catches it</span>
+next_round     = first date in {30 Nov 2026, 10 Dec 2026, 20 Dec 2026, 30 Dec 2026} ≥ archive_date
+                 else "no round named after 30 December 2026"
+
+<span class="c">// verdict bands</span>
+days_remaining &gt; 15  → PROTECTED    0 to 15 → AT RISK    &lt; 0 → ARCHIVABLE NOW</pre></div>
+  <p class="hint">Weights are binary and mutually exclusive by design: an application is either in the fifteen-day lane or the forty-five-day lane, so the four weights always sum to exactly one date weight and one grace weight. Nothing is averaged and nothing is estimated.</p>
+</section>
+
+<!-- SELF TEST -->
+<section>
+  <p class="slabel">Self-test</p>
+  <h2>Four worked examples, computed on this page every time it loads</h2>
+  <p class="lead">These run from the same <code>compute()</code> function that drives the panel above. If any row prints FAIL, the page is wrong and you should not trust the panel either.</p>
+  <div class="selftest">
+    <h3>Arithmetic check · runs on load</h3>
+    <table id="stTable">
+      <thead><tr><th>#</th><th>Input</th><th>Archivable</th><th>Remaining</th><th>Round</th><th>Result</th></tr></thead>
+      <tbody id="stBody"></tbody>
+    </table>
+    <p class="sum" id="stSum">Running…</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <p class="slabel">Questions</p>
+  <h2>The four things people ask first</h2>
+
+  <details>
+    <summary>Does a selected vendor reset the fifteen days?</summary>
+    <div class="ans">
+      <p>Yes, it replaces them. Once a vendor is named, the applicable condition in the Office Memorandum of 23 November 2026 is the forty-five-day installation clock measured from the selection date, not the fifteen-day unmatched clock.</p>
+      <p>Practically, naming a vendor late does not help you: the forty-five days run from the selection, so a selection made on the last day of the fifteen gives you forty-five more days from that day — not forty-five from the original submission.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Is my application gone if it is archived?</summary>
+    <div class="ans">
+      <p>The one consequence this page states is the one the memorandum states: an archived applicant loses the original application date. Whether a file can be revived, and whether a revived file keeps any priority, is not something this page will assert.</p>
+      <p>Do not treat a computed "archivable" date as proof that a file has been archived. The date is when the condition is met; the rounds are when archiving was scheduled to run.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>When do new applications open again?</summary>
+    <div class="ans">
+      <p>No confirmed reopening date exists in the public record this page was built from. MNRE's position, as reported on 18 December 2026, is that slots will be notified on the national portal.</p>
+      <p>This page deliberately prints no reopening date, no slot count and no subsidy amount. Any site that shows you one of those numbers today without a link to the portal is guessing.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Why does the page ask for a "count from" date?</summary>
+    <div class="ans">
+      <p>Because the answer changes as the calendar moves. Setting it to 30 December 2026 tells you which files the last scheduled round of the year would catch; setting it to today tells you where you stand now.</p>
+      <p>The default is today. Nothing is stored, and no date leaves your browser — the page makes no network request at all.</p>
+    </div>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section>
+  <p class="slabel">Sources</p>
+  <h2>Every number above, with its date</h2>
+  <ol class="src">
+    <li><b>MNRE press release, 18 December 2026</b> — 1 crore household target by 31 March 2027; 72 lakh active non-ULA applications; about 28 lakh households sanctioned under the ULA model; no new non-ULA applications being accepted. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419" rel="noopener">pib.gov.in, PRID 2351419</a></li>
+    <li><b>The Hindu, 18 December 2026</b> — 62.9 lakh rooftop installations facilitated as of 17 December 2026, against more than 93 lakh applications on the dashboard.</li>
+    <li><b>Livemint, 19 December 2026</b> — the archiving rule from the Office Memorandum of 23 November 2026: archive if no vendor is selected within 15 days, or if installation is not done within 45 days of vendor selection; archiving rounds ran on 30 November and were scheduled for 10, 20 and 30 December 2026; archived applicants lose the original application date.</li>
+  </ol>
+  <p class="note">Built 20 December 2026 from the figures recorded on the pipeline card. Where this page could not source a number, it prints none. It states no scheme status, no reopening date, no slot count and no subsidy amount, because the public record it was built from contains none of those.</p>
+</section>
+
+<footer>
+  <p>Staging build on the SKM Studio pre-deploy hub — <code>builds/tools/surya-ghar-archive-clock/</code>. Not indexed, not promoted. Arithmetic on MNRE's Office Memorandum of 23 November 2026; no affiliation with MNRE or the national portal.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ROUNDS = ["2026-11-30","2026-12-10","2026-12-20","2026-12-30"];
+
+  function parse(s){
+    if(!s) return null;
+    var p = s.split("-").map(Number);
+    if(p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+    var d = new Date(Date.UTC(p[0], p[1]-1, p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function iso(d){
+    if(!d) return null;
+    var m = String(d.getUTCMonth()+1), day = String(d.getUTCDate());
+    return d.getUTCFullYear() + "-" + (m.length<2?"0"+m:m) + "-" + (day.length<2?"0"+day:day);
+  }
+  function addDays(d, n){
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+  function diffDays(a, b){ return Math.round((a.getTime() - b.getTime()) / 86400000); }
+
+  // the entire computation, in one place
+  function compute(input){
+    var S = parse(input.sub);
+    var V = input.vendorSelected ? parse(input.vend) : null;
+    var R = parse(input.ref);
+    if(!S || !R) return { error: "Enter a submission date and a count-from date." };
+    if(input.vendorSelected && !V) return { error: "Enter the vendor-selection date, or switch back to \u201cNot yet\u201d." };
+    if(V && V < S) return { error: "The vendor cannot be selected before the application was submitted." };
+
+    // weights: exactly one lane active
+    var wS = V ? 0 : 1, wV = V ? 1 : 0, w15 = V ? 0 : 1, w45 = V ? 1 : 0;
+    var grace = 15 * w15 + 45 * w45;
+    var basis = new Date((V ? V : S).getTime());
+    var archive = addDays(basis, grace);
+    var rem = diffDays(archive, R);
+    var used = diffDays(R, basis);
+    var pct = Math.max(0, Math.min(100, (used / grace) * 100));
+    var next = null;
+    for(var i=0;i<ROUNDS.length;i++){
+      var r = parse(ROUNDS[i]);
+      if(r.getTime() >= archive.getTime()){ next = r; break; }
+    }
+    var state = rem < 0 ? "risk" : (rem <= 15 ? "warn" : "ok");
+    return {
+      S:iso(S), V:V?iso(V):null, R:iso(R), grace:grace, basis:iso(basis), archive:iso(archive),
+      rem:rem, used:used, pct:pct, next:next?iso(next):null, state:state,
+      wS:wS, wV:wV, w15:w15, w45:w45
+    };
+  }
+
+  // ---------- self-tests ----------
+  var CASES = [
+    { in:{ sub:"2026-12-01", vendorSelected:true,  vend:"2026-12-05", ref:"2026-12-20" },
+      exp:{ archive:"2027-01-19", rem:30,  grace:45, pct:33.3, next:null,         state:"ok"   },
+      label:"sub 1 Dec, vendor 5 Dec, from 20 Dec" },
+    { in:{ sub:"2026-12-02", vendorSelected:false, vend:"",            ref:"2026-12-20" },
+      exp:{ archive:"2026-12-17", rem:-3,  grace:15, pct:100,  next:"2026-12-20", state:"risk" },
+      label:"sub 2 Dec, no vendor, from 20 Dec" },
+    { in:{ sub:"2026-11-28", vendorSelected:false, vend:"",            ref:"2026-12-20" },
+      exp:{ archive:"2026-12-13", rem:-7,  grace:15, pct:100,  next:"2026-12-20", state:"risk" },
+      label:"sub 28 Nov, no vendor, from 20 Dec" },
+    { in:{ sub:"2026-11-20", vendorSelected:true,  vend:"2026-12-15", ref:"2026-12-20" },
+      exp:{ archive:"2027-01-29", rem:40,  grace:45, pct:11.1, next:null,         state:"ok"   },
+      label:"sub 20 Nov, vendor 15 Dec, from 20 Dec" }
+  ];
+
+  function runSelfTests(){
+    var body = document.getElementById("stBody");
+    var pass = 0, html = "";
+    for(var i=0;i<CASES.length;i++){
+      var c = CASES[i], r = compute(c.in), e = c.exp;
+      var ok = r.archive === e.archive && r.rem === e.rem && r.grace === e.grace
+            && Math.abs(r.pct - e.pct) < 0.06 && r.next === e.next && r.state === e.state;
+      if(ok) pass++;
+      html += "<tr>"
+        + "<td>" + (i+1) + "</td>"
+        + "<td>" + c.label + "</td>"
+        + "<td>" + r.archive + "</td>"
+        + "<td>" + (r.rem >= 0 ? "+" + r.rem : r.rem) + "</td>"
+        + "<td>" + (r.next || "none") + "</td>"
+        + "<td class=\"" + (ok ? "pass" : "fail") + "\">" + (ok ? "PASS" : "FAIL") + "</td>"
+        + "</tr>";
+    }
+    body.innerHTML = html;
+    var sum = document.getElementById("stSum");
+    sum.textContent = pass + " of " + CASES.length + " passed \u00b7 grace used "
+      + CASES.map(function(c){ return compute(c.in).pct.toFixed(1) + "%"; }).join(", ")
+      + " \u00b7 all four re-checked against the panel logic on 20 December 2026.";
+  }
+
+  // ---------- panel ----------
+  var el = {
+    sub: document.getElementById("sub"),
+    vend: document.getElementById("vend"),
+    ref: document.getElementById("ref"),
+    vendField: document.getElementById("vendField"),
+    btnNo: document.getElementById("btnNo"),
+    btnYes: document.getElementById("btnYes"),
+    vendoHint: document.getElementById("vendoHint"),
+    verdict: document.getElementById("verdict"),
+    vhead: document.getElementById("vhead"),
+    vsentence: document.getElementById("vsentence"),
+    vstate: document.getElementById("vstate"),
+    kRem: document.getElementById("kRem"),
+    kArch: document.getElementById("kArch"),
+    kRound: document.getElementById("kRound"),
+    graceLabel: document.getElementById("graceLabel"),
+    gracePct: document.getElementById("gracePct"),
+    graceBar: document.getElementById("graceBar"),
+    graceNote: document.getElementById("graceNote"),
+    docketState: document.getElementById("docket-state")
+  };
+
+  var vendorSelected = false;
+
+  function human(isoStr){
+    var d = parse(isoStr);
+    if(!d) return "—";
+    var M = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    return d.getUTCDate() + " " + M[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+
+  function setSeg(){
+    el.btnNo.setAttribute("aria-pressed", String(!vendorSelected));
+    el.btnYes.setAttribute("aria-pressed", String(vendorSelected));
+    el.vendField.hidden = !vendorSelected;
+    el.vendoHint.textContent = vendorSelected
+      ? "Vendor named: the clock is 45 days from the selection date."
+      : "No vendor: the clock is 15 days from the submission date.";
+    el.docketState.textContent = vendorSelected ? "3 dates" : "2 dates";
+  }
+
+  function render(){
+    var r = compute({ sub: el.sub.value, vendorSelected: vendorSelected, vend: el.vend.value, ref: el.ref.value });
+    if(r.error){
+      el.vhead.innerHTML = "Check the dates";
+      el.vsentence.textContent = r.error;
+      el.verdict.setAttribute("data-state","warn");
+      el.vstate.textContent = "Incomplete";
+      return;
+    }
+    el.verdict.setAttribute("data-state", r.state);
+
+    var stateText = r.state === "risk" ? "Archivable now" : (r.state === "warn" ? "At risk" : "Protected");
+    el.vstate.textContent = stateText;
+
+    el.vhead.innerHTML = "Your application becomes archivable on <b>" + human(r.archive) + "</b>.";
+
+    var sentence;
+    if(r.state === "risk"){
+      sentence = "The condition was met <b>" + Math.abs(r.rem) + " day" + (Math.abs(r.rem)===1?"":"s") + " before "
+        + human(r.R) + "</b>. Basis date " + human(r.basis) + " + " + r.grace + " days. "
+        + (r.next ? "The first announced round on or after that date is <b>" + human(r.next) + "</b>."
+                  : "No archiving round is named after 30 December 2026 in the record this page was built from.");
+    } else {
+      sentence = "<b>" + r.rem + " day" + (r.rem===1?"":"s") + "</b> of grace remain as of " + human(r.R) + ". Basis date "
+        + human(r.basis) + " + " + r.grace + " days. "
+        + (r.next ? "The first announced round on or after your date is <b>" + human(r.next) + "</b>."
+                  : "No archiving round is named after 30 December 2026, so this date falls outside every announced round.");
+    }
+    el.vsentence.innerHTML = sentence;
+
+    el.kRem.innerHTML = (r.rem >= 0 ? r.rem : r.rem) + "<small>" + (r.rem >= 0 ? "days of grace left" : "days past the date") + "</small>";
+    el.kArch.innerHTML = r.archive + "<small>" + (r.V ? "vendor date + 45" : "submission + 15") + "</small>";
+    el.kRound.innerHTML = (r.next || "none named") + "<small>" + (r.next ? "first round on or after" : "after 30 Dec 2026") + "</small>";
+
+    el.gracePct.textContent = r.pct.toFixed(1) + "%";
+    el.graceBar.style.width = r.pct.toFixed(1) + "%";
+    el.graceLabel.textContent = "Grace used · " + r.used + " of " + r.grace + " days";
+    el.graceNote.textContent = r.used < 0
+      ? "The basis date is after the count-from date, so no grace has been used yet."
+      : (r.pct >= 100 ? "The full " + r.grace + "-day grace is spent." : "Counting from " + human(r.basis) + ", " + r.used + " of " + r.grace + " days are spent.");
+  }
+
+  el.btnNo.addEventListener("click", function(){ vendorSelected = false; setSeg(); render(); });
+  el.btnYes.addEventListener("click", function(){ vendorSelected = true; setSeg(); render(); });
+  ["sub","vend","ref"].forEach(function(k){ el[k].addEventListener("change", render); el[k].addEventListener("input", render); });
+
+  var btns = document.querySelectorAll(".samples button");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(ev){
+      var c = CASES[Number(ev.currentTarget.getAttribute("data-s"))];
+      el.sub.value = c.in.sub;
+      el.ref.value = c.in.ref;
+      vendorSelected = !!c.in.vendorSelected;
+      if(c.in.vend) el.vend.value = c.in.vend;
+      setSeg(); render();
+    });
+  }
+
+  // default the count-from date to today, once, if today is inside the useful range
+  (function(){
+    var now = new Date();
+    var t = now.getFullYear() + "-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()).padStart(2,"0");
+    if(parse(t) && t >= "2026-11-01" && t <= "2027-06-30") el.ref.value = t;
+  })();
+
+  setSeg();
+  render();
+  runSelfTests();
+})();
+</script>
+</body>
+</html>

@@ -53,3 +53,7 @@ PM Surya Ghar portal status as read on the day; MNRE scheme guidelines and subsi
 ## Risk
 
 Do not state the scheme is closed unless the portal says so, and do not state it is open if it has stopped accepting applications. Attribute the stock move to the market report, with its date. No investment commentary on the module makers. No subsidy-eligibility advice.
+
+## Built as (added 20 December 2026)
+
+The pipeline card behind this record was later re-scored to 40/45, BUILD NEXT, with a longer window, and the fix line above was taken literally: on 20 December 2026 the trend was built as **`builds/tools/surya-ghar-archive-clock/`** — the 15-day and 45-day archiving clock from MNRE's Office Memorandum of 23 November 2026. That build is arithmetic on a published rule and carries no scheme status, which is exactly what this record asked for. The revival score in `ideas.json` is left at 4 as the historical record; the archived idea is not the idea that shipped. See also `20-december-rooftop-solar-payback-calculator.md`, which is the `reuse_as` line above, now written out in full.

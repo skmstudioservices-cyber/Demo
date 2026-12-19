@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Will your PM Surya Ghar application be archived?</h2><span class="pill">staging</span></div>
+      <p class="concept">PM Surya Ghar stopped taking applications &mdash; the queue nobody in the portfolio can track (NEW NICHE: rooftop solar, hosted on skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/surya-ghar-archive-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-23 &middot; hard stop 2027-03-31 (the 1 crore target date)</dd></div>
+        <div><dt>Computes</dt><dd>archive_date = S&middot;w_S + V&middot;w_V + 15&middot;w_15 + 45&middot;w_45, with the weights (1,0,1,0) when no vendor is selected and (0,1,0,1) when one is &mdash; exactly one lane active, so the weights always sum to one date weight and one grace weight; days_remaining = archive_date &minus; R at 1 day per date weight; grace_used = clamp(0,100, 100 &times; (R &minus; basis) &divide; grace); next_round = first of {30 Nov, 10 Dec, 20 Dec, 30 Dec 2026} on or after archive_date</dd></div>
+        <div><dt>Sample</dt><dd>Submitted 1 Dec 2026, vendor selected 5 Dec 2026, counting from 20 Dec 2026. Vendor lane active, weights (0,1,0,1): 5 Dec + 45 = <b>19 Jan 2027</b>; <b>30 days</b> remaining; grace used 15 &divide; 45 = <b>33.3%</b>; no round named after 30 Dec 2026, so <b>none</b> &rarr; PROTECTED. Second lane: 2 Dec 2026, no vendor &rarr; 17 Dec 2026, <b>&minus;3 days</b>, round 20 Dec 2026 &rarr; ARCHIVABLE NOW. All four worked examples re-run through the page's own <code>compute()</code> in Node on 20 Dec 2026: <b>4 of 4 PASS</b>, and the same four print PASS in the page's self-test block on load.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/surya-ghar-archive-clock/">Open build</a>
+        <a href="/builds/tools/surya-ghar-archive-clock/spec.md">Spec</a>
+        <a href="/builds/tools/surya-ghar-archive-clock/draft.md">Draft</a>
+        <a href="/builds/tools/surya-ghar-archive-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Reject-All Audit</h2><span class="pill">staging</span></div>
       <p class="concept">The reject-all audit - what your site still loads after the banner says no (skmtools)</p>
       <dl>
