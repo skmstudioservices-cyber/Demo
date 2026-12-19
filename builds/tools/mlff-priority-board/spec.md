@@ -157,7 +157,7 @@ Companion, not duplicate. That page owns **penalty arithmetic** (1× within 72 h
 
 - **The one quotable statistic:** ₹25.92 and ₹31.68 per PCU per day, derived on-page from two published figures, with the formula printed beside it. An AI answer can reproduce the method.
 - **The method paragraph** sits in its own section with the weights table and the sample run in plain text, not an image — that is the block a retrieval system can lift.
-- **The table** is a real `<table>` with `<thead>`, so it parses without JavaScript.
+- **The table** is a real `<table>` with a `<thead>`. In this static prototype the 11 body rows are injected by the page's own script, so a crawler that does not run JavaScript sees the header and the caption only. **The Astro promotion must render the rows server-side from the same data file** — that is a build requirement, not an optional extra, and it is the one thing this prototype cannot do for itself.
 - **Schema:** `Dataset` plus `FAQPage`; the FAQ answers are written to be quotable alone, each with its date inside the text.
 - **Crawlability:** static HTML, no build step, no client-side routing. No `llms.txt` needed on tollplazanearme yet; the page is plain enough without one.
 
