@@ -1,0 +1,36 @@
+{
+  "slug": "cm-kamal-step-checker",
+  "title": "Which step is your CM-KAMAL form stuck at? Step checker, 20 December 2026",
+  "concept": "CM-KAMAL five-step tracker - which step is your form stuck at (digipincode-india)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "digipincode-india",
+  "target_url_path": "/cm-kamal-yojana/step-checker/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-20",
+  "publish_by": "2026-12-21",
+  "hard_stop": "2027-01-15",
+  "source_trend": "https://hindi.webdunia.com/regional-hindi-news/cm-kamal-yojana-cm-yogi-warning-action-csc-centers-sealed-up-126121900057_1.html",
+  "source_date": "2026-12-19",
+  "formula": "readiness = 25*s1 + 10*s2 + 20*s3 + 15*s4 + 15*s5 + 15*s6 (max 100); hard_stop = any of six eligibility blockers OR age outside 18-60 as on 1 Jan 2027; status = BLOCKED if hard_stop, SUBMITTED at 100, NOT STARTED at 0, else IN PROGRESS; stuck = lowest-numbered gate still open; days = 22 Dec 2026 minus today",
+  "sample_run": "Age 34, Aadhaar eKYC done (25), Family ID done (10), voter ID not done (0), address and work details not done (0), eight self-declarations not done (0), OTP not submitted (0), no hard stop: 25 + 10 + 0 + 0 + 0 + 0 = 35 of 100, status IN PROGRESS, stuck at step 2 - Voter ID (EPIC), 2 days to the reported 22 December instalment. All six gates ticked with no hard stop: 25 + 10 + 20 + 15 + 15 + 15 = 100, status SUBMITTED. All six ticked but income-tax payer: 100 of 100, status BLOCKED. Recomputed in Node against the page's own compute() on 2026-12-20; the page's self-test block runs 8 checks on load and prints PASS/FAIL.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy into digipincode-india as /cm-kamal-yojana/step-checker/ keeping the design; add FAQPage, HowTo, WebApplication and BreadcrumbList schema from spec.md; link it from the /cm-kamal-yojana/ hub and from every district pincode page in the 12 UP districts with the highest application volume; re-date the KPI cells when the second instalment date is announced, then convert the page to a reference after 15 January 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "data_sources": [
+    {"fact": "age band 18-60 as on 1 Jan 2027; two instalments; no CSC visit; no income/caste certificate; eight self-declarations; window to 21-22 Dec; day-1 1.27 lakh applications, ~64,000 approved", "source": "Indian Express", "date": "2026-12-16", "url": "https://indianexpress.com/article/cities/lucknow/up-cm-kamal-yojana-how-to-apply-online-eligibility-documents-11008705/"},
+    {"fact": "23.8 lakh applications in three days; 25 Dec as target not confirmed date; district committee approval; second instalment linked to loan", "source": "Mint", "date": "2026-12-18", "url": "https://www.livemint.com/money/cm-kamal-yojana-latest-update-up-cm-kamal-yojana-online-registration-direct-link-cmkamal-up-gov-in-document-list-latest-11797564454022.html"},
+    {"fact": "first instalment reported moved to 22 December at Varanasi, about 1.25 crore women", "source": "Moneycontrol Hindi", "date": "2026-12-20", "url": "https://hindi.moneycontrol.com/india/cm-kamal-yojana-first-instalment-10000-pm-modi-varanasi-22-december-know-how-to-apply-article-2489693.html"},
+    {"fact": "verification path BDO (rural), SDM (urban), district committee, DM", "source": "India TV", "date": "2026-12-15", "url": "https://www.indiatvnews.com/uttar-pradesh/cm-kamal-yojana-applications-start-today-check-eligibility-documents-and-how-to-apply-2026-12-15-1061881"},
+    {"fact": "five-step form; Rs 25 per form filled; Rs 5-10 lakh collateral-free interest-free loan", "source": "Mint", "date": "2026-12-14", "url": "https://www.livemint.com/money/up-cm-kamal-yojana-form-apply-registration-how-to-fill-rs-10-000-form-online-and-offline-check-step-by-step-guide-11797238876170.html"},
+    {"fact": "step order, eight declaration texts, Family ID auto-fill", "source": "cmkamal.up.gov.in portal", "date": "2026-12-20", "url": "https://cmkamal.up.gov.in/Apply/Avedan.aspx"}
+  ]
+}

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Which step is your CM-KAMAL form stuck at? Step checker, 20 December 2026 | digipincode</title>
+<meta name="description" content="First instalment now due 22 December. Tick the five steps you have cleared and the checker names the step you are stuck at, the fix, and what is left of the window. Every weight printed.">
+<style>
+:root{
+  --paper:#e9efe8; --surface:#fbfdf9; --surface-2:#dfe8dd; --surface-3:#cfdbcd;
+  --ink:#13211b; --dim:#5a6b60; --rule:#c6d2c3; --rule-2:#a7b8a3;
+  --teal:#0d5445; --teal-soft:#d6e6df;
+  --clay:#a8341a; --clay-soft:#f4ded7;
+  --amber:#8a5a05; --amber-soft:#f6e9cd;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Gill Sans","Gill Sans MT",Candara,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0e1512; --surface:#141d18; --surface-2:#1b2620; --surface-3:#243129;
+    --ink:#e8efe6; --dim:#96a79b; --rule:#2a362e; --rule-2:#3b4a41;
+    --teal:#6cc0a4; --teal-soft:#172a22;
+    --clay:#ec8a6d; --clay-soft:#2b1a14;
+    --amber:#d9ab55; --amber-soft:#2a2113;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.6 var(--sans);
+  background-image:repeating-linear-gradient(90deg,transparent 0 79px,rgba(13,84,69,.055) 79px 80px);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 76px}
+header{padding:40px 0 22px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.19em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;display:flex;gap:10px;flex-wrap:wrap}
+.kicker span:not(:last-child)::after{content:"/";margin-left:10px;color:var(--rule-2)}
+h1{font:600 clamp(1.7rem,4.4vw,2.6rem)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 14px;max-width:26ch}
+h1 em{font-style:italic;color:var(--teal)}
+.sub{margin:0;max-width:70ch;color:var(--dim);font-size:1.01rem}
+.sub b{color:var(--ink);font-weight:600}
+.stamp{display:inline-block;margin-top:16px;font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--clay);border:1.5px solid var(--clay);padding:7px 10px;border-radius:2px;background:var(--clay-soft)}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;margin:26px 0 0;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule-2);border-radius:3px}
+.form{padding:18px 18px 20px}
+.form h2{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px}
+.field{margin-bottom:16px}
+label.lbl{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number]{width:100%;font:600 20px/1 var(--mono);padding:10px 12px;border:1px solid var(--rule-2);border-radius:2px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--teal);outline-offset:1px}
+.gate{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.gate:last-child{border-bottom:0}
+.gate input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--teal);flex:none}
+.gate .txt{font-size:.9rem;line-height:1.35}
+.gate .txt small{display:block;color:var(--dim);font:10.5px/1.4 var(--mono);letter-spacing:.04em;margin-top:2px}
+.blocker .txt b{color:var(--clay);font-weight:600}
+.sect{font:600 10px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--rule)}
+.result{padding:0;overflow:hidden}
+.result-head{padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.result-head .rl{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.badge{font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:6px 9px;border-radius:2px;background:var(--teal-soft);color:var(--teal);border:1px solid currentColor}
+.badge.blocked{background:var(--clay-soft);color:var(--clay)}
+.badge.pending{background:var(--amber-soft);color:var(--amber)}
+.verdict{padding:20px}
+.verdict h3{font:600 clamp(1.25rem,2.6vw,1.6rem)/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.verdict p{margin:0;color:var(--dim);font-size:.95rem;max-width:62ch}
+.score{display:flex;align-items:flex-end;gap:10px;margin:0 0 14px}
+.score .n{font:700 clamp(2.6rem,7vw,3.6rem)/.9 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score .d{font:600 12px/1.3 var(--mono);color:var(--dim);padding-bottom:5px}
+.bar{display:flex;gap:3px;margin:0 0 6px}
+.bar i{display:block;height:14px;background:var(--surface-3);border-radius:1px;flex-grow:var(--w);flex-basis:0;transition:background .18s ease}
+.bar i.on{background:var(--teal)}
+.bar i.miss{background:var(--surface-3)}
+.barscale{display:flex;justify-content:space-between;font:10px/1 var(--mono);color:var(--dim);letter-spacing:.06em;margin-bottom:18px}
+.block{background:var(--clay-soft);border-left:3px solid var(--clay);padding:11px 14px;margin:0 0 16px;font-size:.9rem}
+.block b{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:5px}
+.next{background:var(--surface-2);border-left:3px solid var(--teal);padding:12px 14px;margin:0 0 16px}
+.next b{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule)}
+@media (max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);padding:13px 16px;min-width:0}
+.kpi .k{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.kpi .v{font:700 17px/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .s{font:10.5px/1.35 var(--mono);color:var(--dim);margin-top:4px}
+h2.sec{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule-2)}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.88rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{font:12px/1.4 var(--mono);background:var(--teal-soft);padding:1px 5px;border-radius:2px;color:var(--teal)}
+tr.now td{background:var(--amber-soft)}
+tr.past td{opacity:.62}
+.tag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 6px;border:1px solid currentColor;border-radius:2px;color:var(--dim)}
+.tag.live{color:var(--clay)}
+.method{background:var(--surface);border:1px solid var(--rule-2);border-radius:3px;padding:16px 18px;margin-top:12px}
+.method pre{margin:0;font:11.5px/1.65 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word}
+.method p{color:var(--dim);font-size:.87rem;margin:12px 0 0}
+.srcs{font-size:.85rem;color:var(--dim);padding-left:0;list-style:none}
+.srcs li{padding:8px 0;border-bottom:1px dotted var(--rule)}
+.srcs a{color:var(--teal);text-decoration:none;border-bottom:1px solid var(--teal-soft)}
+.srcs a:hover{border-bottom-color:var(--teal)}
+.srcs b{color:var(--ink);font-weight:600}
+.selftest{margin-top:30px;background:#0c1210;color:#c9d6cc;border-radius:3px;padding:15px 18px;font:11.5px/1.75 var(--mono);overflow-wrap:break-word}
+.selftest .h{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#7f9c8b;margin-bottom:10px}
+.selftest .pass{color:#6cc0a4}
+.selftest .fail{color:#ec8a6d}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule-2);color:var(--dim);font-size:.82rem}
+footer a{color:var(--teal)}
+.warn{font-size:.83rem;color:var(--dim);margin-top:14px;padding:10px 12px;border:1px dashed var(--rule-2);border-radius:2px}
+@media print{body{background:#fff}.grid{grid-template-columns:1fr}.selftest{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker"><span>CM-KAMAL</span><span>step checker</span><span>20 December 2026</span><span>5 gates</span></p>
+  <h1>Which step is your CM-KAMAL form <em>stuck at</em>?</h1>
+  <p class="sub">The UP government opened registration on 15 December. It took <b>23.8 lakh applications in three days</b> (Mint, 18 December 2026). The first instalment of Rs 10,000 was due before 25 December; on 20 December, reports said the transfer is now planned for <b>22 December</b> at Varanasi (Moneycontrol Hindi, 20 December 2026). Tick what you have cleared below and the checker names the gate that is holding your form, the fix, and how much of the window is left.</p>
+  <span class="stamp">Staging build &middot; sample data &middot; not the official portal</span>
+</header>
+
+<div class="grid">
+
+  <form class="panel form" id="form" onsubmit="return false">
+    <h2>Your form</h2>
+
+    <div class="field">
+      <label class="lbl" for="age">Age on 1 January 2027</label>
+      <input type="number" id="age" min="10" max="100" step="1" value="34" inputmode="numeric">
+    </div>
+
+    <div class="sect">Gates cleared so far</div>
+    <div class="gate"><input type="checkbox" id="s1" checked><label class="txt" for="s1">Aadhaar eKYC done<small>step 1 &middot; OTP on the Aadhaar-linked mobile</small></label></div>
+    <div class="gate"><input type="checkbox" id="s2" checked><label class="txt" for="s2">Family ID pulled in<small>step 2 &middot; fills automatically after eKYC</small></label></div>
+    <div class="gate"><input type="checkbox" id="s3"><label class="txt" for="s3">Voter ID (EPIC) verified<small>step 2 &middot; EPIC or Form-6 number</small></label></div>
+    <div class="gate"><input type="checkbox" id="s4"><label class="txt" for="s4">Address and work details filled<small>step 3 &middot; district, tehsil, sector</small></label></div>
+    <div class="gate"><input type="checkbox" id="s5"><label class="txt" for="s5">All eight self-declarations ticked<small>step 4 &middot; all eight, or the form will not advance</small></label></div>
+    <div class="gate"><input type="checkbox" id="s6"><label class="txt" for="s6">OTP and captcha submitted<small>step 5 &middot; you have an application number</small></label></div>
+
+    <div class="sect">Hard stops &mdash; tick anything that is true</div>
+    <div class="gate blocker"><input type="checkbox" id="b1"><label class="txt" for="b1"><b>Not a UP resident</b> or name not on the Assembly voter list</label></div>
+    <div class="gate blocker"><input type="checkbox" id="b2"><label class="txt" for="b2"><b>Income-tax payer</b> &mdash; you or your husband</label></div>
+    <div class="gate blocker"><input type="checkbox" id="b3"><label class="txt" for="b3"><b>Government employee</b> &mdash; self, or contract or honorarium basis</label></div>
+    <div class="gate blocker"><input type="checkbox" id="b4"><label class="txt" for="b4"><b>Another woman in the family</b> has already applied</label></div>
+    <div class="gate blocker"><input type="checkbox" id="b5"><label class="txt" for="b5"><b>Aadhaar-linked mobile</b> not available to you</label></div>
+    <div class="gate blocker"><input type="checkbox" id="b6"><label class="txt" for="b6"><b>Aadhaar and voter names differ</b> and you have not resolved it</label></div>
+  </form>
+
+  <section class="panel result" aria-live="polite">
+    <div class="result-head">
+      <span class="rl">Readiness</span>
+      <span class="badge" id="badge">In progress</span>
+    </div>
+    <div class="verdict">
+      <div class="score"><span class="n" id="scoreNum">35</span><span class="d" id="scoreDen">/ 100<br>weighted</span></div>
+      <div class="bar" id="bar">
+        <i class="on" style="--w:25"></i><i class="on" style="--w:10"></i><i class="miss" style="--w:20"></i><i class="miss" style="--w:15"></i><i class="miss" style="--w:15"></i><i class="miss" style="--w:15"></i>
+      </div>
+      <div class="barscale"><span>0</span><span>35 of 100 cleared</span><span>100</span></div>
+
+      <div class="block" id="blockBox" style="display:none"><b>Hard stop</b><span id="blockText"></span></div>
+
+      <h3 id="verdictH">Stuck at step 2 &mdash; Voter ID (EPIC)</h3>
+      <p id="verdictP">Your Aadhaar eKYC and Family ID are through. The form will not advance past step 2 until the EPIC number, or a Form-6 registration number, is verified against the electoral roll.</p>
+
+      <div class="next"><b>Do this next</b><span id="nextText">Keep the EPIC card or the Form-6 acknowledgement in front of you and re-open the application; the number is typed, not uploaded.</span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Days to 22 Dec</div><div class="v" id="kDays">2</div><div class="s">reported first-instalment date</div></div>
+      <div class="kpi"><div class="k">Application window</div><div class="v" id="kClose">closes 22 Dec</div><div class="s">reported 21&ndash;22 Dec</div></div>
+      <div class="kpi"><div class="k">Money at stake</div><div class="v" id="kMoney">Rs 20,000</div><div class="s">2 &times; Rs 10,000, plus a Rs 5&ndash;10 lakh loan</div></div>
+    </div>
+  </section>
+</div>
+
+<h2 class="sec">The five gates, and what each one weighs</h2>
+<table>
+  <thead><tr><th>Gate</th><th>Weight</th><th>What clears it</th><th>Where it happens</th></tr></thead>
+  <tbody>
+    <tr><td><code>s1</code> Aadhaar eKYC</td><td class="n">25</td><td>12-digit Aadhaar, UIDAI consent ticked, OTP entered from the Aadhaar-linked mobile</td><td>Portal step 1</td></tr>
+    <tr><td><code>s2</code> Family ID</td><td class="n">10</td><td>Populates by itself once eKYC succeeds &mdash; nothing to type</td><td>Portal step 2</td></tr>
+    <tr><td><code>s3</code> Voter ID (EPIC)</td><td class="n">20</td><td>EPIC number, or the Form-6 registration number, verified against the roll</td><td>Portal step 2</td></tr>
+    <tr><td><code>s4</code> Address and work details</td><td class="n">15</td><td>Rural or urban, district, tehsil, block, gram panchayat, plus the work sector you will use the money for</td><td>Portal step 3</td></tr>
+    <tr><td><code>s5</code> Eight self-declarations</td><td class="n">15</td><td>All eight boxes ticked; the form blocks on a partial set</td><td>Portal step 4</td></tr>
+    <tr><td><code>s6</code> OTP and submit</td><td class="n">15</td><td>Name, your own mobile number, captcha &mdash; an application number is issued</td><td>Portal step 5</td></tr>
+    <tr><td><b>Total</b></td><td class="n"><b>100</b></td><td colspan="2">A hard stop overrides the total: the form cannot proceed whatever the gates say.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">The dated facts this page runs on</h2>
+<table>
+  <thead><tr><th>Date</th><th>What happened</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td class="n">14&ndash;15 Dec</td><td>Portal launched, online registration began</td><td>Indian Express, 16 Dec 2026</td></tr>
+    <tr><td class="n">15 Dec</td><td>Day 1: 1.27 lakh applications, about 64,000 approved</td><td>Indian Express, 16 Dec 2026</td></tr>
+    <tr class="past"><td class="n">18 Dec</td><td>23.8 lakh applications in three days, per the UP government</td><td>Mint, 18 Dec 2026</td></tr>
+    <tr class="now"><td class="n">20 Dec</td><td>First instalment reported moved to 22 December, at Varanasi, about 1.25 crore women</td><td>Moneycontrol Hindi, 20 Dec 2026</td></tr>
+    <tr><td class="n">21&ndash;22 Dec</td><td>Reported close of the application process</td><td>Indian Express, 16 Dec 2026</td></tr>
+    <tr><td class="n">22 Dec</td><td>Reported first-instalment transfer date (earlier target was 25 Dec)</td><td>Moneycontrol Hindi, 20 Dec 2026; Mint, 18 Dec 2026</td></tr>
+    <tr><td class="n">1 Jan 2027</td><td>The date the 18&ndash;60 age band is measured against</td><td>Indian Express, 16 Dec 2026</td></tr>
+  </tbody>
+</table>
+
+<h2 class="sec">How the score is computed</h2>
+<div class="method">
+<pre>readiness = 25&middot;s1 + 10&middot;s2 + 20&middot;s3 + 15&middot;s4 + 15&middot;s5 + 15&middot;s6      (max 100)
+hard_stop = any(b1..b6) OR age &lt; 18 OR age &gt; 60
+status    = BLOCKED  if hard_stop
+          = SUBMITTED if readiness = 100 and not hard_stop
+          = NOT STARTED if readiness = 0
+          = IN PROGRESS otherwise
+stuck     = the lowest-numbered gate with s = 0
+days      = 22 December 2026 - today</pre>
+<p>The weights are a judgement, and they are printed so you can argue with them. Aadhaar eKYC carries the most because nothing downstream opens without it. Family ID carries the least because it arrives on its own. The three middle gates split the rest by how many fields a person has to assemble from documents they may not have in one place. The hard stops are not weighted at all: they are eligibility, so they override the total instead of subtracting from it.</p>
+</div>
+
+<h2 class="sec">Sources</h2>
+<ul class="srcs">
+  <li><b>Moneycontrol Hindi, 20 December 2026</b> &mdash; first instalment reported moved to 22 December, Varanasi, about 1.25 crore women. <a href="https://hindi.moneycontrol.com/india/cm-kamal-yojana-first-instalment-10000-pm-modi-varanasi-22-december-know-how-to-apply-article-2489693.html">Read</a></li>
+  <li><b>Mint, 18 December 2026</b> &mdash; 23.8 lakh applications in three days; 25 December as the government's target, not a confirmed payment date; district committee approval. <a href="https://www.livemint.com/money/cm-kamal-yojana-latest-update-up-cm-kamal-yojana-online-registration-direct-link-cmkamal-up-gov-in-document-list-latest-11797564454022.html">Read</a></li>
+  <li><b>Indian Express, 16 December 2026</b> &mdash; day-1 numbers, 18&ndash;60 age band as on 1 January 2027, two instalments, no CSC visit, no income or caste certificate, the eight self-declarations, application window to 21&ndash;22 December. <a href="https://indianexpress.com/article/cities/lucknow/up-cm-kamal-yojana-how-to-apply-online-eligibility-documents-11008705/">Read</a></li>
+  <li><b>India TV, 15 December 2026</b> &mdash; verification path: BDO for rural, SDM for urban, then the district committee and the DM. <a href="https://www.indiatvnews.com/uttar-pradesh/cm-kamal-yojana-applications-start-today-check-eligibility-documents-and-how-to-apply-2026-12-15-1061881">Read</a></li>
+  <li><b>Mint, 14 December 2026</b> &mdash; the five-step form, the Rs 25 per-form incentive for helpers, collateral-free loans of Rs 5&ndash;10 lakh. <a href="https://www.livemint.com/money/up-cm-kamal-yojana-form-apply-registration-how-to-fill-rs-10-000-form-online-and-offline-check-step-by-step-guide-11797238876170.html">Read</a></li>
+  <li><b>Portal</b> &mdash; step order, the eight declaration texts, the Family ID auto-fill. <a href="https://cmkamal.up.gov.in/Apply/Aavedan.aspx">cmkamal.up.gov.in</a></li>
+</ul>
+
+<div class="warn">This page is arithmetic on published steps, not an official status check. It cannot see your application. Never enter your Aadhaar number, OTP or application number on any page other than cmkamal.up.gov.in, and treat any other site that asks for them as a lookalike.</div>
+
+<div class="selftest" id="selftest"><div class="h">Self-test &middot; recomputed on load from compute()</div></div>
+
+<footer>
+  Staging build in the SKM Studio pre-deploy hub. Weighted step checker for the CM-KAMAL application, built 20 December 2026. Promote to digipincode-india. Figures re-dated from the sources listed above; the weights are this page's own model, not the government's.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STEPS = [
+    {id:"s1", w:25, short:"Aadhaar eKYC", portal:"step 1",        fix:"Re-open the portal and complete step 1. You need the 12-digit Aadhaar number, the UIDAI consent tick, and the OTP that goes to the mobile number registered with Aadhaar. If that number is dead, get it changed at an Aadhaar centre first - nothing else on the form opens without it."},
+    {id:"s2", w:10, short:"Family ID", portal:"step 2",           fix:"Family ID arrives by itself once eKYC succeeds. If the box is still empty after a successful eKYC, reload the page before typing anything: the field is filled from your family record, not by you."},
+    {id:"s3", w:20, short:"Voter ID (EPIC)", portal:"step 2",     fix:"Keep the EPIC card, or the Form-6 acknowledgement, in front of you and re-open the application. The number is typed and checked against the electoral roll - there is no upload, so a photo of the card does not help."},
+    {id:"s4", w:15, short:"Address and work details", portal:"step 3", fix:"Fill step 3: rural or urban, district, tehsil, block and gram panchayat, then pick the work sector and occupation you will use the money for. The work field is mandatory and no document is needed for it."},
+    {id:"s5", w:15, short:"Eight self-declarations", portal:"step 4", fix:"Tick all eight boxes in step 4. A partial set will not advance. Read numbers 2, 3 and 6 twice - they are the income-tax, government-service and one-woman-per-family conditions, and a false tick is grounds for rejection."},
+    {id:"s6", w:15, short:"OTP and submit", portal:"step 5",      fix:"Finish step 5: your name as on Aadhaar, your own mobile number (not the helper's, not the cyber cafe's), and the captcha. The application number you get at the end is the only proof that the form exists - save it."}
+  ];
+
+  var BLOCKERS = {
+    b1:"You are outside the scheme's residency condition. The portal checks the Assembly voter list, so the fix is an electoral-roll correction, not a form edit.",
+    b2:"Income-tax payers are excluded, for the applicant and for her husband. This is one of the eight declarations; ticking it falsely is grounds for rejection and recovery.",
+    b3:"Government service, including contract, outsourcing and honorarium work, is excluded. A gram panchayat membership is the one exception the portal names.",
+    b4:"One woman per family. If another woman in the household has already applied, a second application will not be approved - check with her before you fill anything.",
+    b5:"Without the Aadhaar-linked mobile you cannot receive the eKYC OTP. Update the mobile number at an Aadhaar centre first; there is no workaround at the portal.",
+    b6:"The portal compares the Aadhaar and voter names. Where they differ, it asks you to declare which spelling is correct - do that before submitting, not after a rejection."
+  };
+
+  var INSTALMENT = new Date(2026,11,22);
+  var TODAY = new Date(2026,11,20);
+
+  function daysBetween(a,b){
+    var ms = Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()) - Date.UTC(a.getFullYear(),a.getMonth(),a.getDate());
+    return Math.round(ms/86400000);
+  }
+
+  function compute(input){
+    var score = 0, cleared = 0, stuck = null;
+    for(var i=0;i<STEPS.length;i++){
+      var s = STEPS[i];
+      if(input[s.id]){ score += s.w; cleared++; }
+      else if(stuck === null){ stuck = s; }
+    }
+    var ageBlocked = !(input.age >= 18 && input.age <= 60);
+    var blockers = [];
+    for(var k in BLOCKERS){ if(input[k]){ blockers.push(k); } }
+    var hardStop = ageBlocked || blockers.length > 0;
+    var status = hardStop ? "BLOCKED"
+               : score === 100 ? "SUBMITTED"
+               : score === 0 ? "NOT STARTED"
+               : "IN PROGRESS";
+    return {
+      score: score, cleared: cleared, stuck: stuck, status: status,
+      blockers: blockers, ageBlocked: ageBlocked,
+      daysToInstalment: daysBetween(TODAY, INSTALMENT)
+    };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function read(){
+    var v = {age: parseInt($("age").value,10)};
+    if(isNaN(v.age)) v.age = 0;
+    STEPS.forEach(function(s){ v[s.id] = $(s.id).checked; });
+    Object.keys(BLOCKERS).forEach(function(b){ v[b] = $(b).checked; });
+    return v;
+  }
+
+  function render(){
+    var input = read(), r = compute(input);
+
+    $("scoreNum").textContent = r.score;
+    var bars = $("bar").children;
+    for(var i=0;i<STEPS.length;i++){
+      bars[i].className = input[STEPS[i].id] ? "on" : "miss";
+    }
+    var scale = $("bar").parentNode.querySelector(".barscale span:nth-child(2)");
+    if(scale) scale.textContent = r.score + " of 100 cleared";
+
+    var badge = $("badge");
+    badge.textContent = r.status === "IN PROGRESS" ? "In progress" :
+                        r.status === "NOT STARTED" ? "Not started" :
+                        r.status === "SUBMITTED" ? "Submitted" : "Blocked";
+    badge.className = "badge" + (r.status === "BLOCKED" ? " blocked" : (r.status === "IN PROGRESS" ? " pending" : ""));
+
+    var box = $("blockBox"), btext = $("blockText");
+    if(r.status === "BLOCKED"){
+      box.style.display = "block";
+      var msg = [];
+      if(r.ageBlocked) msg.push("Your age (" + input.age + ") is outside the 18-60 band measured on 1 January 2027.");
+      r.blockers.forEach(function(b){ msg.push(BLOCKERS[b]); });
+      btext.textContent = msg.join(" ");
+    } else {
+      box.style.display = "none";
+    }
+
+    if(r.status === "SUBMITTED"){
+      $("verdictH").textContent = "All five gates cleared - your form is in the queue";
+      $("verdictP").textContent = "An application number means the form exists. What happens next is verification: BDO for rural addresses, SDM for urban, then the district committee and the District Magistrate. No payment date is guaranteed to any individual applicant.";
+      $("nextText").textContent = "Keep the application number. Make sure the bank account is open, Aadhaar-linked and DBT-enabled - a closed or non-DBT account is the most common reason a sanctioned instalment does not land.";
+    } else if(r.status === "BLOCKED"){
+      $("verdictH").textContent = "A hard stop is open - the gates do not matter yet";
+      $("verdictP").textContent = "The score below shows how much of the form you have filled. It does not change the outcome while a hard stop is open, because these are eligibility conditions rather than missing fields.";
+      $("nextText").textContent = "Fix the hard stop first. Every one of them sits outside the form: the electoral roll, the Aadhaar mobile number, the tax status, the family application. Filling more of the form will not help.";
+    } else if(r.status === "NOT STARTED"){
+      $("verdictH").textContent = "Start at step 1 - nothing opens without Aadhaar eKYC";
+      $("verdictP").textContent = "You have cleared no gates. That is normal on day one: the portal opens at step 1 and every later field is either filled from your Aadhaar record or typed by you once.";
+      $("nextText").textContent = "Have the Aadhaar-linked mobile in your hand, then open cmkamal.up.gov.in and start step 1. Do not start at a cyber cafe with someone else's phone.";
+    } else {
+      $("verdictH").textContent = "Stuck at " + r.stuck.portal + " - " + r.stuck.short;
+      $("verdictP").textContent = "You have cleared " + r.cleared + " of 5 gates and " + r.score + " of 100 weighted points. The next gate is " + r.stuck.short + "; the gates after it cannot be reached until it clears.";
+      $("nextText").textContent = r.stuck.fix;
+    }
+
+    $("kDays").textContent = r.daysToInstalment;
+    $("kClose").textContent = "closes 22 Dec";
+    $("kMoney").textContent = "Rs 20,000";
+  }
+
+  function selfTest(){
+    var cases = [
+      {name:"all six gates, no hard stop", input:{age:34,s1:1,s2:1,s3:1,s4:1,s5:1,s6:1}, score:100, status:"SUBMITTED", stuck:null},
+      {name:"eKYC only", input:{age:34,s1:1}, score:25, status:"IN PROGRESS", stuck:"s2"},
+      {name:"eKYC + Family ID (page default)", input:{age:34,s1:1,s2:1}, score:35, status:"IN PROGRESS", stuck:"s3"},
+      {name:"all gates but income-tax payer", input:{age:34,s1:1,s2:1,s3:1,s4:1,s5:1,s6:1,b2:1}, score:100, status:"BLOCKED", stuck:null},
+      {name:"all gates, age 17", input:{age:17,s1:1,s2:1,s3:1,s4:1,s5:1,s6:1}, score:100, status:"BLOCKED", stuck:null},
+      {name:"nothing ticked", input:{age:45}, score:0, status:"NOT STARTED", stuck:"s1"}
+    ];
+    var out = [], pass = 0;
+    cases.forEach(function(c){
+      var r = compute(c.input);
+      var stuckId = r.stuck ? r.stuck.id : null;
+      var ok = r.score === c.score && r.status === c.status && stuckId === c.stuck;
+      if(ok) pass++;
+      out.push('<div class="' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + " &middot; " + c.name +
+        " &rarr; score " + r.score + " (expected " + c.score + "), status " + r.status + ", stuck " + (stuckId || "none") + "</div>");
+    });
+    var wsum = STEPS.reduce(function(a,s){ return a + s.w; }, 0);
+    var wok = wsum === 100;
+    if(wok) pass++;
+    out.push('<div class="' + (wok ? "pass" : "fail") + '">' + (wok ? "PASS" : "FAIL") + " &middot; weights sum to " + wsum + " (expected 100)</div>");
+    var d = daysBetween(TODAY, INSTALMENT), dok = d === 2;
+    if(dok) pass++;
+    out.push('<div class="' + (dok ? "pass" : "fail") + '">' + (dok ? "PASS" : "FAIL") + " &middot; 20 Dec 2026 to 22 Dec 2026 = " + d + " days (expected 2)</div>");
+    out.push('<div class="h" style="margin-top:12px">' + pass + " of " + (cases.length + 2) + " checks passed</div>");
+    $("selftest").innerHTML = '<div class="h">Self-test &middot; recomputed on load from compute()</div>' + out.join("");
+  }
+
+  $("form").addEventListener("input", render);
+  $("form").addEventListener("change", render);
+  render();
+  selfTest();
+  window.__compute = compute;
+})();
+</script>
+</body>
+</html>
