@@ -326,6 +326,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/ai-visibility-price-index/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>The true cost of 8 grams — gold rate vs the bill you actually pay</h2><span class="pill">staging</span></div>
+      <p class="concept">What a gold chain actually costs at the 19 December 2026 rate, and what it gives back on resale (NEW NICHE: gold-rate)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd>NEW NICHE &rarr; <code>/gold-true-cost/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop none (recurring, rates re-dated)</dd></div>
+        <div><dt>Computes</dt><dd>metal = g x rate; making = metal x making_pct; gst = 0.03 x (metal + making); total = metal + making + gst + 45; effective = total / g; resale = g x rate x (1 - resale_pct); loss = total - resale. Weights: GST fixed 3%, hallmarking fixed Rs 45, making and resale deduction are user inputs.</dd></div>
+        <div><dt>Sample</dt><dd>8 g, 22K at Rs 11,685/g, making 10%, resale deduction 3%: metal 93,480.00 + making 9,348.00 + GST 3,084.84 + hallmark 45.00 = 1,05,957.84 paid; effective Rs 13,244.73/g; resale 90,675.60; loss 15,282.24 = 14.42% of what was paid. 24K at Rs 12,748: pay 1,15,593, lose 16,668. 18K at Rs 9,561: pay 86,706, lose 12,513.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/gold-true-cost/">Open build</a>
+        <a href="/builds/tools/gold-true-cost/spec.md">Spec</a>
+        <a href="/builds/tools/gold-true-cost/draft.md">Draft</a>
+        <a href="/builds/tools/gold-true-cost/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Air purifier CADR sizing calculator</h2><span class="pill">staging</span></div>
       <p class="concept">Air purifier CADR sizing calculator — how much purifier your room and today's AQI actually need</p>
       <dl>
