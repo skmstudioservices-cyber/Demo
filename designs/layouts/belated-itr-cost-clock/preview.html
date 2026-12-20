@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Belated ITR cost calculator — 31 December 2026 deadline</title>
+<meta name="description" content="Compute the section 234F fee and section 234A interest on a belated ITR for AY 2026-27, to the rupee, with the 31 December 2026 deadline and the new 234-I fee.">
+<style>
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --surface-2:#e6ebee;
+  --ink:#101820; --dim:#5c6a74; --rule:#d3dbe0; --rule-strong:#b6c2ca;
+  --accent:#14506b; --accent-soft:#e0ebf1;
+  --cost:#8a3b12; --cost-soft:#f6e6db;
+  --safe:#0f6b4f; --safe-soft:#dfeee7;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1418; --surface:#161e24; --surface-2:#1d272e;
+    --ink:#e8eef2; --dim:#94a3ad; --rule:#28343c; --rule-strong:#3a4952;
+    --accent:#5fb3d1; --accent-soft:#14272f;
+    --cost:#e8905a; --cost-soft:#2e1d13;
+    --safe:#57c39a; --safe-soft:#12261f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  background-image:repeating-linear-gradient(90deg,transparent 0 79px,var(--rule) 79px 80px);
+  background-position:-1px 0;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+header.mast{border-bottom:2px solid var(--ink);padding:38px 0 20px;margin-bottom:0}
+.kicker{font:600 10.5px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:700 clamp(1.62rem,3.6vw,2.5rem)/1.08 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:-.035em;margin:0 0 14px;max-width:24ch}
+.sub{margin:0;max-width:62ch;color:var(--dim);font-size:1.02rem}
+.sub b{color:var(--ink);font-weight:600}
+.stamp{display:inline-block;border:2px solid var(--cost);color:var(--cost);font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;transform:rotate(-1.6deg);margin:18px 0 0}
+.strip{display:grid;grid-template-columns:repeat(31,1fr);gap:2px;margin:24px 0 0}
+.strip div{aspect-ratio:1/1.55;border:1px solid var(--rule);background:var(--surface);display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;font:600 8.5px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
+.strip div.we{background:var(--surface-2);color:var(--dim);opacity:.7}
+.strip div.now{border:2px solid var(--accent);color:var(--accent);opacity:1;font-weight:700}
+.strip div.end{background:var(--cost-soft);border-color:var(--cost);color:var(--cost);font-weight:700}
+.stripkey{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;font:600 9.5px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.stripkey span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;border:1px solid var(--rule)}
+.stripkey .k-now::before{border:2px solid var(--accent)}
+.stripkey .k-end::before{background:var(--cost-soft);border-color:var(--cost)}
+h2{font:700 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}.strip div{font-size:0}}
+form{background:var(--surface);border:1px solid var(--rule-strong);padding:18px 18px 20px}
+form h3{font:700 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+label{display:block;margin:0 0 14px}
+label span{display:block;font:600 10px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+input,select{width:100%;font:600 15px/1.2 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--surface-2);border:1px solid var(--rule-strong);padding:9px 10px;border-radius:2px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hint{display:block;font:400 11.5px/1.45 ui-monospace,Menlo,monospace;color:var(--dim);margin-top:4px}
+.receipt{background:var(--surface);border:1px solid var(--rule-strong);border-top:4px solid var(--accent);padding:0;position:relative}
+.receipt[data-state="closed"]{border-top-color:var(--cost)}
+.receipt[data-state="ontime"]{border-top-color:var(--safe)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px dashed var(--rule-strong)}
+.rhead h3{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;margin:0;color:var(--dim)}
+.badge{font:700 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;border:1px solid currentColor;border-radius:2px;color:var(--accent);background:var(--accent-soft)}
+.receipt[data-state="closed"] .badge{color:var(--cost);background:var(--cost-soft)}
+.receipt[data-state="ontime"] .badge{color:var(--safe);background:var(--safe-soft)}
+.rline{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 20px;border-bottom:1px dotted var(--rule);align-items:baseline}
+.rline .lb{font:600 12px/1.4 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.02em}
+.rline .lb em{font-style:normal;color:var(--ink)}
+.rline .vl{font:700 15px/1 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rline .note{grid-column:1/-1;font:400 11.5px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);margin-top:2px}
+.rtotal{display:grid;grid-template-columns:1fr auto;gap:10px;padding:18px 20px 20px;align-items:baseline;background:var(--cost-soft)}
+.rtotal .lb{font:700 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cost)}
+.rtotal .vl{font:700 clamp(1.5rem,4vw,2rem)/1 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--cost)}
+.receipt[data-state="ontime"] .rtotal{background:var(--safe-soft)}
+.receipt[data-state="ontime"] .rtotal .lb,.receipt[data-state="ontime"] .rtotal .vl{color:var(--safe)}
+.say{padding:14px 20px 18px;border-top:1px dashed var(--rule-strong);font-size:.95rem;color:var(--dim);margin:0}
+.say b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:560px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);border:1px solid var(--rule);padding:12px 13px}
+.kpi .k{font:600 9px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+.kpi .v{font:700 17px/1.1 ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .n{display:block;font:400 11px/1.4 ui-monospace,Menlo,monospace;color:var(--dim);margin-top:5px}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.92rem}
+caption{caption-side:top;text-align:left;font:600 11px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);padding:0 0 8px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 9.5px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong);background:var(--surface-2)}
+td.num{font:600 13px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font:700 8.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border:1px solid var(--rule-strong);color:var(--dim);border-radius:2px;white-space:nowrap}
+.tag.stated{color:var(--accent);border-color:var(--accent)}
+.tag.derived{color:var(--cost);border-color:var(--cost)}
+tr.hi td{background:var(--cost-soft)}
+pre.formula{background:var(--surface-2);border-left:3px solid var(--accent);padding:15px 16px;margin:0;overflow-x:auto;font:600 12.5px/1.75 ui-monospace,"SF Mono",Menlo,monospace;color:var(--ink);white-space:pre}
+pre.selftest{background:#0b1013;color:#cfe3ec;border:1px solid #1e2b33;padding:15px 16px;margin:0;overflow-x:auto;font:600 12px/1.7 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre}
+pre.selftest .ok{color:#5fe0a8}
+pre.selftest .no{color:#ff8f7a}
+details{background:var(--surface);border:1px solid var(--rule);margin-bottom:8px}
+summary{cursor:pointer;padding:12px 15px;font-weight:600;font-size:.97rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font:700 13px/1 ui-monospace,Menlo,monospace;color:var(--accent)}
+details[open] summary::before{content:"− "}
+details[open] summary{border-bottom:1px solid var(--rule)}
+details p{margin:0;padding:12px 15px 15px;color:var(--dim);font-size:.94rem}
+details p b{color:var(--ink)}
+ol.src{padding-left:20px;margin:0;font-size:.87rem;color:var(--dim)}
+ol.src li{margin-bottom:7px}
+ol.src a{color:var(--accent)}
+footer{border-top:2px solid var(--ink);margin-top:38px;padding-top:16px;font:400 12px/1.65 ui-monospace,Menlo,monospace;color:var(--dim)}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="kicker">SKM Studio · tax arithmetic · AY 2026-27</p>
+  <h1>What a belated ITR actually costs on 31 December 2026</h1>
+  <p class="sub">₹5,000 is the fee every article quotes. The interest under <b>section 234A</b> is the part that grows every month you wait — and it is arithmetic, so it can be printed to the rupee. Three inputs, one total, every line carrying its section number.</p>
+  <p class="stamp">Belated window closes 31 Dec 2026 · 11 days from this build</p>
+</header>
+
+<div class="strip" id="strip" aria-hidden="true"></div>
+<div class="stripkey">
+  <span class="k-now">Today, 20 Dec</span>
+  <span class="k-end">Last legal day</span>
+</div>
+
+<h2>The arithmetic</h2>
+<div class="grid">
+  <form id="f" autocomplete="off">
+    <h3>Your three numbers</h3>
+    <label>
+      <span>Total income (₹)</span>
+      <input id="income" type="number" min="0" step="1000" value="1200000" inputmode="numeric">
+      <span class="hint">Total income on the return you are about to file.</span>
+    </label>
+    <label>
+      <span>Tax on that total income (₹)</span>
+      <input id="tax" type="number" min="0" step="100" value="120000" inputmode="numeric">
+      <span class="hint">Before TDS and advance tax — your own computation.</span>
+    </label>
+    <label>
+      <span>Tax already paid before your due date (₹)</span>
+      <input id="paid" type="number" min="0" step="100" value="90000" inputmode="numeric">
+      <span class="hint">TDS + TCS + advance tax + self-assessment paid early.</span>
+    </label>
+    <label>
+      <span>Your due date</span>
+      <select id="due">
+        <option value="2026-07-31" selected>31 July 2026 — ITR-1 / ITR-2, no business income</option>
+        <option value="2026-08-31">31 August 2026 — ITR-3 / ITR-4, no audit</option>
+      </select>
+    </label>
+    <label>
+      <span>Date you will file</span>
+      <input id="filing" type="date" value="2026-12-31" min="2026-07-01" max="2027-03-31">
+      <span class="hint">Capped at 31 Dec 2026 — a belated return cannot be filed after that.</span>
+    </label>
+  </form>
+
+  <div>
+    <section class="receipt" id="receipt" data-state="open" aria-live="polite">
+      <div class="rhead">
+        <h3>Demand · AY 2026-27</h3>
+        <span class="badge" id="badge">Belated · open</span>
+      </div>
+      <div class="rline"><span class="lb">Late fee · <em>s.234F</em></span><span class="vl" id="v-fee">₹5,000</span>
+        <span class="note" id="n-fee"></span></div>
+      <div class="rline"><span class="lb">Unpaid tax · <em>s.234A base</em></span><span class="vl" id="v-base">₹30,000</span>
+        <span class="note" id="n-base"></span></div>
+      <div class="rline"><span class="lb">Months or part months · <em>Rule 119A(b)</em></span><span class="vl" id="v-months">5</span>
+        <span class="note" id="n-months"></span></div>
+      <div class="rline"><span class="lb">Interest · <em>s.234A</em></span><span class="vl" id="v-int">₹1,500</span>
+        <span class="note" id="n-int"></span></div>
+      <div class="rtotal"><span class="lb">Total to pay</span><span class="vl" id="v-total">₹6,500</span></div>
+      <p class="say" id="say"></p>
+    </section>
+
+    <div class="kpis">
+      <div class="kpi"><span class="k">Days to 31 Dec</span><span class="v" id="k-days">11</span><span class="n" id="k-days-n">fixed at build date</span></div>
+      <div class="kpi"><span class="k">One more month</span><span class="v" id="k-tick">₹300</span><span class="n">1% of unpaid tax</span></div>
+      <div class="kpi"><span class="k">₹5 lakh cliff</span><span class="v" id="k-cliff">₹4,000</span><span class="n" id="k-cliff-n"></span></div>
+    </div>
+  </div>
+</div>
+
+<h2>File by 31 December, or revise later — both computed</h2>
+<table>
+  <caption>Same inputs as above. The revision row is the worst case: filed on the last legal day.</caption>
+  <thead><tr><th>Path</th><th>Fee</th><th>Interest to that date</th><th>Total</th></tr></thead>
+  <tbody>
+    <tr class="hi"><td><b>Belated return, by 31 Dec 2026</b><br><span class="tag stated">s.139(4)</span> <span class="tag stated">s.234F</span> <span class="tag stated">s.234A</span></td>
+      <td class="num" id="p-a-fee">₹5,000</td><td class="num" id="p-a-int">₹1,500</td><td class="num" id="p-a-tot">₹6,500</td></tr>
+    <tr><td><b>Revised return, 1 Jan – 31 Mar 2027</b><br><span class="tag stated">s.139(5)</span> <span class="tag stated">s.234-I</span> <span class="tag stated">s.234A</span></td>
+      <td class="num" id="p-b-fee">₹5,000</td><td class="num" id="p-b-int">₹2,400</td><td class="num" id="p-b-tot">₹7,400</td></tr>
+  </tbody>
+</table>
+<p class="say" id="delta" style="border:1px solid var(--rule);border-top:1px dashed var(--rule-strong);background:var(--surface)"></p>
+
+<h2>The statute, figure by figure</h2>
+<table>
+  <thead><tr><th>Figure</th><th>Value</th><th>Type</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>Belated return, last date</td><td class="num">31 Dec 2026</td><td><span class="tag stated">stated</span></td><td>s.139(4); Income Tax Dept e-filing FAQ Q7, accessed 20 Dec 2026</td></tr>
+    <tr><td>Fee, total income ≤ ₹5,00,000</td><td class="num">₹1,000</td><td><span class="tag stated">stated</span></td><td>s.234F; same FAQ Q7</td></tr>
+    <tr><td>Fee, total income &gt; ₹5,00,000</td><td class="num">₹5,000</td><td><span class="tag stated">stated</span></td><td>s.234F; same FAQ Q7</td></tr>
+    <tr><td>Interest rate</td><td class="num">1% / month</td><td><span class="tag stated">stated</span></td><td>s.234A(1), Income-tax Act 1961</td></tr>
+    <tr><td>Interest period</td><td class="num">due date +1 → filing date</td><td><span class="tag stated">stated</span></td><td>s.234A(1)(a)</td></tr>
+    <tr><td>Part of a month</td><td class="num">counts as one month</td><td><span class="tag stated">stated</span></td><td>Rule 119A(b)</td></tr>
+    <tr><td>Base rounded to</td><td class="num">₹100, fraction ignored</td><td><span class="tag stated">stated</span></td><td>Rule 119A(c)</td></tr>
+    <tr><td>Interest rounded to</td><td class="num">nearest ₹10</td><td><span class="tag stated">stated</span></td><td>ITD “Interest and Fees”, accessed 20 Dec 2026</td></tr>
+    <tr><td>No interest if all tax paid before the due date</td><td class="num">base = ₹0</td><td><span class="tag stated">stated</span></td><td>same ITD note</td></tr>
+    <tr><td>Section 234-I inserted</td><td class="num">1 Mar 2026</td><td><span class="tag stated">stated</span></td><td>Finance Act 2026, s.16</td></tr>
+    <tr><td>Section 234-I fee</td><td class="num">₹1,000 / ₹5,000</td><td><span class="tag stated">stated</span></td><td>Finance Act 2026, s.16; TaxGuru, 30 Nov 2026</td></tr>
+    <tr><td>234-I bites from</td><td class="num">1 Jan 2027</td><td><span class="tag stated">stated</span></td><td>Dept ITR-2 FAQ for AY 2026-27; CNBC-TV18, 19 Dec 2026</td></tr>
+    <tr><td>Revised return, last date</td><td class="num">31 Mar 2027</td><td><span class="tag stated">stated</span></td><td>s.139(5); ITD FAQ Q6</td></tr>
+    <tr><td>Days to the deadline at build</td><td class="num" id="d-days">11</td><td><span class="tag derived">derived</span></td><td>31 Dec 2026 − 20 Dec 2026</td></tr>
+    <tr><td>Monthly tick on ₹30,000 unpaid</td><td class="num">₹300</td><td><span class="tag derived">derived</span></td><td>30,000 × 1%</td></tr>
+    <tr><td>Cost of ₹1 above ₹5,00,000</td><td class="num">₹4,000</td><td><span class="tag derived">derived</span></td><td>₹5,000 − ₹1,000</td></tr>
+  </tbody>
+</table>
+
+<h2>The formula, as the page runs it</h2>
+<pre class="formula">fee      = 0                                   if filing &lt;= due
+         = 1000   if total_income &lt;= 500000    otherwise
+         = 5000   if total_income &gt;  500000
+
+base     = max(0, tax_on_total_income - tax_paid_before_due)
+base     = floor(base / 100) * 100               Rule 119A(c)
+
+M        = months touched by [due+1, filing]
+         = (Yf - Ys)*12 + (Mf - Ms) + 1          Rule 119A(b), any part = a full month
+
+interest = round_to_10(base * 0.01 * M)          s.234A, simple interest
+
+total    = fee + interest
+
+234-I    = 0      revised on or before 31 Dec 2026
+         = 1000   revised 1 Jan - 31 Mar 2027, total_income &lt;= 500000
+         = 5000   revised 1 Jan - 31 Mar 2027, total_income &gt;  500000
+
+Belated filing date is capped at 2026-12-31: past it, only a revision exists.</pre>
+
+<h2>Self-test — run on load, every visit</h2>
+<pre class="selftest" id="selftest">running…</pre>
+
+<h2>Questions the page gets asked</h2>
+<details open><summary>Is 31 December 2026 really the last date for a belated return?</summary>
+<p>Yes. Under section 139(4) a belated return for AY 2026-27 may be furnished on or before <b>31 December 2026</b>, or before the assessment is completed, whichever is earlier. (Income Tax Department e-filing FAQ, Q7, accessed 20 December 2026.)</p></details>
+<details><summary>Is ₹5,000 the whole cost?</summary>
+<p>No. ₹5,000 is the section 234F fee where total income exceeds ₹5,00,000, and ₹1,000 where it does not. Interest under section 234A runs on top, at 1% for every month or part month from the day after your due date to the day you file. (s.234F, s.234A(1); ITD FAQ Q7, accessed 20 December 2026.)</p></details>
+<details><summary>My TDS already covered my tax — do I still pay interest?</summary>
+<p>No. The 234A base is the tax on total income reduced by advance tax, TDS/TCS, reliefs under sections 89, 90, 90A and 91, and MAT/AMT credit. The department states that no interest is charged where the entire liability, including self-assessment tax, was paid before the due date. (Income Tax Department, “Interest and Fees”, accessed 20 December 2026.)</p></details>
+<details><summary>How are the months counted?</summary>
+<p>From the day after your due date to the date you file, with any part of a month counting as a full month. (Rule 119A(b).) Filing on 15 January against a 31 July due date is six months, not five and a half.</p></details>
+<details><summary>What changes on 1 January 2027?</summary>
+<p>The belated window closes. A return already on record can still be revised until 31 March 2027 (s.139(5)), but a revision filed from 1 January 2027 attracts the new <b>section 234-I</b> fee of ₹1,000 or ₹5,000 on the same slabs, inserted by the Finance Act 2026 with effect from 1 March 2026. (Finance Act 2026, s.16; TaxGuru, 30 November 2026; CNBC-TV18, 19 December 2026.) The fee is computed on the total income shown in the revised return, not on the extra income added.</p></details>
+<details><summary>Can I still claim the old regime's deductions?</summary>
+<p>Not in a belated return. The new regime is the default, and the old regime can be chosen only in a return filed on or before the section 139(1) due date; a belated return is filed after it. (Finfod, 22 November 2026.)</p></details>
+<details><summary>What about a capital loss I want to carry forward?</summary>
+<p>A belated return will not carry it forward. Section 80 requires the loss to be determined in a return filed within the section 139(3) due date. The CBDT may condone a delay in exceptional cases, but that is a separate application. (Finfod, 22 November 2026.)</p></details>
+
+<h2>Sources</h2>
+<ol class="src">
+  <li>Income Tax Department, e-filing FAQ on returns, Q6 and Q7 — last date and s.234F slabs. <a href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns">incometax.gov.in</a> (accessed 20 Dec 2026).</li>
+  <li>Section 234A, Income-tax Act 1961 — full text. <a href="https://wm.incometaxindia.gov.in/w/section-234a-41">wm.incometaxindia.gov.in</a> (accessed 20 Dec 2026).</li>
+  <li>Income Tax Department, “Interest and Fees” note — rate, period, rounding, no-interest case. <a href="https://www.incometaxindia.gov.in/documents/20117/42998/Interest-and-Fees_2026-01-20_02-55-55_48c87c_en.pdf">incometaxindia.gov.in</a> (accessed 20 Dec 2026).</li>
+  <li>Rule 119A, Income-tax Rules 1962 — part month and rounding. <a href="https://incometaxmanagement.com/Pages/Tax-Tutorial/16-Computation-of-Interest-payable-by-Tax-Payer-under-IT-Act-Rule-119A.html">incometaxmanagement.com</a> (accessed 20 Dec 2026).</li>
+  <li>Finance Act 2026, section 16 — insertion of section 234-I. <a href="https://indiacode.ecourtsindia.com/finance-act-2026/section/16/">indiacode.ecourtsindia.com</a> (as on 17 Dec 2026).</li>
+  <li>TaxGuru, “AY 2026-27 return correction window…”, 30 Nov 2026. <a href="https://taxguru.in/income-tax/ay-2026-27-return-correction-window-belated-return-deadline-section-234-fee-31-december-2026.html">taxguru.in</a></li>
+  <li>CNBC-TV18, “Filing a revised ITR after December 31? New Section 234-I rule…”, 19 Dec 2026. <a href="https://www.cnbctv18.com/personal-finance/filing-a-revised-itr-after-december-31-new-section-234-i-rule-will-cost-you-up-to-5000-from-january-1-20057569.htm">cnbctv18.com</a></li>
+  <li>Finfod, “Belated and revised ITR: last dates and fees”, 22 Nov 2026. <a href="https://www.finfod.com/guides/belated-and-revised-itr">finfod.com</a></li>
+  <li>ET Wealth, “Belated ITR filing 2026…”, 30 Nov 2026. <a href="https://economictimes.indiatimes.com/wealth/tax/belated-itr-filing-2026-will-a-late-fee-apply-if-you-file-by-december-31-deadline-know-the-consequences/articleshow/136228047.cms">economictimes.indiatimes.com</a></li>
+</ol>
+
+<footer>
+  <b>What this page is.</b> Statutory arithmetic for AY 2026-27 under the Income-tax Act 1961, as read on 20 December 2026. It computes; it does not advise, and it is not a substitute for a chartered accountant. Sections 234F, 234A and 234-I are reproduced above with their dates.
+  <br><b>What it is not.</b> A filing service. No fee is collected here, no data leaves this page — everything runs in your browser and nothing is stored.
+</footer>
+</div>
+
+<script>
+/*COMPUTE-START*/
+var BELATED_END = "2026-12-31";
+var REVISED_END = "2027-03-31";
+var AS_OF       = "2026-12-20";
+var FEE_HIGH    = 5000;
+var FEE_LOW     = 1000;
+var SLAB        = 500000;
+var RATE        = 0.01;
+
+function utc(iso){
+  var p = iso.split("-");
+  return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+}
+function monthsTouched(startISO, endISO){
+  var s = new Date(utc(startISO)), e = new Date(utc(endISO));
+  return (e.getUTCFullYear() - s.getUTCFullYear()) * 12 + (e.getUTCMonth() - s.getUTCMonth()) + 1;
+}
+function round10(x){ return Math.round(x / 10) * 10; }
+
+function compute(input){
+  var income = +input.income, tax = +input.tax, paid = +input.paid;
+  var due = input.due, filing = input.filing;
+
+  var onTime = utc(filing) <= utc(due);
+  var capped = utc(filing) > utc(BELATED_END);
+  var effectiveFiling = capped ? BELATED_END : filing;
+
+  /* 234F */
+  var fee = onTime ? 0 : (income <= SLAB ? FEE_LOW : FEE_HIGH);
+
+  /* 234A base, Rule 119A(c) */
+  var baseRaw = tax - paid;
+  if (baseRaw < 0) baseRaw = 0;
+  var base = Math.floor(baseRaw / 100) * 100;
+
+  /* months, Rule 119A(b) */
+  var months = 0;
+  if (!onTime){
+    var startISO = isoAddDay(due, 1);
+    months = monthsTouched(startISO, effectiveFiling);
+  }
+
+  var interestRaw = base * RATE * months;
+  var interest = round10(interestRaw);
+
+  /* revised-return path, s.234-I, worst case: filed on 31 Mar 2027 */
+  var fee234I = income <= SLAB ? FEE_LOW : FEE_HIGH;
+  var monthsB = monthsTouched(isoAddDay(due, 1), REVISED_END);
+  var interestB = round10(base * RATE * monthsB);
+  var totalB = fee234I + interestB;
+
+  var daysLeft = Math.round((utc(BELATED_END) - utc(AS_OF)) / 86400000);
+  var tick = round10(base * RATE);
+  var cliff = income <= SLAB ? (SLAB - income) : (income - SLAB);
+
+  var state = onTime ? "ontime" : (capped ? "closed" : "open");
+
+  return {
+    income: income, tax: tax, paid: paid, due: due, filing: filing,
+    effectiveFiling: effectiveFiling, onTime: onTime, capped: capped, state: state,
+    fee: fee, base: base, baseRaw: baseRaw, months: months,
+    interestRaw: interestRaw, interest: interest, total: fee + interest,
+    pathB: { fee: fee234I, months: monthsB, interest: interestB, total: totalB },
+    delta: totalB - (fee + interest),
+    daysLeft: daysLeft, tick: tick, cliff: cliff
+  };
+}
+function isoAddDay(iso, n){
+  var d = new Date(utc(iso) + n * 86400000);
+  var m = String(d.getUTCMonth() + 1), day = String(d.getUTCDate());
+  return d.getUTCFullYear() + "-" + (m.length < 2 ? "0" + m : m) + "-" + (day.length < 2 ? "0" + day : day);
+}
+/*COMPUTE-END*/
+
+/* ---------- render ---------- */
+function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function el(id){ return document.getElementById(id); }
+
+function render(){
+  var input = {
+    income: el("income").value || 0,
+    tax:    el("tax").value || 0,
+    paid:   el("paid").value || 0,
+    due:    el("due").value,
+    filing: el("filing").value || BELATED_END
+  };
+  var r = compute(input);
+  var box = el("receipt");
+  box.setAttribute("data-state", r.state);
+
+  el("badge").textContent = r.state === "ontime" ? "On time · no fee"
+    : r.state === "closed" ? "Belated window closed"
+    : "Belated · open";
+
+  el("v-fee").textContent = inr(r.fee);
+  el("n-fee").textContent = r.onTime
+    ? "Filed on or before your due date — s.234F does not apply."
+    : "Total income " + inr(r.income) + (r.income <= SLAB ? " ≤ ₹5,00,000 → ₹1,000 slab." : " > ₹5,00,000 → ₹5,000 slab.");
+
+  el("v-base").textContent = inr(r.base);
+  el("n-base").textContent = inr(r.tax) + " tax − " + inr(r.paid) + " paid = " + inr(r.baseRaw)
+    + (r.base !== r.baseRaw ? ", rounded down to " + inr(r.base) + " (Rule 119A(c))." : " (already a multiple of ₹100).")
+    + (r.base === 0 ? " Nothing unpaid, so no interest runs." : "");
+
+  el("v-months").textContent = String(r.months);
+  el("n-months").textContent = r.months === 0
+    ? "No month in the period."
+    : isoAddDay(r.due, 1) + " → " + r.effectiveFiling + ", any part of a month counted as a full month.";
+
+  el("v-int").textContent = inr(r.interest);
+  el("n-int").textContent = inr(r.base) + " × 1% × " + r.months + " = " + inr(r.interestRaw)
+    + (r.interest !== r.interestRaw ? ", rounded to the nearest ₹10 → " + inr(r.interest) + "." : " (already a multiple of ₹10).");
+
+  el("v-total").textContent = inr(r.total);
+
+  var say;
+  if (r.state === "ontime"){
+    say = "Filed by your due date: <b>no fee, no interest</b>.";
+  } else if (r.state === "closed"){
+    say = "The belated return closed on 31 December 2026. The figures above are what <b>the last legal day</b> would have cost — "
+      + r.effectiveFiling + " is the date used, not the one you entered. From 1 January 2027 only a revision exists: "
+      + "<b>" + inr(r.pathB.fee) + "</b> under s.234-I plus interest.";
+  } else {
+    say = "Filed " + r.filing + ": <b>" + inr(r.fee) + " fee + " + inr(r.interest) + " interest = " + inr(r.total) + "</b>. "
+      + "One more month of delay would add " + inr(r.tick) + ".";
+  }
+  el("say").innerHTML = say;
+
+  el("k-days").textContent = String(r.daysLeft);
+  el("d-days").textContent = String(r.daysLeft);
+  el("k-tick").textContent = inr(r.tick);
+  el("k-cliff").textContent = inr(4000);
+  el("k-cliff-n").textContent = r.income <= SLAB
+    ? inr(r.cliff) + " of headroom left below the ₹5,00,000 line"
+    : inr(r.cliff) + " above the line — the fee jumped ₹4,000";
+
+  el("p-a-fee").textContent = inr(r.fee);
+  el("p-a-int").textContent = inr(r.interest);
+  el("p-a-tot").textContent = inr(r.total);
+  el("p-b-fee").textContent = inr(r.pathB.fee);
+  el("p-b-int").textContent = inr(r.pathB.interest);
+  el("p-b-tot").textContent = inr(r.pathB.total);
+
+  var d = el("delta");
+  d.innerHTML = r.state === "ontime"
+    ? "Filing on time beats both paths by the whole amount: the revision route costs <b>" + inr(r.pathB.total) + "</b>."
+    : "Waiting until 31 March 2027 costs <b>" + inr(r.pathB.total) + "</b> against <b>" + inr(r.total) + "</b> by 31 December — "
+      + "<b>" + inr(r.delta) + "</b> more, made of the s.234-I fee plus " + (r.pathB.months - r.months)
+      + " extra month(s) of 234A at " + inr(r.tick) + " each.";
+}
+
+/* ---------- December strip ---------- */
+(function(){
+  var s = el("strip"), frag = "";
+  for (var d = 1; d <= 31; d++){
+    var dow = new Date(Date.UTC(2026, 11, d)).getUTCDay();
+    var cls = (dow === 0 || dow === 6) ? "we" : "";
+    if (d === 20) cls += " now";
+    if (d === 31) cls += " end";
+    frag += '<div class="' + cls.trim() + '" title="' + d + ' December 2026">' + d + "</div>";
+  }
+  s.innerHTML = frag;
+})();
+
+/* ---------- self-test ---------- */
+(function(){
+  var cases = [
+    ["sample: 12L income, 31 Dec filing -> fee", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).fee, 5000],
+    ["sample: unpaid tax base", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).base, 30000],
+    ["sample: months Aug..Dec", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).months, 5],
+    ["sample: interest 30000x1%x5", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).interest, 1500],
+    ["sample: total 5000+1500", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).total, 6500],
+    ["30 Nov filing -> 4 months, 6200", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-11-30"}).total, 6200],
+    ["income 4.8L -> 1000 fee", compute({income:480000,tax:12500,paid:0,due:"2026-07-31",filing:"2026-12-31"}).fee, 1000],
+    ["income 5.2L -> 5000 fee", compute({income:520000,tax:20000,paid:0,due:"2026-07-31",filing:"2026-12-31"}).fee, 5000],
+    ["on-time filing -> 0 total", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-07-31"}).total, 0],
+    ["filing 15 Jan 2027 -> capped, window closed", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2027-01-15"}).state, "closed"],
+    ["revision path at 31 Mar 2027 -> 7400", compute({income:1200000,tax:120000,paid:90000,due:"2026-07-31",filing:"2026-12-31"}).pathB.total, 7400],
+    ["base 12350 -> 12300", compute({income:600000,tax:32350,paid:20000,due:"2026-07-31",filing:"2026-12-31"}).base, 12300],
+    ["31 Aug due date, 31 Dec filing -> 4 months", compute({income:1200000,tax:120000,paid:90000,due:"2026-08-31",filing:"2026-12-31"}).months, 4]
+  ];
+  var pass = 0, out = "";
+  cases.forEach(function(c, i){
+    var ok = c[1] === c[2];
+    if (ok) pass++;
+    out += (ok ? '<span class="ok">PASS</span>' : '<span class="no">FAIL</span>')
+      + "  " + String(i + 1).padStart(2, "0") + "  " + c[0]
+      + "  ->  got " + c[1] + (ok ? "" : ", expected " + c[2]) + "\n";
+  });
+  out += "\n" + pass + " of " + cases.length + " checks pass · compute() runs in this browser, on every visit";
+  el("selftest").innerHTML = out;
+})();
+
+/* ---------- wire ---------- */
+["income","tax","paid","due","filing"].forEach(function(id){
+  el(id).addEventListener("input", render);
+  el(id).addEventListener("change", render);
+});
+render();
+</script>
+</body>
+</html>
