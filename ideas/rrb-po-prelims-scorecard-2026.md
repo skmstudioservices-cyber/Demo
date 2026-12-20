@@ -1,5 +1,7 @@
 # RRB PO prelims score card 2026 — the clock, not the cut-off table
 
+> **Revived and built — 21 December 2026.** The fix line above was applied and the idea shipped as `builds/tools/rrb-po-final-merit-calculator/` (hub: https://skm-lab.pages.dev/builds/tools/rrb-po-final-merit-calculator/). Two things moved after this record was written: the mains date (20 December 2026) passed, so a days-to-mains clock counts nothing, and the state/category cut-off rows still do not exist in the IBPS scorecard PDF, so the gap calculator stayed off the page exactly as the fix line said. What shipped instead is the arithmetic the notification does support and no site in the cluster publishes — the 80:20 exchange rate: F = 0.40M + 0.20I, so one mains mark is worth two interview marks. **Revival score raised 7 → 9** (built, live on the staging hub, awaiting promotion). The cut-off transcription is still owed by Data Collector.
+
 **Verdict given:** SHIP NOW · **Notion score:** 38/45 · **Revival score:** 7/10
 **Tier:** T0 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 7 days
 
