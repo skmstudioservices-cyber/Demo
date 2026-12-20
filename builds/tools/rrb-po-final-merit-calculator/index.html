@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RRB PO Final Merit Calculator | What One Mains Mark Is Worth</title>
+<meta name="description" content="IBPS RRB Officer Scale-I weighs Mains 200 and Interview 100 at 80:20. Enter both marks to get your final score out of 100, and see what one mark in each is actually worth.">
+<style>
+:root{
+  --paper:#f1f3e9;
+  --band:#e6eadb;
+  --surface:#fdfef8;
+  --ink:#141d18;
+  --dim:#5b665c;
+  --rule:#c6cfbb;
+  --rule-2:#a7b39b;
+  --mains:#1f6b4a;
+  --mains-soft:#dcebe2;
+  --interview:#8a5a05;
+  --interview-soft:#f4e9d3;
+  --bad:#a8341a;
+  --bad-soft:#f6ded7;
+  --font-display:Iowan Old Style,Palatino,Palatino Linotype,Georgia,serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Candara,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#101512;--band:#161d18;--surface:#1a221c;--ink:#e8eade;--dim:#98a396;
+    --rule:#2b342d;--rule-2:#3d493f;
+    --mains:#5fbd92;--mains-soft:#17291f;
+    --interview:#d5ab5c;--interview-soft:#2b2317;
+    --bad:#e08a75;--bad-soft:#33201b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  font:16px/1.6 var(--font-body);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,color-mix(in srgb,var(--rule) 45%,transparent) 27px 28px);
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+.masthead{border-bottom:2px solid var(--ink);padding:34px 0 18px;margin-bottom:26px}
+.kicker{font:600 10.5px/1 var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mains);margin-bottom:12px}
+h1{font-family:var(--font-display);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.06;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h1 em{font-style:italic;color:var(--mains)}
+.standfirst{margin:0;max-width:64ch;color:var(--dim);font-size:1.02rem}
+.stamp{display:inline-block;margin-top:16px;font:600 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule-2);padding:6px 9px;border-radius:2px}
+.cols{display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--rule-2);border-radius:3px;padding:18px 18px 20px}
+.panel h2{font:700 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+label{display:block;font:600 10.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.field{margin-bottom:16px}
+.field .hint{font-size:.78rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+input[type=number]{
+  width:100%;font:700 22px/1 var(--font-mono);font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--paper);border:1px solid var(--rule-2);
+  border-radius:2px;padding:11px 12px;
+}
+input[type=number]:focus{outline:2px solid var(--mains);outline-offset:1px}
+.scale{font:600 10px/1 var(--font-mono);color:var(--dim);letter-spacing:.08em}
+.sheet{background:var(--surface);border:1px solid var(--rule-2);border-top:4px solid var(--mains);border-radius:3px;padding:0;overflow:hidden}
+.sheet-head{padding:16px 20px 14px;border-bottom:1px solid var(--rule);background:var(--band)}
+.sheet-head .t{font:700 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0}
+.sheet-head .n{font-family:var(--font-display);font-size:1.15rem;margin:7px 0 0}
+table.tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.tab th,table.tab td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--rule);font-size:.9rem}
+table.tab th:first-child,table.tab td:first-child{text-align:left}
+table.tab thead th{font:700 9.5px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2)}
+table.tab td.num{font-family:var(--font-mono);font-weight:600}
+.tag{display:inline-block;font:700 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border-radius:2px;margin-left:7px;vertical-align:1px}
+.tag.m{background:var(--mains-soft);color:var(--mains)}
+.tag.i{background:var(--interview-soft);color:var(--interview)}
+.total{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:18px 20px;background:var(--band);border-top:2px solid var(--ink)}
+.total .lab{font:700 10.5px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.total .lab small{display:block;font:400 .78rem/1.5 var(--font-body);letter-spacing:0;text-transform:none;color:var(--dim);margin-top:5px}
+.score{font:700 46px/1 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score span{font-size:16px;font-weight:600;color:var(--dim);letter-spacing:0}
+.section{margin-top:26px}
+.section h2{font:700 10.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.exchange{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.exchange{grid-template-columns:1fr}}
+.ex{background:var(--surface);border:1px solid var(--rule-2);border-radius:3px;padding:15px 16px}
+.ex .big{font:700 26px/1.1 var(--font-mono);letter-spacing:-.02em}
+.ex .cap{font-size:.79rem;color:var(--dim);margin-top:7px;line-height:1.45}
+.ex.m .big{color:var(--mains)} .ex.i .big{color:var(--interview)}
+.solve{background:var(--surface);border:1px solid var(--rule-2);border-left:4px solid var(--interview);border-radius:3px;padding:16px 18px;margin-top:12px}
+.solve p{margin:0;font-size:.95rem}
+.solve b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.solve .arith{font:600 12.5px/1.7 var(--font-mono);color:var(--dim);margin-top:10px;overflow-wrap:break-word}
+.gridwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--rule-2);border-radius:3px}
+table.grid{border-collapse:collapse;width:100%;font:600 12.5px/1 var(--font-mono);font-variant-numeric:tabular-nums}
+table.grid th,table.grid td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);white-space:nowrap}
+table.grid th{background:var(--band);font-size:9.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+table.grid th.corner{text-align:left;padding-left:10px}
+table.grid td.hit{background:var(--mains-soft);color:var(--mains);box-shadow:inset 0 0 0 2px var(--mains)}
+table.grid td.lo{color:var(--bad)}
+table.grid td.hi{color:var(--mains)}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.clock{grid-template-columns:1fr}}
+.cell{background:var(--surface);border:1px solid var(--rule-2);border-radius:3px;padding:14px 15px}
+.cell .k{font:700 9.5px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.cell .v{font:700 25px/1.1 var(--font-mono);margin:9px 0 5px;font-variant-numeric:tabular-nums}
+.cell .s{font-size:.78rem;color:var(--dim);line-height:1.45}
+.method{background:#101512;color:#dfe6d8;border-radius:3px;padding:18px 20px;margin-top:12px}
+.method .h{font:700 9.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#7fae91;margin-bottom:12px}
+.method pre{margin:0;font:600 12.5px/1.75 var(--font-mono);white-space:pre-wrap;overflow-wrap:break-word}
+.method p{margin:12px 0 0;font-size:.83rem;color:#9fb0a0;line-height:1.6}
+table.data{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--rule-2);border-radius:3px;font-size:.87rem}
+table.data th,table.data td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+table.data thead th{font:700 9.5px/1.3 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--band)}
+table.data td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data .tag{margin-left:0}
+table.data a{color:var(--mains)}
+#tests{background:#101512;color:#dfe6d8;border-radius:3px;padding:16px 18px;margin-top:26px;font:600 12px/1.75 var(--font-mono)}
+#tests .h{font:700 9.5px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#7fae91;margin-bottom:10px}
+#tests .pass{color:#6fce9b} #tests .fail{color:#f08a70}
+footer{margin-top:32px;border-top:1px solid var(--rule-2);padding-top:16px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--mains)}
+.cta{display:inline-block;margin-top:14px;font:600 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--surface);background:var(--ink);padding:11px 15px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="masthead">
+  <div class="kicker">IBPS CRP RRBs-XV &middot; Officer Scale I &middot; Mains 20 Dec 2026</div>
+  <h1>One mains mark is worth <em>two</em> interview marks</h1>
+  <p class="standfirst">Officer Scale-I final merit is not out of 300. It is out of 100, built from a 200-mark Mains and a 100-mark interview weighted 80:20. Enter both to see your final score and the exchange rate between the two papers.</p>
+  <span class="stamp" id="stamp">Mains date 20 Dec 2026 &middot; result January 2027 (tentative)</span>
+</div>
+
+<div class="cols">
+  <div class="panel">
+    <h2>Your marks</h2>
+    <div class="field">
+      <label for="mains">Mains marks <span class="scale">out of 200</span></label>
+      <input id="mains" type="number" min="0" max="200" step="0.25" value="120" inputmode="decimal">
+      <p class="hint">Officer Scale-I Mains carries 200 marks. IBPS does not release this score before the interview, so use the figure from your own attempt.</p>
+    </div>
+    <div class="field">
+      <label for="interview">Interview marks <span class="scale">out of 100</span></label>
+      <input id="interview" type="number" min="0" max="100" step="0.25" value="60" inputmode="decimal">
+      <p class="hint">Interview is coordinated by the nodal RRB with NABARD and IBPS, tentatively January&ndash;February 2027.</p>
+    </div>
+    <div class="field">
+      <label for="target">Target final score <span class="scale">out of 100</span></label>
+      <input id="target" type="number" min="0" max="100" step="0.5" value="65" inputmode="decimal">
+      <p class="hint">A planning number, not a cut-off. IBPS publishes no final-merit cut-off for this cycle.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <p class="t">Tabulation sheet &middot; final merit</p>
+        <p class="n">Mains 80 &middot; Interview 20</p>
+      </div>
+      <table class="tab">
+        <thead><tr><th>Component</th><th>Max</th><th>Weight</th><th>Your marks</th><th>Contribution</th></tr></thead>
+        <tbody>
+          <tr><td>Mains<span class="tag m">0.40 / mark</span></td><td class="num">200</td><td class="num">80%</td><td class="num" id="rMains">&mdash;</td><td class="num" id="cMains">&mdash;</td></tr>
+          <tr><td>Interview<span class="tag i">0.20 / mark</span></td><td class="num">100</td><td class="num">20%</td><td class="num" id="rInt">&mdash;</td><td class="num" id="cInt">&mdash;</td></tr>
+        </tbody>
+      </table>
+      <div class="total">
+        <div class="lab">Final merit score
+          <small id="totalArith">0.4 &times; mains + 0.2 &times; interview</small>
+        </div>
+        <div class="score"><span id="finalScore">60.00</span> <span>/ 100</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>The exchange rate</h2>
+      <div class="exchange">
+        <div class="ex m"><div class="big">0.40</div><div class="cap">final marks per mains mark, because 80 points are spread over 200 marks</div></div>
+        <div class="ex i"><div class="big">0.20</div><div class="cap">final marks per interview mark, because 20 points are spread over 100 marks</div></div>
+        <div class="ex"><div class="big" id="ratio">2 : 1</div><div class="cap">one mains mark equals two interview marks &mdash; the ratio the two weightings produce</div></div>
+      </div>
+      <div class="solve">
+        <p id="solveLine">To reach <b id="tgt">65.00</b> you need <b id="need">85.00</b> in the interview.</p>
+        <div class="arith" id="solveArith"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Where the target sits &mdash; final score grid</h2>
+  <div class="gridwrap">
+    <table class="grid" id="grid"></table>
+  </div>
+</div>
+
+<div class="section">
+  <h2>The clock</h2>
+  <div class="clock">
+    <div class="cell"><div class="k">Days since the mains date</div><div class="v" id="since">&mdash;</div><div class="s">Counted from 20 December 2026, the Officer Scale-I mains date in IBPS&rsquo;s calendar dated 16 January 2026. Computed in your browser from today&rsquo;s date.</div></div>
+    <div class="cell"><div class="k">Mains result</div><div class="v">Jan 2027</div><div class="s">Tentative, the month printed in the CRP RRBs-XV notification of 1 September 2026. IBPS has published no date.</div></div>
+    <div class="cell"><div class="k">Days to Office Assistant mains</div><div class="v" id="toOA">&mdash;</div><div class="s">30 January 2027 for Office Assistants (Multipurpose), a different paper and a different merit list.</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>How the number is made</h2>
+  <div class="method">
+    <div class="h">Formula, with the weights exposed</div>
+    <pre>F = 0.80 x (M / 200) x 100  +  0.20 x (I / 100) x 100
+  = 0.40 x M  +  0.20 x I          F, M, I on their own scales
+
+marginal value   dF/dM = 0.40      dF/dI = 0.20
+interview needed  I = (T - 0.40 M) / 0.20
+mains needed      M = (T - 0.20 I) / 0.40</pre>
+    <p>Two published weights and one division each: 80 of the 100 final points are spread across 200 mains marks, so a mains mark is worth 0.40; 20 points across 100 interview marks, so an interview mark is worth 0.20. Nothing else is in the model &mdash; no normalisation, no state cut-off, no scaling of your paper against the session. The only judgement on this page is the target score you type in.</p>
+  </div>
+</div>
+
+<div class="section">
+  <h2>What is stated, and what is derived</h2>
+  <table class="data">
+    <thead><tr><th>Figure</th><th>Value</th><th>Basis</th><th>Source, dated</th></tr></thead>
+    <tbody>
+      <tr><td>Officer Scale-I mains</td><td class="n">200 marks</td><td><span class="tag m">stated</span></td><td>CRP RRBs-XV notification, 1 Sep 2026; pattern also listed by Successfied, checked 13 Nov 2026</td></tr>
+      <tr><td>Interview</td><td class="n">100 marks</td><td><span class="tag m">stated</span></td><td>CRP RRBs-XV notification, 1 Sep 2026; Papersadda, last checked 1 Dec 2026</td></tr>
+      <tr><td>Mains : Interview weight</td><td class="n">80 : 20</td><td><span class="tag m">stated</span></td><td>Papersadda, last checked 1 Dec 2026, reading the notification</td></tr>
+      <tr><td>Mains date</td><td class="n">20 Dec 2026</td><td><span class="tag m">stated</span></td><td>IBPS tentative calendar 2026-27, dated 16 Jan 2026</td></tr>
+      <tr><td>Mains result</td><td class="n">January 2027</td><td><span class="tag m">stated, tentative</span></td><td>CRP RRBs-XV notification, 1 Sep 2026</td></tr>
+      <tr><td>Interview window</td><td class="n">Jan&ndash;Feb 2027</td><td><span class="tag m">stated, tentative</span></td><td>CRP RRBs-XV notification, 1 Sep 2026</td></tr>
+      <tr><td>Office Assistant mains</td><td class="n">30 Jan 2027</td><td><span class="tag m">stated</span></td><td>IBPS tentative calendar 2026-27, dated 16 Jan 2026</td></tr>
+      <tr><td>Officer Scale-I vacancies</td><td class="n">4,256</td><td><span class="tag m">stated, indicative</span></td><td>Annexure I updated 25 Sep 2026, summed across 28 RRBs; Papersadda, last checked 1 Dec 2026</td></tr>
+      <tr><td>Interview call cap</td><td class="n">up to 3&times; vacancies</td><td><span class="tag m">stated</span></td><td>CRP RRBs-XV notification, 1 Sep 2026: not exceeding three times the declared vacancies in each state</td></tr>
+      <tr><td>Ceiling on interviews called</td><td class="n">12,768</td><td><span class="tag i">derived</span></td><td>4,256 &times; 3. A national ceiling only &mdash; the rule applies per state and per category, so the real figure will be lower</td></tr>
+      <tr><td>Final marks per mains mark</td><td class="n">0.40</td><td><span class="tag i">derived</span></td><td>80 &divide; 200</td></tr>
+      <tr><td>Final marks per interview mark</td><td class="n">0.20</td><td><span class="tag i">derived</span></td><td>20 &divide; 100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div id="tests"></div>
+
+<footer>
+  <p><strong>Not a cut-off, not a prediction.</strong> IBPS publishes no final-merit cut-off for CRP RRBs-XV, and this page does not invent one. Mains scores are not shared with candidates before the interview is over, so the first input is your own estimate until the scorecard appears. Confirm every date on <a href="https://www.ibps.in/index.php/crp-updates/">ibps.in</a> before you act on it.</p>
+  <p>Built 21 December 2026 for the examstatus result pages. Sources are dated in the table above; the arithmetic is re-checked on every load in the block above.</p>
+  <a class="cta" href="https://www.ibps.in/index.php/crp-updates/">Official CRP updates on ibps.in</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var W_MAINS = 0.80, W_INT = 0.20, MAX_MAINS = 200, MAX_INT = 100;
+  var KM_MAINS = W_MAINS * 100 / MAX_MAINS;   // 0.40
+  var KM_INT   = W_INT   * 100 / MAX_INT;     // 0.20
+  var MAINS_DATE = Date.UTC(2026, 11, 20);
+  var OA_DATE    = Date.UTC(2027, 0, 30);
+
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+
+  // final merit score out of 100
+  function finalScore(m, i){
+    return W_MAINS * 100 * (m / MAX_MAINS) + W_INT * 100 * (i / MAX_INT);
+  }
+  // interview marks needed to reach a target final score
+  function interviewNeeded(m, t){ return (t - KM_MAINS * m) / KM_INT; }
+  // mains marks needed to reach a target final score
+  function mainsNeeded(i, t){ return (t - KM_INT * i) / KM_MAINS; }
+  // how many interview marks one mains mark is worth
+  function ratio(){ return KM_MAINS / KM_INT; }
+  function daysBetween(a, b){ return Math.round((b - a) / 86400000); }
+
+  var elM = document.getElementById("mains"),
+      elI = document.getElementById("interview"),
+      elT = document.getElementById("target");
+
+  function num(el, lo, hi, dflt){
+    var v = parseFloat(el.value);
+    if (isNaN(v)) return dflt;
+    return clamp(v, lo, hi);
+  }
+
+  function fmt(v, d){
+    d = (d === undefined) ? 2 : d;
+    return v.toFixed(d);
+  }
+
+  function render(){
+    var m = num(elM, 0, MAX_MAINS, 120),
+        i = num(elI, 0, MAX_INT, 60),
+        t = num(elT, 0, 100, 65);
+
+    var cM = KM_MAINS * m, cI = KM_INT * i, F = finalScore(m, i);
+
+    document.getElementById("rMains").textContent = fmt(m);
+    document.getElementById("rInt").textContent = fmt(i);
+    document.getElementById("cMains").textContent = fmt(cM);
+    document.getElementById("cInt").textContent = fmt(cI);
+    document.getElementById("finalScore").textContent = fmt(F);
+    document.getElementById("totalArith").textContent =
+      "0.4 \u00d7 " + fmt(m) + " + 0.2 \u00d7 " + fmt(i) + " = " + fmt(cM) + " + " + fmt(cI);
+
+    var need = interviewNeeded(m, t);
+    document.getElementById("tgt").textContent = fmt(t);
+    var needEl = document.getElementById("need");
+    var solveEl = document.getElementById("solveLine");
+
+    if (need > MAX_INT){
+      needEl.textContent = "more than 100";
+      solveEl.innerHTML = "A final score of <b>" + fmt(t) + "</b> is out of reach from <b>" + fmt(m) +
+        "</b> in the mains: it would need <b>" + fmt(need) + "</b> in the interview, above the 100-mark maximum. " +
+        "The mains has to carry you further.";
+    } else if (need <= 0){
+      needEl.textContent = "0.00";
+      solveEl.innerHTML = "Your mains alone clears <b>" + fmt(t) + "</b>: <b>" + fmt(cM) +
+        "</b> of the <b>" + fmt(t) + "</b> needed. Every interview mark still adds 0.20.";
+    } else {
+      needEl.textContent = fmt(need);
+      solveEl.innerHTML = "To reach <b>" + fmt(t) + "</b> you need <b>" + fmt(need) + "</b> in the interview.";
+    }
+    document.getElementById("solveArith").textContent =
+      "I = (" + fmt(t) + " \u2212 0.4 \u00d7 " + fmt(m) + ") \u00f7 0.2 = (" + fmt(t) + " \u2212 " +
+      fmt(cM) + ") \u00f7 0.2 = " + fmt(need) +
+      "   \u00b7   check: 0.4 \u00d7 " + fmt(m) + " + 0.2 \u00d7 " + fmt(clamp(need,0,MAX_INT)) + " = " +
+      fmt(finalScore(m, clamp(need,0,MAX_INT)));
+
+    document.getElementById("ratio").textContent = fmt(ratio(), 0) + " : 1";
+    drawGrid(m, i, t);
+  }
+
+  function drawGrid(m, i, t){
+    var mainRows = [80, 100, 120, 140, 160, 180],
+        intCols = [40, 50, 60, 70, 80, 90],
+        html = "<thead><tr><th class='corner'>Mains \\ Interview</th>";
+    intCols.forEach(function(c){ html += "<th>" + c + "</th>"; });
+    html += "</tr></thead><tbody>";
+    mainRows.forEach(function(r){
+      html += "<tr><th class='corner'>" + r + "</th>";
+      intCols.forEach(function(c){
+        var v = finalScore(r, c);
+        var cls = "num";
+        if (Math.abs(r - m) < 0.001 && Math.abs(c - i) < 0.001) cls = "hit";
+        else if (v < t) cls = "lo";
+        else cls = "hi";
+        html += "<td class='" + cls + "'>" + fmt(v, 1) + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody>";
+    document.getElementById("grid").innerHTML = html;
+  }
+
+  function clock(){
+    var now = Date.now();
+    var since = daysBetween(MAINS_DATE, now);
+    var toOA = daysBetween(now, OA_DATE);
+    document.getElementById("since").textContent = (since >= 0 ? since : 0) + (since === 1 ? " day" : " days");
+    document.getElementById("toOA").textContent = (toOA >= 0 ? toOA : 0) + (toOA === 1 ? " day" : " days");
+  }
+
+  // ---- self-test -------------------------------------------------------
+  var out = [], ok = true;
+  function t(name, got, want, tol){
+    var pass = Math.abs(got - want) <= (tol === undefined ? 1e-9 : tol);
+    if (!pass) ok = false;
+    out.push("<div><span class='" + (pass ? "pass" : "fail") + "'>" + (pass ? "PASS" : "FAIL") +
+      "</span>  " + name + " \u2192 <b>" + got + "</b>" + (pass ? "" : " (expected " + want + ")") + "</div>");
+  }
+  t("F(120, 60) = 0.4\u00d7120 + 0.2\u00d760", finalScore(120, 60), 60);
+  t("F(150, 75) = 60 + 15", finalScore(150, 75), 75);
+  t("F(200, 100) = 80 + 20", finalScore(200, 100), 100);
+  t("F(0, 0) = 0", finalScore(0, 0), 0);
+  t("per mains mark = 80 \u00f7 200", KM_MAINS, 0.4);
+  t("per interview mark = 20 \u00f7 100", KM_INT, 0.2);
+  t("one mains mark = 2 interview marks (0.40 \u00f7 0.20)", ratio(), 2);
+  t("I needed for 65 from 120 = (65 \u2212 48) \u00f7 0.2", interviewNeeded(120, 65), 85);
+  t("M needed for 65 with I = 60 = (65 \u2212 12) \u00f7 0.4", mainsNeeded(60, 65), 132.5);
+  t("ceiling on interviews = 4,256 \u00d7 3", 4256 * 3, 12768);
+  t("days 20 Dec 2026 \u2192 30 Jan 2027", daysBetween(MAINS_DATE, OA_DATE), 41);
+
+  document.getElementById("tests").innerHTML =
+    "<div class='h'>" + (ok ? "11 checks \u00b7 all pass" : "checks failed \u2014 do not use the numbers above") + "</div>" +
+    out.join("");
+
+  [elM, elI, elT].forEach(function(el){ el.addEventListener("input", render); });
+  clock();
+  render();
+})();
+</script>
+</body>
+</html>

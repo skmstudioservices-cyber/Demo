@@ -1,0 +1,37 @@
+{
+  "slug": "rrb-po-final-merit-calculator",
+  "title": "RRB PO final merit calculator — what one mains mark is worth",
+  "concept": "RRB PO prelims score card and state cut-offs are out (18 December) — mains is on 20 December and the score display closes on 25 (examstatus)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "examstatus",
+  "target_url_path": "/ibps-rrb-po-2026/final-merit-calculator/",
+  "tier": "T0",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-21",
+  "publish_by": "2026-12-22",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://www.ibps.in/index.php/crp-updates/",
+  "source_date": "2026-12-19",
+  "formula": "F = 0.80 x (M/200) x 100 + 0.20 x (I/100) x 100 = 0.40M + 0.20I, with M the 200-mark mains and I the 100-mark interview; weights 80:20 come from the CRP RRBs-XV notification of 1 Sep 2026, so a mains mark is worth 0.40 final points and an interview mark 0.20 (one mains mark = two interview marks); target solvers I = (T - 0.40M)/0.20 and M = (T - 0.20I)/0.40; derived ceiling on interview calls = 4,256 indicative vacancies x 3",
+  "sample_run": "M = 120, I = 60, T = 65. 0.40 x 120 = 48.00; 0.20 x 60 = 12.00; F = 48.00 + 12.00 = 60.00 out of 100. Interview needed for 65: (65 - 48.00) / 0.20 = 17 / 0.2 = 85.00; back-check 0.40 x 120 + 0.20 x 85 = 48 + 17 = 65.00. Interview-call ceiling 4,256 x 3 = 12,768. All 12 arithmetic assertions re-run in Node on 2026-12-21 against the page's own functions and passed; the same 11 print PASS in the page's self-test block on load.",
+  "self_contained": true,
+  "external_requests": [],
+  "external_request_note": "No fonts, scripts, images or analytics are fetched. The only http URL in the file is the ibps.in anchor in the footer.",
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design_copy": "designs/layouts/rrb-po-final-merit-calculator/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/rrb-po-final-merit-calculator/",
+  "promote": "Copy into examstatus as /ibps-rrb-po-2026/final-merit-calculator/ using the site's Workers+D1 layout and its own tokens, keeping the structure: three-input form, tabulation sheet with per-mark tags, exchange-rate strip, target solver, sensitivity grid, result clock, stated/derived data table, self-test. Add WebApplication + FAQPage + Dataset schema from spec.md section 5. The clock must read its dates from a single config object so the January 2027 result announcement is a one-line edit. Refresh on the day the mains result is declared: replace 'January 2027, tentative' with the declared date, and add the interview call-letter date when IBPS publishes it.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Deliberately contains no state or category cut-off: the card's risk line forbids republishing a coaching-site table, so the prelims gap calculator waits until the IBPS scorecard PDF rows exist.",
+  "refresh_log": [
+    {
+      "date": "2026-12-21",
+      "note": "First build. Chosen as the highest-scored Draft card that was neither overdue nor already built: the 42/45 bank-holiday board and the 41/45 AEO checker already have complete builds on the hub, and the 40/45 repo-rate card's window closed on 4 December. Mains moved from 'two days away' to 'held on 20 December', so the build pivoted from a days-to-mains clock and a cut-off gap calculator to the 80:20 exchange rate, which is arithmetic the notification supports and nobody in the cluster publishes."
+    }
+  ]
+}
