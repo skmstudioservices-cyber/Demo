@@ -1,7 +1,7 @@
 # Anthropic will block Claude from LLM-pretraining work - the model-refusal ledger no portfolio site can host (WEAK)
 
 **Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 1/10 · **Tier:** T0 · **Window:** 3 days
-**Notion card:** https://app.notion.com/p/43cd732a925f8158a42fff37963eff0a
+**Notion card:** https://app.notion.com/p/43cd732a925f8167a04ef8b17473618d
 **Source trend:** https://news.ycombinator.com/front?day=2026-12-19
 
 ## Where it would live

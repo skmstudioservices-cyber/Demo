@@ -1,7 +1,7 @@
 # From 1 January 2027 you get 10 days to change your mind after handing your car to a dealer - Form 29C (rtoofficernearme)
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 365 days
-**Notion card:** https://app.notion.com/p/43cd732a925f81f6aff1fb42aa1ba55a
+**Notion card:** https://app.notion.com/p/43cd732a925f81e6abcacac025e23a4b
 **Source trend:** https://www.ndtv.com/india-news/rule-changes-from-january-1-2027-bank-alerts-sim-binding-and-other-updates-12477486
 
 ## Where it would live

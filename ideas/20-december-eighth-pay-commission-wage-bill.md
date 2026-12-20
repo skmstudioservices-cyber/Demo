@@ -1,7 +1,7 @@
 # The Eighth Pay Commission could add up to 1% of GDP to the wage bill - and no portfolio site can host a pay calculator (NEW NICHE)
 
 **Verdict:** PARK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T4 · **Window:** 365 days
-**Notion card:** https://app.notion.com/p/43cd732a925f812c8a7ef13844b0deca
+**Notion card:** https://app.notion.com/p/43cd732a925f81749062c281a1b185b4
 **Source trend:** https://www.magzter.com/hi/IN/ITV-Network/The-Business-Guardian---Mumbai/Newspaper/2624483
 
 ## Where it would live
