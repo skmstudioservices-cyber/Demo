@@ -1,0 +1,28 @@
+{
+  "slug": "belated-itr-cost-clock",
+  "title": "Belated ITR cost calculator — what 31 December 2026 actually costs",
+  "concept": "The 31 December clock — belated ITR late fee and 234A interest, computed (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/belated-itr-cost-clock/",
+  "tier": "T2",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-20",
+  "publish_by": "2026-12-26",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.moneycontrol.com/news/business/personal-finance/december-31-is-last-date-to-file-belated-itr-for-ay-2026-27-revise-returns-without-fee-what-taxpayers-need-to-know-14100070.html",
+  "source_date": "2026-12-19",
+  "formula": "fee = 0 if filing <= due else (1000 if total_income <= 500000 else 5000); base = floor(max(0, tax - paid_before_due)/100)*100; M = (Yf-Ys)*12 + (Mf-Ms) + 1 over [due+1, filing]; interest = round_to_10(base * 0.01 * M); total = fee + interest; 234-I = 1000/5000 on the same slab for a revision filed 1 Jan - 31 Mar 2027; belated filing date capped at 2026-12-31",
+  "sample_run": "Total income Rs 12,00,000; tax on it Rs 1,20,000; paid before the 31 Jul 2026 due date Rs 90,000; filing 31 Dec 2026. Base = 1,20,000 - 90,000 = 30,000 (already a multiple of 100). Months = Aug, Sep, Oct, Nov, Dec = 5, so (2026-2026)*12 + (12-8) + 1 = 5. Interest = 30,000 x 1% x 5 = 1,500 (already a multiple of 10). Fee = 5,000 because income exceeds Rs 5,00,000. Total = 5,000 + 1,500 = Rs 6,500. Filing 30 Nov instead: 4 months, interest 1,200, total Rs 6,200 (the monthly tick is Rs 300). Revision on 31 Mar 2027: months 8, interest 2,400, s.234-I fee 5,000, total Rs 7,400, i.e. Rs 900 more than filing by 31 Dec. All 13 checks re-run through the page's own compute() in Node on 2026-12-20: 13 of 13 PASS, and the same 13 print PASS in the page's self-test block on load.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html into skmtools as /tools/belated-itr-cost-clock/ in the site's own stack, keeping this design. Add WebApplication + FAQPage + BreadcrumbList schema (spec section 7). Set a cron to flip the page to its 234-I mode at 00:00 IST on 1 Jan 2027, then fork /tools/revised-itr-234i-clock/ from the same compute() for the January-March window.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Section references must stay beside every rupee figure; the page computes statutory arithmetic and must never phrase a 'you should file' recommendation."
+}

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What a belated ITR actually costs on 31 December 2026</h2><span class="pill">staging</span></div>
+      <p class="concept">The 31 December clock &mdash; belated ITR late fee and 234A interest, computed (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/belated-itr-cost-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-26 &middot; hard stop 2026-12-31, then the page must flip to its s.234-I mode</dd></div>
+        <div><dt>Computes</dt><dd>fee = 0 if filing &le; due else (1000 if total_income &le; 500000 else 5000) &middot; base = floor(max(0, tax &minus; paid_before_due) &divide; 100) &times; 100 &middot; M = (Yf&minus;Ys)&times;12 + (Mf&minus;Ms) + 1 over [due+1, filing] &middot; interest = round_to_10(base &times; 1% &times; M) &middot; total = fee + interest &middot; 234-I = 1000/5000 on the same slab for a revision filed 1 Jan &ndash; 31 Mar 2027</dd></div>
+        <div><dt>Sample</dt><dd>Income ₹12,00,000, tax ₹1,20,000, paid ₹90,000 before the 31 Jul 2026 due date, filing 31 Dec 2026. Base 30,000; months Aug&ndash;Dec = <b>5</b>; interest 30,000 &times; 1% &times; 5 = <b>₹1,500</b>; fee <b>₹5,000</b>; total <b>₹6,500</b>. Filing 30 Nov &rarr; 4 months, <b>₹6,200</b> (the monthly tick is ₹300). Revision on 31 Mar 2027 &rarr; 8 months, ₹2,400 + ₹5,000 = <b>₹7,400</b>, ₹900 more. All 13 checks re-run through the page's own <code>compute()</code> in Node on 20 Dec 2026: <b>13 of 13 PASS</b>, and the same 13 print PASS in the page's self-test block on load.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/belated-itr-cost-clock/">Open build</a>
+        <a href="/builds/tools/belated-itr-cost-clock/spec.md">Spec</a>
+        <a href="/builds/tools/belated-itr-cost-clock/draft.md">Draft</a>
+        <a href="/builds/tools/belated-itr-cost-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Will your PM Surya Ghar application be archived?</h2><span class="pill">staging</span></div>
       <p class="concept">PM Surya Ghar stopped taking applications &mdash; the queue nobody in the portfolio can track (NEW NICHE: rooftop solar, hosted on skmtools)</p>
       <dl>
