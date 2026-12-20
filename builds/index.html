@@ -1496,17 +1496,22 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
-      <div class="card-head"><h2>Eleven bathing days, 26 to go &mdash; the Haridwar Kumbh 2027 snan board</h2><span class="pill">staging</span></div>
+      <div class="card-head"><h2>Eleven bathing days, 25 to go &mdash; the Haridwar Kumbh 2027 snan board</h2><span class="pill">staging</span></div>
       <p class="concept">Haridwar Kumbh 2027 snan calendar &mdash; which of the eleven days to travel on, and how to reach Har Ki Pauri (templesnearme)</p>
       <dl>
         <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T2 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>templesnearme</code> &rarr; <code>/haridwar/kumbh-2027-snan-dates/</code>, with eleven date sub-pages</dd></div>
         <div><dt>Window</dt><dd>publish by 2027-01-11 &middot; hard stop 2027-04-20 (mela closes)</dd></div>
-        <div><dt>Computes</dt><dd>days to the next snan from the eleven official dates &mdash; 26 days from 19 Dec 2026 to 14 Jan 2027; days-away per row; 4 Amrit Snans of 11; mela length 96 days (14 Jan &rarr; 20 Apr). All derived from the date array, none typed in.</dd></div>
-        <div><dt>Source</dt><dd>Official Haridwar Kumbh 2027 site, Snan and Events, checked 16 Oct 2026 &middot; PTI via Business Standard, 15 Apr 2026 &middot; KumbhMela.info check, 13 Nov 2026</dd></div>
+        <div><dt>Computes</dt><dd>the depart-by hour: <code>depart_by = 05:00 IST on the snan date &minus; (your travel hours + buffer)</code>, buffer 14 h for an Amrit Snan and 6 h otherwise; then arrival date, last usable day, and every snan inside your stay. 6 Mar 2027 with 5.5 h of travel and 4 nights &rarr; leave by <code>Fri 05 Mar 2027 09:30 IST</code>, 76 days away, 2 snans covered (6 and 8 Mar). Plus days-away per row, gaps between consecutive days (23, 5, 9, 14, 2, 7, 23, 7, 1, 5), 4 Amrit Snans of 11, and mela length 96 days. All derived from the date array, none typed in.</dd></div>
+        <div><dt>Source</dt><dd>Official Haridwar Kumbh 2027 site, Snan and Events, checked 19 Dec 2026 &middot; PTI via Business Standard, 15 Apr 2026 &middot; KumbhMela.info check, 13 Nov 2026</dd></div>
         <div><dt>Risk</dt><dd>Dates are provisional &mdash; no dated government notice found. No crowd-size, crowd-safety or death framing.</dd></div>
       </dl>
-      <p class="links"><a class="primary" href="/builds/trackers/haridwar-kumbh-snan-board/">Open prototype</a><a href="https://app.notion.com/p/43bd732a925f8106bcb0c131b6132bd8">Notion card</a></p>
+      <p class="links"><a class="primary" href="/builds/trackers/haridwar-kumbh-snan-board/">Open prototype</a>
+        <a href="/builds/trackers/haridwar-kumbh-snan-board/spec.md">Spec</a>
+        <a href="/builds/trackers/haridwar-kumbh-snan-board/draft.md">Draft</a>
+        <a href="/builds/trackers/haridwar-kumbh-snan-board/meta.json">meta.json</a>
+        <a href="/designs/layouts/haridwar-kumbh-snan-board/preview.html">Design</a>
+        <a href="https://app.notion.com/p/43bd732a925f8106bcb0c131b6132bd8">Notion card</a></p>
     </article>
 
     <article class="card">

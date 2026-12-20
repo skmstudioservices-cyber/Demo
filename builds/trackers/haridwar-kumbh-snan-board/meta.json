@@ -1,0 +1,28 @@
+{
+  "slug": "haridwar-kumbh-snan-board",
+  "title": "Eleven bathing days, 25 to go — the Haridwar Kumbh 2027 snan board",
+  "concept": "Haridwar Kumbh 2027 — 11 snan days from 14 January, and the 26-day clock to the first one (templesnearme)",
+  "status": "staging",
+  "build_type": "trackers",
+  "target_site": "templesnearme",
+  "target_url_path": "/haridwar/kumbh-2027-snan-dates/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-20",
+  "publish_by": "2027-01-11",
+  "hard_stop": "2027-04-20",
+  "source_trend": "https://haridwarkumbh.uk.gov.in/",
+  "source_date": "2026-12-19",
+  "formula": "days_away(s) = (s - today) / 86400000, whole days with both dates at 00:00. gap(i) = days_away(SNANS[i]) - days_away(SNANS[i-1]). buffer B = 14 h for an Amrit Snan, 6 h otherwise. reach_by = 05:00 IST on the snan date. depart_by = reach_by - (travel_hours + B). arrival_date = IST calendar date of (depart_by + travel_hours). last_day = arrival_date + nights. covered = every snan with arrival_date <= s <= last_day.",
+  "sample_run": "Inputs: snan 2027-03-06 (Mahashivratri, Amrit Snan), travel 5.5 h, nights 4, today 2026-12-20. B = 14 h. reach_by = 06 Mar 2027 05:00 IST. depart_by = 05:00 - (5.5 + 14) = 05:00 - 19.5 h = Fri 05 Mar 2027 09:30 IST. days to snan = 76; days until you must leave = 75. arrival = 09:30 + 5.5 h = 15:00 IST 05 Mar 2027, so arrival_date = 05 Mar. last_day = 05 Mar + 4 nights = 09 Mar 2027. covered = 06 Mar (Mahashivratri) and 08 Mar (Phalguna Amavasya) = 2 of 11 bathing days, 2 of 4 Amrit Snans. Second run: snan 2027-01-14 (ordinary, B = 6 h) -> depart_by Wed 13 Jan 2027 17:30 IST, 25 days to the snan, 24 days to leave.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port into templesnearme's Astro template as /haridwar/kumbh-2027-snan-dates/ with the eleven dates in a content collection so the dated-notice watch edits one file. Keep the depart-by clock client-side. Add the eleven date sub-pages only after the main page has an impression, reusing the same clock with the date preselected.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
