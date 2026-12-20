@@ -53,3 +53,9 @@ None that can be published. The police statement is the only sourced fact and it
 ## Risk
 
 High. Defamation exposure from repeating unproven allegations against unnamed accused, plus the appearance of exploiting a crime. Report nothing; build nothing.
+
+## Re-read — 21 December 2026 (radar run, same record updated, no duplicate)
+
+The number moved twice inside 48 hours, which is the cleanest possible argument for the kill. On 20 December the bank restored **Rs 86.14 crore** to the Mukhya Mantri Gram Sadak Yojana account and **Rs 3.92 crore** to BCCI — Rs 90.06 crore in all — and both account holders reported no loss (PTI via Free Press Journal, 20 Dec 2026). The fraud itself was **1,113 transactions** to beneficiaries across **57 banks**, routed through about **11,000 accounts**, between 14 and 17 December (The Hindu, 20 Dec 2026).
+
+So a page built on Saturday's Rs 92 crore "loss" would have been wrong by Sunday night, and the "who lost money" spine does not exist. Score **15 → 17** for the sharper, better-sourced numbers; **revival stays 0**. The fix line is unchanged and now stronger: the only reusable asset is a generic "check your own account for unauthorised debits" checklist built from RBI's own circulars, and that needs a banking-safety host the portfolio does not have.

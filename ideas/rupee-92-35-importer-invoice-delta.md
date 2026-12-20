@@ -66,3 +66,11 @@ https://timesofindia.indiatimes.com/business/india-business/rupee-gains-nearly-3
 ## Refresh — 2 December 2026 (radar run, same card updated, no duplicate)
 
 The rupee opened at 92.68 and weakened 38 paise to 92.80, then traded **92.92–93.02** intraday — its first session above 93 since the May 2026 low of 96.96 (TOI live blog, 2 Dec 2026; HinduBusinessLine, 2 Dec 2026 14:08 IST). The delta table now runs 92.40 → 93.02. Still **WEAK**: no importer or markets site to host it. Score moved 24 → 26, window 3 days. Notion card updated in place.
+
+## Refresh — 21 December 2026 (radar run, same record updated, no duplicate)
+
+The premise has moved 2.6% since this record was written. USD/INR was at **94.7850** on 21 December 2026, down about **2% in a week**, with traders reporting the RBI sold dollars in both the onshore and offshore markets; the RBI did not comment (GMT8 wire, 21 Dec 2026). The rupee breached 95 for the first time on 14 December, hitting a record 95.12 (Economic Times via InvestSights, 14 Dec 2026), against 92.35 when the record was opened.
+
+What that does to the score: **26 → 31** (heat and window both up; the arithmetic is live rather than three days stale) and **revival 3 → 4**. What it does not change is the fix line: there is still no markets or import-costing property, so no domain in the portfolio has standing to rank for "usd to inr". The card moved WEAK → **PARK**, not BUILD NEXT, for exactly that reason.
+
+Revisit after: **30 June 2027**, or the day a markets property is registered, whichever comes first. If one is, this is a five-hour first tool on it: one USD input, one date picker, one table of RBI reference rates.
