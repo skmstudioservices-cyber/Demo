@@ -20,7 +20,7 @@ test('Near Me directory keeps its canonical and finder destinations', async () =
   }
 });
 
-test('all section dashboards load the shared navigation', async () => {
+test('Ideas route is a real page backed by the existing JSON data', async () => {\n  const html = await read('../ideas/index.html');\n  assert.match(html, /<html lang="en">/i);\n  assert.ok(html.includes('/ideas/ideas.json'));\n  assert.ok(html.includes('/js/ideas-library.js'));\n});\n\ntest('all section dashboards load the shared navigation', async () => {
   for (const path of ['../builds/index.html', '../designs/index.html', '../audits/index.html', '../analytics/index.html']) {
     const html = await read(path);
     assert.ok(html.includes('/js/lab-nav.js'), `shared nav missing from ${path}`);
