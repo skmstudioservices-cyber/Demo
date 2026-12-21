@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Google says 4 h 40 m. At 50 m visibility it does not.</h2><span class="pill">staging</span></div>
+      <p class="concept">The fog leave-by clock &mdash; the corridor, today&rsquo;s visibility and the time you must leave. 184 departures were delayed and 33 cancelled at IGI by 11:00 on 17 December, and 62 flights on 21 December with visibility at 400 m (CNBC TV18, 17 Dec; Hindustan Times, 21 Dec 2026) (restareanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>restareanearme</code> &rarr; <code>/fog-leave-by-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2026-12-31 (IMD very dense fog warning runs to 25 December)</dd></div>
+        <div><dt>Computes</dt><dd>v_free = d &divide; (t &divide; 60); v_cap(V) = 90 km/h above 200 m, 40 + (V &minus; 50) &divide; 3 between 50 and 200 m, 0.8 &times; V (floor 10 km/h) below 50 m; fog minutes = d &divide; min(v_free, v_cap) &times; 60; leave-by = deadline &minus; fog minutes &minus; stops &times; minutes per stop &minus; 15. The 200 m threshold is TRL LR958; the 90 km/h ceiling and the 40 km/h floor at 50 m are the model&rsquo;s, and sit below the 64 km/h a dry-road stopping-distance solve allows at 50 m</dd></div>
+        <div><dt>Sample</dt><dd>Delhi&ndash;Jaipur, 274 km, Google 280 min, 50 m visibility, one 20-minute stop, leave 05:00, deadline 12:30: normal speed 274 &divide; 4.6667 = <b>58.71 km/h</b>, cap <b>40 km/h</b>, drive <b>411.0 min</b>, extra <b>131 min = 2 h 11 m</b>, leave-by <b>05:04</b>, arrival <b>12:11</b>, stops that fit <b>1 of 1</b>. Re-run in Node against the page&rsquo;s own <code>cap()</code> on 2026-12-22.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-leave-by-clock/">Open build</a>
+        <a href="/builds/tools/fog-leave-by-clock/spec.md">Spec</a>
+        <a href="/builds/tools/fog-leave-by-clock/draft.md">Draft</a>
+        <a href="/builds/tools/fog-leave-by-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>₹92.5 crore gone, ₹2.5 crore back &mdash; the golden-hour board</h2><span class="pill">staging</span></div>
       <p class="concept">The golden hour &mdash; &#8377;92.5 crore siphoned, &#8377;2.5 crore returned: the first-60-minutes board (policestationsnearme)</p>
       <dl>
@@ -1836,4 +1851,5 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/redesigns/evchargers-nearme-redesign/meta.json">meta.json</a></p>
     </article>
 <footer>Convention: <a href="/builds/README.md">builds/README.md</a> · new build template: <a href="/builds/_template/">_template/</a>. The old <code>/prototypes/</code> URL redirects here.</footer>
-</div></body></html>
+</div><script src="/js/lab-nav.js"></script>
+</body></html>
