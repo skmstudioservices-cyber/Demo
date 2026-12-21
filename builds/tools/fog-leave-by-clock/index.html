@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The fog leave-by clock — how much earlier to leave when visibility drops</title>
+<meta name="description" content="Enter a corridor and the visibility outside. The clock returns the leave-by time, the extra minutes the fog adds, and how many stops still fit before you are late.">
+<style>
+:root{
+  --bg:#f6f2ea; --surface:#fffdf8; --surface-2:#efe9dc; --ink:#1c1b18; --dim:#6d6659;
+  --rule:#e0d7c6; --amber:#b45309; --amber-soft:#f8e7cf; --clear:#0f6b5c; --clear-soft:#dfeee9;
+  --stop:#8a1c1c; --stop-soft:#f6dede;
+  --display:"Instrument Serif","Iowan Old Style",Charter,Georgia,serif;
+  --body:"IBM Plex Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131311; --surface:#1b1a17; --surface-2:#242320; --ink:#f1ece1; --dim:#a49b8b;
+    --rule:#332f28; --amber:#e39a4a; --amber-soft:#3a2a17; --clear:#5fc3ad; --clear-soft:#14302b;
+    --stop:#e0837f; --stop-soft:#361d1c;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(180,83,9,.09), transparent 70%),
+    radial-gradient(700px 380px at 96% 0%, rgba(15,107,92,.07), transparent 72%),
+    var(--bg);
+  color:var(--ink); font:16px/1.6 var(--body); -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:34px 0 14px}
+h1{font:400 clamp(2rem,4.6vw,3.2rem)/1.05 var(--display);letter-spacing:-.015em;margin:0 0 14px}
+h1 em{font-style:italic;color:var(--amber)}
+.lede{font-size:1.06rem;color:var(--dim);max-width:66ch;margin:0}
+.rule{height:1px;background:var(--rule);margin:30px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:22px 22px 24px;min-width:0}
+.panel--hero{border-color:var(--amber);box-shadow:0 1px 0 var(--rule),0 18px 40px -32px rgba(28,27,24,.55)}
+.label{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field > span{display:block;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+input[type=number],input[type=time],select{
+  width:100%;font:500 15px/1 var(--mono);color:var(--ink);background:var(--surface-2);
+  border:1px solid var(--rule);border-radius:2px;padding:11px 12px;min-width:0;
+}
+input[type=range]{width:100%;accent-color:var(--amber);margin:4px 0 0}
+.presets{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.presets button{
+  font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:8px 10px;
+}
+.presets button:hover{border-color:var(--amber);color:var(--amber)}
+.presets button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.readout{font:500 13px/1.5 var(--mono);color:var(--dim);margin-top:2px}
+.big{font:400 clamp(2.4rem,6vw,3.4rem)/1 var(--display);letter-spacing:-.02em;margin:0}
+.big small{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:block;margin-top:10px}
+.band{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:2px;margin-bottom:16px}
+.band--none,.band--shallow{background:var(--clear-soft);color:var(--clear)}
+.band--moderate{background:var(--amber-soft);color:var(--amber)}
+.band--dense,.band--vdense{background:var(--stop-soft);color:var(--stop)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.86rem}
+tr:last-child td{border-bottom:0}
+.note{font-size:.86rem;color:var(--dim);margin:14px 0 0}
+.note strong{color:var(--ink);font-weight:600}
+.formula{font:500 12.5px/1.75 var(--mono);background:var(--surface-2);border-left:2px solid var(--amber);
+  padding:14px 16px;border-radius:0 2px 2px 0;overflow-wrap:break-word;white-space:pre-wrap}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 34px;font-size:.92rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:var(--amber-soft);color:var(--amber);font:600 11px/22px var(--mono);text-align:center}
+.steps li b{font-family:var(--mono);font-size:.88rem}
+h2{font:400 1.5rem/1.2 var(--display);letter-spacing:-.01em;margin:0 0 12px}
+h3{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.96rem}
+details p{margin:10px 0 0;color:var(--dim);font-size:.92rem}
+.src{font-size:.82rem;color:var(--dim);line-height:1.55}
+.src a{color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber-soft)}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--dim)}
+.warn{background:var(--stop-soft);color:var(--stop);border-radius:2px;padding:12px 14px;font-size:.9rem;margin-top:14px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="kicker">Fog leave-by clock · winter 2026–27 · staging build</p>
+<h1>Google says 4 h 40 m. At <em>50 m visibility</em> it does not.</h1>
+<p class="lede">Set the corridor and the visibility outside. The clock returns the time you have to leave, the minutes the fog adds to the drive, and how many rest stops still fit before you are late. It runs entirely in this page.</p>
+
+<div class="rule"></div>
+
+<div class="grid">
+
+  <!-- INPUT -->
+  <section class="panel">
+    <p class="label">Inputs</p>
+
+    <div class="presets" id="presets">
+      <button type="button" data-d="274" data-t="280" data-name="Delhi–Jaipur (NH-48 / NE-4)" aria-pressed="true">Delhi–Jaipur</button>
+      <button type="button" data-d="233" data-t="200" data-name="Delhi–Agra (Yamuna Expressway)" aria-pressed="false">Delhi–Agra</button>
+      <button type="button" data-d="" data-t="" data-name="Your own route" aria-pressed="false">Your own route</button>
+    </div>
+
+    <div class="two">
+      <label class="field"><span>Distance (km)</span>
+        <input id="dist" type="number" min="1" max="2000" step="1" value="274">
+      </label>
+      <label class="field"><span>Normal drive time (min)</span>
+        <input id="base" type="number" min="10" max="1440" step="5" value="280">
+      </label>
+    </div>
+
+    <div class="field">
+      <span>Visibility right now — <b id="visOut">50</b> m</span>
+      <input id="vis" type="range" min="0" max="1000" step="10" value="50">
+      <p class="readout" id="bandText">Dense fog (IMD: 50–199 m)</p>
+    </div>
+
+    <div class="two">
+      <label class="field"><span>You leave at</span>
+        <input id="depart" type="time" value="05:00">
+      </label>
+      <label class="field"><span>You must arrive by</span>
+        <input id="arrive" type="time" value="12:30">
+      </label>
+    </div>
+
+    <div class="two">
+      <label class="field"><span>Rest stops planned</span>
+        <input id="stops" type="number" min="0" max="6" step="1" value="1">
+      </label>
+      <label class="field"><span>Minutes per stop</span>
+        <input id="stopMin" type="number" min="0" max="120" step="5" value="20">
+      </label>
+    </div>
+
+    <p class="note">The two corridors carry published road distances and a normal drive time. The clock caps your average speed at what the visibility allows — it never raises it.</p>
+  </section>
+
+  <!-- OUTPUT -->
+  <section class="panel panel--hero">
+    <p class="label">Output</p>
+    <span class="band band--dense" id="bandPill">Dense fog</span>
+    <p class="big" id="leaveBy">04:41<small>Latest safe leave-by time</small></p>
+    <p class="readout" id="verdict">—</p>
+
+    <table aria-label="Computed drive time">
+      <thead><tr><th>Measure</th><th class="num">Value</th></tr></thead>
+      <tbody id="rows">
+        <tr><td>Normal drive time (no fog)</td><td class="num" id="r0">—</td></tr>
+        <tr><td>Fog-capped drive time</td><td class="num" id="r1">—</td></tr>
+        <tr><td>Extra minutes the fog adds</td><td class="num" id="r2">—</td></tr>
+        <tr><td>Arrival if you leave at the set time</td><td class="num" id="r3">—</td></tr>
+        <tr><td>Stops that still fit before your deadline</td><td class="num" id="r4">—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="warn hide" id="warn"></div>
+  </section>
+</div>
+
+<div class="rule"></div>
+
+<h2>Arrival at 50 m, 100 m and 200 m — same departure</h2>
+<p class="note" style="margin-bottom:12px">The three visibility bands the IMD forecast is written in. Departure held at the time you set above.</p>
+<table aria-label="Arrival by visibility band">
+  <thead><tr><th>Visibility</th><th>IMD band</th><th class="num">Speed cap</th><th class="num">Drive time</th><th class="num">Arrival</th><th class="num">vs normal</th></tr></thead>
+  <tbody id="bandRows"></tbody>
+</table>
+
+<div class="rule"></div>
+
+<div class="grid">
+  <section class="panel">
+    <p class="label">The formula</p>
+    <div class="formula">v_free = distance ÷ (normal minutes ÷ 60)
+
+v_cap(V) = 90                       if V ≥ 200 m
+         = 40 + (V − 50) ÷ 3        if 50 ≤ V &lt; 200 m
+         = 0.8 × V                  if V &lt; 50 m   (floor 10 km/h)
+
+v_use    = min(v_free, v_cap)
+fog_min  = distance ÷ v_use × 60
+extra    = fog_min − normal_min
+arrival  = depart + fog_min + stops × minutes_per_stop
+leave_by = deadline − fog_min − stops × minutes_per_stop − 15</div>
+    <p class="note"><strong>Weights.</strong> The 90 km/h ceiling applies above 200 m because the TRL motorway study found traffic speeds essentially unaffected until meteorological visual range falls below about 200 m. Below 200 m the cap falls linearly to 40 km/h at 50 m — 40 is our calibration, and it sits deliberately under the 64 km/h that a dry-road stopping-distance calculation allows at 50 m with a 1.5 s reaction time and μ = 0.7. Below 50 m the cap scales straight down to 10 km/h. The 15-minute arrival buffer is ours.</p>
+  </section>
+
+  <section class="panel">
+    <p class="label">How the number is built</p>
+    <ol class="steps">
+      <li><b>Your normal speed</b> is Google's own time, not the speed limit. 274 km in 280 min is 58.7 km/h, traffic included.</li>
+      <li><b>The fog cap</b> is the fastest average the visibility supports. At 50 m it is 40 km/h, so the 58.7 km/h plan is no longer available.</li>
+      <li><b>Extra minutes</b> are the difference, not a delay estimate. 411 − 280 = 131 minutes.</li>
+      <li><b>Leave-by</b> subtracts the fog drive, your stops and a 15-minute buffer from the deadline.</li>
+    </ol>
+    <p class="note">Stops are the point of this page: a fog drive is a slower drive with more of them, and the clock tells you how many still fit.</p>
+  </section>
+</div>
+
+<div class="rule"></div>
+
+<h2>What the clock is built on</h2>
+<table aria-label="Sources">
+  <thead><tr><th>Input</th><th>Value used</th><th>Source and date</th></tr></thead>
+  <tbody>
+    <tr><td>IMD fog bands</td><td>&lt;50 very dense · 50–199 dense · 200–499 moderate · 500–999 shallow · ≥1000 none</td><td class="src">Hindustan Times, 21 Dec 2026, quoting IMD visibility data</td></tr>
+    <tr><td>Delhi–Jaipur distance</td><td>274 km</td><td class="src">TravelAdda highway toll guide, 12 Nov 2026</td></tr>
+    <tr><td>Delhi–Agra distance</td><td>233 km (Yamuna Expressway)</td><td class="src">TravelAdda, 12 Nov 2026</td></tr>
+    <tr><td>Speed unaffected above 200 m</td><td>TRL LR958 motorway fog study</td><td class="src">Transport and Road Research Laboratory, UK</td></tr>
+    <tr><td>Observed disruption, 17 Dec 2026</td><td>184 departures delayed, 33 cancelled by 11:00; RVR 1,600–2,000 m</td><td class="src">CNBC TV18, 17 Dec 2026; The Daily Jagran, 17 Dec 2026</td></tr>
+    <tr><td>Observed disruption, 21 Dec 2026</td><td>Visibility 400 m at 02:30, 500 m at 05:30 (Safdarjung); 62 flights delayed</td><td class="src">Hindustan Times, 21 Dec 2026</td></tr>
+    <tr><td>IMD warning window</td><td>Very dense fog East UP 20–25 Dec; Bihar to 25 Dec; WB–Sikkim 21–23 Dec</td><td class="src">Business Today, 20 Dec 2026</td></tr>
+  </tbody>
+</table>
+
+<div class="rule"></div>
+
+<h2>Questions</h2>
+<details open><summary>Is this a forecast?</summary><p>No. It takes the visibility you type in — from the IMD bulletin, the airport reading or your own eyes — and returns arithmetic. When the number changes, change the slider.</p></details>
+<details><summary>Why is 200 m free and 50 m so expensive?</summary><p>Because the speed cap is not linear in visibility. Between 200 m and 50 m it falls from 90 km/h to 40 km/h; below 50 m it keeps falling. A drive that is only slightly slower at 200 m is more than double at 50 m.</p></details>
+<details><summary>Does this tell me a road is safe?</summary><p>No. It never says a road is safe, and it never raises your speed above what you entered. If visibility is under 50 m, the honest answer is to not drive.</p></details>
+<details><summary>Where do the rest stops come from?</summary><p>Not yet in this build. The corridor tables with distance, open-from time, toilets and free/paid are the next step, pulled from OpenStreetMap <code>opening_hours</code> on the four corridors. Until then the clock tells you how many stops fit, not which ones are open at 06:00.</p></details>
+
+<footer>
+  Staging build for restareanearme. Sources are named and dated on this page; the speed cap is a stated model, not a measurement. Never states that a road is safe.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  function band(v){
+    if (v >= 1000) return {key:"none",  label:"No fog",        imd:"IMD: 1,000 m and above"};
+    if (v >= 500)  return {key:"shallow",label:"Shallow fog",  imd:"IMD: 500–999 m"};
+    if (v >= 200)  return {key:"moderate",label:"Moderate fog",imd:"IMD: 200–499 m"};
+    if (v >= 50)   return {key:"dense",  label:"Dense fog",    imd:"IMD: 50–199 m"};
+    return           {key:"vdense", label:"Very dense fog", imd:"IMD: below 50 m"};
+  }
+
+  function cap(v){
+    if (v >= 200) return 90;
+    if (v >= 50)  return 40 + (v - 50) / 3;
+    return Math.max(10, 0.8 * v);
+  }
+
+  function hhmm(mins){
+    var m = ((Math.round(mins) % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  function mins(t){
+    var p = (t || "00:00").split(":");
+    return parseInt(p[0],10) * 60 + parseInt(p[1],10);
+  }
+  function dur(m){
+    var sign = m < 0 ? "−" : "+";
+    m = Math.abs(Math.round(m));
+    var h = Math.floor(m / 60), mm = m % 60;
+    if (h === 0) return sign + mm + " min";
+    return sign + h + " h " + (mm < 10 ? "0" : "") + mm + " m";
+  }
+
+  var state = {name:"Delhi–Jaipur (NH-48 / NE-4)"};
+
+  function compute(d, base, v, stops, stopMin){
+    var vFree = d / (base / 60);
+    var vCap = cap(v);
+    var vUse = Math.min(vFree, vCap);
+    var fogMin = d / vUse * 60;
+    return {vFree:vFree, vCap:vCap, vUse:vUse, fogMin:fogMin, extra:fogMin - base};
+  }
+
+  function render(){
+    var d = parseFloat($("dist").value) || 1;
+    var base = parseFloat($("base").value) || 60;
+    var v = parseFloat($("vis").value);
+    var stops = Math.max(0, parseInt($("stops").value, 10) || 0);
+    var stopMin = Math.max(0, parseInt($("stopMin").value, 10) || 0);
+    var depart = mins($("depart").value);
+    var deadline = mins($("arrive").value);
+
+    var b = band(v);
+    var r = compute(d, base, v, stops, stopMin);
+    var stopTotal = stops * stopMin;
+    var leaveBy = deadline - r.fogMin - stopTotal - 15;
+    var arrival = depart + r.fogMin + stopTotal;
+    var fit = Math.floor((deadline - depart - r.fogMin) / (stopMin || 1));
+
+    $("visOut").textContent = v;
+    $("bandText").textContent = b.label + " (" + b.imd + ")";
+    $("bandPill").textContent = b.label;
+    $("bandPill").className = "band band--" + b.key;
+    $("leaveBy").innerHTML = hhmm(leaveBy) + "<small>Latest safe leave-by time</small>";
+
+    var slack = deadline - arrival;
+    $("verdict").textContent = "Normal speed " + r.vFree.toFixed(1) + " km/h · fog cap " + r.vCap.toFixed(1) +
+      " km/h · you drive at " + r.vUse.toFixed(1) + " km/h. " +
+      (slack >= 0 ? "Arrives " + Math.round(slack) + " min early." : "Arrives " + Math.round(-slack) + " min late.");
+
+    $("r0").textContent = base + " min";
+    $("r1").textContent = Math.round(r.fogMin) + " min";
+    $("r2").textContent = dur(r.extra);
+    $("r3").textContent = hhmm(arrival);
+    $("r4").textContent = Math.max(0, fit) + " of " + stops;
+
+    var w = $("warn");
+    if (v < 50) {
+      w.textContent = "Below 50 m the cap is a crawl. This page will not tell you a road is safe at this visibility — the honest answer is to delay the drive.";
+      w.classList.remove("hide");
+    } else if (v < 200) {
+      w.textContent = "Dense fog: the cap is below 90 km/h and falling as visibility drops. Add the minutes to your plan before you set off.";
+      w.classList.remove("hide");
+    } else { w.classList.add("hide"); }
+
+    var rows = "", bands = [50, 100, 200];
+    for (var i = 0; i < bands.length; i++){
+      var vv = bands[i], bb = band(vv), rr = compute(d, base, vv, stops, stopMin);
+      rows += "<tr><td>" + vv + " m</td><td>" + bb.label + "</td><td class='num'>" +
+        rr.vCap.toFixed(1) + " km/h</td><td class='num'>" + Math.round(rr.fogMin) + " min</td><td class='num'>" +
+        hhmm(depart + rr.fogMin + stopTotal) + "</td><td class='num'>" + dur(rr.extra) + "</td></tr>";
+    }
+    $("bandRows").innerHTML = rows;
+  }
+
+  var btns = $("presets").querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", "false");
+      this.setAttribute("aria-pressed", "true");
+      state.name = this.getAttribute("data-name");
+      var dd = this.getAttribute("data-d"), tt = this.getAttribute("data-t");
+      if (dd) { $("dist").value = dd; $("base").value = tt; }
+      render();
+    });
+  }
+
+  var fields = ["dist","base","vis","stops","stopMin","depart","arrive"];
+  for (var k = 0; k < fields.length; k++){
+    $(fields[k]).addEventListener("input", render);
+    $(fields[k]).addEventListener("change", render);
+  }
+
+  render();
+
+  /* exposed for checking the arithmetic outside the page */
+  window.FogClock = {cap: cap, band: band, compute: compute, state: state};
+})();
+</script>
+</body>
+</html>

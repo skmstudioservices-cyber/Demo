@@ -1,0 +1,28 @@
+{
+  "slug": "fog-leave-by-clock",
+  "title": "The fog leave-by clock",
+  "concept": "The fog leave-by clock — how much earlier to leave when visibility is 50 m (restareanearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "restareanearme",
+  "target_url_path": "/fog-leave-by-clock/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-22",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.businesstoday.in/india/story/fog-blankets-north-india-snow-covers-hills-imd-warns-of-flight-rail-disruptions-till-dec-25-574555-2026-12-20",
+  "source_date": "2026-12-20",
+  "formula": "v_free = d / (t/60); v_cap(V) = 90 if V>=200, 40+(V-50)/3 if 50<=V<200, max(10, 0.8V) if V<50; v_use = min(v_free, v_cap); fog_min = d/v_use*60; extra = fog_min - t; leave_by = deadline - fog_min - stops*stop_min - 15",
+  "sample_run": "Delhi-Jaipur 274 km, Google 280 min, visibility 50 m, 1 stop of 20 min, leave 05:00, deadline 12:30: v_free = 274/4.6667 = 58.71 km/h; v_cap(50) = 40 km/h; fog_min = 274/40*60 = 411.0 min; extra = 131.0 min (2 h 11 m); leave_by = 750 - 411 - 20 - 15 = 304 min = 05:04; arrival = 300 + 411 + 20 = 731 = 12:11; stops that fit = floor((750-300-411)/20) = 1 of 1.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into restareanearme as /fog-leave-by-clock/, strip the staging kicker and the noindex meta, add the site header and footer plus the 'find the rest stops on this corridor' CTA under the output panel, and publish the corridor table from OSM opening_hours once the Data Collector lands it. Link from every corridor page and the homepage winter block; re-date the visibility default from the IMD bulletin each morning of the warning window.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
