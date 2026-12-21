@@ -57,37 +57,69 @@ if (location.pathname.replace(/\/+$/, "") === "/designs") {
     [...globalElements.entries()].sort((a,b)=>b[1]-a[1]).forEach(([name,count])=>elementBox.append(make("span","element-chip",name+" · "+count)));
   }
   function resizeStage(stage,frame,device){const scale=stage.clientWidth/device.width;frame.style.width=device.width+"px";frame.style.height=device.height+"px";frame.style.transform="scale("+scale+")";stage.style.height=(device.height*scale)+"px";}
+  const themeQueue=[];
   for(const card of cards){
     const preview=card.querySelector('a[href*="/preview.html"]'); if(!preview)continue;
     const previewUrl=new URL(preview.getAttribute("href"),location.origin),slug=slugFrom(previewUrl.pathname);if(!slug)continue;
     const root="/designs/layouts/"+slug+"/";
-    const [css,md]=await Promise.all([getText(root+"theme.css"),getText(root+"design.md")]);
-    const colors=paletteFrom(css,md),fonts=fontFrom(css,md);
-    const patterns=elementTerms.filter(([,re])=>{re.lastIndex=0;return re.test(md);}).map(([name])=>name);
-    colors.forEach(x=>globalColours.set(x,(globalColours.get(x)||0)+1));patterns.forEach(x=>globalElements.set(x,(globalElements.get(x)||0)+1));
-    const record={card,slug,text:(card.textContent+" "+md+" "+css).toLowerCase()};records.push(record);
+    const record={card,slug,root,text:card.textContent.toLowerCase(),css:"",md:"",colors:[],fonts:[],patterns:[],loaded:false};
+    records.push(record);
     const previews=make("section","device-previews");previews.setAttribute("aria-label","Responsive previews for "+slug);
+    record.deviceMeta=[];
     for(const device of devices){
       const panel=make("div","device-card"),head=make("div","device-head"),stage=make("div","device-stage"),frame=document.createElement("iframe");
       head.append(make("strong","",device.name),make("span","",device.width+" px"));
       frame.loading="lazy";frame.title=slug+" "+device.name+" preview";frame.referrerPolicy="no-referrer";frame.setAttribute("sandbox","allow-scripts allow-forms allow-same-origin");frame.src=previewUrl.href;stage.append(frame);
       const actions=make("div","device-actions"),full=make("a","","Open full design ↗");full.href=previewUrl.href;full.target="_blank";full.rel="noopener";actions.append(full,make("span","",device.width+" × "+device.height));
-      panel.append(head,stage,actions,make("p","device-meta","CSS: "+(css?"theme.css":"not found")+" · Colours: "+(colors.slice(0,4).join(", ")||"not recorded")+" · Type: "+(fonts[0]||"system default")));previews.append(panel);
+      const meta=make("p","device-meta","CSS: theme.css · Palette and type loading…");record.deviceMeta.push(meta);
+      panel.append(head,stage,actions,meta);previews.append(panel);
       const ro=new ResizeObserver(()=>resizeStage(stage,frame,device));ro.observe(stage);frame.addEventListener("load",()=>resizeStage(stage,frame,device),{once:true});
     }
     card.append(previews);
     const details=make("details","design-specs"),body=make("div","spec-grid"),palette=make("div"),swatches=make("div","spec-palette"),typ=make("div"),elems=make("div"),notes=make("div");
-    details.append(make("summary","","Design details · refresh from source files"));
-    palette.append(make("h3","","Palette"));
-    if(colors.length)colors.forEach(hex=>{const chip=make("span","colour-chip"),dot=make("i","colour-dot");dot.style.background=hex;chip.append(dot,document.createTextNode(hex));swatches.append(chip);});
-    else swatches.append(make("p","spec-copy","No HEX colours found."));
-    palette.append(swatches);typ.append(make("h3","","Typography & source"));
-    typ.append(make("p","spec-copy",(fonts.join("\n")||"Font family not explicitly declared.")+"\n\n"+(card.querySelector(".src")?.textContent||"Source build not recorded.")+"\n\nCSS: "+(css?"theme.css":"not found")+" · Notes: "+(md?"design.md":"not found")));
-    elems.append(make("h3","","Elements detected"),make("p","spec-copy",patterns.join(" · ")||"No common element patterns detected."));
-    notes.append(make("h3","","Design notes"),make("p","spec-copy",(md||"design.md not found.").slice(0,1800)));
+    details.append(make("summary","","Design details · live source files"));
+    palette.append(make("h3","","Palette"),swatches);
+    typ.append(make("h3","","Typography & source"),make("p","spec-copy",(card.querySelector(".src")?.textContent||"Source build not recorded.")+"\n\nLoading theme.css…"));
+    elems.append(make("h3","","Elements detected"),make("p","spec-copy","Detected from the design card and its source notes."));
+    notes.append(make("h3","","Design notes"),make("p","spec-copy","Open this section to load the current design.md notes."));
     body.append(palette,typ,elems,notes);details.append(body);card.append(details);
-    details.addEventListener("toggle",async()=>{if(!details.open)return;const [freshCss,freshMd]=await Promise.all([getText(root+"theme.css?refresh="+Date.now()),getText(root+"design.md?refresh="+Date.now())]);const freshColors=paletteFrom(freshCss,freshMd);swatches.replaceChildren();freshColors.forEach(hex=>{const chip=make("span","colour-chip"),dot=make("i","colour-dot");dot.style.background=hex;chip.append(dot,document.createTextNode(hex));swatches.append(chip);});notes.querySelector(".spec-copy").textContent=(freshMd||"design.md not found.").slice(0,1800);});
+    record.swatches=swatches;record.typography=typ.querySelector(".spec-copy");record.elementCopy=elems.querySelector(".spec-copy");record.notes=notes.querySelector(".spec-copy");
+    record.loadTheme=async(force=false)=>{
+      if(record.loaded&&!force)return;
+      const css=await getText(root+"theme.css"+(force?"?refresh="+Date.now():""));
+      record.css=css;record.colors=paletteFrom(css,"");record.fonts=fontFrom(css,"");
+      record.colors.forEach(x=>globalColours.set(x,(globalColours.get(x)||0)+1));
+      record.patterns=elementTerms.filter(([,re])=>{re.lastIndex=0;return re.test(record.text);}).map(([name])=>name);
+      record.patterns.forEach(x=>globalElements.set(x,(globalElements.get(x)||0)+1));
+      record.loaded=true;
+      record.deviceMeta.forEach(el=>el.textContent="CSS: "+(css?"theme.css":"not found")+" · Colours: "+(record.colors.slice(0,4).join(", ")||"not recorded")+" · Type: "+(record.fonts[0]||"system default"));
+      record.swatches.replaceChildren();
+      if(record.colors.length)record.colors.forEach(hex=>{const chip=make("span","colour-chip"),dot=make("i","colour-dot");dot.style.background=hex;chip.append(dot,document.createTextNode(hex));record.swatches.append(chip);});
+      else record.swatches.append(make("p","spec-copy","No HEX colours found in theme.css."));
+      record.typography.textContent=(record.fonts.join("\n")||"Font family not explicitly declared.")+"\n\n"+(card.querySelector(".src")?.textContent||"Source build not recorded.")+"\n\nCSS source: "+(css?"theme.css":"not found");
+      record.elementCopy.textContent=record.patterns.join(" · ")||"No common element patterns detected in the source description.";
+      renderIndexes();
+    };
+    record.loadNotes=async()=>{
+      const [freshCss,freshMd]=await Promise.all([getText(root+"theme.css?refresh="+Date.now()),getText(root+"design.md?refresh="+Date.now())]);
+      record.css=freshCss;record.md=freshMd;record.colors=paletteFrom(freshCss,freshMd);record.fonts=fontFrom(freshCss,freshMd);
+      record.notes.textContent=(freshMd||"design.md not found.").slice(0,2400);
+      record.deviceMeta.forEach(el=>el.textContent="CSS: "+(freshCss?"theme.css":"not found")+" · Colours: "+(record.colors.slice(0,4).join(", ")||"not recorded")+" · Type: "+(record.fonts[0]||"system default"));
+      record.swatches.replaceChildren();record.colors.forEach(hex=>{const chip=make("span","colour-chip"),dot=make("i","colour-dot");dot.style.background=hex;chip.append(dot,document.createTextNode(hex));record.swatches.append(chip);});
+      record.typography.textContent=(record.fonts.join("\n")||"Font family not explicitly declared.")+"\n\n"+(card.querySelector(".src")?.textContent||"Source build not recorded.")+"\n\nCSS source: "+(freshCss?"theme.css":"not found")+" · Design notes: "+(freshMd?"design.md":"not found");
+      record.text=(card.textContent+" "+freshMd+" "+freshCss).toLowerCase();
+    };
+    details.addEventListener("toggle",()=>{if(details.open)record.loadNotes();});
+    themeQueue.push(record);
   }
+  // Paint the catalogue first, then hydrate theme files in small batches so
+  // many layouts never block the initial page render or create a request storm.
+  const hydrateThemes=async()=>{
+    const batch=themeQueue.splice(0,5);
+    await Promise.all(batch.map(r=>r.loadTheme()));
+    if(themeQueue.length)setTimeout(hydrateThemes,120);
+  };
+  setTimeout(hydrateThemes,250);
   renderIndexes();
   if(summary)summary.textContent=records.length+" designs · desktop, tablet and mobile previews · specifications read from each design’s source files";
   toolbar.querySelector("#design-filter")?.addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();records.forEach(r=>r.card.classList.toggle("design-card-hidden",!!q&&!r.text.includes(q)));const shown=records.filter(r=>!q||r.text.includes(q)).length;if(summary)summary.textContent=shown+" of "+records.length+" designs shown";});
