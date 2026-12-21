@@ -42,6 +42,7 @@ if (location.pathname.replace(/\/+$/, "") === "/designs") {
     ".device-stage{position:relative;width:100%;overflow:hidden;background:#fff;border:1px solid var(--rule);height:0}",
     ".device-stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:top left;background:#fff}",
     ".device-actions{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:11px}.device-actions a{color:var(--accent);text-decoration:none}",
+    ".device-meta{margin-top:7px;padding-top:7px;border-top:1px solid var(--rule);font:10px/1.5 ui-monospace,monospace;color:var(--dim);overflow-wrap:anywhere}",
     ".design-specs{margin-top:10px;border-top:1px solid var(--rule);padding-top:10px}.design-specs summary{cursor:pointer;font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}",
     ".spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.spec-grid h3{font:700 10px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;margin:0 0 6px;color:var(--dim)}",
     ".spec-copy{font-size:12px;color:var(--dim);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.spec-palette{display:flex;flex-wrap:wrap;gap:5px}.spec-palette .colour-chip{font-size:10px}",
@@ -71,7 +72,7 @@ if (location.pathname.replace(/\/+$/, "") === "/designs") {
       head.append(make("strong","",device.name),make("span","",device.width+" px"));
       frame.loading="lazy";frame.title=slug+" "+device.name+" preview";frame.referrerPolicy="no-referrer";frame.setAttribute("sandbox","allow-scripts allow-forms allow-same-origin");frame.src=previewUrl.href;stage.append(frame);
       const actions=make("div","device-actions"),full=make("a","","Open full design ↗");full.href=previewUrl.href;full.target="_blank";full.rel="noopener";actions.append(full,make("span","",device.width+" × "+device.height));
-      panel.append(head,stage,actions);previews.append(panel);
+      panel.append(head,stage,actions,make("p","device-meta","CSS: "+(css?"theme.css":"not found")+" · Colours: "+(colors.slice(0,4).join(", ")||"not recorded")+" · Type: "+(fonts[0]||"system default")));previews.append(panel);
       const ro=new ResizeObserver(()=>resizeStage(stage,frame,device));ro.observe(stage);frame.addEventListener("load",()=>resizeStage(stage,frame,device),{once:true});
     }
     card.append(previews);
