@@ -1,7 +1,7 @@
 # Which bank branch has a fraud-reporting desk - the pincode map nobody publishes (banksnearme)
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 10 days
-**Notion card:** https://app.notion.com/p/43dd732a925f81b89781e209c4aeff19
+**Notion card:** https://app.notion.com/p/43dd732a925f81478586dd09dff9deaf
 **Source trend:** https://www.thehindu.com/news/top-news-of-the-day-december-20-2026/article71838097.ece
 
 ## Where it would live

@@ -1,7 +1,7 @@
 # The Aadhaar MBU school-camp calendar by district - free till 30 September 2027, and nobody publishes the camps (aadhaarcenternearme)
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T2 · **Window:** 280 days
-**Notion card:** https://app.notion.com/p/43dd732a925f81888628e3f9053f8dbc
+**Notion card:** https://app.notion.com/p/43dd732a925f81e08986fa47b1723059
 **Source trend:** https://www.pib.gov.in/PressReleasePage.aspx?PRID=2339037&lang=2&reg=48
 
 ## Where it would live
