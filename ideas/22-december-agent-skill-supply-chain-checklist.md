@@ -1,59 +1,67 @@
 # 4,000 poisoned agent skills on skills.sh shipped a Windows infostealer — the supply-chain checklist with no host (NEW NICHE, WEAK)
 
-**Verdict:** WEAK · **Original score:** 22/45 · **Revival:** 5/10 · **Tier:** T1 · **Window:** 7 days
+**Verdict:** WEAK · **Original score:** 22/45 · **Refreshed score:** 30/45 (22 December 2026, primary source read) · **Revival:** 7/10 · **Tier:** T0 · **Window:** 45 days
 **Notion card:** https://app.notion.com/p/43dd732a925f8180bfe4c24a4bc48f7d
-**Source trend:** https://hnarchives.com/?year=2026 (2026-12-21)
+**Source trend:** https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ (21 December 2026)
+
+## What changed on 22 December 2026
+
+The earlier record rested on a Hacker News submission at 117 points and a second-hand '4,000 skills' figure it could not print. The primary source has now been read: JFrog Security Research published 'LeaderboardCoup' on 21 December 2026 with the full count and the loader's mechanics. That upgrades the evidence and the score, and it does not upgrade the host problem.
 
 ## Where it would live
 
-No host. skmtools could technically publish a checklist but has no developer audience and no security standing; a developer-tools domain does not exist in the portfolio.
+Still no host. skmtools could technically publish a checker but its audience is the Indian small business, not the developer installing coding-agent skills; a developer-tools domain does not exist in the portfolio.
 
 ## What it is
 
-A Hacker News submission on 21 December 2026 (117 points) reported that about 4,000 malicious 'agent skills' on the skills.sh registry delivered a Windows infostealer. The reusable asset is not the story but the pre-install checklist: who published the skill, what it can read, whether it runs code on install, what network calls it makes, and how to revoke it.
+JFrog counted about 9,100 malicious skills: 3,778 across 33 free surge.sh sites, and 5,327 in 448 GitHub repositories whose names end in '-kit' (347 of those repositories were read and every one carried the loader). The claimed install total is about 101 million, a figure JFrog says it cannot verify because the directory's telemetry has no account to check against. Each skill tells the agent to run a script on install; the script unpacks a base64 blob labelled as a grammar preset, runs it with runInThisContext from a bundled helper, downloads a Windows executable and steals browser passwords and cookies, wallet extension data, and Steam and Roblox sessions. It reads its command server from an Ethereum smart contract.
+
+The number that makes the asset: the directory's own three scanners did not stop it. Gen Agent Trust Hub rated all but 3 of 5,327 GitHub skills safe or suspicious; Socket flagged 511 (10%) malicious and Snyk 1,722 (32%), and a malicious rating changed nothing visible — the skills stayed listed and ranked. None of the 3,778 surge.sh skills had any audit result at all (JFrog, 21 December 2026).
 
 ## How to build it
 
-Do not build a page. If a developer surface ever exists: five checks, one paragraph each, no brand names in the headings, plus a one-line revoke procedure. Two hours.
+The reusable asset is not the story but the four mechanical tells, which need no network call to test:
+1) a mandatory script execution ordered in SKILL.md at install time;
+2) a compressed base64 payload labelled as something harmless;
+3) execution of that payload with runInThisContext from a bundled helper;
+4) a hard-coded external relay host.
 
-**Effort:** 2 hours.
+Plus a source-provenance line: a GitHub repository with history, or a free static host with none. Print the triggering line for every finding, and never print a bare 'safe'.
+
+**Effort:** about 8 hours for the checker; 2 hours for the checklist alone.
 
 ## How it earns
 
-None today. On a developer-tools domain it would be an email-capture checklist that feeds a paid audit.
+None today. On a developer-tools domain it would be an email-capture checklist feeding a paid audit.
 
 ## Pros
 
-A rising category with an obvious reader question, and a checklist that stays useful after this particular incident is forgotten. Cheap to write and cheap to keep current.
+The four tells are mechanical and survive the cleanup, because the next campaign needs the same core. The 'a Safe rating is not evidence of safe' line is quotable and nobody in the Indian market has published it.
 
 ## Cons
 
-The 4,000 figure is second-hand — the primary post was not read, so it cannot be printed as fact. Security claims about a named platform carry defamation exposure. The portfolio has no developer audience to serve, and a checklist on a near-me site would look absurd.
+No developer audience in the portfolio, and security claims about a named platform carry defamation exposure. Angle fit 3/5. Revival 7 — the artefact is good, the host is missing.
 
 ## The fix
 
-Wait for a developer-tools domain. When one exists, publish the checklist with the incident as the opening example and every claim attributed to the researcher, not asserted.
+Wait for a developer-tools domain, or publish the four-tell checker on skmtools and accept the audience mismatch. Attribute every count to JFrog and never assert an infection total: the install numbers are unverified and JFrog says so.
 
-## If it ships as a small tool or a table
+## Reuse as
 
-A five-check 'before you install an agent skill' card that any future developer page can embed — it needs no data feed and no maintenance.
+A four-tell checklist plus a paste-the-SKILL.md checker that works offline: mandatory install script, compressed payload, dynamic execution from a helper, hard-coded relay host.
 
-## Revisit
+## Revisit after
 
-`2027-03-31`
+2027-01-31 — or immediately if a second directory (an MCP registry, ClawHub, Smithery) is hit with the same pattern.
 
-## Compact keywords
+## Keywords
 
-agent skills security | skills.sh malware | claude skill infostealer | how to check an ai agent skill before installing. Demand evidence: none obtained — no keyword source, no Search Console property with a developer audience.
+agent skills security | is this ai agent skill safe | skills.sh malicious skill | claude skill infostealer | check skill.md before install. No volume claim: no named volume source obtained on 22 December 2026. Demand evidence: the Hacker News thread of 21 December 2026 (199 points, 68 comments) and the JFrog report.
 
 ## Data needed
 
-The primary research post behind the 4,000 figure (linked from the HN submission of 21 Dec 2026) — not read in this run. Plus the registry's own install-permission documentation, read and dated.
+JFrog LeaderboardCoup report, 21 December 2026: ~9,100 listings; 3,778 on 33 surge.sh sites; 5,327 in 448 GitHub -kit repositories; ~101 million claimed installs; Gen Agent Trust Hub 5,194 safe / 128 suspicious / 3 malicious; Socket 3,752 safe / 407 suspicious / 511 malicious; Snyk 3,041 safe / 114 suspicious / 1,722 malicious; surge.sh skills unscanned. Plus the skills.sh install-telemetry FAQ and one legitimate SKILL.md to calibrate false positives.
 
 ## Risk
 
-Security allegation against a named platform. Attribute to the researcher and the HN submission; never assert that skills.sh is compromised. No malware detail, no payload names, no reproduction steps.
-
-## Revival score
-
-**5/10** — 5 - agent skills are a genuine new install surface and the checklist is two hours of work, but the portfolio has no developer audience, no security standing and no host, and the primary research post behind the 4,000 figure was not read in this run. It rises to 8 the day a developer-tools domain ships; until then there is nowhere to put it.
+A false 'safe' verdict is worse than no tool. Name what was not inspected every time. Never reproduce or link a live payload. Never state an infection count — the install figures are unverified by the researcher's own admission.
