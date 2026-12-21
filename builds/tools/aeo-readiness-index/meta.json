@@ -1,0 +1,34 @@
+{
+  "slug": "aeo-readiness-index",
+  "title": "AI Citation Readiness Index — will an AI answer name your shop?",
+  "concept": "Is my shop recommended by ChatGPT — the AEO checker (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-citation-index/",
+  "tier": "T1",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-21",
+  "publish_by": "2027-01-10",
+  "hard_stop": "none — structural, needs a quarterly re-run rather than a retirement",
+  "source_trend": "https://www.launchpact.io/product-hunt-launches/december-2026",
+  "source_date": "2026-12-02",
+  "formula": "index = 100 × (Σ pass_i × w_i) ÷ 30 over 12 checks with weights 3,3,1,3,4,2,2,2,2,3,2,3 summing to 30; points_gained_i = w_i × 100/30 = w_i × 3.333; points_per_hour_i = points_gained_i ÷ (effort_minutes_i ÷ 60); fix queue sorted by points_per_hour descending",
+  "sample_run": "Default state (Delhi dental practice): passing checks C1 3 + C4 3 + C6 2 + C9 2 + C11 2 = 12 weighted points; index = 100 × 12 ÷ 30 = 40.0 → 40, band 'Readable'. Failing weight 18, points left 60. Fastest fix C2 (PerplexityBot unblock, w3, 20 min): 3 × 3.333 = 10.0 points, 10.0 ÷ (20÷60) = 30.0 points per hour. Largest single fix C5 (trade+city+service in first 100 words, w4, 45 min): 13.33 points, 13.33 ÷ 0.75 = 17.78 points per hour. All checks passing = 100; all failing = 0. Verified in Node against the page's own CHECKS array on 2026-12-21.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html into skmtools Astro as /ai-citation-index/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md §SEO, add the URL to sitemap.xml and llms.txt, wire the CTA to /audit/ and the NAP link to the mapsnearme listing. Re-run the twelve checks on 50 Indian shops in March 2027 to turn the page into a running number.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "refresh_log": [
+    {
+      "date": "2026-12-21",
+      "note": "First build. Card 41 taken after card 42 (December bank holiday board, score 42) was skipped: its build shipped 18 Dec to builds/tools/bank-holiday-checker/, its publish-by of 19 Dec had passed and the page dies on 31 Dec. Weights set from four studies published 1-15 Dec 2026."
+    }
+  ]
+}

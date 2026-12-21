@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Citation Readiness Index — the 12-check test for an Indian shop | SKM Studio</title>
+<meta name="description" content="Twelve checks, weighted by what four December 2026 studies actually measured, scored 0-100. See whether an AI answer can name and cite your shop, and the fix order by points per hour.">
+<style>
+:root{
+  --bg:#eef1ee;
+  --surface:#fbfcfa;
+  --surface-2:#e4e9e4;
+  --ink:#12211f;
+  --dim:#5c6a66;
+  --rule:#d2dad4;
+  --rule-strong:#b3bfb8;
+  --accent:#0b6b5f;
+  --accent-soft:#d8e7e2;
+  --ochre:#a86a12;
+  --ochre-soft:#f0e3cc;
+  --fail:#8c2f2a;
+  --fail-soft:#f0dcd9;
+  --font-display:"Optima","Candara","Gill Sans","Gill Sans MT","Trebuchet MS",sans-serif;
+  --font-body:"Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 0 rgba(18,33,31,.04),0 8px 24px -18px rgba(18,33,31,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1513;
+    --surface:#151d1a;
+    --surface-2:#1d2724;
+    --ink:#e6ece8;
+    --dim:#93a29c;
+    --rule:#27322e;
+    --rule-strong:#3a4641;
+    --accent:#54bda8;
+    --accent-soft:#17302b;
+    --ochre:#d7a44f;
+    --ochre-soft:#2b2317;
+    --fail:#e08b83;
+    --fail-soft:#2c1c1a;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    linear-gradient(180deg,rgba(11,107,95,.05),transparent 320px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(18,33,31,.035) 47px 48px),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(11,107,95,.35)}
+a:hover{border-bottom-color:var(--accent)}
+
+/* masthead */
+header.mast{padding:34px 0 26px;border-bottom:2px solid var(--ink)}
+.kicker{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:16px;
+}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{
+  font-family:var(--font-display);font-weight:600;font-size:clamp(30px,4.6vw,50px);
+  line-height:1.06;letter-spacing:-.015em;margin:0 0 14px;max-width:20ch;
+}
+.standfirst{font-size:19px;max-width:62ch;margin:0;color:var(--ink)}
+.standfirst b{font-weight:700}
+.mast-meta{
+  margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 22px;
+  font-family:var(--font-mono);font-size:12px;color:var(--dim);
+}
+
+/* score board */
+.board{
+  margin:28px 0 0;background:var(--surface);border:1px solid var(--rule-strong);
+  border-radius:3px;box-shadow:var(--shadow);display:grid;
+  grid-template-columns:minmax(210px,300px) 1fr;
+}
+.board-score{padding:26px 26px 24px;border-right:1px solid var(--rule)}
+.score-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.score-num{
+  font-family:var(--font-mono);font-size:76px;line-height:1;font-weight:600;
+  letter-spacing:-.03em;margin:10px 0 2px;display:flex;align-items:baseline;gap:6px;
+}
+.score-num small{font-size:20px;color:var(--dim);font-weight:400;letter-spacing:0}
+.score-band{
+  font-family:var(--font-display);font-size:22px;font-weight:600;margin:6px 0 4px;
+}
+.score-note{font-size:14.5px;color:var(--dim);margin:0}
+.board-detail{padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.bar{display:flex;gap:3px;height:34px}
+.bar span{
+  flex:1;border-radius:2px;background:var(--surface-2);border:1px solid var(--rule);
+  position:relative;overflow:hidden;
+}
+.bar span.on{background:var(--accent);border-color:var(--accent)}
+.bar span.part{background:var(--ochre);border-color:var(--ochre)}
+.bar-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--font-mono);font-size:11px;color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;border-top:1px solid var(--rule);padding-top:14px}
+.kpi .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kpi .v{font-family:var(--font-mono);font-size:20px;font-weight:600;margin-top:3px}
+.kpi .s{font-size:12.5px;color:var(--dim);margin-top:2px}
+
+/* sections */
+section{margin:44px 0 0}
+h2{
+  font-family:var(--font-display);font-size:26px;font-weight:600;letter-spacing:-.01em;
+  margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule-strong);
+}
+h2 .num{
+  font-family:var(--font-mono);font-size:12px;color:var(--accent);vertical-align:middle;
+  margin-right:10px;letter-spacing:.08em;
+}
+.lede{color:var(--dim);margin:10px 0 18px;max-width:74ch}
+
+/* checks */
+.check{
+  background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  padding:14px 16px;margin-bottom:8px;display:grid;
+  grid-template-columns:34px 1fr auto;gap:4px 14px;align-items:start;
+}
+.check.pass{border-left:3px solid var(--accent)}
+.check.fail{border-left:3px solid var(--fail)}
+.check .idx{font-family:var(--font-mono);font-size:12px;color:var(--dim);padding-top:3px}
+.check .name{font-weight:700;font-size:16.5px;line-height:1.35}
+.check .w{
+  font-family:var(--font-mono);font-size:11px;color:var(--ochre);border:1px solid var(--ochre);
+  border-radius:2px;padding:1px 6px;margin-left:8px;white-space:nowrap;vertical-align:2px;
+}
+.check .why{grid-column:2/3;font-size:14.5px;color:var(--dim);margin-top:4px;max-width:70ch}
+.check .ev{grid-column:2/3;font-size:13px;color:var(--dim);margin-top:6px;border-left:2px solid var(--rule-strong);padding-left:10px}
+.check .ev b{color:var(--ink);font-weight:600}
+.toggle{
+  display:flex;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;
+}
+.toggle button{
+  font:inherit;background:transparent;color:var(--dim);border:0;padding:7px 10px;cursor:pointer;
+  min-width:48px;
+}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.toggle button[aria-pressed="true"].no{background:var(--fail);color:#fff}
+.toggle button:focus-visible{outline:2px solid var(--ochre);outline-offset:-2px}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule-strong);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);background:var(--surface-2);position:sticky;top:0;white-space:nowrap;
+}
+tbody tr:nth-child(even){background:rgba(18,33,31,.02)}
+tbody tr:hover{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;background:var(--surface-2);border-bottom:0}
+.rank{font-family:var(--font-mono);font-size:12px;color:var(--dim)}
+.badge{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;white-space:nowrap;
+}
+.badge.ok{background:var(--accent-soft);color:var(--accent)}
+.badge.no{background:var(--fail-soft);color:var(--fail)}
+.badge.wait{background:var(--ochre-soft);color:var(--ochre)}
+
+/* method */
+.method{
+  background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:3px;
+  padding:18px 20px;font-size:15px;
+}
+.formula{
+  font-family:var(--font-mono);font-size:15px;background:var(--surface);border:1px solid var(--rule-strong);
+  border-radius:2px;padding:14px 16px;margin:12px 0;overflow-x:auto;white-space:pre;
+}
+.formula b{color:var(--accent)}
+.sample{
+  font-family:var(--font-mono);font-size:13.5px;line-height:1.85;background:var(--surface);
+  border:1px dashed var(--rule-strong);border-radius:2px;padding:14px 16px;margin-top:12px;overflow-x:auto;
+}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{
+  cursor:pointer;font-weight:700;font-family:var(--font-display);font-size:18px;list-style:none;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--font-mono);color:var(--accent);margin-right:10px;font-weight:400}
+details[open] summary::before{content:"−"}
+details p{margin:8px 0 0;max-width:76ch;color:var(--ink)}
+details p.dim{color:var(--dim);font-size:14px}
+
+.cta{
+  margin:34px 0 0;background:var(--ink);color:#f2f6f2;border-radius:3px;padding:26px 26px 24px;
+  display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+}
+.cta h2{border:0;color:#f2f6f2;margin:0;padding:0;font-size:24px}
+.cta p{margin:8px 0 0;color:#c3d0c9;font-size:15px;max-width:56ch}
+.cta a.btn{
+  background:var(--accent);color:#fff;border:0;border-radius:2px;padding:13px 20px;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;display:inline-block;
+}
+footer{margin:40px 0 0;padding:22px 0 46px;border-top:1px solid var(--rule-strong);font-size:13.5px;color:var(--dim)}
+footer p{margin:0 0 8px}
+.srclist{font-size:13px;color:var(--dim);line-height:1.7}
+.srclist li{margin-bottom:6px}
+@media (max-width:720px){
+  .board{grid-template-columns:1fr}
+  .board-score{border-right:0;border-bottom:1px solid var(--rule)}
+  .check{grid-template-columns:28px 1fr;grid-template-areas:"i n" ". t"}
+  .check .toggle{grid-column:2;justify-self:start;margin-top:8px}
+  .cta{grid-template-columns:1fr}
+  .score-num{font-size:62px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .board,.check,section{animation:rise .5s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">
+    <span class="dot"></span><span>SKM Studio · staging build</span>
+    <span>free check · no signup</span>
+    <span>as of 21 Dec 2026</span>
+  </div>
+  <h1>Will an AI answer name your shop — or the shop next door?</h1>
+  <p class="standfirst">Twelve checks, each weighted by what four studies published in December 2026 actually measured. Score your shop out of <b>100</b>, then get the fix order ranked by <b>points per hour</b>. Nothing is stored, nothing is sent: the arithmetic runs in this page.</p>
+  <div class="mast-meta">
+    <span>Model: weighted checklist · 12 checks · weight sum 30</span>
+    <span>Evidence: 4 studies, 1 Dec – 15 Dec 2026</span>
+    <span>Works offline</span>
+  </div>
+</header>
+
+<div class="board">
+  <div class="board-score">
+    <div class="score-label">AI Citation Readiness Index</div>
+    <div class="score-num"><span id="idx">40</span><small>/100</small></div>
+    <div class="score-band" id="band">Invisible</div>
+    <p class="score-note" id="bandnote">An answer engine that reads your page has almost nothing to quote.</p>
+  </div>
+  <div class="board-detail">
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="bar-legend">
+      <span><span class="mono">filled</span> = check passes, at its own weight</span>
+      <span><span class="mono">ochre</span> = passes but carries the least weight</span>
+      <span>empty = fails</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Weighted points</div><div class="v"><span id="kpts">12</span><span style="color:var(--dim);font-size:13px"> / 30</span></div><div class="s" id="kptss">sum of the weights you pass</div></div>
+      <div class="kpi"><div class="k">Checks passing</div><div class="v" id="kpass">5 / 12</div><div class="s" id="kfail">7 failing</div></div>
+      <div class="kpi"><div class="k">Points left</div><div class="v" id="kleft">60</div><div class="s">the ceiling is 100</div></div>
+      <div class="kpi"><div class="k">Fastest gain</div><div class="v" id="kfast">30.0</div><div class="s">points per hour, best fix</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="checks-section">
+  <h2><span class="num">01</span>The twelve checks</h2>
+  <p class="lede">Each row is one thing an answer engine can or cannot use. The weight in ochre is the share of 100 the check is worth, set from the study evidence quoted under it — not from a guess about what SEO usually rewards. Flip a row to <span class="mono">YES</span> or <span class="mono">NO</span>; the index, the bar and the fix queue all recompute.</p>
+  <div id="checks"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+    <div class="toggle" style="border-radius:2px">
+      <button type="button" id="preset-clinic">Load a typical clinic</button>
+    </div>
+    <div class="toggle">
+      <button type="button" id="preset-zero">All checks failing</button>
+    </div>
+    <div class="toggle">
+      <button type="button" id="preset-full">All checks passing</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02</span>The fix queue, ranked by points per hour</h2>
+  <p class="lede">Points are not equal and neither are hours. A check worth 4 points that takes 45 minutes beats a check worth 3 that takes two hours. The table below is the work order, computed from the rows you set above.</p>
+  <div class="tablewrap">
+    <table id="queue">
+      <thead>
+        <tr>
+          <th>#</th><th>Fix</th><th class="num">Weight</th><th class="num">Points gained</th>
+          <th class="num">Effort (min)</th><th class="num">Points / hour</th><th>Who does it</th>
+        </tr>
+      </thead>
+      <tbody id="queue-body"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Fixing every failing check</td>
+          <td class="num" id="q-wsum">0</td>
+          <td class="num" id="q-psum">0.0</td>
+          <td class="num" id="q-mins">0</td>
+          <td class="num" id="q-idx">100</td>
+          <td>index after all fixes</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03</span>What the December 2026 studies actually measured</h2>
+  <p class="lede">These are the coefficients behind the weights. Every figure carries its source and the date it was published. None of the studies covers an Indian city, which is the reason this page exists at all — the method travels, the numbers do not.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Finding</th><th class="num">Number</th><th>Sample and place</th><th>Source</th><th>Date</th><th>Which check it sets</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A Google Maps listing is named by at least one AI assistant</td>
+          <td class="num">15.8%</td>
+          <td>13,516 listings, 200 US markets, 4 assistants</td>
+          <td>FoundByName, <em>State of AI Local Search</em>, ed. 2</td>
+          <td>1 Dec 2026</td>
+          <td>the baseline — 84.2% are never named</td>
+        </tr>
+        <tr>
+          <td>A page stating the trade, the city and a service, versus one that does not</td>
+          <td class="num">+17 to +23 pts</td>
+          <td>7,219 readable home pages, same study</td>
+          <td>FoundByName, ed. 2</td>
+          <td>1 Dec 2026</td>
+          <td>C5 (weight 4) — the largest measured coefficient</td>
+        </tr>
+        <tr>
+          <td>A listing with a website, versus one without</td>
+          <td class="num">+8.7 pts</td>
+          <td>13,516 listings, same study</td>
+          <td>FoundByName, ed. 2</td>
+          <td>1 Dec 2026</td>
+          <td>C1, C2, C4 — a site the crawler can read</td>
+        </tr>
+        <tr>
+          <td>One extra star at the same review count</td>
+          <td class="num">+8.0 pts</td>
+          <td>13,516 listings; the study had predicted no link</td>
+          <td>FoundByName, ed. 2</td>
+          <td>1 Dec 2026</td>
+          <td>C12 (weight 3)</td>
+        </tr>
+        <tr>
+          <td>Twice as many Google reviews, same city and trade</td>
+          <td class="num">+3.5 pts</td>
+          <td>13,516 listings, same study</td>
+          <td>FoundByName, ed. 2</td>
+          <td>1 Dec 2026</td>
+          <td>C11 (weight 2)</td>
+        </tr>
+        <tr>
+          <td>Small plumbing businesses in the Google Maps top 20 that no AI tool names</td>
+          <td class="num">65.1%</td>
+          <td>16,885 businesses, 100 US cities, 90,000 searches, Nov 2026</td>
+          <td>Local Falcon study, reported by Contractor Magazine</td>
+          <td>8 Dec 2026</td>
+          <td>the size of the gap this page scores</td>
+        </tr>
+        <tr>
+          <td>Businesses named by only one of the four AI tools</td>
+          <td class="num">67.6%</td>
+          <td>4,685 businesses, same study</td>
+          <td>Contractor Magazine</td>
+          <td>8 Dec 2026</td>
+          <td>why one test against one model is not a result</td>
+        </tr>
+        <tr>
+          <td>Share of AI citations that went to the business's own website</td>
+          <td class="num">49.2%</td>
+          <td>4,541 citations in 711 answers, Gemini and Claude, 12 US metros</td>
+          <td>Webvello</td>
+          <td>9 Dec 2026</td>
+          <td>C4, C9 — the page is the citable object</td>
+        </tr>
+        <tr>
+          <td>Share of citations that went to a Google Maps or Business Profile page</td>
+          <td class="num">0.04%</td>
+          <td>2 of 4,541 citations, same study</td>
+          <td>Webvello</td>
+          <td>9 Dec 2026</td>
+          <td>why C10 is about identity, not ranking</td>
+        </tr>
+        <tr>
+          <td>Times ChatGPT links the business's own site when it names that business</td>
+          <td class="num">61%</td>
+          <td>6,107 answers, 229 businesses, 152 US towns</td>
+          <td>Rankry</td>
+          <td>2 Dec 2026</td>
+          <td>C1 (weight 3) — a blocked crawler costs all of it</td>
+        </tr>
+        <tr>
+          <td>Sites cited per answer, Perplexity versus ChatGPT</td>
+          <td class="num">19.3 vs 2.7</td>
+          <td>3,044 recommendation slots, 563 cities, 22 trades</td>
+          <td>Nimza, <em>Local AI Visibility Index</em>, Dec 2026 ed.</td>
+          <td>answers 15 Sep – 21 Dec 2026</td>
+          <td>C2 (weight 3) — a wider net rewards a fuller page</td>
+        </tr>
+        <tr>
+          <td>Cities where the Google Maps number-one business was named by any AI engine</td>
+          <td class="num">91 of 554 (16%)</td>
+          <td>same index, four engines</td>
+          <td>Nimza</td>
+          <td>Dec 2026 ed.</td>
+          <td>the honest headline: ranking first does not travel</td>
+        </tr>
+        <tr>
+          <td>Local searches that returned an AI Overview, start to end of 2026</td>
+          <td class="num">38% → 90%</td>
+          <td>35,280 searches, 49 business types, 24 US cities, Dec 2026</td>
+          <td>Complete SEO</td>
+          <td>15 Dec 2026</td>
+          <td>the reason the question is worth answering</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04</span>The method, printed in full</h2>
+  <div class="method">
+    <p style="margin:0 0 4px"><b>Formula.</b> Each of the 12 checks <em>i</em> carries a weight <em>w<sub>i</sub></em> between 1 and 4, summing to 30. A check that passes contributes its full weight; one that fails contributes zero. The index is the weighted share, scaled to 100.</p>
+    <div class="formula">index = 100 × ( Σ<sub>i=1..12</sub> pass<sub>i</sub> × w<sub>i</sub> ) ÷ 30
+
+points_gained<sub>i</sub> = w<sub>i</sub> × (100 ÷ 30)      <b>← 3.333 points per unit of weight</b>
+points_per_hour<sub>i</sub> = points_gained<sub>i</sub> ÷ ( effort_minutes<sub>i</sub> ÷ 60 )</div>
+    <p style="margin:0"><b>Why the weights are what they are.</b> Each weight is a rank of the evidence, not a preference. C5 carries 4 because the page-content coefficient (+17 to +23 points) is the largest single effect any of the four studies measured. C1 and C2 carry 3 because a blocked crawler turns every other check to zero, and because the two engines behave differently: ChatGPT names few businesses and links the site 61% of the time, Perplexity cites about 19 sites per answer. C12 carries 3 because the star-rating effect (+8.0 points at equal review count) surprised the researchers who measured it. C3 (llms.txt) carries 1: 147 of the top 1,000 Tranco domains served a verified llms.txt on 16 December 2026 — 14.7% — which makes it a signal worth having and not yet worth much.</p>
+    <p style="margin:12px 0 0"><b>What this index is not.</b> It is not a ranking, a prediction, or a promise that a model will name your shop. AI answers are not reproducible: the same question asked twice can return different businesses. This is a point-in-time reading of the twelve inputs a page controls, taken on the date stamped at the top.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:20px;margin:22px 0 6px">A worked sample, with the arithmetic</h3>
+  <div class="sample" id="sample">loading…</div>
+</section>
+
+<section>
+  <h2><span class="num">05</span>Questions this page gets asked</h2>
+  <details>
+    <summary>Does a low score mean ChatGPT will never name my shop?</summary>
+    <p>No. It means the page you control is not giving an answer engine the three things it uses most: a readable page, a stated trade with a city and a service, and an identity that matches across sources. The four December 2026 studies are observational — they count what happened, they do not prove a cause. A high score is not a guarantee either; 84.2% of the listings in the FoundByName sample were never named by any assistant.</p>
+    <p class="dim">Source: FoundByName, 1 Dec 2026 (13,516 listings).</p>
+  </details>
+  <details>
+    <summary>Why 12 checks and not 50?</summary>
+    <p>Because twelve is the number of inputs that appear in the studies with a measured effect, or that sit directly upstream of one. Everything else — page speed, backlinks, social presence — is real and belongs in a different audit. A checklist that scores 50 things tells you nothing about which five to fix first.</p>
+  </details>
+  <details>
+    <summary>Is the weight of 4 for “trade, city and service in the first 100 words” too high?</summary>
+    <p>It is the highest weight on the page because it is the largest measured coefficient in the set: pages that stated the trade, the city and a service were 17 to 23 percentage points more likely to be named than those that did not. Part of that gap comes from listings that belong to another trade entirely, which the authors say plainly. We keep the weight and keep the caveat.</p>
+    <p class="dim">Source: FoundByName, 1 Dec 2026 (7,219 readable home pages).</p>
+  </details>
+  <details>
+    <summary>Do these numbers apply to an Indian shop?</summary>
+    <p>Not the numbers. Every study behind the weights ran in the United States, except one preprint on Malaysian queries. What travels is the shape of the finding — a stated trade and city helps, a readable site helps, a matching identity helps — and what does not travel is the percentage. Treat the index as a ranking of the inputs, not as a forecast of your odds.</p>
+    <p class="dim">Sources: FoundByName (200 US markets), Local Falcon via Contractor Magazine (100 US cities), Webvello (12 US metros), Nimza (563 cities), Zenodo preprint 10.5281/zenodo.24961118 (4 Malaysian cities, 8 Dec 2026).</p>
+  </details>
+  <details>
+    <summary>What is the single fastest fix for most shops?</summary>
+    <p>Two different answers, and both are computed on this page. The fastest gain in the default example is the 20-minute robots.txt change that unblocks PerplexityBot: 3 weight, 10.0 points, 30.0 points per hour. The largest single gain is the page-content fix: 4 weight, 13.3 points, 45 minutes, 17.8 points per hour. Do the first one this evening and the second one this week.</p>
+  </details>
+  <details>
+    <summary>Does this page send my answers anywhere?</summary>
+    <p>No. There is no form, no fetch, no analytics script and no external font. The page is one file; open it with the network switched off and every number still computes. Nothing you set here is stored, and reloading resets it.</p>
+  </details>
+</section>
+
+<div class="cta">
+  <div>
+    <h2>The index is the free part</h2>
+    <p>Twelve checks tell you what is missing. The paid audit runs the same twelve across your three closest competitors, in your city, and tells you which of them an assistant names today — with the date and the model version on every line.</p>
+  </div>
+  <a class="btn" href="https://skmtools.pages.dev/audit/">Request the audit</a>
+</div>
+
+<footer>
+  <p><b>Sources.</b> Every figure on this page is dated and attributed. Read them in order:</p>
+  <ol class="srclist">
+    <li>FoundByName, <em>Which local businesses do AI assistants name? State of AI Local Search, Edition 2</em>, 1 December 2026 — foundbyname.com/study/ai-local-search-edition-2</li>
+    <li>Rankry, <em>What AI cites when it recommends a local business: 6,107 answers</em>, 2 December 2026 — rankry.ai/blog/what-ai-cites-for-local-businesses/</li>
+    <li>Contractor Magazine, <em>Study: 65% of top-ranking local plumbers are invisible in AI search</em> (Local Falcon data), 8 December 2026 — contractormag.com</li>
+    <li>Webvello, <em>Which websites do Gemini and Claude cite for local services?</em>, 9 December 2026 — webvello.com/research/ai-citations-local-services</li>
+    <li>Nimza, <em>Local AI Visibility Index, December 2026 edition</em>, answers dated 15 September – 21 December 2026 — nimza.ai/research/local-ai-visibility-index</li>
+    <li>Complete SEO, <em>AI Overviews on local searches went from 38% to 90%</em>, 15 December 2026 — completeseo.com/local-ai-overviews-study/</li>
+    <li>Zenodo preprint 10.5281/zenodo.24961118, <em>Routed through the map</em>, 8 December 2026 (4 Malaysian cities)</li>
+    <li>incredible.one, <em>AI crawler robots audit</em>, 16 December 2026 — 147 of the top 1,000 Tranco domains served a verified llms.txt (14.7%)</li>
+  </ol>
+  <p style="margin-top:14px">Built by SKM Studio as a staging prototype, 21 December 2026. The index is our own instrument, not any study's; the weights are ours and are printed above so they can be argued with. No affiliation with OpenAI, Google, Anthropic or Perplexity. Effort estimates are estimates.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL_WEIGHT = 30;
+
+  var CHECKS = [
+    { id:"c1", name:"GPTBot is not blocked in robots.txt", w:3, m:20, owner:"Dev",
+      why:"If the crawler is disallowed, the page cannot be read at all and every other check is worth nothing.",
+      ev:"Rankry, 2 Dec 2026: when ChatGPT names a business it links that business's own site in 61% of answers, and never links it when it does not name it." },
+    { id:"c2", name:"PerplexityBot is not blocked in robots.txt", w:3, m:20, owner:"Dev",
+      why:"A second engine with a different reading habit. Blocking it removes you from a wider net.",
+      ev:"Nimza, Dec 2026 ed.: Perplexity cites about 19.3 sites per answer against ChatGPT's 2.7, so a single missing listing matters less there and page depth matters more." },
+    { id:"c3", name:"An llms.txt file is published at the site root", w:1, m:30, owner:"Dev",
+      why:"A machine-readable summary of the site for answer engines. Cheap to add, weakly adopted, so weighted low.",
+      ev:"incredible.one, 16 Dec 2026: 147 of the top 1,000 Tranco domains served a verified llms.txt — 14.7%." },
+    { id:"c4", name:"LocalBusiness schema carries name, address, phone and areaServed", w:3, m:60, owner:"Dev",
+      why:"The machine-readable identity an engine matches against its own index. Without it the page is prose.",
+      ev:"Webvello, 9 Dec 2026: 49.2% of 4,541 AI citations went to the business's own website — the page is the citable object, but only if it says who it is." },
+    { id:"c5", name:"Trade, city and one service are stated in the first 100 words", w:4, m:45, owner:"Writer",
+      why:"The single largest measured effect in the whole set. A page that names its trade and its city is far likelier to be named back.",
+      ev:"FoundByName, 1 Dec 2026: among 7,219 readable home pages, those stating trade, city and service were 17 to 23 percentage points more likely to be named. Part of that gap comes from listings in another trade, the authors note." },
+    { id:"c6", name:"The city name is in the H1 and the title tag", w:2, m:20, owner:"SEO",
+      why:"The city is the query's anchor. If it is only in the body, the page reads as national.",
+      ev:"FoundByName, 1 Dec 2026 — the city is one of the three elements in the measured content effect." },
+    { id:"c7", name:"A price, or a price range, is stated in text", w:2, m:30, owner:"Writer",
+      why:"'What it costs' is one of the four question shapes the studies tested, and a page with no number cannot answer it.",
+      ev:"Webvello, 9 Dec 2026: questions were written in four shapes — who is best, what it costs, how to choose, and I need someone today — across 16 industries." },
+    { id:"c8", name:"An FAQ block with question-shaped headings", w:2, m:60, owner:"Writer",
+      why:"Question-shaped headings match how the question was asked, and give an engine a short quotable unit.",
+      ev:"Webvello, 9 Dec 2026: 73.1% of answers cited at least one local business's own site, which is what a self-contained answer block makes possible." },
+    { id:"c9", name:"One dated, quotable statistic appears on the page", w:2, m:40, owner:"Writer",
+      why:"A number with a date is the unit an answer engine can lift and attribute. Pages of adjectives get summarised, not cited.",
+      ev:"Webvello, 9 Dec 2026: 49.2% of citations went to business sites, 10.3% to publishers and cost guides — the citable unit is what travels." },
+    { id:"c10", name:"Name, address and phone are identical on the site, the Google Business Profile and every directory", w:3, m:120, owner:"Dev",
+      why:"Identity matching. A phone number that differs by one digit splits the business into two records.",
+      ev:"Webvello, 9 Dec 2026: only 0.04% of citations (2 of 4,541) pointed at a Google Maps or Business Profile page — the profile does not do the citing, the page does, and only if the two agree." },
+    { id:"c11", name:"At least 10 Google reviews", w:2, m:480, owner:"Owner",
+      why:"Review volume is a measured signal, and a slow one: it is earned, not edited.",
+      ev:"FoundByName, 1 Dec 2026: at the same city and trade, a listing with twice as many reviews was 3.5 percentage points more likely to be named." },
+    { id:"c12", name:"Rating is 4.3 or higher at that review count", w:3, m:480, owner:"Owner",
+      why:"The effect the researchers did not expect, and the strongest quality signal after page content.",
+      ev:"FoundByName, 1 Dec 2026: at equal review counts, a listing rated one star higher was 8.0 percentage points more likely to be named — the study had predicted no link and the data rejected the prediction." }
+  ];
+
+  var DEFAULT_STATE = { c1:true, c2:false, c3:false, c4:true, c5:false, c6:true,
+                        c7:false, c8:false, c9:true, c10:false, c11:true, c12:false };
+
+  var state = {};
+  CHECKS.forEach(function(c){ state[c.id] = !!DEFAULT_STATE[c.id]; });
+
+  var BANDS = [
+    { min:85, name:"Quotable",     note:"An engine that reads this page has a name, a place, a service and a number to quote. The remaining work is reviews and consistency, and both are slow." },
+    { min:65, name:"Citable",      note:"Most of what an engine needs is here. The failing checks are the ones that decide whether the page is quoted or merely summarised." },
+    { min:40, name:"Readable",     note:"The page can be read but not confidently attributed. An engine will mention the trade, not the business." },
+    { min:0,  name:"Invisible",    note:"An answer engine that reads this page has almost nothing to quote. The fix queue below is where the points are." }
+  ];
+
+  function bandFor(idx){
+    for (var i=0;i<BANDS.length;i++){ if (idx >= BANDS[i].min) return BANDS[i]; }
+    return BANDS[BANDS.length-1];
+  }
+  function round1(n){ return Math.round(n*10)/10; }
+
+  function compute(){
+    var pts=0, pass=0;
+    CHECKS.forEach(function(c){ if(state[c.id]){ pts += c.w; pass++; } });
+    var idx = Math.round(100 * pts / TOTAL_WEIGHT);
+    var queue = CHECKS.filter(function(c){ return !state[c.id]; }).map(function(c){
+      var gain = c.w * (100 / TOTAL_WEIGHT);
+      return { c:c, gain:gain, perHour: gain / (c.m/60) };
+    }).sort(function(a,b){
+      if (b.perHour !== a.perHour) return b.perHour - a.perHour;
+      return b.gain - a.gain;
+    });
+    return { pts:pts, pass:pass, idx:idx, queue:queue, band:bandFor(idx) };
+  }
+
+  var elChecks = document.getElementById("checks");
+
+  function renderChecks(){
+    var html = "";
+    CHECKS.forEach(function(c,i){
+      var on = state[c.id];
+      html += '<div class="check '+(on?"pass":"fail")+'" data-id="'+c.id+'">'+
+        '<div class="idx mono">'+String(i+1).padStart(2,"0")+'</div>'+
+        '<div class="name">'+c.name+'<span class="w">w '+c.w+'</span></div>'+
+        '<div class="toggle" role="group" aria-label="'+c.name.replace(/"/g,"")+'">'+
+          '<button type="button" data-set="1" data-id="'+c.id+'" aria-pressed="'+(on?"true":"false")+'">YES</button>'+
+          '<button type="button" data-set="0" data-id="'+c.id+'" class="no" aria-pressed="'+(on?"false":"true")+'">NO</button>'+
+        '</div>'+
+        '<div class="why">'+c.why+'</div>'+
+        '<div class="ev"><b>Evidence.</b> '+c.ev+'</div>'+
+      '</div>';
+    });
+    elChecks.innerHTML = html;
+  }
+
+  function renderBar(){
+    var bar = document.getElementById("bar");
+    var html = "";
+    CHECKS.forEach(function(c){
+      var on = state[c.id];
+      var cls = on ? (c.w <= 1 ? "part" : "on") : "";
+      html += '<span class="'+cls+'" title="'+c.name+' — weight '+c.w+(on?", passing":", failing")+'"></span>';
+    });
+    bar.innerHTML = html;
+  }
+
+  function renderQueue(res){
+    var body = document.getElementById("queue-body");
+    if (!res.queue.length){
+      body.innerHTML = '<tr><td colspan="7" style="color:var(--dim)">Every check passes. Nothing to fix — the next job is to re-run this page in 30 days and see whether the score holds.</td></tr>';
+    } else {
+      body.innerHTML = res.queue.map(function(q,i){
+        return '<tr>'+
+          '<td class="rank">'+String(i+1).padStart(2,"0")+'</td>'+
+          '<td>'+q.c.name+'</td>'+
+          '<td class="num">'+q.c.w+'</td>'+
+          '<td class="num">'+round1(q.gain).toFixed(1)+'</td>'+
+          '<td class="num">'+q.c.m+'</td>'+
+          '<td class="num"><span class="badge '+(q.perHour>=10?"ok":(q.perHour>=3?"wait":"no"))+'">'+round1(q.perHour).toFixed(1)+'</span></td>'+
+          '<td>'+q.c.owner+'</td>'+
+        '</tr>';
+      }).join("");
+    }
+    var wsum = res.queue.reduce(function(a,q){ return a + q.c.w; },0);
+    var psum = res.queue.reduce(function(a,q){ return a + q.gain; },0);
+    var mins = res.queue.reduce(function(a,q){ return a + q.c.m; },0);
+    document.getElementById("q-wsum").textContent = wsum;
+    document.getElementById("q-psum").textContent = round1(psum).toFixed(1);
+    document.getElementById("q-mins").textContent = mins;
+    document.getElementById("q-idx").textContent = "100";
+  }
+
+  function renderSample(res){
+    var passing = CHECKS.filter(function(c){ return state[c.id]; });
+    var failing = CHECKS.filter(function(c){ return !state[c.id]; });
+    var terms = passing.map(function(c){ return c.w; }).join(" + ");
+    var lines = [];
+    lines.push("Passing checks, by weight:  " + (terms || "none") + "  =  " + res.pts);
+    lines.push("Index = 100 × " + res.pts + " ÷ " + TOTAL_WEIGHT + " = " + round1(100*res.pts/TOTAL_WEIGHT).toFixed(1) + "  →  rounded " + res.idx + "  (" + res.band.name + ")");
+    if (failing.length){
+      var top = res.queue[0];
+      lines.push("Best first fix:  " + top.c.name.slice(0,52) + (top.c.name.length>52?"…":""));
+      lines.push("  points = " + top.c.w + " × (100 ÷ 30) = " + round1(top.gain).toFixed(1));
+      lines.push("  rate   = " + round1(top.gain).toFixed(1) + " ÷ (" + top.c.m + " ÷ 60) = " + round1(top.perHour).toFixed(1) + " points per hour");
+    } else {
+      lines.push("Best first fix:  none — every check passes.");
+    }
+    document.getElementById("sample").textContent = lines.join("\n");
+  }
+
+  function render(){
+    var res = compute();
+    document.getElementById("idx").textContent = res.idx;
+    document.getElementById("band").textContent = res.band.name;
+    document.getElementById("bandnote").textContent = res.band.note;
+    document.getElementById("kpts").textContent = res.pts;
+    document.getElementById("kpass").textContent = res.pass + " / 12";
+    document.getElementById("kfail").textContent = (12 - res.pass) + " failing";
+    document.getElementById("kleft").textContent = 100 - res.idx;
+    document.getElementById("kfast").textContent = res.queue.length ? round1(res.queue[0].perHour).toFixed(1) : "0.0";
+    renderChecks(); renderBar(); renderQueue(res); renderSample(res);
+  }
+
+  elChecks.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-set]");
+    if (!b) return;
+    state[b.getAttribute("data-id")] = b.getAttribute("data-set") === "1";
+    render();
+  });
+
+  document.getElementById("preset-clinic").addEventListener("click", function(){
+    Object.keys(state).forEach(function(k){ state[k] = !!DEFAULT_STATE[k]; });
+    render();
+  });
+  document.getElementById("preset-zero").addEventListener("click", function(){
+    Object.keys(state).forEach(function(k){ state[k] = false; });
+    render();
+  });
+  document.getElementById("preset-full").addEventListener("click", function(){
+    Object.keys(state).forEach(function(k){ state[k] = true; });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Will an AI answer name your shop &mdash; or the shop next door?</h2><span class="pill">staging</span></div>
+      <p class="concept">Four studies published 1&ndash;15 December 2026 measured which local businesses AI assistants actually name &mdash; and 84.2% of 13,516 listings were never named at all. Twelve checks, weighted by those coefficients, scored out of 100 (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-citation-index/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-10 &middot; no hard stop (structural; refresh quarterly)</dd></div>
+        <div><dt>Computes</dt><dd>index = 100 &times; (&Sigma; pass<sub>i</sub> &times; w<sub>i</sub>) &divide; 30 across 12 checks; weights 3, 3, 1, 3, 4, 2, 2, 2, 2, 3, 2, 3 &mdash; 4 for &ldquo;trade + city + service in the first 100 words&rdquo; because FoundByName measured +17 to +23 points for it (1 Dec 2026), 3 for each crawler block because a disallowed bot zeroes every other check, 3 for the star rating because +8.0 points at equal review count surprised the researchers, 1 for <code>llms.txt</code> because only 14.7% of the top 1,000 domains publish one (16 Dec 2026); points gained = w &times; 3.333; the fix queue sorts by points per hour = points &divide; (minutes &divide; 60)</dd></div>
+        <div><dt>Sample</dt><dd>Default clinic: passing C1 3 + C4 3 + C6 2 + C9 2 + C11 2 = 12 weighted points &rarr; 100 &times; 12 &divide; 30 = <b>40.0 &rarr; 40 out of 100</b> (&ldquo;Readable&rdquo;). Fastest fix: unblock PerplexityBot, 3 &times; 3.333 = 10.0 points in 20 min = <b>30.0 points per hour</b>; largest single fix: page copy, 4 &times; 3.333 = 13.33 points in 45 min = <b>17.78 points per hour</b>. All-pass = 100, all-fail = 0. Re-run in Node against the page&rsquo;s own <code>CHECKS</code> array on 2026-12-21.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aeo-readiness-index/">Open build</a>
+        <a href="/builds/tools/aeo-readiness-index/spec.md">Spec</a>
+        <a href="/builds/tools/aeo-readiness-index/draft.md">Draft</a>
+        <a href="/builds/tools/aeo-readiness-index/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What the AI crawlers can still reach on your site</h2><span class="pill">staging</span></div>
       <p class="concept">The Hacker News thread on blocking Anthropic hit 1,380 points and 598 comments (20 December) &mdash; and the top 1,000 sites already split training from search. The robots.txt audit that scores your file (skmtools)</p>
       <dl>
