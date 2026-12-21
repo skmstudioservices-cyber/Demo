@@ -1,7 +1,7 @@
 # Delhi Private Universities Bill 2026 — the fee table that does not exist yet (NEW NICHE: college costs)
 
 **Verdict:** WEAK · **Original score:** 25/45 · **Revival:** 4/10 · **Tier:** T1 · **Window:** 21 days
-**Notion card:** https://app.notion.com/p/43dd732a925f81fc8773cc9605b127e3
+**Notion card:** https://app.notion.com/p/43dd732a925f819386d2e71e0d8e5a82
 **Source trend:** https://www.thehindu.com/news/the-hindu-morning-digest-december-20-2026/article71836463.ece (2026-12-20)
 
 ## Where it would live

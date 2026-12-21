@@ -1,7 +1,7 @@
 # OpenAI's 800-page Birch and Swinnerton-Dyer preprint — the Millennium-proof scoreboard no site here can host (NEW NICHE)
 
 **Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 2/10 · **Tier:** T1 · **Window:** 20 days
-**Notion card:** https://app.notion.com/p/43dd732a925f810d90a6c27d820a788f
+**Notion card:** https://app.notion.com/p/43dd732a925f81afb7bae04db2519e0b
 **Source trend:** https://thecontext.dev/en/briefing/2026-12-21/ (2026-12-21)
 
 ## Where it would live

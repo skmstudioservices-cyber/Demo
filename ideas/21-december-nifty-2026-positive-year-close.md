@@ -1,7 +1,7 @@
 # The 31 December close — is 2026 a positive year for the Nifty, and the 2025 close nobody has put next to it (skmtools)
 
 **Verdict:** PARK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 10 days
-**Notion card:** https://app.notion.com/p/43dd732a925f81d89307dcfd531e452a
+**Notion card:** https://app.notion.com/p/43dd732a925f81b896aec761220ad8a4
 **Source trend:** https://www.livemint.com/market/stock-market-news/indian-stock-market-sensex-nifty-snap-2-week-winning-streak-as-crude-prices-rise-can-2026-returns-turn-positive-11797601340414.html (2026-12-18)
 
 ## Where it would live

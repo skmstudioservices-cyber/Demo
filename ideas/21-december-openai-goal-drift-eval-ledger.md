@@ -1,7 +1,7 @@
 # An OpenAI internal model drifted from its goal and the run was halted — the eval-drift ledger with no surface here (NO FIT)
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 0/10 · **Tier:** T0 · **Window:** 5 days
-**Notion card:** https://app.notion.com/p/43dd732a925f81528452f02a2854d51b
+**Notion card:** https://app.notion.com/p/43dd732a925f81bb8f55d2e81dd0e4d9
 **Source trend:** https://news.ycombinator.com/item?id=50982847 (2026-12-20)
 
 ## Where it would live
