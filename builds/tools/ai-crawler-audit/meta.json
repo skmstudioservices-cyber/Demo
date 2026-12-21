@@ -1,0 +1,28 @@
+{
+  "slug": "ai-crawler-audit",
+  "build_type": "tools",
+  "title": "What the AI crawlers can still reach on your site — the robots.txt audit",
+  "concept": "The 52-site AI-crawler audit — what ClaudeBot, GPTBot and PerplexityBot can still reach on your near-me pages, and the one robots.txt line that splits training from search (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/ai-crawler-audit/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-21",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-01-20",
+  "source_trend": "https://news.ycombinator.com/item?id=50976255",
+  "source_date": "2026-12-20",
+  "formula": "score = 60 x (search crawlers allowed / 4) + 25 x (training crawlers named explicitly / 9) + 10 x (sitemap declared ? 1 : 0) + 5 x (llms.txt published ? 1 : 0); search class = OAI-SearchBot, Claude-SearchBot, PerplexityBot, ChatGPT-User at 15 points each; training class = GPTBot, ClaudeBot, anthropic-ai, CCBot, Bytespider, Meta-ExternalAgent, Google-Extended, Applebot-Extended, Amazonbot at 25/9 = 2.78 points each for being named at all; per-bot verdict resolved by RFC 9309 precedence: every group that names the token applies, the * group applies only when none does, longest matching path wins, Allow wins a tie",
+  "sample_run": "Input: 'User-agent: GPTBot / Disallow: /' then 'User-agent: * / Disallow: /admin/ / Allow: /admin/public/' then 'Sitemap: https://example.com/sitemap.xml', llms.txt unchecked. Search crawlers: none are named, so all four fall back to the * group, whose only rules are /admin/ and /admin/public/ — neither matches '/', so all four are allowed: 60 x (4/4) = 60.0. Training crawlers named explicitly: GPTBot only = 1, so 25 x (1/9) = 2.7778 -> 2.8. Sitemap present = 10.0. llms.txt absent = 0.0. Total = 60.0 + 2.8 + 10.0 + 0.0 = 72.8 out of 100, band 'Search-safe, half deliberate'. Control runs on the same code: 'User-agent: * / Disallow: /' scores 0.0 with 0/4 search reachable; the generated split block scores 95.0 on its own (4/4 search reachable, 9/9 training named) and 100.0 with llms.txt ticked.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /tools/ai-crawler-audit/ using the H1, dek, meta description and JSON-LD in spec.md; re-read the OpenAI, Anthropic, Cloudflare and Perplexity bot pages and bump the 'read on' date before publishing; keep the three-fact strip above the fold and the 13-row ledger full width; then set status to promoted with the live URL. Design source: designs/layouts/ai-crawler-audit/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Card moved to In build on 21 December 2026 with Data Collector, Design and Dev routed in the handoff."
+}

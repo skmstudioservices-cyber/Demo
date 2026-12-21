@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What the AI crawlers can still reach on your site</h2><span class="pill">staging</span></div>
+      <p class="concept">The Hacker News thread on blocking Anthropic hit 1,380 points and 598 comments (20 December) &mdash; and the top 1,000 sites already split training from search. The robots.txt audit that scores your file (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/ai-crawler-audit/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-01-20 (the thread, then the next crawler-docs change)</dd></div>
+        <div><dt>Computes</dt><dd>score = 60 &times; (search crawlers allowed &divide; 4) + 25 &times; (training crawlers named &divide; 9) + 10 &times; sitemap + 5 &times; llms.txt &mdash; weights: 15 points per search crawler (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>ChatGPT-User</code>) because that is the axis that costs customers rather than content; 25 &divide; 9 = 2.78 per training crawler named at all, allow or block, because the axis measures whether you decided; per-bot verdict resolved by RFC 9309 precedence &mdash; every group naming the token applies, <code>*</code> only when none does, longest match wins, Allow wins a tie</dd></div>
+        <div><dt>Sample</dt><dd><code>GPTBot</code> disallowed + <code>*</code> closing only <code>/admin/</code> + sitemap, no llms.txt: 60 &times; (4/4) = 60.0, 25 &times; (1/9) = 2.8, +10, +0 = <b>72.8 out of 100</b>. Controls: <code>*</code> + <code>Disallow: /</code> = 0.0; the generated split block = 95.0 alone and 100.0 with llms.txt. Thirteen assertions re-run through the page's own <code>compute()</code> on load; all thirteen print PASS.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-crawler-audit/">Open build</a>
+        <a href="/builds/tools/ai-crawler-audit/spec.md">Spec</a>
+        <a href="/builds/tools/ai-crawler-audit/draft.md">Draft</a>
+        <a href="/builds/tools/ai-crawler-audit/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>One mains mark is worth two interview marks</h2><span class="pill">staging</span></div>
       <p class="concept">RRB PO prelims score card and state cut-offs are out (18 December) &mdash; mains is on 20 December and the score display closes on 25 (examstatus)</p>
       <dl>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI crawler audit — what GPTBot, ClaudeBot and PerplexityBot can still reach</title>
+<meta name="description" content="Paste your robots.txt. Get a 0–100 AI access score, the per-bot verdict for 13 AI crawlers, and the one block that splits training from search.">
+<style>
+:root{
+  --paper:#f4f1e9; --panel:#fbf9f3; --ink:#15181c; --dim:#6a655c; --rule:#ded7c9;
+  --accent:#a4522a; --accent-soft:#f3e3d9;
+  --ok:#2c6b46; --ok-soft:#e2ece5;
+  --block:#8f2f1f; --block-soft:#f6e2dc;
+  --inherit:#8a6a1f; --inherit-soft:#f3ead4;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#141311;--panel:#1b1a17;--ink:#f2ece1;--dim:#9c9385;--rule:#332e27;
+  --accent:#d9845a;--accent-soft:#33221a;
+  --ok:#6fb98c;--ok-soft:#1d2c23;--block:#e0796a;--block-soft:#331f1b;
+  --inherit:#d3ae5c;--inherit-soft:#2f2718;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--accent)}
+
+/* masthead */
+.masthead{padding:44px 0 26px;border-bottom:2px solid var(--ink);margin-bottom:0}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(1.75rem,4.2vw,2.65rem);line-height:1.06;margin:0 0 14px;letter-spacing:-.025em;max-width:22ch}
+.dek{color:var(--dim);max-width:62ch;margin:0;font-size:1.03rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0;margin:26px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fact{padding:14px 16px 15px;border-left:1px solid var(--rule)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:600 1.42rem/1.15 var(--mono);letter-spacing:-.03em;margin-bottom:5px}
+.fact span{display:block;font-size:.79rem;line-height:1.45;color:var(--dim)}
+.fact i{font-style:normal;font:600 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:block;margin-top:6px}
+
+/* instrument */
+.instrument{display:grid;grid-template-columns:1fr 1.08fr;gap:22px;margin-top:30px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px}
+.panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.panel-h h2{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0;color:var(--dim)}
+.panel-h .tag{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.panel-b{padding:16px}
+textarea{width:100%;min-height:290px;resize:vertical;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;padding:12px 13px;font:12.8px/1.62 var(--mono);tab-size:2}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.toggles{display:grid;gap:8px;margin:13px 0 0}
+.toggle{display:flex;gap:9px;align-items:flex-start;font-size:.855rem;line-height:1.4;color:var(--dim);cursor:pointer}
+.toggle input{margin:3px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+button{font:600 10.5px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;padding:11px 13px;border-radius:2px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:var(--ink);border-color:var(--ink)}
+
+/* score */
+.score{display:flex;align-items:flex-end;gap:16px;padding:18px 16px 14px;border-bottom:1px solid var(--rule)}
+.score b{font:600 3.6rem/.86 var(--mono);letter-spacing:-.05em;line-height:1}
+.score .of{font:600 12px/1.3 var(--mono);color:var(--dim);padding-bottom:5px}
+.score .band{margin-left:auto;text-align:right;font:600 10px/1.35 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);max-width:15ch}
+.bars{padding:14px 16px 16px;display:grid;gap:9px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:10px;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.bar-track{grid-column:1/-1;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);width:0;transition:width .25s ease}
+.bar-row b{color:var(--ink);font-weight:600}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;font-size:.85rem}
+.ledger th{text-align:left;font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:9px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger tr:last-child td{border-bottom:0}
+.ledger .bot{font:600 11.6px/1.4 var(--mono);letter-spacing:-.01em}
+.ledger .why{color:var(--dim);font-size:.79rem;line-height:1.45}
+.pill{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:2px;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.p-block{background:var(--block-soft);color:var(--block)}
+.p-inh{background:var(--inherit-soft);color:var(--inherit)}
+.p-cls{background:var(--accent-soft);color:var(--accent)}
+.scroll{overflow-x:auto}
+
+/* split block */
+.split{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+pre.block{margin:0;padding:16px;background:var(--ink);color:#f2ece1;font:12.4px/1.66 var(--mono);overflow-x:auto;border-radius:3px;white-space:pre}
+@media (prefers-color-scheme:dark){pre.block{background:#0c0b0a;border:1px solid var(--rule)}}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.notes li{font-size:.86rem;line-height:1.5;color:var(--dim);padding-left:15px;position:relative}
+.notes li:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:1px;background:var(--accent)}
+.notes b{color:var(--ink);font-weight:600}
+
+/* method */
+.method{margin-top:34px;border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.method h3{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;color:var(--dim)}
+.method p,.method li{font-size:.86rem;line-height:1.55;color:var(--dim);margin:0 0 9px}
+.method ul{margin:0;padding-left:17px}
+.method code{font:12px/1.4 var(--mono);background:var(--accent-soft);color:var(--accent);padding:1px 4px;border-radius:2px}
+.formula{font:12.4px/1.7 var(--mono);background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:13px 14px;color:var(--ink);margin:0 0 12px}
+
+/* self-test */
+.selftest{margin-top:30px;background:#12100e;color:#e8e2d6;border-radius:3px;padding:16px 18px 14px;font-family:var(--mono)}
+@media (prefers-color-scheme:dark){.selftest{border:1px solid var(--rule)}}
+.st-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:600 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#b9ae9c;padding-bottom:10px;border-bottom:1px solid #2e2a24}
+.st-head #st-tally{color:#d3ae5c;letter-spacing:.1em}
+#st-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font:11.6px/1.5 var(--mono)}
+#st-list li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline;color:#cfc7b8}
+#st-list li b{font-weight:600;letter-spacing:.08em}
+.st-pass{color:#6fb98c}
+.st-fail{color:#e0796a}
+.st-note{margin:12px 0 0;padding-top:10px;border-top:1px solid #2e2a24;font:11px/1.55 var(--mono);color:#9c9385}
+.st-note code{background:#241f19;color:#d3ae5c;padding:1px 4px;border-radius:2px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){.instrument,.split,.method{grid-template-columns:1fr}}
+@media (max-width:560px){.fact{border-left:0;padding-left:0}.score b{font-size:3rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">SKM Studio · robots.txt audit · staging</div>
+  <h1>What the AI crawlers can still reach on your site</h1>
+  <p class="dek">Paste your <code>robots.txt</code>. The audit reads it the way a crawler does — named group first, wildcard only if nothing names it — then scores your AI posture out of 100 and prints the block that splits training from search.</p>
+  <div class="facts">
+    <div class="fact"><b>1,380</b><span>points on the Hacker News thread "Block Anthropic traffic from your websites", 598 comments</span><i>HN item 50976255 · 20 Dec 2026</i></div>
+    <div class="fact"><b>34.9%</b><span>of top-1,000 sites with a valid robots.txt block at least one AI crawler sitewide — 236 of 677</span><i>incredible.one · snapshot 16 Dec 2026</i></div>
+    <div class="fact"><b>14.7%</b><span>of those 1,000 domains publish a real <code>/llms.txt</code> — 147 of 1,000 after soft-404 stripping</span><i>incredible.one · snapshot 16 Dec 2026</i></div>
+  </div>
+</header>
+
+<section class="instrument">
+  <div class="panel">
+    <div class="panel-h"><h2>Your robots.txt</h2><span class="tag" id="lines">0 lines</span></div>
+    <div class="panel-b">
+      <textarea id="robots" spellcheck="false" aria-label="Paste your robots.txt"></textarea>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="llms"><span><b>I publish a real <code>/llms.txt</code></b> — a Markdown file at the root, not an HTML 404 page. Worth 5 points.</span></label>
+      </div>
+      <div class="btns">
+        <button class="primary" id="run">Run the audit</button>
+        <button id="sample">Load sample</button>
+        <button id="clear">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="panel-h"><h2>AI access score</h2><span class="tag">out of 100</span></div>
+      <div class="score">
+        <b id="score">—</b><span class="of">/ 100</span>
+        <div class="band" id="band">waiting for input</div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Search access · 60</span><b id="w1">0</b><div class="bar-track"><div class="bar-fill" id="b1"></div></div></div>
+        <div class="bar-row"><span>Deliberate training control · 25</span><b id="w2">0</b><div class="bar-track"><div class="bar-fill" id="b2"></div></div></div>
+        <div class="bar-row"><span>Sitemap declared · 10</span><b id="w3">0</b><div class="bar-track"><div class="bar-fill" id="b3"></div></div></div>
+        <div class="bar-row"><span>llms.txt published · 5</span><b id="w4">0</b><div class="bar-track"><div class="bar-fill" id="b4"></div></div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px">
+      <div class="panel-h"><h2>The 13 crawlers, row by row</h2><span class="tag" id="counts">4 search · 9 training</span></div>
+      <div class="scroll">
+        <table class="ledger" id="ledger">
+          <thead><tr><th>Crawler</th><th>Class</th><th>On /</th><th>What the operator says blocking costs</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split">
+  <div>
+    <div class="panel-h" style="padding:0 0 10px"><h2>The block that splits training from search</h2><span class="tag" id="copywrap"><button id="copy" style="padding:7px 9px">Copy</button></span></div>
+    <pre class="block" id="splitblock">Run the audit to generate this.</pre>
+  </div>
+  <ul class="notes">
+    <li><b>A crawler uses only the groups that name it.</b> If no group names it, it falls back to <code>User-agent: *</code>. So a named <code>Disallow</code> for GPTBot and a named <code>Allow</code> for OAI-SearchBot do not contradict each other — they apply to different bots. (RFC 9309.)</li>
+    <li><b>Never use <code>User-agent: *</code> with <code>Disallow: /</code></b> to opt out of training. It takes Googlebot, Bingbot and every AI search crawler with it.</li>
+    <li><b>robots.txt is a request, not a wall.</b> It is honoured by the operators that say they honour it, and it does not stop an operator that ignores it. A WAF rule is the enforcement layer; this file is the policy layer.</li>
+  </ul>
+</section>
+
+<section class="method">
+  <div>
+    <h3>The formula, printed</h3>
+    <p class="formula">score = 60 × (allowed search crawlers ÷ 4)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 25 × (training crawlers named explicitly ÷ 9)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 10 × (sitemap declared ? 1 : 0)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 5 × (llms.txt published ? 1 : 0)</p>
+    <p><b>Search access (60)</b> — the four crawlers whose job is to put your page in front of a person: <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>ChatGPT-User</code>. 15 points each. Blocking one is the expensive mistake this tool exists to catch.</p>
+    <p><b>Deliberate training control (25)</b> — of the nine training and scraping crawlers, how many your file names explicitly. Allowing a bot deliberately scores the same as blocking it deliberately: the axis measures whether you made a decision, not which one. 25 ÷ 9 = 2.78 points per named crawler.</p>
+    <p><b>Sitemap (10)</b> and <b>llms.txt (5)</b> — the two machine-readable files that tell a crawler what to read and what the page is about.</p>
+  </div>
+  <div>
+    <h3>Sources, dated</h3>
+    <ul>
+      <li>Hacker News, "Block Anthropic traffic from your websites" — 1,380 points, 598 comments, submitted 20 Dec 2026 12:37 UTC. <code>news.ycombinator.com/item?id=50976255</code></li>
+      <li>incredible.one, "How websites distinguish AI training from search" — 13 crawlers, top 1,000 Tranco domains, snapshot 16 Dec 2026, CC BY 4.0. 236 of 677 valid files block at least one crawler sitewide; 174 block GPTBot and 89 of those also block OAI-SearchBot; 173 block ClaudeBot and 100 also block Claude-SearchBot; 147 of 1,000 publish a verified llms.txt.</li>
+      <li>Anthropic Help Center, "Does Anthropic crawl data from the web" — ClaudeBot trains, Claude-SearchBot indexes for search, Claude-User fetches at a user's request; page dated 4 Nov 2026.</li>
+      <li>OpenAI, "Overview of OpenAI Crawlers" — GPTBot trains, OAI-SearchBot drives ChatGPT search, ChatGPT-User acts on a user's request and "robots.txt rules may not apply".</li>
+      <li>RFC 9309, Robots Exclusion Protocol — group matching, longest match, Allow wins a tie.</li>
+    </ul>
+    <h3 style="margin-top:18px">What this does not see</h3>
+    <p>A robots.txt rule is a published policy. It does not prove what any crawler actually did, and it says nothing about WAF rules, <code>X-Robots-Tag</code> headers or meta robots tags, which can block the same bot at a different layer. This tool reads one file and prints its arithmetic — nothing else.</p>
+  </div>
+</section>
+
+
+<section class="selftest">
+  <div class="st-head"><span>Self-test — the page re-runs its own arithmetic on load</span><span id="st-tally">—</span></div>
+  <ol id="st-list"></ol>
+  <p class="st-note">Thirteen assertions run through this page's own <code>compute()</code> every time it loads. If any line reads FAIL, the score above is not to be trusted — the number is printed, not claimed.</p>
+</section>
+
+<footer>
+  <span>Built by SKM Studio · staging, not indexed · every figure dated</span>
+  <span>Runs entirely in your browser. No request leaves the page.</span>
+</footer>
+</div>
+
+<script>
+/* ---------- the 13 crawlers ---------- */
+var BOTS = [
+  {t:'OAI-SearchBot',  v:'OpenAI',    c:'search',  why:'Opting out removes your pages from ChatGPT search answers; navigational links may remain. (OpenAI crawler docs)'},
+  {t:'Claude-SearchBot',v:'Anthropic',c:'search',  why:'"Prevents our system from indexing your content for search optimization." (Anthropic Help Center, 4 Nov 2026)'},
+  {t:'PerplexityBot',  v:'Perplexity',c:'search',  why:'Not documented in this run — read Perplexity\u2019s own bot page before publishing.'},
+  {t:'ChatGPT-User',   v:'OpenAI',    c:'search',  why:'User-initiated fetches. OpenAI says robots.txt rules may not apply to these; blocking costs a user the page they asked for.'},
+  {t:'GPTBot',         v:'OpenAI',    c:'train',   why:'Training crawl. Disallowing signals your content should not train OpenAI\u2019s foundation models.'},
+  {t:'ClaudeBot',      v:'Anthropic', c:'train',   why:'Training crawl. A rule naming ClaudeBot overrides Anthropic\u2019s general no-training signal. (Help Center, 4 Nov 2026)'},
+  {t:'anthropic-ai',   v:'Anthropic', c:'train',   why:'Legacy Anthropic training token, still named by 135 of the top 1,000 sites.'},
+  {t:'CCBot',          v:'Common Crawl',c:'train', why:'Feeds the Common Crawl corpus that many models train on. Most-blocked crawler in the top 1,000: 186 sites.'},
+  {t:'Bytespider',     v:'ByteDance', c:'train',   why:'Scraping crawler; tied with CCBot at 186 sitewide blocks in the top 1,000.'},
+  {t:'Meta-ExternalAgent',v:'Meta',   c:'train',   why:'Meta\u2019s external content fetch for model and product work.'},
+  {t:'Google-Extended',v:'Google',    c:'train',   why:'Opts your content out of Gemini training without touching Googlebot or AI Overviews.'},
+  {t:'Applebot-Extended',v:'Apple',   c:'train',   why:'Opts your content out of Apple\u2019s generative model training without touching Siri or Spotlight.'},
+  {t:'Amazonbot',      v:'Amazon',    c:'train',   why:'Amazon\u2019s crawler for search and Alexa-style answers.'}
+];
+
+var SAMPLE = [
+  '# one line for the training crawler,',
+  '# nothing said about the other twelve',
+  'User-agent: GPTBot',
+  'Disallow: /',
+  '',
+  'User-agent: *',
+  'Disallow: /admin/',
+  'Allow: /admin/public/',
+  '',
+  'Sitemap: https://example.com/sitemap.xml'
+].join('\n');
+
+var SPLIT = [
+  '# --- training and scraping crawlers: opted out ---',
+  'User-agent: GPTBot',
+  'User-agent: ClaudeBot',
+  'User-agent: anthropic-ai',
+  'User-agent: CCBot',
+  'User-agent: Bytespider',
+  'User-agent: Meta-ExternalAgent',
+  'User-agent: Google-Extended',
+  'User-agent: Applebot-Extended',
+  'User-agent: Amazonbot',
+  'Disallow: /',
+  '',
+  '# --- search and user-fetch crawlers: kept visible ---',
+  'User-agent: OAI-SearchBot',
+  'User-agent: Claude-SearchBot',
+  'User-agent: PerplexityBot',
+  'User-agent: ChatGPT-User',
+  'Allow: /',
+  '',
+  'Sitemap: https://example.com/sitemap.xml'
+].join('\n');
+
+/* ---------- parser (RFC 9309 group precedence) ---------- */
+function parseRobots(text){
+  var groups = [], cur = null, sitemaps = [], lastAgent = false;
+  text.split(/\r?\n/).forEach(function(raw){
+    var line = raw.replace(/#.*$/, '').trim();
+    if(!line) return;
+    var i = line.indexOf(':');
+    if(i < 0) return;
+    var key = line.slice(0, i).trim().toLowerCase();
+    var val = line.slice(i + 1).trim();
+    if(key === 'user-agent'){
+      if(!cur || !lastAgent){ cur = {agents:[], rules:[]}; groups.push(cur); }
+      cur.agents.push(val.toLowerCase());
+      lastAgent = true;
+    } else if(key === 'allow' || key === 'disallow'){
+      if(cur) cur.rules.push({type:key, path:val});
+      lastAgent = false;
+    } else if(key === 'sitemap'){
+      sitemaps.push(val);
+      lastAgent = false;
+    } else {
+      lastAgent = false;
+    }
+  });
+  return {groups:groups, sitemaps:sitemaps};
+}
+
+function patternRegex(p){
+  var esc = p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+  if(esc.slice(-1) === '$') esc = esc.slice(0, -1) + '$';
+  return new RegExp('^' + esc + '$');
+}
+
+function verdictFor(token, parsed){
+  var key = token.toLowerCase();
+  var named = parsed.groups.filter(function(g){ return g.agents.indexOf(key) > -1; });
+  var wild  = parsed.groups.filter(function(g){ return g.agents.indexOf('*') > -1; });
+  var useNamed = named.length > 0;
+  var groups = useNamed ? named : wild;
+  var best = null;
+  groups.forEach(function(g){
+    g.rules.forEach(function(r){
+      if(!r.path) return;                        /* an empty Disallow allows everything */
+      var re;
+      try { re = patternRegex(r.path); } catch(e){ return; }
+      if(!re.test('/')) return;
+      if(!best || r.path.length > best.len || (r.path.length === best.len && r.type === 'allow')){
+        best = {len:r.path.length, type:r.type, path:r.path};
+      }
+    });
+  });
+  return {
+    blocked: !!(best && best.type === 'disallow'),
+    named: useNamed,
+    matched: best ? best.path : null,
+    state: useNamed ? (best ? (best.type === 'disallow' ? 'blocked' : 'allowed') : 'allowed') : 'inherited'
+  };
+}
+
+/* ---------- the computation, pure ---------- */
+function compute(text, llms){
+  var parsed = parseRobots(text);
+  var search = BOTS.filter(function(b){ return b.c === 'search'; });
+  var train  = BOTS.filter(function(b){ return b.c === 'train'; });
+  var allowedSearch = 0, namedTrain = 0;
+  var rows = BOTS.map(function(b){
+    var v = verdictFor(b.t, parsed);
+    if(b.c === 'search' && !v.blocked) allowedSearch++;
+    if(b.c === 'train' && v.named) namedTrain++;
+    return {bot:b, v:v};
+  });
+  var w1 = 60 * (allowedSearch / 4);
+  var w2 = 25 * (namedTrain / 9);
+  var w3 = 10 * (parsed.sitemaps.length > 0 ? 1 : 0);
+  var w4 = 5 * (llms ? 1 : 0);
+  return {parsed:parsed, rows:rows, allowedSearch:allowedSearch, namedTrain:namedTrain,
+          w1:w1, w2:w2, w3:w3, w4:w4, score:w1 + w2 + w3 + w4};
+}
+
+/* ---------- render ---------- */
+function audit(){
+  var text = document.getElementById('robots').value;
+  var r = compute(text, document.getElementById('llms').checked);
+
+  document.getElementById('score').textContent = r.score.toFixed(1);
+  var band;
+  if(r.score >= 85) band = 'Search-safe and deliberate';
+  else if(r.score >= 70) band = 'Search-safe, half deliberate';
+  else if(r.score >= 50) band = 'Partly exposed';
+  else band = 'Search-blind';
+  document.getElementById('band').textContent = band;
+
+  [['w1',r.w1,60],['w2',r.w2,25],['w3',r.w3,10],['w4',r.w4,5]].forEach(function(p){
+    document.getElementById(p[0]).textContent = p[1].toFixed(1) + ' / ' + p[2];
+    document.getElementById('b' + p[0].slice(1)).style.width = (p[1] / p[2] * 100) + '%';
+  });
+
+  var tbody = document.querySelector('#ledger tbody');
+  tbody.innerHTML = '';
+  r.rows.forEach(function(row){
+    var tr = document.createElement('tr');
+    var pill;
+    if(row.v.state === 'inherited') pill = '<span class="pill p-inh">via *</span>';
+    else if(row.v.blocked) pill = '<span class="pill p-block">blocked</span>';
+    else pill = '<span class="pill p-ok">allowed</span>';
+    tr.innerHTML =
+      '<td class="bot">' + row.bot.t + '</td>' +
+      '<td><span class="pill p-cls">' + (row.bot.c === 'search' ? 'search' : 'training') + '</span></td>' +
+      '<td>' + pill + (row.v.matched ? '<div class="why">matches <code>' + row.v.matched.replace(/</g,'&lt;') + '</code></div>' : '') + '</td>' +
+      '<td class="why">' + row.bot.why + '</td>';
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('counts').textContent = r.allowedSearch + '/4 search reachable \u00b7 ' + r.namedTrain + '/9 training named';
+  document.getElementById('lines').textContent = text.split(/\r?\n/).filter(function(l){ return l.trim(); }).length + ' lines';
+
+  var domain = r.parsed.sitemaps[0] || 'https://example.com/sitemap.xml';
+  document.getElementById('splitblock').textContent = SPLIT.replace('https://example.com/sitemap.xml', domain);
+}
+
+/* ---------- wiring ---------- */
+document.getElementById('run').addEventListener('click', audit);
+document.getElementById('sample').addEventListener('click', function(){
+  document.getElementById('robots').value = SAMPLE;
+  document.getElementById('llms').checked = false;
+  audit();
+});
+document.getElementById('clear').addEventListener('click', function(){
+  document.getElementById('robots').value = '';
+  document.getElementById('llms').checked = false;
+  audit();
+});
+document.getElementById('copy').addEventListener('click', function(){
+  var pre = document.getElementById('splitblock');
+  var ta = document.createElement('textarea');
+  ta.value = pre.textContent;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  var btn = this;
+  btn.textContent = ok ? 'Copied' : 'Select it above';
+  setTimeout(function(){ btn.textContent = 'Copy'; }, 1600);
+});
+document.getElementById('robots').addEventListener('input', audit);
+document.getElementById('llms').addEventListener('change', audit);
+
+/* ---------- self-test: thirteen assertions through compute() ---------- */
+function selfTest(){
+  var T = [];
+  function check(label, got, want){
+    T.push({label:label, ok:String(got) === String(want), got:got, want:want});
+  }
+  var a = compute(SAMPLE, false);
+  check('sample scores 72.8', a.score.toFixed(1), '72.8');
+  check('sample: 4 of 4 search crawlers allowed', a.allowedSearch, 4);
+  check('sample: 1 of 9 training crawlers named', a.namedTrain, 1);
+  check('sample: search weight 60.0', a.w1.toFixed(1), '60.0');
+  check('sample: training weight 2.8', a.w2.toFixed(1), '2.8');
+  check('sample: sitemap detected (10.0)', a.w3.toFixed(1), '10.0');
+
+  var b = compute('User-agent: *\nDisallow: /', false);
+  check('blanket Disallow: / scores 0.0', b.score.toFixed(1), '0.0');
+  check('blanket block: 0 of 4 search reachable', b.allowedSearch, 0);
+
+  var c = compute(SPLIT, false);
+  check('split block alone scores 95.0', c.score.toFixed(1), '95.0');
+  check('split block: 9 of 9 training named', c.namedTrain, 9);
+  check('split block + llms.txt scores 100.0', compute(SPLIT, true).score.toFixed(1), '100.0');
+
+  var d = compute('User-agent: GPTBot\nDisallow: /nope/\n\nUser-agent: *\nDisallow: /', false);
+  check('named group beats wildcard (GPTBot allowed, OAI-SearchBot blocked)',
+        verdictFor('GPTBot', d.parsed).blocked + '/' + verdictFor('OAI-SearchBot', d.parsed).blocked,
+        'false/true');
+
+  var e = compute('User-agent: GPTBot\nDisallow: /\nAllow: /', false);
+  check('longest match, Allow wins the tie', verdictFor('GPTBot', e.parsed).blocked, false);
+
+  var pass = T.filter(function(x){ return x.ok; }).length;
+  var ol = document.getElementById('st-list');
+  ol.innerHTML = '';
+  T.forEach(function(x){
+    var li = document.createElement('li');
+    li.innerHTML = '<b class="' + (x.ok ? 'st-pass' : 'st-fail') + '">' + (x.ok ? 'PASS' : 'FAIL') + '</b><span>' + x.label + '</span>';
+    ol.appendChild(li);
+  });
+  document.getElementById('st-tally').textContent = pass + ' of ' + T.length + ' pass';
+  return pass;
+}
+
+/* compute on open, with the sample loaded */
+document.getElementById('robots').value = SAMPLE;
+audit();
+selfTest();
+</script>
+</body>
+</html>
