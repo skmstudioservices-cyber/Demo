@@ -1,0 +1,28 @@
+{
+  "slug": "winter-session-bill-runway",
+  "build_type": "trackers",
+  "title": "Winter Session 2026 bill runway — seven sittings, eight items, what fits before 30 December",
+  "concept": "21–30 December, seven sittings, six Bills — the Winter Session board that lists what each Bill changes for you (bharatlive)",
+  "status": "staging",
+  "target_site": "bharatlive",
+  "target_url_path": "/parliament/winter-session-2026/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-21",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2026-12-30",
+  "source_trend": "https://timesofindia.indiatimes.com/business/india-business/parliament-winter-session-3-gst-bills-and-corporate-laws-bill-set-for-lok-sabha-on-december-21/articleshow/136891603.cms",
+  "source_date": "2026-12-20",
+  "formula": "F = R - Q - M, where R is sitting days left from the checked date (7 on 21 Dec 2026), Q is the number of government items listed ahead of the item at weight 1.0 sitting each, and M is the minimum sittings the item needs (3 if not yet introduced, 2 if already introduced); F >= 2 comfortable, F = 1 or 0 tight, F < 0 does not fit as listed.",
+  "sample_run": "National Anti-Doping (Amendment) Bill, 2026, checked on 2026-12-21: R = 7 sittings left (21, 22, 23, 24, 28, 29, 30 December; no sitting 25-27 Dec), Q = 5 items listed ahead of it, M = 3 sittings (introduce, pass here, pass there). F = 7 - 5 - 3 = -1, so it does not fit as listed. Set Q = 0 and F = 7 - 0 - 3 = +4, comfortable. Capacity line: 7 sittings / 8 listed items = 0.875 sittings per item against a floor of 3 = 29.2% coverage. Verified in Node on 2026-12-21.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on bharatlive in its own Astro stack at /parliament/winter-session-2026/. Take the H1, meta description and Article + FAQPage + Dataset JSON-LD from spec.md. Keep the date field defaulting to today, and refresh the sittings array and the per-Bill stage once the session closes on 30 December so the page survives as a record. No paywall.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -1541,6 +1541,25 @@ footer a{color:var(--accent);text-decoration:none}
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
     <article class="card">
+      <div class="card-head"><h2>Seven sittings, eight items &mdash; what Parliament can actually fit before 30 December</h2><span class="pill">staging</span></div>
+      <p class="concept">21&ndash;30 December, seven sittings, six Bills &mdash; the Winter Session board that lists what each Bill changes for you, with the queue arithmetic nobody has printed (bharatlive).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>bharatlive</code> &rarr; <code>/parliament/winter-session-2026/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2026-12-30</dd></div>
+        <div><dt>Computes</dt><dd><code>F = R &minus; Q &minus; M</code> &mdash; R = sitting days left from the checked date (7 on 21 Dec, 0 after 30 Dec), Q = government items listed ahead of the item at <b>weight 1.0</b> sitting each, M = minimum sittings needed (<b>3</b> if not yet introduced, <b>2</b> if already introduced). F &ge; 2 comfortable, 1 or 0 tight, &lt; 0 does not fit as listed. Capacity line: 7 &divide; 8 = 0.875 sittings per item against a floor of 3 = 29.2%.</dd></div>
+        <div><dt>Sample</dt><dd>National Anti-Doping (Amendment) Bill, 2026, checked 2026-12-21: R = 7, Q = 5, M = 3 &rarr; F = 7 &minus; 5 &minus; 3 = <b>&minus;1</b>, does not fit as listed; set Q = 0 &rarr; F = +4, comfortable. Listed floor 6&times;3 + 2 + 2 = 22 sittings against 7 available. Re-verified in Node on 2026-12-21.</dd></div>
+        <div><dt>Source</dt><dd>PRS Session Alert, 17 Dec 2026 &middot; SCC Times (Parliamentary Bulletin Part II), 18 Dec 2026 &middot; The Hindu, 18 Dec 2026 &middot; NDTV Profit, 20 Dec 2026 &middot; Business Standard, 21 Dec 2026 &middot; Policy Grounds, 16 Dec 2026 &middot; CNBC-TV18 and DD News, 21 Dec 2026</dd></div>
+        <div><dt>Risk</dt><dd>Political controversy. Bill list, stated objective and dated status only. The &ldquo;shortest session&rdquo; and speaking-time criticism stay attributed to the parties that made them. Arithmetic, never a forecast.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/winter-session-bill-runway/">Open prototype</a>
+        <a href="/builds/trackers/winter-session-bill-runway/spec.md">Spec</a>
+        <a href="/builds/trackers/winter-session-bill-runway/draft.md">Draft</a>
+        <a href="/builds/trackers/winter-session-bill-runway/meta.json">meta.json</a>
+        <a href="/designs/layouts/winter-session-bill-runway/preview.html">Design</a>
+        <a href="https://app.notion.com/p/43cd732a925f81ac95a2fff2aa53c3a8">Notion card</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Eleven bathing days, 25 to go &mdash; the Haridwar Kumbh 2027 snan board</h2><span class="pill">staging</span></div>
       <p class="concept">Haridwar Kumbh 2027 snan calendar &mdash; which of the eleven days to travel on, and how to reach Har Ki Pauri (templesnearme)</p>
       <dl>

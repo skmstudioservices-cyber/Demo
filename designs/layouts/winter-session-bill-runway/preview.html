@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Winter Session 2026 bill runway — seven sittings, eight items, what fits before 30 December</title>
+<meta name="description" content="A working board for Parliament's Winter Session 2026: 7 sittings, 8 government items, and the arithmetic of how many sittings each Bill still needs.">
+<style>
+:root{
+  --ground:#e9edf2; --sheet:#f8fafc; --sheet-2:#eef2f7; --ink:#15202c; --dim:#5b6a79;
+  --rule:#c6d1dd; --rule-2:#a9b8c8; --accent:#a8631c; --ok:#2c6349; --stop:#8a2f39; --warn:#8a6a17;
+  --grid:rgba(21,32,44,.055); --grid-2:rgba(21,32,44,.028);
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --serif:"Newsreader","Iowan Old Style",Charter,Georgia,serif;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0d1620; --sheet:#131f2b; --sheet-2:#182634; --ink:#e8eef5; --dim:#93a3b4;
+    --rule:#25333f; --rule-2:#33465a; --accent:#d99a4e; --ok:#7fb597; --stop:#d98891; --warn:#d9b45e;
+    --grid:rgba(232,238,245,.06); --grid-2:rgba(232,238,245,.03);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font:16px/1.62 var(--sans);
+  background-color:var(--ground);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid-2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-2) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,16px 16px,16px 16px;
+  background-position:-1px -1px;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+a{color:inherit}
+code,.mono{font-family:var(--mono)}
+
+/* masthead */
+header.sheet{
+  border-bottom:2px solid var(--ink); margin-bottom:26px; padding:34px 0 22px;
+  display:grid; grid-template-columns:1fr auto; gap:14px 28px; align-items:end;
+}
+.kicker{font:600 10px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.85rem,4.6vw,3.05rem);line-height:1.04;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch}
+.dek{margin:0;color:var(--dim);max-width:60ch;font-size:1.02rem}
+.stamp{
+  font:600 9.5px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  text-align:right;border-left:1px solid var(--rule-2);padding-left:16px;white-space:nowrap
+}
+.stamp b{display:block;color:var(--ink);letter-spacing:.1em}
+@media(max-width:680px){header.sheet{grid-template-columns:1fr}.stamp{text-align:left;border-left:0;border-top:1px solid var(--rule-2);padding:12px 0 0}}
+
+/* hero facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--rule-2);background:var(--sheet);margin-bottom:30px}
+.fact{padding:18px 20px 16px;border-right:1px solid var(--rule)}
+.fact:last-child{border-right:0}
+.fact .n{font-family:var(--serif);font-size:2.35rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:block}
+.fact .l{font:600 9.5px/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-top:9px;display:block}
+.fact .s{font-size:.82rem;color:var(--dim);margin-top:6px;display:block;line-height:1.45}
+@media(max-width:560px){.fact{border-right:0;border-bottom:1px solid var(--rule)}}
+
+/* section label */
+.sec{margin:38px 0 14px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule-2);padding-bottom:8px}
+.sec h2{font:600 11px/1.4 var(--mono);letter-spacing:.17em;text-transform:uppercase;margin:0;color:var(--ink)}
+.sec .num{font:600 10px/1 var(--mono);color:var(--accent);letter-spacing:.1em}
+.sec .note{margin-left:auto;font:500 10px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.06fr;border:1px solid var(--rule-2);background:var(--sheet)}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.inputs{padding:22px 22px 20px;border-right:1px solid var(--rule);min-width:0}
+@media(max-width:820px){.inputs{border-right:0;border-bottom:1px solid var(--rule)}}
+.field{margin-bottom:18px}
+label{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+input[type=date],select,input[type=number]{
+  width:100%;font:500 15px/1.3 var(--mono);color:var(--ink);background:var(--sheet-2);
+  border:1px solid var(--rule-2);border-radius:2px;padding:10px 11px;min-width:0;
+}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+.out{padding:22px;background:var(--sheet-2);display:flex;flex-direction:column;min-width:0}
+.verdict{font:600 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border:1px solid currentColor;border-radius:2px;display:inline-block;margin-bottom:14px}
+.verdict.ok{color:var(--ok)} .verdict.tight{color:var(--warn)} .verdict.stop{color:var(--stop)}
+.slack{font-family:var(--serif);font-size:3.5rem;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0}
+.slack small{font:600 10px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.workline{font:500 12.5px/1.7 var(--mono);margin:14px 0 0;padding:11px 12px;background:var(--sheet);border:1px solid var(--rule);overflow-wrap:break-word}
+.ledger{margin:14px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.ledger div{background:var(--sheet);padding:9px 10px}
+.ledger dt{font:600 8.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.ledger dd{margin:3px 0 0;font:600 15px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.laststart{margin-top:auto;padding-top:14px;font-size:.86rem;color:var(--dim);border-top:1px dashed var(--rule-2)}
+.laststart b{color:var(--ink);font-family:var(--mono);font-size:.92rem}
+
+/* calendar strip */
+.cal{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--rule-2);background:var(--sheet)}
+@media(max-width:680px){.cal{grid-template-columns:repeat(5,1fr)}}
+.day{padding:11px 8px 12px;border-right:1px solid var(--rule);text-align:center}
+.day:last-child{border-right:0}
+.day .d{font:600 9px/1 var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.day .n{font-family:var(--serif);font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.day .t{font:600 8px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:4px;display:block}
+.day.sit .t{color:var(--ok)}
+.day.off{background:var(--sheet-2)}
+.day.off .n,.day.off .d{color:var(--dim);opacity:.6}
+.day.off .t{color:var(--dim)}
+.day.past{opacity:.55}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--rule-2);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:760px}
+thead th{
+  text-align:left;font:600 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--rule-2);background:var(--sheet-2);position:sticky;top:0
+}
+tbody td{padding:12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--sheet-2)}
+tbody tr:hover{background:rgba(168,99,28,.07)}
+td.item{font-weight:600;min-width:200px}
+td.item small{display:block;font-weight:400;color:var(--dim);font-size:.78rem;margin-top:3px}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tag{font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;display:inline-block}
+.tag.ok{color:var(--ok)} .tag.tight{color:var(--warn)} .tag.stop{color:var(--stop)}
+tr.pick{box-shadow:inset 3px 0 0 var(--accent)}
+
+/* prose */
+.prose{max-width:72ch}
+.prose p{margin:0 0 14px}
+.prose h3{font-family:var(--serif);font-size:1.22rem;margin:22px 0 8px;letter-spacing:-.01em}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:20px}
+.prose li{margin-bottom:7px}
+.formula{border:1px solid var(--rule-2);background:var(--sheet);padding:16px 18px;margin:0 0 16px;font:500 13px/1.9 var(--mono);overflow-wrap:break-word}
+.formula b{color:var(--accent)}
+.callout{border-left:3px dashed var(--accent);background:var(--sheet);padding:13px 16px;margin:0 0 16px;font-size:.93rem;color:var(--dim)}
+.callout b{color:var(--ink)}
+
+/* sources */
+.srcs{width:100%;border-collapse:collapse;font-size:.86rem;border:1px solid var(--rule-2);background:var(--sheet);min-width:640px}
+.srcs th{text-align:left;font:600 9px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:9px 11px;border-bottom:1px solid var(--rule-2);background:var(--sheet-2)}
+.srcs td{padding:10px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+.srcs tr:last-child td{border-bottom:0}
+.srcs a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.97rem;list-style:none;display:flex;gap:10px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);color:var(--accent);font-weight:600;flex:none}
+details[open] summary::before{content:"\2212"}
+details p{margin:9px 0 0 20px;color:var(--dim);font-size:.92rem}
+
+footer{margin-top:44px;padding-top:18px;border-top:2px solid var(--ink);font:500 10px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="sheet">
+  <div>
+    <p class="kicker">Parliament &middot; Winter Session 2026 &middot; 21&ndash;30 December</p>
+    <h1>Seven sittings, eight items: what actually fits before 30 December</h1>
+    <p class="dek">The session runs ten calendar days and sits on seven of them. Eight government items are listed for it. This board does the one piece of arithmetic nobody has printed: how many sittings each item still needs, and how many are left after the queue ahead of it.</p>
+  </div>
+  <div class="stamp">
+    Session data checked
+    <b>21 Dec 2026, 12:30 IST</b>
+    Sources dated 17&ndash;21 Dec 2026
+  </div>
+</header>
+
+<div class="facts">
+  <div class="fact"><span class="n">7</span><span class="l">sittings in 10 days</span><span class="s">No sitting 25&ndash;27 December: Christmas and the weekend.</span></div>
+  <div class="fact"><span class="n">8</span><span class="l">government items listed</span><span class="s">7 legislative items and 1 financial item.</span></div>
+  <div class="fact"><span class="n">0.88</span><span class="l">sittings per item</span><span class="s">7 &divide; 8. A new Bill needs 3 to become law.</span></div>
+  <div class="fact"><span class="n">29</span><span class="l">Bills already pending</span><span class="s">Only 1 of the 29 is listed for passage this session.</span></div>
+</div>
+
+<div class="sec"><span class="num">01</span><h2>The runway calculator</h2><span class="note">runs offline &middot; no network calls</span></div>
+
+<div class="calc">
+  <div class="inputs">
+    <div class="field">
+      <label for="d">Check the board on</label>
+      <input type="date" id="d" value="2026-12-21" min="2026-12-21" max="2026-12-30">
+      <p class="hint">Only 21, 22, 23, 24, 28, 29 and 30 December are sitting days. A date between them returns the next sitting.</p>
+    </div>
+    <div class="field">
+      <label for="item">Government item</label>
+      <select id="item"></select>
+      <p class="hint" id="stageHint"></p>
+    </div>
+    <div class="field">
+      <label for="q">Items listed ahead of it</label>
+      <input type="number" id="q" min="0" max="7" step="1" value="0">
+      <p class="hint">Weight 1 sitting each. Set it to 0 to ask &ldquo;what if this were taken up first&rdquo;.</p>
+    </div>
+  </div>
+  <div class="out">
+    <span class="verdict ok" id="vPill">Comfortable</span>
+    <p class="slack"><small>Slack &mdash; sittings left after the queue and the minimum</small><span id="vSlack">4</span></p>
+    <p class="workline" id="vWork">F = 7 &minus; 0 &minus; 3 = 4</p>
+    <dl class="ledger">
+      <div><dt>Sittings left</dt><dd id="vR">7</dd></div>
+      <div><dt>Queue ahead</dt><dd id="vQ">0</dd></div>
+      <div><dt>Needed</dt><dd id="vM">3</dd></div>
+    </dl>
+    <p class="laststart" id="vLast">Latest sitting this item can start and still clear its minimum: <b>28 Dec 2026</b></p>
+  </div>
+</div>
+
+<div class="sec"><span class="num">02</span><h2>The ten days</h2><span class="note">seven sittings &middot; three off days</span></div>
+<div class="cal" id="cal"></div>
+
+<div class="sec"><span class="num">03</span><h2>The board, as listed</h2><span class="note" id="boardNote">computed for 21 Dec 2026</span></div>
+<div class="tw">
+  <table>
+    <thead><tr>
+      <th>Item, in the order the government listed it</th>
+      <th>Stage on 21 Dec</th>
+      <th>What it changes for you</th>
+      <th class="num">Needed</th>
+      <th class="num">Queue</th>
+      <th class="num">Slack</th>
+      <th>Read</th>
+    </tr></thead>
+    <tbody id="board"></tbody>
+  </table>
+</div>
+
+<div class="sec"><span class="num">04</span><h2>The arithmetic, all of it</h2></div>
+<div class="prose">
+  <div class="formula">
+    F = R &minus; Q &minus; M<br>
+    <b>R</b> = sitting days left, counted from the date you check (7 on 21 Dec, 0 after 30 Dec)<br>
+    <b>Q</b> = government items listed ahead of this one &times; <b>weight 1.0</b> sitting each<br>
+    <b>M</b> = minimum sittings this item needs: <b>3</b> if not yet introduced, <b>2</b> if already introduced<br>
+    Read: <b>F &ge; 2</b> comfortable &middot; <b>F = 1 or 0</b> tight &middot; <b>F &lt; 0</b> does not fit as listed
+  </div>
+  <h3>Where the 3 comes from</h3>
+  <p>A Bill that has not been introduced needs three separate sittings: one to introduce it, one to consider and pass it in the House where it starts, and one for the other House to pass it. Nothing in the rules forbids compressing that, and both Houses do compress it under time pressure. Three is the floor a planner should use, not a law.</p>
+  <h3>Where the 2 comes from</h3>
+  <p>The Corporate Laws (Amendment) Bill, 2026 was introduced in the Lok Sabha on 23 March 2026 and cleared a Joint Parliamentary Committee whose report was presented on 3 August 2026. Introduction is already done, so it needs two sittings, not three. The Supplementary Demands for Grants get 2 as well: one sitting to discuss and vote the demands, one to pass the Appropriation Bill that authorises the withdrawal.</p>
+  <h3>Why the queue carries weight 1.0</h3>
+  <p>The government listed seven legislative items and one financial item for seven sittings. If each item takes one turn, that is 0.875 sittings per item against a floor of three for a new Bill &mdash; a coverage of 29 per cent. A weight of 1.0 is the conservative reading: it assumes one item consumes one sitting and does not assume any sitting is split between two items.</p>
+  <h3>What this deliberately does not model</h3>
+  <ul>
+    <li><b>Adjournments and disruptions.</b> A lost sitting is R falling by one, and the board shows that the moment you change the date.</li>
+    <li><b>The other House's calendar.</b> A Bill passed on 24 December still needs a Rajya Sabha sitting to pass it.</li>
+    <li><b>What will actually pass.</b> This is arithmetic on the government's own listed order, not a forecast. The day-one plan already breaks the order: the Finance Minister was scheduled to introduce three GST Bills and press for the Corporate Laws Bill on 21 December itself (NDTV Profit, 20 December 2026). Set the queue to 0 for any item you think jumps the line.</li>
+    <li><b>Ordinances.</b> A Bill that runs out of runway can return as an ordinance; that is a different instrument with a different clock.</li>
+  </ul>
+  <div class="callout"><b>The one line worth quoting:</b> seven sittings, eight government items &mdash; 0.875 sittings per item against a floor of three for a new Bill, or 29 per cent of what the listed business needs.</div>
+</div>
+
+<div class="sec"><span class="num">05</span><h2>Every number, with its date</h2></div>
+<div class="tw">
+<table class="srcs">
+  <thead><tr><th>Figure used</th><th>Source</th><th>Dated</th></tr></thead>
+  <tbody>
+    <tr><td>Session runs 21&ndash;30 December 2026; seven sittings; 29 Bills pending; 1 listed for passage; 6 listed for introduction, consideration and passage; first batch of Supplementary Demands for Grants 2026-27</td><td><a href="https://prsindia.org/sessiontrack/winter-session-2026/session-alert">PRS Legislative Research, Session Alert</a></td><td>17 Dec 2026</td></tr>
+    <tr><td>Seven Bills in the government's legislative agenda: six new, one previously introduced and examined by a Joint Committee; NCT Delhi Laws extension from 1 Jan 2027 to 31 Dec 2030; anti-doping Chapter VIA; GST Bills give effect to the 57th GST Council meeting of 8 Oct 2026</td><td><a href="https://www.scconline.com/blog/post/2026/12/18/winter-session-legislative-agenda-2026-bills/">SCC Times, Winter Session legislative agenda</a></td><td>18 Dec 2026</td></tr>
+    <tr><td>Corporate Laws (Amendment) Bill introduced in the Lok Sabha 23 March 2026; JPC report presented 3 August 2026</td><td><a href="https://www.thehindu.com/news/national/winter-session-of-parliament-government-lists-six-new-bills-including-stricter-anti-doping-law/article71829870.ece">The Hindu</a></td><td>18 Dec 2026</td></tr>
+    <tr><td>Seven legislative items and one financial item; day one: three GST Bills introduced and Corporate Laws Bill pushed for passage</td><td><a href="https://www.ndtvprofit.com/india/parliament-s-winter-session-to-begin-from-dec-21-gst-overhaul-to-new-bills-what-s-on-agenda-12491498">NDTV Profit</a></td><td>20 Dec 2026</td></tr>
+    <tr><td>Seven sittings over ten days; Banking Corporate Governance Reforms Bill amends public sector bank and SBI laws; GST Council 57th meeting recommendations include removal of arrest provisions and higher prosecution thresholds</td><td><a href="https://www.business-standard.com/india-news/parliament-winter-session-gst-corporate-laws-anti-doping-bills-on-agenda-126122100126_1.html">Business Standard</a></td><td>21 Dec 2026</td></tr>
+    <tr><td>No sittings 25&ndash;27 December; supplementary demands are the one item the session must transact; 2026-27 budget estimate &#8377;53,47,315 crore; first batch for 2025-26 sought gross additional expenditure of &#8377;1,32,268.85 crore</td><td><a href="https://www.policygrounds.press/post/2328853/Seven-Sittings-to-Spend-The-Winter-Session-and-Parliaments-Loosening-Hold-on-the-Purse">Policy Grounds</a></td><td>16 Dec 2026</td></tr>
+    <tr><td>Finance Minister scheduled to present the first batch of supplementary demands on 21 December</td><td><a href="https://www.cnbctv18.com/business/finance/parliament-winter-session-fm-supplementary-grants-gst-banking-bills-on-agenda-20057865.htm">CNBC-TV18</a></td><td>21 Dec 2026</td></tr>
+    <tr><td>Session summoned 21&ndash;30 December 2026 by the President on the government's recommendation; Christmas holiday taken into account</td><td><a href="https://ddnews.gov.in/en/parliaments-winter-session-to-be-held-from-december-21-to-30/">DD News</a></td><td>21 Dec 2026</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="sec"><span class="num">06</span><h2>Questions people actually ask</h2></div>
+<div class="prose">
+  <details open><summary>Are banks and offices closed on 25 December 2026?</summary><p>Parliament does not sit on 25 December &mdash; the Christmas holiday is built into the seven-sitting calendar. For bank and government-office closures, use the bank holiday board; those holidays are notified under the Negotiable Instruments Act and vary by state, so no single national answer exists.</p></details>
+  <details><summary>How many Bills can Parliament actually pass in seven sittings?</summary><p>Arithmetically, seven sittings &divide; eight listed items = 0.875 sittings per item. A Bill not yet introduced needs three sittings to become law, and a Bill already introduced needs two. The floor for the whole listed agenda is (6 &times; 3) + 2 + 2 = 22 sittings, against 7 available. That is the gap this board exists to show, not a prediction of failure.</p></details>
+  <details><summary>What does the Banking Corporate Governance Reforms Bill, 2026 change?</summary><p>It amends the laws governing public sector banks and the State Bank of India to align governance with global standards, reduce operational restrictions, and improve access to capital and technology (Business Standard, 21 December 2026; PRS Session Alert, 17 December 2026). The Bill's text is not public until it is introduced.</p></details>
+  <details><summary>Do the GST amendment Bills change my tax rate?</summary><p>They give effect to the GST Council's 57th meeting of 8 October 2026, which included removal of arrest provisions, a higher threshold for prosecution, and changes to input tax credit and refunds (PRS Session Alert, 17 December 2026). Rate changes are notified separately; a Bill passing is not the same as a rate taking effect.</p></details>
+  <details><summary>What happens if a Bill is not passed by 30 December?</summary><p>It stays on the list of pending Bills &mdash; 29 were already pending before this session opened. It can be taken up in the Budget Session, and the government can also legislate by ordinance between sessions, which carries its own re-approval clock.</p></details>
+  <details><summary>Why does the board say an item &ldquo;does not fit as listed&rdquo; when the government says it will pass?</summary><p>Because the two statements are about different things. The government is describing intent; the board is describing the queue. Change the &ldquo;items listed ahead&rdquo; field to 0 and the same item usually clears its floor &mdash; which is exactly what taking it up first would mean.</p></details>
+</div>
+
+<footer>
+  <span>Staging build &middot; noindex &middot; not a live page</span>
+  <span>Built 21 Dec 2026 &middot; refresh daily until 30 Dec</span>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SITTINGS = ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-28","2026-12-29","2026-12-30"];
+  var DAYS = [
+    ["2026-12-21","Mon"],["2026-12-22","Tue"],["2026-12-23","Wed"],["2026-12-24","Thu"],
+    ["2026-12-25","Fri"],["2026-12-26","Sat"],["2026-12-27","Sun"],["2026-12-28","Mon"],
+    ["2026-12-29","Tue"],["2026-12-30","Wed"]
+  ];
+  var OFF = {"2026-12-25":"Christmas","2026-12-26":"Weekend","2026-12-27":"Weekend"};
+
+  // order = the order the government listed the business (Rajya Sabha bulletin, 17 Dec 2026)
+  var ITEMS = [
+    {id:"bcgr", name:"Banking Corporate Governance Reforms Bill, 2026", short:"not introduced", m:3, q:0,
+     changes:"Amends the laws governing public sector banks and the SBI: governance aligned to global standards, fewer operational restrictions, easier access to capital and technology."},
+    {id:"cgst", name:"Central Goods and Services Tax (Amendment) Bill, 2026", short:"not introduced", m:3, q:1,
+     changes:"Gives effect to the GST Council's 57th meeting (8 Oct 2026): arrest provisions removed, prosecution threshold raised, input tax credit and refund changes."},
+    {id:"igst", name:"Integrated Goods and Services Tax (Amendment) Bill, 2026", short:"not introduced", m:3, q:2,
+     changes:"The same 57th-meeting changes, written into the IGST Act for inter-state supply and imports."},
+    {id:"utgst", name:"Union Territory Goods and Services Tax (Amendment) Bill, 2026", short:"not introduced", m:3, q:3,
+     changes:"The same changes again for GST in the union territories, so the three Acts do not diverge."},
+    {id:"nctdelhi", name:"NCT of Delhi Laws (Special Provisions) Second (Amendment) Bill, 2026", short:"not introduced", m:3, q:4,
+     changes:"Extends the shield for certain unauthorised developments in Delhi from 31 Dec 2026 to 31 Dec 2030."},
+    {id:"nad", name:"National Anti-Doping (Amendment) Bill, 2026", short:"not introduced", m:3, q:5,
+     changes:"Adds a new Chapter VIA, Offences and Penalties, to the National Anti-Doping Act, 2022 and aligns it with the revised World Anti-Doping Code, 2027."},
+    {id:"corplaws", name:"Corporate Laws (Amendment) Bill, 2026", short:"introduced 23 Mar 2026; JPC report 3 Aug 2026", m:2, q:6,
+     changes:"Amends the Companies Act, 2013 and the LLP Act, 2008: certain offences decriminalised, compliance simplified, small-company and CSR thresholds raised."},
+    {id:"sdg", name:"Supplementary Demands for Grants, 2026-27 (first batch) + Appropriation Bill", short:"financial item", m:2, q:7,
+     changes:"The extra spending the government needs this financial year beyond what Parliament voted in March, and the law that lets it withdraw the money."}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function sittingsLeft(dateStr){
+    var n = 0;
+    for (var i=0;i<SITTINGS.length;i++){ if (SITTINGS[i] >= dateStr) n++; }
+    return n;
+  }
+
+  function readFor(f){
+    if (f >= 2) return ["Comfortable","ok"];
+    if (f >= 0) return ["Tight","tight"];
+    return ["Does not fit as listed","stop"];
+  }
+
+  function render(){
+    var date = $("d").value || "2026-12-21";
+    if (date < "2026-12-21") date = "2026-12-21";
+    if (date > "2026-12-30") date = "2026-12-30";
+    var R = sittingsLeft(date);
+    var it = ITEMS[parseInt($("item").value,10) || 0];
+    var qEl = $("q");
+    var Q = parseInt(qEl.value,10);
+    if (isNaN(Q)) Q = 0;
+    if (Q < 0) Q = 0;
+    if (Q > 7) Q = 7;
+    var M = it.m;
+    var F = R - Q - M;
+    var rd = readFor(F);
+
+    $("vPill").textContent = rd[0];
+    $("vPill").className = "verdict " + rd[1];
+    $("vSlack").textContent = (F > 0 ? "+" : "") + F;
+    $("vWork").innerHTML = "F = " + R + " &minus; " + Q + " &minus; " + M + " = " + (F > 0 ? "+" : "") + F;
+    $("vR").textContent = R;
+    $("vQ").textContent = Q;
+    $("vM").textContent = M;
+
+    var lastIdx = SITTINGS.length - M;
+    var lastDate = SITTINGS[lastIdx];
+    var lastTxt;
+    if (R < M) {
+      lastTxt = "Too late: " + R + " sitting" + (R===1?"":"s") + " left, and this item needs " + M + ".";
+    } else {
+      var d = new Date(lastDate + "T00:00:00");
+      var nice = d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+      lastTxt = "Latest sitting this item can start and still clear its minimum: " + nice + ".";
+      if (F < 0) lastTxt += " The queue ahead leaves no room for it.";
+    }
+    $("vLast").innerHTML = lastTxt.replace(/(\d{1,2} \w{3} \d{4})/, "<b>$1</b>");
+
+    // calendar
+    var cal = "";
+    for (var i=0;i<DAYS.length;i++){
+      var ds = DAYS[i][0], dw = DAYS[i][1];
+      var isSit = SITTINGS.indexOf(ds) !== -1;
+      var cls = "day " + (isSit ? "sit" : "off") + (ds < date ? " past" : "");
+      cal += '<div class="'+cls+'"><span class="d">'+dw+'</span><span class="n">'+parseInt(ds.slice(8),10)+
+             '</span><span class="t">'+(isSit?"Sits":OFF[ds])+'</span></div>';
+    }
+    $("cal").innerHTML = cal;
+
+    // board
+    var rows = "";
+    for (var j=0;j<ITEMS.length;j++){
+      var b = ITEMS[j];
+      var bf = R - b.q - b.m;
+      var brd = readFor(bf);
+      rows += '<tr'+(j===(parseInt($("item").value,10)||0)?' class="pick"':'')+'>'+
+        '<td class="item">'+(j+1)+". "+b.name+"<small>"+b.changes+"</small></td>"+
+        '<td>'+b.short+'</td>'+
+        '<td>'+(b.m===3?"Introduction, passage here, passage there":"Already introduced")+'</td>'+
+        '<td class="num">'+b.m+'</td>'+
+        '<td class="num">'+b.q+'</td>'+
+        '<td class="num">'+(bf>0?"+":"")+bf+'</td>'+
+        '<td><span class="tag '+brd[1]+'">'+brd[0]+'</span></td>'+
+        '</tr>';
+    }
+    $("board").innerHTML = rows;
+    $("boardNote").textContent = "computed for " + date.split("-").reverse().join(" ");
+  }
+
+  // build the select
+  var sel = $("item"), opts = "";
+  for (var i=0;i<ITEMS.length;i++){
+    opts += '<option value="'+i+'">'+(i+1)+". "+ITEMS[i].name+'</option>';
+  }
+  sel.innerHTML = opts;
+
+  function syncHint(){
+    var it = ITEMS[parseInt(sel.value,10)||0];
+    $("q").value = it.q;
+    $("stageHint").textContent = "Needs " + it.m + " sittings. " + it.short.charAt(0).toUpperCase() + it.short.slice(1) + ".";
+    render();
+  }
+  sel.addEventListener("change", syncHint);
+  $("d").addEventListener("change", render);
+  $("q").addEventListener("input", render);
+  syncHint();
+})();
+</script>
+</body>
+</html>
