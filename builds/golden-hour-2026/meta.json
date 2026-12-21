@@ -1,0 +1,28 @@
+{
+  "slug": "golden-hour-2026",
+  "title": "The golden hour — ₹92.5 crore siphoned, ₹2.5 crore returned",
+  "concept": "The golden hour — ₹92.5 crore siphoned, ₹2.5 crore returned: the first-60-minutes board (policestationsnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "policestationsnearme",
+  "target_url_path": "/cyber-fraud/golden-hour/",
+  "tier": "T0",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-21",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://www.thehindu.com/news/top-news-of-the-day-december-20-2026/article71838097.ece",
+  "source_date": "2026-12-20",
+  "formula": "traced_share = 9 / 92.5 = 0.097297 (9.73%); returned_share = 2.5 / 92.5 = 0.027027 (2.70%); traced_amount = A * 0.097297; returned_amount = A * 0.027027; elapsed_hours = (now - debit_timestamp) / 3,600,000; stage band by elapsed hours: under 1, 1 to 24, over 24",
+  "sample_run": "A = ₹50,000, debit 6 hours before load: elapsed 6.0 hours, stage 'First day'; traced at 9.73% = ₹4,865; returned at 2.70% = ₹1,351. A = ₹2,00,000: traced ₹19,459, returned ₹5,405. A = ₹92,50,00,000 (the case itself): traced ₹9,00,00,000, returned ₹2,50,00,000 — both match the police figures the ratios were computed from.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish at policestationsnearme under /cyber-fraud/golden-hour/ with the page's style block as the template override, drop the staging noindex, add the FAQPage and Dataset JSON-LD from spec.md, and link the district cyber-cell pages. Refresh trigger: the next Pune Police briefing on the case, or a change in the traced, frozen or returned figure — edit the three constants at the top of the script and the table, the three headline stats and the worked example all move with them.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
