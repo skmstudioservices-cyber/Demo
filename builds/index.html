@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>A 50 basis point hike is &#8377;1,595 more a month &mdash; but only from your bank&rsquo;s reset date, not from policy day.</h2><span class="pill">staging</span></div>
+      <p class="concept">The EMI reset-date calculator &mdash; enter the outstanding principal, the rate, the months left and your bank&rsquo;s reset pattern, and it prints the date the loan actually reprices, the new EMI, the gap you pay before it lands and the tenure stretch if the EMI is held. Built on the RBI&rsquo;s 50 bps hike to 6.00% on 4 December 2026 and the MPC minutes published 18 December 2026 (5&ndash;1 vote, calibrated tightening). Target: skmtools</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/emi-reset-date/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-26 &middot; hard stop 2027-02-02 (the next MPC is 3&ndash;5 February 2027; refresh then, do not rebuild)</dd></div>
+        <div><dt>Computes</dt><dd>EMI = P &times; r &times; (1+r)<sup>n</sup> &divide; ((1+r)<sup>n</sup> &minus; 1), with r = rate &divide; 12 &divide; 100 and n = months left. Next reset = the first month in the reader&rsquo;s reset pattern strictly after today. Tenure at the old EMI = ln(target &divide; (target &minus; P&middot;r)) &divide; ln(1+r)</dd></div>
+        <div><dt>Sample</dt><dd>P = &#8377;50,00,000, 8.50%, 240 months &rarr; EMI <b>&#8377;43,391.16</b>. At 9.00% &rarr; <b>&#8377;44,986.30</b>. Delta <b>&#8377;1,595.14</b> a month, &#8377;19,141.63 a year. Holding the EMI at the new rate stretches the loan to <b>267.2 months</b> (+27). Re-run in Node against the page&rsquo;s own functions on 2026-12-22, to the rupee</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/emi-reset-date/">Open build</a>
+        <a href="/builds/tools/emi-reset-date/spec.md">Spec</a>
+        <a href="/builds/tools/emi-reset-date/draft.md">Draft</a>
+        <a href="/builds/tools/emi-reset-date/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The 8-gram gold chain costs &#8377;1,07,914. The gold in it buys back at &#8377;90,676.</h2><span class="pill">staging</span></div>
       <p class="concept">The gold chain true-cost calculator &mdash; metal, making charges, 3% GST, the &#8377;75 hallmarking fee, the effective cost per gram and the same-week buyback, from the rate you type in. Built on India&rsquo;s No. 1 search of 2026, &ldquo;gold rate today&rdquo; (Google Year in Search, 9 December 2026), priced at &#8377;11,685 a gram for 22K (Mathrubhumi English, 19 December 2026). Target: NEW NICHE (gold rate + true cost), interim home skmtools</p>
       <dl>

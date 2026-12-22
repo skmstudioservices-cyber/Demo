@@ -1,0 +1,28 @@
+{
+  "slug": "emi-reset-date",
+  "title": "Your EMI has not changed yet. Here is the date it will.",
+  "concept": "The EMI reset-date calculator — a 50 bps hike reaches your loan on your bank's reset date, not on policy day. Prints the date, the new EMI and the gap",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/emi-reset-date/",
+  "tier": "T0",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-22",
+  "publish_by": "2026-12-26",
+  "hard_stop": "2027-02-02",
+  "source_trend": "https://www.rbi.org.in/ScriptS/BS_PressReleaseDisplay.aspx?prid=64220",
+  "source_date": "2026-12-18",
+  "formula": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), where r = annual rate / 12 / 100 and n = remaining months. New EMI uses the same P and n at rate + bps/100. Next reset = first month in the reader's reset pattern strictly after today. Tenure at the old EMI = ln(target / (target - P*r)) / ln(1+r).",
+  "sample_run": "P = 50,00,000, rate 8.50%, n = 240: EMI 43,391.16. At 9.00%: 44,986.30. Delta 1,595.14 per month, 19,141.63 per year. Holding the EMI at the new rate stretches the loan to 267.2 months (+27). Re-run in Node against the page's own functions on 2026-12-22: identical to the rupee.",
+  "self_contained": true,
+  "external_requests": [],
+  "build_type": "tools",
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish on skmtools with WebApplication + FAQPage schema, link from the EMI calculator and from the repo-rate history page. Refresh on 3-5 February 2027 when the MPC meets. Never name a bank's reset date; the reader's sanction letter is the only authority.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
