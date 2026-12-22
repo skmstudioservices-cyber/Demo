@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The 18 May baseline &mdash; your AI click rate against four studies that disagree</h2><span class="pill">staging</span></div>
+      <p class="concept">The 18 May baseline &mdash; one Search Console API call pulls every AI click your site has ever had (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-baseline-benchmark/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2027-03-22 (90-day window; the API parameter shipped 9 December 2026)</dd></div>
+        <div><dt>Computes</dt><dd>ai_ctr = 100 &times; ai_clicks &divide; ai_impressions; classic_ctr = 100 &times; (web_clicks &minus; ai_clicks) &divide; (web_impressions &minus; ai_impressions); ratio k = ai_ctr &divide; classic_ctr; clicks_par = ai_impressions &times; classic_ctr &divide; 100; shortfall = clicks_par &minus; ai_clicks; per_month = shortfall &divide; days &times; 30.44. Benchmark k from each study&rsquo;s own published pair: Define Media 1.40/1.90 = 0.7368, Search Engine Land 1.46/1.79 = 0.8156, AccuRanker 1.99/3.31 = 0.6012, Amsive derived from its shares (14.4/22.1)&divide;(85.6/77.9) = 0.5930. Every input at weight 1.0, unscaled; the four benchmarks enter the median unweighted.</dd></div>
+        <div><dt>Sample</dt><dd>Web impressions 1,000,000; web clicks 20,000; AI impressions 150,000; AI clicks 1,900; 18 May&ndash;21 Dec 2026 = 218 days; &#8377;12 a click: AI CTR 1,900&divide;150,000 = <b>1.2667%</b>; classic clicks 18,100 from 850,000 impressions = <b>2.1294%</b>; ratio <b>0.5948</b>; clicks at par 3,194.12; shortfall <b>1,294.12</b> clicks = 180.70 a month; rank <b>2 of 5</b>, nearest Amsive 0.5930; median of the four 0.6690 would give 2,136.95 clicks, 236.95 fewer; &#8377;2,168 a month, &#8377;26,001 a year. Re-run in Node against the page&rsquo;s own <code>mathFrom()</code> on 2026-12-22.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-baseline-benchmark/">Open build</a>
+        <a href="/builds/tools/ai-baseline-benchmark/spec.md">Spec</a>
+        <a href="/builds/tools/ai-baseline-benchmark/draft.md">Draft</a>
+        <a href="/builds/tools/ai-baseline-benchmark/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Google says 4 h 40 m. At 50 m visibility it does not.</h2><span class="pill">staging</span></div>
       <p class="concept">The fog leave-by clock &mdash; the corridor, today&rsquo;s visibility and the time you must leave. 184 departures were delayed and 33 cancelled at IGI by 11:00 on 17 December, and 62 flights on 21 December with visibility at 400 m (CNBC TV18, 17 Dec; Hindustan Times, 21 Dec 2026) (restareanearme)</p>
       <dl>

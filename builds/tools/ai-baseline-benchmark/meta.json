@@ -1,0 +1,72 @@
+{
+  "slug": "ai-baseline-benchmark",
+  "title": "The 18 May baseline — your AI click rate against four studies that disagree",
+  "concept": "The 18 May baseline — one Search Console API call pulls every AI click your site has ever had (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-baseline-benchmark/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-22",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2027-03-22",
+  "source_trend": "https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms",
+  "source_date": "2026-12-09",
+  "formula": "ai_ctr = 100 x ai_clicks / ai_impressions; classic_ctr = 100 x (web_clicks - ai_clicks) / (web_impressions - ai_impressions); ratio k = ai_ctr / classic_ctr; clicks_par = ai_impressions x classic_ctr / 100; shortfall = clicks_par - ai_clicks; per_day = shortfall / days; per_month = per_day x 30.44; per_year = per_day x 365. Benchmark k = each study's own published ai_ctr / classic_ctr: Define Media 1.40/1.90 = 0.7368, Search Engine Land 1.46/1.79 = 0.8156, AccuRanker 1.99/3.31 = 0.6012; Amsive publishes no CTRs so its k is derived from its own shares, (14.4/22.1)/(85.6/77.9) = 0.5930. Every input enters at weight 1.0, unscaled, and the four benchmarks enter the median unweighted: every output is a ratio of the four pasted numbers.",
+  "sample_run": "Web impressions 1,000,000; web clicks 20,000; AI impressions 150,000; AI clicks 1,900; window 18 May - 21 Dec 2026 = 218 days; value per click Rs 12. AI CTR = 100 x 1,900/150,000 = 1.2667%. Classic clicks = 20,000-1,900 = 18,100; classic impressions = 1,000,000-150,000 = 850,000; classic CTR = 100 x 18,100/850,000 = 2.1294%. Ratio k = 1.2667/2.1294 = 0.5948. AI impression share = 15.00%; AI click share = 9.50%. Clicks at par = 150,000 x 0.021294 = 3,194.12; shortfall = 3,194.12-1,900 = 1,294.12 clicks over 218 days = 5.9363 a day = 180.70 a month (x30.44) = 2,166.76 a year. Rank 2 of 5: above Amsive 0.5930, below AccuRanker 0.6012, Define Media 0.7368 and Search Engine Land 0.8156; nearest published ratio Amsive at 0.5930 (difference 0.0019). Unweighted median of the four = 0.6690, so at the median the same impressions would have earned 2,136.95 clicks, 236.95 fewer than the 1,900 actual. Money at Rs 12 a click = Rs 2,168 a month, Rs 26,001 a year. Re-run in Node against the page's own mathFrom() on 2026-12-22: identical to six decimal places.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools.pages.dev/ai-baseline-benchmark/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to sitemap.xml and llms.txt, point the primary CTA at /audit/, add the six internal links from spec.md section 6, then replace the sample row with a measured Search Console pull and label it with the pull date. Data Collector supplies that pull first; Design owns the visual; Dev publishes into the site's own stack.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/ai-baseline-benchmark/",
+  "design": "designs/layouts/ai-baseline-benchmark/",
+  "notion_card": "https://app.notion.com/p/43dd732a925f8154b846e9ba8a6b894a",
+  "benchmarks": {
+    "define_media": {
+      "sample": "72 publishers",
+      "period": "2026-06-01/2026-11-30",
+      "ai_ctr": 1.4,
+      "classic_ctr": 1.9,
+      "k": 0.736842,
+      "source": "https://www.definemg.com/google-ai-72-publishers-lost-44m-clicks/",
+      "date": "2026-12-03"
+    },
+    "search_engine_land": {
+      "sample": "52 sites",
+      "period": "2026-08-31/2026-11-30",
+      "ai_ctr": 1.46,
+      "classic_ctr": 1.79,
+      "k": 0.815642,
+      "source": "https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744",
+      "date": "2026-12-07"
+    },
+    "amsive": {
+      "sample": "270 domains, 179,427 URLs",
+      "period": "2026-06-01/2026-11-30",
+      "ai_ctr": null,
+      "classic_ctr": null,
+      "ai_click_share": 14.4,
+      "ai_impression_share": 22.1,
+      "k_derived": 0.592972,
+      "source": "https://www.amsive.com/insights/seo/googles-generative-ai-report-a-270-domain-review/",
+      "date": "2026-12-10"
+    },
+    "accuranker": {
+      "sample": "83,991 sites",
+      "period": "2026-11-11/2026-12-09",
+      "ai_ctr": 1.99,
+      "classic_ctr": 3.31,
+      "k": 0.601208,
+      "source": "https://www.accuranker.com/blog/state-of-ai-search-traffic-2026/",
+      "date": "2026-12-15"
+    }
+  },
+  "limits": "No average position and no query breakdown in the generativeAi scope; AI Overviews and AI Mode arrive combined; Search Labs, the Gemini app and every non-Google surface are excluded; nothing before 18 May 2026. The default overall scope already contains AI clicks, so the two must not be added.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. The Amsive ratio is derived from its published shares and is labelled derived on the page and in this file. All four benchmarks are third-party estimates, not Google figures; Google disputed the nine-site Indig study on 11 December 2026 and that dispute is printed on the page."
+}
