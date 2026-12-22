@@ -1,8 +1,8 @@
 # Anthropic will block Claude from LLM-pretraining work - the model-refusal ledger no portfolio site can host (WEAK)
 
-**Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 1/10 · **Tier:** T0 · **Window:** 3 days
+**Verdict:** WEAK · **Original score:** 22/45 · **Revival:** 2/10 · **Tier:** T0 · **Window:** 3 days
 **Notion card:** https://app.notion.com/p/43cd732a925f8167a04ef8b17473618d
-**Source trend:** https://news.ycombinator.com/front?day=2026-12-19
+**Source trend:** https://dev.to/mmontuori/anthropic-blocks-llm-pretraining-research-on-claude-and-developers-push-back-el (21 Dec 2026)
 
 ## Where it would live
 
@@ -53,3 +53,16 @@ HN front page, 19 December 2026: the three threads above with their point counts
 ## Risk
 
 Live vendor dispute. Any page must quote Anthropic's stated scope and the licence text, attribute criticism to the commenters who made it, and take no side.
+
+## Re-score, 22 December 2026
+
+The backlash produced a number, so this record moves from 1 to 2 — not because the fit improved, but because there is now something concrete to reuse.
+
+- **MITNC-1.0 (MIT + NO CLAUDE)** was adopted by **9,116 repositories across 1,916 users and organisations in roughly 48 hours**, including 5,151 that migrated off MIT or Apache-2.0. Tracked on MITNC Pulse as of 21 December 2026.
+- **"Goodbye, Anthropic"** (verne.sh) reached **#1 on Hacker News on 20-21 December, about 1,700 points and 890+ comments**, from a user reporting $5,945.90 spent on Claude since March 2024 before cancelling every Ultra subscription.
+- **"Block Anthropic traffic from your websites"** ran alongside it at about 1,555 points.
+- A custom no-Claude clause breaks OSI compatibility, so many of those migrations are symbolic — which is itself the interesting line, and needs a source rather than an assertion.
+
+**Reuse as** now names two artefacts: the standing "what each model will and will not do" table, and an **MITNC adoption counter** (repos, orgs, migrations off MIT/Apache) that reads as a live number rather than an essay.
+
+**Revisit after:** 30 June 2027 — only if skmtools ships a developer-facing crawler-policy or AI-visibility tool, because that is the one surface where the counter would earn its place.
