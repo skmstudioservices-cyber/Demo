@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gold chain true cost calculator — what 8 grams really costs, and what it buys back | SKM Lab</title>
+<meta name="description" content="India's #1 search of 2026 was 'gold rate today'. This calculator prints the whole bill: metal, making charges, 3% GST, the ₹75 hallmarking fee, the effective cost per gram, and the resale value the same week.">
+<style>
+:root{
+  --bg:#f6f2e9; --surface:#fffdf7; --surface-2:#efe8d8; --surface-3:#e4dbc6;
+  --ink:#14181f; --dim:#6a6255; --rule:#e2d9c6; --rule-2:#cbbfa4;
+  --gold:#a8761c; --gold-soft:#f4e8cf; --navy:#1e3a5f; --navy-soft:#e2e7ee;
+  --bad:#8f2b1c; --bad-soft:#f7e4df; --ok:#2c6a4c;
+  --f-display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --f-body:Charter,"Bitstream Charter",Cambria,Georgia,serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12130f; --surface:#1a1c17; --surface-2:#22251e; --surface-3:#2b2f26;
+    --ink:#efe9da; --dim:#a09884; --rule:#2e3128; --rule-2:#454a3c;
+    --gold:#d6a751; --gold-soft:#2f2717; --navy:#93b3da; --navy-soft:#1e2633;
+    --bad:#e69281; --bad-soft:#33211c; --ok:#86c5a1;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f-body);
+  background-image:repeating-linear-gradient(90deg,transparent 0 47px,color-mix(in srgb,var(--rule) 55%,transparent) 47px 48px);}
+.toprule{height:4px;display:flex}
+.toprule i{display:block;height:100%}
+.toprule i:first-child{width:62%;background:var(--navy)}
+.toprule i:last-child{width:38%;background:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 70px}
+header{padding:44px 0 26px}
+.kicker{font:600 10.5px/1 var(--f-mono);letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+h1{font-family:var(--f-display);font-size:clamp(2rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;max-width:22ch}
+h1 em{font-style:italic;color:var(--navy)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:60ch;margin:0 0 20px}
+.stamp{display:inline-flex;gap:0;border:1px solid var(--rule-2);background:var(--surface);font:600 10.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
+.stamp span{padding:9px 13px;border-right:1px solid var(--rule)}
+.stamp span:last-child{border-right:0;color:var(--dim)}
+.stamp b{color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:26px;align-items:start;margin-top:8px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+
+.panel{background:var(--surface);border:1px solid var(--rule-2);padding:22px 22px 24px;min-width:0}
+.panel h2{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin:0 0 18px;font-weight:600}
+
+.field{margin-bottom:16px;min-width:0}
+.field label{display:block;font:600 10px/1 var(--f-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.row{display:flex;align-items:stretch;border:1px solid var(--rule-2);background:var(--bg)}
+.row .pre,.row .post{display:flex;align-items:center;padding:0 10px;font:600 12px/1 var(--f-mono);color:var(--dim);background:var(--surface-2)}
+.row .pre{border-right:1px solid var(--rule)}
+.row .post{border-left:1px solid var(--rule)}
+input[type=number],select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);
+  font:600 17px/1 var(--f-mono);font-variant-numeric:tabular-nums;padding:12px 10px;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input:focus,select:focus{outline:2px solid var(--navy);outline-offset:-2px}
+select{font-family:var(--f-mono);font-size:14px;cursor:pointer}
+.hint{font-size:.8rem;color:var(--dim);margin:6px 0 0}
+
+.chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.chip{font:600 10.5px/1 var(--f-mono);letter-spacing:.06em;padding:7px 10px;border:1px solid var(--rule-2);background:var(--bg);color:var(--ink);cursor:pointer;text-transform:uppercase}
+.chip:hover{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{display:block;width:100%;margin-top:6px;font:600 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
+  padding:13px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* receipt */
+.receipt{background:var(--surface-2);border:1px solid var(--rule-2);padding:0;min-width:0}
+.receipt .head{padding:16px 20px;border-bottom:1px dashed var(--rule-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.receipt .head h2{font:600 10.5px/1 var(--f-mono);letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin:0;font-weight:600}
+.receipt .head .date{font:600 10.5px/1 var(--f-mono);color:var(--dim);letter-spacing:.08em}
+.lines{padding:14px 20px 8px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font:600 14px/1.4 var(--f-mono);font-variant-numeric:tabular-nums}
+.line span:first-child{font-weight:400;color:var(--dim);font-size:12.5px;letter-spacing:.02em}
+.line span:last-child{text-align:right;white-space:nowrap}
+.line.minor span:last-child{color:var(--dim)}
+.total{border-top:2px solid var(--ink);margin-top:8px;padding:14px 20px 4px}
+.total .line{font-size:19px;padding:2px 0}
+.total .line span:first-child{color:var(--ink);font:600 10.5px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;align-self:center}
+.big{padding:6px 20px 18px}
+.big .num{font-family:var(--f-display);font-size:clamp(2rem,6vw,2.9rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big .cap{font-size:.84rem;color:var(--dim);margin-top:8px;max-width:42ch}
+.back{border-top:1px dashed var(--rule-2);padding:14px 20px 18px;background:var(--bad-soft)}
+.back .lab{font:600 10px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bad);margin-bottom:8px}
+.back .amt{font:600 22px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--bad)}
+.back .note{font-size:.82rem;color:var(--dim);margin-top:8px}
+
+/* bar */
+.bar{margin:34px 0 0}
+.bar h2,.sect h2{font-family:var(--f-display);font-size:1.45rem;letter-spacing:-.01em;margin:0 0 6px}
+.bar .lead{color:var(--dim);margin:0 0 16px;font-size:.94rem;max-width:64ch}
+.stack{display:flex;height:46px;border:1px solid var(--rule-2);overflow:hidden;background:var(--surface)}
+.stack div{min-width:2px;transition:flex-grow .18s ease}
+.s-metal{background:var(--navy)}
+.s-making{background:var(--gold)}
+.s-gst{background:#7c8b6b}
+.s-hall{background:var(--bad)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font:600 11px/1.6 var(--f-mono);letter-spacing:.04em;color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:middle}
+.legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.sect{margin-top:44px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font:600 13px/1.5 var(--f-mono);font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--rule-2)}
+th,td{padding:11px 13px;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--surface-2);font:600 10px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--gold-soft)}
+td.neg{color:var(--bad)}
+
+.formula{background:var(--surface);border:1px solid var(--rule-2);border-left:3px solid var(--navy);padding:18px 20px;margin-top:14px;font:600 13px/2 var(--f-mono);font-variant-numeric:tabular-nums;overflow-x:auto}
+.formula div{white-space:nowrap}
+.formula .c{color:var(--dim);font-weight:400}
+
+.note-box{background:var(--surface-2);border:1px solid var(--rule-2);padding:18px 20px;margin-top:18px}
+.note-box .k{font:600 10px/1 var(--f-mono);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.note-box p{margin:0;font-size:.95rem}
+.note-box p + p{margin-top:10px}
+
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;font-family:var(--f-display);font-size:1.08rem;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--f-mono);color:var(--gold);font-weight:600}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--dim);font-size:.95rem;max-width:70ch}
+
+.src{font-size:.82rem;color:var(--dim);line-height:1.7;padding-left:0;list-style:none;margin:12px 0 0}
+.src li{padding:7px 0;border-bottom:1px dotted var(--rule)}
+.src a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.src a:hover{color:var(--gold)}
+footer{border-top:1px solid var(--rule-2);margin-top:44px;padding-top:18px;font-size:.82rem;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.chip,.btn,.toprule{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="toprule"><i></i><i></i></div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Gold rate today · bill arithmetic</p>
+  <h1>The 8-gram chain costs ₹1,07,914. The gold in it buys back at ₹90,676.</h1>
+  <p class="sub">“Gold rate today” was India’s most-searched term of 2026. The rate is one number. The bill is five: metal, making charges, 3% GST, the ₹75 hallmarking fee — and what the counter gives back when you sell. This page prints all of them, from the rate you type in.</p>
+  <div class="stamp">
+    <span>24K <b>₹12,748</b>/g</span>
+    <span>22K <b>₹11,685</b>/g</span>
+    <span>18K <b>₹9,561</b>/g</span>
+    <span>19 Dec 2026 · Mathrubhumi English</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- INPUTS -->
+  <section class="panel" aria-label="Your piece">
+    <h2>The piece</h2>
+
+    <div class="field">
+      <label for="grams">Net gold weight (grams)</label>
+      <div class="row"><input id="grams" type="number" value="8" min="0.1" max="2000" step="0.1"><span class="post">g</span></div>
+      <div class="chips" role="group" aria-label="Weight presets">
+        <button class="chip" data-g="2">2 g ring</button>
+        <button class="chip" data-g="8" aria-pressed="true">8 g / 1 pavan</button>
+        <button class="chip" data-g="20">20 g set</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="purity">Purity</label>
+      <div class="row"><select id="purity">
+        <option value="12748">24K — 99.9%</option>
+        <option value="11685" selected>22K — 91.6%</option>
+        <option value="9561">18K — 75.0%</option>
+      </select></div>
+      <p class="hint">Selecting a purity resets the rate to the 19 December 2026 quote. You can overwrite it.</p>
+    </div>
+
+    <div class="field">
+      <label for="rate">Rate per gram (₹)</label>
+      <div class="row"><span class="pre">₹</span><input id="rate" type="number" value="11685" min="100" step="1"><span class="post">/g</span></div>
+    </div>
+
+    <div class="field">
+      <label for="making">Making charges (% of metal value)</label>
+      <div class="row"><input id="making" type="number" value="12" min="0" max="60" step="0.5"><span class="post">%</span></div>
+      <div class="chips" role="group" aria-label="Making charge presets">
+        <button class="chip" data-m="6">6% machine</button>
+        <button class="chip" data-m="12" aria-pressed="true">12% typical</button>
+        <button class="chip" data-m="18">18% hand-made</button>
+        <button class="chip" data-m="25">25% temple</button>
+      </div>
+      <p class="hint">No government rate exists. IIFL Finance’s August 2026 guide puts the usual band at 6–25%.</p>
+    </div>
+
+    <div class="field">
+      <label for="hall">Hallmarking charge per article (₹)</label>
+      <div class="row"><span class="pre">₹</span><input id="hall" type="number" value="75" min="0" step="5"><span class="post">/pc</span></div>
+      <p class="hint">₹75 since 14 September 2026, up from ₹45 — a 66.67% rise (BIS amendment; Business Today, 3 November 2026).</p>
+    </div>
+
+    <div class="field">
+      <label for="ded">Buyback deduction (% of metal value)</label>
+      <div class="row"><input id="ded" type="number" value="3" min="0" max="30" step="0.5"><span class="post">%</span></div>
+      <p class="hint">Melting and refining cut. IIFL puts it at 2–5%; Oriz (11 December 2026) reports 2–10%.</p>
+    </div>
+
+    <button class="btn" id="reset">Reset to 19 December 2026 rates</button>
+  </section>
+
+  <!-- RECEIPT -->
+  <section class="receipt" aria-live="polite" aria-label="The bill">
+    <div class="head"><h2>The bill</h2><span class="date" id="billdate">22 December 2026</span></div>
+    <div class="lines">
+      <div class="line"><span>Metal value <b id="lm">8.0 g × ₹11,685</b></span><span id="metal">₹93,480</span></div>
+      <div class="line"><span>Making charges</span><span id="makingv">₹11,218</span></div>
+      <div class="line"><span>GST @ 3% on metal + making</span><span id="gst">₹3,141</span></div>
+      <div class="line"><span>Hallmarking (per article)</span><span id="hallv">₹75</span></div>
+      <div class="line minor"><span>Effective cost per gram</span><span id="perg">₹13,489</span></div>
+    </div>
+    <div class="total">
+      <div class="line"><span>Total paid</span><span id="total">₹1,07,914</span></div>
+    </div>
+    <div class="big">
+      <div class="num" id="perg2">₹13,489</div>
+      <div class="cap" id="pergcap">a gram — ₹1,804 above the ₹11,685 rate the jeweller quoted.</div>
+    </div>
+    <div class="back">
+      <div class="lab">Same-week buyback</div>
+      <div class="amt" id="resale">₹90,676</div>
+      <div class="note" id="loss">Day-one loss ₹17,238 — 15.97% of what you paid. None of it is gold.</div>
+    </div>
+  </section>
+</div>
+
+<!-- WHERE THE MONEY GOES -->
+<section class="bar">
+  <h2>Where the ₹1,07,914 goes</h2>
+  <p class="lead">Only the navy block is gold. The rest is labour, tax and a fee — three lines no buyer ever refunds, at any counter, in any year.</p>
+  <div class="stack" id="stack" aria-hidden="true">
+    <div class="s-metal" style="flex:86.6"></div>
+    <div class="s-making" style="flex:10.4"></div>
+    <div class="s-gst" style="flex:2.9"></div>
+    <div class="s-hall" style="flex:0.07"></div>
+  </div>
+  <div class="legend">
+    <span><i class="s-metal"></i>Gold <b id="lg-metal">₹93,480</b></span>
+    <span><i class="s-making"></i>Making <b id="lg-making">₹11,218</b></span>
+    <span><i class="s-gst"></i>GST <b id="lg-gst">₹3,141</b></span>
+    <span><i class="s-hall"></i>Hallmarking <b id="lg-hall">₹75</b></span>
+  </div>
+</section>
+
+<!-- SWEEP -->
+<section class="sect">
+  <h2>The same 8 grams at four shops</h2>
+  <p class="lead">Weight, purity and rate held fixed at 22K and ₹11,685 a gram. Only the making charge moves. This is the table to carry into the shop.</p>
+  <div style="overflow-x:auto">
+  <table id="sweep">
+    <thead><tr><th>Making charge</th><th>Total paid</th><th>Per gram</th><th>Buyback</th><th>Day-one loss</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<!-- FORMULA -->
+<section class="sect">
+  <h2>The arithmetic, printed</h2>
+  <div class="formula">
+    <div>metal      = grams × rate <span class="c">// rate for the purity you picked</span></div>
+    <div>making     = metal × making% <span class="c">// 0% to 25% in practice</span></div>
+    <div>gst        = 0.03 × (metal + making) <span class="c">// 3% on the whole transaction value</span></div>
+    <div>hallmark   = fee per article <span class="c">// ₹75 since 14 Sep 2026, not per gram</span></div>
+    <div>total paid = metal + making + gst + hallmark</div>
+    <div>per gram   = total paid ÷ grams</div>
+    <div>buyback    = metal × (1 − deduction%)</div>
+    <div>day-one loss = total paid − buyback</div>
+  </div>
+  <div class="note-box">
+    <div class="k">The line that changed this year</div>
+    <p>The hallmarking fee went from ₹45 to ₹75 per article on 14 September 2026 — a 66.67% rise. On an 8-gram chain it is ₹9.38 a gram, which is noise. On a 2-gram ring it is ₹37.50 a gram, which is not.</p>
+    <p>GST is not 3% on the gold plus something else on the making. The GST Council’s own gems-and-jewellery FAQ answers that directly: 3% of the total transaction value, whether the making charge is shown separately or not.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sect">
+  <h2>Questions people actually ask</h2>
+  <details open>
+    <summary>Why is my bill higher than 8 grams × the gold rate?</summary>
+    <p>Because the rate is the price of metal only. A jewellery bill adds making charges, then 3% GST on the whole of metal plus making, then a flat hallmarking fee per article. At a 12% making charge the difference on an 8-gram 22K chain is ₹14,434 — 15.4% on top of the metal value.</p>
+  </details>
+  <details>
+    <summary>Do I get the making charges back when I sell?</summary>
+    <p>No. No buyer refunds labour, and no buyer refunds GST. Buyback starts from the metal value of the day and subtracts a melting or refining deduction. Bajaj Finance, as quoted in a 23 November 2026 guide, puts the typical resale at 10–30% below the purchase price, and this gap is why.</p>
+  </details>
+  <details>
+    <summary>Is the ₹75 hallmarking fee per gram?</summary>
+    <p>No — per article, whatever the weight. BIS raised it from ₹45 to ₹75 for gold on 14 September 2026, with a minimum of ₹200 per consignment at the centre. Silver stayed at ₹35. The fee is what the jeweller pays the centre; your invoice must show what is passed on to you.</p>
+  </details>
+  <details>
+    <summary>Should I buy 24K instead of 22K to lose less?</summary>
+    <p>The percentage loss is almost identical: at a 12% making charge and a 3% deduction, both 22K and 24K come out at 15.97%. The difference is that 24K is softer and rarely worn as daily jewellery, so the comparison that matters is the making charge on the design you want, not the carat.</p>
+  </details>
+  <details>
+    <summary>What if I give my own old gold to the jeweller?</summary>
+    <p>Then you are buying labour, not metal. The GST Council FAQ treats that as a job-work service at 5% on the making charge, not 3% on the whole bill. Ask for the old weight, the new weight, the making charge and its GST as four separate lines.</p>
+  </details>
+</section>
+
+<!-- SOURCES -->
+<section class="sect">
+  <h2>Sources</h2>
+  <ul class="src">
+    <li>Rates used by default — 24K ₹12,748, 22K ₹11,685, 18K ₹9,561 per gram, 19 December 2026. <a href="https://english.mathrubhumi.com/news/money/gold-rate-today-december-19-2026-city-wise-gold-silver-prices-p2qohuac" rel="nofollow noopener">Mathrubhumi English, 19 December 2026</a>.</li>
+    <li>“Gold rate today” ranked No. 1 in India’s overall trending searches for 2026. <a href="https://trends.withgoogle.com/year-in-search/2026/in/" rel="nofollow noopener">Google Year in Search 2026</a>, released 9 December 2026; reported the same day by <a href="https://economictimes.indiatimes.com/news/new-updates/gold-rate-today-tops-googles-most-searched-list-in-india-for-2026-silver-at-number-6/articleshow/136587367.cms" rel="nofollow noopener">The Economic Times</a>.</li>
+    <li>GST at 3% of the total transaction value, making charges included. <a href="https://www.gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf" rel="nofollow noopener">GST Council, gems and jewellery sectoral FAQ, Q7</a>.</li>
+    <li>Hallmarking fee ₹75 per gold article from 14 September 2026, up from ₹45. <a href="https://bis.gov.in/wp-content/uploads/2020/12/brief-on-Hallmarking.pdf" rel="nofollow noopener">BIS hallmarking brief, updated 1 October 2026</a>; <a href="https://www.businesstoday.in/personal-finance/story/gold-jewellery-gets-costlier-this-diwali-hallmarking-charges-jump-67-what-buyers-must-know-565443-2026-11-03" rel="nofollow noopener">Business Today, 3 November 2026</a>.</li>
+    <li>Making charges commonly 6–25%; resale deduction 2–5%; resale typically 10–30% below purchase. <a href="https://www.iifl.com/blogs/gold-loan/gold-jewellery-exchange-offer-at-jewellers" rel="nofollow noopener">IIFL Finance, 17 August 2026</a>, as summarised in a dated worked example, <a href="https://shreekalptaru.com/guides/gold-jewellery-resale-value/" rel="nofollow noopener">23 November 2026</a>.</li>
+    <li>Resale deduction reported at 2–10%, and CaratLane’s published 4% standard deduction. <a href="https://oriz.in/blog/invest/gold-jewellery-hallmarking-making-charges-resale-india/" rel="nofollow noopener">Oriz Invest, 11 December 2026</a>; <a href="https://goldjewellers.in/blog/gold-exchange-guide-old-for-new-policies-compared" rel="nofollow noopener">19 November 2026</a>.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Rates are the 19 December 2026 quote and are not live. Edit the rate field to use today’s.</span>
+  <span>Arithmetic only — not investment or tax advice. <a href="https://skm-lab.pages.dev/">SKM Lab</a></span>
+</footer>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gold chain true cost calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Computes the full Indian gold jewellery bill — metal, making charges, 3% GST, the ₹75 hallmarking fee, the effective cost per gram and the same-week buyback value."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why is my bill higher than 8 grams times the gold rate?","acceptedAnswer":{"@type":"Answer","text":"The rate is the price of metal only. A jewellery bill adds making charges, then 3% GST on metal plus making, then a flat hallmarking fee per article. At a 12% making charge the difference on an 8-gram 22K chain is Rs 14,434, or 15.4% on top of the metal value."}},
+{"@type":"Question","name":"Do I get the making charges back when I sell?","acceptedAnswer":{"@type":"Answer","text":"No. No buyer refunds labour or GST. Buyback starts from the metal value of the day and subtracts a melting or refining deduction, typically 2-5%."}},
+{"@type":"Question","name":"Is the Rs 75 hallmarking fee per gram?","acceptedAnswer":{"@type":"Answer","text":"No, it is per article whatever the weight. BIS raised it from Rs 45 to Rs 75 for gold on 14 September 2026, with a minimum of Rs 200 per consignment."}},
+{"@type":"Question","name":"Should I buy 24K instead of 22K to lose less?","acceptedAnswer":{"@type":"Answer","text":"The percentage loss is almost identical: at a 12% making charge and a 3% deduction both 22K and 24K come out at 15.97%. The making charge on the design matters more than the carat."}},
+{"@type":"Question","name":"What if I give my own old gold to the jeweller?","acceptedAnswer":{"@type":"Answer","text":"Then you are buying labour, not metal. The GST Council FAQ treats that as a job-work service at 5% on the making charge, not 3% on the whole bill."}}]}
+</script>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var RATE = {24:12748, 22:11685, 18:9561};
+  var inG=$('grams'), inR=$('rate'), inM=$('making'), inH=$('hall'), inD=$('ded'), inP=$('purity');
+
+  function inr(n){
+    var neg = n < 0; n = Math.abs(n);
+    var s = Math.round(n).toString();
+    var last3 = s.slice(-3), rest = s.slice(0, -3);
+    if (rest) last3 = ',' + last3;
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + '₹' + rest + last3;
+  }
+  function num(n, d){ return Number(n).toFixed(d===undefined?2:d); }
+  function pct(x){ return (x*100).toFixed(2) + '%'; }
+
+  function compute(g, r, m, h, d){
+    var metal = g * r;
+    var making = metal * m;
+    var gst = 0.03 * (metal + making);
+    var total = metal + making + gst + h;
+    var buyback = metal * (1 - d);
+    return {metal:metal, making:making, gst:gst, hall:h, total:total,
+            perGram: g > 0 ? total/g : 0, buyback:buyback,
+            loss: total - buyback, lossPct: total > 0 ? (total-buyback)/total : 0};
+  }
+
+  function read(){
+    var g = parseFloat(inG.value) || 0;
+    var r = parseFloat(inR.value) || 0;
+    var m = (parseFloat(inM.value) || 0) / 100;
+    var h = parseFloat(inH.value) || 0;
+    var d = (parseFloat(inD.value) || 0) / 100;
+    return {g:g, r:r, m:m, h:h, d:d};
+  }
+
+  function render(){
+    var v = read(), x = compute(v.g, v.r, v.m, v.h, v.d);
+    $('lm').textContent = num(v.g,1) + ' g × ' + inr(v.r);
+    $('metal').textContent = inr(x.metal);
+    $('makingv').textContent = inr(x.making);
+    $('gst').textContent = inr(x.gst);
+    $('hallv').textContent = inr(x.hall);
+    $('perg').textContent = inr(x.perGram);
+    $('total').textContent = inr(x.total);
+    $('perg2').textContent = inr(x.perGram);
+    var gap = x.perGram - v.r;
+    $('pergcap').textContent = 'a gram — ' + inr(gap) + ' above the ' + inr(v.r) + ' rate the jeweller quoted.';
+    $('resale').textContent = inr(x.buyback);
+    $('loss').textContent = 'Day-one loss ' + inr(x.loss) + ' — ' + pct(x.lossPct) + ' of what you paid. None of it is gold.';
+
+    var t = x.total || 1;
+    var seg = [['metal',x.metal],['making',x.making],['gst',x.gst],['hall',x.hall]];
+    var nodes = $('stack').children;
+    for (var i=0;i<seg.length;i++){
+      nodes[i].style.flex = Math.max(seg[i][1]/t*100, 0.25);
+      $('lg-'+seg[i][0]).textContent = inr(seg[i][1]);
+    }
+    sweep(v);
+  }
+
+  function sweep(v){
+    var rows = [0.06,0.12,0.18,0.25], tb = $('sweep').tBodies[0], html='';
+    for (var i=0;i<rows.length;i++){
+      var x = compute(v.g, v.r, rows[i], v.h, v.d);
+      html += '<tr><td>' + (rows[i]*100) + '%</td><td>' + inr(x.total) + '</td><td>' + inr(x.perGram) +
+              '</td><td>' + inr(x.buyback) + '</td><td class="neg">' + inr(x.loss) + ' (' + pct(x.lossPct) + ')</td></tr>';
+    }
+    tb.innerHTML = html;
+  }
+
+  [inG,inR,inM,inH,inD].forEach(function(el){ el.addEventListener('input', render); });
+  inP.addEventListener('change', function(){ inR.value = inP.value; render(); });
+
+  document.querySelectorAll('.chip[data-g]').forEach(function(b){
+    b.addEventListener('click', function(){
+      inG.value = b.getAttribute('data-g');
+      document.querySelectorAll('.chip[data-g]').forEach(function(o){ o.setAttribute('aria-pressed', o===b ? 'true':'false'); });
+      render();
+    });
+  });
+  document.querySelectorAll('.chip[data-m]').forEach(function(b){
+    b.addEventListener('click', function(){
+      inM.value = b.getAttribute('data-m');
+      document.querySelectorAll('.chip[data-m]').forEach(function(o){ o.setAttribute('aria-pressed', o===b ? 'true':'false'); });
+      render();
+    });
+  });
+
+  $('reset').addEventListener('click', function(){
+    inG.value = 8; inP.value = '11685'; inR.value = 11685; inM.value = 12; inH.value = 75; inD.value = 3;
+    document.querySelectorAll('.chip[data-g]').forEach(function(o){ o.setAttribute('aria-pressed', o.getAttribute('data-g')==='8' ? 'true':'false'); });
+    document.querySelectorAll('.chip[data-m]').forEach(function(o){ o.setAttribute('aria-pressed', o.getAttribute('data-m')==='12' ? 'true':'false'); });
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
