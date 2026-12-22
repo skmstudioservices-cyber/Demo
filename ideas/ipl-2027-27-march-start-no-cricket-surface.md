@@ -74,3 +74,13 @@ Two facts landed after this record was written, and both move the score up one p
 The card's due date moved from 2027-03-07 (event minus 3 on the old 10 March date) to **2027-03-24**, and its source is now the Cricbuzz report of the franchise briefing.
 
 **Revisit:** 2027-02-20, unchanged. The blocker is still the host site, not the date.
+
+## Update — 23 December 2026 (Newsjack Radar)
+
+The card's original premise is now spent, and that is worth recording rather than re-scoring.
+
+- **The date is official, not reported.** IPL 2027 runs **27 March to 30 May 2027**, 74 matches, 10 teams, the 20th edition; Royal Challengers Bengaluru are defending champions (Cricinfo, 16 December 2026; Wikipedia "2027 Indian Premier League"). The date-checker test case this record was parked as — "a reported date that moves" — has resolved in favour of 27 March. The full fixture list is still unreleased.
+- **One leadership fact landed on 21 December.** Ben Stokes was named Kolkata Knight Riders captain, five days after KKR bought him for **₹14 crore** at the 16 December Goa auction, replacing the retired Ajinkya Rahane; Lucknow Super Giants named Nicholas Pooran captain the same day (Cricinfo, 21 December 2026, https://www.cricinfo.com/story/ipl-2027-ben-stokes-appointed-kolkata-knight-riders-captain-1567921 ; BBC Sport, 21 December 2026).
+- **Nothing here changes the revival score.** It stays at **6/10**. A confirmed schedule and a captaincy announcement are both good facts and neither creates a host site, a money page or purchase intent. The blocker was never the date; it was, and remains, that no property in the portfolio can claim cricket.
+
+**Revisit:** 2027-02-20, unchanged.
