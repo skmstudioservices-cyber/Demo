@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Cloudflare says ChatGPT is blocked. Your robots.txt says it isn&rsquo;t.</h2><span class="pill">staging</span></div>
+      <p class="concept">Is Cloudflare blocking ChatGPT from your site &mdash; the AI crawler access checker. 35 of 247 Cloudflare sites in a 12 December 2026 scan refused at least one AI crawler, and 21 of the 22 refusing PerplexityBot never said so in <code>robots.txt</code> (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/ai-crawler-edge-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-01-16 (30-day window; the tests behind the story ran 5 December 2026)</dd></div>
+        <div><dt>Computes</dt><dd>reachability = &Sigma; (weight &times; status) over six AI surfaces; status_surface = min over the fetchers it needs; status_fetcher = an observed curl answer if supplied (200 &rarr; 1.0, 403 &rarr; 0.0, challenge &rarr; 0.5), else from the policy class (Search Block 0.0 / Block on pages with ads 0.5 / Allow 1.0; Agents the same; Bingbot follows Search; Googlebot 1.0 unless observed). Weights 25 ChatGPT search, 20 ChatGPT reading a page, 20 Perplexity, 15 Claude, 10 Bing/Copilot, 10 Google = 100. Training and per-crawler GPTBot blocks sit outside the score: measured at zero reachability cost on 5 Dec 2026</dd></div>
+        <div><dt>Sample</dt><dd>Search Block, Agents Allow, Training Disallow, Sync on, managed block present, <code>search=yes</code>, <code>ai-train=no</code>: 25&times;0 = 0.0; 20&times;1 = 20.0; 20&times;0 = 0.0; 15&times;0 = 0.0; 10&times;0 = 0.0; 10&times;1 = 10.0 &rarr; <b>30.0/100</b>, band AI-invisible, 1 contradiction (<code>search=yes</code> above a Search Block), one fix worth <b>+70.0</b> &rarr; 100.0 with the training opt-out untouched. Control runs: all Allow 100.0 / 0 contradictions; all Allow plus an observed PerplexityBot 403 = 80.0 / 1; all three Block = 10.0. Re-run in Node against the page&rsquo;s own <code>compute()</code> on 2026-12-22.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-crawler-edge-checker/">Open build</a>
+        <a href="/builds/tools/ai-crawler-edge-checker/spec.md">Spec</a>
+        <a href="/builds/tools/ai-crawler-edge-checker/draft.md">Draft</a>
+        <a href="/builds/tools/ai-crawler-edge-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The 18 May baseline &mdash; your AI click rate against four studies that disagree</h2><span class="pill">staging</span></div>
       <p class="concept">The 18 May baseline &mdash; one Search Console API call pulls every AI click your site has ever had (skmtools)</p>
       <dl>

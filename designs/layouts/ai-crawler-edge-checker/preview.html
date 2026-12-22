@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Is Cloudflare blocking ChatGPT from your site? The AI crawler edge checker</title>
+<meta name="description" content="Set your Cloudflare AI crawler policies and get a weighted reachability score out of 100 across six AI surfaces, the robots.txt contradictions behind it, and the one dropdown that recovers the most points.">
+<style>
+:root{
+  --bg:#f7f4ed; --surface:#fffdf8; --surface-2:#f1ece1; --ink:#1e1d1a; --dim:#6b655b; --faint:#8d867a;
+  --rule:#e2dbcd; --rule-strong:#cdc4b2;
+  --accent:#b4441f; --accent-soft:#f6e6de;
+  --ok:#4b6b3a; --ok-soft:#e7eddf;
+  --bad:#8f2233; --bad-soft:#f7e3e5;
+  --warn:#9a6b12; --warn-soft:#f8eed6;
+  --slate:#2f4858;
+  --grid:rgba(47,72,88,.055);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14130f; --surface:#1c1a16; --surface-2:#232019; --ink:#f0eade; --dim:#a49a89; --faint:#8a8172;
+    --rule:#302c24; --rule-strong:#443e33;
+    --accent:#e0703f; --accent-soft:#33221a;
+    --ok:#93b97a; --ok-soft:#1e2918;
+    --bad:#e2879a; --bad-soft:#2c171c;
+    --warn:#d8a544; --warn-soft:#2b2213;
+    --slate:#9fb8c4;
+    --grid:rgba(159,184,196,.05);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font:16px/1.62 "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.mast{padding:44px 0 24px;border-bottom:1px solid var(--rule-strong)}
+.kicker{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.06;letter-spacing:-.022em;margin:0 0 16px;max-width:20ch;font-weight:600}
+h1 em{font-style:italic;color:var(--accent)}
+.dek{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0 0 26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:14px 16px 15px;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:600 1.6rem/1.1 ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts span{display:block;font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:7px}
+
+/* sections */
+section{margin-top:44px}
+.slabel{display:flex;align-items:center;gap:10px;font:600 10px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.slabel i{width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}
+.slabel b{color:var(--ink);font-weight:600}
+h2{font-size:1.45rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;font-weight:600}
+h3{font-size:1.02rem;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.lede{color:var(--dim);max-width:68ch}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:22px}
+.panel + .panel{margin-top:16px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+
+/* form */
+.field{margin-bottom:16px}
+.field > label,.flabel{display:block;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field .hint{display:block;font-size:.83rem;color:var(--faint);margin-top:5px;font-family:ui-monospace,monospace;letter-spacing:0}
+select,input[type=text]{width:100%;font:14px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:2px;padding:9px 10px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.toggles{display:grid;gap:9px;margin-top:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;line-height:1.45;cursor:pointer;color:var(--ink)}
+.check input{margin:3px 0 0;accent-color:var(--accent);width:15px;height:15px;flex:none}
+.check small{display:block;color:var(--faint);font:11.5px/1.4 ui-monospace,monospace}
+.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+button{font:600 11px/1 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;padding:11px 15px;border-radius:2px;border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button:hover{border-color:var(--ink)}
+button.primary:hover{filter:brightness(1.07)}
+
+/* score */
+.score-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:4px}
+.score-num{font:600 4.4rem/.86 ui-monospace,monospace;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.score-num small{font-size:1.5rem;color:var(--faint);letter-spacing:0}
+.band{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:2px;background:var(--bad-soft);color:var(--bad);margin-bottom:12px}
+.band.mid{background:var(--warn-soft);color:var(--warn)}
+.band.good{background:var(--ok-soft);color:var(--ok)}
+.score-note{font-size:.93rem;color:var(--dim);max-width:56ch;margin:0 0 20px}
+
+/* bars */
+.bars{display:grid;gap:11px;margin-top:18px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;align-items:center}
+.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin-bottom:5px}
+.bar-label span:last-child{font:12px/1 ui-monospace,monospace;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:9px;background:var(--surface-2);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.fill{height:100%;background:var(--ok);transition:width .35s ease}
+.fill.half{background:var(--warn)}
+.fill.zero{background:var(--bad)}
+.bar-pts{font:600 13px/1 ui-monospace,monospace;text-align:right;font-variant-numeric:tabular-nums}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:600 9.5px/1.3 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--rule-strong);white-space:nowrap;z-index:1}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(47,72,88,.022)}
+tbody tr:hover{background:var(--accent-soft)}
+td.num,th.num{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{font:12px/1.45 ui-monospace,monospace;background:var(--surface-2);padding:1px 4px;border-radius:2px;overflow-wrap:break-word}
+.pill{display:inline-block;font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:2px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.neutral{background:var(--surface-2);color:var(--dim)}
+.muted{color:var(--faint);font-size:.85rem}
+
+/* notes */
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:13px 15px;border-radius:0 2px 2px 0;font-size:.94rem;margin:16px 0}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note p:last-child{margin-bottom:0}
+ul.clean{margin:0 0 14px;padding-left:18px}
+ul.clean li{margin-bottom:7px}
+ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:13px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border:1px solid var(--rule-strong);border-radius:50%;display:grid;place-items:center;font:600 10.5px/1 ui-monospace,monospace;color:var(--dim)}
+.formula{background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--slate);border-radius:0 2px 2px 0;padding:14px 16px;font:13px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:break-word;margin:0 0 14px}
+footer{border-top:1px solid var(--rule-strong);margin-top:52px;padding-top:18px;color:var(--dim);font-size:.86rem}
+footer a{color:var(--accent);text-decoration:none}
+.hidden{display:none !important}
+@media (max-width:820px){ .split{grid-template-columns:1fr} .facts{grid-template-columns:1fr} .facts div{border-left:0;border-top:1px solid var(--rule);padding-left:0} .facts div:first-child{border-top:0} .grid2{grid-template-columns:1fr} .score-num{font-size:3.4rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">SKM Studio · free browser tool · no data leaves this page</div>
+  <h1>Cloudflare says ChatGPT is blocked. Your robots.txt says <em>it isn't.</em></h1>
+  <p class="dek">Set the three Cloudflare AI crawler policies you actually have, and this page prints a weighted reachability score out of 100 across six AI surfaces, every point of it shown. Then it names the contradictions between what your <code>robots.txt</code> claims and what your edge does, and the single dropdown that recovers the most points.</p>
+  <div class="facts">
+    <div><b>35 of 247</b><span>Cloudflare sites refusing at least one AI crawler, 12 Dec 2026</span></div>
+    <div><b>22 of 22</b><span>of those refusing PerplexityBot had no robots.txt line saying so</span></div>
+    <div><b>1 dropdown</b><span>Search set to Block also blocked Bingbot, 5 Dec 2026</span></div>
+  </div>
+</header>
+
+<section id="instrument">
+  <div class="slabel"><i></i><b>Step 1</b> · Your Cloudflare policy state</div>
+  <div class="split">
+    <div class="panel">
+      <div class="grid2">
+        <div class="field">
+          <label for="p-search">Search policy</label>
+          <select id="p-search">
+            <option value="allow">Allow (do not block)</option>
+            <option value="ads">Block on pages with ads</option>
+            <option value="block" selected>Block</option>
+          </select>
+          <span class="hint">OAI-SearchBot, PerplexityBot, Claude-SearchBot — and Bingbot, which is the trap</span>
+        </div>
+        <div class="field">
+          <label for="p-agents">Agents policy</label>
+          <select id="p-agents">
+            <option value="allow" selected>Allow (do not block)</option>
+            <option value="ads">Block on pages with ads</option>
+            <option value="block">Block</option>
+          </select>
+          <span class="hint">ChatGPT-User, Claude-User, Perplexity-User — the fetchers that run when a person asks</span>
+        </div>
+        <div class="field">
+          <label for="p-training">Training policy</label>
+          <select id="p-training">
+            <option value="allow">Allow (do not block)</option>
+            <option value="ads">Block on pages with ads</option>
+            <option value="block">Block</option>
+            <option value="disallow" selected>Disallow (robots.txt, plus edge block with Sync)</option>
+          </select>
+          <span class="hint">GPTBot, ClaudeBot, CCBot. Scored separately: it moves no reachability points</span>
+        </div>
+        <div class="field">
+          <label for="p-sync">Bot Preference Sync</label>
+          <select id="p-sync">
+            <option value="on" selected>On — Cloudflare writes my robots.txt</option>
+            <option value="off">Off — I write my own robots.txt</option>
+          </select>
+          <span class="hint">Managed directives appear only when Sync is on and a policy is not Allow</span>
+        </div>
+        <div class="field">
+          <label for="cs-search">Content-Signal: search=</label>
+          <select id="cs-search">
+            <option value="yes" selected>search=yes</option>
+            <option value="no">search=no</option>
+            <option value="none">not present</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cs-train">Content-Signal: ai-train=</label>
+          <select id="cs-train">
+            <option value="yes">ai-train=yes</option>
+            <option value="no" selected>ai-train=no</option>
+            <option value="none">not present</option>
+          </select>
+        </div>
+      </div>
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="managed" checked> My <code>robots.txt</code> starts with <code># BEGIN Cloudflare Managed content</code><small>Cloudflare prepends it only when Sync is on and at least one policy is not Allow</small></label>
+        <label class="check"><input type="checkbox" id="perbot"> I block GPTBot by hand in AI Crawl Control &gt; Security<small>Blocking GPTBot alone does not stop ChatGPT opening your page — measured 5 Dec 2026</small></label>
+      </div>
+      <div class="btns">
+        <button class="primary" id="run" type="button">Compute score</button>
+        <button id="reset" type="button">Load the sample</button>
+        <button id="copy" type="button">Copy the fix list</button>
+      </div>
+      <p class="muted" id="copystatus" style="margin:10px 0 0" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
+      <h3>Optional: what <code>curl</code> actually returned</h3>
+      <p class="muted" style="margin-bottom:14px">Leave on “not tested” and the page derives each answer from the policy rules. Fill one in and the observed answer wins for that crawler — because a policy label is a promise and a status code is a fact. A <code>200</code> here proves only that the user agent is no longer refused; a real crawler is also checked by IP.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Crawler</th><th>Class</th><th>Observed</th></tr></thead>
+          <tbody id="obs-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:12px 0 0">Test with the crawler's own published user agent string, and use a fresh query string every time so no cache can answer for it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="result">
+  <div class="slabel"><i></i><b>Step 2</b> · What the settings add up to</div>
+  <div class="split">
+    <div class="panel">
+      <div class="score-head">
+        <div class="score-num" id="score">30.0<small>/100</small></div>
+      </div>
+      <div class="band" id="band">AI-invisible</div>
+      <p class="score-note" id="verdict-line">Six surfaces, weighted. Each one is worth its weight only if every fetcher it needs is allowed through.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="panel">
+      <h3>Training opt-out, kept separate</h3>
+      <p id="train-verdict" style="margin-bottom:10px"></p>
+      <div class="note" id="train-cost"><p><b>Reachability cost of the opt-out: 0.0 points.</b> Blocking Training or GPTBot removes no reachability weight, because ChatGPT uses a different fetcher when a person asks it to read a page. The two goals are not in conflict; only Search and Agents are.</p></div>
+      <h3 style="margin-top:18px">Contradictions found</h3>
+      <p class="muted" id="contra-summary">—</p>
+      <div id="contra-list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="surfaces">
+  <div class="slabel"><i></i><b>Step 3</b> · Every surface, and why it scores what it scores</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>AI surface</th><th>Needs</th><th class="num">Weight</th><th>Status</th><th class="num">Points</th><th>Resolved by</th></tr></thead>
+      <tbody id="surface-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fixes">
+  <div class="slabel"><i></i><b>Step 4</b> · The fix ladder, ranked by points recovered</div>
+  <p class="lede" style="margin-bottom:16px">Points are attributed to the first failing fetcher of each surface, so the ladder never counts the same points twice. A fix is one dropdown, not a project.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">Rank</th><th>The change</th><th class="num">Recovers</th><th class="num">New score</th><th>Frees</th></tr></thead>
+      <tbody id="fix-body"></tbody>
+    </table>
+  </div>
+  <div class="note" id="fix-note"><p>Nothing to fix: every surface in the model is reachable. The remaining job is evidence, not configuration — re-test with the real bots, because a <code>200</code> to <code>curl</code> is not a visit.</p></div>
+</section>
+
+<section id="evidence">
+  <div class="slabel"><i></i><b>Evidence</b> · Every number on this page, with its date</div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>What was measured</th><th>The number</th><th>Source</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Canadian small-business sites behind Cloudflare that answered a browser normally</td><td class="num">247 of 1,000</td><td><a href="https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/">maruostudio.com</a></td><td>scan 12 Dec 2026, page 22 Nov 2026, corrected 19 Dec 2026</td></tr>
+        <tr><td>Of those 247, sites refusing at least one of four AI crawlers (nearly always HTTP 403)</td><td class="num">35</td><td><a href="https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/">maruostudio.com</a></td><td>12 Dec 2026</td></tr>
+        <tr><td>Refusals by crawler, of 247</td><td class="num">ClaudeBot 33 · GPTBot 27 · PerplexityBot 22 · OAI-SearchBot 1</td><td><a href="https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/">maruostudio.com</a></td><td>12 Dec 2026</td></tr>
+        <tr><td>Sites refusing PerplexityBot that said so in their own <code>robots.txt</code></td><td class="num">1 of 22</td><td><a href="https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/">maruostudio.com</a></td><td>correction 19 Dec 2026</td></tr>
+        <tr><td>Sites refusing the same three names (GPTBot, PerplexityBot, ClaudeBot) while letting ChatGPT's search crawler in</td><td class="num">22 of 35</td><td><a href="https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/">maruostudio.com</a></td><td>12 Dec 2026</td></tr>
+        <tr><td>Search: Block, measured on a live free-plan site — Bingbot's live test</td><td class="num">HTTP 403</td><td><a href="https://dev.to/yunuserturk/cloudflares-ai-crawler-settings-tested-what-blocks-chatgpt-and-what-quietly-blocks-bing-b7f">dev.to / Yunus Ertürk</a></td><td>tested 5 Dec 2026, published 17 Dec 2026</td></tr>
+        <tr><td>Only GPTBot blocked in AI Crawl Control — ChatGPT asked to read a fresh URL</td><td class="num">opened the page</td><td><a href="https://dev.to/yunuserturk/cloudflares-ai-crawler-settings-tested-what-blocks-chatgpt-and-what-quietly-blocks-bing-b7f">dev.to / Yunus Ertürk</a></td><td>5 Dec 2026</td></tr>
+        <tr><td>Googlebot under every AI setting switched to Block</td><td class="num">crawled fine</td><td><a href="https://dev.to/yunuserturk/cloudflares-ai-crawler-settings-tested-what-blocks-chatgpt-and-what-quietly-blocks-bing-b7f">dev.to / Yunus Ertürk</a></td><td>5 Dec 2026</td></tr>
+        <tr><td>Training: Block, on the same site — crawlers refused in <code>curl</code></td><td class="num">GPTBot, ClaudeBot (PerplexityBot not blocked)</td><td><a href="https://dev.to/yunuserturk/cloudflares-ai-crawler-settings-tested-what-blocks-chatgpt-and-what-quietly-blocks-bing-b7f">dev.to / Yunus Ertürk</a></td><td>5 Dec 2026</td></tr>
+        <tr><td>AI crawler requests in 24 hours on one site, with successes</td><td class="num">154 total; ClaudeBot 4/0, GPTBot 2/0, PerplexityBot 1/0, ChatGPT-User 10 allowed / 8 unsuccessful</td><td><a href="https://www.shariarbijoy.dev/blog/cloudflare-blocking-chatgpt-claude-perplexity-ai-crawlers">shariarbijoy.dev</a></td><td>12 Dec 2026</td></tr>
+        <tr><td>robots.txt said <code>Allow</code> for PerplexityBot; Cloudflare's edge</td><td class="num">403 on every page, both runs</td><td><a href="https://twopeas.my/blog/cloudflare-ai-crawl-control/">twopeas.my</a></td><td>tested 26 Nov 2026, published 6 Nov 2026</td></tr>
+        <tr><td>Domains where Cloudflare already serves a managed robots.txt</td><td class="num">over 3.8 million</td><td><a href="https://blog.cloudflare.com/content-signals-policy/">Cloudflare blog</a></td><td>24 Sep 2025</td></tr>
+        <tr><td>Managed default signal line for those customers</td><td class="num"><code>Content-Signal: search=yes, ai-train=no</code>, no <code>ai-input</code></td><td><a href="https://blog.cloudflare.com/content-signals-policy/">Cloudflare blog</a></td><td>24 Sep 2025</td></tr>
+        <tr><td>When managed directives are prepended to <code>robots.txt</code></td><td class="num">Sync on, and at least one policy Block / Block on pages with ads / Disallow</td><td><a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">Cloudflare docs</a></td><td>read 22 Dec 2026</td></tr>
+        <tr><td>Defaults for a new domain</td><td class="num">Search, Agents, Training all Allow</td><td><a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare docs</a></td><td>read 22 Dec 2026</td></tr>
+        <tr><td>What a <code>curl</code> test can and cannot prove</td><td class="num">user agent only — real crawlers are also checked by IP</td><td><a href="https://amdsaad.com/lab/cloudflare-blocks-ai-training-crawlers">amdsaad.com</a></td><td>3 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="method">
+  <div class="slabel"><i></i><b>Method</b> · The formula, the weights, and what they are not</div>
+  <div class="formula" id="formula-block">reachability = Σ ( weight_surface × status_surface )
+
+status_surface = min over every fetcher the surface needs
+status_fetcher = observed answer, if you supplied one   (200 → 1.0 · 403 → 0.0 · challenge → 0.5)
+             = otherwise, from the policy class:
+                 Search class  → Search = Block 0.0 · Block on pages with ads 0.5 · Allow 1.0
+                 Agent class   → Agents = Block 0.0 · Block on pages with ads 0.5 · Allow 1.0
+                 Bingbot       → follows the Search policy (measured, 5 Dec 2026)
+                 Googlebot     → 1.0 unless you observed otherwise (unaffected by AI settings)
+
+weights: ChatGPT search 25 · ChatGPT reading 20 · Perplexity 20 · Claude 15 · Bing/Copilot 10 · Google 10</div>
+  <p class="lede">The weights are an editorial judgement, not measured traffic: they order the six surfaces by how often a reader in this portfolio's markets meets them, and they sum to exactly 100 so the score reads as a percentage of AI surfaces reached. Change one and the arithmetic above still holds — the point of the page is that you can check it.</p>
+  <p class="lede">Two things are deliberately outside the score. <b>Training</b> is reported as an opt-out, because blocking it costs nothing in reachability. <b>Robots.txt</b> is reported as a contradiction count, because it expresses a preference and blocks nobody on its own.</p>
+</section>
+
+<footer>
+  <p>Built by SKM Studio as a free browser tool. It computes from what you enter and sends nothing anywhere — open it offline and it still works. Crawler behaviour and Cloudflare's menu names change: the sources above carry their own dates, and the newest test on this page is 12 December 2026.</p>
+  <p class="mono" style="font-size:12px;color:var(--faint)">Model weights and rule table: SKM Studio, 22 December 2026. Not affiliated with Cloudflare, OpenAI, Anthropic, Perplexity, Microsoft or Google.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SURFACES = [
+    {id:"chatgpt-search", name:"ChatGPT search &amp; answers", weight:25, needs:["OAI-SearchBot"]},
+    {id:"chatgpt-browse", name:"ChatGPT reading a page on request", weight:20, needs:["ChatGPT-User"]},
+    {id:"perplexity",     name:"Perplexity answers",             weight:20, needs:["PerplexityBot","Perplexity-User"]},
+    {id:"claude",         name:"Claude search &amp; reading",    weight:15, needs:["Claude-SearchBot","Claude-User"]},
+    {id:"bing-copilot",   name:"Bing &amp; Copilot",             weight:10, needs:["Bingbot"]},
+    {id:"google-ai",      name:"Google Search &amp; AI Overviews", weight:10, needs:["Googlebot"]}
+  ];
+
+  var CRAWLERS = [
+    {t:"OAI-SearchBot",   cls:"search", owner:"OpenAI search"},
+    {t:"PerplexityBot",   cls:"search", owner:"Perplexity index"},
+    {t:"Claude-SearchBot",cls:"search", owner:"Anthropic search"},
+    {t:"Bingbot",         cls:"bing",   owner:"Bing &amp; Copilot"},
+    {t:"ChatGPT-User",    cls:"agent",  owner:"ChatGPT on request"},
+    {t:"Claude-User",     cls:"agent",  owner:"Claude on request"},
+    {t:"Perplexity-User", cls:"agent",  owner:"Perplexity on request"},
+    {t:"Googlebot",       cls:"google", owner:"Google Search"}
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = {observed:{}};
+
+  function read(){
+    state.search   = $("p-search").value;
+    state.agents   = $("p-agents").value;
+    state.training = $("p-training").value;
+    state.sync     = $("p-sync").value === "on";
+    state.csSearch = $("cs-search").value;
+    state.csTrain  = $("cs-train").value;
+    state.managed  = $("managed").checked;
+    state.perbot   = $("perbot").checked;
+    CRAWLERS.forEach(function(c){
+      var el = document.getElementById("obs-" + c.t);
+      state.observed[c.t] = el ? el.value : "untested";
+    });
+  }
+
+  function policyFor(cls){
+    if(cls === "search") return state.search;
+    if(cls === "agent")  return state.agents;
+    if(cls === "bing")   return state.search;   // measured: Bingbot follows Search
+    return "allow";                              // Googlebot: unaffected by AI settings
+  }
+
+  function fetcherStatus(c){
+    var obs = state.observed[c.t];
+    if(obs === "200")       return {v:1.0, why:"observed 200 to curl", observed:true};
+    if(obs === "403")       return {v:0.0, why:"observed 403 to curl", observed:true};
+    if(obs === "challenge") return {v:0.5, why:"observed a challenge, not a refusal", observed:true};
+    if(c.t === "Googlebot") return {v:1.0, why:"unaffected by any AI setting (5 Dec 2026)", observed:false};
+    var p = policyFor(c.cls);
+    if(c.cls === "bing"){
+      if(p === "block") return {v:0.0, why:"Search = Block also refuses Bingbot (5 Dec 2026)", observed:false};
+      if(p === "ads")   return {v:0.5, why:"blocked only on pages with ads", observed:false};
+      return {v:1.0, why:"Search allows Bingbot", observed:false};
+    }
+    if(p === "block") return {v:0.0, why:(c.cls === "search" ? "Search" : "Agents") + " = Block", observed:false};
+    if(p === "ads")   return {v:0.5, why:(c.cls === "search" ? "Search" : "Agents") + " = Block on pages with ads", observed:false};
+    return {v:1.0, why:(c.cls === "search" ? "Search" : "Agents") + " = Allow", observed:false};
+  }
+
+  function leverFor(part){
+    var c = part.c;
+    if(part.observed) return "Find what refuses " + c.t + " — a WAF rule, Bot Fight Mode, or an AI Crawl Control block";
+    if(c.cls === "google") return "Googlebot: fix the edge rule or the WAF, not the AI policy";
+    if(c.cls === "agent")  return "Set Agents to Allow";
+    return "Set Search to Allow";
+  }
+
+  function compute(){
+    read();
+    var rows = [], total = 0, blocked = [], levers = {};
+
+    SURFACES.forEach(function(s){
+      var parts = s.needs.map(function(t){
+        var c = CRAWLERS.filter(function(x){ return x.t === t; })[0];
+        var st = fetcherStatus(c);
+        return {c:c, v:st.v, why:st.why, observed:st.observed};
+      });
+      var min = Math.min.apply(null, parts.map(function(p){ return p.v; }));
+      var weakest = parts.filter(function(p){ return p.v === min; })[0];
+      var pts = s.weight * min;
+      total += pts;
+      rows.push({s:s, parts:parts, status:min, pts:pts, weakest:weakest});
+      if(min < 1){
+        blocked.push({s:s, weakest:weakest, pts:s.weight * (1 - min)});
+        var key = leverFor(weakest);
+        levers[key] = (levers[key] || 0) + s.weight * (1 - min);
+      }
+    });
+
+    // contradictions between the declared layer and the edge layer
+    var contra = [];
+    var anyPolicy = state.search !== "allow" || state.agents !== "allow" || state.training !== "allow";
+    if(state.managed && !anyPolicy)
+      contra.push("Your robots.txt carries a Cloudflare managed block, but all three policies are Allow. Cloudflare only prepends that block when a policy is not Allow — so it is stale.");
+    if(state.csSearch === "yes" && state.search === "block")
+      contra.push("Your robots.txt grants <code>search=yes</code> while the Search policy is Block. The file invites the crawler the edge refuses.");
+    if(state.csSearch === "no" && state.search === "allow")
+      contra.push("Your robots.txt says <code>search=no</code> while the Search policy is Allow. You are telling compliant crawlers to stay out of a surface you left open.");
+    if(state.csTrain === "no" && (state.training === "allow"))
+      contra.push("Your robots.txt opts out of <code>ai-train</code> while the Training policy is Allow. The opt-out is a request with nothing behind it.");
+    if(state.csTrain === "yes" && state.training !== "allow")
+      contra.push("Your robots.txt says <code>ai-train=yes</code> while the Training policy blocks. The two layers disagree about training.");
+    if(!state.sync && anyPolicy)
+      contra.push("A policy is set to block, but Bot Preference Sync is off — so Cloudflare will not write the managed directives and your robots.txt stays silent about it.");
+    if(state.managed && !state.sync)
+      contra.push("A Cloudflare managed block is present while Sync reads Off. Either the block is left over from an earlier setting, or Sync was turned off after it was written.");
+    var csBotBlocked = state.search === "block" || state.agents === "block";
+    CRAWLERS.forEach(function(c){
+      if(state.observed[c.t] === "403" && !csBotBlocked && c.cls !== "google"){
+        contra.push("<code>" + c.t + "</code> returned 403 to curl while no policy explains it. Something else is refusing it — a WAF rule, Bot Fight Mode, or an AI Crawl Control block.");
+      }
+    });
+    if(state.perbot && state.training === "allow")
+      contra.push("GPTBot is blocked by hand while the Training policy is Allow. The per-crawler switch overrides the policy for that one crawler, and nothing in robots.txt records it.");
+
+    // training opt-out
+    var trainOff = state.training === "disallow" || state.training === "block" || state.perbot;
+    return {rows:rows, total:total, blocked:blocked, levers:levers, contra:contra, trainOff:trainOff};
+  }
+
+  function bandOf(n){
+    if(n >= 90) return {label:"Readable on every surface", cls:"good"};
+    if(n >= 70) return {label:"One surface dark", cls:"good"};
+    if(n >= 45) return {label:"Mostly dark", cls:"mid"};
+    return {label:"AI-invisible", cls:""};
+  }
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  function render(){
+    var r = compute();
+
+    $("score").innerHTML = r.total.toFixed(1) + "<small>/100</small>";
+    var b = bandOf(r.total);
+    $("band").textContent = b.label;
+    $("band").className = "band " + b.cls;
+
+    var dark = r.rows.filter(function(x){ return x.status < 1; }).length;
+    $("verdict-line").innerHTML = dark === 0
+      ? "All six surfaces reachable. The remaining risk is evidence: a 200 to <code>curl</code> is not a visit, and a real crawler is also checked by IP."
+      : dark + " of 6 surfaces are not fully reachable. " + r.rows.filter(function(x){ return x.status === 0; }).length + " are refused outright.";
+
+    // bars
+    var bars = "";
+    r.rows.forEach(function(x){
+      var pct = x.status * 100;
+      var cls = x.status >= 1 ? "" : (x.status > 0 ? "half" : "zero");
+      bars += '<div class="bar-row"><div><div class="bar-label"><span>' + x.s.name +
+        '</span><span>' + x.s.weight + " × " + x.status.toFixed(1) + '</span></div>' +
+        '<div class="track"><div class="fill ' + cls + '" style="width:' + pct + '%"></div></div></div>' +
+        '<div class="bar-pts">' + x.pts.toFixed(1) + '</div></div>';
+    });
+    $("bars").innerHTML = bars;
+
+    // training
+    $("train-verdict").innerHTML = r.trainOff
+      ? '<span class="pill ok">Opted out</span> Training crawlers are refused. Your content stays out of the training corpus' + (state.training === "disallow" ? " in robots.txt and, with Sync on, at the edge." : " at the edge.")
+      : '<span class="pill warn">Not opted out</span> Training crawlers may collect your pages. If that is deliberate, this is the cheapest lever you have: it costs no reachability.';
+
+    // contradictions
+    $("contra-summary").innerHTML = r.contra.length === 0
+      ? '<span class="pill ok">Consistent</span> robots.txt and the edge agree with each other.'
+      : '<span class="pill bad">' + r.contra.length + ' contradiction' + (r.contra.length > 1 ? "s" : "") + '</span> Your robots.txt and your edge are telling crawlers different things.';
+    $("contra-list").innerHTML = r.contra.map(function(c){
+      return '<div class="note bad" style="margin:10px 0 0"><p>' + c + '</p></div>';
+    }).join("");
+
+    // surface table
+    $("surface-body").innerHTML = r.rows.map(function(x){
+      var st = x.status >= 1 ? '<span class="pill ok">Reachable</span>'
+             : x.status > 0 ? '<span class="pill warn">Partial</span>'
+             : '<span class="pill bad">Refused</span>';
+      var needs = x.parts.map(function(p){
+        return "<code>" + p.c.t + "</code> " + (p.v >= 1 ? "ok" : p.v > 0 ? "half" : "refused");
+      }).join("<br>");
+      return "<tr><td>" + x.s.name + "</td><td>" + needs + '</td><td class="num">' + x.s.weight +
+        '</td><td>' + st + '</td><td class="num">' + x.pts.toFixed(1) +
+        "</td><td>" + esc(x.weakest.why) + "</td></tr>";
+    }).join("") +
+    '<tr><td colspan="2"><b>Total</b></td><td class="num"><b>100</b></td><td></td><td class="num"><b>' +
+      r.total.toFixed(1) + "</b></td><td>sum of the six weighted surfaces</td></tr>";
+
+    // fix ladder
+    var keys = Object.keys(r.levers).sort(function(a,b){ return r.levers[b] - r.levers[a]; });
+    if(keys.length === 0){
+      $("fix-body").innerHTML = '<tr><td colspan="5" class="muted">No blocked surface in the model. Nothing to recover.</td></tr>';
+      $("fix-note").className = "note";
+      $("fix-note").innerHTML = "<p>Nothing to fix in the configuration. Go and get evidence instead: re-test with the real bots, because a 200 to curl is not a visit.</p>";
+    } else {
+      $("fix-body").innerHTML = keys.map(function(k, i){
+        var gain = r.levers[k];
+        var frees = r.blocked.filter(function(b){ return leverFor(b.weakest) === k; })
+          .map(function(b){ return b.s.name.replace(/&amp;/g, "&"); }).join(", ");
+        return '<tr><td class="num">' + (i + 1) + "</td><td><b>" + k + "</b></td><td class=\"num\">+" +
+          gain.toFixed(1) + '</td><td class="num">' + Math.min(100, r.total + gain).toFixed(1) +
+          "</td><td>" + frees + "</td></tr>";
+      }).join("");
+      var top = keys[0], topGain = r.levers[top];
+      $("fix-note").className = "note";
+      $("fix-note").innerHTML = "<p><b>Do this first: " + top + ".</b> It recovers " + topGain.toFixed(1) +
+        " points, taking the score from " + r.total.toFixed(1) + " to " + Math.min(100, r.total + topGain).toFixed(1) +
+        " of 100" + (r.trainOff ? ", and it does not touch your training opt-out." : ".") + "</p>";
+    }
+  }
+
+  function buildObs(){
+    var body = $("obs-body");
+    body.innerHTML = CRAWLERS.map(function(c){
+      return '<tr><td><code>' + c.t + '</code><br><span class="muted">' + c.owner +
+        '</span></td><td class="muted">' + c.cls +
+        '</td><td><select id="obs-' + c.t + '" aria-label="Observed answer for ' + c.t + '">' +
+        '<option value="untested" selected>not tested</option>' +
+        '<option value="200">200</option>' +
+        '<option value="403">403</option>' +
+        '<option value="challenge">challenge</option>' +
+        "</select></td></tr>";
+    }).join("");
+    CRAWLERS.forEach(function(c){
+      document.getElementById("obs-" + c.t).addEventListener("change", render);
+    });
+  }
+
+  function loadSample(){
+    $("p-search").value = "block";
+    $("p-agents").value = "allow";
+    $("p-training").value = "disallow";
+    $("p-sync").value = "on";
+    $("cs-search").value = "yes";
+    $("cs-train").value = "no";
+    $("managed").checked = true;
+    $("perbot").checked = false;
+    CRAWLERS.forEach(function(c){ var el = document.getElementById("obs-" + c.t); if(el) el.value = "untested"; });
+    render();
+  }
+
+  function fixListText(){
+    var r = compute();
+    var lines = ["AI crawler access — score " + r.total.toFixed(1) + "/100 (" + bandOf(r.total).label + ")"];
+    var keys = Object.keys(r.levers).sort(function(a,b){ return r.levers[b] - r.levers[a]; });
+    keys.forEach(function(k, i){
+      lines.push((i + 1) + ". " + k + " — recovers " + r.levers[k].toFixed(1) + " points");
+    });
+    if(!keys.length) lines.push("1. No configuration fix outstanding. Re-test with the real bots.");
+    if(r.contra.length){
+      lines.push("");
+      lines.push("Contradictions to clear:");
+      r.contra.forEach(function(c){ lines.push("- " + c.replace(/<[^>]+>/g, "")); });
+    }
+    lines.push("");
+    lines.push("Training opt-out: " + (r.trainOff ? "on" : "off") + ". Reachability cost: 0 points.");
+    return lines.join("\n");
+  }
+
+  function copyFix(){
+    var text = fixListText(), status = $("copystatus");
+    var done = function(ok){ status.textContent = ok ? "Fix list copied." : "Copy failed — select the text in the table instead."; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta); ta.select();
+        done(document.execCommand("copy"));
+        document.body.removeChild(ta);
+      }catch(e){ done(false); }
+    }
+  }
+
+  // wire up
+  ["p-search","p-agents","p-training","p-sync","cs-search","cs-train","managed","perbot"].forEach(function(id){
+    $(id).addEventListener("change", render);
+  });
+  $("run").addEventListener("click", render);
+  $("reset").addEventListener("click", loadSample);
+  $("copy").addEventListener("click", copyFix);
+
+  buildObs();
+  render();
+
+  // expose for offline verification
+  window.__model = {compute:compute, bandOf:bandOf, SURFACES:SURFACES, CRAWLERS:CRAWLERS, state:state};
+})();
+</script>
+</body>
+</html>

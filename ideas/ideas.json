@@ -35574,5 +35574,46 @@
   "source_trend": "https://www.moneycontrol.com/news/business/markets/stock-market-live-updates-nifty50-share-price-sensex-share-price-crude-fii-gift-nifty-rupee-latest-updates-22-12-2026-alpha-liveblog-14108814.html",
   "source_date": "2026-12-22",
   "notion": "https://app.notion.com/p/43ed732a925f819a9fb4cbbbca007811"
+ },
+ {
+  "slug": "ai-crawler-refusal-index-india",
+  "title": "The Indian AI-crawler refusal index — how many .in sites behind Cloudflare actually refuse ChatGPT, Claude and Perplexity (PARK)",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 5,
+  "revival_reason": "5 - the base rate is published and it is not Indian: a 1,000-site scan on 12 December 2026 found 35 of 247 Cloudflare sites refusing at least one AI crawler, and only 1 of 22 PerplexityBot refusals was written in robots.txt (maruostudio.com). Nobody owns that number for India, and it is the exact figure a journalist would cite. Revival stops at 5 because the crawl is 20+ hours, and because publishing a named list of sites that block AI crawlers is a reputational fight the portfolio has no standing in. The fix converts it into an aggregate-only index with no site names.",
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Proposed",
+  "window_days": 45,
+  "site": "skmtools, as a data page at /research/ai-crawler-refusal-index/ - aggregates only, no named sites.",
+  "how_works": "Fetch 1,000 .in homepages behind Cloudflare with a browser first, then with the published user agents for GPTBot, ClaudeBot, PerplexityBot and OAI-SearchBot. Record status code, cf-mitigated header and server header, twice per site, and only count a refusal confirmed on both runs. Publish four percentages and a city cut. Never publish the site list.",
+  "build": "A crawler script (Playwright or curl with headers), a 1,000-domain list from a .in zone file or a Common Crawl slice, two passes with a day between them, a static results page with one table and one method section. About 20 hours, most of it waiting and de-duplicating.",
+  "build_hours": 20,
+  "money": "Lead generation for the skmtools AI visibility audit. The index is free proof that the audit has something to find, and the CTA is 'your site is in one of these buckets - find out which'.",
+  "pros": [
+   "The one number in this space that has been measured but never measured for India - a clean, attributable, first-party claim.",
+   "Zero editorial risk if published as aggregates: no named site, no allegation of intent.",
+   "Reusable every quarter, so it becomes a series rather than a one-off page."
+  ],
+  "cons": [
+   "Twenty hours of crawl plus a legal read before publishing a single number.",
+   "The named-site version is the more linkable version and it is the one that cannot be published.",
+   "A refusal rate is a lagging number: sites change their policies, so the page needs a dated refresh or it decays."
+  ],
+  "fix": "Publish aggregates only, with the method and the domain-selection rule printed in full. If a journalist wants the site list, offer a private copy to them on the record rather than publishing it - the press gets the story, the portfolio avoids the fight.",
+  "reuse_as": "As a free tool, it becomes a one-page 'how does my site compare' checker: enter your domain, see your four status codes against the national refusal rate. That version needs no crawl of anyone else's site and ships in two hours on top of the edge checker's engine.",
+  "revisit_after": "2027-03-15",
+  "keywords": [
+   "how many websites block ai crawlers",
+   "ai crawler block rate india",
+   "which sites block chatgpt",
+   "cloudflare ai crawler statistics"
+  ],
+  "data_needed": "1,000 .in homepages behind Cloudflare; four crawler user agents per site, two runs each; status code, cf-mitigated header, server header; city and platform classification. Method copied from maruostudio.com, 12 December 2026.",
+  "risk": "Naming individual sites that block AI crawlers reads as a public accusation of bad SEO practice. Publish aggregates only, or ask each site first. Make no claim about intent: a refusal may be a deliberate policy, an inherited rule, or a WAF default.",
+  "source_trend": "https://maruostudio.com/en/blog/cloudflare-blocking-ai-crawlers/",
+  "source_date": "2026-12-22",
+  "notion": "https://app.notion.com/p/43ed732a925f8195be07f0c8d088eba5"
  }
 ]

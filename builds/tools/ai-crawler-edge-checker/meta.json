@@ -1,0 +1,28 @@
+{
+  "slug": "ai-crawler-edge-checker",
+  "build_type": "tools",
+  "title": "Cloudflare says ChatGPT is blocked. Your robots.txt says it isn't.",
+  "concept": "Is Cloudflare blocking ChatGPT from your site — the AI crawler access checker (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/ai-crawler-edge-checker/",
+  "tier": "T0",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-22",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-01-16",
+  "source_trend": "https://dev.to/yunuserturk/cloudflares-ai-crawler-settings-tested-what-blocks-chatgpt-and-what-quietly-blocks-bing-b7f",
+  "source_date": "2026-12-17",
+  "formula": "reachability = sum over 6 surfaces of (weight x status); status_surface = min over the fetchers that surface needs; status_fetcher = observed curl answer if supplied (200 -> 1.0, 403 -> 0.0, challenge -> 0.5), else from the policy class (Search class: Search Block 0.0 / Block on pages with ads 0.5 / Allow 1.0; Agent class: same on the Agents policy; Bingbot follows the Search policy; Googlebot 1.0 unless observed). Weights: ChatGPT search 25, ChatGPT reading a page 20, Perplexity 20, Claude 15, Bing/Copilot 10, Google 10 = 100. Training policy and per-crawler GPTBot blocks are excluded from the score and reported only as an opt-out flag, because they were measured at zero reachability cost on 5 Dec 2026. Bands: 90+ readable everywhere, 70-89 one surface dark, 45-69 mostly dark, under 45 AI-invisible.",
+  "sample_run": "Input: Search = Block, Agents = Allow, Training = Disallow, Bot Preference Sync on, robots.txt carries a Cloudflare managed block, Content-Signal search=yes and ai-train=no, no curl tests. ChatGPT search 25 x 0 = 0.0 (OAI-SearchBot is Search-class, blocked). ChatGPT reading a page 20 x 1 = 20.0 (ChatGPT-User is Agent-class, allowed). Perplexity 20 x 0 = 0.0 (PerplexityBot blocked, Perplexity-User allowed, weakest link wins). Claude 15 x 0 = 0.0 (Claude-SearchBot blocked). Bing/Copilot 10 x 0 = 0.0 (Bingbot follows Search). Google 10 x 1 = 10.0 (unaffected by any AI setting). Total = 0.0 + 20.0 + 0.0 + 0.0 + 0.0 + 10.0 = 30.0 of 100, band AI-invisible. Training opt-out: on, reachability cost 0.0 points. Contradictions: 1 (robots.txt grants search=yes while the Search policy is Block). Fix ladder: one entry, 'Set Search to Allow', recovers 70.0 points, new score 100.0, and the training opt-out is untouched. Control runs on the same engine: all three policies Allow gives 100.0 with 0 contradictions; all Allow plus an observed PerplexityBot 403 gives 80.0 with 1 contradiction and a fix worth 20.0; all three policies Block gives 10.0 (Googlebot only). Re-run in Node against the page's own compute() on 2026-12-22.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /tools/ai-crawler-edge-checker/ using the H1, dek, meta description and JSON-LD in spec.md; re-read the Cloudflare bot-solutions docs for the menu name (it was renamed in November 2026) and bump the footer's read-on date; keep the three-fact strip above the fold and the surface table full width; ship the WebApplication + FAQPage graph; add the reciprocal link from /tools/ai-crawler-audit/, which parses robots.txt where this one models the edge. Design source: designs/layouts/ai-crawler-edge-checker/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Card moved to In build on 22 December 2026 with Data Collector, Design and Dev routed in the handoff."
+}
