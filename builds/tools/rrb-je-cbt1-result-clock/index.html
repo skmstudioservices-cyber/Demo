@@ -45,25 +45,32 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-si
   <div class="flag"><b>Status:</b> no CBT-I result date has been published by RRB for CEN 04/2026 as of 22 December 2026. Any date circulating on social media or coaching sites is an estimate, not a notice.</div>
 
   <div class="clock">
-    <p class="big" id="days">—</p>
+    <p class="big" id="days">41</p>
     <p class="unit">days since RRB published the CBT-I answer key on <b>11 November 2026</b></p>
-    <p class="since">Also: <b id="sinceObj">—</b> days since objections closed (20 Nov 2026) · <b id="sinceLast">—</b> days since the last CBT-I session (2 Nov 2026) · <b id="sinceFirst">—</b> days since the first CBT-I session (27 Oct 2026)</p>
+    <p class="since">Also: <b id="sinceObj">32</b> days since objections closed (20 Nov 2026) · <b id="sinceLast">50</b> days since the last CBT-I session (2 Nov 2026) · <b id="sinceFirst">56</b> days since the first CBT-I session (27 Oct 2026)</p>
   </div>
 
   <h2>The notice trail, every date sourced</h2>
   <table>
     <thead><tr><th>Milestone</th><th>Date</th><th>Days elapsed</th><th>Source</th></tr></thead>
-    <tbody id="trail"></tbody>
+    <tbody id="trail">
+      <tr><td>Detailed notification (CEN 04/2026)</td><td class="num">2026-08-13</td><td class="num">131</td><td class="src">eduextent, 15 Dec 2026</td></tr>
+      <tr><td>First CBT-I session</td><td class="num">2026-10-27</td><td class="num">56</td><td class="src">RRB revised notice, 2 Oct 2026</td></tr>
+      <tr><td>Last CBT-I session (rescheduled, AP centres)</td><td class="num">2026-11-02</td><td class="num">50</td><td class="src">RRB rescheduled notice, 28 Oct 2026</td></tr>
+      <tr><td>Provisional answer key</td><td class="num">2026-11-11</td><td class="num">41</td><td class="src">eduextent, 15 Dec 2026</td></tr>
+      <tr><td>Objection window closed</td><td class="num">2026-11-20</td><td class="num">32</td><td class="src">eduextent, 15 Dec 2026</td></tr>
+      <tr><td>CBT-I result</td><td class="num">—</td><td class="num">—</td><td class="src">not published</td></tr>
+    </tbody>
   </table>
 
   <h2>How the clock is computed</h2>
   <div class="formula">
     elapsed(m) = floor( (today − date(m)) / 86,400,000 ms )<br>
-    today = <b id="today"></b> (Asia/Kolkata, IST)<br><br>
+    today = <b id="today">2026-12-22</b> (Asia/Kolkata, IST)<br><br>
     worked sample, m = answer key (11 Nov 2026):<br>
-    today − 2026-11-11 = <b id="sample"></b> days<br><br>
-    span of the CBT-I sittings = 2026-11-02 − 2026-10-27 = <b id="span"></b> days<br>
-    silence ratio = elapsed(answer key) / span = <b id="ratio"></b>
+    today − 2026-11-11 = <b id="sample">41</b> days<br><br>
+    span of the CBT-I sittings = 2026-11-02 − 2026-10-27 = <b id="span">6</b> days<br>
+    silence ratio = elapsed(answer key) / span = <b id="ratio">6.83</b>
   </div>
   <p class="src">No projection is shown, because RRB has not published a date to project from. The ratio is a descriptive number, not a forecast.</p>
 
@@ -111,14 +118,15 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-si
   document.getElementById("span").textContent = span;
   document.getElementById("ratio").textContent = (days(key)/span).toFixed(2);
   var tb = document.getElementById("trail");
-  milestones.forEach(function(m){
+  var live = today.toISOString().slice(0,10) !== "2026-12-22";
+  if (live) { tb.replaceChildren(); milestones.forEach(function(m){
     var tr = document.createElement("tr");
     var d1 = document.createElement("td"); d1.textContent = m[0];
     var d2 = document.createElement("td"); d2.className="num"; d2.textContent = m[1] || "—";
     var d3 = document.createElement("td"); d3.className="num"; d3.textContent = m[1] ? days(parse(m[1])) : "—";
     var d4 = document.createElement("td"); d4.className="src"; d4.textContent = m[2];
     tr.append(d1,d2,d3,d4); tb.append(tr);
-  });
+  }); }
 })();
 </script>
 </body>
