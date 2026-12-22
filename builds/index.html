@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>RRB closed the JE answer-key objections on 20 November. It still has not published a result date.</h2><span class="pill">staging</span></div>
+      <p class="concept">The RRB JE CBT-I result clock for CEN 04/2026 &mdash; days since each dated notice, with the arithmetic printed, for a recruitment of 4,029 posts that 20,000 India searches a day are chasing (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/rrb-je-2026/result/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-23 &middot; hard stop 2026-12-27 (5-day window; the search spike started 22 December 2026)</dd></div>
+        <div><dt>Computes</dt><dd>elapsed(m) = floor((today &minus; date(m)) / 86,400,000 ms) for five dated milestones; silence ratio = elapsed(answer key) / span(CBT-I sittings). No projection, because RRB has published no date to project from</dd></div>
+        <div><dt>Sample</dt><dd>answer key 2026-11-11 &rarr; <b>41 days</b>; objections closed 2026-11-20 &rarr; 32; last sitting 2026-11-02 &rarr; 50; first sitting 2026-10-27 &rarr; 56; detailed notice 2026-08-13 &rarr; 131. Span 2026-10-27 to 2026-11-02 = 6 days &rarr; silence ratio <b>6.83</b>. Re-checked in Python on 2026-12-22 against the same dates the page prints</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rrb-je-cbt1-result-clock/">Open build</a>
+        <a href="/builds/tools/rrb-je-cbt1-result-clock/spec.md">Spec</a>
+        <a href="/builds/tools/rrb-je-cbt1-result-clock/draft.md">Draft</a>
+        <a href="/builds/tools/rrb-je-cbt1-result-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Cloudflare says ChatGPT is blocked. Your robots.txt says it isn&rsquo;t.</h2><span class="pill">staging</span></div>
       <p class="concept">Is Cloudflare blocking ChatGPT from your site &mdash; the AI crawler access checker. 35 of 247 Cloudflare sites in a 12 December 2026 scan refused at least one AI crawler, and 21 of the 22 refusing PerplexityBot never said so in <code>robots.txt</code> (skmtools)</p>
       <dl>
