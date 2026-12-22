@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Your robots.txt is a licence now &mdash; and a blanket block grades worse than a targeted one.</h2><span class="pill">staging</span></div>
+      <p class="concept">The robots.txt AI licence generator &mdash; choose which of six training crawlers to refuse and which of eight citation crawlers to keep, and it writes the file in the order that matters (policy token, refusals, allows, with an optional carve-out folder) and scores the result. Built on Anthropic&rsquo;s 18 December 2026 pretraining announcement, the MITNC-1.0 licence (2,153 Hacker News points, 19 December 2026) and the crawler blocklist that was wiped eight hours after posting (1,653 points, 20 December 2026). Target: skmtools</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/robots-txt-ai-licence/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-26 &middot; hard stop 2027-01-11 (Google says it reads the shared token in early 2027 &mdash; refresh then, do not rebuild)</dd></div>
+        <div><dt>Computes</dt><dd>T = 100 &times; &Sigma;(w &times; share open) &divide; 24 over six training paths (GPTBot 5, Google-Extended 5, ClaudeBot 4, CCBot 4, meta-externalagent 3, Applebot-Extended 3). C = 100 &times; &Sigma;(w kept) &divide; 26 over eight citation paths (Googlebot 5, OAI-SearchBot 5, Claude-SearchBot 4, Claude-User 3, PerplexityBot 3, Perplexity-User 2, Meta-WebIndexer 2, Applebot 2). N = C &minus; T. Grade read off the pair: A = C &ge; 50 and T &le; 25, B = C &ge; 50 and 25 &lt; T &le; 50, C = C &ge; 50 and T &gt; 50, D = C &lt; 50 and T &le; 25, E = C &lt; 50 and 25 &lt; T &le; 50, F = C &lt; 50 and T &gt; 50</dd></div>
+        <div><dt>Sample</dt><dd>8% carve-out; five of six training crawlers refused, ClaudeBot left allowed; Claude-SearchBot refused. Open weight = 5&times;.08 + 5&times;.08 + 4 + 4&times;.08 + 3&times;.08 + 3&times;.08 = <b>5.60</b> &rarr; T = 100 &times; 5.60 &divide; 24 = <b>23.3</b>. Kept weight 26 &minus; 4 = 22 &rarr; C = 100 &times; 22 &divide; 26 = <b>84.6</b>. N = <b>+61.3</b>. Grade <b>A</b>. Controls: allow everything &rarr; T 100.0, C 100.0, grade <b>C</b>; refuse everything &rarr; T 0.0, C 0.0, grade <b>D</b>. 13 assertions re-run in Node against the page&rsquo;s own compute() on 2026-12-23, 13/13 pass</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/robots-txt-ai-licence/">Open build</a>
+        <a href="/builds/tools/robots-txt-ai-licence/spec.md">Spec</a>
+        <a href="/builds/tools/robots-txt-ai-licence/draft.md">Draft</a>
+        <a href="/builds/tools/robots-txt-ai-licence/meta.json">meta.json</a>
+        <a href="/designs/layouts/robots-txt-ai-licence/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>A 50 basis point hike is &#8377;1,595 more a month &mdash; but only from your bank&rsquo;s reset date, not from policy day.</h2><span class="pill">staging</span></div>
       <p class="concept">The EMI reset-date calculator &mdash; enter the outstanding principal, the rate, the months left and your bank&rsquo;s reset pattern, and it prints the date the loan actually reprices, the new EMI, the gap you pay before it lands and the tenure stretch if the EMI is held. Built on the RBI&rsquo;s 50 bps hike to 6.00% on 4 December 2026 and the MPC minutes published 18 December 2026 (5&ndash;1 vote, calibrated tightening). Target: skmtools</p>
       <dl>

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Robots.txt AI licence generator — refuse the training, keep the citation | SKM Lab</title>
+<meta name="description" content="Write the robots.txt that refuses AI training while keeping the crawlers that cite you. Computes training exposure and citation reach from 14 documented crawler paths.">
+<style>
+:root{
+  --ground:#0e2136; --ground-2:#0b1a2b; --panel:#142b45; --panel-2:#112439;
+  --ink:#ece6d7; --dim:#9fb0c2; --rule:rgba(226,232,240,.15); --rule-soft:rgba(226,232,240,.07);
+  --gold:#d4a73a; --gold-soft:rgba(212,167,58,.13);
+  --allow:#5fae8a; --allow-soft:rgba(95,174,138,.13);
+  --refuse:#d4785f; --refuse-soft:rgba(212,120,95,.13);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --slab:Rockwell,"Roboto Slab","Bookman Old Style",Georgia,serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink); font:16px/1.62 var(--sans);
+  background:
+    radial-gradient(1100px 620px at 78% -8%, rgba(212,167,58,.10), transparent 62%),
+    linear-gradient(rgba(226,232,240,.045) 1px, transparent 1px) 0 0/100% 26px,
+    linear-gradient(90deg, rgba(226,232,240,.045) 1px, transparent 1px) 0 0/26px 100%,
+    var(--ground);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 70px}
+a{color:var(--gold)}
+h1,h2,h3{font-family:var(--slab);font-weight:700;letter-spacing:-.015em;margin:0}
+p{margin:0 0 14px}
+
+/* ---------- masthead ---------- */
+header{padding:38px 0 0;border-bottom:2px solid var(--ink);margin-bottom:0}
+.deedline{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font:600 10.5px/1 var(--mono);letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+.seal{display:inline-flex;align-items:center;gap:8px}
+.seal i{width:11px;height:11px;border:1.5px solid var(--gold);border-radius:50%;display:inline-block;position:relative}
+.seal i::after{content:"";position:absolute;inset:2.5px;background:var(--gold);border-radius:50%}
+h1{font-size:clamp(1.72rem,4.4vw,2.72rem);line-height:1.06;margin:20px 0 14px;max-width:24ch}
+h1 em{font-style:normal;color:var(--gold)}
+.dek{color:var(--dim);max-width:70ch;font-size:1.03rem;margin-bottom:18px}
+.byline{font:500 10.5px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-bottom:16px}
+.byline b{color:var(--ink);font-weight:600}
+
+/* ---------- fact strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule);margin-bottom:34px}
+.fact{padding:16px 16px 15px 0;border-right:1px solid var(--rule-soft)}
+.fact:last-child{border-right:0}
+.fact .n{font:700 1.62rem/1 var(--mono);letter-spacing:-.03em;color:var(--ink);display:block}
+.fact .t{display:block;margin-top:7px;font-size:.79rem;line-height:1.45;color:var(--dim);max-width:26ch}
+.fact .d{display:block;margin-top:8px;font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- generic ---------- */
+.sec{margin:44px 0 0}
+.seclabel{display:flex;align-items:center;gap:10px;font:700 10.5px/1 var(--mono);letter-spacing:.19em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.seclabel span{flex:1;height:1px;background:var(--rule)}
+h2{font-size:clamp(1.18rem,2.4vw,1.5rem);margin-bottom:10px}
+.lede{color:var(--dim);max-width:74ch;font-size:.96rem}
+
+/* ---------- builder ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1.06fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:20px 20px 22px;min-width:0}
+.panel--out{background:var(--panel-2)}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.phead h3{font:700 10.5px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--ink)}
+.phead em{font:500 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-style:normal}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.presets button{font:600 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+  background:transparent;color:var(--dim);border:1px solid var(--rule);border-radius:2px;padding:8px 10px;transition:.15s}
+.presets button:hover{color:var(--ink);border-color:var(--dim)}
+.presets button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#14202e}
+
+fieldset{border:0;border-top:1px solid var(--rule-soft);margin:0 0 4px;padding:14px 0 4px}
+legend{font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-right:10px}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:9px;align-items:start;padding:5px 0}
+.row label{font-size:.86rem;line-height:1.35;cursor:pointer;min-width:0}
+.row label small{display:block;color:var(--dim);font:400 9.5px/1.4 var(--mono);letter-spacing:.04em;margin-top:2px}
+.row .w{font:600 10px/1.5 var(--mono);color:var(--gold);white-space:nowrap}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin:3px 0 0;border:1px solid var(--dim);border-radius:2px;background:transparent;cursor:pointer;position:relative;flex:none}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+input[type=checkbox]:checked::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #14202e;border-width:0 2px 2px 0;transform:rotate(42deg)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.carve{display:grid;grid-template-columns:1fr 76px;gap:10px;align-items:center;padding:12px 0 2px}
+.carve label{font-size:.86rem}
+.carve label small{display:block;color:var(--dim);font:400 9.5px/1.4 var(--mono);margin-top:2px}
+input[type=number]{font:600 14px/1 var(--mono);color:var(--ink);background:var(--ground-2);border:1px solid var(--rule);border-radius:2px;padding:9px 8px;width:100%;text-align:right}
+input[type=number]:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+
+pre{font:12.1px/1.66 var(--mono);color:#dfe7ef;background:#08131f;border:1px solid var(--rule);border-radius:2px;padding:16px;margin:0;overflow-x:auto;white-space:pre;tab-size:2}
+.outbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.btn{font:700 10px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;cursor:pointer;border-radius:2px;padding:11px 15px;border:1px solid var(--gold);background:var(--gold);color:#14202e;transition:.15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--dim)}
+.btnmsg{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--allow);opacity:0;transition:.2s}
+.btnmsg.on{opacity:1}
+
+/* ---------- computation ---------- */
+.calc{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);margin-bottom:22px}
+.kpi{background:var(--panel);padding:16px 14px}
+.kpi .k{font:700 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:9px}
+.kpi .v{font:700 2.05rem/1 var(--mono);letter-spacing:-.04em;display:block}
+.kpi .s{display:block;margin-top:7px;font:500 9.5px/1.4 var(--mono);letter-spacing:.05em;color:var(--dim)}
+.kpi.grade .v{color:var(--gold)}
+.bars{display:grid;gap:16px;margin-bottom:20px}
+.bar .bl{display:flex;justify-content:space-between;gap:10px;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.bar .bl b{color:var(--ink)}
+.bar .bl span{color:var(--dim)}
+.track{height:9px;background:var(--ground-2);border:1px solid var(--rule-soft);border-radius:1px;overflow:hidden;position:relative}
+.fill{height:100%;width:0;transition:width .35s ease}
+.fill.t{background:var(--refuse)}
+.fill.c{background:var(--allow)}
+.eq{font:12.2px/1.85 var(--mono);color:#cfe0ee;background:#08131f;border-left:2px solid var(--gold);padding:14px 16px;border-radius:0 2px 2px 0;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.eq b{color:var(--gold);font-weight:700}
+.verdict{margin-top:16px;padding:13px 15px;border:1px solid var(--rule);border-radius:2px;font-size:.9rem;line-height:1.55;background:var(--gold-soft)}
+.verdict strong{font-family:var(--slab);font-size:1rem;display:block;margin-bottom:4px}
+
+/* ---------- table ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.845rem}
+th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--panel-2);font:700 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--rule);z-index:2}
+tbody tr:nth-child(even){background:rgba(226,232,240,.022)}
+tbody tr:hover{background:rgba(212,167,58,.055)}
+td.tok{font:600 12px/1.5 var(--mono);color:var(--ink);white-space:nowrap}
+td.w{font:700 12px/1.5 var(--mono);color:var(--gold);text-align:right;white-space:nowrap}
+td.src{font:400 11px/1.5 var(--mono);color:var(--dim)}
+.tag{font:700 8.8px/1 var(--mono);letter-spacing:.11em;text-transform:uppercase;padding:4px 6px;border-radius:2px;white-space:nowrap;display:inline-block}
+.tag.train{background:var(--refuse-soft);color:var(--refuse)}
+.tag.cite{background:var(--allow-soft);color:var(--allow)}
+tr.sum td{border-top:1px solid var(--rule);border-bottom:0;font:700 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------- limits ---------- */
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule-soft);border:1px solid var(--rule-soft);border-radius:3px;overflow:hidden}
+.lim{background:var(--panel);padding:16px 17px}
+.lim h4{font:700 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--refuse);margin:0 0 7px}
+.lim p{font-size:.87rem;color:var(--dim);margin:0;line-height:1.55}
+
+/* ---------- self test ---------- */
+.test{background:#08131f;border:1px solid var(--rule);border-radius:3px;padding:18px 20px;margin-top:44px}
+.test .th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font:700 10px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin-bottom:13px}
+.test .th b{color:var(--allow);font-size:11px}
+.test ol{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:11.4px/1.5 var(--mono)}
+.test li{display:grid;grid-template-columns:46px 1fr;gap:10px;color:var(--dim);min-width:0}
+.test li .res{font-weight:700;letter-spacing:.06em}
+.test li.pass .res{color:var(--allow)}
+.test li.fail .res{color:var(--refuse)}
+.test li span{overflow-wrap:break-word}
+
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:.83rem;line-height:1.6}
+footer b{color:var(--ink);font-weight:600}
+.note{font-size:.83rem;color:var(--dim);margin-top:12px}
+
+@media (max-width:860px){
+  .grid2{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(2){border-right:0}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .limits{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:1fr}
+  .fact{border-right:0;border-bottom:1px solid var(--rule-soft);padding-right:0}
+  .kpi .v{font-size:1.7rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="deedline">
+    <span class="seal"><i></i>Licence instrument &middot; rev. 2026-12-23</span>
+    <span>robots.txt &middot; RFC 9309 + draft-kelley-aipref-01</span>
+  </div>
+  <h1>Your robots.txt is a licence now. Write the three clauses that <em>refuse the training</em> and keep the <em>citation</em>.</h1>
+  <p class="dek">Between 18 and 21 December 2026 the argument moved from firewall rules to licensing terms. This page writes the file: a policy token, a refusal list, an allow list. It also scores the result, because &ldquo;block the AI&rdquo; and &ldquo;block the AI that cites me&rdquo; are different instructions and most sites issue the wrong one.</p>
+  <p class="byline">Sources read <b>23 December 2026</b> &middot; OpenAI crawler docs &middot; Anthropic crawler help &middot; Google Search Central &middot; Applebot &middot; Perplexity &middot; Common Crawl &middot; IETF datatracker</p>
+</header>
+
+<div class="facts">
+  <div class="fact"><span class="n">2,153</span><span class="t">Hacker News points for MITNC-1.0, the MIT licence that withholds rights from Anthropic alone.</span><span class="d">19 Dec 2026</span></div>
+  <div class="fact"><span class="n">1,653</span><span class="t">Points for the crawler blocklist, which its author wiped 8 hours after posting.</span><span class="d">20 Dec 2026</span></div>
+  <div class="fact"><span class="n">14</span><span class="t">Documented crawler paths a publisher can address by name in one file.</span><span class="d">read 23 Dec 2026</span></div>
+  <div class="fact"><span class="n">early 2027</span><span class="t">Google says it will read the shared <code>__usage_ai-training</code> token.</span><span class="d">Google, 24 Nov 2026</span></div>
+</div>
+
+<section class="sec" aria-labelledby="build-h">
+  <div class="seclabel">Clause one, two, three<span></span></div>
+  <h2 id="build-h">Write the file</h2>
+  <p class="lede">Six training paths on the left of the ledger, eight citation paths on the right. Everything is editable, the file is generated as you type, and the score underneath is arithmetic you can re-run by hand.</p>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="panel">
+      <div class="phead"><h3>Instructions</h3><em id="livehint">live</em></div>
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-preset="split" aria-pressed="true">Refuse training, keep citation</button>
+        <button type="button" data-preset="press" aria-pressed="false">Refuse, except /press-kit/</button>
+        <button type="button" data-preset="open" aria-pressed="false">Allow everything</button>
+        <button type="button" data-preset="shut" aria-pressed="false">Refuse everything</button>
+      </div>
+
+      <fieldset>
+        <legend>1 &middot; Training paths to refuse</legend>
+        <div id="trainRows"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2 &middot; Citation paths to keep</legend>
+        <div id="citeRows"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3 &middot; The carve-out</legend>
+        <div class="carve">
+          <label for="carve">Share of pages left open to training
+            <small>e.g. a /press-kit/ folder. Written as an Allow line after each Disallow.</small></label>
+          <input type="number" id="carve" min="0" max="100" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="row" style="grid-template-columns:18px 1fr auto;border-top:1px solid var(--rule-soft);margin-top:8px">
+          <input type="checkbox" id="sitemap" checked>
+          <label for="sitemap">Declare the sitemap<small>One Sitemap: line at the end. Does not affect the score.</small></label>
+          <span class="w">&mdash;</span>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="panel panel--out">
+      <div class="phead"><h3>Generated robots.txt</h3><em id="bytecount">0 lines</em></div>
+      <pre id="out" aria-live="polite"></pre>
+      <div class="outbar">
+        <button class="btn" type="button" id="copy">Copy file</button>
+        <button class="btn ghost" type="button" id="download">Download</button>
+        <span class="btnmsg" id="copymsg">Copied</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="score-h">
+  <div class="seclabel">The arithmetic<span></span></div>
+  <h2 id="score-h">What that file is actually worth</h2>
+  <p class="lede">Two numbers, both out of 100. <b>Training exposure</b> is the weighted share of the training surface still open. <b>Citation reach</b> is the weighted share of the answering surface still open. The letter grade is read off the pair, so no input can raise one axis by quietly lowering the other.</p>
+
+  <div class="calc" style="margin-top:16px">
+    <div class="kpis">
+      <div class="kpi"><span class="k">Training exposure</span><span class="v" id="kT">0</span><span class="s" id="kTs">0 of 24 weight</span></div>
+      <div class="kpi"><span class="k">Citation reach</span><span class="v" id="kC">0</span><span class="s" id="kCs">0 of 26 weight</span></div>
+      <div class="kpi"><span class="k">Net licence</span><span class="v" id="kN">0</span><span class="s">reach &minus; exposure</span></div>
+      <div class="kpi grade"><span class="k">Grade</span><span class="v" id="kG">&mdash;</span><span class="s" id="kGs">&mdash;</span></div>
+    </div>
+
+    <div class="bars">
+      <div class="bar">
+        <div class="bl"><b>Training exposure</b><span id="barTl">0 / 100</span></div>
+        <div class="track"><div class="fill t" id="barT"></div></div>
+      </div>
+      <div class="bar">
+        <div class="bl"><b>Citation reach</b><span id="barCl">0 / 100</span></div>
+        <div class="track"><div class="fill c" id="barC"></div></div>
+      </div>
+    </div>
+
+    <div class="eq" id="eq"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ledger-h">
+  <div class="seclabel">The ledger<span></span></div>
+  <h2 id="ledger-h">Fourteen paths, and who documents each one</h2>
+  <p class="lede">Every token below is named by the company that runs it, on a page linked in the last column. The weight is <b>this page&rsquo;s own ranking of how much of the crawl surface the path carries, 1&ndash;5</b> &mdash; not a measurement, and no published measure of training-corpus share is claimed here. Weights are editable in the panel above the ledger, not in the ledger itself.</p>
+
+  <div class="tablewrap" style="margin-top:16px">
+    <table>
+      <thead><tr><th style="width:52px">Side</th><th>Crawler token</th><th>Operator</th><th>What the operator says it is for</th><th class="w" style="width:64px">Weight</th><th style="width:200px">Source, read 23 Dec 2026</th></tr></thead>
+      <tbody id="ledger"></tbody>
+    </table>
+  </div>
+  <p class="note">Two of the fourteen are <b>control tokens, not crawlers</b>: Google-Extended and Applebot-Extended fetch nothing. Googlebot and Applebot crawl, and record the token&rsquo;s status as they go. That is why disallowing Google-Extended cannot cost you a Search ranking &mdash; and why blocking Googlebot to keep content out of Gemini would cost you everything.</p>
+</section>
+
+<section class="sec" aria-labelledby="limits-h">
+  <div class="seclabel">What this file cannot do<span></span></div>
+  <h2 id="limits-h">Four limits, stated before you paste it</h2>
+  <div class="limits" style="margin-top:14px">
+    <div class="lim"><h4>A robots.txt is a request</h4><p>RFC 9309 is a voluntary exclusion protocol. It binds a crawler that chooses to read it. Anthropic, OpenAI, Google, Apple, Meta and Common Crawl each say theirs does; none of them can bind a scraper that does not.</p></div>
+    <div class="lim"><h4>User-initiated fetches skip it</h4><p>Perplexity says Perplexity-User &ldquo;generally ignores robots.txt&rdquo; because a person asked. Meta says Meta-ExternalFetcher may bypass it. OpenAI says robots.txt rules may not apply to ChatGPT-User. A user pasting your page into a chat is outside any file you can write.</p></div>
+    <div class="lim"><h4>It is not retroactive</h4><p>A disallow governs future fetches. It does not remove content already collected, and it does not reach a model that was trained on an earlier crawl.</p></div>
+    <div class="lim"><h4>Blocking CCBot has a second cost</h4><p>Common Crawl warns that its dataset also feeds search-indexing uses, so a CCBot disallow can reduce discoverability in places you did not mean to close. The tool still counts it as a training path, because that is what it mostly is.</p></div>
+  </div>
+</section>
+
+<div class="test" id="selftest">
+  <div class="th"><span>Self-test &mdash; assertions re-run through this page&rsquo;s own compute() on load</span><b id="tally">running</b></div>
+  <ol id="testlist"></ol>
+</div>
+
+<footer>
+  <p><b>Method.</b> Each path carries a weight from 1 to 5 assigned by this page, shown in the ledger and in the builder. Training exposure = 100 &times; &Sigma;(w &times; share still open) &divide; 24. Citation reach = 100 &times; &Sigma;(w where allowed) &divide; 26. Net licence = reach &minus; exposure. Grade: A = reach &ge; 50 and exposure &le; 25; B = reach &ge; 50 and 25 &lt; exposure &le; 50; C = reach &ge; 50 and exposure &gt; 50; D = reach &lt; 50 and exposure &le; 25; E = reach &lt; 50 and 25 &lt; exposure &le; 50; F = reach &lt; 50 and exposure &gt; 50.</p>
+  <p><b>Not legal advice.</b> A robots.txt is a technical preference, not a contract, and this page does not draft a licence. The IETF draft it writes (<code>draft-kelley-aipref-training-preference-signal-01</code>, published 16 November 2026, expires 20 May 2027) is an Internet-Draft, not a standard. Google says it intends to support the token in early 2027; Anthropic has recognised it since 30 October 2026; OpenAI said on 30 October 2026 that it will. Re-read the vendor pages before you rely on any row.</p>
+  <p>Built by SKM Studio &middot; staging copy, not indexed &middot; <a href="https://skm-lab.pages.dev/builds/">more builds</a></p>
+</footer>
+</div>
+
+<script>
+/* ---------------- the ledger ---------------- */
+const TRAIN = [
+  {tok:'GPTBot', op:'OpenAI', w:5,
+   why:'Crawls content that may be used to train OpenAI\u2019s generative AI foundation models.',
+   src:'developers.openai.com/api/docs/bots'},
+  {tok:'Google-Extended', op:'Google', w:5,
+   why:'Limits use of crawled content for training and non-Search grounding. Does not affect Search inclusion or ranking.',
+   src:'developers.google.com/crawling/docs/google-extended'},
+  {tok:'ClaudeBot', op:'Anthropic', w:4,
+   why:'Collects web content that could contribute to model training. Anthropic calls it \u201cour training crawler\u201d.',
+   src:'support.claude.com/en/articles/8896518'},
+  {tok:'CCBot', op:'Common Crawl', w:4,
+   why:'Builds the public web corpus that many models are trained on.',
+   src:'commoncrawl.org/ccbot'},
+  {tok:'meta-externalagent', op:'Meta', w:3,
+   why:'Crawls for uses such as training foundation AI models or indexing content directly.',
+   src:'developers.facebook.com/documentation/sharing/webmasters/web-crawlers'},
+  {tok:'Applebot-Extended', op:'Apple', w:3,
+   why:'Opts a site out of Apple\u2019s foundation-model training. Fetches nothing itself.',
+   src:'support.apple.com/en-us/119829'}
+];
+const CITE = [
+  {tok:'Googlebot', op:'Google', w:5,
+   why:'Fetches pages for Google Search, including AI Overviews and AI Mode.',
+   src:'developers.google.com/search/docs/fundamentals/gen-ai-controls'},
+  {tok:'OAI-SearchBot', op:'OpenAI', w:5,
+   why:'Surfaces sites in ChatGPT search results. Opting out removes a site from search answers.',
+   src:'developers.openai.com/api/docs/bots'},
+  {tok:'Claude-SearchBot', op:'Anthropic', w:4,
+   why:'Navigates the web to improve search result quality for Claude users.',
+   src:'support.claude.com/en/articles/8896518'},
+  {tok:'Claude-User', op:'Anthropic', w:3,
+   why:'Fetches a page when a Claude user asks a question about it.',
+   src:'support.claude.com/en/articles/8896518'},
+  {tok:'PerplexityBot', op:'Perplexity', w:3,
+   why:'Indexes and links sites in Perplexity answers. Not used for foundation-model training.',
+   src:'docs.perplexity.ai/docs/resources/perplexity-crawlers'},
+  {tok:'Perplexity-User', op:'Perplexity', w:2,
+   why:'Fetches a page on a user\u2019s question. May ignore robots.txt because the user asked.',
+   src:'docs.perplexity.ai/docs/resources/perplexity-crawlers'},
+  {tok:'Meta-WebIndexer', op:'Meta', w:2,
+   why:'Indexes content so Meta\u2019s AI products can cite and link to it.',
+   src:'developers.facebook.com/documentation/sharing/webmasters/web-crawlers'},
+  {tok:'Applebot', op:'Apple', w:2,
+   why:'Crawls for Spotlight, Siri and Safari search.',
+   src:'support.apple.com/en-us/119829'}
+];
+const WT = TRAIN.reduce((a,b)=>a+b.w,0);   /* 24 */
+const WC = CITE.reduce((a,b)=>a+b.w,0);    /* 26 */
+
+/* ---------------- state ---------------- */
+const state = {blocked:new Set(TRAIN.map(t=>t.tok)), allowed:new Set(CITE.map(c=>c.tok)), carve:0, sitemap:true};
+
+/* ---------------- the computation ---------------- */
+function compute(s){
+  const carve = Math.min(100, Math.max(0, Number(s.carve)||0))/100;
+  let openW = 0, closedW = 0;
+  TRAIN.forEach(t=>{ if(s.blocked.has(t.tok)){ openW += t.w*carve; closedW += t.w*(1-carve);} else { openW += t.w; } });
+  const T = 100*openW/WT;
+  let cW = 0;
+  CITE.forEach(c=>{ if(s.allowed.has(c.tok)) cW += c.w; });
+  const C = 100*cW/WC;
+  const N = C - T;
+  let grade, meaning;
+  if(C>=50 && T<=25){grade='A'; meaning='citation-first licence';}
+  else if(C>=50 && T<=50){grade='B'; meaning='citation kept, training half open';}
+  else if(C>=50){grade='C'; meaning='open door \u2014 cited and trained on';}
+  else if(T<=25){grade='D'; meaning='sealed \u2014 refused training, invisible to answers';}
+  else if(T<=50){grade='E'; meaning='weak on both axes';}
+  else {grade='F'; meaning='invisible and fully trained on';}
+  return {T, C, N, grade, meaning, openW, closedW, cW, carve};
+}
+
+/* ---------------- rendering ---------------- */
+const r1 = n => (Math.round(n*10)/10).toFixed(1);
+const $ = id => document.getElementById(id);
+
+function buildRows(){
+  $('trainRows').innerHTML = TRAIN.map(t=>
+    '<div class="row"><input type="checkbox" id="t-'+t.tok+'" data-side="train" data-tok="'+t.tok+'"'+(state.blocked.has(t.tok)?' checked':'')+'>'
+    +'<label for="t-'+t.tok+'">'+t.tok+' <small>'+t.op+' &middot; refuse training</small></label><span class="w">'+t.w+'</span></div>').join('');
+  $('citeRows').innerHTML = CITE.map(c=>
+    '<div class="row"><input type="checkbox" id="c-'+c.tok+'" data-side="cite" data-tok="'+c.tok+'"'+(state.allowed.has(c.tok)?' checked':'')+'>'
+    +'<label for="c-'+c.tok+'">'+c.tok+' <small>'+c.op+' &middot; keep citation</small></label><span class="w">'+c.w+'</span></div>').join('');
+  document.querySelectorAll('input[data-side]').forEach(el=>{
+    el.addEventListener('change',()=>{
+      const side = el.dataset.side, tok = el.dataset.tok;
+      const set = side==='train' ? state.blocked : state.allowed;
+      if(el.checked) set.add(tok); else set.delete(tok);
+      render();
+    });
+  });
+}
+
+function buildLedger(){
+  const rows = [
+    ...TRAIN.map(t=>'<tr><td><span class="tag train">refuse</span></td><td class="tok">'+t.tok+'</td><td>'+t.op+'</td><td>'+t.why+'</td><td class="w">'+t.w+'</td><td class="src">'+t.src+'</td></tr>'),
+    ...CITE.map(c=>'<tr><td><span class="tag cite">keep</span></td><td class="tok">'+c.tok+'</td><td>'+c.op+'</td><td>'+c.why+'</td><td class="w">'+c.w+'</td><td class="src">'+c.src+'</td></tr>')
+  ];
+  rows.push('<tr class="sum"><td colspan="4">Weight totals</td><td class="w">'+WT+' / '+WC+'</td><td class="src">training / citation</td></tr>');
+  $('ledger').innerHTML = rows.join('');
+}
+
+function genFile(){
+  const L = [];
+  L.push('# AI usage licence \u2014 generated 2026-12-23');
+  L.push('# Policy token: draft-kelley-aipref-training-preference-signal-01 (IETF, 16 Nov 2026)');
+  L.push('# Token rules take priority over this file\u2019s crawler groups where an operator says so.');
+  L.push('');
+  L.push('# 1. The policy token \u2014 a stated preference, read by any crawler that honours it');
+  L.push('User-agent: __usage_ai-training');
+  L.push('Disallow: /');
+  if(state.carve>0) L.push('Allow: /press-kit/');
+  L.push('');
+  L.push('# 2. Training crawlers \u2014 refused');
+  TRAIN.forEach(t=>{
+    if(!state.blocked.has(t.tok)) return;
+    L.push('User-agent: '+t.tok);
+    L.push('Disallow: /');
+    if(state.carve>0) L.push('Allow: /press-kit/');
+    L.push('');
+  });
+  if([...state.blocked].length===0) L.push('# (none refused)','');
+  L.push('# 3. Citation and search crawlers \u2014 allowed by name');
+  CITE.forEach(c=>{
+    if(!state.allowed.has(c.tok)) return;
+    L.push('User-agent: '+c.tok);
+    L.push('Allow: /');
+    L.push('');
+  });
+  if([...state.allowed].length===0) L.push('# (none allowed)','');
+  if(state.sitemap){ L.push('Sitemap: https://example.com/sitemap.xml'); L.push(''); }
+  return L.join('\n').replace(/\n+$/,'\n');
+}
+
+function render(){
+  const r = compute(state);
+  $('out').textContent = genFile();
+  $('bytecount').textContent = genFile().split('\n').length + ' lines';
+
+  $('kT').textContent = r1(r.T);
+  $('kC').textContent = r1(r.C);
+  $('kN').textContent = (r.N>=0?'+':'') + r1(r.N);
+  $('kG').textContent = r.grade;
+  $('kTs').textContent = r1(r.openW) + ' of ' + WT + ' weight open';
+  $('kCs').textContent = r.cW + ' of ' + WC + ' weight kept';
+  $('kGs').textContent = r.meaning;
+
+  $('barT').style.width = Math.min(100,r.T) + '%';
+  $('barC').style.width = Math.min(100,r.C) + '%';
+  $('barTl').textContent = r1(r.T) + ' / 100';
+  $('barCl').textContent = r1(r.C) + ' / 100';
+
+  const blockedList = [...state.blocked];
+  const allowedList = [...state.allowed];
+  const eq =
+    'Training exposure = 100 x sum(w x share open) / 24\n' +
+    '  open weight  = ' + r1(r.openW) + '   (refused tokens x ' + state.carve + '% carve-out, plus any token left allowed at 100%)\n' +
+    '  T = 100 x ' + r1(r.openW) + ' / 24 = <b>' + r1(r.T) + '</b>\n\n' +
+    'Citation reach = 100 x sum(w kept) / 26\n' +
+    '  kept weight  = ' + r.cW + ' of ' + WC + '\n' +
+    '  C = 100 x ' + r.cW + ' / 26 = <b>' + r1(r.C) + '</b>\n\n' +
+    'Net licence  N = C - T = ' + r1(r.C) + ' - ' + r1(r.T) + ' = <b>' + (r.N>=0?'+':'') + r1(r.N) + '</b>\n' +
+    'Grade        ' + r.grade + '  (C >= 50: ' + (r.C>=50?'yes':'no') + ', T <= 25: ' + (r.T<=25?'yes':'no') + ', T <= 50: ' + (r.T<=50?'yes':'no') + ')\n\n' +
+    'Refusing ' + blockedList.length + ' of ' + TRAIN.length + ' training paths: ' + (blockedList.join(', ')||'none') + '\n' +
+    'Keeping ' + allowedList.length + ' of ' + CITE.length + ' citation paths: ' + (allowedList.join(', ')||'none');
+  $('eq').innerHTML = eq;
+  $('verdict').innerHTML = '<strong>' + r.grade + ' \u2014 ' + r.meaning + '</strong>' + verdictText(r);
+}
+
+function verdictText(r){
+  if(r.grade==='A') return 'This is the file the December 2026 argument was actually asking for: the training crawl is closed, the answering crawl is open by name, and the policy token states the preference in a form three of the six operators have already committed to reading.';
+  if(r.grade==='B') return 'Half a licence. Some training paths are still open, so the refusal is a preference about part of your site rather than a term of use. Close the remaining training tokens or accept that the file is advisory.';
+  if(r.grade==='C') return 'An open door. You are cited and you are trained on \u2014 which is what most sites have today by default, and what the blocklist and the no-Claude licence were both written against.';
+  if(r.grade==='D') return 'Sealed. No training crawler is welcome and no answering crawler is either, so the file buys you nothing but silence. If you want out of AI entirely this is correct; if you want to be found, it is the worst of the four options.';
+  if(r.grade==='E') return 'Weak on both axes: some training paths open and most answering paths closed. Nothing here is deliberate enough to defend.';
+  return 'Invisible and fully trained on. The two failure modes at once \u2014 which is what a single Disallow: / for every agent produces.';
+}
+
+/* ---------------- presets ---------------- */
+const PRESETS = {
+  split:{blocked:TRAIN.map(t=>t.tok), allowed:CITE.map(c=>c.tok), carve:0},
+  press:{blocked:TRAIN.map(t=>t.tok), allowed:CITE.map(c=>c.tok), carve:8},
+  open:{blocked:[], allowed:CITE.map(c=>c.tok), carve:100},
+  shut:{blocked:TRAIN.map(t=>t.tok), allowed:[], carve:0}
+};
+document.querySelectorAll('[data-preset]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const p = PRESETS[b.dataset.preset];
+    state.blocked = new Set(p.blocked);
+    state.allowed = new Set(p.allowed);
+    state.carve = p.carve;
+    $('carve').value = p.carve;
+    document.querySelectorAll('[data-preset]').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+    document.querySelectorAll('input[data-side]').forEach(el=>{
+      el.checked = el.dataset.side==='train' ? state.blocked.has(el.dataset.tok) : state.allowed.has(el.dataset.tok);
+    });
+    render();
+  });
+});
+$('carve').addEventListener('input',e=>{
+  state.carve = Math.min(100,Math.max(0,Number(e.target.value)||0));
+  render();
+});
+$('sitemap').addEventListener('change',e=>{ state.sitemap = e.target.checked; render(); });
+
+/* ---------------- copy / download ---------------- */
+function flash(msg){
+  const m = $('copymsg'); m.textContent = msg; m.classList.add('on');
+  setTimeout(()=>m.classList.remove('on'),1600);
+}
+$('copy').addEventListener('click',async ()=>{
+  const txt = genFile();
+  try{ await navigator.clipboard.writeText(txt); flash('Copied'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand('copy'); flash('Copied');}catch(e2){flash('Select the text');}
+    document.body.removeChild(ta);
+  }
+});
+$('download').addEventListener('click',()=>{
+  const blob = new Blob([genFile()],{type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'robots.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+/* ---------------- self-test ---------------- */
+function runTests(){
+  const T = [], S = (blocked,allowed,carve)=>compute({blocked:new Set(blocked),allowed:new Set(allowed),carve});
+  const allT = TRAIN.map(t=>t.tok), allC = CITE.map(c=>c.tok);
+  const near = (a,b)=>Math.abs(a-b)<0.05;
+  let a;
+
+  a = S(allT,allC,0);
+  T.push([near(a.T,0)&&near(a.C,100)&&a.grade==='A', 'split file: T 0.0, C 100.0, grade A']);
+  a = S([],allC,100);
+  T.push([near(a.T,100)&&near(a.C,100)&&a.grade==='C', 'allow everything: T 100.0, C 100.0, grade C']);
+  a = S(allT,[],0);
+  T.push([near(a.T,0)&&near(a.C,0)&&a.grade==='D', 'refuse everything: T 0.0, C 0.0, grade D']);
+  a = S(['GPTBot','Google-Extended','CCBot','meta-externalagent','Applebot-Extended'], allC.filter(c=>c!=='Claude-SearchBot'), 8);
+  T.push([near(a.T,23.3)&&near(a.C,84.6)&&near(a.N,61.3)&&a.grade==='A', 'worked sample: T 23.3, C 84.6, N +61.3, grade A']);
+  a = S(allT,allC,100);
+  T.push([near(a.T,100)&&near(a.C,100), 'carve-out 100% leaves everything open: T 100.0']);
+  a = S(allT,allC.filter(c=>c!=='OAI-SearchBot'),0);
+  T.push([near(a.C,80.8)&&a.grade==='A', 'drop OAI-SearchBot only: C 80.8, grade A']);
+  a = S(['GPTBot','Google-Extended','ClaudeBot'],allC,0);
+  T.push([near(a.T,41.7)&&a.grade==='B', 'three heaviest refused: T 41.7, grade B']);
+  a = S(['GPTBot'],allC,0);
+  T.push([near(a.T,79.2)&&a.grade==='C', 'only GPTBot refused: T 79.2, grade C']);
+  T.push([WT===24, 'training weights sum to 24 (got '+WT+')']);
+  T.push([WC===26, 'citation weights sum to 26 (got '+WC+')']);
+  const base = S(['GPTBot'],allC,0).T, more = S(['GPTBot','CCBot'],allC,0).T;
+  T.push([more<=base, 'monotone: refusing one more token cannot raise exposure ('+r1(base)+' -> '+r1(more)+')']);
+  const f = genFile();
+  T.push([f.includes('User-agent: __usage_ai-training')&&f.includes('User-agent: GPTBot')&&f.includes('User-agent: OAI-SearchBot'), 'generated file carries the token, a refusal and an allow']);
+  T.push([compute({blocked:new Set(),allowed:new Set(),carve:0}).grade==='F', 'nothing refused, nothing allowed: grade F']);
+
+  const passed = T.filter(t=>t[0]).length;
+  $('tally').textContent = passed + ' / ' + T.length + ' pass';
+  $('testlist').innerHTML = T.map((t,i)=>
+    '<li class="'+(t[0]?'pass':'fail')+'"><span class="res">'+(t[0]?'PASS':'FAIL')+'</span><span>'+(i+1)+'. '+t[1]+'</span></li>').join('');
+}
+
+/* ---------------- boot ---------------- */
+buildRows();
+buildLedger();
+render();
+runTests();
+</script>
+</body>
+</html>

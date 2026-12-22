@@ -1,0 +1,28 @@
+{
+  "slug": "robots-txt-ai-licence",
+  "build_type": "tools",
+  "title": "Robots.txt is a licence now — write the file that refuses the training and keeps the citation",
+  "concept": "Robots.txt is a licence now — the three lines that block training and still let AI features cite you (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/robots-txt-ai-licence/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-23",
+  "publish_by": "2026-12-26",
+  "hard_stop": "2027-01-11",
+  "source_trend": "https://news.ycombinator.com/item?id=50976255",
+  "source_date": "2026-12-20",
+  "formula": "Training exposure T = 100 x sum(w_v x share open_v) / 24, where w_v is the page's 1-5 weight for each of six training paths (GPTBot 5, Google-Extended 5, ClaudeBot 4, CCBot 4, meta-externalagent 3, Applebot-Extended 3), and share open_v is 1 when the token is allowed site-wide, the carve-out fraction when it is refused, and the carve-out fraction applies to the Allow line written after each Disallow. Citation reach C = 100 x sum(w_c kept) / 26, over eight citation paths (Googlebot 5, OAI-SearchBot 5, Claude-SearchBot 4, Claude-User 3, PerplexityBot 3, Perplexity-User 2, Meta-WebIndexer 2, Applebot 2). Net licence N = C - T. Grade from the pair: A = C>=50 and T<=25; B = C>=50 and 25<T<=50; C = C>=50 and T>50; D = C<50 and T<=25; E = C<50 and 25<T<=50; F = C<50 and T>50.",
+  "sample_run": "Input: carve-out 8% on /press-kit/; GPTBot, Google-Extended, CCBot, meta-externalagent and Applebot-Extended refused (ClaudeBot deliberately left allowed); Claude-SearchBot refused, the other seven citation paths kept. Open training weight = 5x0.08 + 5x0.08 + 4 (ClaudeBot allowed site-wide) + 4x0.08 + 3x0.08 + 3x0.08 = 0.40 + 0.40 + 4.00 + 0.32 + 0.24 + 0.24 = 5.60. T = 100 x 5.60 / 24 = 23.33 -> 23.3. Kept citation weight = 26 - 4 (Claude-SearchBot) = 22. C = 100 x 22 / 26 = 84.62 -> 84.6. N = 84.6 - 23.3 = +61.3. Grade A (C 84.6 >= 50, T 23.3 <= 25). Control runs on the same code: allow everything = T 100.0, C 100.0, grade C; refuse everything with one Disallow for every agent = T 0.0, C 0.0, grade D; the default split file = T 0.0, C 100.0, N +100.0, grade A. 13 assertions re-run through the page's own compute() on load, 13/13 pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in skmtools' own stack at /tools/robots-txt-ai-licence/ using the H1, dek, meta description and the two JSON-LD blocks in spec.md. Re-read the seven operator pages (OpenAI, Anthropic, Google Search Central, Apple, Perplexity, Meta, Common Crawl) and bump the 'read on' date in the byline before publishing — every compliance claim on the page is quoted to the operator, so a stale read date is the only way this page can go wrong. Keep the four-fact strip above the fold, the builder at 1:1.06 with the output wider, and the 13-assertion self-test block; they are what make it citable rather than merely useful. Link it to /tools/ai-crawler-audit/ as the read-side sibling. Design source: designs/layouts/robots-txt-ai-licence/.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Card moved to In build on 23 December 2026; Data Collector, Design and Dev routed in the handoff. Not a duplicate of ai-crawler-audit: that build reads a robots.txt, this one writes one and scores it."
+}
