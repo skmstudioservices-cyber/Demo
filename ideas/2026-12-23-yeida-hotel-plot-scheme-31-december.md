@@ -1,7 +1,7 @@
 # YEIDA's hotel plot scheme closes 31 December 2026 — 10 plots near the Noida airport, and the second YEIDA deadline in the same fortnight
 
 **Verdict:** PARK · **Original score:** 22/45 · **Revival:** 5/10 · **Tier:** T2 · **Window:** 9 days
-**Notion card:** https://app.notion.com/p/43ed732a925f817b9c22dd82e4ee0c12
+**Notion card:** https://app.notion.com/p/43ed732a925f81e78022cea7c7f65d51
 **Source trend:** https://plotalert.in/en/authority/yeida/ (2026-12-22)
 
 ## Where it would live

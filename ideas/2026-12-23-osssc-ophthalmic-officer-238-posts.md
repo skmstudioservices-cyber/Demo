@@ -1,7 +1,7 @@
 # OSSSC Ophthalmic Officer, 238 posts — applications reopen to 31 December 2026, and the extension nobody indexed
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 9 days
-**Notion card:** https://app.notion.com/p/43ed732a925f81f0a3c8dc61990f6352
+**Notion card:** https://app.notion.com/p/43ed732a925f81f7b3d4eca35d5b4599
 **Source trend:** https://www.jagranjosh.com/articles/osssc-ophthalmic-officer-recruitment-2026-last-date-extended-till-dec-31-download-pdf-notice-here-1800020973-1 (2026-12-22)
 
 ## Where it would live

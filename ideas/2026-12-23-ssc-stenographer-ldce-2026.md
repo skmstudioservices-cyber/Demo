@@ -1,7 +1,7 @@
 # SSC Grade C Stenographers LDCE 2026 — online applications reopened to 31 December, printed forms to 14 January 2027
 
 **Verdict:** WEAK · **Original score:** 17/45 · **Revival:** 1/10 · **Tier:** T2 · **Window:** 9 days
-**Notion card:** https://app.notion.com/p/43ed732a925f810fa9f7d5c1b95e53c2
+**Notion card:** https://app.notion.com/p/43ed732a925f817bb544ec96bd3e563f
 **Source trend:** https://www.pw.live/news/ssc-grade-c-stenographers-ldce-2026-important-notice (2026-12-21)
 
 ## Where it would live
