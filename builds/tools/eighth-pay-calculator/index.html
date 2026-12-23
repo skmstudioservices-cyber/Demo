@@ -64,20 +64,22 @@ footer{margin-top:44px;border-top:1px solid #e2e7ef;padding-top:16px;font-size:1
   </div>
 
   <div class="out">
-    <div class="kpi"><span>Basic pay today</span><b id="kBasic">—</b></div>
-    <div class="kpi"><span>Basic + DA today</span><b id="kGross">—</b></div>
-    <div class="kpi pos"><span>Gain at 1.83 / month</span><b id="kGain">—</b></div>
-    <div class="kpi"><span>Arrears at 1.83</span><b id="kArr">—</b></div>
+    <div class="kpi"><span>Basic pay today</span><b id="kBasic">₹56,100</b></div>
+    <div class="kpi"><span>Basic + DA today</span><b id="kGross">₹91,443</b></div>
+    <div class="kpi pos"><span>Gain at 1.83 / month</span><b id="kGain">₹11,220</b></div>
+    <div class="kpi"><span>Arrears at 1.83</span><b id="kArr">₹2,35,620</b></div>
   </div>
 
   <table>
     <thead>
       <tr><th>Fitment factor</th><th>Revised basic</th><th>Monthly gain</th><th>Gain %</th><th>Arrears</th><th>Who is modelling it</th></tr>
     </thead>
-    <tbody id="rows"></tbody>
+    <tbody id="rows"><tr><td>1.83</td><td>₹1,02,663</td><td>₹11,220</td><td>+12.27%</td><td>₹2,35,620</td><td style="text-align:left;font-size:13px;color:#5b6780">Axis Bank, JPMorgan (projection)</td></tr>
+      <tr><td>2.57</td><td>₹1,44,177</td><td>₹52,734</td><td>+57.67%</td><td>₹11,07,414</td><td style="text-align:left;font-size:13px;color:#5b6780">7th CPC repeat (reference)</td></tr>
+      <tr><td>3.83</td><td>₹2,14,863</td><td>₹1,23,420</td><td>+134.97%</td><td>₹25,91,820</td><td style="text-align:left;font-size:13px;color:#5b6780">NC-JCM staff side (demand)</td></tr></tbody>
   </table>
 
-  <p class="note" id="formula"></p>
+  <p class="note" id="formula">How this is computed: revised basic = basic pay × fitment factor. Gain per month = revised basic − (basic pay × (1 + DA%)), because DA merges into the new basic. Gain % = factor ÷ (1 + DA%) − 1. Arrears = gain per month × 21 months. Worked example: ₹56,100 at 63% DA with a factor of 1.83 gives ₹56,100 × 1.83 = ₹1,02,663, against ₹56,100 × 1.63 = ₹91,443 today — a gain of ₹11,220 a month, +12.27%, and ₹2,35,620 over 21 months.</p>
 </div>
 
 <div class="warn">
