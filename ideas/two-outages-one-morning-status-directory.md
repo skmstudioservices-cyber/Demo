@@ -55,3 +55,7 @@ whatsapp down (no evidence obtained) | is upi down (none) | jio outage today (no
 ## Risk
 
 Downdetector counts are reports, not users — say so on every row that cites them. Attribute the Azure cause to Microsoft's own incident record. Do not link Meta's outage to Azure: India Today's reporting says the two are likely separate, and the causal story is exactly the kind of claim that ages badly.
+
+## Update — 23 December 2026
+
+Third proposal, third ignore. A reported Bank of Maharashtra cyberattack and a CNN piece on banks racing to stop AI-powered attacks both trended in India on 23 December 2026. Revival moved 4 → 2. If it ever ships it is a dated, attributed outage log with no inference about cause and no bank named that has not disclosed an incident.

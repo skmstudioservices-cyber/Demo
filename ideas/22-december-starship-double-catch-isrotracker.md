@@ -57,3 +57,7 @@ Launch Library 2 record for the 21 December 2026 flight: net launch time (UTC an
 ## Risk
 
 No brand-safety exposure. The risk is credibility: an ISRO tracker that reports a SpaceX result as if it were its own beat reads as scraped filler, and it dilutes the one thing isrotracker is for.
+
+## Update — 23 December 2026
+
+The catch was the fourth-highest Hacker News story of 22 December 2026 (1,597 points, 870 comments). Revival moved 2 → 3, not because the idea improved but because the interest is now measured. The blocker is unchanged: isrotracker is an ISRO tracker and a SpaceX catch is borrowed standing. The honest form is a next-global-launch strip on the existing ISRO pages.

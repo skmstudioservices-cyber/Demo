@@ -57,3 +57,7 @@ Budget arithmetic only. No judgement on whether the spending is justified, and n
 ## Revival score
 
 **7/10** — 7 - the one item the session must transact, and the only one where the numbers are a single document away. It is parked because that document was not public when this run checked at 12:30 IST on 21 December 2026, and a board of empty cells is worse than no board. The moment the booklet is on the DEA or Lok Sabha site, this is a four-hour build.
+
+## Update — 23 December 2026
+
+The story closed. Parliament approved the ₹1.10 trillion additional spending for FY27 on 23 December 2026, including ₹21,777 crore of fertiliser subsidy and ₹12,660 crore of food subsidy. Revival moved 7 → 4: the vote has happened, so what remains is a record rather than a live board. Revisit at the February 2027 Budget.

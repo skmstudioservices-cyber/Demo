@@ -67,3 +67,7 @@ A "what the rule requires at each delay length" reference card — five rows, on
 ## Revival reason
 
 Revival 5 — the data is one document and the intent is sharp, but the portfolio has no aviation or travel surface and the owner has parked every travel-adjacent card for the same reason. It becomes a 9 the day a travel property exists.
+
+## Update — 23 December 2026
+
+Third clean fog sample this month: runway visual range at Delhi's IGI fell to 75 metres on 23 December 2026, with more than 150 flights delayed and over 20 cancelled (The Hindu, 23 Dec 2026). Revival holds at 5. The table is the reusable part; the page still has no host.
