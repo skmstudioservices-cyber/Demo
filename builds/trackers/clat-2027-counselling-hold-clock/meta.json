@@ -1,0 +1,28 @@
+{
+  "slug": "clat-2027-counselling-hold-clock",
+  "title": "Counselling is on hold. The clock is not.",
+  "concept": "CLAT UG 2027 — the writ petition, the grievance committee barred from hearing the answer key, the 28 December counselling close and the 7 January first list (examstatus)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/clat/counselling-hold-2027/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-24",
+  "publish_by": "2027-01-06",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://www.thehindu.com/education/clat-ug-2027-consortium-tells-delhi-hc-it-will-hold-off-counselling-amid-answer-key-row/article71840536.ece",
+  "source_date": "2026-12-21",
+  "formula": "swing = 1.00 - (-0.25) = 1.25 marks per disputed question; newMarks = marks + 1.25 * n; log10(AIR) = log10(AIR1) + (m - m1) * [log10(AIR2) - log10(AIR1)] / (m2 - m1) interpolated between six published anchors (77->40,000; 95->15,000; 96->13,300; 100->8,500; 101->7,147; 109->466); percentile = (1 - AIR/100,000) * 100; gain = rank(marks) - rank(newMarks); seatNeed(r) is the inverse of the same line at rank 1,594 and rank 3,809",
+  "sample_run": "marks = 95, n = 5: newMarks = 95 + 1.25*5 = 101.25; rank(95) = 15,000 (anchor, The Hindu 19 Dec 2026); rank(101.25) = 10^(3.854124 + 0.25*(-0.148217)) = 10^3.817076 = 6,562.50 -> 6,563; gain = 15,000 - 6,563 = 8,437 places; percentile = (1 - 15,000/100,000)*100 = 85.00%; rank 1,594 needs 105.40 marks, rank 3,809 needs 102.84 marks, so the corrected 101.25 marks is still 4.15 short of the all-India general seat line. Re-run through the page's own script in Node on 2026-12-24 (oNew 101.25, oRank 6,563, rNow 15,000, rGain +8,437, rPct 85.00%, rSeat 105.40); 12 of 12 on-load self-tests pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish at examstatus under /clat/counselling-hold-2027/ with the page's own style block as the template override, drop the staging noindex, add the Dataset JSON-LD from spec.md section 7, and link the five money pages in spec.md section 8. Refresh trigger: any Supreme Court order on consolidation, a revised counselling calendar, a Delhi HC order on 7 January 2027, or a change to the 28 December / 7 January dates - edit the four T constants and the ledger rows, and every tile, the band table and the self-test move with them.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

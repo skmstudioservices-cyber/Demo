@@ -1738,6 +1738,23 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/winter-ev-range/meta.json">meta.json</a></p>
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
+    
+    <article class="card">
+      <div class="card-head"><h2>Counselling is on hold. The clock is not.</h2><span class="pill">staging</span></div>
+      <p class="concept">CLAT UG 2027 counselling hold clock &mdash; the Delhi High Court recorded the Consortium&rsquo;s undertaking on 21 December 2026 and bound it, but the published calendar still says registration closes 28 December 2026 and the first allotment list lands 7 January 2027, the same day the court next sits. A live countdown to each date, a ten-row dated ledger with a source per row, the five-High-Court petition ledger, and a calculator that prices a disputed question at 1.25 marks and converts it into an all-India rank off six published anchors. Target: examstatus</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T0 &middot; BUILD NEXT &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/clat/counselling-hold-2027/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-06 (live before the 7 January hearing) &middot; hard stop 2027-02-28 (roll to the revised calendar)</dd></div>
+        <div><dt>Computes</dt><dd>swing = 1.00 &minus; (&minus;0.25) = <b>1.25</b> marks per disputed question; newMarks = marks + 1.25&times;n; log<sub>10</sub>(AIR) = log<sub>10</sub>(AIR<sub>1</sub>) + (m&minus;m<sub>1</sub>)&times;[log<sub>10</sub>(AIR<sub>2</sub>)&minus;log<sub>10</sub>(AIR<sub>1</sub>)]&divide;(m<sub>2</sub>&minus;m<sub>1</sub>) between six published anchors (77&rarr;40,000; 95&rarr;15,000; 96&rarr;13,300; 100&rarr;8,500; 101&rarr;7,147; 109&rarr;466); percentile = (1&minus;AIR&divide;100,000)&times;100; gain = rank(marks) &minus; rank(newMarks)</dd></div>
+        <div><dt>Sample</dt><dd>marks = 95, n = 5: newMarks = 95 + 1.25&times;5 = <b>101.25</b>; rank(95) = <b>15,000</b> (anchor, The Hindu 19 Dec 2026); rank(101.25) = 10<sup>(3.854124 + 0.25&times;&minus;0.148217)</sup> = <b>6,563</b>; gain = <b>8,437 places</b>; percentile <b>85.00%</b>; rank 1,594 needs 105.40 marks and rank 3,809 needs 102.84, so 101.25 is still <b>4.15 marks</b> short of the general seat line. Re-run through the page&rsquo;s own script in Node on 2026-12-24 and all 12 on-load self-tests pass</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/clat-2027-counselling-hold-clock/">Open build</a>
+        <a href="/builds/trackers/clat-2027-counselling-hold-clock/spec.md">Spec</a>
+        <a href="/builds/trackers/clat-2027-counselling-hold-clock/draft.md">Draft</a>
+        <a href="/builds/trackers/clat-2027-counselling-hold-clock/meta.json">meta.json</a>
+        <a href="/designs/layouts/clat-2027-counselling-hold-clock/preview.html">Design</a></p>
+    </article>
     <article class="card">
       <div class="card-head"><h2>Seven sittings, eight items &mdash; what Parliament can actually fit before 30 December</h2><span class="pill">staging</span></div>
       <p class="concept">21&ndash;30 December, seven sittings, six Bills &mdash; the Winter Session board that lists what each Bill changes for you, with the queue arithmetic nobody has printed (bharatlive).</p>
