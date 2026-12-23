@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>A &ldquo;near me&rdquo; search returns a map. A price question returns an AI answer. Here is how much of your traffic sits on the second kind.</h2><span class="pill">staging</span></div>
+      <p class="concept">Local search click share &mdash; enter your impressions, clicks and the share of queries that end at a place, and the board splits the traffic a map pack protects from the traffic an AI answer can reach, prices the exposed slice against three weighted click-loss studies, and prints the exposure band across five published local-intent AI Overview rates. Built on Google&rsquo;s deleted 15 December 2026 Cloud post, its 21&ndash;22 December &ldquo;editorial lapse&rdquo; walk-back, and five local-versus-non-local AI Overview measurements published between November 2025 and November 2026. Target: mapsnearme</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T4 &middot; BUILD NEXT &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>mapsnearme</code> &rarr; <code>/local-search-click-share/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2027-12-23 (refresh the five local rates every 90 days as a dated snapshot, do not rebuild)</dd></div>
+        <div><dt>Computes</dt><dd>X = L&times;A<sub>L</sub> + (1&minus;L)&times;A<sub>N</sub>; E = I&times;X; R = &Sigma;(w<sub>i</sub> &times; [1 &minus; (1 &minus; loss<sub>i</sub>)<sup>30&divide;days<sub>i</sub></sup>]); w<sub>i</sub> = &radic;n<sub>i</sub> &divide; &Sigma;&radic;n; K = C&times;X&times;R; U = K&divide;(C&minus;K); A<sub>12</sub> = 1 &minus; (1 &minus; X&times;R)<sup>12</sup>. Only the three studies publishing both a rate and a window carry weight: Indig (n=9, &minus;14.6%, 195 days), Enzenhofer (n=19 of 20, &minus;16.2%, 71 days), Usermaven (n=554, &minus;28%, 730 days)</dd></div>
+        <div><dt>Sample</dt><dd>I = 100,000 impressions, C = 3,000 clicks, L = 60% local-intent, A<sub>L</sub> = 7.9% (Ahrefs, 10 Nov 2025), A<sub>N</sub> = 56.5% (Indexed, 19 Sep 2026): X = 0.60&times;0.079 + 0.40&times;0.565 = 0.0474 + 0.2260 = <b>27.34%</b>; E = <b>27,340</b> impressions exposed; R = 0.0971&times;2.3988 + 0.1411&times;7.1957 + 0.7618&times;1.3409 = <b>2.2697%</b> a month, <b>24.08%</b> annualised; K = <b>18.62 clicks a month</b>, <b>223 a year</b>; U = 18.62&divide;2,981.38 = <b>+0.62%</b>; A<sub>12</sub> = <b>7.20%</b>; band <b>22.60&ndash;37.42%</b>. Re-run through the page&rsquo;s own <code>computeLocalShare()</code> in Node on 2026-12-23 (27.339999, 18.616079, 7.197473, 0.624411) and matched against an independent Python run</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/local-search-click-share/">Open build</a>
+        <a href="/builds/tools/local-search-click-share/spec.md">Spec</a>
+        <a href="/builds/tools/local-search-click-share/draft.md">Draft</a>
+        <a href="/builds/tools/local-search-click-share/meta.json">meta.json</a>
+        <a href="/designs/layouts/local-search-click-share/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Your flight is grounded until 31 December &mdash; what the train actually costs you, in hours and rupees.</h2><span class="pill">staging</span></div>
       <p class="concept">The rail recovery calculator &mdash; enter your own door-to-door times and fares and it returns the extra hours, the money kept, the leave-by clock, the break-even value of your time and a 0&ndash;100 switch index. Built on SpiceJet&rsquo;s suspension of all scheduled flights through 31 December 2026 (The Indian Express and Livemint, 15 December 2026), the DGCA&rsquo;s 46 findings from the 7&ndash;10 December ACAM audit (The Economic Times and Moneycontrol, 21 December 2026) and the six-aircraft fleet left after lessors took planes back (Livemint, 15 December 2026). Target: railwaystationnearme</p>
       <dl>

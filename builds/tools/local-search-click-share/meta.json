@@ -1,0 +1,32 @@
+{
+  "slug": "local-search-click-share",
+  "title": "Local search click share — how much of your traffic still ends at a place",
+  "concept": "\"Near me\" is AI-proof — the portfolio defence memo",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "mapsnearme",
+  "target_url_path": "/local-search-click-share/",
+  "tier": "T4",
+  "score": 41,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-23",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2027-12-23",
+  "source_trend": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+  "source_date": "2026-12-22",
+  "formula": "X = L*A_L + (1-L)*A_N; E = I*X; R = sum(w_i * [1-(1-loss_i)^(30/days_i)]); w_i = sqrt(n_i)/sum(sqrt(n)); K = C*X*R; U = K/(C-K); A12 = 1-(1-X*R)^12",
+  "sample_run": "I=100,000 impressions, C=3,000 clicks, L=60% local-intent, A_L=7.9% (Ahrefs, 10 Nov 2025), A_N=56.5% (Indexed, 19 Sep 2026), R=2.2697%/month. X = 0.60*0.079 + 0.40*0.565 = 0.0474 + 0.2260 = 0.2734 -> 27.34%. E = 100,000*0.2734 = 27,340 impressions exposed. R = 0.0971*2.3988 + 0.1411*7.1957 + 0.7618*1.3409 = 2.2697% a month (24.08% annualised). K = 3,000*0.2734*0.022697 = 18.62 clicks a month, 223.4 a year. C-K = 2,981.38; U = 18.62/2,981.38 = +0.62%. A12 = 1-(1-0.2734*0.022697)^12 = 7.20%. Exposure band across the five published local rates: 22.60% to 37.42%.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/local-search-click-share/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/local-search-click-share/",
+  "notion_card": "https://app.notion.com/p/423d732a925f81e9a86af7bbf6d81232",
+  "promote": "Move index.html to mapsnearme /local-search-click-share/, drop the noindex meta, add the WebApplication + Dataset + FAQPage JSON-LD from spec.md section 7, point the CTA at the city index with ?src=click-share, add the URL to sitemap.xml and llms.txt, cross-link from skmtools /ai-search-click-loss/ and /near-me-ledger/, and refresh the five local rates plus the three click-loss rates every 90 days as a dated snapshot.",
+  "data_note": "Five published local-intent AI Overview rates (0%, 1.5%, 7.9%, 22%, 24.7%) and five click-loss studies, each with publisher, date and sample size. No keyword-volume figure is printed: no keyword tool is authorised on this run. The Seer 1.5% figure is carried as reported by Make It Loud, not read at source. The two studies without a published window are printed without weight.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
