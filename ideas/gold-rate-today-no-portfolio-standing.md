@@ -62,3 +62,16 @@ Financial. Rates move intraday, so every figure needs a source and a timestamp. 
 ## Source trend
 
 https://pastcharts.com/trends/IN/2026-11/
+
+## Refresh — 23 December 2026
+
+Google released India's Year in Search 2026 on 21 December. "Gold rate today" is the country's number one trending search of the year; "Silver rate today" is sixth. Full top ten: Gold rate today, Indian Premier League, Women's Premier League, FIFA World Cup, NPCI, Silver rate today, T20 World Cup, 67, Google Gemini, Claude (WION, 21 Dec 2026).
+
+Read it correctly: Google ranks growth in interest, not total volume, so this is a rank and not a search count. It still settles the demand question this record was parked behind.
+
+The blocker has not moved. A gold board needs a dated, licensed, per-city rate feed; every incumbent either scrapes a jewellers' association rate or buys one. A stale rate is worse than no page.
+
+Two further cards on this story were merged into the canonical pipeline card (Gold rate near me — jeweller board comparison) on 12 and 23 December 2026. This record is the library's single entry for it.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

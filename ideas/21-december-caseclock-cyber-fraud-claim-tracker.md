@@ -57,3 +57,14 @@ Defamation and legal exposure if any bank is named as slow without a published f
 ## Revival score
 
 **5/10** - the audience is enormous and dated: 19.45 lakh UPI fraud cases in eight months, on the record in the Lok Sabha on 21 December 2026, with a 48-hour release order and a Rs 25,000 compensation board already carded. What is missing is the one dataset that would make the site unique - resolution time per bank - which nobody publishes. It sits at 5 because the cheapest first version is honest without it: publish what RBI already publishes, name the gap, and let the gap be the reason journalists link to it.
+
+## Refresh — 23 December 2026
+
+The compensation arithmetic now has a live anchor. Bank of Maharashtra lost Rs 92.52 crore to a cyberattack last week; the probe has found that some of the IP addresses used were red-flagged at a November meeting with banks and financial institutions, originating in Hong Kong and China (Indian Express, 23 Dec 2026, attributed to investigation sources and not established).
+
+Set that against the RBI framework that applies to transactions from 1 January 2027 (CNBC TV18, 17 Dec 2026): an eligible individual with a bona fide loss gets 85 per cent of the net loss or Rs 25,000, whichever is lower, once in a lifetime, provided the loss is reported to the bank and on the National Cyber Crime Reporting Portal or helpline 1930 within five calendar days.
+
+The page writes itself - Rs 92.52 crore against Rs 25,000 - and still routes nowhere. No host, no money page. Parked, not killed.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

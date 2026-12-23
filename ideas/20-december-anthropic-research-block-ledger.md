@@ -66,3 +66,14 @@ The backlash produced a number, so this record moves from 1 to 2 — not because
 **Reuse as** now names two artefacts: the standing "what each model will and will not do" table, and an **MITNC adoption counter** (repos, orgs, migrations off MIT/Apache) that reads as a live number rather than an essay.
 
 **Revisit after:** 30 June 2027 — only if skmtools ships a developer-facing crawler-policy or AI-visibility tool, because that is the one surface where the counter would earn its place.
+
+## Refresh — 23 December 2026
+
+Day three of the same story. The Hacker News front page of 22 December 2026 carried the tokenizer refusal at 2,802 upvotes, the XSS-audit refusal at about 1,400, a Max cancellation at 1,238, and a separate thread on Opus 5.6 requiring data retention by default per Anthropic's changelog of 21 December (Hacker News digest, 22 Dec 2026).
+
+Every entry is a report by a named or pseudonymous user, and every one must stay attributed. That attribution burden is half the reason this stays parked: a ledger of other people's refusals is a legal and editorial job with no money page behind it.
+
+Verdict unchanged.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

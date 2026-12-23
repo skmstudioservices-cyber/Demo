@@ -58,3 +58,14 @@ What this becomes instead of a page: one row in a future 'who owns Indian equiti
 - **Risk:** Contested policy at consultation stage. Attribute every claim to SEBI's paper, and say the current rules remain in force until SEBI changes them.
 - **Source trend:** https://www.investingcurve.com/insights/sebi-fpi-additional-disclosure-framework-removal-proposal-2026-12-09/ (2026-12-09)
 - **Notion:** https://app.notion.com/p/432d732a925f81b29092d601e38c753f
+
+## Refresh — 23 December 2026
+
+The rule was removed, not just proposed. SEBI's board on 22 December 2026 approved repealing the additional granular disclosure for FPIs, segregated portfolios and ODI subscribers. The framework it removes had a concentration criterion (over 50 per cent of Indian equity AUM in a single corporate group) and a size criterion (over Rs 50,000 crore of Indian equity AUM). SEBI's stated reasons: the requirements went beyond PMLA beneficial-ownership disclosure, had become an entry barrier, and FPI investment is capped at 10 per cent under FEMA (CorpLawUpdates, 22 Dec 2026; BusinessLine, 22 Dec 2026).
+
+The same board made a monitoring agency mandatory for all issuances, unified the AIF investor-consent threshold at 75 per cent, and cleared an automatic approval route for market infrastructure institutions.
+
+This closes the idea. No host, no buyer, no tool. Revival stays 0.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

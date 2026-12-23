@@ -57,3 +57,14 @@ Liquidity deficit Rs 2.85 trillion on 16 Dec 2026, a near two-year high, on Rs 3
 ## Risk
 
 No brand-safety problem. The failure is demand, not accuracy: a correct explainer with no searcher behind it.
+
+## Refresh — 23 December 2026
+
+The hole got bigger. The banking-system liquidity deficit reached Rs 3.76 trillion (Rs 3.76 lakh crore) on 21 December 2026, the highest since the RBI began publishing the series; the Bloomberg Economics measure was Rs 3.4 trillion, the highest since March 2010, and IDFC First Bank's Gaura Sengupta puts it the highest since 2000 (Business Standard, 22 Dec 2026; Informist, 22 Dec 2026).
+
+Mechanics worth keeping: repo 6.00 per cent after 50 bps this month and 25 bps in October; WACR 6.07 per cent on 22 December; 3-month CD around 7.70 per cent and 1-year CD 8.40-8.50 per cent; currency in circulation Rs 44.36 trillion, up 14.7 per cent year on year to 30 November; credit growth 20.3 per cent against deposit growth 16.8 per cent. The 28-day VRR on 22 December drew bids of only Rs 51,335 crore against a notified Rs 1.25 lakh crore at 6.01 per cent.
+
+Verdict unchanged: nobody searches for a liquidity deficit. The numbers are a reusable input for a deposit-rate asset, not a page.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*

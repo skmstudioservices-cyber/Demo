@@ -58,3 +58,14 @@ Each vendor's official price page, transcribed on one date, in one currency, wit
 ## Risk
 
 A stale price board is worse than none. Every row needs an access date and the page needs a 'last checked' stamp. Never present a vendor's list price as what a customer will pay after committed-use discounts.
+
+## Refresh — 23 December 2026
+
+New price points for the board: Moonshot's Kimi K3.2 Flash launched 22 December 2026 at $0.30 per million input tokens and $1.20 per million output, cache hits at $0.006, 1M-token context (Hacker News front page, 22 Dec 2026). Mistral launched Discovery on 22 December with Mistral 5 Flash (422B), 5 Nano and Large 4. Anthropic's Opus 5.6 changelog of 21 December states data retention on by default, including through cloud providers.
+
+The DeepSeek-versus-Claude claim circulating on Hacker News - up to 56x cheaper per request against Claude Sonnet - is the author's claim, not a measurement. Attribute it or leave it out.
+
+Verdict unchanged: no portfolio site serves a developer choosing a model.
+
+---
+*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
