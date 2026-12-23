@@ -1,7 +1,7 @@
 # Rooftop solar subsidy and payback calculator — the arithmetic asset the archive clock should hand off to
 
 **Verdict:** PARK · **Original score:** 32/45 · **Revival:** 6/10 · **Tier:** T4 · **Window:** no expiry
-**Notion card:** none yet — proposed 20 December 2026 as the follow-on to `surya-ghar-archive-clock`
+**Notion card:** https://app.notion.com/p/43fd732a925f8161aff3df579a38a095 (created 23 December 2026, 34/45, BUILD NEXT)
 **Source trend:** https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419 (MNRE press release, 18 December 2026)
 
 ## Where it would live
