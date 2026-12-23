@@ -62,3 +62,9 @@ https://www.livemint.com/money/personal-finance/bank-holiday-today-tuesday-1st-d
 ## Revisit
 
 2027-11-15 (the next December board, built from the 2027 RBI calendar)
+
+## 2026-12-23 — skipped, window closed
+
+The highest-scored Draft card in the pipeline this run was a **42/45** version of this same asset: *"December 2026 bank holiday calendar — the state-wise board (banksnearme)"*, due 2026-12-21. It was skipped, not built: the due date passed two days ago and December is already three weeks gone, so a state-wise December board published today lands after every date it lists. The 41/45 runner-up was built instead.
+
+The asset itself is unchanged and still worth 8/10 — the reason it failed is the calendar, not the idea. **Revisit 2027-11-15**, and build it in the last week of November 2027 against the 2027 RBI list, not in December. That card: https://app.notion.com/p/429d732a925f81c795f5d5712f478171

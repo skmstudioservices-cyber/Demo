@@ -1,0 +1,32 @@
+{
+  "slug": "ai-search-click-loss",
+  "build_type": "tools",
+  "title": "The AI search click-loss register — eight studies, one monthly rate",
+  "concept": "Six studies, six numbers - the AI-search click-loss table with every sample size printed (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/ai-search-click-loss/",
+  "tier": "T1",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-23",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2027-02-06",
+  "source_trend": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+  "source_date": "2026-12-22",
+  "formula": "r_i = 1 - (1 - loss_i)^(30 / days_i); w_i = sqrt(n_i) / sum(sqrt(n)); R = sum(w_i * r_i); L = C * R; L_net = L * (1 - R_rep); rupees_year = 12 * L_net * V; A = 1 - (1 - R)^12; U = L_net / (C - L_net). Only the three studies that publish both a click-change rate and a window carry weight: Indig (n=9, -14.6%, 195 days), Enzenhofer (n=20, -16.2%, 71 days), Usermaven (n=554, -28%, 730 days).",
+  "sample_run": "C = 50,000 monthly clicks, V = Rs 10 a click, R_rep = 4%, all three studies on. sum(sqrt(n)) = 3 + 4.472136 + 23.537205 = 31.009341. Weights 9.67% / 14.42% / 75.90%. Monthly rates 2.3988% / 7.1957% / 1.3409%. Composite R = 2.2877% a month, annualised 24.25%. L = 50,000 x 0.022877 = 1,143.83 clicks; L_net = 1,143.83 x 0.96 = 1,098.08; rupees/year = 1,098.08 x 10 x 12 = Rs 1,31,769; uplift needed = 1,098.08 / 48,901.92 = +2.25%. Measured band across the three studies: 1.34% to 7.20% a month.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to skmtools /ai-search-click-loss/, drop the noindex meta, take the title, meta description and the four JSON-LD blocks from spec.md section 7, link it reciprocally with /tools/ai-visibility-check/, /tools/ai-click-gap/, /tools/ai-click-haircut/ and /tools/ai-mode-baseline/, point the primary CTA at the audit form, add the URL to sitemap.xml and llms.txt. Refresh the register every 30 days as a dated snapshot; do not rebuild the page.",
+  "design": "designs/layouts/ai-search-click-loss/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/ai-search-click-loss/",
+  "notion_card": "https://app.notion.com/p/43ed732a925f81aa91a7e4750e00b0c2",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "data_note": "Eight rows, each with a publication date and a sample size. Two corrections made against the Notion card on 23 Dec 2026: Usermaven published 9 Dec 2026 (Search Engine Journal covered it 11 Dec) and its 28% is a 730-day median across 514 measurable sites, not an annual figure; the Google Cloud post was published 15 Dec 2026 and the statement followed on 21-22 Dec. No keyword-volume figure printed - no keyword tool is authorised on this run."
+}

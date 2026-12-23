@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI search click loss — what eight studies measured, and what it costs your site</title>
+<meta name="description" content="Eight published measurements of AI-search click loss, each with its sample size and date, normalised to one monthly rate and priced against your own clicks.">
+<style>
+:root{
+  --paper:#eef2f6; --sheet:#fbfcfd; --ink:#0f2233; --ink-dim:#4a6172;
+  --rule:#ccd8e2; --rule-soft:#e0e8ef;
+  --loss:#9b2c2c; --loss-soft:#f7e7e6;
+  --band:#b0701a; --band-soft:#f8efdd;
+  --keep:#1f6f4a; --keep-soft:#e5f1ea;
+  --grid:rgba(15,34,51,.055);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0d1620; --sheet:#131f2b; --ink:#e7eef4; --ink-dim:#93a8b8;
+    --rule:#263746; --rule-soft:#1d2b38;
+    --loss:#e0705f; --loss-soft:#33201d;
+    --band:#d69a3f; --band-soft:#332a19;
+    --keep:#5fb98d; --keep-soft:#162b21;
+    --grid:rgba(231,238,244,.045);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px,26px 26px;
+  font:16px/1.62 var(--serif);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:inherit}
+
+/* masthead */
+header.top{padding:44px 0 26px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--band);margin-bottom:16px}
+h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.06;letter-spacing:-.022em;margin:0 0 14px;font-weight:600;max-width:20ch}
+.standfirst{font-size:1.06rem;color:var(--ink-dim);max-width:66ch;margin:0}
+.stamp{display:flex;gap:0;flex-wrap:wrap;margin-top:24px;border-top:1px solid var(--rule)}
+.stamp div{padding:11px 16px 11px 0;margin-right:16px;border-right:1px solid var(--rule-soft)}
+.stamp div:last-child{border-right:0}
+.stamp dt{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:5px}
+.stamp dd{margin:0;font:600 12.5px/1.3 var(--mono)}
+
+/* sections */
+section{margin-top:52px}
+.slabel{display:flex;align-items:baseline;gap:12px;font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);padding-bottom:9px;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.slabel b{color:var(--band);font-size:12px}
+h2{font-size:1.6rem;line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;font-weight:600}
+h3{font-size:1.06rem;margin:0 0 8px;font-weight:600;letter-spacing:-.005em}
+p{margin:0 0 14px;max-width:72ch}
+.lede{font-size:1.02rem;color:var(--ink-dim)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel--in{box-shadow:inset 0 1px 0 rgba(0,0,0,.03)}
+.field{margin-bottom:18px}
+.field label{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:7px}
+.field .hint{font:400 10.5px/1.35 var(--mono);color:var(--ink-dim);margin-top:6px;display:block}
+input[type=number]{width:100%;font:600 17px/1 var(--mono);font-variant-numeric:tabular-nums;padding:11px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--paper);color:var(--ink)}
+input[type=number]:focus{outline:2px solid var(--band);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--band);margin-top:4px}
+.pick{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-top:1px solid var(--rule-soft)}
+.pick input{margin-top:3px;accent-color:var(--band);flex:0 0 auto}
+.pick span{font:400 12.5px/1.4 var(--mono);color:var(--ink)}
+.pick small{display:block;color:var(--ink-dim);font-size:11px;margin-top:2px}
+
+.out{border:1px solid var(--ink);border-radius:3px;background:var(--sheet);overflow:hidden}
+.out-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--ink);color:var(--paper)}
+.out-head span{font:600 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.hero{padding:22px 20px 18px;border-bottom:1px solid var(--rule)}
+.hero .big{font:600 clamp(2.1rem,5.4vw,3.3rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--loss);display:block}
+.hero .cap{font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-top:9px;display:block}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.cell{padding:14px 16px;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.cell:nth-child(4n){border-right:0}
+.cell .k{font:600 9px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim);display:block;margin-bottom:6px}
+.cell .v{font:600 16px/1.15 var(--mono);font-variant-numeric:tabular-nums;display:block}
+.cell .n{font:400 10px/1.35 var(--mono);color:var(--ink-dim);display:block;margin-top:4px}
+.v.loss{color:var(--loss)} .v.keep{color:var(--keep)} .v.band{color:var(--band)}
+.strip{padding:14px 20px;font:400 11.5px/1.85 var(--mono);color:var(--ink-dim);white-space:pre-wrap;overflow-wrap:break-word;background:var(--paper);border-top:1px solid var(--rule)}
+.strip b{color:var(--ink)}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+thead th{position:sticky;top:0;background:var(--ink);color:var(--paper);text-align:left;font:600 9.5px/1.25 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:11px 12px;white-space:nowrap;z-index:2}
+tbody td{padding:11px 12px;border-top:1px solid var(--rule-soft);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(15,34,51,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.022)}}
+tbody tr:hover{background:var(--band-soft)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{font:400 12px/1 var(--mono);background:var(--rule-soft);padding:2px 5px;border-radius:2px}
+.who{font-weight:600}
+.flag{display:inline-block;font:600 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:2px;border:1px solid currentColor}
+.flag.yes{color:var(--keep)} .flag.no{color:var(--loss)} .flag.part{color:var(--band)}
+.src{display:block;font:400 10.5px/1.4 var(--mono);color:var(--ink-dim);margin-top:5px;overflow-wrap:break-word}
+
+/* notes + faq */
+.note{border-left:3px solid var(--band);background:var(--band-soft);padding:14px 18px;margin:20px 0;font-size:.95rem}
+.note p:last-child{margin-bottom:0}
+.note strong{font-weight:600}
+.quote{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:20px 0;margin:26px 0;font-size:1.18rem;line-height:1.45;font-style:italic}
+.quote cite{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;font-style:normal;color:var(--ink-dim);margin-top:12px}
+details{border-bottom:1px solid var(--rule-soft);padding:14px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:600 16px/1 var(--mono);color:var(--band);flex:0 0 auto}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;font-size:.96rem;color:var(--ink-dim)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font:400 11.5px/1.7 var(--mono);color:var(--ink-dim)}
+footer a{text-decoration:none;border-bottom:1px solid var(--rule)}
+@media (max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .cell:nth-child(4n){border-right:1px solid var(--rule-soft)}
+  .cell:nth-child(2n){border-right:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Search demand register · snapshot 23 December 2026</div>
+  <h1>Eight studies measured AI click loss. Not one of them used the same yardstick.</h1>
+  <p class="standfirst">Samples run from 9 sites to 554. Windows run from 71 days to two years. Every one found clicks falling. This page puts all eight on one line, normalises the three that published both a rate and a window, and prices the result against your own monthly clicks.</p>
+  <dl class="stamp">
+    <div><dt>Studies in register</dt><dd>8</dd></div>
+    <div><dt>Normalised</dt><dd>3 of 8</dd></div>
+    <div><dt>Normalised window</dt><dd>71 – 730 days</dd></div>
+    <div><dt>Google's statement</dt><dd>22 Dec 2026</dd></div>
+  </dl>
+</header>
+
+<section>
+  <div class="slabel"><b>01</b> The one-line answer</div>
+  <h2>What the eight measurements agree on, and where they do not</h2>
+  <p class="lede">Seven independent teams, 20 to 554 sites each, and one deleted Google blog post. The direction is unanimous: clicks per search are falling. The size is not. Reported losses run from 14.0% to 28%, and two of those numbers cover six months while one covers two years — so a straight comparison of the headlines overstates the fastest-moving study and understates the slowest.</p>
+  <div class="quote">
+    Eight measurements, seven of them independent, 20 to 554 sites each: every one found clicks falling, and the best replacement rate anyone found was about 4%.
+    <cite>Skmtools reading of the register below, 23 December 2026</cite>
+  </div>
+  <p>On 15 December 2026 a Google Cloud blog post said the quiet part: with AI answer engines, “far fewer people click through to see the source”. Google deleted the post, called it an “editorial lapse” that “didn’t reflect Google Search’s guidance”, and said Search still drives significant traffic. Both halves of that exchange belong on this page, in the same paragraph, because a page that prints only one of them is a screenshot, not a measurement.</p>
+</section>
+
+<section>
+  <div class="slabel"><b>02</b> The calculator</div>
+  <h2>Price the loss on your own clicks</h2>
+  <p>Three of the eight studies publish both a click-change rate and the length of the window it was measured over. Those three are the only ones that can be put on a common footing, so they are the only ones that carry weight in the composite below. Weights are √sample, so one 554-site study cannot swamp a 9-site one — it still carries 75.9% of the weight, which the page states rather than hides.</p>
+
+  <div class="calc">
+    <div class="panel panel--in">
+      <div class="field">
+        <label for="clicks">Monthly organic clicks</label>
+        <input id="clicks" type="number" min="0" step="500" value="50000">
+        <input id="clicksR" type="range" min="1000" max="500000" step="1000" value="50000" aria-label="Monthly organic clicks slider">
+        <span class="hint">Search Console → Performance, 28 days, all queries.</span>
+      </div>
+      <div class="field">
+        <label for="value">Value of one click (₹)</label>
+        <input id="value" type="number" min="0" step="1" value="10">
+        <span class="hint">Cost per lead × conversion rate, or AdSense revenue per click.</span>
+      </div>
+      <div class="field">
+        <label for="rep">AI visits recovered, % of the loss</label>
+        <input id="rep" type="number" min="0" max="100" step="0.5" value="4">
+        <span class="hint">Default 4%: Kevin Indig’s measured replacement rate, 18 May – 29 Nov 2026. Usermaven found about 2 per 100 lost. Set 0 for the worst case.</span>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Studies carrying weight</label>
+        <div class="pick"><input type="checkbox" id="s-indig" checked><span>Kevin Indig<small>9 sites · −14.6% over 195 days</small></span></div>
+        <div class="pick"><input type="checkbox" id="s-enzen" checked><span>Franz Enzenhofer<small>20 sites · −16.2% over 71 days</small></span></div>
+        <div class="pick" style="border-bottom:1px solid var(--rule-soft)"><input type="checkbox" id="s-user" checked><span>Usermaven<small>554 sites · −28% over 730 days</small></span></div>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="out-head"><span>Clicks and rupees lost, per year</span><span id="rateTag">composite 2.288% a month</span></div>
+      <div class="hero">
+        <span class="big" id="hero">₹1,31,769</span>
+        <span class="cap">Value of the clicks AI answers take in a year, after crediting recovered AI visits</span>
+      </div>
+      <div class="cells">
+        <div class="cell"><span class="k">Composite monthly loss</span><span class="v loss" id="o-rate">2.288%</span><span class="n">weighted, √sample</span></div>
+        <div class="cell"><span class="k">Annualised</span><span class="v loss" id="o-ann">24.25%</span><span class="n">compounded 12 months</span></div>
+        <div class="cell"><span class="k">Clicks lost / month</span><span class="v loss" id="o-lostm">1,144</span><span class="n">gross, before credit</span></div>
+        <div class="cell"><span class="k">Net clicks lost / month</span><span class="v loss" id="o-netm">1,098</span><span class="n">after recovery credit</span></div>
+        <div class="cell"><span class="k">Value / month</span><span class="v loss" id="o-valm">₹10,981</span><span class="n">at your click value</span></div>
+        <div class="cell"><span class="k">Clicks kept / month</span><span class="v keep" id="o-keep">48,902</span><span class="n">of your current clicks</span></div>
+        <div class="cell"><span class="k">Extra clicks needed</span><span class="v band" id="o-uplift">+2.25%</span><span class="n">to stand still</span></div>
+        <div class="cell"><span class="k">Measured band</span><span class="v band" id="o-band">1.34–7.20%</span><span class="n">slowest to fastest study</span></div>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>What this number is not.</strong> It is not any one study’s finding, and it is not Google’s figure. It is a weighted average of three published measurements, normalised to a monthly rate by this page — the only arithmetic here that is ours. Every input, weight and substitution is printed in the strip above. If a single study is your evidence, read its own row, not the composite.</p>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><b>03</b> Normalisation</div>
+  <h2>Three studies, three windows, one monthly rate</h2>
+  <p>A decline of 28% over two years and a decline of 16.2% over 71 days are not the same event. Converting each to a monthly rate assumes the loss is steady within the window, which no study claims — so the rate is a planning figure, and the band beside it is the honest range.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Study</th><th class="n">Sites (n)</th><th>Window</th><th class="n">Reported</th><th class="n">√n weight</th><th class="n">Monthly rate</th><th class="n">Share of composite</th></tr></thead>
+      <tbody id="normBody"></tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px;font:400 12px/1.6 var(--mono);color:var(--ink-dim)">Monthly rate = 1 − (1 − reported loss)<sup>30 ÷ window in days</sup>. Weight = √n ÷ Σ√n. Share of composite = weight × monthly rate. Σ√n = 31.009341.</p>
+</section>
+
+<section>
+  <div class="slabel"><b>04</b> The register</div>
+  <h2>All eight measurements, with the sample size and the date printed</h2>
+  <p>Every row carries the sample, the window, the finding and a link to the publication. Where a study reports a share or a rate rather than a change, the normalisation column says so instead of inventing one.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Study</th><th class="n">Sample</th><th>Window</th><th>Finding as published</th><th>Normalised?</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="who">Siege Media</span><span class="src">Search Engine Land, 4 Dec 2026<br><a href="https://searchengineland.com/google-ai-clicks-rise-traditional-search-clicks-fall-study-503770">searchengineland.com</a></span></td>
+          <td class="n">143 sites</td><td>to 29 Nov 2026</td>
+          <td>AI clicks +1%; traditional search clicks −14%. Each site carried 20,000+ AI impressions.</td>
+          <td><span class="flag part">No</span><span class="src">Start of window not published</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Search Engine Land</span><span class="src">Own analysis, 7 Dec 2026<br><a href="https://searchengineland.com/what-new-google-ai-search-click-data-reveals-503744">searchengineland.com</a></span></td>
+          <td class="n">52 sites</td><td>2026</td>
+          <td>AI = 16.6% of impressions, 14.0% of clicks. AI CTR 1.46% against 1.79% for non-AI.</td>
+          <td><span class="flag part">No</span><span class="src">A CTR gap, not a click change</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Define Media Group</span><span class="src">3 Dec 2026<br><a href="https://www.definemg.com/google-ai-72-publishers-lost-44m-clicks/">definemg.com</a></span></td>
+          <td class="n">72 publishers</td><td>Jun–Nov 2026 (183 days)</td>
+          <td>Estimated 44 million clicks lost in six months, across sites with 3,000+ daily Google clicks.</td>
+          <td><span class="flag no">No</span><span class="src">Absolute volume, no rate</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Kevin Indig</span><span class="src">7 Dec 2026<br><a href="https://www.reputation-insider.com/googles-new-ai-search-data-challenges-the-companys-claims-about-website-traffic/">reputation-insider.com</a></span></td>
+          <td class="n">9 sites</td><td>18 May – 29 Nov 2026 (195 days)</td>
+          <td>Total clicks −14.6%; AI clicks +6.8%; non-AI −16.7%; replacement rate ≈ 4%. Google disputed the method on 11 Dec 2026.</td>
+          <td><span class="flag yes">Yes</span><span class="src">Rate and window both published</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Franz Enzenhofer</span><span class="src">3 Dec 2026<br><a href="https://joho-todai.com/en/google-ai-search-traffic-decline-click-impact/">joho-todai.com</a></span></td>
+          <td class="n">20 sites (19 comparable)</td><td>71 days to 30 Nov 2026, year on year</td>
+          <td>Clicks fell at 16 of 19 comparable sites; −16.2% across the 19. German, Austrian and Swiss sites.</td>
+          <td><span class="flag yes">Yes</span><span class="src">Rate and window both published</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Orbit Media</span><span class="src">9 Dec 2026<br><a href="https://www.orbitmedia.com/blog/ai-citation-clickthrough-rates/">orbitmedia.com</a></span></td>
+          <td class="n">101 B2B sites</td><td>1 Sep – 30 Nov 2026</td>
+          <td>Click-through rate of the links inside AI features, by industry. 51,000+ pages, 19M+ AI citation impressions.</td>
+          <td><span class="flag part">No</span><span class="src">Per-industry CTR, no single change</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Usermaven</span><span class="src">9 Dec 2026; SEJ coverage 11 Dec 2026<br><a href="https://usermaven.com/research/organic-search-traffic-benchmark">usermaven.com</a></span></td>
+          <td class="n">554 sites (514 measurable)</td><td>6 autumn weeks 2024 vs 2026 (730 days)</td>
+          <td>Median site got 28% fewer organic search visits, likely range 23–34%. 71% of sites lost; 34% lost half or more. 2 AI visits gained per 100 search visits lost.</td>
+          <td><span class="flag yes">Yes</span><span class="src">Median rate and window both published</span></td>
+        </tr>
+        <tr>
+          <td><span class="who">Google Cloud blog</span><span class="src">Post 15 Dec 2026, deleted; statement 21–22 Dec 2026<br><a href="https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites">theverge.com</a> · <a href="https://pressgazette.co.uk/news/google-says-editorial-lapse-led-to-blog-stating-far-fewer-clickthroughs-because-of-ai/">pressgazette.co.uk</a></span></td>
+          <td class="n">—</td><td>—</td>
+          <td>“Far fewer people click through to see the source.” Google then called the post an editorial lapse that did not reflect Search’s guidance.</td>
+          <td><span class="flag no">No</span><span class="src">A statement, not a measurement</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:14px;font-size:.94rem;color:var(--ink-dim)">Five of the eight rows cannot enter the composite, and the page says why on each. A register that quietly drops the inconvenient rows is the reason nobody trusts a benchmark table.</p>
+</section>
+
+<section>
+  <div class="slabel"><b>05</b> Method</div>
+  <h2>How to read this page without being misled by it</h2>
+  <p>The unit of comparison is a monthly percentage loss of clicks, not a percentage of traffic and not a count of clicks. Impressions, sessions and clicks are different denominators; Usermaven counts sessions across all search engines, Define Media counts Google clicks, and Indig counts clicks from Google Search. Comparing any two of them directly is an error, which is why the composite uses only the three studies that published both a rate and a window.</p>
+  <p>Weights are the square root of the sample size. Straight sample weighting would give the 554-site Usermaven study 76.3% of the weight and the 9-site Indig study 1.2%; √n gives 75.9% and 9.7%. It damps the largest study without pretending a 9-site sample is worth as much as a 554-site one.</p>
+  <p>The recovery credit is a single published number: Indig’s replacement rate of about 4%. Usermaven’s equivalent is about 2 AI visits per 100 search visits lost. Both are small enough that the credit changes the answer by a few percent, not by half.</p>
+  <div class="note">
+    <p><strong>What would make this page wrong.</strong> If AI answers change which queries a site appears for, the loss is a mix of a click-rate effect and a visibility effect, and a single monthly rate cannot separate them. If Google ships the AI-off switch it committed to on 16 December 2026, the loss becomes optional for some accounts and the composite becomes a baseline, not a forecast. Both are dated, and both are worth a refresh rather than a rebuild.</p>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><b>06</b> Questions</div>
+  <h2>What people ask when they see this table</h2>
+  <details open>
+    <summary>How much traffic have AI Overviews actually taken?</summary>
+    <p>No single published figure covers every site. The closest comparable numbers are −14.6% total clicks over 195 days at 9 sites (Kevin Indig, 7 Dec 2026), −16.2% over 71 days at 19 comparable sites (Franz Enzenhofer, 3 Dec 2026) and a median −28% over two years at 514 measurable sites (Usermaven, 9 Dec 2026). Those are three different windows and three different denominators.</p>
+  </details>
+  <details>
+    <summary>Why do the studies disagree so much?</summary>
+    <p>Four reasons, all visible in the register: different windows (71 days against 730), different denominators (clicks, sessions, impressions), different site mixes (publishers, B2B, German-language sites) and different measurement sources (Search Console, analytics sessions, modelled estimates). Two of the studies were also disputed — Google challenged Indig’s methodology on 11 December 2026.</p>
+  </details>
+  <details>
+    <summary>Is 28% a year or over two years?</summary>
+    <p>Two years. Usermaven compared six autumn weeks of 2024 with the same six weeks of 2026, a 730-day window, and the 28% is a median across 514 sites with at least 100 organic sessions in the earlier year. Reading it as an annual figure would roughly double the loss.</p>
+  </details>
+  <details>
+    <summary>Does Google agree that clicks are falling?</summary>
+    <p>Google’s Search team says total organic click volume has been “relatively stable” year on year and that clicks from AI features are of higher quality. On 15 December 2026 Google’s own Cloud blog said “far fewer people click through to see the source”; Google deleted the post and called it an editorial lapse that did not reflect Search’s guidance. Both statements are Google’s, six days apart in one case and fifteen months apart in the other.</p>
+  </details>
+  <details>
+    <summary>Can I use the composite figure in a report?</summary>
+    <p>Yes, if you say what it is: a weighted average of three published studies, normalised to a monthly rate by this page, not a finding of any one of them. Print the three source studies beside it and the window each used. A merged number presented as a study result is the one thing this page will not do.</p>
+  </details>
+  <details>
+    <summary>What should I actually do about it?</summary>
+    <p>Measure your own gap first: pull 28 days of clicks and impressions from Search Console, set your click value above, and see whether the loss you compute is bigger or smaller than the rupee figure you can afford. Then decide between recovering clicks (better titles, more pages on buying-intent queries) and owning the answer surface (structured data, a citable statistic, an llms.txt). The AI-visibility check on skmtools runs the second half of that in ten questions.</p>
+  </details>
+</section>
+
+<footer>
+  <p>Snapshot 23 December 2026. Sources, each with its publication date, are printed in section 04. Not investment, legal or medical advice — this is arithmetic on published studies, and the studies are named so you can disagree with them individually.</p>
+  <p>Built for skmtools. Prototype: no network requests, no tracking, no data leaves the page.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var STUDIES = [
+    {id:'indig', name:'Kevin Indig', n:9,  loss:14.6, days:195, window:'18 May – 29 Nov 2026', date:'7 Dec 2026'},
+    {id:'enzen', name:'Franz Enzenhofer', n:20, loss:16.2, days:71,  window:'71 days to 30 Nov 2026', date:'3 Dec 2026'},
+    {id:'user',  name:'Usermaven', n:554, loss:28.0, days:730, window:'6 autumn weeks 2024 vs 2026', date:'9 Dec 2026'}
+  ];
+  var $ = function(id){ return document.getElementById(id); };
+  var inr = function(v){ return '₹' + Math.round(v).toLocaleString('en-IN'); };
+  var num = function(v,d){ return v.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+
+  function monthly(loss, days){ return 1 - Math.pow(1 - loss/100, 30/days); }
+
+  function compute(){
+    var C = Math.max(0, parseFloat($('clicks').value) || 0);
+    var V = Math.max(0, parseFloat($('value').value) || 0);
+    var R = Math.min(100, Math.max(0, parseFloat($('rep').value) || 0)) / 100;
+
+    var active = STUDIES.filter(function(s){ return $('s-'+s.id).checked; });
+    if(!active.length){ active = STUDIES.slice(); }
+
+    var sqrtSum = active.reduce(function(a,s){ return a + Math.sqrt(s.n); }, 0);
+    var comp = 0, rows = [];
+    active.forEach(function(s){
+      var w = Math.sqrt(s.n)/sqrtSum;
+      var rm = monthly(s.loss, s.days);
+      comp += w*rm;
+      rows.push({s:s, w:w, rm:rm, share:w*rm});
+    });
+
+    var lostM = C*comp;
+    var netM  = lostM*(1-R);
+    var valM  = netM*V;
+    var valY  = valM*12;
+    var keepM = C - netM;
+    var uplift = (C - netM) > 0 ? netM/(C - netM) : 0;
+    var ann = 1 - Math.pow(1-comp, 12);
+    var minR = Math.min.apply(null, rows.map(function(r){ return r.rm; }));
+    var maxR = Math.max.apply(null, rows.map(function(r){ return r.rm; }));
+
+    $('hero').textContent  = inr(valY);
+    $('o-rate').textContent = num(comp*100,3) + '%';
+    $('o-ann').textContent  = num(ann*100,2) + '%';
+    $('o-lostm').textContent = num(lostM,0);
+    $('o-netm').textContent  = num(netM,0);
+    $('o-valm').textContent  = inr(valM);
+    $('o-keep').textContent  = num(keepM,0);
+    $('o-uplift').textContent = '+' + num(uplift*100,2) + '%';
+    $('o-band').textContent = num(minR*100,2) + '–' + num(maxR*100,2) + '%';
+    $('rateTag').textContent = 'composite ' + num(comp*100,3) + '% a month';
+
+    var lines = [];
+    lines.push('r = 1 − (1 − reported)^(30 ÷ days)');
+    rows.forEach(function(r){
+      lines.push('  ' + r.s.name + ': 1 − (1 − ' + (r.s.loss/100).toFixed(3) + ')^(30 ÷ ' + r.s.days + ') = ' + (r.rm*100).toFixed(4) + '% a month');
+    });
+    lines.push('w = √n ÷ Σ√n,  Σ√n = ' + sqrtSum.toFixed(6));
+    rows.forEach(function(r){
+      lines.push('  ' + r.s.name + ': √' + r.s.n + ' ÷ ' + sqrtSum.toFixed(6) + ' = ' + (r.w*100).toFixed(2) + '%');
+    });
+    lines.push('composite = ' + rows.map(function(r){ return '(' + (r.w*100).toFixed(2) + '% × ' + (r.rm*100).toFixed(4) + '%)'; }).join(' + ') + ' = ' + (comp*100).toFixed(4) + '%');
+    lines.push('lost/month = ' + num(C,0) + ' × ' + comp.toFixed(6) + ' = ' + num(lostM,2));
+    lines.push('net/month = ' + num(lostM,2) + ' × (1 − ' + R.toFixed(2) + ') = ' + num(netM,2));
+    lines.push('₹/year = ' + num(netM,2) + ' × ' + num(V,0) + ' × 12 = ' + inr(valY));
+    lines.push('annualised = 1 − (1 − ' + comp.toFixed(6) + ')^12 = ' + (ann*100).toFixed(2) + '%');
+    lines.push('extra clicks needed = ' + num(netM,2) + ' ÷ (' + num(C,0) + ' − ' + num(netM,2) + ') = +' + (uplift*100).toFixed(2) + '%');
+    $('strip').textContent = lines.join('\n');
+
+    var tb = $('normBody');
+    tb.innerHTML = '';
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><span class="who">' + r.s.name + '</span><span class="src">' + r.s.date + '</span></td>' +
+        '<td class="n">' + r.s.n + '</td>' +
+        '<td>' + r.s.window + '<span class="src">' + r.s.days + ' days</span></td>' +
+        '<td class="n">−' + r.s.loss.toFixed(1) + '%</td>' +
+        '<td class="n">' + (r.w*100).toFixed(2) + '%</td>' +
+        '<td class="n">' + (r.rm*100).toFixed(3) + '%</td>' +
+        '<td class="n">' + (r.share*100).toFixed(3) + ' pp</td>';
+      tb.appendChild(tr);
+    });
+    return {comp:comp, C:C, V:V, R:R};
+  }
+
+  ['clicks','value','rep'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if(id === 'clicks'){ $('clicksR').value = Math.min(500000, Math.max(1000, parseFloat($('clicks').value)||0)); }
+      compute();
+    });
+  });
+  $('clicksR').addEventListener('input', function(){ $('clicks').value = $('clicksR').value; compute(); });
+  STUDIES.forEach(function(s){ $('s-'+s.id).addEventListener('change', compute); });
+
+  compute();
+})();
+</script>
+</body>
+</html>

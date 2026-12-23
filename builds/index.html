@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Eight studies measured AI click loss &mdash; and not one of them used the same yardstick.</h2><span class="pill">staging</span></div>
+      <p class="concept">The AI search click-loss register &mdash; eight published measurements, 20 to 554 sites each, every sample size and publication date printed, normalised to one monthly rate and priced against the reader's own clicks. Built on Google's deleted 15 December 2026 Cloud post (&ldquo;far fewer people click through to see the source&rdquo;), its 21&ndash;22 December &ldquo;editorial lapse&rdquo; walk-back, and the seven independent studies published between 3 and 11 December 2026. Target: skmtools</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/ai-search-click-loss/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2027-02-06 (refresh the register every 30 days, do not rebuild)</dd></div>
+        <div><dt>Computes</dt><dd>r<sub>i</sub> = 1 &minus; (1 &minus; loss<sub>i</sub>)<sup>30 &divide; days<sub>i</sub></sup>; w<sub>i</sub> = &radic;n<sub>i</sub> &divide; &Sigma;&radic;n; R = &Sigma;(w<sub>i</sub> &times; r<sub>i</sub>); L = C &times; R; L<sub>net</sub> = L &times; (1 &minus; R<sub>rep</sub>); &#8377;y = 12 &times; L<sub>net</sub> &times; V; A = 1 &minus; (1 &minus; R)<sup>12</sup>; U = L<sub>net</sub> &divide; (C &minus; L<sub>net</sub>). Only the three studies publishing both a rate and a window carry weight: Indig (n=9, &minus;14.6%, 195 days), Enzenhofer (n=20, &minus;16.2%, 71 days), Usermaven (n=554, &minus;28%, 730 days)</dd></div>
+        <div><dt>Sample</dt><dd>C = 50,000 clicks, V = &#8377;10, R<sub>rep</sub> = 4%: &Sigma;&radic;n = 3 + 4.472136 + 23.537205 = 31.009341; weights 9.67% / 14.42% / 75.90%; monthly rates 2.3988% / 7.1957% / 1.3409%; composite <b>2.2877%</b> a month, <b>24.25%</b> annualised; L = 1,143.83 clicks, L<sub>net</sub> = 1,098.08; <b>&#8377;1,31,769 a year</b>; uplift needed <b>+2.25%</b>; band <b>1.34&ndash;7.20%</b>. Re-run through the page's own <code>compute()</code> in Node on 2026-12-23 and matched against an independent Python run</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/ai-search-click-loss/">Open build</a>
+        <a href="/builds/tools/ai-search-click-loss/spec.md">Spec</a>
+        <a href="/builds/tools/ai-search-click-loss/draft.md">Draft</a>
+        <a href="/builds/tools/ai-search-click-loss/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Your robots.txt is a licence now &mdash; and a blanket block grades worse than a targeted one.</h2><span class="pill">staging</span></div>
       <p class="concept">The robots.txt AI licence generator &mdash; choose which of six training crawlers to refuse and which of eight citation crawlers to keep, and it writes the file in the order that matters (policy token, refusals, allows, with an optional carve-out folder) and scores the result. Built on Anthropic&rsquo;s 18 December 2026 pretraining announcement, the MITNC-1.0 licence (2,153 Hacker News points, 19 December 2026) and the crawler blocklist that was wiped eight hours after posting (1,653 points, 20 December 2026). Target: skmtools</p>
       <dl>
