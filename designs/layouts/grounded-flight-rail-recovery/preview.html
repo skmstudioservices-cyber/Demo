@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Grounded flight, 31 December — the rail recovery calculator · railwaystationnearme</title>
+<meta name="description" content="SpiceJet's scheduled flights are cancelled until 31 December 2026. Put your own door-to-door times in and get the hours, the rupees and the leave-by clock for the train.">
+<style>
+:root{
+  --paper:#f6f1e6; --sheet:#fffdf7; --well:#efe7d6;
+  --ink:#241f19; --ink-dim:#6f6558; --rule:#ddd2bf; --rule-strong:#241f19;
+  --rail:#1d6b4f; --flight:#a52a1a; --signal:#a8730f;
+  --grid:rgba(36,31,25,.045); --shadow:rgba(36,31,25,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#15120f; --sheet:#1d1915; --well:#100e0c;
+    --ink:#f2ead9; --ink-dim:#a49a89; --rule:#3a342b; --rule-strong:#c9bda6;
+    --rail:#63b98f; --flight:#e0715c; --signal:#d6a44a;
+    --grid:rgba(242,234,217,.035); --shadow:rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  background:
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 28px),
+    var(--paper);
+  font:16px/1.62 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 72px}
+code,.mono,.num{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- masthead ---------- */
+header{padding:34px 0 0}
+.kicker{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--flight);margin-bottom:14px}
+h1{font-family:Cambria,"Iowan Old Style",Charter,Georgia,serif;font-size:clamp(1.85rem,4.4vw,2.85rem);line-height:1.08;letter-spacing:-.018em;margin:0 0 14px;max-width:20ch}
+.deck{font-size:1.06rem;color:var(--ink-dim);max-width:62ch;margin:0 0 22px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--rule-strong);border-bottom:1px solid var(--rule);margin-bottom:6px}
+.stamp{padding:12px 14px 13px;border-left:1px solid var(--rule)}
+.stamp:first-child{border-left:0;padding-left:0}
+.stamp b{display:block;font-family:Cambria,Charter,Georgia,serif;font-size:1.22rem;line-height:1.15;letter-spacing:-.01em}
+.stamp span{display:block;font:600 9.5px/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim);margin-top:6px}
+.dateline{font:11px/1.5 ui-monospace,monospace;color:var(--ink-dim);letter-spacing:.06em;padding:8px 0 0}
+
+/* ---------- sections ---------- */
+section{margin-top:44px}
+.sechead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:20px}
+.sechead i{font:600 11px/1 ui-monospace,monospace;color:var(--flight);font-style:normal;letter-spacing:.1em}
+.sechead h2{font-family:Cambria,Charter,Georgia,serif;font-size:1.32rem;margin:0;letter-spacing:-.01em}
+.sechead em{margin-left:auto;font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim);font-style:normal}
+p{margin:0 0 14px;max-width:74ch}
+a{color:var(--flight)}
+.lede{font-size:1.02rem}
+
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:352px minmax(0,1fr);gap:18px;align-items:start}
+.panel-in{background:var(--well);border:1px solid var(--rule);border-radius:3px;padding:16px 16px 18px;box-shadow:inset 0 1px 0 var(--shadow)}
+.fieldset{border:0;padding:0;margin:0 0 18px}
+.fieldset:last-child{margin-bottom:0}
+.fieldset legend{font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--signal);padding:0 0 10px}
+.f{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin-bottom:8px}
+.f label{font-size:.83rem;line-height:1.3;color:var(--ink)}
+.f .hint{display:block;font-size:.7rem;color:var(--ink-dim);line-height:1.35}
+.f input{width:100%;font:13px/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;padding:8px 8px;border:1px solid var(--rule);border-radius:2px;background:var(--sheet);color:var(--ink);text-align:right}
+.f input:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.presets button{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.04em;padding:8px 10px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover{border-color:var(--rule-strong)}
+.presets button:focus-visible{outline:2px solid var(--signal);outline-offset:1px}
+
+.panel-out{background:var(--sheet);border:2px solid var(--rule-strong);border-radius:3px;overflow:hidden}
+.out-head{background:var(--ink);color:var(--paper);padding:11px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.out-head b{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.out-head span{font:11px/1.3 ui-monospace,monospace;opacity:.72}
+.hero{padding:20px 16px 4px}
+.hero .big{font:600 clamp(2.4rem,6.4vw,3.5rem)/1 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--flight)}
+.hero .cap{font-size:.86rem;color:var(--ink-dim);margin-top:8px;max-width:52ch}
+.verdict{margin:14px 16px 4px;padding:11px 13px;border-left:4px solid var(--signal);background:var(--well);font-size:.92rem;border-radius:0 2px 2px 0}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0;border-top:1px solid var(--rule)}
+.cell{padding:12px 14px 13px;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.cell:nth-child(4n+1){border-left:0}
+.cell b{display:block;font:600 1.06rem/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:break-word}
+.cell span{display:block;font:600 9px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:5px}
+.cell em{display:block;font-size:.68rem;color:var(--ink-dim);line-height:1.35;margin-top:5px;font-style:normal}
+.pos{color:var(--rail)} .neg{color:var(--flight)}
+
+.receipt{margin:16px;padding:12px 13px;background:var(--well);border:1px solid var(--rule);border-radius:2px}
+.receipt h3{font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 9px}
+.receipt div{font:11.5px/1.72 ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:break-word}
+.receipt div span{color:var(--ink-dim)}
+
+/* ---------- table ---------- */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--sheet)}
+table{width:100%;border-collapse:collapse;font-size:.87rem;min-width:620px}
+thead th{position:sticky;top:0;background:var(--ink);color:var(--paper);text-align:left;font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;padding:10px 12px;white-space:nowrap}
+tbody td{padding:10px 12px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(0,0,0,.018)}
+tbody td.num{text-align:right;white-space:nowrap;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+tbody td:first-child{font-weight:600}
+caption{caption-side:bottom;text-align:left;padding:10px 12px;font-size:.74rem;color:var(--ink-dim);border-top:1px solid var(--rule)}
+
+/* ---------- limits / test ---------- */
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;background:var(--sheet)}
+.limits div{padding:14px 16px;border-left:1px solid var(--rule);border-top:1px solid var(--rule);min-width:0}
+.limits div:nth-child(2n+1){border-left:0}
+.limits div:nth-child(-n+2){border-top:0}
+.limits h3{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--flight);margin:0 0 6px}
+.limits p{font-size:.86rem;color:var(--ink-dim);margin:0;max-width:none}
+.well{background:var(--ink);color:var(--paper);border-radius:3px;padding:16px 18px;font:11.8px/1.85 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.well .pass{color:#7fc9a3} .well .fail{color:#f08a75}
+.well .h{color:#b9ae9b;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;display:block;margin-bottom:9px}
+footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:16px;font-size:.82rem;color:var(--ink-dim)}
+footer a{color:var(--flight);text-decoration:none;border-bottom:1px solid currentColor}
+footer p{max-width:none}
+
+@media (max-width:880px){
+  .calc{grid-template-columns:1fr}
+  .grid8{grid-template-columns:repeat(2,1fr)}
+  .cell:nth-child(4n+1){border-left:1px solid var(--rule)}
+  .cell:nth-child(2n+1){border-left:0}
+  .stamps{grid-template-columns:repeat(2,1fr)}
+  .stamp:nth-child(3){border-left:0;padding-left:0}
+  .stamp:nth-child(1),.stamp:nth-child(2){border-bottom:1px solid var(--rule)}
+  .limits{grid-template-columns:1fr}
+  .limits div{border-left:0}
+  .limits div:nth-child(2){border-top:1px solid var(--rule)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .panel-out,.receipt{transition:border-color .18s ease}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">railwaystationnearme · recovery board</div>
+  <h1>The flight is grounded until 31 December. Here is what the train actually costs you.</h1>
+  <p class="deck">SpiceJet has cancelled every scheduled flight through 31 December 2026. This board does one thing: it takes your own door-to-door times and your own fares, and returns the extra hours, the rupees saved, the time you must leave home, and one index that says whether switching is worth it.</p>
+  <div class="stamps">
+    <div class="stamp"><b>5 Dec</b><span>Grounding began</span></div>
+    <div class="stamp"><b>31 Dec</b><span>Cancelled through</span></div>
+    <div class="stamp"><b>46</b><span>DGCA findings, 21 Dec</span></div>
+    <div class="stamp"><b>6</b><span>Aircraft left, 15 Dec</span></div>
+  </div>
+  <div class="dateline">Built 23 December 2026 · staging copy · arithmetic runs in this page, nothing is sent anywhere</div>
+</header>
+
+<section id="change">
+  <div class="sechead"><i>01</i><h2>What changed, and when</h2><em>sourced, dated</em></div>
+  <p class="lede">The airline first announced a suspension of scheduled services from 5 to 10 December 2026. It was extended to 17 December, and then to 31 December — the second extension reported by The Indian Express and Livemint on 15 December 2026. Livemint reported the same day that flying had stopped on 3 December; the airline's own 4 December statement described the initial six-day pause as temporary.</p>
+  <p>On 21 December 2026 the Ministry of Civil Aviation told the Rajya Sabha that the DGCA had run Aircraft Continuing Airworthiness Monitoring audits of the airline between 7 and 10 December, along with spot checks and night surveillance, and recorded 46 findings which were issued to the operator for compliance. The ministry did not disclose the nature or severity of the findings. Outlook India's 22 December 2026 explainer makes the point that belongs next to that number: the findings should not be read as proof that the aircraft are unsafe.</p>
+  <p>The capacity picture is in Livemint's 15 December report: six aircraft left — four jets and two turboprops — after lessors took planes back, a 1% share of the domestic market at the end of October, a winter schedule cut from 66 daily departures to 20, and a DGCA instruction not to accept fresh bookings until a revised schedule is approved. Trading in the shares has been suspended since 10 December; the Securities Appellate Tribunal dismissed the airline's appeal on 15 December.</p>
+  <p>None of that is a forecast. It is the reason a passenger with a cancelled ticket is now choosing between a train, a bus and another airline — and the reason this page exists.</p>
+</section>
+
+<section id="calc">
+  <div class="sechead"><i>02</i><h2>The recovery calculator</h2><em>your times, your fares</em></div>
+  <p>Every field starts at a sample value so you can see the machine work. Replace them with your own — the cancelled flight's scheduled times, your home-to-airport and home-to-station travel, the train you are considering. Nothing here is a timetable and nothing is looked up: the page never claims to know a train's real departure.</p>
+
+  <div class="presets" role="group" aria-label="Sample corridors">
+    <button type="button" data-preset="blr-maa">Sample · Bengaluru → Chennai</button>
+    <button type="button" data-preset="del-pat">Sample · Delhi → Patna (overnight)</button>
+    <button type="button" data-preset="bom-goa">Sample · Mumbai → Goa</button>
+  </div>
+
+  <div class="calc">
+    <form class="panel-in" id="inputs" autocomplete="off">
+      <fieldset class="fieldset">
+        <legend>The flight that is not flying</legend>
+        <div class="f"><label for="fDep">Scheduled departure<span class="hint">as printed on your ticket</span></label><input id="fDep" type="time" value="07:10"></div>
+        <div class="f"><label for="fArr">Scheduled arrival</label><input id="fArr" type="time" value="08:15"></div>
+        <div class="f"><label for="fAcc">Home → airport<span class="hint">minutes</span></label><input id="fAcc" type="number" min="0" step="5" value="60"></div>
+        <div class="f"><label for="fBuf">Report before departure<span class="hint">default 120 min, editable</span></label><input id="fBuf" type="number" min="0" step="5" value="120"></div>
+        <div class="f"><label for="fOut">Airport → destination<span class="hint">minutes</span></label><input id="fOut" type="number" min="0" step="5" value="25"></div>
+        <div class="f"><label for="fFare">Flight fare<span class="hint">₹, what you paid</span></label><input id="fFare" type="number" min="0" step="50" value="4800"></div>
+        <div class="f"><label for="fGround">Ground cost, flight side<span class="hint">₹, both ends</span></label><input id="fGround" type="number" min="0" step="50" value="900"></div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>The train you are considering</legend>
+        <div class="f"><label for="rDep">Departure<span class="hint">from the timetable you are reading</span></label><input id="rDep" type="time" value="06:00"></div>
+        <div class="f"><label for="rArr">Arrival</label><input id="rArr" type="time" value="11:00"></div>
+        <div class="f"><label for="rAcc">Home → station<span class="hint">minutes</span></label><input id="rAcc" type="number" min="0" step="5" value="25"></div>
+        <div class="f"><label for="rBuf">Be on the platform before<span class="hint">default 30 min, editable</span></label><input id="rBuf" type="number" min="0" step="5" value="30"></div>
+        <div class="f"><label for="rOut">Station → destination<span class="hint">minutes</span></label><input id="rOut" type="number" min="0" step="5" value="20"></div>
+        <div class="f"><label for="rFare">Train fare<span class="hint">₹</span></label><input id="rFare" type="number" min="0" step="50" value="1100"></div>
+        <div class="f"><label for="rGround">Ground cost, rail side<span class="hint">₹, both ends</span></label><input id="rGround" type="number" min="0" step="50" value="350"></div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend>Your two numbers</legend>
+        <div class="f"><label for="vot">Your time is worth<span class="hint">₹ per hour</span></label><input id="vot" type="number" min="0" step="50" value="600"></div>
+        <div class="f"><label for="dl">You must be there by<span class="hint">optional — leave blank if none</span></label><input id="dl" type="time" value="12:00"></div>
+      </fieldset>
+    </form>
+
+    <div class="panel-out" aria-live="polite">
+      <div class="out-head"><b>Recovery index</b><span id="outStamp">sample · Bengaluru → Chennai</span></div>
+      <div class="hero">
+        <div class="big" id="ri">—</div>
+        <p class="cap" id="riCap">Out of 100. Higher means switching to the train costs you less than it saves.</p>
+      </div>
+      <div class="verdict" id="verdict">Enter your numbers.</div>
+      <div class="grid8">
+        <div class="cell"><span>Door to door · flight</span><b id="tf">—</b><em>access + report + block + exit</em></div>
+        <div class="cell"><span>Door to door · rail</span><b id="tr">—</b><em>access + platform + run + exit</em></div>
+        <div class="cell"><span>Extra time by rail</span><b id="dt">—</b><em>rail minus flight</em></div>
+        <div class="cell"><span>Leave home by</span><b id="leave">—</b><em>for the train, station buffer included</em></div>
+        <div class="cell"><span>Money saved</span><b id="dc">—</b><em>fares and ground, both ends</em></div>
+        <div class="cell"><span>Break-even</span><b id="be">—</b><em>₹ per extra hour — what your hours must be worth</em></div>
+        <div class="cell"><span>Net at your rate</span><b id="net">—</b><em>saving minus the extra hours priced</em></div>
+        <div class="cell"><span>Slack on your deadline</span><b id="slack">—</b><em>minutes left after you arrive</em></div>
+      </div>
+      <div class="receipt" id="receipt"><h3>The arithmetic</h3><div>waiting for inputs…</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="corridors">
+  <div class="sechead"><i>03</i><h2>What the airline's own numbers say</h2><em>each with a date</em></div>
+  <p>These are the sourced figures behind the board. Every one carries the publisher and the day it was published, because a number without a date is a rumour.</p>
+  <div class="tw">
+    <table>
+      <caption>Sources: The Indian Express, Livemint, The Economic Times, Moneycontrol, Outlook India — all December 2026. Links in the draft and spec.</caption>
+      <thead><tr><th>Fact</th><th>Figure</th><th>Publisher</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Scheduled flights cancelled through</td><td class="num">31 Dec 2026</td><td>The Indian Express</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>First announced suspension window</td><td class="num">5–10 Dec 2026</td><td>The Indian Express</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>Extended to, before the 31 Dec window</td><td class="num">17 Dec 2026</td><td>Livemint</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>Aircraft left in the fleet</td><td class="num">6 (4 jets, 2 turboprops)</td><td>Livemint</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>Domestic market share, end of October</td><td class="num">1%</td><td>Livemint</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>Winter schedule, allocated → cut</td><td class="num">66 → 20 daily departures</td><td>Livemint</td><td class="num">15 Dec 2026</td></tr>
+        <tr><td>DGCA ACAM audit window</td><td class="num">7–10 Dec 2026</td><td>The Economic Times</td><td class="num">21 Dec 2026</td></tr>
+        <tr><td>Findings issued for compliance</td><td class="num">46</td><td>Moneycontrol</td><td class="num">21 Dec 2026</td></tr>
+        <tr><td>Share trading suspended from</td><td class="num">10 Dec 2026</td><td>The Indian Express</td><td class="num">15 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="sechead"><i>04</i><h2>What this board cannot tell you</h2><em>read before booking</em></div>
+  <div class="limits">
+    <div><h3>No timetable</h3><p>There is no train data inside this page. The sample departures are illustrations so the arithmetic has something to chew on. Confirm every departure on the railway's own enquiry service before you plan around it.</p></div>
+    <div><h3>No refund advice</h3><p>What you are owed for a cancelled flight is a matter of the regulator's rules and your ticket's terms, not arithmetic. This page does not compute or imply an entitlement; read the DGCA's own text and the airline's notice.</p></div>
+    <div><h3>No forecast</h3><p>Nothing here says whether, or when, the airline resumes. The page prints what has been announced, with the date it was announced, and stops there.</p></div>
+    <div><h3>Buffers are defaults</h3><p>The 120-minute airport report time and the 30-minute platform time are starting points you can change, not statistics. Your airport, your terminal and your bag decide the real number.</p></div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="sechead"><i>05</i><h2>Self-test</h2><em>runs on load</em></div>
+  <p>Five assertions are re-run through this page's own <span class="mono">compute()</span> every time it opens, against the sample below. If the arithmetic drifts, the page says so on itself.</p>
+  <div class="well" id="selftest"><span class="h">self-test · compute() · sample Bengaluru → Chennai</span>running…</div>
+</section>
+
+<footer>
+  <p><strong>Staging copy.</strong> Built 23 December 2026 for railwaystationnearme. The arithmetic runs locally in your browser; the page makes no network request. Read the <a href="spec.md">build spec</a>, the <a href="draft.md">publish-ready draft</a> or the <a href="meta.json">metadata</a>.</p>
+  <p>Sources, all December 2026: The Indian Express (15 Dec), Livemint (15 Dec), The Economic Times (21 Dec), Moneycontrol (21 Dec), Outlook India (22 Dec). No figure on this page is printed without one.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOLERANCE_HOURS = 6;   // extra rail hours that score S_time to zero
+  var W_TIME = 0.40, W_MONEY = 0.35, W_DEADLINE = 0.25;
+
+  function toMin(hhmm){
+    if(!hhmm || typeof hhmm !== "string") return null;
+    var p = hhmm.split(":");
+    if(p.length < 2) return null;
+    var h = parseInt(p[0],10), m = parseInt(p[1],10);
+    if(isNaN(h) || isNaN(m)) return null;
+    return h*60 + m;
+  }
+  function durMin(dep, arr){
+    var d = toMin(arr) - toMin(dep);
+    if(d <= 0) d += 1440;      // overnight legs
+    return d;
+  }
+  function fmtMin(total){
+    if(!isFinite(total)) return "—";
+    var sign = total < 0 ? "−" : "";
+    total = Math.abs(Math.round(total));
+    return sign + Math.floor(total/60) + "h " + String(total%60).padStart(2,"0") + "m";
+  }
+  function fmtClock(m){
+    m = ((Math.round(m) % 1440) + 1440) % 1440;
+    return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+  }
+  function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+  function rupees(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  /* The whole model. Pure: same inputs, same outputs, no DOM, no clock. */
+  function compute(i){
+    var flightBlock = durMin(i.fDep, i.fArr);
+    var railRun     = durMin(i.rDep, i.rArr);
+
+    var tFlight = i.fAcc + i.fBuf + flightBlock + i.fOut;
+    var tRail   = i.rAcc + i.rBuf + railRun     + i.rOut;
+    var dT      = tRail - tFlight;                       // minutes, + = rail slower
+
+    var leaveBy = toMin(i.rDep) - i.rBuf - i.rAcc;       // clock minutes
+
+    var spendFlight = i.fFare + i.fGround;
+    var spendRail   = i.rFare + i.rGround;
+    var dC          = spendFlight - spendRail;           // rupees saved by rail
+
+    var breakEven = dT > 0 ? dC / (dT / 60) : Infinity;  // ₹ per extra hour
+    var net       = dC - (dT / 60) * i.vot;              // at the user's hourly rate
+
+    var slack = null;
+    if(toMin(i.dl) !== null){
+      slack = toMin(i.dl) - (toMin(i.rArr) + i.rOut);
+      if(slack < -720) slack += 1440;
+    }
+
+    var sTime = clamp01(1 - (dT / 60) / TOLERANCE_HOURS);
+    var sMoney = spendFlight > 0 ? clamp01(dC / i.fFare) : 0;
+    var sDeadline, weightsUsed;
+    if(slack === null){
+      sDeadline = 0; weightsUsed = {time:W_TIME/(W_TIME+W_MONEY), money:W_MONEY/(W_TIME+W_MONEY), deadline:0};
+    } else {
+      sDeadline = clamp01(slack/60);   // an hour or more to spare scores 1; on the dot scores 0
+      weightsUsed = {time:W_TIME, money:W_MONEY, deadline:W_DEADLINE};
+    }
+
+    var ri = 100 * (weightsUsed.time*sTime + weightsUsed.money*sMoney + weightsUsed.deadline*sDeadline);
+
+    var verdict;
+    if(ri >= 60) verdict = "Book the train. The hours it adds are worth less than the money it keeps.";
+    else if(ri >= 35) verdict = "Either works. Decide on the deadline, not on the fare — the hours and the rupees nearly cancel.";
+    else verdict = "The train costs you too much here. Look at a bus, or at another airline.";
+
+    return {
+      flightBlock: flightBlock, railRun: railRun,
+      tFlight: tFlight, tRail: tRail, dT: dT,
+      leaveBy: leaveBy, spendFlight: spendFlight, spendRail: spendRail, dC: dC,
+      breakEven: breakEven, net: net, slack: slack,
+      sTime: sTime, sMoney: sMoney, sDeadline: sDeadline,
+      weights: weightsUsed, ri: ri, verdict: verdict
+    };
+  }
+
+  var PRESETS = {
+    "blr-maa": {label:"Bengaluru → Chennai", fDep:"07:10", fArr:"08:15", fAcc:60, fBuf:120, fOut:25, fFare:4800, fGround:900,
+                rDep:"06:00", rArr:"11:00", rAcc:25, rBuf:30, rOut:20, rFare:1100, rGround:350, vot:600, dl:"12:00"},
+    "del-pat": {label:"Delhi → Patna, overnight", fDep:"07:00", fArr:"08:35", fAcc:45, fBuf:120, fOut:30, fFare:5400, fGround:900,
+                rDep:"16:10", rArr:"04:30", rAcc:30, rBuf:30, rOut:25, rFare:1400, rGround:400, vot:600, dl:"10:00"},
+    "bom-goa": {label:"Mumbai → Goa", fDep:"06:00", fArr:"07:15", fAcc:60, fBuf:120, fOut:45, fFare:5200, fGround:1200,
+                rDep:"22:00", rArr:"08:30", rAcc:30, rBuf:30, rOut:20, rFare:900, rGround:500, vot:600, dl:""}
+  };
+
+  var FIELDS = ["fDep","fArr","fAcc","fBuf","fOut","fFare","fGround","rDep","rArr","rAcc","rBuf","rOut","rFare","rGround","vot","dl"];
+
+  function readInputs(){
+    function num(id){ var v = document.getElementById(id).value; return v === "" ? 0 : Number(v); }
+    return {
+      fDep: document.getElementById("fDep").value,
+      fArr: document.getElementById("fArr").value,
+      fAcc: num("fAcc"), fBuf: num("fBuf"), fOut: num("fOut"),
+      fFare: num("fFare"), fGround: num("fGround"),
+      rDep: document.getElementById("rDep").value,
+      rArr: document.getElementById("rArr").value,
+      rAcc: num("rAcc"), rBuf: num("rBuf"), rOut: num("rOut"),
+      rFare: num("rFare"), rGround: num("rGround"),
+      vot: num("vot"),
+      dl: document.getElementById("dl").value
+    };
+  }
+
+  function paint(){
+    var i = readInputs(), r = compute(i);
+
+    document.getElementById("ri").textContent = r.ri.toFixed(1);
+    document.getElementById("riCap").textContent =
+      "100 × (" + r.weights.time.toFixed(2) + " × " + r.sTime.toFixed(3) +
+      " + " + r.weights.money.toFixed(2) + " × " + r.sMoney.toFixed(3) +
+      (r.weights.deadline ? " + " + r.weights.deadline.toFixed(2) + " × " + r.sDeadline.toFixed(3) : " + no deadline entered") +
+      ") = " + r.ri.toFixed(1);
+
+    document.getElementById("verdict").textContent = r.verdict;
+
+    document.getElementById("tf").textContent = fmtMin(r.tFlight);
+    document.getElementById("tr").textContent = fmtMin(r.tRail);
+    var dtEl = document.getElementById("dt");
+    dtEl.textContent = (r.dT >= 0 ? "+" : "") + fmtMin(r.dT);
+    dtEl.className = r.dT > 0 ? "neg" : "pos";
+    document.getElementById("leave").textContent = fmtClock(r.leaveBy);
+
+    var dcEl = document.getElementById("dc");
+    dcEl.textContent = (r.dC >= 0 ? "" : "−") + rupees(Math.abs(r.dC));
+    dcEl.className = r.dC >= 0 ? "pos" : "neg";
+
+    document.getElementById("be").textContent = isFinite(r.breakEven) ? rupees(r.breakEven) + "/h" : "rail wins both";
+
+    var netEl = document.getElementById("net");
+    netEl.textContent = (r.net >= 0 ? "+" : "−") + rupees(Math.abs(r.net));
+    netEl.className = r.net >= 0 ? "pos" : "neg";
+
+    document.getElementById("slack").textContent = r.slack === null ? "not set" : (r.slack >= 0 ? r.slack + " min" : "late by " + Math.abs(r.slack) + " min");
+
+    var R = document.getElementById("receipt");
+    R.innerHTML = "<h3>The arithmetic</h3>" +
+      "<div><span>flight block</span> " + fmtClock(toMin(i.fArr)) + " − " + fmtClock(toMin(i.fDep)) + " = " + fmtMin(r.flightBlock) + "</div>" +
+      "<div><span>flight door to door</span> " + i.fAcc + " + " + i.fBuf + " + " + r.flightBlock + " + " + i.fOut + " = " + r.tFlight + " min = " + fmtMin(r.tFlight) + "</div>" +
+      "<div><span>rail run</span> " + fmtClock(toMin(i.rArr)) + " − " + fmtClock(toMin(i.rDep)) + " = " + fmtMin(r.railRun) + "</div>" +
+      "<div><span>rail door to door</span> " + i.rAcc + " + " + i.rBuf + " + " + r.railRun + " + " + i.rOut + " = " + r.tRail + " min = " + fmtMin(r.tRail) + "</div>" +
+      "<div><span>extra time</span> " + r.tRail + " − " + r.tFlight + " = " + r.dT + " min</div>" +
+      "<div><span>leave home by</span> " + fmtClock(toMin(i.rDep)) + " − " + i.rBuf + " − " + i.rAcc + " = " + fmtClock(r.leaveBy) + "</div>" +
+      "<div><span>spend</span> flight " + rupees(r.spendFlight) + " vs rail " + rupees(r.spendRail) + " → saved " + rupees(r.dC) + "</div>" +
+      "<div><span>break-even</span> " + Math.round(r.dC) + " ÷ (" + r.dT + " ÷ 60) = " + (isFinite(r.breakEven) ? rupees(r.breakEven) + " per extra hour" : "n/a, rail is not slower") + "</div>" +
+      "<div><span>net at ₹" + i.vot + "/h</span> " + Math.round(r.dC) + " − (" + r.dT + " ÷ 60) × " + i.vot + " = " + rupees(r.net) + "</div>" +
+      "<div><span>deadline</span> " + (r.slack === null ? "none entered" : fmtClock(toMin(i.dl)) + " − (" + fmtClock(toMin(i.rArr)) + " + " + i.rOut + ") = " + r.slack + " min") + "</div>" +
+      "<div><span>index</span> 0.40×" + r.sTime.toFixed(3) + " + 0.35×" + r.sMoney.toFixed(3) + (r.weights.deadline ? " + 0.25×" + r.sDeadline.toFixed(3) : "") + " → " + r.ri.toFixed(2) + "</div>";
+  }
+
+  function applyPreset(key){
+    var p = PRESETS[key];
+    if(!p) return;
+    FIELDS.forEach(function(f){
+      var el = document.getElementById(f);
+      if(el) el.value = (p[f] === undefined ? "" : p[f]);
+    });
+    document.getElementById("outStamp").textContent = "sample · " + p.label;
+    paint();
+  }
+
+  /* ---- self-test: five assertions through compute() itself ---- */
+  function selfTest(){
+    var out = [], pass = 0;
+    function check(name, ok, got){
+      out.push('<div class="' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + " · " + name + " → " + got + "</div>");
+      if(ok) pass++;
+    }
+    var a = compute(PRESETS["blr-maa"]);
+    check("sample extra time = 105 min", a.dT === 105, a.dT + " min");
+    check("sample money saved = ₹4,250", a.dC === 4250, "₹" + a.dC);
+    check("sample leave-by = 05:05", fmtClock(a.leaveBy) === "05:05", fmtClock(a.leaveBy));
+    check("sample index = 75.99", Math.abs(a.ri - 75.989583) < 0.001, a.ri.toFixed(2));
+    var overnight = compute({fDep:"21:00",fArr:"23:00",fAcc:0,fBuf:0,fOut:0,fFare:1,fGround:0,
+                             rDep:"16:10",rArr:"04:30",rAcc:0,rBuf:0,rOut:0,rFare:0,rGround:0,vot:0,dl:""});
+    check("overnight rail run = 740 min", overnight.railRun === 740, overnight.railRun + " min");
+    var faster = compute({fDep:"08:00",fArr:"10:00",fAcc:60,fBuf:120,fOut:60,fFare:5000,fGround:0,
+                          rDep:"08:00",rArr:"09:00",rAcc:10,rBuf:10,rOut:10,rFare:800,rGround:0,vot:500,dl:""});
+    check("rail faster → break-even infinite", faster.breakEven === Infinity, String(faster.breakEven));
+    var noDl = compute(PRESETS["bom-goa"]);
+    var renormalised = 100*((W_TIME*(noDl.sTime)+W_MONEY*(noDl.sMoney))/(W_TIME+W_MONEY));
+    check("no deadline → weights renormalise", Math.abs(noDl.ri - renormalised) < 1e-9, noDl.ri.toFixed(2));
+    var expensive = compute({fDep:"08:00",fArr:"09:00",fAcc:0,fBuf:0,fOut:0,fFare:3000,fGround:0,
+                             rDep:"08:00",rArr:"11:00",rAcc:0,rBuf:0,rOut:0,rFare:6000,rGround:0,vot:0,dl:""});
+    check("rail dearer → money score floors at 0", expensive.sMoney === 0, expensive.sMoney);
+
+    document.getElementById("selftest").innerHTML =
+      '<span class="h">self-test · compute() · sample Bengaluru → Chennai · ' + pass + "/" + out.length + " passed</span>" + out.join("");
+  }
+
+  document.getElementById("inputs").addEventListener("input", paint);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+    b.addEventListener("click", function(){ applyPreset(b.getAttribute("data-preset")); });
+  });
+
+  window.__compute = compute;      // exposed so the test harness and a reader can call it
+  applyPreset("blr-maa");
+  selfTest();
+})();
+</script>
+</body>
+</html>

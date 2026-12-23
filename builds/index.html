@@ -41,6 +41,22 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Your flight is grounded until 31 December &mdash; what the train actually costs you, in hours and rupees.</h2><span class="pill">staging</span></div>
+      <p class="concept">The rail recovery calculator &mdash; enter your own door-to-door times and fares and it returns the extra hours, the money kept, the leave-by clock, the break-even value of your time and a 0&ndash;100 switch index. Built on SpiceJet&rsquo;s suspension of all scheduled flights through 31 December 2026 (The Indian Express and Livemint, 15 December 2026), the DGCA&rsquo;s 46 findings from the 7&ndash;10 December ACAM audit (The Economic Times and Moneycontrol, 21 December 2026) and the six-aircraft fleet left after lessors took planes back (Livemint, 15 December 2026). Target: railwaystationnearme</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>railwaystationnearme</code> &rarr; <code>/rail-recovery-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-24 &middot; hard stop 2026-12-31 (the peg dies with the grounding; the calculator de-news on 1 January and stays)</dd></div>
+        <div><dt>Computes</dt><dd>T<sub>flight</sub> = A + K + F + B; T<sub>rail</sub> = H + S + R + E; &Delta;T = T<sub>rail</sub> &minus; T<sub>flight</sub>; leave_by = rail departure &minus; S &minus; H; &Delta;C = (fare<sub>F</sub> + ground<sub>F</sub>) &minus; (fare<sub>R</sub> + ground<sub>R</sub>); BE = &Delta;C &divide; (&Delta;T &divide; 60); RI = 100 &times; (0.40 &times; S<sub>time</sub> + 0.35 &times; S<sub>money</sub> + 0.25 &times; S<sub>deadline</sub>), with S<sub>time</sub> = clamp(1 &minus; hours&divide;6), S<sub>money</sub> = clamp(&Delta;C &divide; fare<sub>F</sub>), S<sub>deadline</sub> = clamp(slack &divide; 60), and the first two weights renormalised to 0.5333 / 0.4667 when no deadline is entered</dd></div>
+        <div><dt>Sample</dt><dd>Bengaluru &rarr; Chennai: flight 60+120+65+25 = 270 min, rail 25+30+300+20 = 375 min, &Delta;T = 105 min, leave-by <b>05:05</b>, &Delta;C = &#8377;4,250, break-even <b>&#8377;2,429 an extra hour</b>, net at &#8377;600/h = &#8377;3,200, slack 40 min &rarr; 0.708333 / 0.885417 / 0.666667 &rarr; <b>75.99</b>, &ldquo;book the train&rdquo;. Re-run through the page&rsquo;s own <code>compute()</code> in Node (75.989583) and an independent Python run (75.9896) on 2026-12-23; eight in-page assertions pass</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/grounded-flight-rail-recovery/">Open build</a>
+        <a href="/builds/tools/grounded-flight-rail-recovery/spec.md">Spec</a>
+        <a href="/builds/tools/grounded-flight-rail-recovery/draft.md">Draft</a>
+        <a href="/builds/tools/grounded-flight-rail-recovery/meta.json">meta.json</a>
+        <a href="/designs/layouts/grounded-flight-rail-recovery/preview.html">Design</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Eight studies measured AI click loss &mdash; and not one of them used the same yardstick.</h2><span class="pill">staging</span></div>
       <p class="concept">The AI search click-loss register &mdash; eight published measurements, 20 to 554 sites each, every sample size and publication date printed, normalised to one monthly rate and priced against the reader's own clicks. Built on Google's deleted 15 December 2026 Cloud post (&ldquo;far fewer people click through to see the source&rdquo;), its 21&ndash;22 December &ldquo;editorial lapse&rdquo; walk-back, and the seven independent studies published between 3 and 11 December 2026. Target: skmtools</p>
       <dl>

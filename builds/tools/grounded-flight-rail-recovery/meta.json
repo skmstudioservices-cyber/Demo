@@ -1,0 +1,32 @@
+{
+  "slug": "grounded-flight-rail-recovery",
+  "title": "Grounded flight, 31 December — the rail recovery calculator",
+  "concept": "SpiceJet is grounded until 31 December — the rail-and-bus alternative board, corridor by corridor (railwaystationnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "railwaystationnearme",
+  "target_url_path": "/rail-recovery-calculator/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-23",
+  "publish_by": "2026-12-24",
+  "hard_stop": "2026-12-31",
+  "source_trend": "https://indianexpress.com/article/business/aviation/spicejet-cancels-all-flights-till-end-of-year-as-trouble-mounts-11006723/",
+  "source_date": "2026-12-15",
+  "formula": "T_flight = A + K + F + B; T_rail = H + S + R + E; dT = T_rail - T_flight; leave_by = rail departure - S - H; dC = (fareF + groundF) - (fareR + groundR); BE = dC / (dT/60); net = dC - (dT/60)*V; slack = deadline - (rail arrival + E); S_time = clamp(1 - (dT/60)/6); S_money = clamp(dC/fareF); S_deadline = clamp(slack/60); RI = 100*(0.40*S_time + 0.35*S_money + 0.25*S_deadline), with the two weights renormalised to 0.5333/0.4667 when no deadline is entered.",
+  "sample_run": "Bengaluru to Chennai, all defaults. Flight 07:10-08:15 = 65 min; T_flight = 60+120+65+25 = 270 min (4h30). Rail 06:00-11:00 = 300 min; T_rail = 25+30+300+20 = 375 min (6h15). dT = 105 min (1h45). leave_by = 06:00-30-25 = 05:05. dC = (4800+900)-(1100+350) = Rs 4,250. BE = 4250/1.75 = Rs 2,428.57 per extra hour. net at Rs 600/h = 4250-1050 = Rs 3,200. slack = 12:00-(11:00+20) = 40 min. S_time = 1-1.75/6 = 0.708333; S_money = 4250/4800 = 0.885417; S_deadline = 40/60 = 0.666667. RI = 100*(0.40*0.708333 + 0.35*0.885417 + 0.25*0.666667) = 100*0.759896 = 75.99, verdict 'Book the train'. Cross-checked twice on 2026-12-23: the page's own compute() in Node returned 75.989583 and an independent Python implementation returned 75.9896. Eight in-page assertions pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Move index.html to railwaystationnearme at /rail-recovery-calculator/, drop the noindex meta, take the title, meta description and the three JSON-LD blocks (WebApplication, BreadcrumbList, FAQPage) from spec.md sections 5 and 6, add the four internal links from spec.md section 7, point the primary CTA at the reader's nearest city page, add the URL to sitemap.xml and llms.txt, and keep the 'no timetable / no refund advice / no forecast' block verbatim. On 1 January 2027 de-news the masthead to 'Flight cancelled? The rail recovery calculator' and keep the source table as a dated archive.",
+  "design": "designs/layouts/grounded-flight-rail-recovery/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/grounded-flight-rail-recovery/",
+  "notion_card": "https://app.notion.com/p/42dd732a925f819ca94ec32a0d29f8f8",
+  "data_note": "Every figure carries a publisher and a date: The Indian Express 15 Dec 2026, Livemint 15 Dec 2026, The Economic Times 21 Dec 2026, Moneycontrol 21 Dec 2026, Outlook India 22 Dec 2026. The 3 vs 5 December start date is carried as contested and attributed. Two figures on the Notion card (FY26 net loss Rs 1,838 crore, ~15% 2019 market share) are NOT printed because no source was in hand on this run - Data Collector must source them before they are added. No keyword-volume figure is printed: no keyword tool is connected on this run.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
