@@ -59,3 +59,9 @@ Never state that a flight will or will not operate — only what the published m
 ## Source trend
 
 https://www.businesstoday.in/india/story/fog-blankets-north-india-snow-covers-hills-imd-warns-of-flight-rail-disruptions-till-dec-25-574555-2026-12-20 · 20 December 2026
+
+## Refreshed 23 December 2026 — the 50 m / 125 m morning
+
+Same day, same evidence: Palam 50 m visibility and 75-150 m RVR at 08:30 while Safdarjung held 300 m; more than 150 flights delayed and over 20 cancelled. That is the exact gap the gate board exists to explain — landings legal, departures queued. (Hindustan Times, 23 Dec 2026; The Hindu, 23 Dec 2026.)
+
+Revival raised 5 to 6 on that evidence. The blocker has not moved: no airport site in the portfolio and no public per-airport RVR feed, so this stays a dated six-row threshold table rather than a live board.

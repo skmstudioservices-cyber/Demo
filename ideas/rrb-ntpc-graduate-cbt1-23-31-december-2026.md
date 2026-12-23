@@ -67,3 +67,9 @@ ExamPilot exam calendar 2027, read 10 December 2026, citing the RRB notice of 1 
 ## Why the revival score
 
 5 - right shape, wrong twelve days. The board is worth building the moment the next CEN notice lands, and building both streams at once halves the cost.
+
+## Refreshed 23 December 2026 — the exam started this morning
+
+CBT-1 for CEN 06/2026 is running: 3,548 posts, six exam dates (23, 24, 28, 29, 30 and 31 December 2026), three shifts a day at 09:00, 12:45 and 16:30, 90-minute paper, more than 200 cities. Every city intimation slip is out — the 31 December batch on 21 December. The e-call letter releases about four days before each candidate's date, and Aadhaar-linked biometric authentication happens at the centre, with Aadhaar required to be unlocked in the UIDAI system. (Times of India, 19 Dec 2026; Testbook, 21 Dec 2026; RRB notice, 11 Dec 2026.)
+
+Re-scored 24 to 28 and moved from PARK to BUILD NEXT: this is no longer a future date, it is a live exam week, and "rrb ntpc exam city intimation slip" sat in India's Google Trends list on 23 December 2026 at the 500+ bucket.

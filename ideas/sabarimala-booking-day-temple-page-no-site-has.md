@@ -69,3 +69,11 @@ Notion card: https://app.notion.com/p/42ed732a925f818aac06c60754900710
 ## Re-score — 9 December 2026 (12:05 IST run)
 
 **22/45 to 24/45, still WEAK.** 'sabarimala' and 'sabarimala booking' both sat inside India's Google Trends top 50 on 9 December 2026 (in.trend-calendar.com, 11:45 IST). The score moves only because the trend evidence is now dated rather than inferred. The cons are unchanged and decisive: no portfolio site owns the Kerala Devaswom booking system, and the strongest version of this idea is already a separate card — Sabarimala 41-day clock at BUILD NEXT 36/45 — which is the one to build.
+
+## Refreshed 23 December 2026 — the 16-day slot ladder
+
+The Travancore Devaswom Board, with Kerala High Court approval, cut the Makaravilakku ladder: 30,000 darshan slots on 14 January, 70,000 on 10 January, stepping down by 10,000 a day in between. Booking for 30 December to 14 January opens on 26 December 2026 at 10:00, and a second phase for 10-14 January opens on 4 January 2027 at 10:00. Spot booking stops on 25 December and stays suspended through the season; the temple reopens at 5 pm on 30 December and the season closes on 20 January 2027. (Mathrubhumi, 23 Dec 2026, 15:50 IST; ETV Bharat, 22 Dec 2026, 19:45 IST; LiveChennai, 23 Dec 2026.)
+
+Two caveats the page must carry: the published ladders disagree on 12-13 January (50,000/40,000 in two reports, 40,000/30,000 in another), and Drik Panchang gives Makaravilakku on 15 January where the board's schedule and every news report give 14 January.
+
+Score raised 22 to 31, revival 3 to 5. Still no measured demand on templesnearme, so it stays parked — but the shape is annual and now has a dated spine.

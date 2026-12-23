@@ -57,3 +57,11 @@ Weather reporting only. No claim about any airline's safety, maintenance or fina
 ## Why this revival score
 
 The window is real and repeats annually, and the template exists. It is parked on the host site, not on the idea: build the 22-row table on railwaystationnearme in December 2027 and the domain question answers itself.
+
+## Refreshed 23 December 2026 — the morning that proved the page, again
+
+At Delhi on 23 December 2026 visibility at Palam fell from 600 m the previous morning to 50 m between 08:00 and 08:30, Noida airport sat at 50 m, and Safdarjung held 300 m. RVR was 75-150 m at Palam and 75 m at Noida. Flightradar24 counted more than 150 flights delayed and over 20 cancelled; the figure was "more than 100" in the same morning's early reports. AQI was 319 at 07:00 under GRAP Stage II, with an IMD yellow alert for dense fog. (Hindustan Times, 23 Dec 2026, 09:38 IST; PTI via ThePrint, 23 Dec 2026; The Hindu, 23 Dec 2026, 13:54 IST; News18, 23 Dec 2026, 10:23 IST.)
+
+What this changes: nothing about the verdict, and everything about the evidence. The 50 m / 300 m split inside one city is the asymmetry the table explains, and it is now on the record with a timestamp. The blocker is still no host site and no public per-airport RVR feed.
+
+Revival held at 7. Window tightened from 62 to 55 days because the fog window closes on 15 February 2027.
