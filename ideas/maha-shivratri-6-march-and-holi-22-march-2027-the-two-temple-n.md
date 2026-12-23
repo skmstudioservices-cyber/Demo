@@ -61,3 +61,13 @@ If it never becomes a page, it becomes the **annual temple-timing generator** �
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Re-score — 23 December 2026 (revival 7 → 8)
+
+The premise that parked this record has expired. It was held at 7 because both festival dates sat outside the 90-day card window; **Holi on Monday 22 March 2027 is now inside that window** (the window this sweep covers closes on 23 March 2027), so the page must be live by **19 March 2027** — three days before the festival — and the build is a data refresh plus a copy pass, not a new build.
+
+The "three official lists disagree on Holi" blocker recorded on the pipeline card is also weaker than it looked. Two independent calendars agree: Drik Panchang's 2027 festival list and timeanddate both give **Rangwali Holi on Monday 22 March 2027** and **Holika Dahan on Sunday 21 March 2027**, with the Purnima tithi running from 6:21 pm on 21 March to 4:13 pm on 22 March (New Delhi). Any list still showing 21–24 March is describing regional variation, not a disputed date.
+
+What has not changed is the real blocker: the per-city Nishita Kaal and Holika Dahan muhurat table plus temple open-hours. No single source publishes it, and it is the entire asset.
+
+**Action:** build both pages by 19 March 2027; keep the same URLs for the 2028 refresh. Maha Shivratri (6 March 2027) is already inside the window and its own pipeline card is due 3 March 2027.
