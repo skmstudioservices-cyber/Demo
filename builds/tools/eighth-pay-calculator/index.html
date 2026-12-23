@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8th Pay Commission calculator — your revised basic pay at 1.83, 2.57 and 3.83 | SKM Studio</title>
+<meta name="description" content="Put in your basic pay and see the revised basic under each fitment factor being modelled for the 8th Pay Commission — 1.83 (Axis, JPMorgan), 2.57 (7th CPC repeat) and 3.83 (NC-JCM demand) — with the monthly gain and arrears. Every factor labelled a projection, not an award.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#172033;font:16px/1.65 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:28px 20px 70px}
+.eyebrow{font:600 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;color:#315bd6;text-transform:uppercase}
+h1{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.045em;line-height:1.06;margin:10px 0 12px}
+h2{font-size:20px;letter-spacing:-.02em;margin:34px 0 10px}
+h3{font-size:15px;margin:20px 0 6px}
+p{margin:10px 0}
+.sub{color:#5b6780;max-width:720px}
+.card{background:#fff;border:1px solid #e2e7ef;border-radius:12px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;font:600 11px ui-monospace,monospace;letter-spacing:.08em;color:#5b6780;text-transform:uppercase;margin-bottom:6px}
+input,select{width:100%;font:16px ui-sans-serif,system-ui,sans-serif;padding:10px 12px;border:1px solid #d7dee9;border-radius:8px;background:#fff;color:#172033}
+input:focus,select:focus{outline:2px solid #315bd6;outline-offset:1px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.kpi{background:#f2f5fd;border:1px solid #dde5f7;border-radius:10px;padding:14px}
+.kpi b{display:block;font:700 24px/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.03em;margin-top:4px}
+.kpi span{font:600 10px ui-monospace,monospace;letter-spacing:.1em;color:#5b6780;text-transform:uppercase}
+.kpi.pos b{color:#12704a}.kpi.neg b{color:#a5251f}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #e8ecf3}
+th:first-child,td:first-child{text-align:left}
+thead th{font:600 10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#5b6780;background:#f8f9fc}
+tbody tr:hover{background:#fafbff}
+.note{font-size:13px;color:#5b6780;border-left:3px solid #e2e7ef;padding-left:12px;margin:14px 0}
+.warn{background:#fff8ec;border:1px solid #f2ddb6;border-radius:10px;padding:14px;font-size:14px}
+.tag{display:inline-block;font:600 10px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;background:#edf2ff;color:#315bd6;padding:3px 7px;border-radius:5px;margin-right:6px}
+.src{font-size:13px;color:#5b6780}
+.src a{color:#315bd6}
+details{border-top:1px solid #e8ecf3;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:44px;border-top:1px solid #e2e7ef;padding-top:16px;font-size:13px;color:#5b6780}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">SKM Studio · free browser tool</div>
+<h1>The 8th Pay Commission calculator that shows you all three numbers.</h1>
+<p class="sub">No fitment factor has been notified. Three are being modelled: <b>1.83</b> by Axis Bank and JPMorgan, <b>2.57</b> as a straight repeat of the 7th CPC, and <b>3.83</b> as the NC-JCM staff-side demand. Put in your basic pay and see what each one pays — and what it pays in arrears.</p>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <label for="basic">Your basic pay today (₹)</label>
+      <input id="basic" type="number" inputmode="numeric" value="56100" min="18000" step="100">
+    </div>
+    <div>
+      <label for="da">DA you draw now (%)</label>
+      <input id="da" type="number" inputmode="decimal" value="63" min="0" max="200" step="0.5">
+    </div>
+    <div>
+      <label for="months">Arrears months (effective to payment)</label>
+      <input id="months" type="number" inputmode="numeric" value="21" min="0" max="60" step="1">
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="kpi"><span>Basic pay today</span><b id="kBasic">—</b></div>
+    <div class="kpi"><span>Basic + DA today</span><b id="kGross">—</b></div>
+    <div class="kpi pos"><span>Gain at 1.83 / month</span><b id="kGain">—</b></div>
+    <div class="kpi"><span>Arrears at 1.83</span><b id="kArr">—</b></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Fitment factor</th><th>Revised basic</th><th>Monthly gain</th><th>Gain %</th><th>Arrears</th><th>Who is modelling it</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <p class="note" id="formula"></p>
+</div>
+
+<div class="warn">
+  <b>Read this before you screenshot the number.</b> The government has not announced a fitment factor, a pay matrix or an implementation date. 1.83 is a bank projection (Axis Bank's 2027 outlook, reported 22 December 2026; JPMorgan's 2026 outlook, reported 18 December 2026). 3.83 is a demand, not a decision. The commission's report is due by 3 May 2027 — 18 months from its constitution on 3 November 2025.
+</div>
+
+<h2>What each factor pays on the standard basic-pay steps</h2>
+<p class="sub">Monthly gain is measured against basic plus 63% DA, because DA merges into the new basic. Figures are arithmetic on the factor, not an award.</p>
+<table>
+  <thead>
+    <tr><th>Basic pay</th><th>Basic + 63% DA</th><th>1.83</th><th>Gain</th><th>2.57</th><th>Gain</th><th>3.83</th><th>Gain</th></tr>
+  </thead>
+  <tbody id="bandTable"></tbody>
+</table>
+<p class="src">DA at 63% of basic with effect from 1 July 2026 (Cabinet decision, reported 8 December 2026). Minimum basic pay ₹18,000 is the 7th CPC level-1 entry figure.</p>
+
+<h2>Why three numbers and not one</h2>
+<p>The 7th Pay Commission used a fitment factor of 2.57 and lifted the minimum basic from ₹7,000 to ₹18,000. A 2.57 repeat today is not the same thing: it would be applied to a basic that already carries 63% DA, so the real gain is smaller than the raw multiple suggests. That is why the honest output is a range.</p>
+<p>At 1.83 the implied real increase is about 12.3% on basic plus DA — the Axis and JPMorgan reading, close to the 14.3% real rise reported for the 7th CPC award. At 3.83 the increase is 135% on basic plus DA, which no brokerage models and which would roughly double the Centre's pay bill.</p>
+<p class="src">Sources: Axis Bank 2027 outlook via Moneycontrol, 22 December 2026; JPMorgan 2027 India outlook (26 November 2026) via Mint, 18 December 2026; NC-JCM demand via Mint, 13 December 2026; 7th CPC factor 2.57 and minimum basic ₹7,000→₹18,000, Mint, 18 December 2026.</p>
+
+<h2>The dates that decide the arrears</h2>
+<table>
+  <thead><tr><th>Event</th><th>Date</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Terms of reference approved by Cabinet</td><td>28 Oct 2025</td><td>Done</td></tr>
+    <tr><td>Commission constituted (Justice Ranjana Prakash Desai)</td><td>3 Nov 2025</td><td>Done</td></tr>
+    <tr><td>Report deadline — 18 months from constitution</td><td>3 May 2027</td><td>Fixed by resolution</td></tr>
+    <tr><td>Expected effective date of revised pay</td><td>1 Jan 2026</td><td>Indicated, not notified</td></tr>
+    <tr><td>Expected implementation</td><td>Oct 2027 (Axis) / Nov 2027 (JPMorgan) / Jul 2027 (Morgan Stanley)</td><td>Projection</td></tr>
+  </tbody>
+</table>
+<p class="src">Constitution and 18-month deadline: Ministry of Finance resolution dated 3 November 2025, restated in a Lok Sabha answer of 8 December 2025 (50.14 lakh employees, about 69 lakh pensioners). Implementation projections: Mint, 18 December 2026 and 21 December 2026; Moneycontrol, 22 December 2026.</p>
+
+<h2>Questions people ask</h2>
+<details><summary>Is 1.83 the fitment factor?</summary><p>No. It is a bank assumption. Axis Bank and JPMorgan both model 1.83; the government has announced nothing.</p></details>
+<details><summary>Will my salary double?</summary><p>Only at a factor near 2.0 measured against basic alone. Measured against basic plus 63% DA — which is what you actually take home now — 1.83 is a rise of about 12%.</p></details>
+<details><summary>When will the arrears be paid?</summary><p>After the report, the government's decision and the implementation order. If the effective date is 1 January 2026 and payment lands in October 2027, that is 21 months of arrears. Change the months box to test another date.</p></details>
+<details><summary>Does this work for pensioners?</summary><p>Yes. Enter your basic pension in the basic-pay box; the same factor is applied. Pension revision normally follows the pay revision, but the pension formula itself is still undecided.</p></details>
+<details><summary>What about state government employees?</summary><p>Separate pay commissions. Most states follow the Centre with a lag and with modifications, so this calculator does not apply to you.</p></details>
+
+<footer>
+  Arithmetic only. Not a pay advisory, not an official calculator, and not affiliated with the Ministry of Finance or the 8th Central Pay Commission. Every factor shown is labelled a projection or a demand. Built 23 December 2026 · SKM Studio.
+</footer>
+</div>
+
+<script>
+(function(){
+  var FACTORS=[
+    {f:1.83, who:"Axis Bank, JPMorgan", kind:"projection"},
+    {f:2.57, who:"7th CPC repeat", kind:"reference"},
+    {f:3.83, who:"NC-JCM staff side", kind:"demand"}
+  ];
+  var BANDS=[18000,25500,35400,44900,56100,67700,78800,90000,112200,144200];
+
+  function inr(n){
+    return "₹" + Math.round(n).toLocaleString("en-IN");
+  }
+  function pct(n){
+    return (n>=0?"+":"") + n.toFixed(2) + "%";
+  }
+
+  var el={
+    basic:document.getElementById("basic"),
+    da:document.getElementById("da"),
+    months:document.getElementById("months"),
+    rows:document.getElementById("rows"),
+    bandTable:document.getElementById("bandTable"),
+    kBasic:document.getElementById("kBasic"),
+    kGross:document.getElementById("kGross"),
+    kGain:document.getElementById("kGain"),
+    kArr:document.getElementById("kArr"),
+    formula:document.getElementById("formula")
+  };
+
+  function calc(basic, daPct, months){
+    var gross = basic * (1 + daPct/100);
+    var out = FACTORS.map(function(x){
+      var revised = basic * x.f;
+      var gain = revised - gross;
+      return {
+        f:x.f, who:x.who, kind:x.kind,
+        revised:revised,
+        gain:gain,
+        gainPct:(x.f/(1+daPct/100)-1)*100,
+        arrears:gain*months
+      };
+    });
+    return {gross:gross, rows:out};
+  }
+
+  function render(){
+    var basic = Math.max(0, Number(el.basic.value)||0);
+    var daPct = Math.max(0, Number(el.da.value)||0);
+    var months = Math.max(0, Math.round(Number(el.months.value)||0));
+    var r = calc(basic, daPct, months);
+
+    el.kBasic.textContent = inr(basic);
+    el.kGross.textContent = inr(r.gross);
+    el.kGain.textContent = inr(r.rows[0].gain);
+    el.kArr.textContent = inr(r.rows[0].arrears);
+
+    el.rows.textContent = "";
+    r.rows.forEach(function(row){
+      var tr=document.createElement("tr");
+      [ row.f.toFixed(2),
+        inr(row.revised),
+        inr(row.gain),
+        pct(row.gainPct),
+        inr(row.arrears),
+        row.who + " (" + row.kind + ")"
+      ].forEach(function(v,i){
+        var td=document.createElement("td");
+        td.textContent=v;
+        if(i===5){td.style.textAlign="left";td.style.fontSize="13px";td.style.color="#5b6780";}
+        tr.appendChild(td);
+      });
+      el.rows.appendChild(tr);
+    });
+
+    el.formula.textContent =
+      "How this is computed: revised basic = basic pay × fitment factor. " +
+      "Gain per month = revised basic − (basic pay × (1 + DA%)), because DA merges into the new basic. " +
+      "Gain % = factor ÷ (1 + DA%) − 1. Arrears = gain per month × " + months + " months. " +
+      "Worked example: ₹56,100 at 63% DA with a factor of 1.83 gives ₹56,100 × 1.83 = ₹1,02,663, against ₹56,100 × 1.63 = ₹91,443 today — a gain of ₹11,220 a month, +12.27%, and ₹2,35,620 over 21 months.";
+
+    el.bandTable.textContent="";
+    BANDS.forEach(function(b){
+      var gross=b*1.63;
+      var tr=document.createElement("tr");
+      var cells=[inr(b), inr(gross)];
+      FACTORS.forEach(function(x){
+        cells.push(inr(b*x.f));
+        cells.push(inr(b*x.f-gross));
+      });
+      cells.forEach(function(v,i){
+        var td=document.createElement("td");
+        td.textContent=v;
+        if(i%2===1 && i>0) td.style.color="#12704a";
+        tr.appendChild(td);
+      });
+      el.bandTable.appendChild(tr);
+    });
+  }
+
+  [el.basic,el.da,el.months].forEach(function(x){x.addEventListener("input",render);});
+  render();
+})();
+</script>
+</body>
+</html>

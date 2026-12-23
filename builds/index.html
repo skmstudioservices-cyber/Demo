@@ -1061,6 +1061,21 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/fog-train-risk-clock/meta.json">meta.json</a></p>
     </article>
     <article class="card">
+      <div class="card-head"><h2>8th Pay Commission calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">8th Pay Commission pay calculator — your revised basic pay at 1.83, 2.57 and 3.83, with arrears</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tool</code> &middot; tier T4 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>SKM-Studio</code> &rarr; <code>/tools/eighth-pay-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-26 &middot; hard stop 2027-05-03</dd></div>
+        <div><dt>Computes</dt><dd>gross_today = B*(1+DA/100); revised_basic = B*F; gain_month = revised_basic - gross_today; gain_pct = F/(1+DA/100)-1; arrears = gain_month*months. Defaults B=56100, DA=63, months=21; factors 1.83 (Axis/JPMorgan projection), 2.57 (7th CPC repeat), 3.83 (NC-JCM demand)</dd></div>
+        <div><dt>Sample</dt><dd>B=56100, DA=63%, F=1.83: gross today 56100*1.63=91443; revised 56100*1.83=102663; gain 11220/month = +12.27%; arrears over 21 months = 235620. At B=18000 the same factor gives 32940 against 29340, a gain of 3600/month</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/eighth-pay-calculator/">Open build</a>
+        <a href="/builds/tools/eighth-pay-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/eighth-pay-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/eighth-pay-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Gangasagar Mela 2027 — the leave-by board</h2><span class="pill">staging</span></div>
       <p class="concept">Gangasagar Mela 2027 — the near-me board: toilets, camps and the nearest railhead (toiletsnearme + railwaystationnearme)</p>
       <dl>

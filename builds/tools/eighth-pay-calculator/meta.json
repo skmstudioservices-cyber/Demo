@@ -1,0 +1,29 @@
+{
+  "slug": "eighth-pay-calculator",
+  "title": "8th Pay Commission calculator",
+  "concept": "8th Pay Commission pay calculator — your revised basic pay at 1.83, 2.57 and 3.83, with arrears",
+  "status": "staging",
+  "target_site": "SKM-Studio",
+  "target_url_path": "/tools/eighth-pay-calculator/",
+  "tier": "T4",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-23",
+  "publish_by": "2026-12-26",
+  "hard_stop": "2027-05-03",
+  "source_trend": "https://www.moneycontrol.com/news/business/8th-pay-commission-salary-hike-not-before-this-date-check-what-axis-bank-says-on-fitment-factor-arrears-and-more-14109330.html",
+  "source_date": "2026-12-22",
+  "formula": "gross_today = B*(1+DA/100); revised_basic = B*F; gain_month = revised_basic - gross_today; gain_pct = F/(1+DA/100)-1; arrears = gain_month*months. Defaults B=56100, DA=63, months=21; factors 1.83 (Axis/JPMorgan projection), 2.57 (7th CPC repeat), 3.83 (NC-JCM demand)",
+  "sample_run": "B=56100, DA=63%, F=1.83: gross today 56100*1.63=91443; revised 56100*1.83=102663; gain 11220/month = +12.27%; arrears over 21 months = 235620. At B=18000 the same factor gives 32940 against 29340, a gain of 3600/month",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift sections 1-8 into the SKM-Studio tools page as a standalone route, keep the warning block above the table, add FAQPage schema, and refresh on the day the commission reports (deadline 3 May 2027). Strip noindex on the production copy.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tool",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/eighth-pay-calculator/"
+}
