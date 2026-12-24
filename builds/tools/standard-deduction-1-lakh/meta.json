@@ -1,0 +1,30 @@
+{
+  "slug": "standard-deduction-1-lakh",
+  "title": "Standard deduction ₹1 lakh: what it saves at your salary, calculated",
+  "concept": "The standard deduction at ₹1 lakh — what it saves you at your salary, computed before Budget day (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/standard-deduction-1-lakh/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-25",
+  "publish_by": "2027-01-29",
+  "hard_stop": "2027-02-01",
+  "source_trend": "https://www.ndtvprofit.com/business/budget-2027-how-much-tax-youd-save-if-the-standard-deduction-hits-rs-1-lakh-income-wise-table-12498600",
+  "source_date": "2026-12-22",
+  "formula": "taxable = max(0, gross_salary - standard_deduction); slab_tax = sum over bands (new: 4/8/12/16/20/24 lakh at 0/5/10/15/20/25/30%; old: 2.5/5/10 lakh at 0/5/20/30%); new regime taxable<=12,00,000 -> tax_before_cess = slab_tax - min(slab_tax, 60000), taxable>12,00,000 -> tax_before_cess = min(slab_tax, taxable-12,00,000) (marginal relief); old regime taxable<=5,00,000 -> slab_tax - min(slab_tax,12500), else slab_tax; total = round(tax_before_cess*1.04); saving = total(ded 75,000 new / 50,000 old) - total(ded 1,00,000)",
+  "sample_run": "Gross ₹13,00,000, new regime, resident under 60, salary only. Today: taxable 13,00,000-75,000 = 12,25,000; slab tax 5%x4,00,000 (20,000) + 10%x4,00,000 (40,000) + 15%x25,000 (3,750) = 63,750; marginal relief caps at 12,25,000-12,00,000 = 25,000; cess 4% = 1,000; tax ₹26,000. Proposed: taxable 12,00,000; slab tax 60,000; rebate 60,000; tax ₹0. Saving ₹26,000. Zero-tax ceiling ₹12,75,000 -> ₹13,00,000. Weights: gross 1, deduction -1 on taxable, cess x1.04, rebate -min(slab,60000), marginal relief cap at excess over 12,00,000. Self-check on load: 15 of 15 published NDTV Profit rows (22 Dec 2026) recomputed exactly.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in the skmtools stack (Workers + D1) at /tools/standard-deduction-1-lakh/ keeping the design; take title, meta and schema from spec.md section 7; add the internal links from section 8; on 1 Feb 2027 within 24 hours re-label the page to the announced figure and keep the pre-Budget column dated; set status to promoted and record the live URL.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "notion_card": "https://app.notion.com/p/440d732a925f81b78b79c72a2e6914b0",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/standard-deduction-1-lakh/"
+}

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Standard deduction ₹1 lakh: what it saves at your salary, calculated | skmtools</title>
+<meta name="description" content="If the standard deduction rises from ₹75,000 to ₹1 lakh, a ₹13 lakh salary pays zero tax. Enter your salary: current and proposed tax side by side, on FY 2026-27 slabs. A pre-Budget recommendation, not a decision.">
+<style>
+:root{
+  --bg:#f4efe2; --surface:#fffdf4; --surface-2:#ebe4d0;
+  --ink:#1c2333; --dim:#5d6472; --rule:#d6cdb6; --rule-strong:#b3a888;
+  --seal:#9b2226; --seal-soft:#f2dcd8; --brass:#8a6a12; --brass-soft:#efe6c8;
+  --gain:#1c6b46; --gain-soft:#dcece1;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11151c; --surface:#181d26; --surface-2:#202733;
+    --ink:#e8e4d8; --dim:#98a0ad; --rule:#2b3340; --rule-strong:#3d4757;
+    --seal:#e07a6e; --seal-soft:#33201e; --brass:#d8b04a; --brass-soft:#2a2416;
+    --gain:#6fd09a; --gain-soft:#16281f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);opacity:.45}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 80px;position:relative}
+header{padding:42px 0 8px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
+h1{font:600 clamp(1.8rem,4.4vw,2.7rem)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--seal)}
+.sub{margin:0;max-width:68ch;color:var(--dim);font-size:1.03rem}
+.sub b{color:var(--ink);font-weight:600}
+.status{display:flex;gap:0;flex-wrap:wrap;margin:24px 0 0;border:1px solid var(--rule-strong);background:var(--surface)}
+.status div{flex:1 1 200px;padding:10px 14px;border-right:1px solid var(--rule);min-width:0}
+.status div:last-child{border-right:0}
+.status .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block}
+.status .v{font:600 13px/1.4 var(--mono);display:block;margin-top:3px}
+.rulebar{height:3px;background:var(--ink);margin:22px 0 0}
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px;margin:24px 0;box-shadow:3px 3px 0 var(--rule)}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  padding:10px 18px;border-bottom:1px solid var(--rule);background:var(--surface-2);
+  font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.panel-head span:last-child{letter-spacing:.04em;text-transform:none}
+.panel-body{padding:20px 18px}
+.controls{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:14px}
+label{display:block;font:600 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number],select{width:100%;padding:11px 12px;font:600 15px/1.2 var(--mono);color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule-strong);border-radius:2px}
+input[type=number]:focus,select:focus{outline:2px solid var(--brass);outline-offset:1px}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--seal)}
+.hint{font:11px/1.5 var(--mono);color:var(--dim);margin:8px 0 0}
+.savings{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-top:22px;
+  border-top:2px solid var(--ink);padding-top:20px}
+.bignum{font:700 clamp(2.2rem,7vw,3.6rem)/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--gain)}
+.bignum small{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.savetext p{margin:0 0 6px;font-size:1rem}
+.savetext p:last-child{margin:0}
+.savetext b{font-family:var(--mono);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule-strong);margin-top:20px}
+.col{border-right:1px solid var(--rule);min-width:0}
+.col:last-child{border-right:0}
+.col h3{margin:0;padding:10px 14px;font:600 10.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  background:var(--surface-2);border-bottom:1px solid var(--rule);color:var(--dim)}
+.col.now h3{color:var(--seal)}
+.col.next h3{color:var(--gain)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px dotted var(--rule);font-size:.92rem}
+.line:last-child{border-bottom:0}
+.line .n{font:600 13px/1.5 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.total{background:var(--surface-2);font-weight:600}
+.line.total .n{font-size:15px}
+.line.minus .n{color:var(--gain)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+caption{text-align:left;font:600 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 0 10px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong)}
+td.n,th.n{text-align:right;font:600 12.5px/1.5 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover td{background:var(--surface-2)}
+tr.me td{background:var(--brass-soft);box-shadow:inset 3px 0 0 var(--brass)}
+.tblwrap{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.slabtab{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:6px}
+.method{font-size:.95rem;color:var(--dim);max-width:74ch}
+.method code{font:12.5px/1.5 var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.method strong{color:var(--ink)}
+.selfcheck{font:600 12px/1.5 var(--mono);margin:12px 0 0;padding:10px 12px;border:1px dashed var(--rule-strong);background:var(--surface-2);color:var(--ink)}
+.selfcheck.ok{border-color:var(--gain);color:var(--gain)}
+.selfcheck.bad{border-color:var(--seal);color:var(--seal)}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:600 16px/1 var(--mono);color:var(--brass)}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;color:var(--dim);font-size:.95rem}
+ol.src{font-size:.86rem;color:var(--dim);padding-left:20px;margin:0}
+ol.src li{margin-bottom:7px;overflow-wrap:anywhere}
+ol.src a{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cta a{text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--ink);padding:12px 16px;border-radius:2px;color:var(--ink);background:var(--surface)}
+.cta a.primary{background:var(--seal);border-color:var(--seal);color:#fffdf4}
+.cta a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:16px;color:var(--dim);font-size:.85rem}
+footer a{color:var(--ink)}
+.warn{display:none;margin:12px 0 0;padding:9px 12px;border:1px solid var(--seal);background:var(--seal-soft);
+  color:var(--seal);font:600 12px/1.5 var(--mono)}
+@media(max-width:760px){.controls{grid-template-columns:1fr}.two{grid-template-columns:1fr}
+  .savings{grid-template-columns:1fr;gap:14px}.cols{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--rule)}.col:last-child{border-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">skmtools · pre-Budget 2027 arithmetic · 25 December 2026</p>
+  <h1>What does a <em>₹1 lakh</em> standard deduction save you?</h1>
+  <p class="sub">The standard deduction is <b>₹75,000</b> in the new tax regime and <b>₹50,000</b> in the old one (NDTV Profit, 22 Dec 2026). Industry bodies have asked for <b>₹1,00,000</b> in the Budget expected on <b>1 February 2027</b>. This is a <b>recommendation, not a government decision</b>. Enter your salary: the calculator runs the same FY 2026-27 slabs on both numbers and shows the difference.</p>
+  <div class="status">
+    <div><span class="k">Budget 2027-28</span><span class="v">Mon 1 Feb 2027 · expected, not notified</span></div>
+    <div><span class="k">Slabs used</span><span class="v">FY 2026-27, Finance Act 2026</span></div>
+    <div><span class="k">Cess</span><span class="v">4% health &amp; education</span></div>
+    <div><span class="k">Covers</span><span class="v">Salary only · resident · under 60</span></div>
+  </div>
+  <div class="rulebar"></div>
+</header>
+
+<section class="panel" aria-labelledby="calc-h">
+  <div class="panel-head"><span id="calc-h">Your numbers</span><span>nothing is sent anywhere — this page runs offline</span></div>
+  <div class="panel-body">
+    <div class="controls">
+      <div>
+        <label for="gross">Annual gross salary (₹)</label>
+        <input id="gross" type="number" min="0" max="10000000" step="1000" value="1300000" inputmode="numeric">
+        <input id="grossr" type="range" min="0" max="5000000" step="10000" value="1300000" aria-label="Annual gross salary slider">
+      </div>
+      <div>
+        <label for="regime">Tax regime</label>
+        <select id="regime">
+          <option value="new" selected>New regime (default)</option>
+          <option value="old">Old regime</option>
+        </select>
+        <p class="hint" id="dedhint">Current deduction: ₹75,000</p>
+      </div>
+      <div>
+        <label for="proposal">Proposed deduction</label>
+        <select id="proposal">
+          <option value="gt" selected>₹1,00,000 in both regimes (Grant Thornton Bharat)</option>
+          <option value="icai">₹1,00,000 new / ₹75,000 old (ICAI)</option>
+          <option value="custom">Enter my own number</option>
+        </select>
+        <p class="hint" id="prophint">Proposed: ₹1,00,000</p>
+      </div>
+    </div>
+    <div class="warn" id="warn">Taxable income is above ₹50 lakh: surcharge applies there and this calculator does not model it. The two totals below are still comparable, but not the final bill.</div>
+
+    <div class="savings">
+      <div class="bignum" id="saving"><small>You would save, a year</small>₹0</div>
+      <div class="savetext">
+        <p>At a gross salary of <b id="t-gross">₹13,00,000</b> under the <b id="t-regime">new</b> regime, tax today is <b id="t-now">₹26,000</b> and with a <b id="t-propded">₹1,00,000</b> standard deduction it would be <b id="t-next">₹0</b>.</p>
+        <p>The zero-tax salary ceiling moves from <b id="t-ceilnow">₹12,75,000</b> to <b id="t-ceilnext">₹13,00,000</b>.</p>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="col now">
+        <h3>Today · deduction <span id="h-nowded">₹75,000</span></h3>
+        <div id="lines-now"></div>
+      </div>
+      <div class="col next">
+        <h3>Proposed · deduction <span id="h-nextded">₹1,00,000</span></h3>
+        <div id="lines-next"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="work-h">
+  <div class="panel-head"><span id="work-h">The arithmetic, line by line</span><span>FY 2026-27 slabs · new regime default</span></div>
+  <div class="panel-body">
+    <div class="tblwrap">
+      <table id="work">
+        <caption id="workcap">Working for a ₹13,00,000 salary, new regime</caption>
+        <thead><tr><th>Step</th><th class="n">Today</th><th class="n">Proposed</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="method" id="worknote"></p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="table-h">
+  <div class="panel-head"><span id="table-h">Income-wise table</span><span>recomputed by this page from the slabs; source NDTV Profit, 22 Dec 2026</span></div>
+  <div class="panel-body">
+    <p class="method">The same two columns the papers published, recalculated live. Your row is highlighted when your salary matches one of these levels.</p>
+    <div class="tblwrap">
+      <table id="pubnew">
+        <caption>New regime · deduction ₹75,000 now vs ₹1,00,000 proposed</caption>
+        <thead><tr><th>Gross salary</th><th class="n">Tax now</th><th class="n">Tax with ₹1 lakh</th><th class="n">Saving</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="tblwrap" style="margin-top:22px">
+      <table id="pubold">
+        <caption>Old regime · deduction ₹50,000 now vs ₹1,00,000 proposed</caption>
+        <thead><tr><th>Gross salary</th><th class="n">Tax now</th><th class="n">Tax with ₹1 lakh</th><th class="n">Saving</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="selfcheck" id="selfcheck">Running self-check…</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="slab-h">
+  <div class="panel-head"><span id="slab-h">The slabs underneath</span><span>Finance Act 2026 · unchanged since Budget 2025</span></div>
+  <div class="panel-body two">
+    <div>
+      <table class="slabtab">
+        <caption>New regime (default)</caption>
+        <thead><tr><th>Total income</th><th class="n">Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Up to ₹4,00,000</td><td class="n">Nil</td></tr>
+          <tr><td>₹4,00,001 – ₹8,00,000</td><td class="n">5%</td></tr>
+          <tr><td>₹8,00,001 – ₹12,00,000</td><td class="n">10%</td></tr>
+          <tr><td>₹12,00,001 – ₹16,00,000</td><td class="n">15%</td></tr>
+          <tr><td>₹16,00,001 – ₹20,00,000</td><td class="n">20%</td></tr>
+          <tr><td>₹20,00,001 – ₹24,00,000</td><td class="n">25%</td></tr>
+          <tr><td>Above ₹24,00,000</td><td class="n">30%</td></tr>
+        </tbody>
+      </table>
+      <p class="method">Rebate: the whole slab tax, up to ₹60,000, while taxable income is ₹12,00,000 or less. Just above that line, marginal relief caps tax at the income above ₹12 lakh — it runs out at a taxable income of about ₹12,70,588.</p>
+    </div>
+    <div>
+      <table class="slabtab">
+        <caption>Old regime (resident, under 60)</caption>
+        <thead><tr><th>Total income</th><th class="n">Rate</th></tr></thead>
+        <tbody>
+          <tr><td>Up to ₹2,50,000</td><td class="n">Nil</td></tr>
+          <tr><td>₹2,50,001 – ₹5,00,000</td><td class="n">5%</td></tr>
+          <tr><td>₹5,00,001 – ₹10,00,000</td><td class="n">20%</td></tr>
+          <tr><td>Above ₹10,00,000</td><td class="n">30%</td></tr>
+        </tbody>
+      </table>
+      <p class="method">Rebate: up to ₹12,500 while taxable income is ₹5,00,000 or less, and no marginal relief — ₹5,00,001 of income pays the full slab tax. This calculator does not add 80C, HRA or other old-regime deductions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="method-h">
+  <div class="panel-head"><span id="method-h">Method</span><span>three lines, and the formula</span></div>
+  <div class="panel-body">
+    <p class="method">
+      <strong>taxable = gross salary − standard deduction.</strong> Slab tax is then charged band by band on the taxable income, the rebate is subtracted, and 4% health and education cess is added to what is left. In the new regime, when taxable income is above ₹12,00,000 the tax before cess is capped at the income above ₹12 lakh (marginal relief) whenever that is lower than the slab tax. Every rupee is computed in the browser; the page makes no network request. The page ignores surcharge, special-rate income such as capital gains, and every deduction other than the standard deduction.
+    </p>
+    <p class="method" style="margin-top:10px"><strong>The weights.</strong> Gross salary: weight 1 — each extra ₹1 of salary adds ₹1 to taxable income, taxed at the marginal slab rate (5% to 30%) plus 4% cess. Standard deduction: weight −1 on taxable income — each ₹1 of deduction removes ₹1 of taxable income. Cess: ×1.04 on the tax after rebate. Rebate: −min(slab tax, ₹60,000) at or below ₹12 lakh (new), −min(slab tax, ₹12,500) at or below ₹5 lakh (old). Marginal relief: tax before cess = min(slab tax, taxable − ₹12,00,000) when taxable is above ₹12 lakh, new regime only.</p>
+    <p class="method" style="margin-top:10px"><strong>Sample.</strong> Gross ₹13,00,000, new regime, today: taxable ₹12,25,000 → slab tax ₹20,000 + ₹40,000 + 15% of ₹25,000 = ₹63,750 → marginal relief caps it at ₹25,000 → cess ₹1,000 → <strong>₹26,000</strong>. With a ₹1,00,000 deduction: taxable ₹12,00,000 → slab tax ₹60,000 → rebate ₹60,000 → <strong>₹0</strong>. Saving: ₹26,000.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="faq-h">
+  <div class="panel-head"><span id="faq-h">Questions</span><span>the ones people type next</span></div>
+  <div class="panel-body">
+    <details open><summary>Will the standard deduction really become ₹1 lakh?</summary><p>No announcement has been made. ₹1,00,000 in both regimes is a recommendation by Grant Thornton Bharat (Upstox, 2 Dec 2026); ICAI proposed ₹1,00,000 in the new regime and ₹75,000 in the old one (Upstox, 17 Dec 2026). Budget 2027-28 is expected on 1 February 2027 but the date had not been notified as of 18 December 2026 (MF Analyser).</p></details>
+    <details><summary>At what salary would I pay zero tax?</summary><p>Today, a salaried person under 60 in the new regime with only salary income pays nothing up to a gross salary of ₹12,75,000 (₹12,00,000 taxable after the ₹75,000 deduction). With a ₹1,00,000 deduction that ceiling rises to ₹13,00,000 (Zee Business, 22 Dec 2026; Business Today, 1 Dec 2026).</p></details>
+    <details><summary>Why does a ₹25,000 bigger deduction save ₹26,000 at ₹13 lakh but only ₹3,900 at ₹14 lakh?</summary><p>Because of the rebate and marginal relief. At ₹13 lakh today the tax is capped at ₹25,000 plus cess; the extra ₹25,000 of deduction pulls taxable income to exactly ₹12,00,000, where the ₹60,000 rebate wipes the tax out. At ₹14 lakh the saving is simply ₹25,000 taxed at the 15% slab plus 4% cess: ₹3,900.</p></details>
+    <details><summary>Does the old regime gain more?</summary><p>In rupees, yes: the deduction would rise by ₹50,000 there against ₹25,000 in the new regime. At ₹15 lakh gross the saving is ₹15,600 in the old regime against ₹3,900 in the new one (NDTV Profit, 22 Dec 2026). The old regime also has no marginal relief, so crossing ₹5 lakh of taxable income costs the whole ₹12,500 rebate.</p></details>
+    <details><summary>Does this tell me which regime to pick?</summary><p>No. It is arithmetic on one deduction. It ignores 80C, HRA, home-loan interest and every other old-regime deduction, and it is not tax advice.</p></details>
+    <details><summary>Which slabs does the calculator use?</summary><p>The FY 2026-27 slabs, unchanged since Budget 2025 and carried into the Finance Act 2026: new regime 4/8/12/16/20/24 lakh with rates 0/5/10/15/20/25/30%, old regime 2.5/5/10 lakh with 0/5/20/30% (The Consulting Crew, 8 Sep 2026; Taxmann).</p></details>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="src-h">
+  <div class="panel-head"><span id="src-h">Sources</span><span>every figure carries a date</span></div>
+  <div class="panel-body">
+    <ol class="src">
+      <li>NDTV Profit, 22 December 2026 — “Budget 2027: How Much Tax You'd Save If The Standard Deduction Hits Rs 1 Lakh. Check Income-Wise Table”. <a href="https://www.ndtvprofit.com/business/budget-2027-how-much-tax-youd-save-if-the-standard-deduction-hits-rs-1-lakh-income-wise-table-12498600">ndtvprofit.com</a></li>
+      <li>Zee Business, 22 December 2026 — “Budget 2027: How much could households save if standard deduction rises to Rs 1 lakh?”. <a href="https://www.zeebiz.com/india/news-budget-2027-how-much-additional-money-could-households-save-if-standard-deduction-increases-to-rs-100000-407460">zeebiz.com</a></li>
+      <li>Upstox, 2 December 2026 — “Budget 2027: How raising the standard deduction to ₹1 lakh could benefit salaried taxpayers” (Grant Thornton Bharat recommendation). <a href="https://upstox.com/news/personal-finance/tax/budget-2027-how-raising-the-standard-deduction-to-1-lakh-could-benefit-salaried-taxpayers/article-204328/">upstox.com</a></li>
+      <li>Upstox, 17 December 2026 — “Budget 2027: Standard deduction of ₹1 lakh under new tax regime, ₹75,000 in old proposed by ICAI”. <a href="https://upstox.com/news/personal-finance/tax/budget-2027-standard-deduction-of-1-lakh-under-new-tax-regime-and-75000-in-old-proposed-by-icai-here-s-why/article-205232/">upstox.com</a></li>
+      <li>Business Today, 1 December 2026 — “Budget 2027: Rs 1 lakh standard deduction, Rs 3 lakh Section 80C limit on taxpayers' wishlist”. <a href="https://www.businesstoday.in/union-budget/story/budget-2027-rs-1-lakh-standard-deduction-rs-3-lakh-section-80c-limit-on-taxpayers-wishlist-570557-2026-12-01">businesstoday.in</a></li>
+      <li>The Consulting Crew, 8 September 2026 — “Income Tax Slabs FY 2026-27: New vs Old Regime”. <a href="https://www.theconsultingcrew.in/blog/income-tax-slabs-fy-2026-27">theconsultingcrew.in</a></li>
+      <li>Taxmann — “Old vs New Tax Regime for AY 2026-27: Slabs, Rebate &amp; Rules”. <a href="https://www.taxmann.com/post/blog/old-vs-new-tax-regime-ay-2026-27-slabs-rebate-rules">taxmann.com</a></li>
+      <li>The Economic Times, 10 December 2026 — Union Budget 2027-28 expected 1 February 2027. <a href="https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms">economictimes.indiatimes.com</a></li>
+      <li>MF Analyser, 18 December 2026 — “Budget 2027 Date: 1 February Expected but Not Yet Notified”. <a href="https://mfanalyser.com/news/budget-2027-date-february-1-what-happens-and-when">mfanalyser.com</a></li>
+    </ol>
+    <div class="cta">
+      <a class="primary" href="https://skm-lab.pages.dev/builds/">All SKM Lab builds</a>
+      <a href="https://skm-lab.pages.dev/">SKM Studio</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built 25 December 2026 for skmtools. Pre-Budget arithmetic on published slabs — a recommendation, not a government decision, and not tax advice. Nothing here is sent anywhere; view source to check the formula.
+</footer>
+</div>
+
+<script>
+(function(){
+  var NEW_SLABS=[[400000,0],[800000,5],[1200000,10],[1600000,15],[2000000,20],[2400000,25],[Infinity,30]];
+  var OLD_SLABS=[[250000,0],[500000,5],[1000000,20],[Infinity,30]];
+  var CURRENT={new:75000,old:50000};
+  function slabTax(t,slabs){var tax=0,prev=0;for(var i=0;i<slabs.length;i++){var cap=slabs[i][0],rate=slabs[i][1];if(t>prev){var amt=Math.min(t,cap)-prev;tax+=amt*rate/100;}prev=cap;}return tax;}
+  function compute(gross,regime,ded){
+    var taxable=Math.max(0,gross-ded), slab, rebate=0, relief=0, before;
+    if(regime==='new'){
+      slab=slabTax(taxable,NEW_SLABS);
+      if(taxable<=1200000){rebate=Math.min(slab,60000);before=slab-rebate;}
+      else {var excess=taxable-1200000;if(slab>excess){relief=slab-excess;before=excess;}else{before=slab;}}
+    } else {
+      slab=slabTax(taxable,OLD_SLABS);
+      if(taxable<=500000){rebate=Math.min(slab,12500);before=slab-rebate;} else {before=slab;}
+    }
+    var cess=before*0.04;
+    return {gross:gross,ded:ded,taxable:taxable,slab:slab,rebate:rebate,relief:relief,before:before,cess:cess,total:Math.round(before+cess)};
+  }
+  function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN');}
+  function el(id){return document.getElementById(id);}
+  function ceil(grossFn){var lo=0,hi=3000000;for(var i=0;i<50;i++){var mid=(lo+hi)/2;if(grossFn(mid)===0){lo=mid;}else{hi=mid;}}return Math.round(lo/100)*100;}
+
+  var PUB_NEW=[[1275000,0,0],[1300000,26000,0],[1350000,74100,52000],[1400000,81900,78000],[1500000,97500,93600],[2000000,192400,187200],[5000000,1099800,1092000]];
+  var PUB_OLD=[[550000,0,0],[600000,23400,0],[750000,54600,44200],[1000000,106600,96200],[1300000,195000,179400],[1500000,257400,241800],[2000000,413400,397800],[5000000,1349400,1333800]];
+
+  function fillPublished(tbodyId,rows,regime,cur,prop){
+    var tb=el(tbodyId).querySelector('tbody');tb.innerHTML='';
+    var gross=Number(el('gross').value)||0;
+    rows.forEach(function(r){
+      var a=compute(r[0],regime,cur), b=compute(r[0],regime,prop);
+      var tr=document.createElement('tr');
+      if(r[0]===gross){tr.className='me';}
+      tr.innerHTML='<td class="n">'+inr(r[0])+'</td><td class="n">'+inr(a.total)+'</td><td class="n">'+inr(b.total)+'</td><td class="n">'+inr(a.total-b.total)+'</td>';
+      tb.appendChild(tr);
+    });
+  }
+
+  function selfCheck(){
+    var bad=0,tot=0;
+    PUB_NEW.forEach(function(r){tot++;var a=compute(r[0],'new',75000).total,b=compute(r[0],'new',100000).total;if(a!==r[1]||b!==r[2]){bad++;}});
+    PUB_OLD.forEach(function(r){tot++;var a=compute(r[0],'old',50000).total,b=compute(r[0],'old',100000).total;if(a!==r[1]||b!==r[2]){bad++;}});
+    var box=el('selfcheck');
+    box.className='selfcheck '+(bad===0?'ok':'bad');
+    box.textContent=(tot-bad)+' of '+tot+' published rows (NDTV Profit, 22 Dec 2026) recomputed exactly by this page'+(bad?'; '+bad+' differ':'')+'.';
+  }
+
+  function lines(now,label,cls){
+    var h='';
+    function line(k,v,extra){h+='<div class="line '+(extra||'')+'"><span>'+k+'</span><span class="n">'+v+'</span></div>';}
+    line('Gross salary',inr(now.gross));
+    line('Standard deduction','−'+inr(now.ded),'minus');
+    line('Taxable income',inr(now.taxable));
+    line('Slab tax',inr(now.slab));
+    if(now.rebate>0) line('Rebate','−'+inr(now.rebate),'minus');
+    if(now.relief>0) line('Marginal relief','−'+inr(now.relief),'minus');
+    line('Cess 4%',inr(now.cess));
+    line('Tax payable',inr(now.total),'total');
+    return h;
+  }
+
+  function work(now,next){
+    var tb=el('work').querySelector('tbody');tb.innerHTML='';
+    var steps=[
+      ['Gross salary',inr(now.gross),inr(next.gross)],
+      ['Standard deduction',inr(now.ded),inr(next.ded)],
+      ['Taxable income',inr(now.taxable),inr(next.taxable)],
+      ['Slab tax',inr(now.slab),inr(next.slab)],
+      ['Rebate',inr(now.rebate),inr(next.rebate)],
+      ['Marginal relief',inr(now.relief),inr(next.relief)],
+      ['Tax after rebate',inr(now.before),inr(next.before)],
+      ['Cess 4%',inr(now.cess),inr(next.cess)],
+      ['Tax payable',inr(now.total),inr(next.total)]
+    ];
+    steps.forEach(function(s){var tr=document.createElement('tr');tr.innerHTML='<td>'+s[0]+'</td><td class="n">'+s[1]+'</td><td class="n">'+s[2]+'</td>';tb.appendChild(tr);});
+  }
+
+  function render(){
+    var gross=Math.max(0,Number(el('gross').value)||0);
+    var regime=el('regime').value;
+    var proposal=el('proposal').value;
+    var prop=100000;
+    if(proposal==='icai'){prop=regime==='new'?100000:75000;}
+    if(proposal==='custom'){prop=(typeof window.__custom==='number'&&window.__custom>=0&&window.__custom<=500000)?window.__custom:100000;}
+    var cur=CURRENT[regime];
+    var now=compute(gross,regime,cur), next=compute(gross,regime,prop);
+
+    el('dedhint').textContent='Current deduction: '+inr(cur);
+    el('prophint').textContent='Proposed: '+inr(prop);
+    el('warn').style.display=(now.taxable>5000000)?'block':'none';
+
+    el('saving').innerHTML='<small>You would save, a year</small>'+inr(now.total-next.total);
+    el('t-gross').textContent=inr(gross);
+    el('t-regime').textContent=regime==='new'?'new':'old';
+    el('t-now').textContent=inr(now.total);
+    el('t-propded').textContent=inr(prop);
+    el('t-next').textContent=inr(next.total);
+    el('h-nowded').textContent=inr(cur);
+    el('h-nextded').textContent=inr(prop);
+
+    el('lines-now').innerHTML=lines(now);
+    el('lines-next').innerHTML=lines(next);
+
+    var cn=ceil(function(g){return compute(g,regime,cur).total;});
+    var cnn=ceil(function(g){return compute(g,regime,prop).total;});
+    el('t-ceilnow').textContent=inr(cn);
+    el('t-ceilnext').textContent=inr(cnn);
+
+    el('workcap').textContent='Working for a '+inr(gross)+' salary, '+(regime==='new'?'new':'old')+' regime';
+    work(now,next);
+    el('worknote').innerHTML='Cess is 4% of the tax after rebate'+(regime==='new'?' and marginal relief':'')+'. In the old regime there is no marginal relief, so the rebate of up to ₹12,500 disappears the moment taxable income crosses ₹5,00,000. Surcharge above ₹50 lakh taxable is not modelled.';
+
+    fillPublished('pubnew',PUB_NEW,'new',75000,100000);
+    fillPublished('pubold',PUB_OLD,'old',50000,100000);
+    selfCheck();
+  }
+
+  el('gross').addEventListener('input',function(){el('grossr').value=Math.min(5000000,Math.max(0,Number(el('gross').value)||0));render();});
+  el('grossr').addEventListener('input',function(){el('gross').value=el('grossr').value;render();});
+  el('regime').addEventListener('change',render);
+  el('proposal').addEventListener('change',function(){
+    if(this.value==='custom'){var v=prompt('Proposed standard deduction in rupees (e.g. 125000):','100000');if(v!==null){v=Number(v);if(v>=0&&v<=500000){window.__custom=v;}else{window.__custom=100000;}}else{window.__custom=100000;}}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
