@@ -1,6 +1,6 @@
 # The Rs 2.85 lakh crore liquidity hole - the explainer nobody searches for (banksnearme)
 
-**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T1 · **Window:** 10 days
+**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 2/10 · **Tier:** T1 · **Window:** 10 days
 **Notion card:** https://app.notion.com/p/43ad732a925f81ed9067dc22c889acb9
 **Source trend:** https://www.phonepeinvest.com/buzz/share-market-today (2026-12-17)
 
@@ -68,3 +68,7 @@ Verdict unchanged: nobody searches for a liquidity deficit. The numbers are a re
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Re-scored 24 December 2026 — revival 2/10
+
+Deficit ₹3.4 lakh crore as of 21 December 2026, the widest since March 2010 on a Bloomberg Economics index (Business Standard, ThePrint, BusinessToday, 22 Dec 2026), widened from ₹2.85 lakh crore on 16 December; the RBI offered up to ₹5.5 lakh crore through VRRs and the weighted average call rate was 6.15% on 23 December against a 6.00% repo (Indian Express, 24 Dec 2026). The number got bigger; the demand did not. Score 22 → 24.
