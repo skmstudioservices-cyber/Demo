@@ -1174,9 +1174,9 @@ footer a{color:var(--accent);text-decoration:none}
       <dl>
         <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
         <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/gold-loan-ltv-rescue/</code></dd></div>
-        <div><dt>Window</dt><dd>publish by 2026-12-12 &middot; hard stop 2027-01-20</dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2027-02-19</dd></div>
         <div><dt>Computes</dt><dd>cap = 0.85 if loan &lt;= 250000, 0.80 if loan &lt;= 500000, else 0.75 (RBI para 19, one slab for the whole loan). basis = outstanding loan, or total repayable at maturity for a bullet loan (para 6(v)). ltv = basis / collateral_value. required_collateral = basis / cap. extra_collateral = required_collateral - collateral_value. prepayment = basis - (cap x collateral_value). extra_grams = extra_collateral / (rate_per_10g / 10). Every input enters at weight 1.0; no scaling, no scoring, no weighting.</dd></div>
-        <div><dt>Sample</dt><dd>Outstanding 200000, collateral today 180000, cap 85%: ltv = 200000/180000 = 111.1%; required = 200000/0.85 = 235294; extra collateral = 235294-180000 = 55294; prepayment = 200000-(0.85x180000) = 47000; extra gold at 12658.50/g = 55294/12658.50 = 4.37 g</dd></div>
+        <div><dt>Sample</dt><dd>Outstanding 200000, collateral today 180000, rate 128081 per 10 g (All India Bullion 999, 23 Dec 2026), cap 85%: ltv = 200000/180000 = 111.1%; required = 200000/0.85 = 235294.12, printed 2,35,295; extra collateral = 55294.12, printed 55,295; prepayment = 200000-(0.85x180000) = 47000; per gram 12808.10; extra gold = 55294.12/12808.10 = 4.32 g. Refreshed 24 Dec 2026, score 40.</dd></div>
       </dl>
       <p class="links"><a class="primary" href="/builds/tools/gold-loan-ltv-rescue/">Open build</a>
         <a href="/builds/tools/gold-loan-ltv-rescue/spec.md">Spec</a>
