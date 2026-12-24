@@ -71,9 +71,6 @@ Not at the original URL. The full quoted passage is reproduced in The Verge's re
 **How long does a statement stay quotable?**
 On the ledger's arithmetic, the recency term is gone at 60 days and the withdrawal term never comes back. A withdrawn sentence keeps its zero on the heaviest weight for as long as it is withdrawn, however many outlets carried it.
 
-**Does this mean my traffic is falling?**
-This page does not measure your traffic. It records what Google has said, with dates, and scores how safe each statement is to quote. Your own numbers come from your own analytics.
-
 ---
 
 *Sources: TechCrunch, Sarah Perez, 21 December 2026 — techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/ · The Verge, Jess Weatherbed, 22 December 2026 — theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites. Quotes are reproduced as those outlets published them. This is a dated record of what was said, not legal or SEO advice.*
