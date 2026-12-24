@@ -1,59 +1,61 @@
-# NSE and BSE 2027 trading holiday list — the circular lands this month and nobody has dated it (UNCONFIRMED)
+# NSE and BSE 2027 trading holiday list — the circular landed on 22 December: 10 weekday holidays, and still no finance host (NEW NICHE, PARK)
 
-**Verdict given:** WEAK · **Notion score:** 24/45 · **Revival score:** 5/10
-**Tier:** T3 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 30 days
-**Fate:** Build at the window
+**Verdict given:** PARK · **Notion score:** 31/45 · **Revival score:** 7/10
+**Tier:** T3 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 60 days
 
 ## Where it would live
 
-NEW NICHE — markets.
+NEW NICHE — markets. banksnearme has the holiday-calendar habit but a bank-holiday audience does not search for NSE closures.
 
 ## What it is
 
-The 2027 NSE and BSE trading-holiday table, ICS feed and 'market open today' line, published the day the circular lands.
+The confirmed 2027 NSE and BSE trading-holiday table, an ICS feed and a 'market open today' line. Ten weekday closures: 26 Jan, 10 Mar, 22 Mar, 26 Mar, 14 Apr, 15 Apr, 19 Apr, 17 May, 16 Jun, 29 Oct (Diwali Laxmi Pujan, with Muhurat trading that day). Nine more fall on a weekend: 6 Mar, 1 May, 15 Aug, 4 Sep, 2 Oct, 9 Oct, 30 Oct, 14 Nov, 25 Dec. Currency-derivative closures differ (14 weekdays); settlement holidays 19 Feb, 1 Apr, 7 Apr, 20 May 2027.
 
 ## How it builds
 
-NSE publishes its trading-holiday circular for the following year in mid-to-late December. As of 4 December 2026 no 2027 circular exists and BSE's own trading-holidays page still shows only the 2026 list, yet several sites already publish '2027 lists' built from the DoPT holiday memorandum. The first page to quote the actual circular owns the query for a year.
-
-One table with a confirmed/tentative column, an 'is the market open today' line at the top, and a 12-month ICS file. 4 hours, mostly data entry once the circular is out.
+Transcribe the three NSE circulars and the BSE notice into one table with the circular number and date per row, an 'is the market open today' line at the top, and a 12-month ICS file. 4 hours.
 
 **Effort:** about 4 hours.
 
 ## How it makes money
 
-None. A holiday calendar is a trust asset, not a conversion asset; it earns links and brand, not revenue.
+None. No portfolio site is a markets site; banksnearme's bank-holiday pages carry a different audience. PARK until a finance-adjacent site exists; the ICS feed and the 'market open today' line are the reusable part.
 
 ## Pros
 
 - Guaranteed annual recurrence with a hard, sourced date — the strongest T3 shape there is
-- Every competing page right now is a guess, which is a visible weakness to beat
-- The ICS file is a genuine utility no news site bothers to ship
+- The official circulars are out (22 Dec 2026), so the data is free and exact
+- The ICS file and the 'market open today' line are utilities no news site ships
 
 ## Cons
 
 - No host site: angle fit 2/5
-- The publish date is UNCONFIRMED — NSE has not said when the circular lands, so the card cannot carry a due date
-- Three of the dates (Holi, Muharram, Bakri Id) move on moon sighting even after publication
+- Every finance outlet ran the same table on 22 December, so the link magnet is capped
+- BSE's notice reserves the right to change any date by a later circular, and NSE added 15 January 2026 three days ahead
+- Moon-sighting holidays (Id-Ul-Fitr, Bakri Id, Muharram) can move
 
 ## The fix — what would make it worth building
 
-Ship it only if a finance-adjacent site exists by 15 December 2026, and ship it as the ICS plus a 'last checked' stamp rather than as an article. Otherwise re-score in December 2027, when the identical window opens.
+Build only when a finance-adjacent domain exists; ship the ICS plus the 'market open today' line rather than an article. Re-score on 1 December 2027, when the 2028 circular lands and the identical window opens.
 
 ## As a reusable asset
 
-A 'market open today' widget plus ICS feed that any future finance site can embed on day one.
+A 'market open today' widget plus a 12-month ICS feed that any future finance site can embed on day one.
 
-**Reusable as:** A 'market open today' widget plus ICS feed that any future finance site can embed on day one.
+**Reusable as:** A 'market open today' widget plus a 12-month ICS feed that any future finance site can embed on day one.
 
-**Revisit after:** 2026-12-15 — the day NSE's 2027 circular is expected, per Pocketful (1 December 2026)
+**Revisit after:** 2027-12-01 — when NSE's 2028 trading-holiday circular lands
+
+## Revival score
+
+7 — up from 5. The blocker was the unconfirmed date and it is gone: NSE circulars NSE/CMTR/78111, NSE/FAOP/78112 and NSE/CD/78114 and BSE notice 20261222-8, all dated 22 Dec 2026, publish 10 weekday trading holidays for 2027 (against 16 in 2026) and nine more that fall on a weekend. What still blocks it is the host: no portfolio site is a markets site, and every finance outlet ran the same table on 22 December. Build the day a finance-adjacent domain exists.
 
 ## Carried from the Notion card
 
-- **Compact keywords:** nse holidays 2027 · stock market holidays 2027 · bse trading holiday list 2027 · is the stock market open on 26 january 2027. Demand evidence: none. No volume figure was obtained from a named source this run, so none is printed.
-- **Data needed:** The date is UNCONFIRMED: NSE has not published its 2027 trading-holiday circular; Pocketful (1 December 2026) and Niftyscanner both state it is due in December 2026, mid-to-late month. Tentative list to reconcile on the day: 26 Jan, 10 Mar, 22 Mar (Holi; the central list says 23 March), 26 Mar, 14 Apr, 15 Apr, 19 Apr, 17 May, 15 or 16 Jun, 29 Oct — Pocketful, 1 December 2026, built from the DoPT 2027 holiday memorandum dated 16 July 2026.
-- **Risk line:** Medium. Every tentative list disagrees on Holi, Muharram and Mahavir Jayanti; publishing a guessed calendar as fact is the one failure that gets a finance page distrusted permanently. Label UNCONFIRMED until NSE's circular is quoted. Risk 4/5.
-- **Source trend:** https://www.pocketful.in/blog/personal-finance/stock-market-holidays-2027/
+- **Compact keywords:** "nse holidays 2027" | "stock market holidays 2027" | "bse trading holiday list 2027" | "is the stock market open on 26 january 2027" | "muhurat trading 2027 date" | "share market holiday list 2027 pdf". Demand evidence: Google Trends India, 24 Dec 2026, shows "nse" at 5,000+ searches (third-party estimate, glyphsignal.com / Google Trends IN, 24 Dec 2026). No keyword-tool volume obtained; do not quote one.
+- **Data needed:** CONFIRMED 24 Dec 2026. NSE circulars NSE/CMTR/78111 (capital market), NSE/FAOP/78112 (F&O), NSE/CD/78114 (currency derivatives) and BSE notice 20261222-8, all dated 22 December 2026. Ten weekday holidays in 2027, down from 16 in 2026: 26 Jan, 10 Mar, 22 Mar, 26 Mar, 14 Apr, 15 Apr, 19 Apr, 17 May, 16 Jun, 29 Oct (Muhurat trading that day, timings to be notified). Nine more fall on a weekend: 6 Mar, 1 May, 15 Aug, 4 Sep, 2 Oct, 9 Oct, 30 Oct, 14 Nov, 25 Dec. Currency-derivative closures differ (14 weekdays); settlement holidays 19 Feb, 1 Apr, 7 Apr, 20 May 2027 (NCL/CMPT/78129). Sources: nseindia.in circulars page; comparestockbroker.in (updated 23 Dec 2026); NDTV Profit, 22 Dec 2026.
+- **Risk line:** Medium-low now that the circular is out. Quote the circular number and date beside every date. Say the list can be amended by a later circular (BSE's own notice says so, and NSE added 15 January 2026 three days ahead). Moon-sighting holidays (Id-Ul-Fitr, Bakri Id, Muharram) can move. Do not republish the DoPT tentative list.
+- **Source trend:** https://www.nseindia.in/resources/exchange-communication-circulars
 - **Notion card:** https://app.notion.com/p/42cd732a925f8125ba62c826b6b7a7fa
 
 ---
