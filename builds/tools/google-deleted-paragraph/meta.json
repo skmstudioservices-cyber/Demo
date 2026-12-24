@@ -1,0 +1,32 @@
+{
+  "slug": "google-deleted-paragraph",
+  "title": "Google said far fewer people click through. Then it deleted the post.",
+  "concept": "Google's deleted paragraph — the four sentences Google Cloud removed on 21 December, dated, and what they mean for an Indian site's clicks (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/google-deleted-paragraph/",
+  "tier": "T1",
+  "score": 40,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-24",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2027-01-31",
+  "source_trend": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+  "source_date": "2026-12-21",
+  "formula": "CRS = 40*W + 20*(min(n,3)/3) + 20*P + 20*max(0, 1 - age/60). W = 1 if the statement is still standing, 0 if withdrawn. n = independent outlets carrying it (capped at 3). P = 1 if readable at source, 0.5 if only via a press report or archive, 0 if no readable copy survives. age = days from the statement's own date to the publish date; the recency term reaches zero at 60 days.",
+  "sample_run": "Statement 'Far fewer people click through to see the source.' (Google Cloud blog, 15 Dec 2026, withdrawn 21 Dec 2026), publish date 2026-12-24, age 9 days. CRS = 40*0 + 20*(3/3) + 20*0.5 + 20*max(0, 1-9/60) = 0 + 20 + 10 + 17.0 = 47.0/100 -> 'Quote only if you also say it was withdrawn.' Second run, Google spokesperson statement of 21 Dec 2026 (live, n=2, P=1, age 3): 40 + 13.33 + 20 + 19.0 = 92.3/100. Re-run through the page's own compute() in Node on 2026-12-24 (47.0, 92.3333, liveDays 6) and matched against an independent Python run.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "design": "designs/layouts/google-deleted-paragraph/",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/google-deleted-paragraph/",
+  "notion_card": "https://app.notion.com/p/440d732a925f813ea945f11a950562e4",
+  "promote": "Move index.html to skmtools /google-deleted-paragraph/, drop the noindex meta, add the Article + FAQPage JSON-LD from spec.md section 6, point the CTA at the AI-visibility audit with ?src=deleted-paragraph, add the URL to sitemap.xml and llms.txt, cross-link from /ai-search-click-loss/, /ai-click-haircut/ and the audit page, add a Wayback capture of the deleted post so P can move from 0.5 to 1.0, and refresh the ledger's dates on every Google statement.",
+  "data_note": "All quotes are read from two articles fetched on 24 December 2026: TechCrunch (Sarah Perez, 21 Dec 2026) and The Verge (Jess Weatherbed, 22 Dec 2026). The deleted post is no longer on the Google Cloud blog; its text is reproduced by The Verge. No keyword-volume figure is printed — no keyword tool was authorised on this run. Outlet counts are capped at 3 by the formula, so the exact count above 3 does not change the score.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

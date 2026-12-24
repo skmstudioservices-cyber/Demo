@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google deleted its own AI-search admission — statement ledger and citation score | SKM Lab</title>
+<meta name="description" content="On 15 December 2026 Google Cloud published a blog post saying &quot;far fewer people click through to see the source&quot;. On 21 December 2026 the post was gone. A dated quote ledger, and a citation score you can run on any of the sentences before you quote it.">
+<link rel="canonical" href="https://skm-lab.pages.dev/builds/tools/google-deleted-paragraph/">
+<style>
+:root{
+  --ground:#e7ddc6; --card:#fbf6e8; --card-2:#f2e9d4; --ink:#211b12; --dim:#6b5f4c;
+  --rule:#cdbf9f; --rule-hard:#a8977a; --gone:#8c2f1e; --gone-soft:#f0d9d0;
+  --live:#2c5f3f; --live-soft:#dceadf; --cite:#2b4a6f; --cite-soft:#dde6ef;
+  --display:"Bodoni MT","Didot","Hoefler Text","Playfair Display",Georgia,serif;
+  --body:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#17150f; --card:#201d15; --card-2:#2a2619; --ink:#efe6d2; --dim:#a99d84;
+    --rule:#3a3425; --rule-hard:#4d4531; --gone:#e08a72; --gone-soft:#3a221c;
+    --live:#7fc09a; --live-soft:#1e3227; --cite:#8fb2d8; --cite-soft:#1d2a38;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.62;
+  background-image:linear-gradient(90deg,rgba(90,70,40,.045) 1px,transparent 1px);background-size:34px 100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cite)}
+.masthead{padding:34px 0 0;border-bottom:2.5px solid var(--ink)}
+.mast-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.05rem,5.6vw,3.5rem);line-height:1.04;letter-spacing:-.018em;margin:14px 0 16px;max-width:19ch}
+.sub{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0 0 22px}
+.stamp{flex:0 0 auto;margin-top:20px;border:2px solid var(--gone);color:var(--gone);border-radius:3px;padding:10px 14px;transform:rotate(-3.2deg);
+  font:700 11px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;opacity:.86}
+.stamp b{display:block;font-size:15px;letter-spacing:.06em;margin-top:3px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-hard);border-bottom:1px solid var(--rule-hard);margin:0 0 4px}
+.strip div{padding:14px 14px 12px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:600 1.5rem/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.strip span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+section{margin-top:44px}
+.shead{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:18px}
+.snum{font:700 11px/1 var(--mono);color:var(--gone);letter-spacing:.1em}
+.shead h2{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+.shead .tag{margin-left:auto;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+p{margin:0 0 14px}
+.lede{font-size:1.02rem;max-width:70ch}
+.quote-row{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--rule-hard);padding:16px 18px;margin-bottom:12px}
+.quote-row.gone{border-left-color:var(--gone)}
+.quote-row.live{border-left-color:var(--live)}
+.quote-row q{font-family:var(--display);font-size:1.16rem;line-height:1.4;display:block;quotes:"\201C" "\201D"}
+.quote-row .meta{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.quote-row .meta em{font-style:normal;color:var(--ink)}
+.badge{display:inline-block;padding:3px 7px;border-radius:2px;font:700 9.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.badge.gone{background:var(--gone-soft);color:var(--gone)}
+.badge.live{background:var(--live-soft);color:var(--live)}
+.badge.cite{background:var(--cite-soft);color:var(--cite)}
+
+.checker{display:grid;grid-template-columns:330px 1fr;gap:0;border:1px solid var(--ink);background:var(--card)}
+.checker .inputs{background:var(--card-2);border-right:1px solid var(--rule-hard);padding:18px 18px 20px}
+.checker .outputs{padding:18px 20px 20px}
+@media (max-width:860px){.checker{grid-template-columns:1fr}.checker .inputs{border-right:0;border-bottom:1px solid var(--rule-hard)}}
+label{display:block;font:600 9.8px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+select,input[type=date]{width:100%;font:15px/1.4 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--rule-hard);border-radius:2px;padding:9px 10px;margin-bottom:16px}
+select:focus,input:focus{outline:2px solid var(--cite);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--dim);margin:-10px 0 16px}
+button{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--ground);border:0;padding:11px 14px;border-radius:2px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule-hard);margin-left:8px}
+.hero{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:14px}
+.hero .num{font:600 clamp(2.6rem,7vw,3.9rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.hero .num .of{font-size:.36em;color:var(--dim);letter-spacing:0}
+.verdict{font-family:var(--display);font-size:1.16rem;line-height:1.3;padding-bottom:6px}
+.v-live{color:var(--live)} .v-mid{color:var(--cite)} .v-gone{color:var(--gone)}
+.out{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:.94rem;padding:9px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.out b{font:600 .95rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.out small{display:block;color:var(--dim);font-size:.79rem;margin-top:2px}
+.work{margin-top:14px;background:var(--card-2);border-left:3px solid var(--cite);padding:12px 14px;font:12.6px/1.65 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.work .ln{display:block}
+.work .tot{border-top:1px solid var(--rule-hard);margin-top:6px;padding-top:6px;display:block}
+table{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--card);border:1px solid var(--rule)}
+caption{text-align:left;font:600 9.8px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:0 0 8px}
+th{text-align:left;font:600 9.8px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-hard);padding:10px 12px;vertical-align:bottom}
+td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.d{font:600 .8rem/1.4 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cite)}
+td.q{font-family:var(--display);font-size:1.02rem}
+.tw{overflow-x:auto}
+.method{background:var(--card);border:1px solid var(--rule);padding:18px 20px}
+.method code{font:12.8px/1.7 var(--mono);background:var(--card-2);padding:2px 5px;border-radius:2px;display:inline-block}
+.weights{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule-hard);margin-top:14px}
+.weights div{padding:12px 12px 14px;border-right:1px solid var(--rule)}
+.weights div:last-child{border-right:0}
+.weights b{display:block;font:600 1.5rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.weights span{display:block;font:600 9.5px/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.weights p{font-size:.8rem;color:var(--dim);margin:6px 0 0}
+@media (max-width:640px){.weights{grid-template-columns:repeat(2,1fr)}.weights div:nth-child(2){border-right:0}.weights div:nth-child(1),.weights div:nth-child(2){border-bottom:1px solid var(--rule)}.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(2){border-right:0}.strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--rule)}}
+details{background:var(--card);border:1px solid var(--rule);padding:0;margin-bottom:8px}
+summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:.97rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font:700 1rem/1 var(--mono);color:var(--gone)}
+details[open] summary::before{content:"– "}
+details .body{padding:0 16px 14px;color:var(--ink);font-size:.94rem}
+.cta{background:var(--ink);color:var(--ground);padding:22px 24px;border-radius:2px;margin-top:16px}
+.cta h3{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0 0 8px;line-height:1.2}
+.cta p{color:var(--ground);opacity:.82;margin:0 0 14px;max-width:60ch;font-size:.95rem}
+.cta a{display:inline-block;background:var(--ground);color:var(--ink);text-decoration:none;font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 15px;border-radius:2px}
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule-hard);margin-top:14px}
+.limits div{padding:14px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.9rem}
+.limits div:nth-child(2n){border-right:0}
+.limits div:nth-last-child(-n+2){border-bottom:0}
+.limits h4{margin:0 0 6px;font:700 9.8px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gone)}
+@media (max-width:640px){.limits{grid-template-columns:1fr}.limits div{border-right:0}}
+.selftest{margin-top:18px;background:var(--card-2);border:1px solid var(--rule);padding:12px 14px;font:12px/1.7 var(--mono);color:var(--dim)}
+.selftest .pass{color:var(--live)} .selftest .fail{color:var(--gone)}
+footer{margin-top:44px;border-top:1px solid var(--rule-hard);padding-top:16px;font-size:.85rem;color:var(--dim)}
+footer a{color:var(--cite)}
+.src{font-size:.82rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <div class="kicker">Statement ledger &middot; skmtools &middot; updated 24 December 2026</div>
+      <h1>Google said far fewer people click through. Then it deleted the post.</h1>
+      <p class="sub">A Google Cloud blog post published on 15 December 2026 said AI answer engines mean &ldquo;far fewer people click through to see the source&rdquo;. The post was gone by 21 December 2026. Here are the sentences, the dates, and the other things Google has said about click volume &mdash; plus a score you can run on any sentence before you quote it.</p>
+    </div>
+    <div class="stamp">Removed<b>21 Dec 2026</b></div>
+  </div>
+  <div class="strip">
+    <div><b>15 Dec</b><span>Published</span></div>
+    <div><b>6 days</b><span>It stayed up</span></div>
+    <div><b>47/100</b><span>Citation score of the quote today</span></div>
+    <div><b>4</b><span>Dated Google positions on clicks</span></div>
+  </div>
+</header>
+
+<section id="ledger">
+  <div class="shead"><span class="snum">01</span><h2>What the post said, and when it disappeared</h2><span class="tag">Verbatim</span></div>
+  <p class="lede">The sentences below are reproduced as The Verge published them on 22 December 2026, in its report on the now-removed post. The bylines on the post were Vinod Muralidhar and Mike Hansen of Google Cloud, per The Verge.</p>
+
+  <div class="quote-row gone">
+    <q>For twenty-five years, the contract between websites and crawlers was simple: a bot indexes your HTML, ranks it against competitors, and hands a human ten blue links to click. That was SEO.</q>
+    <div class="meta"><span class="badge gone">Withdrawn</span><span>Published <em>15 Dec 2026</em></span><span>Gone <em>21 Dec 2026</em></span><span>Lived <em>6 days</em></span></div>
+  </div>
+  <div class="quote-row gone">
+    <q>That contract is breaking.</q>
+    <div class="meta"><span class="badge gone">Withdrawn</span><span>Published <em>15 Dec 2026</em></span><span>Gone <em>21 Dec 2026</em></span><span>Lived <em>6 days</em></span></div>
+  </div>
+  <div class="quote-row gone">
+    <q>Far fewer people click through to see the source. If those crawlers can&rsquo;t parse your page, your product or your content doesn&rsquo;t make it into the response. There&rsquo;s no ranking penalty to notice. You&rsquo;re just absent.</q>
+    <div class="meta"><span class="badge gone">Withdrawn</span><span>Published <em>15 Dec 2026</em></span><span>Gone <em>21 Dec 2026</em></span><span>Lived <em>6 days</em></span></div>
+  </div>
+  <div class="quote-row live">
+    <q>This post was written by our Cloud Networking team for customers focused on specific AI agent crawling use cases, but it was framed too broadly and didn&rsquo;t reflect Google Search&rsquo;s guidance. Search drives significant traffic to millions of websites, and our Search Relations team publishes official advice for site owners. We removed the post to avoid confusion, and we&rsquo;re sorry for the editorial lapse.</q>
+    <div class="meta"><span class="badge live">Standing</span><span>Google spokesperson, to TechCrunch <em>21 Dec 2026</em></span><span>Repeated to The Verge <em>22 Dec 2026</em></span></div>
+  </div>
+
+  <p class="src">Sources: The Verge, 22 December 2026 (the post&rsquo;s text and the spokesperson&rsquo;s statement); TechCrunch, 21 December 2026 (the removal and the same statement). Search Engine Roundtable reported the post first, before its removal (TechCrunch, 21 December 2026). The post is no longer on the Google Cloud blog.</p>
+</section>
+
+<section id="checker">
+  <div class="shead"><span class="snum">02</span><h2>Before you quote it: the citation score</h2><span class="tag">Computes</span></div>
+  <p class="lede">Pick a statement and the date you plan to publish. The checker returns a score out of 100, the four weighted parts that make it, and a plain verdict. It is arithmetic on four facts about the statement, not an opinion about Google.</p>
+
+  <div class="checker">
+    <div class="inputs">
+      <label for="stmt">Statement</label>
+      <select id="stmt"></select>
+      <label for="pdate">Your publish date</label>
+      <input type="date" id="pdate" value="2026-12-24">
+      <p class="hint">Defaults to today. The recency term counts days from the statement&rsquo;s own date.</p>
+      <button id="run">Score it</button>
+      <button class="ghost" id="reset">Today</button>
+    </div>
+    <div class="outputs">
+      <div class="hero">
+        <div class="num"><span id="crs">47.0</span><span class="of">/100</span></div>
+        <div class="verdict v-gone" id="verdict">Quote only if you also say it was withdrawn.</div>
+      </div>
+      <div class="out"><span>Withdrawal &mdash; 40 points<small id="w-note"></small></span><b id="w-val">0.0</b></div>
+      <div class="out"><span>Corroboration &mdash; 20 points<small id="c-note"></small></span><b id="c-val">20.0</b></div>
+      <div class="out"><span>Primary source readable &mdash; 20 points<small id="p-note"></small></span><b id="p-val">10.0</b></div>
+      <div class="out"><span>Recency &mdash; 20 points<small id="r-note"></small></span><b id="r-val">17.0</b></div>
+      <div class="work" id="work"></div>
+    </div>
+  </div>
+
+  <div class="selftest" id="selftest">self-test running&hellip;</div>
+</section>
+
+<section id="positions">
+  <div class="shead"><span class="snum">03</span><h2>What Google has said about clicks, in date order</h2><span class="tag">Ledger</span></div>
+  <p class="lede">Four dated positions, plus the court ruling that gave the deleted post its edge. Each row names who said it and where it can be read.</p>
+  <div class="tw">
+  <table>
+    <caption>Google&rsquo;s stated positions on whether AI answers reduce clicks, as reported</caption>
+    <thead><tr><th style="width:104px">Date</th><th style="width:170px">Who</th><th>What was said</th><th style="width:190px">Where it can be read</th></tr></thead>
+    <tbody>
+      <tr><td class="d">Jul 2025</td><td>Google</td><td>Disputed Pew Research Center&rsquo;s methodology in a study that found users were less likely to click a link when their results included AI Overviews.</td><td class="src">TechCrunch, 21 Dec 2026</td></tr>
+      <tr><td class="d">Aug 2025</td><td>Liz Reid, VP and head of Google Search</td><td>Total organic click volume from Google Search to websites has been &ldquo;relatively stable year-over-year&rdquo;.</td><td class="src">TechCrunch, 21 Dec 2026</td></tr>
+      <tr><td class="d">Oct 2026</td><td>Google, Q3 2026 earnings call</td><td>Search ad revenue growth is slowing; the company said it would scale ads in AI Overviews and AI Mode to more users and queries, and bring them to international markets.</td><td class="src">TechCrunch, 21 Dec 2026</td></tr>
+      <tr><td class="d">Nov 2026</td><td>Sundar Pichai, CEO</td><td>In a Decoder interview, said he &ldquo;very much&rdquo; disagrees that Google Zero is real, and that &ldquo;it hasn&rsquo;t happened in the last many years&rdquo;.</td><td class="src">The Verge, 22 Dec 2026</td></tr>
+      <tr><td class="d">15 Dec 2026</td><td>Google Cloud blog &mdash; Vinod Muralidhar and Mike Hansen</td><td class="q">&ldquo;Far fewer people click through to see the source.&rdquo; &mdash; <span class="badge gone">removed 21 Dec 2026</span></td><td class="src">The Verge, 22 Dec 2026 (post no longer live)</td></tr>
+      <tr><td class="d">21 Dec 2026</td><td>Google spokesperson</td><td class="q">&ldquo;It was framed too broadly and didn&rsquo;t reflect Google Search&rsquo;s guidance&hellip; we&rsquo;re sorry for the editorial lapse.&rdquo;</td><td class="src">TechCrunch, 21 Dec 2026; The Verge, 22 Dec 2026</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src" style="margin-top:12px">One more date sits under all of this: on 30 September 2026 Judge Amit Mehta dismissed Penske Media Corporation&rsquo;s case against Google, ruling that no crawl-for-traffic contract exists between Google and publishers. Penske is appealing (TechCrunch, 21 December 2026). The deleted post called that contract &ldquo;simple&rdquo; and then said it was &ldquo;breaking&rdquo;.</p>
+</section>
+
+<section id="method">
+  <div class="shead"><span class="snum">04</span><h2>The method</h2><span class="tag">Formula</span></div>
+  <div class="method">
+    <p><code>CRS = 40&middot;W + 20&middot;(min(n,3)/3) + 20&middot;P + 20&middot;max(0, 1 &minus; age/60)</code></p>
+    <div class="weights">
+      <div><b>40</b><span>W &mdash; still standing</span><p>1 if the statement has not been withdrawn or removed, 0 if it has.</p></div>
+      <div><b>20</b><span>n &mdash; independent outlets</span><p>Number of independent outlets carrying the statement, capped at 3, divided by 3.</p></div>
+      <div><b>20</b><span>P &mdash; primary readable</span><p>1 if it can be read at the source (the speaker&rsquo;s own statement or page), 0.5 if only through a press report or an archive, 0 if no readable copy survives.</p></div>
+      <div><b>20</b><span>age &mdash; days since</span><p>Days from the statement&rsquo;s own date to your publish date; the term falls linearly and reaches zero at 60 days.</p></div>
+    </div>
+    <p style="margin-top:14px">The weights add to 100 and are a reading aid, not a legal test. The withdrawal term is the heaviest because a withdrawn sentence is the one that gets you corrected. The recency term is the quiet one: an 18-month-old statement scores 0 on it, which is the point &mdash; old quotes are durable, not fresh.</p>
+    <p style="margin-bottom:0"><strong>What it does not do.</strong> It does not say whether the statement is true. It does not check the law, and it is not advice. It scores whether a sentence is safe to print on a given day.</p>
+  </div>
+  <div class="limits">
+    <div><h4>What it cannot see</h4>Whether the page you quote from has changed since. Re-run it.</div>
+    <div><h4>What it does not count</h4>Aggregator pickups and social posts. Only outlets with a byline and a date.</div>
+    <div><h4>What the score is not</h4>A truth rating. A withdrawn statement can still have been accurate.</div>
+    <div><h4>When to ignore it</h4>If you are reporting the removal itself &mdash; then the withdrawal is the story, not the risk.</div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="shead"><span class="snum">05</span><h2>Questions people are asking</h2><span class="tag">FAQ</span></div>
+  <details open><summary>Did Google admit that AI search reduces clicks?</summary><div class="body">A Google Cloud blog post published 15 December 2026 said that with AI answer engines &ldquo;far fewer people click through to see the source&rdquo;. Google removed the post on 21 December 2026 and a spokesperson told TechCrunch it &ldquo;was framed too broadly and didn&rsquo;t reflect Google Search&rsquo;s guidance&rdquo;. So: a Google team published the sentence, and Google then withdrew it. Quote it with both dates.</div></details>
+  <details><summary>What is Google Zero?</summary><div class="body">The term for a future in which AI Overviews, AI Mode and Gemini replace the click-through traffic websites depend on. Google&rsquo;s CEO Sundar Pichai said in a November 2026 Decoder interview that he &ldquo;very much&rdquo; disagrees it is real (The Verge, 22 December 2026). The deleted post did not use the term; The Verge applied it.</div></details>
+  <details><summary>Can I still read the post?</summary><div class="body">Not at the original URL &mdash; it is no longer on the Google Cloud blog. The full text of the quoted passage is reproduced in The Verge&rsquo;s report of 22 December 2026, and TechCrunch reported the removal on 21 December 2026.</div></details>
+  <details><summary>Does this mean I should change my site?</summary><div class="body">Nothing here is a recommendation about your site. If you want to know whether your pages are readable by the crawlers that feed AI answers, that is a technical check you can run today &mdash; see the audit link below.</div></details>
+  <details><summary>How long does a statement stay quotable?</summary><div class="body">On this ledger&rsquo;s arithmetic, the recency term is gone at 60 days and the withdrawal term never comes back. A withdrawn sentence keeps its 0 on the heaviest weight for as long as it is withdrawn, however many outlets carried it.</div></details>
+</section>
+
+<section id="next">
+  <div class="shead"><span class="snum">06</span><h2>If this is your problem</h2><span class="tag">Next</span></div>
+  <div class="cta">
+    <h3>Is your site readable by the crawlers that write the answer?</h3>
+    <p>The audit checks the same things the deleted post was selling: whether an AI crawler can parse your pages, and whether an answer engine can quote you. Free to run, one page, your own numbers.</p>
+    <a href="https://skmtools.pages.dev/ai-visibility-audit/?src=deleted-paragraph">Run the AI-visibility audit</a>
+  </div>
+  <p class="src" style="margin-top:14px">Related on skmtools: <a href="/builds/tools/ai-search-click-loss/">the AI search click-loss register</a> &middot; <a href="/builds/tools/ai-click-haircut/">the AI click haircut</a> &middot; <a href="/builds/tools/local-search-click-share/">local search click share</a> &middot; <a href="/builds/tools/aeo-readiness-index/">AI Citation Readiness Index</a></p>
+</section>
+
+<footer>
+  <p><strong>Sources.</strong> TechCrunch, Sarah Perez, 21 December 2026 &mdash; <span style="overflow-wrap:anywhere">techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/</span> &middot; The Verge, Jess Weatherbed, 22 December 2026 &mdash; <span style="overflow-wrap:anywhere">theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites</span>. Quotes are reproduced as those outlets published them. Nothing on this page is legal or SEO advice; it is a dated record of what was said.</p>
+  <p>Built 24 December 2026 for skmtools. Staging copy &mdash; not indexed.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"Google said far fewer people click through. Then it deleted the post.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"SKM Studio"},"publisher":{"@type":"Organization","name":"SKM Studio"},"about":"Google Cloud blog post on AI search and click-through, published 15 December 2026 and removed 21 December 2026"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Did Google admit that AI search reduces clicks?","acceptedAnswer":{"@type":"Answer","text":"A Google Cloud blog post published 15 December 2026 said that with AI answer engines 'far fewer people click through to see the source'. Google removed the post on 21 December 2026 and said it was framed too broadly."}},
+{"@type":"Question","name":"What is Google Zero?","acceptedAnswer":{"@type":"Answer","text":"The term for a future in which AI Overviews, AI Mode and Gemini replace the click-through traffic websites depend on. Google CEO Sundar Pichai said in November 2026 that he disagrees it is real."}},
+{"@type":"Question","name":"Can I still read the deleted post?","acceptedAnswer":{"@type":"Answer","text":"Not at the original URL. The quoted passage is reproduced in The Verge's report of 22 December 2026."}}
+]}]}
+</script>
+
+<script>
+(function(){
+  var D = {
+    click:{label:"\u201CFar fewer people click through to see the source.\u201D", who:"Google Cloud blog \u2014 Vinod Muralidhar and Mike Hansen", date:"2026-12-15", gone:"2026-12-21", n:3, primary:0.5, outlets:"TechCrunch (21 Dec), The Verge (22 Dec), Search Engine Roundtable (20 Dec)"},
+    contract:{label:"\u201CThat contract is breaking.\u201D", who:"Google Cloud blog \u2014 Vinod Muralidhar and Mike Hansen", date:"2026-12-15", gone:"2026-12-21", n:3, primary:0.5, outlets:"TechCrunch (21 Dec), The Verge (22 Dec), Search Engine Roundtable (20 Dec)"},
+    lapse:{label:"\u201CIt was framed too broadly and didn\u2019t reflect Google Search\u2019s guidance \u2026 we\u2019re sorry for the editorial lapse.\u201D", who:"Google spokesperson", date:"2026-12-21", gone:null, n:2, primary:1, outlets:"TechCrunch (21 Dec), The Verge (22 Dec)"}
+  };
+  var DAY = 86400000;
+  function dayDiff(a,b){ return Math.round((Date.parse(b+"T00:00:00Z") - Date.parse(a+"T00:00:00Z"))/DAY); }
+
+  function compute(s, pubDate){
+    var age = dayDiff(s.date, pubDate);
+    var W = s.gone ? 0 : 1;
+    var corr = Math.min(s.n,3)/3;
+    var rec = Math.max(0, Math.min(1, 1 - age/60));
+    var parts = { withdrawal: 40*W, corroboration: 20*corr, primary: 20*s.primary, recency: 20*rec };
+    var total = parts.withdrawal + parts.corroboration + parts.primary + parts.recency;
+    var verdict, cls;
+    if (total >= 80){ verdict = "Quote it, with the date and who said it."; cls = "v-live"; }
+    else if (total >= 60){ verdict = "Quote it, dated and attributed, and note it is contested."; cls = "v-mid"; }
+    else if (total >= 40){ verdict = "Quote only if you also say it was withdrawn."; cls = "v-gone"; }
+    else { verdict = "Do not lead with it."; cls = "v-gone"; }
+    return { age:age, W:W, n:s.n, corr:corr, rec:rec, parts:parts, total:total, verdict:verdict, cls:cls,
+             liveDays: s.gone ? dayDiff(s.date, s.gone) : null,
+             sinceGone: s.gone ? dayDiff(s.gone, pubDate) : null };
+  }
+
+  var sel = document.getElementById('stmt'), pd = document.getElementById('pdate');
+  Object.keys(D).forEach(function(k){
+    var o = document.createElement('option'); o.value = k; o.textContent = D[k].label; sel.appendChild(o);
+  });
+  sel.value = 'click';
+
+  function render(){
+    var s = D[sel.value], pub = pd.value || '2026-12-24';
+    var r = compute(s, pub);
+    document.getElementById('crs').textContent = r.total.toFixed(1);
+    var v = document.getElementById('verdict'); v.textContent = r.verdict; v.className = 'verdict ' + r.cls;
+    document.getElementById('w-val').textContent = r.parts.withdrawal.toFixed(1);
+    document.getElementById('c-val').textContent = r.parts.corroboration.toFixed(1);
+    document.getElementById('p-val').textContent = r.parts.primary.toFixed(1);
+    document.getElementById('r-val').textContent = r.parts.recency.toFixed(1);
+    document.getElementById('w-note').textContent = s.gone ? ("withdrawn " + s.gone + ", " + r.sinceGone + " days ago; it lived " + r.liveDays + " days") : "still standing";
+    document.getElementById('c-note').textContent = s.n + " outlets: " + s.outlets;
+    document.getElementById('p-note').textContent = s.primary === 1 ? "readable at the source: a direct statement" : "readable only through a press report (the original page is gone)";
+    document.getElementById('r-note').textContent = r.age + " days old on " + pub + "; the term reaches zero at 60";
+    document.getElementById('work').innerHTML =
+      '<span class="ln">CRS = 40\u00B7' + r.W + ' + 20\u00B7(' + Math.min(s.n,3) + '/3) + 20\u00B7' + s.primary + ' + 20\u00B7max(0, 1 \u2212 ' + r.age + '/60)</span>' +
+      '<span class="ln">    = ' + r.parts.withdrawal.toFixed(2) + ' + ' + r.parts.corroboration.toFixed(2) + ' + ' + r.parts.primary.toFixed(2) + ' + ' + r.parts.recency.toFixed(2) + '</span>' +
+      '<span class="ln tot">= ' + r.total.toFixed(2) + ' / 100 \u2192 ' + r.verdict + '</span>';
+  }
+
+  document.getElementById('run').addEventListener('click', render);
+  sel.addEventListener('change', render);
+  pd.addEventListener('change', render);
+  document.getElementById('reset').addEventListener('click', function(){ pd.value = '2026-12-24'; render(); });
+
+  /* self-test: assertions against the page's own compute() */
+  var tests = [
+    ["deleted quote on 24 Dec 2026 scores 47.0", Math.abs(compute(D.click,'2026-12-24').total - 47.0) < 0.001],
+    ["spokesperson statement on 24 Dec 2026 scores 92.33", Math.abs(compute(D.lapse,'2026-12-24').total - 92.3333) < 0.01],
+    ["deleted post lived 6 days", compute(D.click,'2026-12-24').liveDays === 6],
+    ["withdrawn statement scores 0 on the 40-point withdrawal term", compute(D.click,'2026-12-24').parts.withdrawal === 0],
+    ["recency term is 0 at 60 days and beyond", compute(D.click,'2027-02-13').parts.recency === 0],
+    ["recency never goes negative", compute(D.click,'2030-01-01').parts.recency === 0],
+    ["live statement on its own date scores 93.33 (2 outlets, not 3)", Math.abs(compute(D.lapse,'2026-12-21').total - 93.3333) < 0.01]
+  ];
+  var pass = 0, out = [];
+  tests.forEach(function(t){
+    var ok = t[1]; if (ok) pass++;
+    out.push('<span class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') + '</span>  ' + t[0]);
+  });
+  document.getElementById('selftest').innerHTML = '<strong>Self-test on load (' + pass + '/' + tests.length + ')</strong><br>' + out.join('<br>');
+
+  render();
+})();
+</script>
+</body>
+</html>
