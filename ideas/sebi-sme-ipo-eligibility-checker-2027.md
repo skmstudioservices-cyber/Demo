@@ -1,6 +1,6 @@
 # Does your company still clear SEBI's SME IPO test — the ₹3 crore EBITDA and ₹1,000 crore market-cap checker (NEW NICHE)
 
-**Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 6/10
+**Verdict given:** PARK · **Original score:** 28/45 · **Revival:** 8/10
 **Tier:** T4 · **Window:** 120 days · **Type:** New niche · **Notion:** https://app.notion.com/p/434d732a925f81358e52f20ed0598f9d
 
 ## Where it would live
@@ -62,3 +62,7 @@ Low defamation risk, high accuracy risk. The paper is a consultation, not a regu
 ## Source trend
 
 https://www.finaccle.in/blog/sebi-sme-ipo-proposed-changes-2026 (2026-12-09)
+
+## Re-scored 24 December 2026 — revival 8/10
+
+The consultation became a decision. SEBI's 216th board meeting on 22 December 2026 approved the market-cap bands (₹1,000 crore / ₹4,000 crore), the ₹3 crore average operating profit test, the 75% QIB book-built alternative, the ₹1 lakh minimum application in four lots of ₹25,000, 500 minimum allottees and the end of compulsory market making (SEBI PR 85/2026, 22 Dec 2026). The 'proposed vs in force' risk this card was parked on is gone; the blocker — no promoter-facing site, no buyer — is not. Trigger to re-score: gazette notification. Score 28 → 33.
