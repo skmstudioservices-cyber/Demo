@@ -1,7 +1,7 @@
 # Delhi's fog-and-AQI morning board — the two numbers a commuter checks before leaving (airqualitynearme, PARK)
 
 **Verdict:** PARK · **Original score:** 27/45 · **Revival:** 4/10 · **Tier:** T0/T3 · **Window:** 3 days
-**Notion card:** created this run
+**Notion card:** https://app.notion.com/p/43ed732a925f8149a120fe02200fd69b
 **Source trend:** https://ibcglobaltimes.com/ (2026-12-22)
 
 ## Where it would live
