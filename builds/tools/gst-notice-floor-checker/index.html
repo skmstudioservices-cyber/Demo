@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GST threshold checker | Does the new ₹10,000 notice floor or the ₹5 crore prosecution line change your case?</title>
+<meta name="description" content="Put the tax amount in dispute into the checker. It tests your figure against the four thresholds in the GST Amendment Bills 2026 — ₹10,000 notice floor, ₹5 crore prosecution line, ₹10,000 general penalty, imprisonment slabs — and prints the arithmetic. Free, runs in this page.">
+<style>
+:root{
+  --bg:#eef1e9; --surface:#fbfdf7; --surface-2:#e6ebdf; --rule:#cdd6c6;
+  --ink:#14201a; --dim:#5c6a60; --accent:#14584a; --accent-soft:#dcebe4;
+  --ok:#2c6b2f; --ok-soft:#e3f0e1; --warn:#8f5a08; --warn-soft:#f5e9d2;
+  --bad:#9c2b1c; --bad-soft:#f6e0db;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova","Segoe UI",Calibri,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101511; --surface:#18201a; --surface-2:#1f2a22; --rule:#2e3b31;
+    --ink:#e9f0e6; --dim:#9aa89b; --accent:#7fc9ae; --accent-soft:#1b3129;
+    --ok:#8fc98a; --ok-soft:#1c2a1c; --warn:#d7a24f; --warn-soft:#2b2314;
+    --bad:#e08b7c; --bad-soft:#2d1a17;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(20,32,26,.035) 27px 28px);}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.03) 27px 28px)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+header{padding:34px 0 22px;border-bottom:3px double var(--rule)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.06;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch;font-weight:400}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0}
+.serial{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:18px}
+h2{font-size:1.32rem;line-height:1.2;margin:0 0 6px;font-weight:400}
+h2 .n{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:9px}
+h3{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:22px 0 8px}
+section{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:24px 26px}
+.lede{color:var(--dim);max-width:66ch;margin:0 0 4px}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:6px}
+.clock div{background:var(--surface);padding:14px 14px 15px}
+.clock .k{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.clock .v{font:600 1.42rem/1.15 var(--mono);font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.01em}
+.clock .d{font-size:.8rem;color:var(--dim);margin-top:4px;line-height:1.35}
+.clock .v.green{color:var(--ok)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.field label{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.money{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.money span{font-size:1.5rem;color:var(--dim)}
+input[type=number]{flex:1;min-width:0;border:0;background:transparent;font:600 1.9rem/1.1 var(--mono);color:var(--ink);padding:2px 0;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--accent);outline-offset:4px}
+.hint{font-size:.82rem;color:var(--dim);margin-top:9px;line-height:1.45}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chips button{font:600 11px/1 var(--mono);letter-spacing:.04em;padding:8px 10px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);border-radius:2px;cursor:pointer}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.verdict{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 16px;border-radius:0 3px 3px 0}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.verdict.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.verdict.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.verdict .tag{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.verdict p{margin:7px 0 0;font-size:1.02rem;line-height:1.45}
+.verdict strong{font-family:var(--mono);font-size:.95em}
+
+/* outputs */
+.outs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;margin-top:22px;overflow:hidden}
+.out{background:var(--surface);padding:14px 16px}
+.out .k{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.out .v{font:600 1.5rem/1.15 var(--mono);font-variant-numeric:tabular-nums;margin-top:6px}
+.out .n{font-size:.8rem;color:var(--dim);margin-top:5px;line-height:1.4}
+.out.big{grid-column:1 / -1;background:var(--accent-soft)}
+.out.big .v{font-size:2.1rem}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+
+/* ruler */
+.ruler{margin-top:26px}
+.ruler h3{margin-top:0}
+.scale{position:relative;height:118px;margin:8px 0 0}
+.track{position:absolute;left:0;right:0;top:46px;height:10px;background:linear-gradient(to right,var(--accent-soft) 0%,var(--accent-soft) 16.7%,var(--warn-soft) 16.7%,var(--warn-soft) 66.7%,var(--bad-soft) 66.7%,var(--bad-soft) 78.3%,var(--bad-soft) 100%);border:1px solid var(--rule)}
+.tick{position:absolute;top:42px;width:1px;height:18px;background:var(--ink);opacity:.45}
+.tick.strong{opacity:.9;height:24px;top:39px}
+.tl{position:absolute;top:66px;font:600 10px/1.25 var(--mono);letter-spacing:.02em;color:var(--dim);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.marker{position:absolute;top:16px;transform:translateX(-50%);transition:left .18s ease}
+.marker .pin{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--accent);margin:0 auto}
+.marker .lbl{font:600 11px/1.2 var(--mono);color:var(--accent);text-align:center;white-space:nowrap;margin-bottom:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--dim);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline;border:1px solid var(--rule)}
+
+/* table */
+.tw{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid var(--rule);white-space:nowrap}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+td:first-child{font-weight:600}
+.small{font-size:.82rem;color:var(--dim)}
+
+/* formula */
+pre{margin:10px 0 0;font:12.5px/1.75 var(--mono);background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:1.01rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono);color:var(--accent);font-weight:700}
+details[open] summary::before{content:"– "}
+details p{margin:9px 0 0;color:var(--ink);font-size:.96rem}
+ol.src{padding-left:22px;font-size:.9rem;color:var(--ink)}
+ol.src li{margin:8px 0}
+footer{margin-top:30px;font-size:.85rem;color:var(--dim);border-top:1px solid var(--rule);padding-top:16px}
+footer strong{color:var(--ink)}
+@media (max-width:760px){
+  .calc{grid-template-columns:1fr}
+  .clock{grid-template-columns:repeat(2,1fr)}
+  .outs{grid-template-columns:1fr}
+  .out.big .v{font-size:1.6rem}
+  section{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"GST threshold checker — notice floor and prosecution line","url":"https://skmtools.pages.dev/gst-notice-floor-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Tests a GST tax amount against the four thresholds in the GST Amendment Bills 2026: the ₹10,000 notice floor, the ₹5 crore prosecution line, the ₹10,000 general penalty cap and the imprisonment slabs."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does the new ₹10,000 floor cancel a notice I already have?","acceptedAnswer":{"@type":"Answer","text":"The Bills insert a threshold in sections 73, 74 and 74A and apply it to pending notices and appeals, with amounts already paid not refundable. Whether a particular notice falls inside it depends on the notice, the tax involved and the commencement notification. This is not advice on a live notice."}},
+{"@type":"Question","name":"Is the arrest power gone from today?","acceptedAnswer":{"@type":"Answer","text":"No. The Bill omits section 69 of the CGST Act and the CGST and UTGST amendments commence on 1 April 2027. The Finance Minister told the Lok Sabha on 24 December 2026 that Central GST officers have been instructed not to make arrests in the intervening period."}},
+{"@type":"Question","name":"Exactly ₹10,000 — is the threshold met?","acceptedAnswer":{"@type":"Answer","text":"Yes. PIB's FAQ of 9 October 2026 says the threshold is met where the tax involved, including applicable cess, is ₹10,000 or more, read on the aggregate of CGST, SGST/UTGST, IGST and cess."}},
+{"@type":"Question","name":"Do interest, late fee and penalty count towards the ₹10,000?","acceptedAnswer":{"@type":"Answer","text":"No. PIB's FAQ says the threshold is determined on the amount of tax including cess; interest, late fee and penalty are not included."}},
+{"@type":"Question","name":"Does my turnover decide the late fee waiver?","acceptedAnswer":{"@type":"Answer","text":"Partly. The proviso to section 47(1) waives the late fee on a return under section 39(1) where aggregate turnover in the preceding financial year did not exceed ₹5 crore and the return is filed by the last day of the month it was due. Interest under section 50 still runs."}},
+{"@type":"Question","name":"What happens to a notice that covered several tax periods?","acceptedAnswer":{"@type":"Answer","text":"New section 75(14) validates it retrospectively from 1 July 2017, with a three-month time limit for a fresh notice after an order is set aside, running from the end of the quarter the order is received or from 1 April 2027, whichever is later."}}
+]}
+]}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">GST Amendment Bills 2026 &middot; Lok Sabha passed 24 December 2026</div>
+  <h1>Will the new GST Bill <em>cancel your notice?</em> Put your amount in.</h1>
+  <p class="sub">The three amendment Bills passed the Lok Sabha on 24 December 2026. Four numbers in them change who gets a notice, who gets prosecuted, and how long a sentence can be. This page tests your amount against all four and prints the arithmetic.</p>
+  <p class="serial">Form GST&#8209;THR / 2026 &middot; free tool, runs entirely in this page &middot; no upload, no login, no tracking</p>
+</header>
+
+<section>
+  <h2><span class="n">01</span>Where the Bills stand today</h2>
+  <p class="lede">A Bill is not a law. It needs the Rajya Sabha, presidential assent and a notification fixing the date each provision applies. The dates below are the commencement dates stated in the Bills as introduced.</p>
+  <div class="clock">
+    <div><div class="k">Introduced</div><div class="v">21 Dec</div><div class="d">Lok Sabha, 2026 &middot; CGST, IGST and UTGST Bills</div></div>
+    <div><div class="k">Passed by Lok Sabha</div><div class="v">24 Dec</div><div class="d">2026, by voice vote</div></div>
+    <div><div class="k">Days to IGST commencement</div><div class="v green" id="dIgst">&mdash;</div><div class="d">1 January 2027, from this device's clock</div></div>
+    <div><div class="k">Days to CGST / UTGST commencement</div><div class="v green" id="dCgst">&mdash;</div><div class="d">1 April 2027</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">02</span>The threshold checker</h2>
+  <p class="lede">Enter the tax involved in your case — the aggregate of CGST, SGST/UTGST, IGST and cess. Interest, late fee and penalty are not counted towards the ₹10,000 floor.</p>
+
+  <div class="calc">
+    <div class="field">
+      <label for="amt">Tax involved (₹)</label>
+      <div class="money"><span>₹</span><input id="amt" type="number" inputmode="numeric" min="0" step="100" value="3000000" aria-describedby="amtHint"></div>
+      <p class="hint" id="amtHint">Tax only. Not interest, not late fee, not penalty.</p>
+      <div class="chips" role="group" aria-label="Sample amounts">
+        <button type="button" data-amt="8000">₹8,000</button>
+        <button type="button" data-amt="300000">₹3 lakh</button>
+        <button type="button" data-amt="3000000">₹30 lakh</button>
+        <button type="button" data-amt="60000000">₹6 crore</button>
+        <button type="button" data-amt="120000000">₹12 crore</button>
+      </div>
+    </div>
+    <div>
+      <div class="verdict" id="verdict">
+        <div class="tag" id="vTag">Verdict</div>
+        <p id="vText">&mdash;</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="outs" id="outs">
+    <div class="out big"><div class="k">Exposure score &mdash; consequences still open to the department</div><div class="v" id="oGates">&mdash;</div><div class="n" id="oGatesN">three gates, each weighted 1.0</div></div>
+    <div class="out"><div class="k">Notice under s.73 / 74 / 74A</div><div class="v" id="oNotice">&mdash;</div><div class="n" id="oNoticeN">today &rarr; from 1 April 2027</div></div>
+    <div class="out"><div class="k">Prosecution threshold</div><div class="v" id="oPros">&mdash;</div><div class="n" id="oProsN">today &rarr; after the CGST amendment</div></div>
+    <div class="out"><div class="k">Maximum imprisonment</div><div class="v" id="oImp">&mdash;</div><div class="n" id="oImpN">today &rarr; after the CGST amendment</div></div>
+    <div class="out"><div class="k">Room left under the ₹5 crore line</div><div class="v" id="oRoom">&mdash;</div><div class="n">₹5,00,00,000 &minus; your amount, floored at zero</div></div>
+    <div class="out"><div class="k">General penalty cap</div><div class="v" id="oPen">&mdash;</div><div class="n">₹25,000 today &rarr; ₹10,000 after &middot; a fixed ₹15,000 saving in every case</div></div>
+  </div>
+
+  <div class="ruler">
+    <h3>Where your figure sits</h3>
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="track"></div>
+      <div class="marker" id="marker" style="left:50%"><div class="lbl" id="markerLbl">₹30,00,000</div><div class="pin"></div></div>
+      <div class="tick strong" style="left:16.7%"></div>
+      <div class="tl" style="left:16.7%">₹10,000<br>notice floor</div>
+      <div class="tick strong" style="left:66.7%"></div>
+      <div class="tl" style="left:66.7%">₹1 crore<br>prosecution today</div>
+      <div class="tick strong" style="left:78.3%"></div>
+      <div class="tl" style="left:78.3%">₹5 crore<br>prosecution after</div>
+      <div class="tick strong" style="left:83.3%"></div>
+      <div class="tl" style="left:83.3%">₹10 crore<br>5-year slab</div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--accent-soft)"></i>below the notice floor</span>
+      <span><i style="background:var(--warn-soft)"></i>prosecution today, not after</span>
+      <span><i style="background:var(--bad-soft)"></i>prosecution continues after the amendment</span>
+    </div>
+    <p class="hint">The scale is logarithmic, ₹1,000 to ₹100 crore, so the four thresholds can sit on one line.</p>
+  </div>
+
+  <h3>The arithmetic, printed</h3>
+  <pre id="arith">&mdash;</pre>
+</section>
+
+<section>
+  <h2><span class="n">03</span>What changes, row by row</h2>
+  <p class="lede">The eight provisions the Bills carry. "After" means after commencement: IGST amendments from 1 January 2027, CGST and UTGST amendments from 1 April 2027.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Provision</th><th>Today</th><th>After the Bills</th><th class="num">Commences</th></tr></thead>
+      <tbody>
+        <tr><td>Arrest power, s.69 CGST</td><td>Officers may authorise arrest for specified offences</td><td>Section 69 omitted; corresponding references removed from IGST and UTGST</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Prosecution threshold, s.132</td><td>Above ₹1 crore</td><td>Above ₹5 crore</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Imprisonment slabs</td><td>₹2&ndash;5 crore: up to 3 years; above ₹5 crore: up to 5 years</td><td>₹5&ndash;10 crore: up to 2 years; above ₹10 crore: up to 5 years; minimum 6-month term removed; court may impose fine alone</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>General penalty, s.125</td><td>Up to ₹25,000</td><td>Up to ₹10,000</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Notice floor, s.73 / 74 / 74A</td><td>No floor (₹1,000 proviso under s.74A only)</td><td>No notice where tax involved is below ₹10,000, aggregated across CGST, SGST, IGST, UTGST and cess</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Late fee, s.47(1) proviso</td><td>Late fee payable on a late s.39(1) return</td><td>No late fee where turnover &le; ₹5 crore in the preceding year and the return is filed by the last day of the month it is due</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Blocked credit, s.17(5)(b)</td><td>ITC blocked on outdoor catering, life and health insurance</td><td>Those three unblocked; club membership and fitness centres stay blocked</td><td class="num">1 Apr 2027</td></tr>
+        <tr><td>Notices, new s.75(14)</td><td>Notices challenged for covering several periods</td><td>Validated retrospectively from 1 July 2017; fresh notice within 3 months of the order, or from 1 April 2027, whichever is later</td><td class="num">1 Apr 2027</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Also in the Bills: pre-deposit on a penalty-only appeal capped at ₹20 crore (proviso to s.107(6)); a non-fraud case may be closed after the order by paying tax, interest and a 5% penalty within 30 days (new s.73(9A)). State legislatures must amend their own SGST Acts for the state-side changes.</p>
+</section>
+
+<section>
+  <h2><span class="n">04</span>What has not changed yet</h2>
+  <p class="lede">Section 69 is still in the CGST Act. It goes when the amendment commences on 1 April 2027. Finance Minister Nirmala Sitharaman told the Lok Sabha on 24 December 2026 that Central GST officers have already been instructed not to make any arrests in the intervening period, and that State officers have been sensitised. That is an instruction, not a change in the law.</p>
+  <p class="lede">The same holds for the ₹10,000 floor. She said each GST notice will be guided by the minimum-threshold principle and that existing disputes and outstanding notices will be settled on the ₹10,000 cap — but the statutory floor arrives with the amendment. The 31 December 2026 GSTR-9 and GSTR-9C deadline is unaffected.</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>Questions the checker does not answer</h2>
+  <details open><summary>Does the new ₹10,000 floor cancel a notice I already have?</summary><p>The Bills insert a threshold provision in sections 73, 74 and 74A and apply it to pending notices and appeals, with amounts already paid not refundable. Whether your particular notice falls inside that depends on the notice, the tax involved and the commencement notification. This page does not give advice on a live notice — take the notice to a chartered accountant or tax counsel.</p></details>
+  <details><summary>Is the arrest power gone from today?</summary><p>No. The Bill omits section 69, and the CGST and UTGST amendments commence on 1 April 2027. The Finance Minister's statement that officers have been instructed not to arrest is a policy instruction, not the statutory change.</p></details>
+  <details><summary>Exactly ₹10,000 — is the threshold met?</summary><p>Yes. PIB's FAQ of 9 October 2026 says the threshold is met where the tax involved, including applicable cess, is ₹10,000 or more, and that it is read on the aggregate of CGST, SGST/UTGST, IGST and cess. Interest, late fee and penalty are excluded.</p></details>
+  <details><summary>Do interest, late fee and penalty count towards the ₹10,000?</summary><p>No. PIB's FAQ is explicit: the threshold is determined on the amount of tax including cess, and interest, late fee and penalty are not included.</p></details>
+  <details><summary>Does my turnover decide the late fee waiver?</summary><p>Partly. The proviso to section 47(1) waives the late fee on a return under section 39(1) where aggregate turnover in the preceding financial year did not exceed ₹5 crore and the return is filed by the last day of the month in which it was due. Interest under section 50 still runs, and the waiver does not cover GSTR-1 or GSTR-4.</p></details>
+  <details><summary>What happens to a notice that covered several tax periods?</summary><p>New section 75(14) validates it retrospectively from 1 July 2017. It also sets a time limit for a fresh notice after an order is set aside: three months from the end of the quarter in which the order is received, or from 1 April 2027, whichever is later.</p></details>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Sources, with dates</h2>
+  <ol class="src">
+    <li>Lok Sabha passes three GST amendment Bills by voice vote, 24 December 2026 — The Hindu, 24 Dec 2026; The Economic Times, 24 Dec 2026; Business Standard, 24 Dec 2026; Financial Express, 24 Dec 2026.</li>
+    <li>Commencement: CGST and UTGST amendments from 1 April 2027; IGST amendments from 1 January 2027 except e-commerce operator and arrest provisions, also 1 April 2027 — Business Standard, 21 Dec 2026; Mint, 21 Dec 2026.</li>
+    <li>Thresholds and slabs: prosecution ₹1 crore to ₹5 crore; imprisonment up to 5 years above ₹10 crore, up to 2 years for ₹5&ndash;10 crore, minimum 6-month term removed; general penalty ₹25,000 to ₹10,000; section 69 omitted — PRS Legislative Research, Bill summary, 21 Dec 2026; Business Standard, 21 Dec 2026.</li>
+    <li>₹10,000 notice floor: no notice under sections 73, 74 and 74A where tax involved, aggregated across CGST, SGST/UTGST, IGST and cess, is below ₹10,000; threshold met at exactly ₹10,000; interest, late fee and penalty excluded — PIB FAQ, 9 Oct 2026; The Bar Bulletin, 24 Dec 2026.</li>
+    <li>Late fee proviso to section 47(1), turnover up to ₹5 crore — CAclubindia summary of the Bills, 24 Dec 2026; LiveLaw Biz, 21 Dec 2026.</li>
+    <li>Blocked credit changes, section 17(5)(b) — CAclubindia, 24 Dec 2026.</li>
+    <li>Section 75(14) retrospective validation from 1 July 2017 — Bill text, Central Goods and Services Tax (Amendment) Bill 2026, clause 22 (TaxGuru copy); CAclubindia, 24 Dec 2026.</li>
+    <li>Pre-deposit capped at ₹20 crore on a penalty-only appeal (proviso to s.107(6)) — A2Z Taxcorp, 22 Dec 2026; CAclubindia, 24 Dec 2026.</li>
+    <li>Finance Minister's statements on the ₹10,000 cap and the instruction not to arrest — The Hindu, 24 Dec 2026; Business Standard, 23 Dec 2026.</li>
+    <li>States must amend their SGST laws — Mint, 21 Dec 2026.</li>
+  </ol>
+  <footer>
+    <strong>Not advice.</strong> This page is arithmetic on published thresholds. It does not tell you whether to reply to a notice, whether to claim a refund, or how a court would read your file. The date of commencement is subject to notification. Take a live notice to a chartered accountant or tax counsel. Built for skmtools, December 2026.
+  </footer>
+</section>
+
+</div>
+
+<script>
+/*PURE-START*/
+function compute(A, today){
+  var TN = 10000, TP_NOW = 10000000, TP_AFTER = 50000000;
+  var PEN_NOW = 25000, PEN_AFTER = 10000;
+  var IGST_DATE = new Date(Date.UTC(2027,0,1));
+  var CGST_DATE = new Date(Date.UTC(2027,3,1));
+  var DAY = 86400000;
+
+  function daysTo(d){ return Math.round((d.getTime() - today.getTime())/DAY); }
+  function impNow(a){ if(a<=TP_NOW) return 0; if(a<=50000000) return 3; return 5; }
+  function impAfter(a){ if(a<=50000000) return 0; if(a<=100000000) return 2; return 5; }
+
+  /* exposure gates: 1 = that consequence still applies. Each weight 1.0. */
+  var e1 = A >= TN ? 1 : 0;                 /* a notice can still be issued after 1 Apr 2027 */
+  var e2 = A > TP_AFTER ? 1 : 0;            /* prosecution still possible after */
+  var e3 = A > 50000000 ? 1 : 0;            /* imprisonment still possible after */
+
+  var n1 = A > 0 ? 1 : 0;                   /* notice possible today: no floor */
+  var n2 = A > TP_NOW ? 1 : 0;              /* prosecution possible today */
+  var n3 = A > TP_NOW ? 1 : 0;              /* imprisonment possible today */
+
+  return {
+    A: A,
+    exposureAfter: e1+e2+e3, exposureNow: n1+n2+n3,
+    e1: e1, e2: e2, e3: e3, n1: n1, n2: n2, n3: n3,
+    noticeNow: A > 0,
+    noticeAfter: A >= TN,
+    prosNow: A > TP_NOW,
+    prosAfter: A > TP_AFTER,
+    impNow: impNow(A),
+    impAfter: impAfter(A),
+    room: Math.max(0, TP_AFTER - A),
+    penaltySaving: PEN_NOW - PEN_AFTER,
+    daysIgst: daysTo(IGST_DATE),
+    daysCgst: daysTo(CGST_DATE)
+  };
+}
+/*PURE-END*/
+
+function inr(n){
+  var s = Math.round(n).toString(), last3 = s.slice(-3), rest = s.slice(0,-3);
+  if(rest) last3 = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last3;
+  return "\u20B9" + last3;
+}
+function crLabel(a){
+  if(a >= 10000000) return inr(a);
+  return inr(a);
+}
+
+(function(){
+  var amt = document.getElementById('amt');
+  var out = {
+    gates: document.getElementById('oGates'),
+    gatesN: document.getElementById('oGatesN'),
+    notice: document.getElementById('oNotice'),
+    noticeN: document.getElementById('oNoticeN'),
+    pros: document.getElementById('oPros'),
+    prosN: document.getElementById('oProsN'),
+    imp: document.getElementById('oImp'),
+    impN: document.getElementById('oImpN'),
+    room: document.getElementById('oRoom'),
+    pen: document.getElementById('oPen'),
+    verdict: document.getElementById('verdict'),
+    vTag: document.getElementById('vTag'),
+    vText: document.getElementById('vText'),
+    arith: document.getElementById('arith'),
+    marker: document.getElementById('marker'),
+    markerLbl: document.getElementById('markerLbl')
+  };
+
+  function nowUTC(){
+    var d = new Date();
+    return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  }
+
+  function run(){
+    var A = Number(amt.value);
+    if(!isFinite(A) || A < 0) A = 0;
+    var r = compute(A, nowUTC());
+
+    /* clock */
+    document.getElementById('dIgst').textContent = (r.daysIgst >= 0 ? r.daysIgst : 0) + ' days';
+    document.getElementById('dCgst').textContent = (r.daysCgst >= 0 ? r.daysCgst : 0) + ' days';
+
+    /* verdict */
+    out.verdict.className = 'verdict';
+    if(A === 0){
+      out.vTag.textContent = 'Verdict';
+      out.vText.innerHTML = 'Enter the tax involved in the case to see which of the four thresholds it clears.';
+    } else if(A < 10000){
+      out.verdict.classList.add('ok');
+      out.vTag.textContent = 'Below the notice floor';
+      out.vText.innerHTML = 'Tax involved <strong>' + inr(A) + '</strong> is under <strong>\u20B910,000</strong>. From 1 April 2027 no notice can be issued under sections 73, 74 or 74A on this amount. Today a notice is still possible.';
+    } else if(A > 50000000){
+      out.verdict.classList.add('bad');
+      out.vTag.textContent = 'Still above the line';
+      out.vText.innerHTML = 'Tax involved <strong>' + inr(A) + '</strong> is over the new <strong>\u20B95 crore</strong> prosecution line. Prosecution stays possible after the amendment; the imprisonment cap after it is <strong>' + r.impAfter + ' years</strong>.';
+    } else if(A > 10000000){
+      out.verdict.classList.add('warn');
+      out.vTag.textContent = 'Prosecution drops away';
+      out.vText.innerHTML = 'Tax involved <strong>' + inr(A) + '</strong> is above today\u2019s <strong>\u20B91 crore</strong> line and below the new <strong>\u20B95 crore</strong> line. Once the CGST amendment commences, prosecution and imprisonment fall away; today the maximum term is <strong>' + r.impNow + ' years</strong>.';
+    } else {
+      out.verdict.classList.add('ok');
+      out.vTag.textContent = 'Below both lines';
+      out.vText.innerHTML = 'Tax involved <strong>' + inr(A) + '</strong> is under today\u2019s <strong>\u20B91 crore</strong> prosecution line already. A notice is still possible, because the amount clears the <strong>\u20B910,000</strong> floor.';
+    }
+
+    /* outputs */
+    out.gates.textContent = r.exposureNow + ' / 3 \u2192 ' + r.exposureAfter + ' / 3';
+    out.gates.className = 'v ' + (r.exposureAfter === 0 ? 'ok' : (r.exposureAfter === 1 ? 'warn' : 'bad'));
+    out.gatesN.textContent = 'today ' + r.exposureNow + ' (notice ' + r.n1 + ' + prosecution ' + r.n2 + ' + imprisonment ' + r.n3 + ') \u2192 after 1 Apr 2027 ' + r.exposureAfter + ' (notice ' + r.e1 + ' + prosecution ' + r.e2 + ' + imprisonment ' + r.e3 + ') — each gate weighted 1.0';
+
+    out.notice.textContent = (r.noticeNow ? 'possible' : 'none') + ' \u2192 ' + (r.noticeAfter ? 'possible' : 'barred');
+    out.noticeN.textContent = 's.73 / 74 / 74A; floor \u20B910,000 from 1 Apr 2027';
+
+    out.pros.textContent = (r.prosNow ? 'possible' : 'none') + ' \u2192 ' + (r.prosAfter ? 'possible' : 'none');
+    out.prosN.textContent = 'threshold \u20B91,00,00,000 \u2192 \u20B95,00,00,000';
+
+    out.imp.textContent = r.impNow + ' yrs \u2192 ' + r.impAfter + ' yrs';
+    out.impN.textContent = 's.132 slabs: 0 / 3 / 5 now, 0 / 2 / 5 after';
+
+    out.room.textContent = inr(r.room);
+    out.pen.textContent = '\u20B925,000 \u2192 \u20B910,000';
+
+    /* ruler */
+    var lo = 1000, hi = 1000000000;
+    var pos;
+    if(A <= lo) pos = 0; else if(A >= hi) pos = 100;
+    else pos = (Math.log(A)/Math.LN10 - 3) / 6 * 100;
+    out.marker.style.left = pos.toFixed(1) + '%';
+    out.markerLbl.textContent = inr(A);
+
+    /* printed arithmetic */
+    var lines = [];
+    lines.push('INPUT   A = ' + inr(A) + '  (tax involved: CGST + SGST/UTGST + IGST + cess)   weight 1.0');
+    lines.push('        D = ' + nowUTC().toISOString().slice(0,10) + '  (this device\u2019s clock, UTC date)');
+    lines.push('');
+    lines.push('CONSTANTS (GST Amendment Bills 2026)');
+    lines.push('        notice floor          Tn       = 10,000');
+    lines.push('        prosecution threshold Tp_now   = 1,00,00,000   Tp_after = 5,00,00,000');
+    lines.push('        general penalty cap   Pn_now   = 25,000        Pn_after = 10,000');
+    lines.push('        imprisonment cap      I_now(A) = 0 if A <= 1 cr; 3 yrs if 1 cr < A <= 5 cr; 5 yrs if A > 5 cr');
+    lines.push('                              I_after(A)= 0 if A <= 5 cr; 2 yrs if 5 cr < A <= 10 cr; 5 yrs if A > 10 cr');
+    lines.push('');
+    lines.push('EXPOSURE GATES  (each weight 1.0; 1 = the consequence still applies; unweighted sum out of 3)');
+    lines.push('        today');
+    lines.push('          N1 = 1 if A > 0          : ' + inr(A) + ' > 0              -> ' + r.n1 + '   (notice possible: no floor today)');
+    lines.push('          N2 = 1 if A > 1,00,00,000: ' + inr(A) + ' > 1,00,00,000    -> ' + r.n2 + '   (prosecution)');
+    lines.push('          N3 = 1 if A > 1,00,00,000: ' + inr(A) + ' > 1,00,00,000    -> ' + r.n3 + '   (imprisonment)');
+    lines.push('          exposure today = ' + r.n1 + ' + ' + r.n2 + ' + ' + r.n3 + ' = ' + r.exposureNow + ' / 3');
+    lines.push('        after 1 April 2027');
+    lines.push('          E1 = 1 if A >= 10,000    : ' + inr(A) + ' >= 10,000        -> ' + r.e1 + '   (notice floor)');
+    lines.push('          E2 = 1 if A > 5,00,00,000: ' + inr(A) + ' > 5,00,00,000    -> ' + r.e2 + '   (prosecution line)');
+    lines.push('          E3 = 1 if A > 5,00,00,000: ' + inr(A) + ' > 5,00,00,000    -> ' + r.e3 + '   (imprisonment line)');
+    lines.push('          exposure after = ' + r.e1 + ' + ' + r.e2 + ' + ' + r.e3 + ' = ' + r.exposureAfter + ' / 3');
+    lines.push('');
+    lines.push('OUTPUTS');
+    lines.push('        prosecution now   = A > Tp_now   : ' + inr(A) + ' > 1,00,00,000   -> ' + (r.prosNow ? 'possible' : 'no'));
+    lines.push('        prosecution after = A > Tp_after : ' + inr(A) + ' > 5,00,00,000   -> ' + (r.prosAfter ? 'possible' : 'no'));
+    lines.push('        imprisonment cap  : ' + r.impNow + ' yrs now -> ' + r.impAfter + ' yrs after');
+    lines.push('        room under the new line = max(0, 5,00,00,000 - A) = ' + inr(r.room));
+    lines.push('        penalty saving = 25,000 - 10,000 = ' + inr(r.penaltySaving));
+    lines.push('        days to 1 Jan 2027 (IGST)        = ' + r.daysIgst);
+    lines.push('        days to 1 Apr 2027 (CGST, UTGST) = ' + r.daysCgst);
+    out.arith.textContent = lines.join('\n');
+  }
+
+  amt.addEventListener('input', run);
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function(b){
+    b.addEventListener('click', function(){ amt.value = b.getAttribute('data-amt'); run(); });
+  });
+  run();
+})();
+</script>
+</body>
+</html>

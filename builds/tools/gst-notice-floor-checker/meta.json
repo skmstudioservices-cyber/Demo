@@ -1,0 +1,28 @@
+{
+  "slug": "gst-notice-floor-checker",
+  "title": "Will the new GST Bill cancel your notice? Put your amount in",
+  "concept": "The GST amendment Bills land in Parliament on 21 December — the ₹10,000 notice floor, the ₹5 crore prosecution line, and the one thing that does not change until notification (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/gst-notice-floor-checker/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-24",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2027-04-01",
+  "source_trend": "https://www.livemint.com/news/india/gst-amendment-bills-2026-central-gst-amendment-bill-11797853345223.html",
+  "source_date": "2026-12-21",
+  "formula": "A = tax involved (CGST + SGST/UTGST + IGST + cess), weight 1.0. Exposure gates, each weight 1.0, unweighted sum out of 3: today N1 = [A > 0], N2 = [A > 1,00,00,000], N3 = [A > 1,00,00,000]; after 1 April 2027 E1 = [A >= 10,000], E2 = [A > 5,00,00,000], E3 = [A > 5,00,00,000]. imprisonment_now(A) = 0 if A <= 1 cr, 3 yrs if 1 cr < A <= 5 cr, 5 yrs if A > 5 cr; imprisonment_after(A) = 0 if A <= 5 cr, 2 yrs if 5 cr < A <= 10 cr, 5 yrs if A > 10 cr. room = max(0, 5,00,00,000 - A). penalty saving = 25,000 - 10,000 = 15,000 fixed. days_to_igst = 1 Jan 2027 - today; days_to_cgst = 1 Apr 2027 - today.",
+  "sample_run": "A = ₹30,00,000 (₹30 lakh), today 24 Dec 2026. Today: N1 = 1 (30,00,000 > 0), N2 = 0 (30,00,000 <= 1,00,00,000), N3 = 0 -> exposure 1/3. After 1 Apr 2027: E1 = 1 (30,00,000 >= 10,000), E2 = 0, E3 = 0 -> exposure 1/3. Imprisonment 0 yrs -> 0 yrs. Room = 5,00,00,000 - 30,00,000 = ₹47,00,000. Days to 1 Jan 2027 = 8; days to 1 Apr 2027 = 98. Headline case, A = ₹3,00,00,000: N1+N2+N3 = 3/3 today -> E1+E2+E3 = 1/3 after; imprisonment 3 yrs -> 0 yrs; room ₹2,00,00,000.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools.pages.dev/gst-notice-floor-checker/, add the BreadcrumbList to the JSON-LD already inline, add the URL to sitemap.xml and llms.txt, point the primary CTA at the skmtools business visibility audit and the secondary CTA at the GST deadline calendar, add the internal links in spec.md section 7. Data Collector verifies the eight rows against the Bill on sansad.in and the 57th GST Council recommendations of 8 October 2026 first. Re-date the page on 1 Jan 2027 (IGST provisions in force) and 1 Apr 2027 (CGST in force) — same page, new 'now in force' band.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Not tax advice: the page states the thresholds and the two commencement dates and never advises on a live notice."
+}

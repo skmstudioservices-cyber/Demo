@@ -1,0 +1,121 @@
+/* Challan slip — extracted from builds/tools/gst-notice-floor-checker/index.html (24 Dec 2026) */
+:root{
+  --bg:#eef1e9; --surface:#fbfdf7; --surface-2:#e6ebdf; --rule:#cdd6c6;
+  --ink:#14201a; --dim:#5c6a60; --accent:#14584a; --accent-soft:#dcebe4;
+  --ok:#2c6b2f; --ok-soft:#e3f0e1; --warn:#8f5a08; --warn-soft:#f5e9d2;
+  --bad:#9c2b1c; --bad-soft:#f6e0db;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+  --sans:Seravek,"Gill Sans Nova","Segoe UI",Calibri,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101511; --surface:#18201a; --surface-2:#1f2a22; --rule:#2e3b31;
+    --ink:#e9f0e6; --dim:#9aa89b; --accent:#7fc9ae; --accent-soft:#1b3129;
+    --ok:#8fc98a; --ok-soft:#1c2a1c; --warn:#d7a24f; --warn-soft:#2b2314;
+    --bad:#e08b7c; --bad-soft:#2d1a17;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(20,32,26,.035) 27px 28px);}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(255,255,255,.03) 27px 28px)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+header{padding:34px 0 22px;border-bottom:3px double var(--rule)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.06;letter-spacing:-.015em;margin:0 0 14px;max-width:22ch;font-weight:400}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0}
+.serial{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:18px}
+h2{font-size:1.32rem;line-height:1.2;margin:0 0 6px;font-weight:400}
+h2 .n{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:9px}
+h3{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:22px 0 8px}
+section{margin-top:30px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:24px 26px}
+.lede{color:var(--dim);max-width:66ch;margin:0 0 4px}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:6px}
+.clock div{background:var(--surface);padding:14px 14px 15px}
+.clock .k{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.clock .v{font:600 1.42rem/1.15 var(--mono);font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.01em}
+.clock .d{font-size:.8rem;color:var(--dim);margin-top:4px;line-height:1.35}
+.clock .v.green{color:var(--ok)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.field label{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.money{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.money span{font-size:1.5rem;color:var(--dim)}
+input[type=number]{flex:1;min-width:0;border:0;background:transparent;font:600 1.9rem/1.1 var(--mono);color:var(--ink);padding:2px 0;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--accent);outline-offset:4px}
+.hint{font-size:.82rem;color:var(--dim);margin-top:9px;line-height:1.45}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chips button{font:600 11px/1 var(--mono);letter-spacing:.04em;padding:8px 10px;border:1px solid var(--rule);background:var(--surface-2);color:var(--ink);border-radius:2px;cursor:pointer}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.verdict{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 16px;border-radius:0 3px 3px 0}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.verdict.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.verdict.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.verdict .tag{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.verdict p{margin:7px 0 0;font-size:1.02rem;line-height:1.45}
+.verdict strong{font-family:var(--mono);font-size:.95em}
+
+/* outputs */
+.outs{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;margin-top:22px;overflow:hidden}
+.out{background:var(--surface);padding:14px 16px}
+.out .k{font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.out .v{font:600 1.5rem/1.15 var(--mono);font-variant-numeric:tabular-nums;margin-top:6px}
+.out .n{font-size:.8rem;color:var(--dim);margin-top:5px;line-height:1.4}
+.out.big{grid-column:1 / -1;background:var(--accent-soft)}
+.out.big .v{font-size:2.1rem}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+
+/* ruler */
+.ruler{margin-top:26px}
+.ruler h3{margin-top:0}
+.scale{position:relative;height:118px;margin:8px 0 0}
+.track{position:absolute;left:0;right:0;top:46px;height:10px;background:linear-gradient(to right,var(--accent-soft) 0%,var(--accent-soft) 16.7%,var(--warn-soft) 16.7%,var(--warn-soft) 66.7%,var(--bad-soft) 66.7%,var(--bad-soft) 78.3%,var(--bad-soft) 100%);border:1px solid var(--rule)}
+.tick{position:absolute;top:42px;width:1px;height:18px;background:var(--ink);opacity:.45}
+.tick.strong{opacity:.9;height:24px;top:39px}
+.tl{position:absolute;top:66px;font:600 10px/1.25 var(--mono);letter-spacing:.02em;color:var(--dim);transform:translateX(-50%);white-space:nowrap;text-align:center}
+.marker{position:absolute;top:16px;transform:translateX(-50%);transition:left .18s ease}
+.marker .pin{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--accent);margin:0 auto}
+.marker .lbl{font:600 11px/1.2 var(--mono);color:var(--accent);text-align:center;white-space:nowrap;margin-bottom:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--dim);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:baseline;border:1px solid var(--rule)}
+
+/* table */
+.tw{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-bottom:2px solid var(--rule);white-space:nowrap}
+tbody tr:hover{background:var(--surface-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+td:first-child{font-weight:600}
+.small{font-size:.82rem;color:var(--dim)}
+
+/* formula */
+pre{margin:10px 0 0;font:12.5px/1.75 var(--mono);background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 3px 3px 0;padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink)}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:1.01rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono);color:var(--accent);font-weight:700}
+details[open] summary::before{content:"– "}
+details p{margin:9px 0 0;color:var(--ink);font-size:.96rem}
+ol.src{padding-left:22px;font-size:.9rem;color:var(--ink)}
+ol.src li{margin:8px 0}
+footer{margin-top:30px;font-size:.85rem;color:var(--dim);border-top:1px solid var(--rule);padding-top:16px}
+footer strong{color:var(--ink)}
+@media (max-width:760px){
+  .calc{grid-template-columns:1fr}
+  .clock{grid-template-columns:repeat(2,1fr)}
+  .outs{grid-template-columns:1fr}
+  .out.big .v{font-size:1.6rem}
+  section{padding:20px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
