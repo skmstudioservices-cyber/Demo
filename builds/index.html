@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>₹1 lakh instead of ₹2 lakh &mdash; the SME IPO minimum-application calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">SEBI's board cut the minimum application value for an SME IPO from ₹2 lakh to ₹1 lakh on 22 December 2026 &mdash; four lots of ₹25,000 each, approved but not yet notified. Enter the issue price and the lot size from the RHP: the page prints one lot, the old minimum, the new minimum and the cheque you no longer have to write, then classifies the company's platform by post-issue market cap (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/sme-ipo-minimum-application/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-30 &middot; hard stop 2027-03-30</dd></div>
+        <div><dt>Computes</dt><dd>lot_value = P &times; L; old_lots = ceil(200000 &divide; lot_value); new_lots = ceil(100000 &divide; lot_value); saving = old_lots &times; lot_value &minus; new_lots &times; lot_value. Weights: price +₹L per ₹1 (₹1,600 at L = 1,600); lot size +₹P per share (₹85 at P = ₹85); the two floors are constants and enter only through the ceiling division. Gate: market cap &le; ₹1,000 cr SME only, &le; ₹4,000 cr either, above main board.</dd></div>
+        <div><dt>Sample</dt><dd>P = ₹85, L = 1,600 &rarr; one lot ₹1,36,000; old ceil(2,00,000 &divide; 1,36,000) = 2 lots = ₹2,72,000; new ceil(1,00,000 &divide; 1,36,000) = 1 lot = ₹1,36,000; saving ₹1,36,000. Second: ₹250 &times; 400 = ₹1,00,000 &rarr; ₹2,00,000 to ₹1,00,000. Third: ₹120 &times; 800 = ₹96,000 &rarr; 3 lots ₹2,88,000 to 2 lots ₹1,92,000. Self-check on load: 4 arithmetic cases + 4 gate boundaries + 9 rule-table rows.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/sme-ipo-minimum-application/">Open build</a>
+        <a href="/builds/tools/sme-ipo-minimum-application/spec.md">Spec</a>
+        <a href="/builds/tools/sme-ipo-minimum-application/draft.md">Draft</a>
+        <a href="/builds/tools/sme-ipo-minimum-application/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>₹100 a day for a delayed reversal — RBI's failed-payment TAT calculator</h2><span class="pill">staging</span></div>
       <p class="concept">RBI's Digital Payments &ndash; Customer Protection Directions, 2026 give every failed payment a reversal deadline (T+1 or T+5) and then ₹100 a day beyond it, credited suo moto. Pick the incident, enter the debit date and the reversal date: the page prints the deadline, the days beyond and the rupees, with the substituted line (skmtools)</p>
       <dl>

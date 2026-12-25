@@ -1,0 +1,28 @@
+{
+  "slug": "sme-ipo-minimum-application",
+  "title": "₹1 lakh instead of ₹2 lakh — the SME IPO minimum-application calculator",
+  "concept": "The ₹1 lakh SME IPO floor — the minimum-application calculator, now with the board's actual numbers (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/sme-ipo-minimum-application/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-25",
+  "publish_by": "2026-12-30",
+  "hard_stop": "2027-03-30",
+  "source_trend": "https://www.livelawbiz.com/pdf_upload/2026/12/23/sebi-key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026-718949.pdf",
+  "source_date": "2026-12-22",
+  "formula": "lot_value = P x L (issue price x lot size in shares); old_lots = ceil(200000 / lot_value); new_lots = ceil(100000 / lot_value); old_amount = old_lots x lot_value; new_amount = new_lots x lot_value; saving = old_amount - new_amount; lots_affordable = floor(budget / lot_value). Weights: issue price P contributes +L rupees to lot_value per ₹1 (at L = 1,600 that is +₹1,600); lot size L contributes +P rupees per share (at P = ₹85 that is +₹85); the two floors (₹2,00,000 old, ₹1,00,000 new) are constants that enter only through the ceiling division, so they move the answer in whole-lot steps. Gate classifier: post-issue market cap <= 1,000 crore = SME platform only; 1,000 < cap <= 4,000 = either platform; > 4,000 = main board only.",
+  "sample_run": "P = ₹85, L = 1,600 shares. lot_value = 85 x 1,600 = ₹1,36,000. old_lots = ceil(2,00,000 / 1,36,000) = ceil(1.47) = 2 lots = ₹2,72,000. new_lots = ceil(1,00,000 / 1,36,000) = ceil(0.74) = 1 lot = ₹1,36,000. saving = ₹2,72,000 - ₹1,36,000 = ₹1,36,000 (50%). Budget ₹2,00,000: floor(2,00,000 / 1,36,000) = 1 lot = ₹1,36,000, clears the new floor, fails the old floor. Second case P = ₹250, L = 400: lot = ₹1,00,000, old 2 lots ₹2,00,000, new 1 lot ₹1,00,000. Third case P = ₹60, L = 2,000: lot = ₹1,20,000, old 2 lots ₹2,40,000, new 1 lot ₹1,20,000. Fourth case P = ₹120, L = 800: lot = ₹96,000, old 3 lots ₹2,88,000, new 2 lots ₹1,92,000, saving ₹96,000. Gate: 1,000 -> SME only, 1,001 -> either, 4,000 -> either, 4,001 -> main board. Self-check on load: 4 arithmetic cases + 4 gate boundaries + 9 rule-table rows.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /sme-ipo-minimum-application/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 6, add the URL to the skmtools sitemap, point the CTA at the skmtools business-visibility audit enquiry form, and add the internal links in spec.md section 7. Keep the 'approved, not notified' banner above the fold until SEBI notifies the framework in the Official Gazette; on the day it does, flip the banner and start a days-since-notification counter. Re-check the ₹1 lakh floor and the four-lots-of-₹25,000 wording against the Gazette notification before any refresh.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline whose window had not closed and whose build was not already in the hub: the 40-scored 'Google login wall' card is due 2027-01-12 but is already built at builds/tools/depth-wall (18 Dec 2026) and was skipped; the 40-scored Bank of Maharashtra card (due 2026-12-23) and the 39-scored UPPSC card (due 2026-12-19) are overdue and were skipped; the 40-scored repo-rate card is PARK with no due date. This card is score 39, SHIP NOW, T1, window 90 days, due 2026-12-30. Every figure is attributed to a dated publication; no search-volume figure is claimed; no investment advice."
+}

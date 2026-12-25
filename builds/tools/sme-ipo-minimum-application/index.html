@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SME IPO minimum application calculator — ₹1 lakh floor, lot by lot | SKM Studio</title>
+<meta name="description" content="SEBI's board cut the SME IPO minimum application from ₹2 lakh to ₹1 lakh on 22 December 2026. Enter the issue price and the lot size: the page prints one lot, the old minimum, the new minimum and the cheque you no longer have to write.">
+<style>
+:root{
+  --ground:#efece3; --sheet:#fffdf7; --sheet-2:#f7f3e8; --sheet-3:#eae4d4;
+  --ink:#1a1f26; --dim:#6b6459; --rule:#d8d1c0; --rule-strong:#b6ac95;
+  --accent:#1b3a5c; --accent-soft:#dde6ef;
+  --old:#8a1f2e; --old-soft:#f4dfe1;
+  --new:#1c6b46; --new-soft:#dceadf;
+  --gold:#8a6a00; --gold-soft:#f3e9c9;
+  --display:"Rockwell","Roboto Slab","Bookman Old Style","Georgia",serif;
+  --body:"Charter","Bitstream Charter","Sitka Text",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#111310; --sheet:#191c18; --sheet-2:#20241f; --sheet-3:#2a2f28;
+    --ink:#ece7db; --dim:#a09a8c; --rule:#2f342c; --rule-strong:#48503f;
+    --accent:#8fb4d8; --accent-soft:#182530;
+    --old:#e59aa2; --old-soft:#34191d;
+    --new:#7fd0a3; --new-soft:#12291f;
+    --gold:#d9b64a; --gold-soft:#33290f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font:17px/1.62 var(--body);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 33px,color-mix(in srgb,var(--ink) 5%,transparent) 33px 34px);
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+.masthead{padding:38px 0 20px;border-top:3px solid var(--ink);margin-top:22px}
+.kicker{font:600 10.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4.4vw,2.65rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 16px;max-width:22ch}
+.sub{font-size:1.06rem;color:var(--ink);max-width:66ch;margin:0 0 18px}
+.stamp{font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--rule);padding-top:10px}
+.notice{
+  display:flex;gap:12px;align-items:flex-start;background:var(--gold-soft);
+  border:1px solid var(--gold);border-left:5px solid var(--gold);
+  padding:13px 16px;margin:20px 0 0;border-radius:2px;
+}
+.notice b{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.notice p{margin:0;font-size:.95rem}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:26px 0 0;border:1px solid var(--rule-strong);background:var(--sheet)}
+.facts div{padding:14px 16px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts .n{font-family:var(--display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.facts .l{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin:6px 0 3px}
+.facts .d{font-size:.82rem;color:var(--dim);line-height:1.35;display:block}
+section{margin-top:44px}
+.sec-label{font:600 10px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong);padding-bottom:8px;margin:0 0 20px;display:flex;gap:10px;align-items:baseline}
+.sec-label span{color:var(--accent)}
+h2{font-family:var(--display);font-size:1.4rem;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0;border:1px solid var(--rule-strong);background:var(--sheet)}
+.pane{padding:22px}
+.pane.left{border-right:1px solid var(--rule-strong);background:var(--sheet-2)}
+.field{margin-bottom:16px}
+label{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input[type=number]{
+  width:100%;padding:11px 12px;font:600 17px/1.2 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--ink);background:var(--sheet-3);border:1px solid var(--rule-strong);border-radius:2px;
+}
+input[type=number]:focus{outline:2px solid var(--accent);outline-offset:1px;background:var(--sheet)}
+.hint{font-size:.8rem;color:var(--dim);margin:5px 0 0;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips button{
+  font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  background:var(--sheet);color:var(--ink);border:1px solid var(--rule-strong);
+  padding:8px 10px;border-radius:2px;cursor:pointer;
+}
+.chips button:hover{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.hero{font-family:var(--display);font-size:clamp(2rem,5vw,2.9rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05;letter-spacing:-.02em;color:var(--new);margin:2px 0 6px}
+.hero.zero{color:var(--dim)}
+.hero-cap{font:600 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:16px 0 14px}
+.ledger div{padding:12px 10px;border-right:1px solid var(--rule)}
+.ledger div:last-child{border-right:0}
+.ledger .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:5px}
+.ledger .v{font:600 1.12rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.v.old{color:var(--old)}
+.v.new{color:var(--new)}
+.workline{
+  font:500 11.5px/1.75 var(--mono);background:var(--sheet-3);border-left:4px solid var(--accent);
+  padding:11px 13px;margin:0;overflow-wrap:anywhere;white-space:pre-wrap;
+}
+.budget{margin-top:16px;border-top:1px dashed var(--rule-strong);padding-top:14px}
+.budget .out{font-size:.92rem;line-height:1.55;margin:8px 0 0}
+.tag{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:2px;margin-right:6px}
+.tag.yes{background:var(--new-soft);color:var(--new)}
+.tag.no{background:var(--old-soft);color:var(--old)}
+.tag.mid{background:var(--accent-soft);color:var(--accent)}
+
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0;border:1px solid var(--rule-strong);background:var(--sheet)}
+.gate .pane.right{border-left:1px solid var(--rule-strong);background:var(--sheet-2)}
+.verdict{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.15;margin:2px 0 8px}
+.verdict.sme{color:var(--new)} .verdict.either{color:var(--accent)} .verdict.main{color:var(--old)}
+.gate p.small{font-size:.88rem;color:var(--dim);margin:0}
+
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-strong);background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2);position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--sheet-2)}
+td.oldc{color:var(--old);font-family:var(--mono);font-size:.86rem}
+td.newc{color:var(--new);font-family:var(--mono);font-size:.86rem}
+td.src{font-size:.8rem;color:var(--dim)}
+caption{caption-side:top;text-align:left;font:600 10px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:10px 12px;border-bottom:1px solid var(--rule)}
+
+ul.plain{padding-left:0;list-style:none;margin:0}
+ul.plain li{padding:9px 0 9px 26px;border-bottom:1px solid var(--rule);position:relative;font-size:.95rem}
+ul.plain li:before{content:"\00D7";position:absolute;left:6px;top:9px;color:var(--accent);font-family:var(--mono);font-size:.9rem}
+
+details{border-bottom:1px solid var(--rule);padding:0}
+details summary{
+  cursor:pointer;padding:13px 0;font-family:var(--display);font-size:1.02rem;font-weight:700;
+  list-style:none;display:flex;gap:10px;align-items:baseline;
+}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+";font-family:var(--mono);color:var(--accent);font-weight:600;font-size:1rem;flex:0 0 auto}
+details[open] summary:before{content:"\2212"}
+details .a{padding:0 0 15px 22px;font-size:.95rem;color:var(--ink)}
+details .a p{margin:0 0 8px}
+
+.src-list{margin:0;padding:0;list-style:none;font-size:.9rem}
+.src-list li{padding:8px 0;border-bottom:1px solid var(--rule);line-height:1.5}
+.src-list a{color:var(--accent);word-break:break-all}
+.src-list .d{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-top:3px}
+
+.selfcheck{
+  font:500 11.5px/1.8 var(--mono);border:1px solid var(--new);background:var(--new-soft);
+  color:var(--new);padding:12px 14px;border-radius:2px;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.selfcheck.fail{border-color:var(--old);background:var(--old-soft);color:var(--old)}
+footer{margin-top:48px;border-top:1px solid var(--rule-strong);padding-top:16px;font-size:.84rem;color:var(--dim)}
+footer a{color:var(--accent)}
+@media (max-width:760px){
+  .calc,.gate{grid-template-columns:1fr}
+  .pane.left{border-right:0;border-bottom:1px solid var(--rule-strong)}
+  .gate .pane.right{border-left:0;border-top:1px solid var(--rule-strong)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(2){border-right:0}
+  .facts div:nth-child(1),.facts div:nth-child(2){border-bottom:1px solid var(--rule)}
+  .ledger{grid-template-columns:1fr}
+  .ledger div{border-right:0;border-bottom:1px solid var(--rule)}
+  .ledger div:last-child{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">SEBI · 216th board meeting · 22 December 2026 · PR 85/2026</p>
+  <h1>Your SME IPO cheque just got ₹1 lakh lighter</h1>
+  <p class="sub">SEBI's board cut the minimum application value for an SME IPO from ₹2 lakh to ₹1 lakh — four lots of ₹25,000 each. Enter the issue price and the lot size printed in the red herring prospectus. The page prints what one lot costs, the minimum you had to apply for on Monday, the minimum you will apply for after notification, and the difference.</p>
+  <p class="stamp">Rules checked 25 Dec 2026, 18:40 IST · Board decisions of 22 Dec 2026 · Sources dated, at the foot of the page</p>
+  <div class="notice">
+    <div>
+      <b>Approved, not yet notified</b>
+      <p>These are board approvals of 22 December 2026. They take effect after notification in the Official Gazette, and for 90 days after that an issuer may choose the old or the new framework. Until then, the lot size and minimum application printed in an issue's own application form still govern. Nothing here is investment advice.</p>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div><span class="n">₹1,00,000</span><span class="l">New minimum</span><span class="d">Four lots of ₹25,000 each (CNBC-TV18, 22 Dec 2026)</span></div>
+  <div><span class="n">₹2,00,000</span><span class="l">Old minimum</span><span class="d">The floor in force until Gazette notification</span></div>
+  <div><span class="n">500</span><span class="l">Min. allottees</span><span class="d">Up from 200 (NDTV Profit, 22 Dec 2026)</span></div>
+  <div><span class="n">90 days</span><span class="l">Transition</span><span class="d">From Gazette notification; issuers pick old or new</span></div>
+</div>
+
+<section>
+  <p class="sec-label"><span>01</span> The lot calculator</p>
+  <h2>Two numbers from the prospectus, four outputs</h2>
+  <div class="calc">
+    <div class="pane left">
+      <div class="field">
+        <label for="price">Issue price — top of the band (₹ per share)</label>
+        <input id="price" type="number" inputmode="decimal" min="1" step="1" value="85">
+        <p class="hint">The cap of the price band in the RHP. Every ₹1 you add here moves one lot by the lot size.</p>
+      </div>
+      <div class="field">
+        <label for="lot">Lot size (shares per lot)</label>
+        <input id="lot" type="number" inputmode="numeric" min="1" step="1" value="1600">
+        <p class="hint">Printed on the application form and in the RHP. Every extra share moves one lot by the issue price.</p>
+      </div>
+      <div class="field">
+        <label for="budget">Your budget (₹) — optional</label>
+        <input id="budget" type="number" inputmode="numeric" min="0" step="1000" value="200000">
+        <p class="hint">How many lots your cheque covers, and whether that clears either floor.</p>
+      </div>
+      <div class="chips">
+        <button type="button" data-p="85" data-l="1600">₹85 · 1,600</button>
+        <button type="button" data-p="250" data-l="400">₹250 · 400</button>
+        <button type="button" data-p="60" data-l="2000">₹60 · 2,000</button>
+        <button type="button" data-p="120" data-l="800">₹120 · 800</button>
+      </div>
+    </div>
+    <div class="pane right">
+      <p class="hero-cap">Cheque you no longer have to write</p>
+      <p class="hero" id="saving">₹1,36,000</p>
+      <div class="ledger">
+        <div><span class="k">One lot costs</span><span class="v" id="lotval">₹1,36,000</span></div>
+        <div><span class="k">Old minimum (₹2 lakh floor)</span><span class="v old" id="oldamt">₹2,72,000</span></div>
+        <div><span class="k">New minimum (₹1 lakh floor)</span><span class="v new" id="newamt">₹1,36,000</span></div>
+      </div>
+      <p class="workline" id="work"></p>
+      <div class="budget">
+        <p class="hero-cap">Your budget, against both floors</p>
+        <p class="out" id="budgetout"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label"><span>02</span> The platform gate</p>
+  <h2>Which platform does the company have to list on now?</h2>
+  <div class="gate">
+    <div class="pane left">
+      <div class="field">
+        <label for="mcap">Post-issue market capitalisation (₹ crore)</label>
+        <input id="mcap" type="number" inputmode="decimal" min="1" step="10" value="900">
+        <p class="hint">SEBI has replaced the ₹25-crore post-issue paid-up capital test with a market-cap test, assessed at DRHP stage and reassessed at RHP (Hindu BusinessLine, 22 Dec 2026).</p>
+      </div>
+    </div>
+    <div class="pane right">
+      <p class="hero-cap">Verdict</p>
+      <p class="verdict either" id="gatev">SME platform only</p>
+      <p class="small" id="gated"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label"><span>03</span> What the board actually changed</p>
+  <div class="tblwrap">
+    <table>
+      <caption>Old framework vs the framework approved on 22 December 2026 — nine rows, each sourced and dated</caption>
+      <thead>
+        <tr><th>Rule</th><th>Before</th><th>Approved 22 Dec 2026</th><th>Source</th></tr>
+      </thead>
+      <tbody id="ruletable">
+        <tr><td>Minimum application value</td><td class="oldc">₹2,00,000</td><td class="newc">₹1,00,000 — four lots of ₹25,000 each</td><td class="src">CNBC-TV18, 22 Dec 2026; SEBI press note (PR 85/2026)</td></tr>
+        <tr><td>Minimum allottees in an issue</td><td class="oldc">200</td><td class="newc">500</td><td class="src">NDTV Profit, 22 Dec 2026</td></tr>
+        <tr><td>Retail allotment</td><td class="oldc">Proportionate</td><td class="newc">At least one minimum lot to each retail investor, subject to availability; the rest proportionate</td><td class="src">ET Markets, 22 Dec 2026</td></tr>
+        <tr><td>Minimum trading lot on the SME platform</td><td class="oldc">More than one share</td><td class="newc">One share — from a date set in a separate circular, for existing and new listings</td><td class="src">NDTV Profit, 22 Dec 2026</td></tr>
+        <tr><td>Platform eligibility test</td><td class="oldc">₹25 crore post-issue paid-up capital ceiling</td><td class="newc">Post-issue market cap: up to ₹1,000 cr SME only; ₹1,000–4,000 cr either; above ₹4,000 cr main board</td><td class="src">Hindu BusinessLine, 22 Dec 2026</td></tr>
+        <tr><td>Profitability</td><td class="oldc">₹1 crore operating profit in two of the three preceding years</td><td class="newc">Average operating profit of at least ₹3 crore over the three preceding years, restated consolidated</td><td class="src">Moneycontrol, 22 Dec 2026</td></tr>
+        <tr><td>Alternative route if profit is short</td><td class="oldc">Not available</td><td class="newc">Mandatory book-building with at least 75% of the net offer to QIBs, plus safeguards</td><td class="src">Fortune India, 22 Dec 2026</td></tr>
+        <tr><td>Underwriting and market making</td><td class="oldc">100% mandatory underwriting; lead manager underwrites 15% on own account; compulsory market making</td><td class="newc">All three removed; underwriting aligned with mainboard; minimum subscription 90% of issue size</td><td class="src">NDTV Profit, 22 Dec 2026; Financial Express, 24 Dec 2026</td></tr>
+        <tr><td>When it applies</td><td class="oldc">—</td><td class="newc">Notified in the Official Gazette, then a 90-day window during which issuers choose old or new</td><td class="src">NDTV Profit, 22 Dec 2026; Economic Times, 22 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label"><span>04</span> What this page deliberately does not do</p>
+  <ul class="plain">
+    <li>It does not tell you what to apply for. The lot size and minimum application in the issue's own application form govern until the Gazette notification.</li>
+    <li>It does not add the SEBI turnover fee, the exchange transaction charge, GST or the registrar's fee. Those are charged on the application amount and vary by issue and by broker.</li>
+    <li>It does not predict allotment. The one-lot retail allotment is "subject to availability".</li>
+    <li>It does not treat the ₹1 lakh floor as current law. The banner at the top says approved, not notified, and the FAQ repeats it.</li>
+    <li>It is not investment advice, and it carries no view on any issue, any company or any price.</li>
+    <li>It does not hold a live list of issues. The lot size is a number you read off the form, not a feed.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="sec-label"><span>05</span> Sources, dated</p>
+  <ul class="src-list">
+    <li><a href="https://www.cnbctv18.com/market/sebi-new-sme-ipo-rules-minimum-application-value-allottees-mii-governance-changes-explained-faq-20059054.htm">SEBI cuts SME IPO minimum application size to ₹1 lakh from ₹2 lakh, with four lots of ₹25,000 each — CNBC-TV18</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://www.ndtvprofit.com/markets/sebi-approves-revised-sme-ipo-framework-minimum-retail-application-halved-to-rs-1-lakh-12499578">SEBI Overhauls SME IPO Rules: Rs 1 Lakh Minimum Bid, No Mandatory Underwriting — NDTV Profit</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://www.moneycontrol.com/news/business/markets/sebi-revamps-sme-ipo-norms-minimum-application-size-reduced-to-rs-1-lakh-14109241.html">SEBI revamps SME IPO norms; minimum application size reduced to Rs 1 lakh — Moneycontrol</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://www.thehindubusinessline.com/markets/stock-markets/sebi-halves-sme-ipo-entry-size-allows-trading-in-single-shares/article71845605.ece">SEBI halves SME IPO entry size, allows trading in single shares — The Hindu BusinessLine</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://economictimes.indiatimes.com/markets/stocks/news/sebi-rewrites-ipo-rulebook-rs-1-lakh-entry-single-share-trading-and-other-big-changes-investors-need-to-know/articleshow/136954169.cms">Sebi rewrites IPO rulebook: Rs 1 lakh entry, single-share trading — Economic Times</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://www.fortuneindia.com/markets/ipo/sebi-eases-sme-ipo-norms-cuts-minimum-investment-to-1-lakh-scraps-mandatory-market-making/177387">Sebi Revamps SME IPO Rules: Minimum Investment Cut to ₹1 Lakh, Market-Making Scrapped — Fortune India</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://newsonair.gov.in/sebi-approves-series-of-regulatory-reforms-aimed-at-improving-market-access/">SEBI approves series of regulatory reforms aimed at improving market access — Akashvani (News on AIR)</a><span class="d">22 December 2026</span></li>
+    <li><a href="https://www.financialexpress.com/market/sebi-eases-sme-ipo-norms-to-cut-fundraising-costs-and-increase-investor-participation-4418772/">SEBI eases SME IPO norms to cut fundraising costs and increase investor participation — Financial Express</a><span class="d">24 December 2026</span></li>
+  </ul>
+</section>
+
+<section>
+  <p class="sec-label"><span>06</span> Questions people actually ask</p>
+  <details open>
+    <summary>Is the ₹1 lakh minimum in force right now?</summary>
+    <div class="a"><p>No. SEBI's board approved it at its 216th meeting on 22 December 2026. It takes effect after notification in the Official Gazette, and for 90 days after that an issuer may choose the old or the new framework (NDTV Profit, 22 December 2026).</p></div>
+  </details>
+  <details>
+    <summary>So what do I pay on an issue that is open this week?</summary>
+    <div class="a"><p>Whatever the application form says. Until notification the old ₹2 lakh floor applies, and the lot size printed in that issue's red herring prospectus is the number that decides it. This page will still compute both, so you can see what the same issue would have cost under each framework.</p></div>
+  </details>
+  <details>
+    <summary>Why "four lots of ₹25,000" and not a single lot?</summary>
+    <div class="a"><p>That is how SEBI's press note describes the revised minimum application value: ₹1 lakh, comprising four lots of ₹25,000 each (CNBC-TV18, 22 December 2026; News on AIR, 22 December 2026). The actual lot size for a given issue is set in its RHP, so this page takes the RHP lot size as the input and rounds the minimum application up to the ₹1 lakh floor.</p></div>
+  </details>
+  <details>
+    <summary>Does one-share trading start on the same day as the ₹1 lakh floor?</summary>
+    <div class="a"><p>No. The one-share trading lot and the end of compulsory market making apply to existing and newly listed SME securities from a date SEBI will specify in a separate circular (NDTV Profit, 22 December 2026; Hindu BusinessLine, 22 December 2026).</p></div>
+  </details>
+  <details>
+    <summary>My company's operating profit is under ₹3 crore. Can it still list?</summary>
+    <div class="a"><p>Through the alternative route: mandatory book-building with at least 75% of the net offer allotted to qualified institutional buyers, plus other safeguards (Fortune India, 22 December 2026). The profitability test itself is now an average operating profit of at least ₹3 crore over the three preceding years, on restated consolidated financials, against the earlier ₹1 crore in two of the three years (Moneycontrol, 22 December 2026).</p></div>
+  </details>
+  <details>
+    <summary>Is this investment advice?</summary>
+    <div class="a"><p>No. It is arithmetic on two published numbers — an issue price and a lot size — against two published floors. It has no view on any issue, company or price.</p></div>
+  </details>
+</section>
+
+<section>
+  <p class="sec-label"><span>07</span> Self-check</p>
+  <p class="selfcheck" id="selfcheck">running…</p>
+</section>
+
+<footer>
+  <p>Staging prototype for <strong>skmtools</strong> — the free browser tools surface of SKM Studio. Arithmetic only; not investment advice. Built 25 December 2026 from the Newsjack Pipeline card "The ₹1 lakh SME IPO floor". SEBI board decisions of 22 December 2026, not yet notified in the Official Gazette.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var OLD_FLOOR = 200000, NEW_FLOOR = 100000;
+  var inr = new Intl.NumberFormat('en-IN', {maximumFractionDigits:0});
+
+  function money(n){ return '\u20B9' + inr.format(Math.round(n)); }
+  function ceilDiv(a,b){ return Math.ceil(a/b - 1e-9); }
+
+  function compute(P, L){
+    var lot = P * L;
+    if (!(lot > 0)) return null;
+    var oldLots = ceilDiv(OLD_FLOOR, lot);
+    var newLots = ceilDiv(NEW_FLOOR, lot);
+    return {
+      lot: lot, oldLots: oldLots, newLots: newLots,
+      oldAmt: oldLots * lot, newAmt: newLots * lot,
+      saving: oldLots * lot - newLots * lot
+    };
+  }
+
+  function gate(mcap){
+    if (mcap <= 1000) return {cls:'sme', v:'SME platform only', d:'A post-issue market capitalisation of up to \u20B91,000 crore must list on the SME platform (Hindu BusinessLine, 22 Dec 2026).'};
+    if (mcap <= 4000) return {cls:'either', v:'Either platform', d:'Between \u20B91,000 crore and \u20B94,000 crore the issuer may choose the SME platform or the main board, subject to prescribed conditions (NDTV Profit, 22 Dec 2026).'};
+    return {cls:'main', v:'Main board only', d:'Above \u20B94,000 crore post-issue market capitalisation the company must list on the main board (NDTV Profit, 22 Dec 2026).'};
+  }
+
+  var el = {
+    price: document.getElementById('price'),
+    lot: document.getElementById('lot'),
+    budget: document.getElementById('budget'),
+    saving: document.getElementById('saving'),
+    lotval: document.getElementById('lotval'),
+    oldamt: document.getElementById('oldamt'),
+    newamt: document.getElementById('newamt'),
+    work: document.getElementById('work'),
+    budgetout: document.getElementById('budgetout'),
+    mcap: document.getElementById('mcap'),
+    gatev: document.getElementById('gatev'),
+    gated: document.getElementById('gated'),
+    selfcheck: document.getElementById('selfcheck')
+  };
+
+  function num(v, fallback){
+    var n = parseFloat(v);
+    return isFinite(n) ? n : fallback;
+  }
+
+  function render(){
+    var P = num(el.price.value, 0), L = num(el.lot.value, 0);
+    var r = compute(P, L);
+    if (!r){
+      el.saving.textContent = '\u2014';
+      el.saving.className = 'hero zero';
+      el.lotval.textContent = el.oldamt.textContent = el.newamt.textContent = '\u2014';
+      el.work.textContent = 'Enter an issue price and a lot size, both greater than zero.';
+      el.budgetout.textContent = '';
+      return;
+    }
+    el.saving.className = 'hero' + (r.saving === 0 ? ' zero' : '');
+    el.saving.textContent = money(r.saving);
+    el.lotval.textContent = money(r.lot);
+    el.oldamt.textContent = money(r.oldAmt);
+    el.newamt.textContent = money(r.newAmt);
+    el.work.textContent =
+      'lot = ' + money(P) + ' \u00D7 ' + inr.format(L) + ' shares = ' + money(r.lot) + '\n' +
+      'old = ceil(' + inr.format(OLD_FLOOR) + ' \u00F7 ' + inr.format(r.lot) + ') = ' + r.oldLots + ' lot' + (r.oldLots===1?'':'s') + ' = ' + money(r.oldAmt) + '\n' +
+      'new = ceil(' + inr.format(NEW_FLOOR) + ' \u00F7 ' + inr.format(r.lot) + ') = ' + r.newLots + ' lot' + (r.newLots===1?'':'s') + ' = ' + money(r.newAmt) + '\n' +
+      'saving = ' + money(r.oldAmt) + ' \u2212 ' + money(r.newAmt) + ' = ' + money(r.saving);
+
+    var B = num(el.budget.value, -1);
+    if (B >= 0){
+      var lots = Math.floor(B / r.lot);
+      var clearsNew = lots >= r.newLots;
+      var clearsOld = lots >= r.oldLots;
+      el.budgetout.innerHTML =
+        'At ' + money(B) + ' you can apply for <strong>' + inr.format(lots) + '</strong> lot' + (lots===1?'':'s') + ' = ' + money(lots * r.lot) + '. ' +
+        '<span class="tag ' + (clearsNew ? 'yes' : 'no') + '">' + (clearsNew ? 'Clears the new ₹1 lakh floor' : 'Below the new ₹1 lakh floor') + '</span>' +
+        '<span class="tag ' + (clearsOld ? 'yes' : 'no') + '">' + (clearsOld ? 'Clears the old ₹2 lakh floor' : 'Below the old ₹2 lakh floor') + '</span>';
+    } else {
+      el.budgetout.textContent = '';
+    }
+  }
+
+  function renderGate(){
+    var m = num(el.mcap.value, 0);
+    if (!(m > 0)){
+      el.gatev.textContent = '\u2014';
+      el.gated.textContent = 'Enter a post-issue market capitalisation above zero.';
+      return;
+    }
+    var g = gate(m);
+    el.gatev.textContent = g.v;
+    el.gatev.className = 'verdict ' + g.cls;
+    el.gated.textContent = g.d;
+  }
+
+  el.price.addEventListener('input', render);
+  el.lot.addEventListener('input', render);
+  el.budget.addEventListener('input', render);
+  el.mcap.addEventListener('input', renderGate);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chips button'), function(b){
+    b.addEventListener('click', function(){
+      el.price.value = b.getAttribute('data-p');
+      el.lot.value = b.getAttribute('data-l');
+      render();
+    });
+  });
+
+  // --- self-check: fixed cases must compute to fixed answers ---
+  function selfCheck(){
+    var cases = [
+      {p:85,  l:1600, lot:136000, old:272000, new:136000},
+      {p:250, l:400,  lot:100000, old:200000, new:100000},
+      {p:60,  l:2000, lot:120000, old:240000, new:120000},
+      {p:120, l:800,  lot:96000,  old:288000, new:192000}
+    ];
+    var ok = true, lines = [];
+    cases.forEach(function(c){
+      var r = compute(c.p, c.l);
+      var pass = r.lot === c.lot && r.oldAmt === c.old && r.newAmt === c.new;
+      if (!pass) ok = false;
+      lines.push('check ' + money(c.p) + ' \u00D7 ' + inr.format(c.l) + ' = ' + money(r.lot) +
+        ' \u2192 old ' + money(r.oldAmt) + ', new ' + money(r.newAmt) + ' ' + (pass ? 'PASS' : 'FAIL'));
+    });
+    var g1 = gate(1000).cls === 'sme', g2 = gate(1001).cls === 'either',
+        g3 = gate(4000).cls === 'either', g4 = gate(4001).cls === 'main';
+    if (!(g1 && g2 && g3 && g4)) ok = false;
+    lines.push('gate: 1000 \u2192 SME, 1001 \u2192 either, 4000 \u2192 either, 4001 \u2192 main ' + ((g1&&g2&&g3&&g4) ? 'PASS' : 'FAIL'));
+    var rows = document.querySelectorAll('#ruletable tr').length;
+    lines.push('rule table: ' + rows + ' rows ' + (rows === 9 ? 'PASS' : 'FAIL'));
+    if (rows !== 9) ok = false;
+    el.selfcheck.className = 'selfcheck' + (ok ? '' : ' fail');
+    el.selfcheck.textContent = lines.join('\n') + '\n' + (ok ? 'ALL CHECKS PASS' : 'CHECK FAILED — do not publish');
+  }
+
+  render();
+  renderGate();
+  selfCheck();
+})();
+</script>
+</body>
+</html>
