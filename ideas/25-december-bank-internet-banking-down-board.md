@@ -53,3 +53,7 @@ Bank of India exchange filing, 24 Dec 2026; CSB Bank filing, 24 Dec 2026; SBI Li
 ## Risk
 
 Quote each bank's own exchange filing and nothing beyond it. None of the lenders disclosed how many customers were affected - do not estimate it. Do not call it a 'hack' beyond the bank's own words, and do not speculate on attribution.
+
+## 25 December 2026 update
+
+Bank of India Omni Retail and Omni Biz internet banking were still "temporarily unavailable until further notice" on the morning of 25 Dec 2026 (Hindu BusinessLine, 25 Dec 2026 01:55 IST). CSB Bank services restored (Business Standard, 24 Dec 2026). SBI Life also reported a security event on 24 Dec 2026 (New Indian Express, 24 Dec 2026). Google Trends India listed "banking cyber attack" at 2,000 traffic on 25 Dec 2026 03:00 IST (GlyphSignal, third-party estimate). Notion score moved 26 to 27; no other field changed.

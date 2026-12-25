@@ -38279,7 +38279,7 @@
   "slug": "25-december-bank-internet-banking-down-board",
   "title": "Which bank's internet banking is down right now — Bank of India's suspended transfers, CSB's restored services, and the seven banks that have disclosed since October (NEW NICHE: bank service status)",
   "verdict": "WEAK",
-  "notion_score": 26,
+  "notion_score": 27,
   "revival": 4,
   "revival_reason": "4 — up from 2 on the 15 December 'two-outages-one-morning-status-directory' record, because the trigger it named has happened: a bank incident made the national news. It still cannot be built as a live board — banks publish exchange filings, not status pages. The only honest form is a dated reference table of disclosures.",
   "tier": "T0",
@@ -38613,5 +38613,77 @@
   "source_trend": "https://timesofindia.indiatimes.com/india/number-of-cuet-pg-papers-cut-31-to-109-llb-gets-separate-test/articleshow/137029834.cms",
   "source_date": "2026-12-25",
   "notion": "https://app.notion.com/p/441d732a925f8170adafefe7368e4003"
+ },
+ {
+  "slug": "dbt-pfms-status-check-stuck-payment",
+  "title": "DBT PFMS status check — is your payment stuck, and which portal actually shows it (examstatus, PARK)",
+  "verdict": "PARK",
+  "notion_score": 30,
+  "revival": 5,
+  "revival_reason": "5 — the demand is real and repeats every month ('dbt pfms status check online', 500+ searches on Google Trends India, 25 Dec 2026), but PFMS is a government portal that changes its fields without notice and examstatus has zero measured Search Console impressions. Worth building the moment a DBT-shaped exam or scholarship cycle lands on examstatus; not before.",
+  "tier": "T1",
+  "type": "Portfolio asset",
+  "status": "Draft",
+  "window_days": 20,
+  "site": "examstatus (DBT hub section, permanent).",
+  "how_works": "One page that walks a beneficiary through the three places a DBT payment can be stuck — the scheme portal, PFMS, and the bank — and says which portal shows which status. Link out to pfms.nic.in; never mirror the check.",
+  "build": "Writer first: the explainer with the three-portal table. Then Dev: a hub section on examstatus. Verify the live PFMS field names and URL on the day of building. 4 hours.",
+  "build_hours": 4,
+  "money": "examstatus DBT hub page. No affiliate today; the value is the recurring monthly visit from the same beneficiary, who returns every payment cycle.",
+  "pros": [
+   "Recurring monthly demand, not a one-week spike",
+   "Fits the government-service cluster's audience exactly — first-time internet users on a deadline",
+   "Cheap: one table and one explainer"
+  ],
+  "cons": [
+   "PFMS changes its field names and URL without notice",
+   "examstatus has zero measured Search Console impressions",
+   "No monetisation path beyond repeat visits"
+  ],
+  "fix": "Ship it as a section on the examstatus hub, not a standalone page, and re-verify the PFMS fields each time the page is touched.",
+  "reuse_as": "A reusable 'which portal shows my government payment status' table, extendable to any state DBT portal.",
+  "revisit_after": "2027-06-01",
+  "keywords": "dbt pfms status check online | pfms payment status check by account number | dbt payment failed what to do | pfms beneficiary status pending — demand signal: 'dbt pfms status check online' 500+ searches on Google Trends India, observed 25 Dec 2026 02:48 UTC (SocialTrends, 25 Dec 2026); a third-party estimate.",
+  "data_needed": "The PFMS public status-check flow (by account number and by NEFT), the scheme list that pays through PFMS, and each state's own portal. Verify the live PFMS field names and URL on the day of building.",
+  "risk": "Never ask for or store an account number. Link out to pfms.nic.in, never mirror the check. Never state a scheme's eligibility or a payment date the department has not published.",
+  "source_trend": "https://socialtrends.app/country/IN",
+  "source_date": "2026-12-25",
+  "notion": "https://app.notion.com/p/441d732a925f8162a2d0f4e1b26546c0"
+ },
+ {
+  "slug": "indian-bank-cyber-incident-ledger-2026",
+  "title": "The Indian bank cyber-incident ledger, 2026 — every lender that disclosed an incident, the date, and what it suspended (NEW NICHE, PARK)",
+  "verdict": "PARK",
+  "notion_score": 33,
+  "revival": 7,
+  "revival_reason": "7 — the single strongest link magnet in the 25 Dec run (a journalist would cite one dated table in a sentence), and the incident count keeps rising: seven banks had disclosed by 24 Dec 2026. Parked only because no portfolio site has standing on banking security. Build it the day a market-security or banking-status domain exists; until then the events table is a free reference asset with nowhere to live.",
+  "tier": "T4",
+  "type": "New niche",
+  "status": "Draft",
+  "window_days": 365,
+  "site": "NEW NICHE — bank service status. Name candidates (check availability at a registrar; never assume any is free): bankincident.in, indianbankwatch.in, bankstatus.in.",
+  "how_works": "One row per disclosed incident: lender, date of the exchange filing, what the filing says happened, which services were suspended, whether they were restored, and the filing link. No estimates, no aggregation beyond what the filing states.",
+  "build": "Data Collector first: pull each lender's BSE/NSE filing and date it. Then Design: a single filterable table page. 6 hours for the first version, seeded with the December 2026 rows.",
+  "build_hours": 6,
+  "money": "No portfolio site has standing. On a new market-security site the honest routes are a cyber-insurance or security-vendor sponsorship and display ads. Do not build this as affiliate content.",
+  "pros": [
+   "A dated, source-linked table no outlet maintains — the cleanest link magnet in the run",
+   "T4 structural: Indian bank cyber disclosures are rising, not falling",
+   "Every row is checkable against an exchange filing"
+  ],
+  "cons": [
+   "No portfolio site has standing on banking security",
+   "Defamation exposure if any row drifts from the filing's own words",
+   "No monetisation until a domain exists"
+  ],
+  "fix": "Build it as a public reference table on a new banking-status domain, with every row quoting the filing verbatim and linking to it — never summarising beyond it.",
+  "reuse_as": "A running 'which bank disclosed what, when' reference table that doubles as a free status checker on the same domain.",
+  "revisit_after": "2027-03-31",
+  "keywords": "bank cyber attack india list | bank of india cyber attack | which bank internet banking down | indian bank cyber incident 2026 | sbi life security incident — demand signal: 'banking cyber attack' 2,000 traffic on Google Trends India, 25 Dec 2026 03:00 IST (GlyphSignal, 25 Dec 2026); a third-party estimate.",
+  "data_needed": "One row per disclosed incident, each from the lender's own exchange filing with its date: Bank of India (filing 24 Dec 2026 — attempted incident in the transaction flow of its Universal Application; fund transfers and beneficiary addition suspended across retail internet, retail mobile and corporate internet banking, QR payments paused; still suspended on 25 Dec per Hindu BusinessLine); CSB Bank (filing 24 Dec 2026 — unauthorised transactions in certain customer accounts, certain digital services suspended then restored); SBI Life (24 Dec 2026 — security event reported). Neither lender disclosed the number of customers affected or the value of transactions. TOI, 24 Dec 2026: seven banks have disclosed incidents in recent months.",
+  "risk": "Attributed fact only. Every row says 'per the lender's exchange filing dated X'. Never state that core banking was breached, never state a number of affected customers — neither Bank of India nor CSB disclosed one — and never use 'hack' where the filing says 'attempted' or 'suspected'.",
+  "source_trend": "https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised-transactions-in-suspected-cyber-incident-126122401112_1.html",
+  "source_date": "2026-12-25",
+  "notion": "https://app.notion.com/p/441d732a925f81b093fdcabac4a78f45"
  }
 ]
