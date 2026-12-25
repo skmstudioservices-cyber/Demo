@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Did your CUET-PG 2027 paper survive? Check a paper code | SKM Studio</title>
+<meta name="description" content="CUET-PG 2027 has 109 papers, down from 157. Type a paper code and see whether it was discontinued, merged into another code or kept. Free, runs in this page.">
+<style>
+:root{
+  --bg:#eceee7; --surface:#fbfcf7; --surface-2:#e2e7dc; --surface-3:#d5dccd;
+  --ink:#16241f; --dim:#5c6a63; --rule:#cdd5c9; --rule-strong:#a9b3a5;
+  --amber:#a85f0a; --amber-soft:#f3e5cd;
+  --cut:#9b1c1c; --cut-soft:#f6dcda;
+  --keep:#14603f; --keep-soft:#d7eadf;
+  --new:#0e5a6b; --new-soft:#d3e7ec;
+  --display:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow","Segoe UI",sans-serif;
+  --body:"Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101613; --surface:#17201c; --surface-2:#1e2a24; --surface-3:#25332c;
+    --ink:#e7ece6; --dim:#93a49a; --rule:#2b3a33; --rule-strong:#3d5046;
+    --amber:#d99a4e; --amber-soft:#2c2113;
+    --cut:#e07a6e; --cut-soft:#31191a;
+    --keep:#6fd09a; --keep-soft:#16281f;
+    --new:#6fc4d6; --new-soft:#13262b;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px);
+  background-blend-mode:normal;
+}
+@media (prefers-color-scheme:dark){ body{background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(255,255,255,.035) 33px 34px)} }
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 72px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+header{padding:46px 0 28px;border-bottom:3px solid var(--ink)}
+h1{font:600 clamp(1.9rem,5vw,3rem)/1.05 var(--display);letter-spacing:-.02em;margin:14px 0 14px;max-width:20ch}
+h1 em{font-style:normal;color:var(--cut)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:62ch;margin:0}
+.stamp{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.stamp span{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule-strong);background:var(--surface);padding:7px 10px;border-radius:2px}
+.stamp span.hot{border-color:var(--cut);color:var(--cut);background:var(--cut-soft)}
+section{margin-top:38px}
+h2{font:600 clamp(1.25rem,2.4vw,1.6rem)/1.15 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.lede{color:var(--dim);margin:0 0 18px;max-width:70ch}
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:3px;box-shadow:3px 3px 0 var(--rule);padding:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+label.lbl{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+input[type=text],select{
+  width:100%;font:600 1.05rem/1.3 var(--mono);letter-spacing:.04em;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--rule-strong);border-radius:2px;padding:12px 13px;text-transform:uppercase;
+}
+input[type=text]:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px;background:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{font:600 11px/1 var(--mono);letter-spacing:.08em;background:transparent;border:1px solid var(--rule-strong);color:var(--dim);padding:7px 9px;border-radius:2px;cursor:pointer}
+.chips button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.verdict{margin-top:18px;border-left:5px solid var(--rule-strong);background:var(--surface-2);padding:16px 18px;border-radius:0 3px 3px 0}
+.verdict .tag{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.verdict .name{font:600 1.3rem/1.2 var(--display);margin:8px 0 4px}
+.verdict p{margin:6px 0 0;font-size:.95rem;color:var(--dim)}
+.verdict.cut{border-left-color:var(--cut);background:var(--cut-soft)} .verdict.cut .tag{color:var(--cut)}
+.verdict.keep{border-left-color:var(--keep);background:var(--keep-soft)} .verdict.keep .tag{color:var(--keep)}
+.verdict.merge{border-left-color:var(--amber);background:var(--amber-soft)} .verdict.merge .tag{color:var(--amber)}
+.verdict.neww{border-left-color:var(--new);background:var(--new-soft)} .verdict.neww .tag{color:var(--new)}
+.budget{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.budget{grid-template-columns:1fr 1fr}}
+.budget input{font-size:1rem}
+.out{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.out{grid-template-columns:1fr}}
+.stat{background:var(--surface-2);border:1px solid var(--rule);border-radius:2px;padding:14px 15px}
+.stat .n{font:700 clamp(1.5rem,3.4vw,2.1rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .k{font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.stat .note{font-size:.78rem;color:var(--dim);margin-top:6px}
+.stat.keep .n{color:var(--keep)} .stat.cut .n{color:var(--cut)} .stat.amber .n{color:var(--amber)}
+.work{margin-top:16px;font:13px/1.75 var(--mono);font-variant-numeric:tabular-nums;background:var(--surface-2);border:1px dashed var(--rule-strong);padding:14px 16px;border-radius:2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.clock{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.clock{grid-template-columns:1fr 1fr}}
+.clock .stat .n{font-size:clamp(1.3rem,2.6vw,1.8rem)}
+.clock .stat.past{opacity:.55}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface);border:1px solid var(--rule-strong)}
+caption{caption-side:top;text-align:left;font:600 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-bottom:8px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{background:var(--surface-2);font:600 10px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);position:sticky;top:0}
+td.code{font:600 12.5px/1.4 var(--mono);letter-spacing:.04em;white-space:nowrap;color:var(--cut)}
+td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--surface-2)}
+.scroll{overflow-x:auto;max-height:520px;overflow-y:auto;border-radius:2px}
+.grp{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);padding:12px 10px 6px;background:var(--surface);position:sticky;top:26px}
+pre{font:12.5px/1.7 var(--mono);background:var(--surface-2);border:1px solid var(--rule);border-radius:2px;padding:14px 16px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{font-weight:600;cursor:pointer;font-size:1rem}
+details p{color:var(--dim);margin:10px 0 0;font-size:.95rem}
+footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:18px;color:var(--dim);font-size:.84rem}
+footer p{margin:0 0 8px}
+footer a{color:var(--amber)}
+.selfcheck{font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--keep);margin-top:14px}
+.selfcheck.bad{color:var(--cut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">SKM Studio · CUET-PG 2027 · paper roll-call</div>
+  <h1>Did your CUET-PG 2027 paper <em>survive the cut</em>?</h1>
+  <p class="sub">The NTA has discontinued 43 papers, folded nine into three, and added one new law paper for 2027. Type a paper code. The page says whether it is still examinable, what it was merged into, and how many paper combinations your plan still has.</p>
+  <div class="stamp">
+    <span>109 papers in 2027</span>
+    <span>157 in 2026</span>
+    <span>43 discontinued</span>
+    <span>3 merged codes</span>
+    <span>1 new: COQP23</span>
+    <span class="hot" id="stamp-close">registration closes 11 Jan 2027</span>
+  </div>
+</header>
+
+<section>
+  <h2>1 · Check one paper code</h2>
+  <p class="lede">Codes follow the NTA's series: COQP common, SCQP science, HUQP humanities, LAQP language, MTQP M.Tech, ACQP Acharya. Type the code exactly as it appears in the bulletin.</p>
+  <div class="panel">
+    <label class="lbl" for="code">Paper code</label>
+    <input id="code" type="text" list="codes" placeholder="e.g. HUQP05" autocomplete="off" spellcheck="false">
+    <datalist id="codes"></datalist>
+    <div class="chips" aria-label="Try a sample code">
+      <button type="button" data-code="HUQP05">HUQP05</button>
+      <button type="button" data-code="HUQP03">HUQP03</button>
+      <button type="button" data-code="COQP23">COQP23</button>
+      <button type="button" data-code="SCQP08">SCQP08</button>
+      <button type="button" data-code="MTQP07">MTQP07</button>
+    </div>
+    <div id="verdict" class="verdict" role="status" aria-live="polite">
+      <div class="tag">Waiting for a code</div>
+      <div class="name">Type a code above</div>
+      <p>Nothing is sent anywhere. The list is in this page.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Count your paper budget</h2>
+  <p class="lede">A candidate may name up to four papers. Put your four codes in — leave any blank. The page counts how many of your choices are still examinable in 2027 and how many combinations that leaves.</p>
+  <div class="panel">
+    <div class="budget">
+      <div><label class="lbl" for="p1">Choice 1</label><input id="p1" type="text" list="codes" placeholder="code" autocomplete="off" spellcheck="false"></div>
+      <div><label class="lbl" for="p2">Choice 2</label><input id="p2" type="text" list="codes" placeholder="code" autocomplete="off" spellcheck="false"></div>
+      <div><label class="lbl" for="p3">Choice 3</label><input id="p3" type="text" list="codes" placeholder="code" autocomplete="off" spellcheck="false"></div>
+      <div><label class="lbl" for="p4">Choice 4</label><input id="p4" type="text" list="codes" placeholder="code" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div class="out">
+      <div class="stat keep"><div class="n" id="o-exam">—</div><div class="k">choices still examinable</div><div class="note">weight 1 each: kept, merged-into-a-kept-code, or the new code</div></div>
+      <div class="stat cut"><div class="n" id="o-drop">—</div><div class="k">choices discontinued</div><div class="note">weight 0 each: one of the 43 papers NTA dropped</div></div>
+      <div class="stat amber"><div class="n" id="o-comb">—</div><div class="k">combinations of that size from 109 papers</div><div class="note">C(109, e) = 109! / (e! × (109 − e)!)</div></div>
+    </div>
+    <div class="work" id="work">Enter a code to see the working.</div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · The clock, computed from today</h2>
+  <p class="lede">Every date below is from the NTA information bulletin for CUET-PG 2027. The days remaining are counted in your browser from today's date — nothing is pre-baked.</p>
+  <div class="clock" id="clock"></div>
+</section>
+
+<section>
+  <h2>4 · The arithmetic behind the cut</h2>
+  <p class="lede">Five numbers, each with its source. The last one is the reason the cut is defensible: the 43 papers carried almost nobody.</p>
+  <div class="scroll">
+    <table>
+      <caption>CUET-PG paper arithmetic, 2026 → 2027</caption>
+      <thead><tr><th>Line</th><th>Arithmetic</th><th class="num">Result</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td>Papers in 2027</td><td class="num">157 − 43 − 6 + 1</td><td class="num">109</td><td>Times of India, 25 Dec 2026</td></tr>
+        <tr><td>Papers dropped</td><td class="num">43 ÷ 157</td><td class="num">27.4%</td><td>Times of India, 25 Dec 2026</td></tr>
+        <tr><td>Registrations those 43 drew</td><td class="num">7,511 ÷ 7,14,621</td><td class="num">1.05%</td><td>TOI analysis of NTA data, 25 Dec 2026</td></tr>
+        <tr><td>Average registrations per paper, 2026</td><td class="num">7,14,621 ÷ 157</td><td class="num">4,552</td><td>computed from the same two figures</td></tr>
+        <tr><td>Average registrations per dropped paper</td><td class="num">7,511 ÷ 43</td><td class="num">175</td><td>computed from the same two figures</td></tr>
+        <tr><td>A dropped paper's weight against the average</td><td class="num">175 ÷ 4,552</td><td class="num">3.8%</td><td>computed</td></tr>
+        <tr><td>Paper combinations a candidate could build</td><td class="num">C(109,4) ÷ C(157,4)</td><td class="num">−77.2%</td><td>computed: 55,63,251 against 2,43,59,335</td></tr>
+        <tr><td>Group counts sum to</td><td class="num">23 + 26 + 13 + 41 + 5 + 1</td><td class="num">109</td><td>NTA bulletin via centraluniversity.in, 24 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="selfcheck" id="selfcheck">self-check: group counts 23 + 26 + 13 + 41 + 5 + 1 = 109, and 157 − 43 − 6 + 1 = 109</p>
+</section>
+
+<section>
+  <h2>5 · The 43 discontinued papers, the 3 merged codes, the 1 new paper</h2>
+  <p class="lede">Each discontinued paper had fewer than 500 registered candidates in 2026, the NTA said in its information bulletin. All 41 language papers were kept whatever their numbers. This table is the whole cut.</p>
+  <div class="scroll">
+    <table id="droptable">
+      <caption>CUET-PG 2027: papers not offered, merged or new</caption>
+      <thead><tr><th>Code</th><th>Paper</th><th>Status in 2027</th></tr></thead>
+      <tbody id="dropbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>6 · How this page computes</h2>
+  <pre>papers_2027      = papers_2026 − discontinued − merged_away + new
+                 = 157 − 43 − 6 + 1 = 109
+
+examinable       = Σ over your entered codes (weight 1 if the code is kept,
+                   merged into a kept code, or is the new COQP23; weight 0
+                   if the code is one of the 43 discontinued papers)
+discontinued_n   = Σ over your entered codes (weight 1 if discontinued, else 0)
+combinations     = C(109, examinable) = 109! / (examinable! × (109 − examinable)!)
+days_remaining   = date(2027-01-11 23:50 IST) − today, in whole days
+
+No forecast, no probability, no admission advice. Every input enters at
+weight 1 or 0 and nothing is scaled.</pre>
+  <p class="lede" style="margin-top:14px">Sample run: a plan of HUQP05, HUQP03, SCQP08 and COQP23. HUQP05 (Dance) is one of the 43 discontinued → weight 0. HUQP03 was merged into HUQP04 → weight 1. SCQP08 (Chemistry) is kept → weight 1. COQP23 is the new three-year LL.B. paper → weight 1. Examinable = 3, discontinued = 1, combinations = C(109,3) = 2,09,934. On 25 December 2026 the registration clock reads 17 days.</p>
+</section>
+
+<section>
+  <h2>7 · Questions</h2>
+  <details open><summary>My paper was discontinued. What do I do now?</summary><p>The NTA's own line in the information bulletin is that candidates seeking admission to programmes in the discontinued subjects should refer to the admission notification of the university concerned. That is the instruction; this page will not invent a replacement route for you. Read the university's notification before you pay for any other paper.</p></details>
+  <details><summary>Why were these 43 papers dropped?</summary><p>Each had fewer than 500 registered candidates in 2026, the NTA said. In its words, for these subjects the seats available in participating universities were equal to or more than the number of applicants, so the entrance test was not a deciding factor in admission. All 41 language papers were retained, whatever their candidate numbers, to keep every language represented.</p></details>
+  <details><summary>Was any language paper discontinued?</summary><p>No. All 41 language papers were retained. Of those 41, 33 drew fewer than 500 registrations each in 2026, and they stay anyway.</p></details>
+  <details><summary>What happens to the nine papers that were combined?</summary><p>They now share three codes: HUQP04 covers art and aesthetics, applied arts, fine arts and plastic arts (previously four codes); HUQP09 covers history, ancient Indian history, culture and archaeology, and history of art (previously three codes); HUQP12 covers Karnatak/Carnatic music and Hindustani music (previously two codes). A candidate who prepared for a merged-away code sits the combined paper.</p></details>
+  <details><summary>How many papers can I choose?</summary><p>The limit of four papers per candidate is unchanged for 2027, the NTA said.</p></details>
+  <details><summary>Is this page official?</summary><p>No. It is an independent reading aid built from the NTA information bulletin and newspaper reports dated 21–25 December 2026. If the bulletin and this page disagree, the bulletin is right. Always confirm your code on the NTA's own paper list before you submit the form.</p></details>
+</section>
+
+<footer>
+  <p><strong>Sample data disclosure.</strong> The paper list on this page is the NTA's published list for CUET-PG 2027, read on 25 December 2026; the 43 discontinued codes, the three merged codes and COQP23 are as printed in the bulletin and reproduced by centraluniversity.in (24 Dec 2026), the Indian Express (24 Dec 2026) and the Times of India (25 Dec 2026). The registration and candidate figures are the Times of India's analysis of NTA data, 25 Dec 2026.</p>
+  <p>Dates: registration 21 Dec 2026 – 11 Jan 2027 (11:50 pm); late fee 12–15 Jan (₹500); correction 16–18 Jan; exam city 10 Feb; admit card 23 Feb; exam from 2 Mar 2027. Sources: NTA information bulletin via Careers360 (22 Dec 2026) and Times Now (22 Dec 2026).</p>
+  <p>Not affiliated with the NTA, the UGC or any university. No admission or eligibility advice is given. Built 25 December 2026 · SKM Studio.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---- the cut, as published ------------------------------------------------
+  var DROPPED = [
+    ["ACQP02","Shiksha Acharya M.Ed."],["ACQP03","Agama"],
+    ["ACQP04","Baudha Darshan / Buddhist Studies (trilingual)"],["ACQP05","Dharma Shastra, Vastu and Paurohitya"],
+    ["ACQP06","Dharma Vijnan"],["ACQP07","Dharmashastra"],["ACQP08","Hindu Studies (bilingual)"],
+    ["ACQP09","Indian Knowledge System (trilingual)"],["ACQP10","Jain Darshan"],["ACQP11","Jyotish – Falit"],
+    ["ACQP12","Jyotish – Ganit"],["ACQP13","Krishna Yajurveda"],["ACQP14","Nyaya Vaisheshika"],
+    ["ACQP15","Phalita and Siddantha Jyotisha"],["ACQP16","Puranetihas"],["ACQP17","Rigveda"],
+    ["ACQP18","Sahitya"],["ACQP19","Sahitya (Alankara and Kavya Varga)"],["ACQP20","Samveda"],
+    ["ACQP21","Shukla Yajurveda"],["ACQP22","Veda etc."],["ACQP23","Vedanta"],
+    ["ACQP24","Vedanta, Sarvadarshan, Mimansa, Nyaya etc."],["ACQP25","Vyakaran"],["ACQP26","Vyakarana and Sabdabodha Systems"],
+    ["MTQP01","Chemical, Thermal and Polymer Engineering"],["MTQP03","Dairy Technology"],["MTQP07","Mechanical Engineering"],
+    ["MTQP08","Nano Science / Nano Technology"],["MTQP09","Nanoelectronics / Material Sciences"],
+    ["MTQP11","Water Engineering and Management"],["MTQP12","Textile Engineering"],
+    ["HUQP05","Dance"],["HUQP13","Museology"],["HUQP19","Pottery and Ceramics"],["HUQP23","Textile Design"],
+    ["HUQP24","Theatre"],["HUQP25","Music – Percussion"],["HUQP26","Rabindra Sangit"],
+    ["SCQP04","Architecture and Planning"],["SCQP18","Material Science"],["SCQP29","Atmospheric Science"],
+    ["SCQP30","Animal Science (Poultry)"]
+  ];
+  var MERGED = {
+    "HUQP03":["HUQP04","Art and Aesthetics, Applied Arts, Fine Arts, Plastic Arts"],
+    "HUQP07":["HUQP04","Art and Aesthetics, Applied Arts, Fine Arts, Plastic Arts"],
+    "HUQP17":["HUQP04","Art and Aesthetics, Applied Arts, Fine Arts, Plastic Arts"],
+    "HUQP01":["HUQP09","History, Ancient Indian History, Culture and Archaeology, History of Art"],
+    "HUQP10":["HUQP09","History, Ancient Indian History, Culture and Archaeology, History of Art"],
+    "HUQP14":["HUQP12","Karnatak / Carnatic Music, Hindustani Music"]
+  };
+  var NEWCODE = "COQP23";
+  var NEWNAME = "LL.B. (three-year) — new in 2027";
+  var TOTAL_2027 = 109, TOTAL_2026 = 157, DROPPED_N = 43, MERGED_AWAY = 6, NEW_N = 1;
+  var GROUP_COUNTS = [23,26,13,41,5,1];
+
+  var DROP = {};
+  DROPPED.forEach(function(p){ DROP[p[0]] = p[1]; });
+
+  // ---- helpers ---------------------------------------------------------------
+  function norm(s){ return (s||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
+  function comb(n,k){
+    if(k<0||k>n) return 0;
+    if(k===0||k===n) return 1;
+    if(k>n-k) k=n-k;
+    var r=1;
+    for(var i=1;i<=k;i++){ r = r*(n-k+i)/i; }
+    return Math.round(r);
+  }
+  function inr(n){ return n.toLocaleString("en-IN"); }
+  function todayIST(){
+    // IST = UTC + 5:30, no DST
+    var now = new Date(Date.now() + (330 + new Date().getTimezoneOffset())*60000);
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  function daysTo(y,m,d){
+    var t = todayIST();
+    var target = new Date(y, m-1, d);
+    return Math.round((target - t)/86400000);
+  }
+
+  // ---- the checker -----------------------------------------------------------
+  var el = {
+    code: document.getElementById("code"),
+    verdict: document.getElementById("verdict"),
+    list: document.getElementById("codes"),
+    body: document.getElementById("dropbody"),
+    p: [1,2,3,4].map(function(i){ return document.getElementById("p"+i); }),
+    ex: document.getElementById("o-exam"),
+    dr: document.getElementById("o-drop"),
+    cb: document.getElementById("o-comb"),
+    work: document.getElementById("work"),
+    clock: document.getElementById("clock"),
+    stampClose: document.getElementById("stamp-close")
+  };
+
+  DROPPED.forEach(function(p){
+    var o = document.createElement("option"); o.value = p[0]; o.label = p[1]; el.list.appendChild(o);
+  });
+  Object.keys(MERGED).forEach(function(k){
+    var o = document.createElement("option"); o.value = k; o.label = "merged into " + MERGED[k][0]; el.list.appendChild(o);
+  });
+  (function(){ var o=document.createElement("option"); o.value=NEWCODE; o.label=NEWNAME; el.list.appendChild(o); })();
+
+  function classify(raw){
+    var c = norm(raw);
+    if(!c) return {kind:"empty", code:""};
+    if(DROP[c]) return {kind:"cut", code:c, name:DROP[c]};
+    if(MERGED[c]) return {kind:"merge", code:c, name:MERGED[c][1], to:MERGED[c][0]};
+    if(c === NEWCODE) return {kind:"new", code:c, name:NEWNAME};
+    if(!/^(COQP|SCQP|HUQP|LAQP|MTQP|ACQP)\d{2}$/.test(c)) return {kind:"bad", code:c};
+    return {kind:"keep", code:c};
+  }
+
+  function renderVerdict(raw){
+    var r = classify(raw), v = el.verdict;
+    if(r.kind === "empty"){
+      v.className = "verdict";
+      v.innerHTML = '<div class="tag">Waiting for a code</div><div class="name">Type a code above</div><p>Nothing is sent anywhere. The list is in this page.</p>';
+      return r;
+    }
+    if(r.kind === "bad"){
+      v.className = "verdict";
+      v.innerHTML = '<div class="tag">Not a CUET-PG code</div><div class="name">' + r.code + '</div><p>A CUET-PG code is one of COQP, SCQP, HUQP, LAQP, MTQP or ACQP followed by two digits — for example COQP23. Check the code in the NTA information bulletin.</p>';
+      return r;
+    }
+    if(r.kind === "cut"){
+      v.className = "verdict cut";
+      v.innerHTML = '<div class="tag">Discontinued for 2027</div><div class="name">' + r.code + ' — ' + r.name + '</div><p>This is one of the 43 non-language papers the NTA dropped for CUET-PG 2027. In the bulletin\'s words, candidates seeking admission to programmes in the discontinued subjects are advised to refer to the admission notification of the university concerned. There is no CUET-PG paper for this subject in 2027.</p>';
+      return r;
+    }
+    if(r.kind === "merge"){
+      v.className = "verdict merge";
+      v.innerHTML = '<div class="tag">Merged code — sit the combined paper</div><div class="name">' + r.code + ' → ' + r.to + '</div><p>' + r.code + ' is no longer a separate paper in 2027. It now folds into <strong>' + r.to + '</strong>: ' + r.name + '. Pick ' + r.to + ' on the form.</p>';
+      return r;
+    }
+    if(r.kind === "new"){
+      v.className = "verdict neww";
+      v.innerHTML = '<div class="tag">New paper in 2027</div><div class="name">' + r.code + ' — LL.B. (three-year)</div><p>COQP23 is the one paper added for 2027. It covers admission to the three-year LL.B. programme; LL.M. keeps its own code, COQP14.</p>';
+      return r;
+    }
+    v.className = "verdict keep";
+    v.innerHTML = '<div class="tag">Not on the discontinued list</div><div class="name">' + r.code + ' is not one of the 43 dropped codes</div><p>It is not in the 43 discontinued papers, the six merged-away codes or the new COQP23. This page holds only the cut; confirm the code against the NTA\'s full 109-paper list in the information bulletin before you submit.</p>';
+    return r;
+  }
+
+  el.code.addEventListener("input", function(){ renderVerdict(el.code.value); });
+  Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){
+    b.addEventListener("click", function(){ el.code.value = b.getAttribute("data-code"); renderVerdict(el.code.value); });
+  });
+
+  // ---- the budget ------------------------------------------------------------
+  function renderBudget(){
+    var codes = el.p.map(function(i){ return norm(i.value); });
+    var entered = codes.filter(Boolean);
+    var examinable = 0, dropped = 0, lines = [];
+    entered.forEach(function(c){
+      var r = classify(c);
+      if(r.kind === "cut"){ dropped++; lines.push(c + "  weight 0  discontinued (one of the 43)"); }
+      else if(r.kind === "merge"){ examinable++; lines.push(c + "  weight 1  merged into " + r.to); }
+      else if(r.kind === "new"){ examinable++; lines.push(c + "  weight 1  new paper in 2027"); }
+      else { examinable++; lines.push(c + "  weight 1  not on the discontinued list"); }
+    });
+    var combos = comb(TOTAL_2027, examinable);
+    el.ex.textContent = entered.length ? String(examinable) : "—";
+    el.dr.textContent = entered.length ? String(dropped) : "—";
+    el.cb.textContent = entered.length ? inr(combos) : "—";
+    if(!entered.length){ el.work.textContent = "Enter a code to see the working."; return; }
+    el.work.textContent =
+      lines.join("\n") +
+      "\nexaminable = " + examinable + "   discontinued = " + dropped +
+      "\ncombinations = C(109, " + examinable + ") = " + inr(combos) +
+      "\n            = 109! / (" + examinable + "! x " + (109-examinable) + "!)";
+  }
+  el.p.forEach(function(i){ i.addEventListener("input", renderBudget); });
+
+  // ---- the clock -------------------------------------------------------------
+  var DATES = [
+    ["Registration closes", 2027, 1, 11, "11:50 pm IST"],
+    ["Late fee window closes", 2027, 1, 15, "₹500 extra, till 11:50 pm"],
+    ["Correction window closes", 2027, 1, 18, "till 11:50 pm"],
+    ["Exam city announced", 2027, 2, 10, "intimation slip"],
+    ["Admit card", 2027, 2, 23, "download opens"],
+    ["Exam begins", 2027, 3, 2, "computer-based test"]
+  ];
+  function renderClock(){
+    var html = "";
+    DATES.forEach(function(d){
+      var n = daysTo(d[1], d[2], d[3]);
+      var past = n < 0;
+      html += '<div class="stat' + (past ? " past" : "") + '"><div class="n">' +
+        (past ? "closed" : n + (n === 1 ? " day" : " days")) + '</div><div class="k">' + d[0] +
+        ' · ' + d[3] + ' ' + ["Jan","Feb","Mar"][d[2]-1] + ' 2027</div><div class="note">' + d[4] + '</div></div>';
+    });
+    el.clock.innerHTML = html;
+    var c = daysTo(2027,1,11);
+    el.stampClose.textContent = c > 0 ? "registration closes 11 Jan 2027 · " + c + " days" : "registration closed 11 Jan 2027";
+  }
+
+  // ---- the drop table --------------------------------------------------------
+  function renderTable(){
+    var rows = [], lastGroup = "";
+    function group(code){ return code.slice(0,4).replace("Q",""); }
+    var LABEL = {ACQP:"Acharya — 25 dropped, 1 kept (Shiksha Shastri)", MTQP:"M.Tech and higher science — 7 dropped", HUQP:"Humanities — 7 dropped", SCQP:"Science — 4 dropped"};
+    DROPPED.forEach(function(p){
+      var g = p[0].slice(0,4);
+      if(g !== lastGroup){ rows.push('<tr><td class="grp" colspan="3">' + (LABEL[g] || g) + '</td></tr>'); lastGroup = g; }
+      rows.push('<tr><td class="code">' + p[0] + '</td><td>' + p[1] + '</td><td>Discontinued</td></tr>');
+    });
+    rows.push('<tr><td class="grp" colspan="3">Merged codes — 9 papers now share 3 codes</td></tr>');
+    Object.keys(MERGED).forEach(function(k){
+      rows.push('<tr><td class="code" style="color:var(--amber)">' + k + '</td><td>' + MERGED[k][1] + '</td><td>Merged into <strong>' + MERGED[k][0] + '</strong></td></tr>');
+    });
+    rows.push('<tr><td class="grp" colspan="3">New in 2027 — 1 paper</td></tr>');
+    rows.push('<tr><td class="code" style="color:var(--new)">' + NEWCODE + '</td><td>LL.B. (three-year)</td><td>New</td></tr>');
+    el.body.innerHTML = rows.join("");
+  }
+
+  // ---- self check ------------------------------------------------------------
+  function selfCheck(){
+    var sum = GROUP_COUNTS.reduce(function(a,b){ return a+b; }, 0);
+    var recon = TOTAL_2026 - DROPPED_N - MERGED_AWAY + NEW_N;
+    var ok = (sum === TOTAL_2027) && (recon === TOTAL_2027) && (DROPPED.length === DROPPED_N) && (Object.keys(MERGED).length === MERGED_AWAY);
+    var node = document.getElementById("selfcheck");
+    node.className = "selfcheck" + (ok ? "" : " bad");
+    node.textContent = (ok ? "self-check passed: " : "self-check FAILED: ") +
+      "group counts " + GROUP_COUNTS.join(" + ") + " = " + sum +
+      ", and 157 − 43 − 6 + 1 = " + recon +
+      ", and the table lists " + DROPPED.length + " discontinued + " + Object.keys(MERGED).length + " merged-away codes.";
+  }
+
+  renderVerdict("");
+  renderBudget();
+  renderClock();
+  renderTable();
+  selfCheck();
+})();
+</script>
+</body>
+</html>

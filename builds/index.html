@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Did your CUET-PG 2027 paper survive the cut?</h2><span class="pill">staging</span></div>
+      <p class="concept">The NTA has discontinued 43 CUET-PG papers, folded nine into three and added COQP23 for the three-year LL.B. &mdash; 157 papers down to 109. Type a paper code and the page says discontinued, merged, new or kept, counts your four-paper budget, and prints the arithmetic behind the cut (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/cuet-pg-2027-paper-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-08 &middot; hard stop 2027-01-11 (registration closes 11:50 pm IST)</dd></div>
+        <div><dt>Computes</dt><dd>papers_2027 = 157 &minus; 43 &minus; 6 + 1 = 109. Per entered code: weight 1 if kept, merged into a kept code or the new COQP23; weight 0 if one of the 43 discontinued. examinable = sum of weights; combinations = C(109, examinable); days_remaining = 2027-01-11 minus today. Shares: 43/157 = 27.4% of papers, 7,511/7,14,621 = 1.05% of registrations; average paper 4,552 registrations against 175 for the average dropped paper (3.8%).</dd></div>
+        <div><dt>Sample</dt><dd>Plan HUQP05 + HUQP03 + SCQP08 + COQP23: HUQP05 discontinued (0), HUQP03 merged into HUQP04 (1), SCQP08 kept (1), COQP23 new (1) &rarr; examinable 3, discontinued 1, combinations C(109,3) = 109&times;108&times;107/6 = 2,09,934. Clock on 25 Dec 2026: 17 days to registration close. Self-check on load: 23+26+13+41+5+1 = 109 and 157&minus;43&minus;6+1 = 109.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/cuet-pg-2027-paper-checker/">Open build</a>
+        <a href="/builds/tools/cuet-pg-2027-paper-checker/spec.md">Spec</a>
+        <a href="/builds/tools/cuet-pg-2027-paper-checker/draft.md">Draft</a>
+        <a href="/builds/tools/cuet-pg-2027-paper-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What does a ₹1 lakh standard deduction save you?</h2><span class="pill">staging</span></div>
       <p class="concept">The standard deduction at ₹1 lakh — what it saves you at your salary, computed before Budget day (skmtools)</p>
       <dl>

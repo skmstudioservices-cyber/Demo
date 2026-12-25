@@ -1,0 +1,28 @@
+{
+  "slug": "cuet-pg-2027-paper-checker",
+  "title": "Did your CUET-PG 2027 paper survive the cut? — the 43 discontinued codes, three merged codes and the new LL.B. paper",
+  "concept": "Was your CUET-PG paper dropped? The 43 discontinued papers, the three merged codes and the new LLB paper (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/cuet-pg-2027-paper-checker/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-25",
+  "publish_by": "2027-01-08",
+  "hard_stop": "2027-01-11",
+  "source_trend": "https://timesofindia.indiatimes.com/india/number-of-cuet-pg-papers-cut-31-to-109-llb-gets-separate-test/articleshow/137029834.cms",
+  "source_date": "2026-12-25",
+  "formula": "papers_2027 = 157 - 43 - 6 + 1 = 109. For a plan of up to four codes: examinable = sum over entered codes of weight 1 (kept, merged into a kept code, or the new COQP23) or 0 (one of the 43 discontinued); discontinued_n = count of entered codes with weight 0; combinations = C(109, examinable) = 109! / (examinable! x (109 - examinable)!); days_remaining = date(2027-01-11 23:50 IST) minus today, whole days. Shares: papers_share = 43/157, registrations_share = 7511/714621, avg_per_paper = 714621/157, avg_per_dropped = 7511/43. No forecast, nothing scaled.",
+  "sample_run": "Plan of four codes: HUQP05 (Dance, one of the 43 discontinued, weight 0), HUQP03 (merged into HUQP04, weight 1), SCQP08 (Chemistry, not on the cut list, weight 1), COQP23 (new three-year LL.B., weight 1). examinable = 0+1+1+1 = 3; discontinued = 1; combinations = C(109,3) = 109 x 108 x 107 / 6 = 2,09,934. Run in the page on 25 Dec 2026 it prints exactly that, and the clock reads 17 days to registration close. Shares: 43/157 = 27.4% of papers, 7511/714621 = 1.05% of registrations; average paper 714621/157 = 4,552 registrations, average discontinued paper 7511/43 = 175, a 3.8% weight. Self-check on load: group counts 23+26+13+41+5+1 = 109 and 157-43-6+1 = 109, with 43 discontinued and 6 merged-away codes in the table.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to examstatus at /cuet-pg-2027-paper-checker/, keep the noindex off, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to the examstatus sitemap, point the two CTAs at the CUET-PG 2027 hub page, and add the internal links in spec.md section 6. Then swap the source line for the bulletin PDF link once NTA publishes the final paper list, and turn the page into a 2028 tracker after 11 January 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline that was not overdue and not already built (score 39, SHIP NOW, T1, window 18 days, due 2027-01-08). Every figure is attributed to the NTA bulletin or to a dated newspaper report; the 7,511 / 7,14,621 figures are the Times of India's analysis of NTA data (25 Dec 2026) and must stay attributed. No admission or eligibility advice on the page."
+}
