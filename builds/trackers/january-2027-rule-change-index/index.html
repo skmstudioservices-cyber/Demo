@@ -389,7 +389,7 @@ footer{border-top:2px solid var(--ink);margin-top:36px;padding:16px 0 0;color:va
     "A  = 4·bank + 1·messaging + 1·mobile + 1·vehicle\n" +
     "     + 1·taxpayer + 1·farmer + 4·gst + 1·shopper\n" +
     "     + 1·aadhaar + 1·aviation + 1·lpg\n" +
-    "act = count of applicable rows whose actBy ≥ today\n" +
+    "act = count of applicable rows whose actBy is today or earlier\n" +
     "today = " + today + "   (IST)";
 
   // ---- table ----
@@ -458,7 +458,7 @@ footer{border-top:2px solid var(--ink);margin-top:36px;padding:16px 0 0;color:va
     var nextEff = effs[0];
     var dNext = daysBetween(today, nextEff);
     nextEl.innerHTML = "Next change that applies: <b>" + dayLabel(dNext) + "</b> (" + fmtDate(nextEff) + ").";
-    var actNow = list.filter(function(r){ return r.actBy && daysBetween(today, r.actBy) >= 0; });
+    var actNow = list.filter(function(r){ return r.actBy && daysBetween(today, r.actBy) <= 0; });
     var actSoon = list.filter(function(r){ return r.actBy && daysBetween(today, r.actBy) > 0; });
     if(actNow.length){
       actEl.innerHTML = "<b>" + actNow.length + "</b> of them want an action <b>today or now</b>: " + actNow.map(function(r){return r.id;}).join(", ") + ".";

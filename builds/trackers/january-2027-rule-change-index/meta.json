@@ -14,7 +14,7 @@
   "hard_stop": "2027-01-15",
   "source_trend": "https://www.prabhatkhabar.com/business/22-new-rules-from-january-1-2027-banking-credit-cards-gst-itr-online-shopping-and-more-changes",
   "source_date": "2026-12-21",
-  "formula": "D = date(2027-01-01) - today(IST) in whole days; d_r = date(effective_r) - today(IST); A = 4*bank + 1*messaging + 1*mobile + 1*vehicle + 1*taxpayer + 1*farmer + 4*gst + 1*shopper + 1*aadhaar + 1*aviation + 1*lpg (each weight = number of indexed rules that ticked fact unlocks: bank R01-R04, gst R11-R13+R17, all others 1); act = count of applicable rows whose actBy >= today.",
+  "formula": "D = date(2027-01-01) - today(IST) in whole days; d_r = date(effective_r) - today(IST); A = 4*bank + 1*messaging + 1*mobile + 1*vehicle + 1*taxpayer + 1*farmer + 4*gst + 1*shopper + 1*aadhaar + 1*aviation + 1*lpg (each weight = number of indexed rules that ticked fact unlocks: bank R01-R04, gst R11-R13+R17, all others 1); act = count of applicable rows whose actBy is today or earlier.",
   "sample_run": "Today 2026-12-26 (IST). D = date(2027-01-01) - 2026-12-26 = 6 days. Tick bank + messaging + gst: A = 4 + 1 + 4 = 9 of 17. Next effective date 2027-01-01, in 6 days. Action deadline: 4 of the 9 (R08, R11, R12, R17) fall on 2026-12-31, 5 days away. Tick all 11 facts: A = 17. Verified in Node against the page's own RULES/FACTS arrays on 2026-12-26: 17 rows, 16 on 1 Jan, 1 on 15 Jan, 9 official, 7 reported, 1 routine, 5 actBy rows, weights sum 17, sample A = 9.",
   "self_contained": true,
   "external_requests": [],
