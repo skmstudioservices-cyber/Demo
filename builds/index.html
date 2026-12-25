@@ -1829,6 +1829,23 @@ footer a{color:var(--accent);text-decoration:none}
         <a href="/builds/tools/winter-ev-range/meta.json">meta.json</a></p>
     </article>
 <div class="type">Trackers — pages that hold a running number</div>
+
+    <article class="card">
+      <div class="card-head"><h2>The 1 January 2027 rule-change index &mdash; every dated change on one page</h2><span class="pill">staging</span></div>
+      <p class="concept">17 dated changes take effect in India on 1 January 2027 (and one on 15 January) &mdash; bank SMS at ₹500, the RBI fraud-compensation cap, SIM binding, the TRAI outage rebate, GST e-invoice for RCM self-invoices, 14-digit e-way bill numbers, used-vehicle transfer and more &mdash; each with its source and its days left, plus a tick-and-count checker (bharatlive)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>trackers</code> &middot; tier T2 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>bharatlive</code> &rarr; <code>/changes/2027-01-01/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop 2027-01-15</dd></div>
+        <div><dt>Computes</dt><dd>D = date(2027-01-01) &minus; today(IST) in whole days; d = date(effective) &minus; today; A = 4&middot;bank + 1&middot;messaging + 1&middot;mobile + 1&middot;vehicle + 1&middot;taxpayer + 1&middot;farmer + 4&middot;gst + 1&middot;shopper + 1&middot;aadhaar + 1&middot;aviation + 1&middot;lpg (each weight = the rules that fact unlocks); act = applicable rows with actBy &ge; today</dd></div>
+        <div><dt>Sample</dt><dd>2026-12-26: D = 6. Tick bank + messaging + gst &rarr; A = 4 + 1 + 4 = <b>9</b> of 17; next date 1 Jan in 6 days; 4 of the 9 (R08, R11, R12, R17) have an action deadline on 31 Dec &mdash; 5 days away. Tick all &rarr; 17. Self-check on load: 17 rows, 16 on 1 Jan, 1 on 15 Jan, 9 official, 7 reported, 1 routine, weights sum 17, sample A = 9.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/trackers/january-2027-rule-change-index/">Open build</a>
+        <a href="/builds/trackers/january-2027-rule-change-index/spec.md">Spec</a>
+        <a href="/builds/trackers/january-2027-rule-change-index/draft.md">Draft</a>
+        <a href="/builds/trackers/january-2027-rule-change-index/meta.json">meta.json</a>
+        <a href="/designs/layouts/january-2027-rule-change-index/preview.html">Design</a></p>
+    </article>
     
     <article class="card">
       <div class="card-head"><h2>Counselling is on hold. The clock is not.</h2><span class="pill">staging</span></div>

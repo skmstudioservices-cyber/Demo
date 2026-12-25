@@ -1,0 +1,28 @@
+{
+  "slug": "january-2027-rule-change-index",
+  "title": "The 1 January 2027 rule-change index — every dated change on one page",
+  "concept": "The 1 January 2027 rule-change index — every dated change on one page (bharatlive)",
+  "build_type": "trackers",
+  "status": "staging",
+  "target_site": "bharatlive",
+  "target_url_path": "/changes/2027-01-01/",
+  "tier": "T2",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-26",
+  "publish_by": "2026-12-29",
+  "hard_stop": "2027-01-15",
+  "source_trend": "https://www.prabhatkhabar.com/business/22-new-rules-from-january-1-2027-banking-credit-cards-gst-itr-online-shopping-and-more-changes",
+  "source_date": "2026-12-21",
+  "formula": "D = date(2027-01-01) - today(IST) in whole days; d_r = date(effective_r) - today(IST); A = 4*bank + 1*messaging + 1*mobile + 1*vehicle + 1*taxpayer + 1*farmer + 4*gst + 1*shopper + 1*aadhaar + 1*aviation + 1*lpg (each weight = number of indexed rules that ticked fact unlocks: bank R01-R04, gst R11-R13+R17, all others 1); act = count of applicable rows whose actBy >= today.",
+  "sample_run": "Today 2026-12-26 (IST). D = date(2027-01-01) - 2026-12-26 = 6 days. Tick bank + messaging + gst: A = 4 + 1 + 4 = 9 of 17. Next effective date 2027-01-01, in 6 days. Action deadline: 4 of the 9 (R08, R11, R12, R17) fall on 2026-12-31, 5 days away. Tick all 11 facts: A = 17. Verified in Node against the page's own RULES/FACTS arrays on 2026-12-26: 17 rows, 16 on 1 Jan, 1 on 15 Jan, 9 official, 7 reported, 1 routine, 5 actBy rows, weights sum 17, sample A = 9.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on bharatlive in its own Astro stack at /changes/2027-01-01/, server-rendering the 17-row table (the prototype renders it from a JS array). Take the H1, meta description and the FAQPage + Dataset + BreadcrumbList JSON-LD from spec.md. Keep the countdown computed from the device clock in IST. Add the URL to sitemap.xml and llms.txt, link it from the /changes/ hub, and set a cron for 1 January 2027 to flip the copy from future to present tense and for 15 January 2027 to close the last row.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Selected as the highest-scored Draft card not overdue that had no build yet — depth-wall (40) is already built at builds/tools/depth-wall/."
+}
