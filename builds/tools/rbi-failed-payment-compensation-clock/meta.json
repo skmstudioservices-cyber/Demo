@@ -1,0 +1,28 @@
+{
+  "slug": "rbi-failed-payment-compensation-clock",
+  "title": "₹100 a day for a delayed reversal — RBI's failed-payment TAT calculator",
+  "concept": "The ₹100-a-day failed-payment clock — RBI's turnaround-time table and the calculator that prints what the bank owes you (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/failed-payment-compensation-calculator/",
+  "tier": "T0",
+  "score": 41,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-25",
+  "publish_by": "2026-12-29",
+  "hard_stop": "2027-01-08",
+  "source_trend": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&Mode=0",
+  "source_date": "2026-12-24",
+  "formula": "deadline = T + TAT days, where TAT is 1 or 5 from Table 1 of RBI (Digital Payments – Customer Protection) Directions, 2026, para 4. days_beyond = max(0, R - deadline) in whole calendar days, R being the date the reversal was concluded (para 4.6) or today when not yet reversed. compensation = 100 x days_beyond, rupees. Weights: R +100 per day, T -100 per day, TAT -100 per day, rate fixed at 100 per day; no cap stated in the Directions.",
+  "sample_run": "UPI transfer of funds (Table 1 row 4a, TAT = T+1), T = 20 Dec 2026, R = 24 Dec 2026. deadline = 20 Dec + 1 day = 21 Dec 2026. days_beyond = 24 Dec - 21 Dec = 3. compensation = 100 x 3 = ₹300. Workline printed by the page: ₹100 x max(0, 24 Dec − (20 Dec + 1d)) = ₹100 x 3 = ₹300. Second check: ATM, cash not dispensed (TAT = T+5), T = 18 Dec 2026, R = 25 Dec 2026 → deadline 23 Dec, 2 days beyond, ₹200. Within-TAT check: same UPI transfer reversed 21 Dec 2026 → 0 days beyond, ₹0. Self-check on load: 7 rows at T+1 + 5 rows at T+5 + 1 off-us row = 13 table rows, and the stated sample computes to ₹300.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /failed-payment-compensation-calculator/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 6, add the URL to the skmtools sitemap, point the CTA at the skmtools audit enquiry form, and add the internal links in spec.md section 7. Keep the card-not-present T+5 attribution to Business Standard and India Today (both 25 Dec 2026) — the RBI table row is a merged cell. Re-check Table 1 against rbi.org.in on the next amendment; refresh annually on 24 December.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline whose window had not closed: the top Draft (score 42, December 2026 bank holiday calendar, due 2026-12-21) is overdue and was skipped; this card is score 41, SHIP NOW, T0, window 14 days, due 2026-12-29. Every figure is attributed to the RBI Directions of 24 December 2026 or to a dated newspaper report. No volume figure is claimed; the Trends24 signal is a third-party estimate."
+}

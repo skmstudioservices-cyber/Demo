@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>₹100 a day for a delayed reversal — RBI's failed-payment TAT calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">RBI's Digital Payments &ndash; Customer Protection Directions, 2026 give every failed payment a reversal deadline (T+1 or T+5) and then ₹100 a day beyond it, credited suo moto. Pick the incident, enter the debit date and the reversal date: the page prints the deadline, the days beyond and the rupees, with the substituted line (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/failed-payment-compensation-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop 2027-01-08</dd></div>
+        <div><dt>Computes</dt><dd>deadline = T + TAT days (TAT = 1 or 5, Table 1 of the Directions, 24 Dec 2026); days_beyond = max(0, R &minus; deadline) in calendar days; compensation = ₹100 &times; days_beyond. Weights: R +₹100 per day, T &minus;₹100 per day, TAT &minus;₹100 per day, rate fixed at ₹100/day, no cap stated in the Directions.</dd></div>
+        <div><dt>Sample</dt><dd>UPI transfer of funds (TAT = T+1), T = 20 Dec 2026, R = 24 Dec 2026 &rarr; deadline 21 Dec, days beyond 24 &minus; 21 = 3, compensation ₹100 &times; 3 = ₹300. ATM, cash not dispensed (TAT = T+5), T = 18 Dec, R = 25 Dec &rarr; deadline 23 Dec, 2 days beyond, ₹200. Reversed 21 Dec on the same UPI transfer &rarr; ₹0. Self-check on load: 7 rows at T+1 + 5 rows at T+5 + 1 off-us row = 13 rows, and the stated sample computes to ₹300.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rbi-failed-payment-compensation-clock/">Open build</a>
+        <a href="/builds/tools/rbi-failed-payment-compensation-clock/spec.md">Spec</a>
+        <a href="/builds/tools/rbi-failed-payment-compensation-clock/draft.md">Draft</a>
+        <a href="/builds/tools/rbi-failed-payment-compensation-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Did your CUET-PG 2027 paper survive the cut?</h2><span class="pill">staging</span></div>
       <p class="concept">The NTA has discontinued 43 CUET-PG papers, folded nine into three and added COQP23 for the three-year LL.B. &mdash; 157 papers down to 109. Type a paper code and the page says discontinued, merged, new or kept, counts your four-paper budget, and prints the arithmetic behind the cut (examstatus)</p>
       <dl>

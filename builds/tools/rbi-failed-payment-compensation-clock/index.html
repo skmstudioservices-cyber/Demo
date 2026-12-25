@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>₹100 a day for a delayed reversal — RBI's failed-payment TAT calculator | SKM Studio</title>
+<meta name="description" content="RBI's Digital Payments – Customer Protection Directions, 2026 set a T+1 or T+5 reversal deadline for every failed payment, then ₹100 a day beyond it. Enter the transaction date and the reversal date: the page prints the deadline, the days beyond and the rupees owed.">
+<style>
+:root{
+  --ground:#e7edf4; --sheet:#fbfcfe; --sheet-2:#edf2f9; --sheet-3:#dde5f0;
+  --ink:#131f2d; --dim:#5a6a7d; --rule:#c8d4e2; --rule-strong:#9cb0c6;
+  --accent:#0f5b8c; --accent-soft:#dbe9f5;
+  --owed:#8a1f2e; --owed-soft:#f6dfe2;
+  --clear:#1c6b46; --clear-soft:#d9ecdf;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"IBM Plex Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0d141c; --sheet:#141d28; --sheet-2:#1b2634; --sheet-3:#243244;
+    --ink:#e7eef6; --dim:#93a4b6; --rule:#233040; --rule-strong:#36495d;
+    --accent:#6fb0dd; --accent-soft:#16293a;
+    --owed:#e59099; --owed-soft:#331a1f;
+    --clear:#7fd0a3; --clear-soft:#12291f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ground);color:var(--ink);font:16px/1.62 var(--body);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(19,31,45,.045) 33px 34px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(255,255,255,.035) 33px 34px)}}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px 72px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+header{padding:44px 0 26px;border-bottom:3px solid var(--ink)}
+.mast{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.fresh{font:600 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:right;border-left:1px solid var(--rule-strong);padding-left:12px;max-width:230px}
+h1{font:600 clamp(1.9rem,5vw,3rem)/1.05 var(--display);letter-spacing:-.02em;margin:14px 0 14px;max-width:22ch}
+h1 em{font-style:normal;color:var(--owed)}
+.sub{font-size:1.06rem;color:var(--dim);max-width:64ch;margin:0}
+.stamp{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.stamp span{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule-strong);background:var(--sheet);padding:7px 10px;border-radius:2px}
+.stamp span.hot{border-color:var(--owed);color:var(--owed);background:var(--owed-soft)}
+section{margin-top:40px}
+h2{font:600 clamp(1.25rem,2.4vw,1.6rem)/1.15 var(--display);letter-spacing:-.01em;margin:0 0 6px}
+.lede{color:var(--dim);margin:0 0 18px;max-width:72ch}
+
+/* fact strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-strong);background:var(--sheet);border-radius:3px;overflow:hidden}
+.facts > div{padding:16px 18px;border-right:1px solid var(--rule)}
+.facts > div:last-child{border-right:0}
+.facts b{display:block;font:600 1.7rem/1.1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.facts .lb{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.facts p{margin:8px 0 0;font-size:.82rem;color:var(--dim);line-height:1.45}
+@media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.facts > div:nth-child(2){border-right:0}.facts > div:nth-child(1),.facts > div:nth-child(2){border-bottom:1px solid var(--rule)}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.08fr;gap:0;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden;box-shadow:4px 4px 0 var(--rule)}
+@media (max-width:780px){.calc{grid-template-columns:1fr}}
+.inputs{background:var(--sheet);padding:22px;border-right:1px solid var(--rule-strong)}
+@media (max-width:780px){.inputs{border-right:0;border-bottom:1px solid var(--rule-strong)}}
+.outputs{background:var(--sheet-2);padding:22px;display:flex;flex-direction:column}
+label.lbl{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+select,input[type=date]{width:100%;font:600 1rem/1.3 var(--mono);color:var(--ink);background:var(--sheet-3);border:1px solid var(--rule-strong);border-radius:2px;padding:11px 12px}
+select:focus,input[type=date]:focus{outline:2px solid var(--accent);outline-offset:1px;background:var(--sheet)}
+.field{margin-bottom:16px}
+.field small{display:block;margin-top:6px;font-size:.78rem;color:var(--dim);line-height:1.4}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.row2{grid-template-columns:1fr}}
+.check{display:flex;gap:9px;align-items:flex-start;margin:2px 0 16px;font-size:.86rem;color:var(--dim)}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chips button{font:600 10.5px/1 var(--mono);letter-spacing:.08em;background:transparent;border:1px solid var(--rule-strong);color:var(--dim);padding:7px 9px;border-radius:2px;cursor:pointer}
+.chips button:hover{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.hero-num{font:600 clamp(2.4rem,7vw,3.6rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:2px 0 2px}
+.hero-num.owed{color:var(--owed)}
+.hero-num.clear{color:var(--clear)}
+.hero-cap{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.verdict{border-left:5px solid var(--rule-strong);background:var(--sheet);padding:13px 15px;border-radius:0 3px 3px 0;font-size:.94rem;margin:0 0 14px}
+.verdict.owed{border-left-color:var(--owed)}
+.verdict.clear{border-left-color:var(--clear)}
+.verdict .tag{display:block;font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--dim)}
+.verdict.owed .tag{color:var(--owed)}
+.verdict.clear .tag{color:var(--clear)}
+.work{font:600 .92rem/1.6 var(--mono);font-variant-numeric:tabular-nums;background:var(--sheet);border:1px dashed var(--rule-strong);border-radius:2px;padding:12px 14px;overflow-wrap:anywhere;margin-bottom:14px}
+.work .k{color:var(--dim);font-weight:600}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:14px}
+.ledger div{padding:10px 0;border-right:1px solid var(--rule);padding-right:10px}
+.ledger div:last-child{border-right:0}
+.ledger div + div{padding-left:10px}
+.ledger .k{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ledger .v{font:600 1.05rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.accrual{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 12px}
+.accrual i{font:600 9.5px/1 var(--mono);font-style:normal;border:1px solid var(--owed);color:var(--owed);background:var(--owed-soft);padding:5px 6px;border-radius:2px}
+.accrual i.zero{border-color:var(--rule-strong);color:var(--dim);background:transparent}
+.note{font-size:.82rem;color:var(--dim);margin:0}
+.spacer{flex:1 1 auto;min-height:10px}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-strong);border-radius:3px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:640px}
+caption{caption-side:top;text-align:left;padding:12px 14px;font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule)}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2);position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--sheet-2)}
+tbody tr:hover{background:var(--accent-soft)}
+tbody tr:last-child td{border-bottom:0}
+td.tat{font:600 1rem/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tat.t5{color:var(--accent)}
+td.tat.t1{color:var(--owed)}
+td.tat.na{color:var(--dim);font-size:.8rem}
+td.sys{font-weight:600;min-width:150px}
+
+/* lists */
+ul.plain{margin:0;padding-left:18px;color:var(--dim);font-size:.92rem}
+ul.plain li{margin-bottom:7px}
+ul.plain li b{color:var(--ink)}
+.srclist{font-size:.86rem;color:var(--dim)}
+.srclist li{margin-bottom:10px;overflow-wrap:anywhere}
+.srclist a{color:var(--accent)}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;font-size:1rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font:600 1rem/1 var(--mono);color:var(--accent)}
+details[open] summary::before{content:"− "}
+details p{margin:10px 0 0;color:var(--dim);font-size:.93rem;max-width:78ch}
+.selfcheck{margin-top:22px;font:600 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border-top:1px dashed var(--rule-strong);padding-top:12px}
+.selfcheck.bad{color:var(--owed)}
+footer{border-top:1px solid var(--rule-strong);margin-top:40px;padding-top:16px;color:var(--dim);font-size:.83rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mast">
+    <div class="kicker">RBI · Digital Payments — Customer Protection Directions, 2026</div>
+    <div class="fresh">Table 1 checked<br>25 Dec 2026, 12:40 IST<br>Directions dated 24 Dec 2026</div>
+  </div>
+  <h1>Your payment failed on <em>day T</em>. This is the day the bank stops being able to say "processing".</h1>
+  <p class="sub">The Reserve Bank of India's Digital Payments — Customer Protection Directions, 2026 fix a reversal deadline for each kind of failed payment: T+1 day or T+5 days. Miss it and the rule adds ₹100 for every day of delay, credited to your account without a complaint. Enter two dates and the page prints the deadline, the days beyond it and the rupees.</p>
+  <div class="stamp">
+    <span class="hot">₹100 per day of delay</span>
+    <span>Effective 24 Dec 2026</span>
+    <span>Credited suo moto — no claim needed</span>
+    <span>Domestic transactions only</span>
+  </div>
+</header>
+
+<div class="facts">
+  <div>
+    <span class="lb">The rate</span>
+    <b>₹100</b>
+    <p>Per day of delay beyond the prescribed TAT, for every incident in Table 1.</p>
+  </div>
+  <div>
+    <span class="lb">The deadlines</span>
+    <b>T+1 / T+5</b>
+    <p>T is the calendar date of the transaction (para 4.5). One or the other, by incident type.</p>
+  </div>
+  <div>
+    <span class="lb">Who pays it</span>
+    <b>Suo moto</b>
+    <p>Para 4.8: compensation is credited without waiting for a complaint or a claim from the customer.</p>
+  </div>
+  <div>
+    <span class="lb">The ceiling</span>
+    <b>None stated</b>
+    <p>The Directions set a daily rate and no cap. The outer limit is the TAT, not the compensation.</p>
+  </div>
+</div>
+
+<section id="clock">
+  <h2>The clock</h2>
+  <p class="lede">Pick the incident, then the date your account was debited. Enter the date the money came back — or tick "not reversed yet" and the page counts to today.</p>
+  <div class="calc">
+    <div class="inputs">
+      <div class="field">
+        <label class="lbl" for="incident">What failed</label>
+        <select id="incident"></select>
+        <small id="incidentNote"></small>
+      </div>
+      <div class="field">
+        <label class="lbl" for="tdate">T — the day your account was debited</label>
+        <input type="date" id="tdate" value="2026-12-20">
+        <small>Para 4.5: T is the day of the transaction and refers to the calendar date.</small>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="pending">
+        <label for="pending">Not reversed yet — count to today</label>
+      </div>
+      <div class="field" id="rfield">
+        <label class="lbl" for="rdate">R — the day the money came back</label>
+        <input type="date" id="rdate" value="2026-12-24">
+        <small>Para 4.6: R is the day the reversal is concluded and the funds reach the issuer / originator.</small>
+      </div>
+      <div class="chips">
+        <button type="button" data-sample="upi">UPI transfer, 3 days late</button>
+        <button type="button" data-sample="atm">ATM, 2 days late</button>
+        <button type="button" data-sample="ok">Reversed on time</button>
+      </div>
+    </div>
+    <div class="outputs">
+      <div class="hero-cap">Compensation under para 4.1, Table 1</div>
+      <div class="hero-num owed" id="heroNum" aria-live="polite">₹300</div>
+      <div class="verdict owed" id="verdict" role="status">
+        <span class="tag">Beyond the deadline</span>
+        <span id="verdictText">Reversal concluded 3 days after the T+1 deadline of 21 Dec 2026.</span>
+      </div>
+      <div class="work" id="work"></div>
+      <div class="ledger">
+        <div><span class="k">Deadline T + TAT</span><span class="v" id="vDeadline">21 Dec 2026</span></div>
+        <div><span class="k">Days beyond</span><span class="v" id="vDays">3</span></div>
+        <div><span class="k">Rate</span><span class="v">₹100 / day</span></div>
+      </div>
+      <div class="accrual" id="accrual" aria-label="Day by day accrual"></div>
+      <p class="note" id="accrualNote"></p>
+      <div class="spacer"></div>
+      <p class="note">Arithmetic only. This page applies Table 1 to two dates. It does not decide whether your incident falls in Table 1, and it does not read your account.</p>
+    </div>
+  </div>
+</section>
+
+<section id="table">
+  <h2>Table 1, as published</h2>
+  <p class="lede">Every incident the Directions cover, with its auto-reversal timeline. Rows are reproduced from the RBI master direction of 24 December 2026.</p>
+  <div class="tblwrap">
+    <table>
+      <caption>RBI (Digital Payments – Customer Protection) Directions, 2026 · para 4, Table 1</caption>
+      <thead>
+        <tr><th scope="col">System</th><th scope="col">Description of the incident</th><th scope="col">Auto-reversal timeline</th><th scope="col">Compensation</th></tr>
+      </thead>
+      <tbody id="tatBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="notmodelled">
+  <h2>What this page deliberately does not do</h2>
+  <ul class="plain">
+    <li><b>It does not decide if your failure is a "failed transaction".</b> Para 3.2 defines it as one not fully completed for a reason not attributable to the customer — a communication-link failure, no cash in the ATM, a session time-out. A transaction you cancelled yourself is outside it.</li>
+    <li><b>It does not count business days.</b> T is a calendar date and T+1 means the next calendar day (para 4.5). A weekend does not pause the clock.</li>
+    <li><b>It does not add interest, and it does not compound.</b> ₹100 a day, straight, with no cap stated in the Directions.</li>
+    <li><b>It does not cover international transactions.</b> Para 4.3 limits the framework to transactions where both the originator and the beneficiary are in India.</li>
+    <li><b>It does not file anything.</b> If the reversal or the compensation does not arrive, para 4.9 sends you to the Reserve Bank – Integrated Ombudsman Scheme, 2026.</li>
+    <li><b>It is not financial or legal advice.</b> It is the table, and the multiplication.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources, dated</h2>
+  <ul class="plain srclist">
+    <li><b>Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026</b>, 24 December 2026, para 4 and Table 1 — <a href="https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13807">rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13807</a>. Effective immediately from the date of issuance (para 1.1).</li>
+    <li><b>RBI notification, 24 December 2026</b> — <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&amp;Mode=0">rbi.org.in/Scripts/NotificationUser.aspx?Id=13808</a>.</li>
+    <li><b>Business Standard</b>, 25 December 2026 — "Failed UPI, card payments? RBI mandates ₹100 daily compensation for delays". Used for the card-not-present (e-commerce) row at T+5 days, which is a merged cell in the published table — <a href="https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html">business-standard.com</a>.</li>
+    <li><b>India Today</b>, 25 December 2026 — the same T+5 reading for card payments at a PoS or e-commerce merchant — <a href="https://www.indiatoday.in/business/story/rbi-digital-payment-rules-new-upi-refunds-fastag-qr-codes-infrastructure-3068603-2026-12-25">indiatoday.in</a>.</li>
+    <li><b>The Hindu BusinessLine</b>, 24 December 2026 — ₹100 per day for delay beyond the TAT, across banks and non-banks — <a href="https://www.thehindubusinessline.com/money-and-banking/rbi-asks-banks-non-banks-to-resolve-failed-digital-transactions-within-prescribedturn-around-time-sets-compensation-at-100-day-to-customers-for-delay/article71853159.ece">thehindubusinessline.com</a>.</li>
+  </ul>
+</section>
+
+<section id="faq">
+  <h2>Questions the rule invites</h2>
+  <details open>
+    <summary>Does the bank pay me only if I complain?</summary>
+    <p>No. Para 4.8: "Wherever financial compensation is involved, the same shall be effected to the customer's account suo moto, without waiting for a complaint or claim from the customer." Money Control reported the same on 24 December 2026.</p>
+  </details>
+  <details>
+    <summary>Which day counts as T?</summary>
+    <p>Para 4.5 says T is the day of the transaction and refers to the calendar date. So a UPI transfer on Sunday 20 December has a T+1 deadline of Monday 21 December.</p>
+  </details>
+  <details>
+    <summary>Is there a maximum?</summary>
+    <p>The Directions set ₹100 per day of delay and state no cap. Table 1 also says the prescribed TAT is the outer limit for resolution (para 4.7) — it is a deadline, not a target.</p>
+  </details>
+  <details>
+    <summary>What if the money comes back late but the bank says the merchant caused it?</summary>
+    <p>Para 4.4 puts the penalty on the beneficiary where a credit-push transfer is not credited after the originator was debited, and on the originator where the delay is at the originator's end. Who carries it is a question for the bank; the deadline and the rate are the same.</p>
+  </details>
+  <details>
+    <summary>What if the compensation never arrives?</summary>
+    <p>Para 4.9: a customer who does not get the benefit of redress as defined in the TAT can register a complaint with the Reserve Bank – Integrated Ombudsman Scheme, 2026. Chapter II also requires an Online Dispute Resolution system for failed-transaction disputes.</p>
+  </details>
+</section>
+
+<p class="selfcheck" id="selfcheck"></p>
+
+<footer>
+  Built as a staging prototype for skmtools. Arithmetic only — no advice, no eligibility call, no account data. Sources are dated on the page so a reader can check every row in one click.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ROWS = [
+    {sys:"ATM / Micro-ATM", what:"Account debited, cash not dispensed", tat:5, act:"Pro-active reversal within T+5"},
+    {sys:"Card-to-card transfer", what:"Card account debited, beneficiary card account not credited", tat:1, act:"Reversed within T+1"},
+    {sys:"PoS (card present), incl. cash at PoS", what:"Account debited, charge-slip not generated", tat:5, act:"Auto-reversal within T+5"},
+    {sys:"Card not present (e-commerce)", what:"Account debited, confirmation not received at merchant's system", tat:5, act:"Auto-reversal within T+5"},
+    {sys:"IMPS", what:"Account debited, beneficiary account not credited", tat:1, act:"Auto-reversal by beneficiary bank within T+1"},
+    {sys:"UPI — transfer of funds", what:"Account debited, beneficiary account not credited", tat:1, act:"Auto-reversal by beneficiary bank within T+1"},
+    {sys:"UPI — payment to merchant", what:"Account debited, confirmation not received at merchant location", tat:5, act:"Auto-reversal within T+5"},
+    {sys:"AePS (incl. Aadhaar Pay)", what:"Account debited, confirmation not received at merchant location", tat:5, act:"Acquirer to initiate credit adjustment within T+5"},
+    {sys:"APBS", what:"Delay in crediting beneficiary's account", tat:1, act:"Beneficiary bank to reverse within T+1"},
+    {sys:"NACH — credit or reversal", what:"Delay in crediting beneficiary's account or reversal of amount", tat:1, act:"Beneficiary bank to reverse within T+1"},
+    {sys:"NACH — revoked mandate", what:"Account debited despite revocation of debit mandate", tat:1, act:"Customer's bank responsible; resolution within T+1"},
+    {sys:"PPI (wallet / card) — on-us", what:"Beneficiary PPI not credited, or PPI debited and confirmation not received at merchant", tat:1, act:"Reversal to remitter within T+1"},
+    {sys:"PPI — off-us", what:"Rides on UPI, card network or IMPS", tat:null, act:"TAT and compensation of the underlying system apply"}
+  ];
+  var RATE = 100, DAY = 86400000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var sel = $("incident"), tdate = $("tdate"), rdate = $("rdate"), pending = $("pending");
+
+  function toUTC(s){
+    var p = s.split("-");
+    return Date.UTC(+p[0], +p[1]-1, +p[2]);
+  }
+  function fmt(ms){
+    var d = new Date(ms);
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return d.getUTCDate() + " " + m[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+  function todayUTC(){
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  // build the select
+  ROWS.forEach(function(r, i){
+    var o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = r.sys + (r.tat ? " — T+" + r.tat : " — follows the underlying system");
+    sel.appendChild(o);
+  });
+  sel.value = "5"; // UPI transfer of funds — the stated sample row
+
+  // build the table
+  var tb = $("tatBody");
+  ROWS.forEach(function(r){
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"); td1.className = "sys"; td1.textContent = r.sys;
+    var td2 = document.createElement("td"); td2.textContent = r.what;
+    var td3 = document.createElement("td"); td3.textContent = r.act;
+    var td4 = document.createElement("td");
+    td4.className = "tat " + (r.tat === 1 ? "t1" : r.tat === 5 ? "t5" : "na");
+    td4.textContent = r.tat ? "T+" + r.tat + " · ₹100/day" : "see underlying system";
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+    tb.appendChild(tr);
+  });
+
+  function compute(){
+    var r = ROWS[+sel.value];
+    $("incidentNote").textContent = r.tat ? r.act + "." : "Off-us PPI rides on UPI, a card network or IMPS — pick that row instead.";
+    var isPending = pending.checked;
+    $("rfield").style.opacity = isPending ? ".45" : "1";
+    rdate.disabled = isPending;
+
+    if (!r.tat || !tdate.value) {
+      $("heroNum").textContent = "—";
+      $("heroNum").className = "hero-num";
+      $("verdict").className = "verdict";
+      $("verdict").querySelector(".tag").textContent = "No deadline in Table 1";
+      $("verdictText").textContent = "This row has no TAT of its own. Choose the system the transaction actually rode on.";
+      $("work").textContent = "";
+      $("vDeadline").textContent = "—"; $("vDays").textContent = "—";
+      $("accrual").innerHTML = ""; $("accrualNote").textContent = "";
+      return;
+    }
+
+    var T = toUTC(tdate.value);
+    var deadline = T + r.tat * DAY;
+    var R = isPending ? todayUTC() : (rdate.value ? toUTC(rdate.value) : todayUTC());
+    var daysBeyond = Math.round((R - deadline) / DAY);
+    if (daysBeyond < 0) daysBeyond = 0;
+    var comp = RATE * daysBeyond;
+
+    $("heroNum").textContent = "₹" + comp.toLocaleString("en-IN");
+    $("vDeadline").textContent = fmt(deadline);
+    $("vDays").textContent = String(daysBeyond);
+
+    var verdict = $("verdict"), tag = verdict.querySelector(".tag");
+    if (daysBeyond > 0) {
+      $("heroNum").className = "hero-num owed";
+      verdict.className = "verdict owed";
+      tag.textContent = "Beyond the deadline";
+      $("verdictText").textContent = "Reversal concluded " + daysBeyond + (daysBeyond === 1 ? " day" : " days") +
+        " after the T+" + r.tat + " deadline of " + fmt(deadline) + ". ₹" + comp.toLocaleString("en-IN") +
+        " is payable to your account, credited suo moto under para 4.8." + (isPending ? " Still accruing: ₹100 for each further day." : "");
+    } else {
+      $("heroNum").className = "hero-num clear";
+      verdict.className = "verdict clear";
+      tag.textContent = "Within the deadline";
+      $("verdictText").textContent = "The reversal concluded on or before the T+" + r.tat + " deadline of " + fmt(deadline) +
+        ". Nothing is payable under Table 1 — the TAT is a deadline, not a minimum.";
+    }
+
+    $("work").innerHTML =
+      '<span class="k">compensation</span> = ₹' + RATE + ' × max(0, R − (T + TAT))<br>' +
+      '&nbsp;&nbsp;= ₹' + RATE + ' × max(0, ' + fmt(R) + ' − (' + fmt(T) + ' + ' + r.tat + 'd))<br>' +
+      '&nbsp;&nbsp;= ₹' + RATE + ' × max(0, ' + Math.round((R - T) / DAY) + 'd − ' + r.tat + 'd)<br>' +
+      '&nbsp;&nbsp;= ₹' + RATE + ' × ' + daysBeyond + ' = <strong>₹' + comp.toLocaleString("en-IN") + '</strong>';
+
+    // day-by-day accrual strip
+    var strip = $("accrual");
+    strip.innerHTML = "";
+    if (daysBeyond > 0) {
+      var show = Math.min(daysBeyond, 14);
+      for (var i = 1; i <= show; i++) {
+        var c = document.createElement("i");
+        c.textContent = "day " + i + " · ₹" + RATE;
+        strip.appendChild(c);
+      }
+      if (daysBeyond > show) {
+        var more = document.createElement("i");
+        more.className = "zero";
+        more.textContent = "+" + (daysBeyond - show) + " more";
+        strip.appendChild(more);
+      }
+      $("accrualNote").textContent = "Each cell is one day past the deadline: " + show + " of " + daysBeyond +
+        " shown" + (daysBeyond > show ? ", the rest folded into the last cell" : "") + ".";
+    } else {
+      var z = document.createElement("i");
+      z.className = "zero";
+      z.textContent = "no day past the deadline";
+      strip.appendChild(z);
+      $("accrualNote").textContent = "The clock stops at the deadline when the reversal lands on time.";
+    }
+  }
+
+  sel.addEventListener("change", compute);
+  tdate.addEventListener("input", compute);
+  rdate.addEventListener("input", compute);
+  pending.addEventListener("change", compute);
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){
+    b.addEventListener("click", function(){
+      var s = b.getAttribute("data-sample");
+      pending.checked = false;
+      if (s === "upi") { sel.value = "5"; tdate.value = "2026-12-20"; rdate.value = "2026-12-24"; }
+      if (s === "atm") { sel.value = "0"; tdate.value = "2026-12-18"; rdate.value = "2026-12-25"; }
+      if (s === "ok")  { sel.value = "5"; tdate.value = "2026-12-20"; rdate.value = "2026-12-21"; }
+      compute();
+    });
+  });
+
+  // self-check on load: table shape and the stated sample
+  var n1 = ROWS.filter(function(r){ return r.tat === 1; }).length;
+  var n5 = ROWS.filter(function(r){ return r.tat === 5; }).length;
+  var nn = ROWS.filter(function(r){ return r.tat === null; }).length;
+  var sample = RATE * Math.round((toUTC("2026-12-24") - (toUTC("2026-12-20") + 1 * DAY)) / DAY);
+  var ok = (n1 + n5 + nn === ROWS.length) && sample === 300;
+  var sc = $("selfcheck");
+  sc.textContent = "Self-check: " + n1 + " rows at T+1 + " + n5 + " rows at T+5 + " + nn + " off-us row = " +
+    ROWS.length + " table rows. Stated sample: ₹100 × (24 Dec − 21 Dec) = ₹100 × 3 = ₹" + sample + ". " + (ok ? "Pass." : "FAIL.");
+  if (!ok) sc.className = "selfcheck bad";
+
+  compute();
+})();
+</script>
+</body>
+</html>
