@@ -65,3 +65,9 @@ https://www.business-standard.com/industry/banking/csb-bank-detects-unauthorised
 ## Notion card
 
 https://app.notion.com/p/441d732a925f81b093fdcabac4a78f45
+
+## Refresh — 27 December 2026 (03:00 IST run)
+
+The Notion card was updated at 00:05 IST with the eight-bank list; the library record had not been. The list is now eight banks plus one insurer: Bank of India, Bank of Maharashtra, Bank of Baroda, State Bank of India, Kotak Mahindra Bank, Indian Bank, Punjab & Sind Bank, CSB Bank, and SBI Life (Mint, 26 Dec 2026 19:49 IST). New since the 25 Dec record: Karur Vysya Bank, 26 Dec 2026 — suspicious internet addresses reached its app, the app working (News Lane India, 26 Dec 2026 16:59 IST). Bank of Baroda: an unverified hacker claim of 5 TB on 3 lakh customers — the bank's 25 Dec 2026 clarification says there is no evidence of a fresh incident and the reports relate to July 2026; neither filing gives a customer count. Score held at 33, revival 7 — the reason for parking is unchanged: no portfolio site has standing on banking security.
+
+Demand: 'cyber attacks banks' 1,000+ searches (Apex Influence Google Trends IN, 26 Dec 2026 17:36 IST) and 'bank of maharashtra cyberattack' 10,000+ (+600%) (Trendomap, 26 Dec 2026) — both third-party estimates.
