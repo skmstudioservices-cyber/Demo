@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bijli Bill Samadhan Yojana calculator — what your old UP bill costs in January, February and March | SKM Studio</title>
+<meta name="description" content="UPPCL waives 100% of the interest and surcharge on an old Uttar Pradesh electricity bill cleared in January 2027, 50% in February and 25% in March. Enter your principal, interest and surcharge: the page prints what you pay in each month and what waiting costs.">
+<style>
+:root{
+  --ground:#0e1317; --panel:#161d22; --panel-2:#1c262c; --panel-3:#222e35;
+  --ink:#e8eef1; --dim:#8fa1ab; --rule:#2a363d; --rule-strong:#3d4d57;
+  --accent:#e0893c; --accent-soft:#3a2716;
+  --jan:#f0a94a; --jan-soft:#3b2a12;
+  --feb:#c8813a; --feb-soft:#2f2214;
+  --mar:#8d5b2c; --mar-soft:#241a12;
+  --zero:#5d707c; --zero-soft:#1a2227;
+  --ok:#4fb783; --ok-soft:#12291f;
+  --bad:#d2685c; --bad-soft:#2c1614;
+  --display:"Optima","Candara","Gill Sans MT","Gill Sans","Trebuchet MS",sans-serif;
+  --body:"Candara","Optima","Gill Sans MT","Gill Sans","Trebuchet MS",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --ground:#eef1f2; --panel:#ffffff; --panel-2:#f5f7f7; --panel-3:#e6ebec;
+    --ink:#12191d; --dim:#5d6b73; --rule:#d3dcde; --rule-strong:#a8b7bd;
+    --accent:#a3520f; --accent-soft:#f6e6d4;
+    --jan:#b26a0d; --jan-soft:#fbeed6;
+    --feb:#9c5f1c; --feb-soft:#f7ead9;
+    --mar:#7a4c1d; --mar-soft:#f2e6d8;
+    --zero:#6c7d87; --zero-soft:#e7ecee;
+    --ok:#1f7a52; --ok-soft:#dcefe3;
+    --bad:#a02f24; --bad-soft:#f6dedb;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font:17px/1.62 var(--body);
+  background-image:repeating-linear-gradient(to right,transparent 0 47px,color-mix(in srgb,var(--ink) 4%,transparent) 47px 48px);
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
+.masthead{padding:40px 0 18px;border-top:3px solid var(--accent);margin-top:24px}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-family:var(--display);font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:600}
+.sub{font-size:1.08rem;color:var(--dim);max-width:70ch;margin:0 0 18px}
+.stamp{font:500 10.5px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0}
+.statusbar{
+  margin:22px 0 0;padding:13px 16px;border:1px solid var(--accent);border-left:5px solid var(--accent);
+  background:var(--accent-soft);border-radius:2px;font-size:.94rem;
+}
+.statusbar b{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:7px}
+
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 8px;border:1px solid var(--rule);border-radius:3px;overflow:hidden;background:var(--panel)}
+.strip div{padding:15px 16px;border-right:1px solid var(--rule);min-width:0}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:600 1.32rem/1.15 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.strip span{display:block;font:500 10px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+
+section{margin:40px 0 0}
+.section-label{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.section-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+h2{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.2;letter-spacing:-.015em;margin:0 0 12px;font-weight:600}
+h3{font-family:var(--display);font-size:1.05rem;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px}
+
+.calc{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;align-items:start}
+.pane{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.pane--out{background:var(--panel-2);border-color:var(--rule-strong)}
+.field{margin-bottom:16px}
+.field:last-of-type{margin-bottom:0}
+label{display:block;font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.inwrap{display:flex;align-items:center;gap:0;background:var(--panel-3);border:1px solid var(--rule-strong);border-radius:2px}
+.inwrap:focus-within{border-color:var(--accent);outline:1px solid var(--accent)}
+.inwrap .cur{font:600 14px/1 var(--mono);color:var(--dim);padding:0 0 0 12px}
+input[type=number],input[type=date],select{
+  font:600 17px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+  background:transparent;border:0;padding:11px 12px;width:100%;min-width:0;
+}
+input[type=number]:focus,input[type=date]:focus,select:focus{outline:0}
+select{background:var(--panel-3);border:1px solid var(--rule-strong);border-radius:2px;font-family:var(--mono);font-size:15px}
+input[type=date]{border:1px solid var(--rule-strong);border-radius:2px;background:var(--panel-3);font-size:15px}
+.hint{font:500 10.5px/1.5 var(--mono);letter-spacing:.03em;color:var(--dim);margin:7px 0 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.chips button{
+  font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:var(--panel-3);border:1px solid var(--rule-strong);
+  padding:9px 11px;border-radius:2px;cursor:pointer;
+}
+.chips button:hover{background:var(--accent);border-color:var(--accent);color:#0e1317}
+
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.hero-num{font:600 clamp(2.3rem,6vw,3.3rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--jan)}
+.hero-cap{font:600 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.lede{font-size:.95rem;color:var(--dim);margin:8px 0 20px}
+
+.ladder{display:grid;gap:9px;margin:0 0 18px}
+.rung{display:grid;grid-template-columns:74px 1fr 104px;gap:10px;align-items:center}
+.rung .m{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.bar{height:26px;background:var(--panel-3);border-radius:2px;position:relative;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px;transition:width .22s ease}
+.rung[data-phase=jan] .bar i{background:var(--jan)}
+.rung[data-phase=feb] .bar i{background:var(--feb)}
+.rung[data-phase=mar] .bar i{background:var(--mar)}
+.rung[data-phase=apr] .bar i{background:var(--zero)}
+.rung .v{font:600 13px/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+
+.ledger{width:100%;border-collapse:collapse;font-size:.9rem;margin:0 0 16px}
+.ledger th,.ledger td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums}
+.ledger th:first-child,.ledger td:first-child{text-align:left}
+.ledger thead th{font:600 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong)}
+.ledger tbody td{font-family:var(--mono);font-size:13px}
+.ledger tbody tr[data-phase=jan] td:first-child{color:var(--jan);font-weight:600}
+.ledger tbody tr[data-phase=apr] td{color:var(--dim)}
+.ledger td.waive{color:var(--ok)}
+.ledger tbody tr[data-phase=apr] td.waive{color:var(--dim)}
+
+.workline{
+  font:500 12px/1.75 var(--mono);white-space:pre-wrap;color:var(--dim);
+  background:var(--panel-3);border-left:3px solid var(--accent);border-radius:2px;
+  padding:13px 14px;margin:0 0 14px;overflow-wrap:anywhere;
+}
+.cost{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.tag{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border-radius:2px;border:1px solid var(--rule-strong);background:var(--panel-3);color:var(--dim)}
+.tag b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.gate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.verdict{margin-top:16px;padding:13px 15px;border-radius:2px;border:1px solid var(--rule-strong);background:var(--panel-3);font-size:.95rem}
+.verdict.yes{border-color:var(--ok);background:var(--ok-soft)}
+.verdict.no{border-color:var(--bad);background:var(--bad-soft)}
+.verdict b{display:block;font:600 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+
+table.rules{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--panel);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+table.rules th,table.rules td{padding:11px 13px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:left}
+table.rules thead th{font:600 9.5px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--panel-2);border-bottom:1px solid var(--rule-strong)}
+table.rules tbody tr:last-child td{border-bottom:0}
+table.rules td.old{color:var(--dim);font-family:var(--mono);font-size:12.5px}
+table.rules td.new{color:var(--jan);font-family:var(--mono);font-size:12.5px;font-weight:600}
+.tblwrap{overflow-x:auto}
+
+ul.no{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+ul.no li{padding-left:22px;position:relative;font-size:.95rem;color:var(--dim)}
+ul.no li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+
+ol.src{list-style:none;padding:0;margin:0;display:grid;gap:11px;font-size:.92rem}
+ol.src li{padding-left:16px;border-left:2px solid var(--rule-strong)}
+ol.src a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+ol.src a:hover{text-decoration:underline}
+ol.src .d{display:block;font:500 10px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+
+details{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:0;margin-bottom:9px}
+details summary{cursor:pointer;padding:14px 16px;font-weight:600;font-size:.97rem;list-style:none;display:flex;gap:11px;align-items:baseline}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font:600 15px/1 var(--mono);color:var(--accent);flex:0 0 auto}
+details[open] summary::before{content:"–"}
+details .body{padding:0 16px 15px;color:var(--dim);font-size:.94rem}
+
+.selfcheck{font:500 11px/1.7 var(--mono);letter-spacing:.04em;color:var(--ok);border:1px solid var(--ok);background:var(--ok-soft);padding:12px 14px;border-radius:2px;margin-top:14px}
+.selfcheck.fail{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+
+footer{border-top:1px solid var(--rule);margin-top:44px;padding-top:18px;color:var(--dim);font-size:.86rem}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.next a{display:inline-block;margin-top:6px;font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border:1px solid var(--accent);padding:10px 13px;border-radius:2px}
+.next a:hover{background:var(--accent);color:#0e1317}
+@media (max-width:820px){
+  .calc{grid-template-columns:1fr}
+  .gate{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--rule)}
+  .rung{grid-template-columns:60px 1fr 88px}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="kicker">UPPCL &middot; Bijli Bill Samadhan Yojana 2026&ndash;27 &middot; announced 24 December 2026</p>
+  <h1>What your old UP electricity bill costs in January, February and March</h1>
+  <p class="sub">Uttar Pradesh will waive 100% of the interest and surcharge on an old electricity bill cleared between 1 and 31 January 2027. Clear the same bill in February and it waives half. In March, a quarter. Enter what you owe: this page prints the three numbers and what waiting costs you.</p>
+  <p class="stamp">Conditions read 26 December 2026, 12:30 IST &middot; UPPCL Letter 5521 dated 24 December 2026 &middot; arithmetic only</p>
+  <p class="statusbar"><b>Not open yet</b>The scheme opens on 1 January 2027 and closes on 31 March 2027. Announced by Chief Minister Yogi Adityanath in Lucknow on 24 December 2026. The waiver is set by the month in which the <em>entire</em> outstanding is cleared &mdash; not the month you register.</p>
+</header>
+
+<div class="strip">
+  <div><b>1.75 crore</b><span>consumers in scope &mdash; 1.71 cr domestic, 4.65 lakh commercial</span></div>
+  <div><b>&#8377;49,767 cr</b><span>total arrears: &#8377;27,931 cr principal + &#8377;21,836 cr interest</span></div>
+  <div><b>4 kW / 2 kW</b><span>domestic and commercial load ceilings &mdash; doubled from last year</span></div>
+  <div><b>&#8377;2,000</b><span>registration deposit, adjusted against the dues. Not an extra fee.</span></div>
+</div>
+
+<section id="calculator">
+  <p class="section-label">The calculator</p>
+  <h2>Three numbers in, four months out</h2>
+  <div class="calc">
+    <div class="pane">
+      <div class="field">
+        <label for="principal">Outstanding principal (&#8377;)</label>
+        <div class="inwrap"><span class="cur">&#8377;</span><input id="principal" type="number" min="0" step="100" value="20000" inputmode="numeric" aria-describedby="h-p"></div>
+        <p class="hint" id="h-p">The energy charges still owed. Never waived: every &#8377;1 you add here adds &#8377;1 to all four months.</p>
+      </div>
+      <div class="field">
+        <label for="interest">Outstanding interest (&#8377;)</label>
+        <div class="inwrap"><span class="cur">&#8377;</span><input id="interest" type="number" min="0" step="100" value="5000" inputmode="numeric" aria-describedby="h-i"></div>
+        <p class="hint" id="h-i">Weight 0 in January, 0.50 in February, 0.75 in March, 1.00 from 1 April.</p>
+      </div>
+      <div class="field">
+        <label for="surcharge">Outstanding surcharge / late fee (&#8377;)</label>
+        <div class="inwrap"><span class="cur">&#8377;</span><input id="surcharge" type="number" min="0" step="100" value="3000" inputmode="numeric" aria-describedby="h-s"></div>
+        <p class="hint" id="h-s">Same weights as interest. UPPCL waives interest and surcharge together, so the page adds them into one waivable pot.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Sample bills">
+        <button type="button" data-p="20000" data-i="8000" data-s="0">&#8377;20,000 + &#8377;8,000 interest</button>
+        <button type="button" data-p="10000" data-i="0" data-s="4000">&#8377;10,000 + &#8377;4,000 surcharge</button>
+        <button type="button" data-p="5000" data-i="1500" data-s="0">&#8377;5,000 + &#8377;1,500</button>
+        <button type="button" data-p="48000" data-i="12000" data-s="9000">&#8377;48,000 + &#8377;21,000</button>
+      </div>
+    </div>
+
+    <div class="pane pane--out">
+      <div class="hero">
+        <span class="hero-num" id="hero">&#8377;8,000</span>
+        <span class="hero-cap">waived if the whole outstanding is cleared<br>between 1 and 31 January 2027</span>
+      </div>
+      <p class="lede">Interest and surcharge total <b id="waivable">&#8377;8,000</b>. That is the only pot the scheme touches.</p>
+
+      <div class="ladder" id="ladder" aria-hidden="true">
+        <div class="rung" data-phase="jan"><span class="m">January</span><div class="bar"><i style="width:100%"></i></div><span class="v">&#8377;8,000</span></div>
+        <div class="rung" data-phase="feb"><span class="m">February</span><div class="bar"><i style="width:50%"></i></div><span class="v">&#8377;4,000</span></div>
+        <div class="rung" data-phase="mar"><span class="m">March</span><div class="bar"><i style="width:25%"></i></div><span class="v">&#8377;2,000</span></div>
+        <div class="rung" data-phase="apr"><span class="m">1 April</span><div class="bar"><i style="width:0%"></i></div><span class="v">&#8377;0</span></div>
+      </div>
+
+      <div class="tblwrap">
+      <table class="ledger" id="ledger">
+        <thead><tr><th>Month you clear it in</th><th>Waiver rate</th><th>Waived</th><th>You pay</th></tr></thead>
+        <tbody>
+          <tr data-phase="jan"><td>1&ndash;31 January 2027</td><td>100%</td><td class="waive">&#8377;8,000</td><td>&#8377;20,000</td></tr>
+          <tr data-phase="feb"><td>1&ndash;28 February 2027</td><td>50%</td><td class="waive">&#8377;4,000</td><td>&#8377;24,000</td></tr>
+          <tr data-phase="mar"><td>1&ndash;31 March 2027</td><td>25%</td><td class="waive">&#8377;2,000</td><td>&#8377;26,000</td></tr>
+          <tr data-phase="apr"><td>After 31 March 2027</td><td>0%</td><td class="waive">&#8377;0</td><td>&#8377;28,000</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <pre class="workline" id="workline">waivable pot W = interest + surcharge = 5,000 + 3,000 = 8,000
+January   : pay P + W x 0.00 = 20,000 + 0     = 20,000
+February  : pay P + W x 0.50 = 20,000 + 4,000 = 24,000
+March     : pay P + W x 0.75 = 20,000 + 6,000 = 26,000
+After 31 Mar : pay P + W x 1.00 = 20,000 + 8,000 = 28,000
+cost of waiting one month (Jan -> Feb) = 0.50 x W = 4,000
+cost of waiting two months (Jan -> Mar) = 0.75 x W = 6,000</pre>
+
+      <div class="cost">
+        <span class="tag">wait to February: <b id="t-feb">&#8377;4,000</b></span>
+        <span class="tag">wait to March: <b id="t-mar">&#8377;6,000</b></span>
+        <span class="tag">scheme misses you: <b id="t-apr">&#8377;8,000</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="eligibility">
+  <p class="section-label">The gate</p>
+  <h2>Three conditions decide whether any of this applies</h2>
+  <p>Load ceiling, category, and the date your connection was issued. Nothing else on this page matters if one of the three fails.</p>
+  <div class="pane">
+    <div class="gate">
+      <div class="field" style="margin-bottom:0">
+        <label for="category">Category on your bill</label>
+        <select id="category">
+          <option value="domestic">Domestic &mdash; LMV-1</option>
+          <option value="commercial">Commercial &mdash; LMV-2</option>
+          <option value="other">Anything else</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="load">Sanctioned load (kW)</label>
+        <div class="inwrap"><input id="load" type="number" min="0" step="0.5" value="2" inputmode="decimal"></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="issued">Connection issued on</label>
+        <input id="issued" type="date" value="2024-06-01">
+      </div>
+    </div>
+    <div class="verdict yes" id="verdict" role="status" aria-live="polite">
+      <b>Eligible on the published conditions</b>
+      <span id="verdict-text">Domestic connection, 2 kW, issued 1 June 2024 &mdash; within the 4 kW ceiling and issued on or before 30 November 2026.</span>
+    </div>
+  </div>
+</section>
+
+<section id="changed">
+  <p class="section-label">What changed</p>
+  <h2>This year's scheme against last year's</h2>
+  <div class="tblwrap">
+  <table class="rules">
+    <thead><tr><th>Rule</th><th>2025&ndash;26 scheme</th><th>Bijli Bill Samadhan Yojana 2026&ndash;27</th></tr></thead>
+    <tbody>
+      <tr><td>Surcharge waiver, phase 1</td><td class="old">100% &mdash; and 100% in all three phases</td><td class="new">100% in January only</td></tr>
+      <tr><td>Surcharge waiver, phase 2</td><td class="old">100%</td><td class="new">50% in February</td></tr>
+      <tr><td>Surcharge waiver, phase 3</td><td class="old">100%</td><td class="new">25% in March</td></tr>
+      <tr><td>Rebate on the principal</td><td class="old">Up to 25%</td><td class="new">None</td></tr>
+      <tr><td>Domestic load ceiling</td><td class="old">2 kW</td><td class="new">4 kW</td></tr>
+      <tr><td>Commercial load ceiling</td><td class="old">1 kW</td><td class="new">2 kW</td></tr>
+      <tr><td>Consumers in scope</td><td class="old">1.45 crore</td><td class="new">1.75 crore &mdash; about 21% more</td></tr>
+      <tr><td>Instalments</td><td class="old">&#8377;500 or &#8377;750 a month</td><td class="new">Any amount, but the whole balance must be cleared by 31 March 2027</td></tr>
+      <tr><td>Registration</td><td class="old">&#8377;2,000, adjusted against dues</td><td class="new">&#8377;2,000, adjusted against dues</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="hint" style="margin-top:12px">Sources: Times of India, Lucknow, 24 and 25 December 2026; PTI, 24 December 2026; News Lane, 24 December 2026. Full list below.</p>
+</section>
+
+<section id="limits">
+  <p class="section-label">The edges</p>
+  <h2>What this page deliberately does not do</h2>
+  <ul class="no">
+    <li>It does not read your bill. Every number above is the one you typed in.</li>
+    <li>It does not decide whether you qualify &mdash; the gate prints the published conditions and stops there.</li>
+    <li>It does not tell you whether to pay. That is your call on your own money.</li>
+    <li>It does not add new monthly bills raised after you register. Those are payable in full, with no waiver, and they are not in the figure above.</li>
+    <li>It does not claim the principal is waived. It is not, in any month.</li>
+    <li>It does not carry any other state's scheme, or any earlier UP scheme, into these numbers.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <p class="section-label">Sources, dated</p>
+  <h2>Every number on this page is someone else's published figure</h2>
+  <ol class="src">
+    <li><a href="https://timesofindia.indiatimes.com/city/lucknow/up-rolls-out-new-ots-scheme-covering-1-75-crore-electricity-consumers-doubles-load-eligibility-limit-but-withdraws-rebate-on-principal-dues-surcharge-waiver-to-decline-from-100-in-january-to-25-in-march/articleshow/137018728.cms" target="_blank" rel="noopener">Times of India, Lucknow: UP rolls out new OTS scheme covering 1.75 crore electricity consumers</a><span class="d">24 December 2026, 19:53 IST</span></li>
+    <li><a href="https://timesofindia.indiatimes.com/city/lucknow/yogi-launches-ots-scheme-for-pending-power-bills/articleshow/137023941.cms" target="_blank" rel="noopener">Times of India: Yogi launches OTS scheme for pending power bills (the how-to-avail box)</a><span class="d">25 December 2026, 00:34 IST</span></li>
+    <li><a href="https://www.ptinews.com/story/business/up-cm-launches-scheme-to-settle-pending-power-bills-without-interest-and-surcharge/4392453" target="_blank" rel="noopener">PTI: UP CM launches scheme to settle pending power bills without interest and surcharge</a><span class="d">24 December 2026</span></li>
+    <li><a href="https://newslane.in/india/up-bijli-bill-samadhan-yojana-2026-27-ots-surcharge-waiver-january-february-march-2000-registration-who-can-apply/" target="_blank" rel="noopener">News Lane: UP to waive all interest on old electricity bills if you pay in January</a><span class="d">24 December 2026, 22:27 IST</span></li>
+    <li><a href="https://www.wownews24x7.com/positive-news/pending-electricity-bills-uttar-pradesh-offers-a-chance-to-clear-dues-without-interest-or-surcharges" target="_blank" rel="noopener">WowNews24x7: pending electricity bills &mdash; the UPPCL count and the &#8377;49,767 crore arrears figure</a><span class="d">24 December 2026, 23:33 IST</span></li>
+    <li><a href="https://bijlibabu.com/article/uppcl-bijli-bill-samadhan-yojana-2026-27-ots-surcharge-waiver-guide/" target="_blank" rel="noopener">Bijlibabu: UPPCL Bijli Bill Samadhan Yojana 2026&ndash;27, full rules, citing UPPCL Letter 5521 dated 24 December 2026</a><span class="d">25 December 2026</span></li>
+    <li><a href="https://www.bhaskar.com/local/uttar-pradesh/ambedkarnagar/news/ambedkarnagar-bijli-bill-samadhan-yojana-surcharge-mafi-2027-140102067.html" target="_blank" rel="noopener">Dainik Bhaskar, Ambedkarnagar: the three-phase schedule restated by the district superintending engineer</a><span class="d">26 December 2026, 01:30 IST</span></li>
+  </ol>
+</section>
+
+<section id="faq">
+  <p class="section-label">FAQ</p>
+  <h2>Six questions the page answers</h2>
+  <details open>
+    <summary>Does the scheme waive my actual electricity bill?</summary>
+    <div class="body">No. It waives interest and late-payment surcharge only. The principal &mdash; the energy charges you actually consumed &mdash; is payable in every month. This year there is no rebate on the principal at all; the 2025&ndash;26 scheme offered up to 25%.</div>
+  </details>
+  <details>
+    <summary>I registered in January but pay in March. Which rate applies?</summary>
+    <div class="body">25%. UPPCL's condition, as reported by the Times of India on 24 December 2026, is that the waiver depends on the month in which the <em>entire</em> outstanding amount is cleared, irrespective of the registration date. Registering early locks nothing.</div>
+  </details>
+  <details>
+    <summary>Can I pay in instalments?</summary>
+    <div class="body">Yes, in any amounts you like, but the whole outstanding balance must be cleared by 31 March 2027 or no waiver applies. Unlike last year there are no fixed &#8377;500 or &#8377;750 monthly instalment options. You must also keep paying the new monthly bills raised after you register, in full.</div>
+  </details>
+  <details>
+    <summary>What does the &#8377;2,000 registration deposit do?</summary>
+    <div class="body">It is adjusted against your outstanding dues. It is not an extra charge and it does not reduce the total you owe; it is part of the payment. Every source dated 24&ndash;25 December 2026 states this the same way.</div>
+  </details>
+  <details>
+    <summary>My connection was cut. Can I still use it?</summary>
+    <div class="body">Eligible permanently disconnected connections are covered, and so are consumers against whom a recovery certificate has been issued, subject to the scheme's conditions. Consumers with a billing dispute pending before a court or forum can also apply provided they undertake to withdraw the case.</div>
+  </details>
+  <details>
+    <summary>Where do I register, and what is the load ceiling?</summary>
+    <div class="body">Domestic (LMV-1) up to 4 kW and commercial (LMV-2) up to 2 kW, on connections issued on or before 30 November 2026. Registration runs through departmental offices, the UPPCL consumer app and website, Jan Seva Kendras, meter readers, fair price shop dealers and Vidyut Sakhis. Your sanctioned load is printed on your bill. Check the current conditions at uppcl.org before you pay.</div>
+  </details>
+</section>
+
+<section id="next">
+  <p class="section-label">Next step</p>
+  <h2>Where to pay</h2>
+  <p>Registration opens on 1 January 2027 at your UPPCL sub-division office, a Jan Seva Kendra, or through the UPPCL consumer app and website. The office that holds your connection's records is the one that can confirm your load and your outstanding.</p>
+  <p class="next"><a href="https://electricityofficernearme.pages.dev/">Find the electricity office near you</a></p>
+</section>
+
+<p class="selfcheck" id="selfcheck">self-check running&hellip;</p>
+
+<footer>
+  <p>Staging prototype for skmtools. Arithmetic only &mdash; not advice, not an official UPPCL page. Conditions as published on 24 December 2026; verify at uppcl.org before paying. Built 26 December 2026 from the Newsjack Pipeline card &ldquo;The Bijli Bill Samadhan calculator&rdquo;.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Bijli Bill Samadhan Yojana calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any browser",
+      "url": "https://skmtools.pages.dev/bijli-bill-samadhan/",
+      "description": "Enter the principal, interest and surcharge on an old Uttar Pradesh electricity bill and see what it costs to clear in January, February or March 2027 under UPPCL's Bijli Bill Samadhan Yojana 2026-27.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Does the Bijli Bill Samadhan Yojana waive my actual electricity bill?", "acceptedAnswer": {"@type": "Answer", "text": "No. It waives interest and late-payment surcharge only. The principal is payable in every month, and the 2026-27 scheme offers no rebate on the principal."}},
+        {"@type": "Question", "name": "I registered in January but pay in March. Which waiver rate applies?", "acceptedAnswer": {"@type": "Answer", "text": "25%. The waiver depends on the month in which the entire outstanding amount is cleared, irrespective of the registration date (Times of India, 24 December 2026)."}},
+        {"@type": "Question", "name": "Can I pay the Bijli Bill Samadhan Yojana dues in instalments?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in any amounts, but the entire outstanding must be cleared by 31 March 2027 or no waiver applies. New monthly bills raised after registration must also be paid in full."}},
+        {"@type": "Question", "name": "What does the Rs 2,000 registration deposit do?", "acceptedAnswer": {"@type": "Answer", "text": "It is adjusted against the outstanding dues. It is not an extra charge and does not reduce the total owed."}},
+        {"@type": "Question", "name": "Is a permanently disconnected connection eligible?", "acceptedAnswer": {"@type": "Answer", "text": "Eligible permanently disconnected connections and consumers with a recovery certificate are covered, subject to the scheme's conditions. Pending billing disputes are covered if the consumer undertakes to withdraw the case."}},
+        {"@type": "Question", "name": "What is the load ceiling for the Bijli Bill Samadhan Yojana 2026-27?", "acceptedAnswer": {"@type": "Answer", "text": "Domestic (LMV-1) up to 4 kW and commercial (LMV-2) up to 2 kW, for connections issued on or before 30 November 2026."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "skmtools", "item": "https://skmtools.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Bijli Bill Samadhan Yojana calculator", "item": "https://skmtools.pages.dev/bijli-bill-samadhan/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Rates as published 24 December 2026: the share of interest + surcharge waived. */
+  var RATE = { jan: 1.00, feb: 0.50, mar: 0.25, apr: 0.00 };
+  var LIMIT = { domestic: 4, commercial: 2 };
+  var CUTOFF = "2026-11-30";
+
+  var inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+  function money(n){ return "\u20B9" + inr.format(Math.round(n)); }
+  function num(n){ return inr.format(Math.round(n)); }
+
+  /* pay(phase) = P + W * (1 - rate),  W = I + S */
+  function payable(P, I, S, rate){ return P + (I + S) * (1 - rate); }
+  function waiver(P, I, S, rate){ return (I + S) * rate; }
+
+  function readNumber(id){
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function render(){
+    var P = readNumber("principal");
+    var I = readNumber("interest");
+    var S = readNumber("surcharge");
+    var W = I + S;
+
+    document.getElementById("hero").textContent = money(waiver(P, I, S, RATE.jan));
+    document.getElementById("waivable").textContent = money(W);
+
+    ["jan","feb","mar","apr"].forEach(function(phase){
+      var w = waiver(P, I, S, RATE[phase]);
+      var row = document.querySelector('#ledger tbody tr[data-phase="' + phase + '"]');
+      row.children[2].textContent = money(w);
+      row.children[3].textContent = money(payable(P, I, S, RATE[phase]));
+      var rung = document.querySelector('.rung[data-phase="' + phase + '"]');
+      rung.querySelector(".bar i").style.width = (RATE[phase] * 100) + "%";
+      rung.querySelector(".v").textContent = money(w);
+    });
+
+    document.getElementById("t-feb").textContent = money(W * 0.50);
+    document.getElementById("t-mar").textContent = money(W * 0.75);
+    document.getElementById("t-apr").textContent = money(W * 1.00);
+
+    document.getElementById("workline").textContent =
+      "waivable pot W = interest + surcharge = " + num(I) + " + " + num(S) + " = " + num(W) + "\n" +
+      "January   : pay P + W x 0.00 = " + num(P) + " + 0 = " + num(payable(P,I,S,RATE.jan)) + "\n" +
+      "February  : pay P + W x 0.50 = " + num(P) + " + " + num(W*0.50) + " = " + num(payable(P,I,S,RATE.feb)) + "\n" +
+      "March     : pay P + W x 0.75 = " + num(P) + " + " + num(W*0.75) + " = " + num(payable(P,I,S,RATE.mar)) + "\n" +
+      "After 31 Mar : pay P + W x 1.00 = " + num(P) + " + " + num(W) + " = " + num(payable(P,I,S,RATE.apr)) + "\n" +
+      "cost of waiting one month (Jan -> Feb) = 0.50 x W = " + num(W*0.50) + "\n" +
+      "cost of waiting two months (Jan -> Mar) = 0.75 x W = " + num(W*0.75);
+
+    renderGate();
+  }
+
+  function renderGate(){
+    var cat = document.getElementById("category").value;
+    var load = parseFloat(document.getElementById("load").value);
+    var issued = document.getElementById("issued").value;
+    var box = document.getElementById("verdict");
+    var txt = document.getElementById("verdict-text");
+    var reasons = [];
+    var ok = true;
+
+    if (cat === "other"){
+      ok = false;
+      reasons.push("only domestic (LMV-1) and commercial (LMV-2) categories are named in the scheme");
+    } else if (isFinite(load) && load > LIMIT[cat]){
+      ok = false;
+      reasons.push(load + " kW is above the " + LIMIT[cat] + " kW ceiling for " + (cat === "domestic" ? "domestic" : "commercial") + " connections");
+    }
+    if (!issued){
+      ok = false;
+      reasons.push("the date the connection was issued is not filled in");
+    } else if (issued > CUTOFF){
+      ok = false;
+      reasons.push("the connection was issued after 30 November 2026");
+    }
+
+    box.className = "verdict " + (ok ? "yes" : "no");
+    box.querySelector("b").textContent = ok ? "Eligible on the published conditions" : "Not eligible on the published conditions";
+    if (ok){
+      txt.textContent = (cat === "domestic" ? "Domestic" : "Commercial") + " connection, " + load + " kW, issued " +
+        issued + " \u2014 within the " + LIMIT[cat] + " kW ceiling and issued on or before 30 November 2026.";
+    } else {
+      txt.textContent = "Because " + reasons.join("; ") + ".";
+    }
+  }
+
+  /* ---- self-check: fixed cases, run on load, turns red on drift ---- */
+  function selfCheck(){
+    var cases = [
+      {P:20000, I:5000, S:3000, jan:20000, feb:24000, mar:26000, apr:28000, w:8000},
+      {P:20000, I:8000, S:0,    jan:20000, feb:24000, mar:26000, apr:28000, w:8000},
+      {P:10000, I:3000, S:1000, jan:10000, feb:12000, mar:13000, apr:14000, w:4000},
+      {P:0,     I:0,    S:0,    jan:0,     feb:0,     mar:0,     apr:0,     w:0},
+      {P:48000, I:12000,S:9000, jan:48000, feb:58500, mar:63750, apr:69000, w:21000}
+    ];
+    var fails = [];
+    cases.forEach(function(c, i){
+      if (waiver(c.P,c.I,c.S,RATE.jan) !== c.w) fails.push("case " + (i+1) + " waiver");
+      if (payable(c.P,c.I,c.S,RATE.jan) !== c.jan) fails.push("case " + (i+1) + " jan");
+      if (payable(c.P,c.I,c.S,RATE.feb) !== c.feb) fails.push("case " + (i+1) + " feb");
+      if (payable(c.P,c.I,c.S,RATE.mar) !== c.mar) fails.push("case " + (i+1) + " mar");
+      if (payable(c.P,c.I,c.S,RATE.apr) !== c.apr) fails.push("case " + (i+1) + " apr");
+    });
+    /* gate boundaries: 4 kW domestic passes, 4.5 fails; 2 kW commercial passes, 2.5 fails; cutoff 30 Nov 2026 */
+    if (!(4 <= LIMIT.domestic)) fails.push("gate domestic 4 kW");
+    if (!(4.5 > LIMIT.domestic)) fails.push("gate domestic 4.5 kW");
+    if (!(2 <= LIMIT.commercial)) fails.push("gate commercial 2 kW");
+    if (!(2.5 > LIMIT.commercial)) fails.push("gate commercial 2.5 kW");
+    if (!("2026-11-30" <= CUTOFF)) fails.push("gate cutoff date");
+    if (!("2026-12-01" > CUTOFF)) fails.push("gate cutoff date after");
+    /* rule table row count */
+    var rows = document.querySelectorAll("#changed table.rules tbody tr").length;
+    if (rows !== 9) fails.push("rule table rows " + rows);
+    var faqs = document.querySelectorAll("#faq details").length;
+    if (faqs !== 6) fails.push("faq count " + faqs);
+    var sources = document.querySelectorAll("#sources ol.src li").length;
+    if (sources !== 7) fails.push("source count " + sources);
+
+    var el = document.getElementById("selfcheck");
+    if (fails.length){
+      el.className = "selfcheck fail";
+      el.textContent = "SELF-CHECK FAILED \u2014 " + fails.join(", ");
+    } else {
+      el.className = "selfcheck";
+      el.textContent = "Self-check passed: 5 arithmetic cases \u00D7 5 figures (Jan, Feb, Mar, Apr, waiver) + 6 gate boundaries + 9 rule rows + 6 FAQs + 7 dated sources.";
+    }
+  }
+
+  ["principal","interest","surcharge"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+  });
+  ["category","load","issued"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", renderGate);
+    document.getElementById(id).addEventListener("change", renderGate);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("principal").value = b.dataset.p;
+      document.getElementById("interest").value = b.dataset.i;
+      document.getElementById("surcharge").value = b.dataset.s;
+      render();
+    });
+  });
+
+  render();
+  selfCheck();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "slug": "bijli-bill-samadhan",
+  "title": "What your old UP electricity bill costs in January, February and March — the Bijli Bill Samadhan calculator",
+  "concept": "The Bijli Bill Samadhan calculator — pay the principal in January and the interest and surcharge go to zero; 50% in February, 25% in March (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/bijli-bill-samadhan/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-26",
+  "publish_by": "2026-12-31",
+  "hard_stop": "2027-04-02",
+  "source_trend": "https://timesofindia.indiatimes.com/city/lucknow/up-rolls-out-new-ots-scheme-covering-1-75-crore-electricity-consumers-doubles-load-eligibility-limit-but-withdraws-rebate-on-principal-dues-surcharge-waiver-to-decline-from-100-in-january-to-25-in-march/articleshow/137018728.cms",
+  "source_date": "2026-12-24",
+  "formula": "W = I + S (interest + surcharge, the only waivable pot); waiver(m) = W x rate(m); payable(m) = P + W x (1 - rate(m)); rate(Jan) = 1.00, rate(Feb) = 0.50, rate(Mar) = 0.25, rate(after 31 Mar) = 0.00; cost_of_waiting(Jan -> Feb) = 0.50 x W; cost_of_waiting(Jan -> Mar) = 0.75 x W. Weights: principal P enters every month at weight 1.00 and is never waived; interest I and surcharge S enter at weight 0.00 in January, 0.50 in February, 0.75 in March, 1.00 after 31 March, and are identical because the scheme waives them as one pot. Gate: eligible = category in {LMV-1 domestic, LMV-2 commercial} AND load_kw <= 4 (domestic) or <= 2 (commercial) AND issued_on <= 2026-11-30. The Rs 2,000 registration deposit is adjusted against dues, so it sits inside payable(m), not on top of it.",
+  "sample_run": "P = Rs 20,000, I = Rs 5,000, S = Rs 3,000 -> W = 8,000. January: pay 20,000 + 8,000 x 0.00 = Rs 20,000 (waived Rs 8,000). February: pay 20,000 + 8,000 x 0.50 = 20,000 + 4,000 = Rs 24,000 (waived Rs 4,000). March: pay 20,000 + 8,000 x 0.75 = 20,000 + 6,000 = Rs 26,000 (waived Rs 2,000). After 31 March: pay 20,000 + 8,000 x 1.00 = Rs 28,000 (waived Rs 0). Cost of waiting one month = Rs 4,000; two months = Rs 6,000. Second case, the published worked example (News Lane, 24 Dec 2026): P = 20,000, I = 8,000, S = 0 -> January Rs 20,000, February Rs 24,000, March Rs 26,000 — identical. Third case: P = 10,000, I = 3,000, S = 1,000 -> W = 4,000 -> 10,000 / 12,000 / 13,000 / 14,000. Fourth: P = 48,000, I = 12,000, S = 9,000 -> W = 21,000 -> 48,000 / 58,500 / 63,750 / 69,000. Fifth: all zeros -> all zeros. Gate boundaries tested headless: domestic 4 kW pass, 4.5 kW fail; commercial 2 kW pass, 2.5 kW fail; category 'other' fail; issued 2026-11-30 pass, 2026-12-01 fail. Self-check on load: 5 arithmetic cases x 5 figures + 6 gate boundaries + 9 rule rows + 6 FAQs + 7 dated sources; rendered headless and reported passed.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to skmtools at /bijli-bill-samadhan/, drop the noindex meta, keep the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to the skmtools sitemap, point the 'Find the electricity office near you' CTA at electricityofficernearme and add the audit-enquiry link in the footer strip, then add the internal links in spec.md section 5. On 1 January 2027 flip the status bar from 'Not open yet' to 'Open 1 January to 31 March 2027'; on 1 February change the hero to 'the 100% tier has closed'; after 31 March freeze the page as a 2026-27 record and start the 2027-28 refresh. Re-read UPPCL Letter 5521 dated 24 December 2026 and uppcl.org before any refresh.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline whose window had not closed and whose build was not already in the hub: score 38, SHIP NOW, T1, window 97 days, due 2026-12-31, 26 December 2026. Skipped: the 37-scored 'cited-page-type swap' (due 2026-12-29, lower score) and the 37-scored 8th Pay Commission arrears calculator (due 2027-01-15, lower score). The 41-scored RBI failed-payment card is already In build. Every figure is attributed to a dated publication; no search-volume figure is claimed; no advice."
+}

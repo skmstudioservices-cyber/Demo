@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What your old UP electricity bill costs in January, February and March &mdash; the Bijli Bill Samadhan calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">UPPCL's Bijli Bill Samadhan Yojana 2026-27 waives 100% of the interest and surcharge on an old Uttar Pradesh electricity bill cleared between 1 and 31 January 2027, 50% in February and 25% in March, and nothing after 31 March. Enter the principal, interest and surcharge: the page prints all four months, the ladder, and what waiting one month costs. Then it gates on the 4 kW / 2 kW load ceilings and the 30 November 2026 connection cut-off (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/bijli-bill-samadhan/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-31 &middot; hard stop 2027-04-02</dd></div>
+        <div><dt>Computes</dt><dd>W = I + S; payable(m) = P + W &times; (1 &minus; rate(m)) with rate Jan 1.00, Feb 0.50, Mar 0.25, after 31 March 0.00. Weights: principal enters every month at 1.00 and is never waived; interest and surcharge enter at 0.00 in January, 0.50 in February, 0.75 in March, 1.00 after 31 March. Gate: LMV-1 &le; 4 kW or LMV-2 &le; 2 kW, connection issued on or before 2026-11-30.</dd></div>
+        <div><dt>Sample</dt><dd>P = ₹20,000, I = ₹5,000, S = ₹3,000 &rarr; W = ₹8,000: January ₹20,000 (waived ₹8,000), February ₹24,000 (waived ₹4,000), March ₹26,000 (waived ₹2,000), after 31 March ₹28,000. Cost of waiting one month ₹4,000. Matches the published worked example (₹20,000 + ₹8,000 interest &rarr; ₹20,000 / ₹24,000 / ₹26,000, News Lane, 24 Dec 2026). Self-check on load: 5 arithmetic cases &times; 5 figures + 6 gate boundaries + 9 rule rows + 6 FAQs + 7 dated sources.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/bijli-bill-samadhan/">Open build</a>
+        <a href="/builds/tools/bijli-bill-samadhan/spec.md">Spec</a>
+        <a href="/builds/tools/bijli-bill-samadhan/draft.md">Draft</a>
+        <a href="/builds/tools/bijli-bill-samadhan/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>₹1 lakh instead of ₹2 lakh &mdash; the SME IPO minimum-application calculator</h2><span class="pill">staging</span></div>
       <p class="concept">SEBI's board cut the minimum application value for an SME IPO from ₹2 lakh to ₹1 lakh on 22 December 2026 &mdash; four lots of ₹25,000 each, approved but not yet notified. Enter the issue price and the lot size from the RHP: the page prints one lot, the old minimum, the new minimum and the cheque you no longer have to write, then classifies the company's platform by post-issue market cap (skmtools)</p>
       <dl>
