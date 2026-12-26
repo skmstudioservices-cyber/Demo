@@ -59,3 +59,9 @@ Low. Quote the airport and the airline; never state a flight will operate; no sp
 ---
 
 *Revival score 4/10 — 4 - a two-day weather event with no airport host and no data feed; it is only worth anything as one row inside a wider 'is my airport open today' board covering Srinagar, Leh and the fog airports.*
+
+## Refreshed 26 December 2026 — the second cancelled day, and the line not to cross
+
+Srinagar airport had a second consecutive day with no flights (Business Standard, 26 Dec 2026, 10:04 IST) and the Vaishno Devi yatra was temporarily suspended with pilgrims held at Katra (Times of India live blog, 26 Dec 2026). The same day, seven people died in two weather incidents in Jammu and Kashmir — an avalanche at Bandipora and a boulder on the Jammu-Srinagar highway (News9live, 26 Dec 2026).
+
+That is the line: deaths and disasters are off-limits, so the page can never be built on this day. Revival held at 4. The only honest form remains one row inside a wider 'is my airport open today' board, with no incident framing.

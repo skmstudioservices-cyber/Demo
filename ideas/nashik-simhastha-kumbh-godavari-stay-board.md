@@ -56,3 +56,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 ## Revival score — why 8/10
 
 8/10. The event is real, dated, official and runs 21 months, and the portfolio has exactly the two sites that answer a pilgrim's only question — where to stay near which ghat. It loses two points because Nashik hotel inventory is thin and the build must wait until May 2027 to be indexed in time. Build it at the window; do not build it now.
+
+## Refreshed 26 December 2026 — the official portal is live and dated
+
+The Nashik-Trimbakeshwar Simhastha portal (simhasthamahakumbh.maharashtra.gov.in) was refreshed on 24 December 2026. Dhwajarohan, 31 October 2026 at 12:02 pm, is marked completed. Major mela period: 15 June to 30 September 2027. Nagar Pradakshina 29 July 2027 (time to be notified). Amrut Snans: 2 August 2027, 31 August 2027, 11 September 2027 at Ramtirth in Nashik and 12 September 2027 at Kushavarta Tirth in Trimbakeshwar. Dhwajavatarana (close) 24 July 2028, 3:36 pm. The government now uses 'Amrut Snan' for what was called the Shahi Snan — use the current word and explain the older one. The Authority says timings are notified by NTKMA and can change at short notice. Event cost put at ₹22,425 crore (Livemint, 28 Oct 2026).
+
+Revival held at 8. The dates are now officially published, which is the precondition the record was waiting for; the milestone is still 15 June 2027, so the build month stays May 2027.

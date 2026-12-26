@@ -56,3 +56,9 @@ Delhi Traffic Police advisory for 26 January 2027: road closures, diversion poin
 ## Risk
 
 Crowd, security and traffic instructions must come from the police advisory only. Never publish a gate, route or timing the police have not published, and never speculate about security arrangements.
+
+## Refreshed 26 December 2026 — the ticket page is still empty
+
+Rashtraparv's 2027 ticket notice, dated 9 December 2026, still reads 'will be available soon' as at 21 December 2026; the 2027 route map, seating layout, traffic and parking map and programme all point at placeholder documents (dalimss.news, 21 Dec 2026; visitdilli.com, 16 Dec 2026). For 2026 the sale ran 5-14 January, each day's quota opened at 9 am and closed when sold out, parade tickets cost ₹20 and ₹100, and they were sold only on aamantran.mod.gov.in and at Ministry of Defence counters — every ticket tied to the buyer's photo ID. The 2027 parade date is confirmed as Tuesday 26 January 2027 in the DoPT holiday memorandum.
+
+Revival held at 3: the timing problem is the same one the card was written for — the useful document appears in the last week.

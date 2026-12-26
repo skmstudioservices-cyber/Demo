@@ -56,3 +56,9 @@ Cabinet release and the model BIT text (DPIIT), the 2016 model text for comparis
 ## Risk
 
 Legal content. Quote the treaty text and the Cabinet release; no interpretation of obligations and no investment advice.
+
+## Refreshed 26 December 2026 — the one-year clock, still unpublished
+
+Reported changes in the revised model BIT: the local-courts wait before international arbitration drops from five years to one; protection after a treaty ends doubles from five to ten years; tax disputes stay outside treaty arbitration; broad exclusions give way to targeted carve-outs. The government has not published the text or issued an official statement — every detail comes from a government source speaking to reporters, and reports link the change to weak net FDI, put at $6.95 billion in FY26. A model treaty is a starting text for negotiation, not a treaty (The Hindu, 25-26 Dec 2026; Hindu BusinessLine, 24 Dec 2026; realfeed.in hourly brief, 26 Dec 2026).
+
+Revival held at 2. Same blocker: no policy site, no audience, no buying intent.

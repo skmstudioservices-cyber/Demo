@@ -54,3 +54,9 @@ Do not. Immigration content is legal advice adjacency with a named-author requir
 - **Risk:** High. Immigration guidance is licensed advice in most jurisdictions. Attribution to USCIS is mandatory on every row.
 - **Source trend:** https://glyphsignal.com/google-trends/in (2026-12-07)
 - **Notion:** https://app.notion.com/p/42fd732a925f81aea1a1c50e4f47459b
+
+## Refreshed 26 December 2026 — approvals up, registrations down 90%
+
+Initial H-1B petition approvals for Infosys and TCS both rose in FY26, while registrations for the FY27 visa cycle fell 90% after the US imposed a fee on new visa holders (Business Standard, 26 Dec 2026, 14:14 IST). Confirm both figures against USCIS data before printing either — they point in opposite directions.
+
+Revival held at 2. The blocker is standing, not interest: the portfolio has no immigration site and no author for it, and immigration content is legal-advice adjacency.

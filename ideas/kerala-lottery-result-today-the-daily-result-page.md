@@ -54,3 +54,9 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Killed 26 December 2026 — revival 0
+
+'Kerala lottery results suvarna keralam' sat at 10K+ searches on 26 December 2026 (anyflix.ai Google Trends IN, 08:00 UTC — third-party estimate; tallyrake 24-hour India list, started 26 Dec 2026 02:00 UTC). The earlier record scored this 4/10 and left a June 2027 revisit date open.
+
+That is now closed. A daily lottery-results page is gambling promotion and is on the brand-safety list; the size of the traffic does not change it. **Revival 0. Revisit after: never.** This is a decision, not a mood — do not re-propose it.

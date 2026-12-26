@@ -53,3 +53,9 @@ CPCB station AQI per city (feed in repo); IMD district nowcast for fog and cold 
 ## Risk
 
 No brand-safety exposure. Health framing is the risk: a number plus the official alert level, never a recommendation.
+
+## Refreshed 26 December 2026 — the sixth day and the rain that may end it
+
+Delhi's air stayed 'Very Poor' for a sixth consecutive day on 25 December (24-hour average 344) and the 26 December morning read 319 at 6 am and 311 at 9 am (ABP Live, 26 Dec 2026; Hindustan Times, 26 Dec 2026). Stations in 'severe' at 1 am: Sonia Vihar 428, Wazirpur 411, Jahangirpuri 407, Vivek Vihar 404 (Business Standard, 26 Dec 2026, 09:49 IST). IMD has a yellow alert for light to moderate rain with thunderstorms to Sunday 27 December; the forecast AQI eases to 304 by early Sunday and to 'Poor' across 27-28 December, then worsens again on 28 December on unfavourable weather (Indian Express, 25 Dec 2026, 21:32 IST). IITM's AIRWISE-Delhi page read 'Very Poor — GRAP 2' at 14:00 IST.
+
+Revival held at 7. The evidence keeps arriving; the blocker has not moved — airqualitynearme has no measured Search Console footprint, so the asset is still a two-number status strip on the existing city pages.

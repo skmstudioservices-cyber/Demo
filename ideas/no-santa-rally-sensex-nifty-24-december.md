@@ -280,3 +280,9 @@ A daily 'market close in one table' template for a future finance site.
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Refreshed 26 December 2026 — the week's numbers are in
+
+Sensex −1,475.2 points (−1.76%) to 82,179.20; Nifty −448.15 (−1.74%) to 25,280.40; the steepest weekly losses in two months and a second consecutive losing week. FIIs net sellers ₹13,804.8 crore, DIIs net buyers ₹13,357.78 crore. Nifty IT −3.4% and Nifty PSU Bank −3.6% the worst sectors. The rupee snapped a two-week winning streak, down 61 paise to 92.93 (from 92.32), range 92.24-93.01. MCX February gold ₹1,25,400 per 10 g and March silver ₹1,50,210 per kg on 24 December; the commodity market was shut on 26 December and reopens 28 December (Moneycontrol, 26 Dec 2026, 14:14 IST; Financial Express weekend brew, 26 Dec 2026; NDTV Profit, 26 Dec 2026).
+
+Revival held at 1. Exact numbers, no host, and three national outlets already carry the table.

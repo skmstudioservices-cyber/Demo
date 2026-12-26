@@ -429,3 +429,9 @@ A five-state 'am I in a notified drought taluk' lookup, plus the 125/175-day ent
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Refreshed 26 December 2026 — the ₹66,000 crore claim
+
+Karnataka's minister put the state's drought loss at ₹66,000 crore in a letter to the Centre, said the state has already released money for village drinking water and district relief, and Congress workers announced district-level protests (News9live, 26 Dec 2026, 13:17 IST). Treat ₹66,000 crore as the state government's own claim, attributed — not an audited figure and not a central assessment.
+
+Revival held at 5. A claim is not a taluk list: the blocker is still the four states that have not gazetted their notified taluks.
