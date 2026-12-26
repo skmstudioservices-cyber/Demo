@@ -1,8 +1,8 @@
 # SEBI is drafting AI norms for capital markets - the broker disclosure checklist before the circular lands (WEAK: nothing drafted yet)
 
-**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 5/10 · **Tier:** T1 · **Window:** 30 days
+**Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 6/10 · **Tier:** T1 · **Window:** 30 days
 **Notion card:** https://app.notion.com/p/433d732a925f8109bf0dd391e739febd
-**Source trend:** https://bfsi.economictimes.indiatimes.com/articles/sebi-to-come-out-with-ai-norms-for-capital-markets-soon-consulting-stakeholders-says-executive-director-g-ram-mohan-rao/136644985 (2026-12-11)
+**Source trend:** https://gmteight.com/flash/detail/1572903 (2026-12-26)
 
 ## Where it would live
 
@@ -52,7 +52,7 @@ sebi ai guidelines brokers (no evidence obtained) | sebi ai circular capital mar
 
 ## Data needed
 
-Rao's remarks at ETBFSI Converge 2026 (11 Dec 2026); the RBI AI circular already issued; SEBI's consultation list. Then the consultation paper itself, which does not exist yet.
+SEBI chairperson Tuhin Kanta Pandey, Mumbai, 26 Dec 2026: compliance simplification for intermediaries, a corporate-bond market-maker framework, AI-related safeguard rules, easier FPI access, a review of short-selling and securities lending (https://gmteight.com/flash/detail/1572903). Plus G Ram Mohan Rao's 11 Dec 2026 remarks that AI norms are being drafted. Then the consultation paper itself, which does not exist yet.
 
 ## Risk
 
@@ -60,4 +60,4 @@ Brand safety clear. Every sentence must be attributed to the official who said i
 
 ## Revival score
 
-**5/10** — Revival 5, the highest of the five: the trigger is a dated event (the consultation paper) and the build is two hours. It is a waiting idea, not a dead one.
+**6/10** — 6 - up from 5 on 26 December 2026. SEBI's chairperson Tuhin Kanta Pandey set out the agenda in Mumbai: simplify compliance for intermediaries, a market-maker framework for corporate bonds, AI-related safeguard rules, easier FPI access, and a review of short-selling and securities lending (GMT Eight flash, 26 Dec 2026). Still no consultation paper, so the trigger is unchanged and the build is still two hours - but the regulator now has a named agenda in public.
