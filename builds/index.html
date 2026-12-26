@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What the state-run vs private pump gap costs you a year &mdash; the pump price gap calculator</h2><span class="pill">staging</span></div>
+      <p class="concept">Nayara Energy cut petrol &#8377;5 and diesel &#8377;3 a litre across about 7,200 outlets on 23 December 2026 while state-run pumps held prices. Enter your monthly litres and the gap: the page prints your monthly gap, your annual gap, the annual bill at each pump, and the gap as a share of the state-run price &mdash; with four presets for before and after the 23 December cut (petrolpumpsnearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/pump-price-gap-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-28 &middot; hard stop 2027-01-02</dd></div>
+        <div><dt>Computes</dt><dd>gap = private &minus; state; monthlyGap = litres &times; gap; annualGap = litres &times; 12 &times; gap; annualBill = litres &times; 12 &times; price; gap% = gap &divide; state price &times; 100. Every input at weight 1.0; 12 is the constant months per year.</dd></div>
+        <div><dt>Sample</dt><dd>Petrol, 60 L/month, gap &#8377;5.00 (Delhi, 3 Oct&ndash;22 Dec 2026) &rarr; monthly 60 &times; 5 = &#8377;300; annual 60 &times; 12 &times; 5 = &#8377;3,600; state bill 720 &times; &#8377;102.12 = &#8377;73,526.40; private bill 720 &times; &#8377;107.12 = &#8377;77,126.40; gap% 5 &divide; 102.12 &times; 100 = 4.90%. Page self-check: 8/8 cases pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/pump-price-gap-calculator/">Open build</a>
+        <a href="/builds/tools/pump-price-gap-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/pump-price-gap-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/pump-price-gap-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>How many tolls before the FASTag Annual Pass pays for itself &mdash; the &radic;3,075 break-even</h2><span class="pill">staging</span></div>
       <p class="concept">The FASTag Annual Pass is &#8377;3,075 for 200 National Highway crossings or 12 months, whichever comes first. Enter your plaza's one-way toll and how often you cross: the page prints the crossing number where the fee is repaid, the round trips that is, the months to get there, and the crossings that lapse unused. NHAI revised the fee from &#8377;3,000 on 1 April 2026; booking and renewal were reported suspended on 24 December 2026 (tollplazanearme)</p>
       <dl>

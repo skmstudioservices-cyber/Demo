@@ -1,0 +1,30 @@
+{
+  "slug": "pump-price-gap-calculator",
+  "title": "Pump price gap calculator — what the state-run vs private ₹3–5 a litre gap costs you a year",
+  "concept": "State-run vs private pumps — the ₹3-5 a litre gap that moved 44% of diesel demand (petrolpumpsnearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "petrolpumpsnearme",
+  "target_url_path": "/pump-price-gap-calculator/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-27",
+  "publish_by": "2026-12-28",
+  "hard_stop": "2027-01-02",
+  "source_trend": "https://www.ptinews.com/story/business/nayara-energy-cuts-petrol-price-by-rs-5-diesel-by-rs-3/4385270",
+  "source_date": "2026-12-23",
+  "formula": "gap = private price − state-run price; monthly gap = litres per month × gap; annual gap = litres per month × 12 × gap; annual bill = litres per month × 12 × price; gap % = gap ÷ state-run price × 100. Every input at weight 1.0; 12 is the constant months per year.",
+  "sample_run": "Petrol, 60 litres/month, gap ₹5.00 (Delhi, 3 Oct–22 Dec 2026): monthly gap = 60 × 5 = ₹300; annual gap = 60 × 12 × 5 = ₹3,600; state-run bill = 720 × ₹102.12 = ₹73,526.40; private bill = 720 × ₹107.12 = ₹77,126.40 (difference ₹3,600); gap % = 5 ÷ 102.12 × 100 = 4.90%. Self-check: 8/8 cases pass on load.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild the calculator in petrolpumpsnearme's Astro stack as /pump-price-gap-calculator/, drop the noindex meta, keep the FAQPage + WebApplication + BreadcrumbList JSON-LD and add datePublished 2026-12-27. Wire the 'find the pumps near you' CTA to the city brand map and place the fuel-card affiliate block below the city table. Data Collector refreshes the city price table daily for 30 days; Dev ships schema and the city sitemap; Design owns the brand-colour pin map.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "window": 5,
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/pump-price-gap-calculator/"
+}

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pump price gap calculator — what the state-run vs private ₹3–5 a litre gap costs you a year | SKM Lab</title>
+<meta name="description" content="Nayara cut petrol ₹5 and diesel ₹3 a litre on 23 December 2026 while state-run pumps held prices. Enter your monthly litres and the gap per litre: this page prints your monthly gap, your annual gap, the annual bill at each pump, and the gap as a share of the state-run price.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Pump price gap calculator — state-run vs private pumps","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"about":"Computes the annual cost of the gap between a private fuel pump and a state-run pump, using the ₹5 petrol / ₹3 diesel gap Nayara Energy opened on 3 October 2026 and closed on 23 December 2026."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the gap between state-run and private petrol pumps right now?","acceptedAnswer":{"@type":"Answer","text":"In Delhi, after Nayara's 23 December 2026 cut, petrol at a Nayara pump is ₹102.37 a litre against ₹102.12 at state-run pumps — a gap of 25 paise. Diesel is ₹95.15 against ₹95.20 — Nayara is 5 paise cheaper. Between 3 October and 22 December 2026 the gap was ₹5 a litre on petrol and ₹3 on diesel (Financial Express, 3 October 2026)."}},
+{"@type":"Question","name":"How do I work out what the gap costs me in a year?","acceptedAnswer":{"@type":"Answer","text":"Annual gap = litres per month × 12 × gap per litre. At 60 litres a month and a ₹5 a litre gap that is 60 × 12 × 5 = ₹3,600 a year. The gap as a share of the state-run price is gap ÷ state-run price × 100: ₹5 on ₹102.12 is 4.90%."}},
+{"@type":"Question","name":"Did the state-run pumps cut prices after Nayara did?","acceptedAnswer":{"@type":"Answer","text":"No. Indian Oil, Bharat Petroleum and Hindustan Petroleum, which hold about 90% of the fuel retail market, kept prices unchanged on 23 and 24 December 2026 (Financial Express, 23 December 2026; Moneycontrol, 24 December 2026). They last raised prices between 15 and 25 May 2026, by a cumulative ₹7.35 a litre on petrol and ₹7.53 on diesel in Delhi."}},
+{"@type":"Question","name":"Why did private pumps lose diesel sales when the gap opened?","acceptedAnswer":{"@type":"Answer","text":"Private retailers, led by Reliance-BP and Nayara, recorded a 44% year-on-year fall in diesel sales and a 16% fall in petrol in October 2026 after raising pump prices ₹3–5 a litre while state-run pumps held. State-run diesel sales rose 20% and petrol 6% in the same month (ET Energyworld, 27 November 2026)."}},
+{"@type":"Question","name":"Is the cheaper pump always the state-run one?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily, and not always. After the 23 December 2026 cut Nayara's Delhi diesel was 5 paise cheaper than the state-run price while its petrol was 25 paise dearer. Prices vary by city because state VAT, transport and dealer commission differ, so check the price board at the pump before filling."}},
+{"@type":"Question","name":"Is fuel quality different at a private pump?","acceptedAnswer":{"@type":"Answer","text":"This page does not compare fuel quality and makes no claim about it. It only prints price arithmetic from published pump prices."}}
+]},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"SKM Lab","item":"https://skm-lab.pages.dev/"},
+{"@type":"ListItem","position":2,"name":"Builds","item":"https://skm-lab.pages.dev/builds/"},
+{"@type":"ListItem","position":3,"name":"Pump price gap calculator","item":"https://skm-lab.pages.dev/builds/tools/pump-price-gap-calculator/"}]}
+]}
+</script>
+<style>
+:root{
+  --bg:#e8edf0; --surface:#ffffff; --ink:#11181e; --dim:#56636f;
+  --rule:#cdd7dd; --rule-strong:#9fb0ba;
+  --teal:#0b5d63; --teal-soft:#d7e8e9;
+  --amber:#9a5600; --amber-soft:#f6e7cd;
+  --good:#1c7a4b; --good-soft:#dcefe4;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1217;--surface:#161d24;--ink:#e9eff3;--dim:#8ea0ad;
+  --rule:#29333c;--rule-strong:#3d4b56;
+  --teal:#6fc6ca;--teal-soft:#10333a;
+  --amber:#e2a750;--amber-soft:#33270e;
+  --good:#74c79a;--good-soft:#152b20;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* masthead */
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 18px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--teal);display:inline-block}
+h1{font-family:var(--serif);font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.06;letter-spacing:-.018em;margin:0 0 14px;font-weight:600}
+h1 em{font-style:normal;color:var(--amber)}
+.standfirst{max-width:64ch;color:var(--dim);margin:0;font-size:1.02rem}
+.stamp-line{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font:600 10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.stamp-line b{color:var(--ink);font-weight:600}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.strip div{padding:18px 16px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:700 1.5rem/1 var(--mono);letter-spacing:-.03em}
+.strip b.amber{color:var(--amber)}
+.strip span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:7px}
+@media (max-width:720px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* layout */
+.cols{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;margin-top:28px}
+@media (max-width:900px){.cols{grid-template-columns:1fr;gap:24px}}
+section.block{margin-bottom:26px}
+.block-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:14px}
+.block-head h2{font:600 11px/1 var(--mono);letter-spacing:.17em;text-transform:uppercase;margin:0;color:var(--ink)}
+.block-head span{font:11px/1 var(--mono);color:var(--dim);letter-spacing:.05em}
+
+/* inputs */
+.field{display:grid;grid-template-columns:1fr 138px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px dotted var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.93rem;line-height:1.35}
+.field label small{display:block;color:var(--dim);font-size:.79rem;margin-top:2px}
+.field input[type=number]{width:100%;text-align:right;font:600 17px/1 var(--mono);padding:9px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid var(--teal);outline-offset:-1px;border-color:var(--teal)}
+.fuel-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fuel-toggle button{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:12px 8px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--ink);cursor:pointer}
+.fuel-toggle button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.chips button{font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:99px;cursor:pointer}
+.chips button:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+.note{background:var(--amber-soft);border-left:3px solid var(--amber);padding:12px 14px;margin:16px 0 0;border-radius:2px;font-size:.86rem}
+.note b{font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--amber)}
+
+/* receipt */
+.receipt{background:var(--surface);border:1px solid var(--rule);border-radius:3px;position:sticky;top:20px;overflow:hidden}
+@media (max-width:900px){.receipt{position:static}}
+.receipt-top{background:var(--ink);color:var(--bg);padding:14px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.receipt-top b{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.receipt-top span{font:10px/1 var(--mono);letter-spacing:.08em;opacity:.7}
+.receipt-body{padding:18px 20px 20px}
+.hero-fig{font:700 clamp(2rem,5vw,2.7rem)/1 var(--mono);letter-spacing:-.03em;margin:0;color:var(--amber)}
+.hero-fig.good{color:var(--good)}
+.hero-sub{color:var(--dim);font-size:.86rem;margin:6px 0 16px}
+.hero-sub b{color:var(--ink)}
+.verdict{font-family:var(--serif);font-size:1.18rem;line-height:1.28;margin:0 0 14px;letter-spacing:-.01em}
+.bar-row{margin-bottom:11px}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;font:11.5px/1.4 var(--mono);letter-spacing:.02em;margin-bottom:5px}
+.bar-label .amt{font-weight:700}
+.bar-track{height:9px;background:var(--bg);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;width:0;transition:width .3s ease;background:var(--teal)}
+.bar-row.cost .bar-fill{background:var(--amber)}
+.bar-row.cost .bar-label{color:var(--amber);font-weight:700}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--rule);font-size:.88rem;margin:0}
+.kv:last-child{border-bottom:0}
+.kv dt{color:var(--dim);margin:0}
+.kv dd{margin:0;font:600 13px/1.5 var(--mono);text-align:right}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:2px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:var(--amber-soft)}
+td small{color:var(--dim);display:block;font-size:.76rem}
+
+/* formula */
+.formula{background:var(--ink);color:var(--bg);border-radius:3px;padding:16px 18px;font:12.5px/1.9 var(--mono);overflow-x:auto}
+.formula .term{color:#8fd6d9}
+.formula .res{color:#f0b563}
+.formula-note{font-size:.88rem;color:var(--dim);margin:12px 0 0}
+.weights{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px}
+.weights th,.weights td{border:1px solid var(--rule);padding:7px 10px;background:var(--surface)}
+.weights th{background:var(--teal-soft);color:var(--ink)}
+
+/* self-check */
+.check{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:12px 14px;font:11.5px/1.7 var(--mono)}
+.check .pass{color:var(--good)}
+.check .fail{color:#b42318;font-weight:700}
+.check-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+
+/* faq + sources */
+details{border:1px solid var(--rule);border-radius:2px;background:var(--surface);padding:0;margin-bottom:8px}
+details summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:.93rem}
+details p{margin:0 14px 13px;color:var(--dim);font-size:.9rem}
+details[open] summary{border-bottom:1px solid var(--rule)}
+.src-list{list-style:none;padding:0;margin:0;font-size:.83rem}
+.src-list li{padding:6px 0;border-bottom:1px dotted var(--rule);color:var(--dim)}
+.src-list b{color:var(--ink);font-weight:600}
+footer{border-top:2px solid var(--ink);margin-top:28px;padding-top:16px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--teal)}
+h2.sec{font-family:var(--serif);font-size:1.5rem;margin:0 0 12px;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker"><span class="dot"></span>PETROLPUMPSNEARME · SKM LAB · STAGING · 27 DEC 2026</div>
+  <h1>The <em>₹3–5 a litre</em> pump gap, in your own fuel bill</h1>
+  <p class="standfirst">Nayara Energy cut petrol ₹5 and diesel ₹3 a litre across about 7,200 outlets on 23 December 2026 while state-run pumps held their prices. Enter your monthly litres and the gap: the page prints your monthly gap, your annual gap, and what the same fuel costs at each pump.</p>
+  <div class="stamp-line">
+    <span>Gap opened <b>3 Oct 2026</b></span>
+    <span>Gap closed in Delhi <b>23 Dec 2026</b></span>
+    <span>State-run prices <b>unchanged to 24 Dec 2026</b></span>
+  </div>
+</header>
+
+<div class="strip">
+  <div><b class="amber">₹5.00</b><span>Petrol gap, Delhi, 3 Oct–22 Dec 2026</span></div>
+  <div><b class="amber">₹3.00</b><span>Diesel gap, same dates</span></div>
+  <div><b>44%</b><span>Fall in private diesel sales, Oct 2026 y-o-y</span></div>
+  <div><b>7,200</b><span>Nayara outlets across India</span></div>
+</div>
+
+<div class="cols">
+  <!-- INPUTS -->
+  <div>
+    <section class="block">
+      <div class="block-head"><h2>Your fuel</h2><span>every input is linear, weight 1.0</span></div>
+
+      <div class="fuel-toggle" role="group" aria-label="Fuel type">
+        <button id="btnPetrol" type="button" aria-pressed="true">Petrol</button>
+        <button id="btnDiesel" type="button" aria-pressed="false">Diesel</button>
+      </div>
+
+      <div class="field">
+        <label for="litres">Litres a month<small>The fuel you buy in one month, all fills combined</small></label>
+        <input id="litres" type="number" min="0" step="1" value="60" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="gap">Gap per litre, ₹<small>Private pump price minus state-run price. Negative if the private pump is cheaper</small></label>
+        <input id="gap" type="number" step="0.01" value="5.00" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="price">State-run price per litre, ₹<small>Delhi, 24 Dec 2026: petrol ₹102.12, diesel ₹95.20</small></label>
+        <input id="price" type="number" step="0.01" value="102.12" inputmode="decimal">
+      </div>
+
+      <div class="chips" aria-label="Preset scenarios">
+        <button type="button" data-fuel="petrol" data-gap="5.00" data-price="102.12">Petrol · before 23 Dec</button>
+        <button type="button" data-fuel="diesel" data-gap="3.00" data-price="95.20">Diesel · before 23 Dec</button>
+        <button type="button" data-fuel="petrol" data-gap="0.25" data-price="102.12">Petrol · after 23 Dec</button>
+        <button type="button" data-fuel="diesel" data-gap="-0.05" data-price="95.20">Diesel · after 23 Dec</button>
+      </div>
+
+      <div class="note">
+        <b>Where the gap numbers come from</b>
+        The ₹5 petrol and ₹3 diesel gap is Nayara's 3 October 2026 Delhi hike against the unchanged state-run price (Financial Express, 3 Oct 2026). After the 23 December cut, Nayara's Delhi petrol was ₹102.37 against ₹102.12 state-run (+₹0.25) and diesel ₹95.15 against ₹95.20 (−₹0.05) (The Tribune / ANI, 23 Dec 2026). Change any number to match the pump board you can actually see.
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>The gap, by date — Delhi</h2><span>what the calculator's defaults are built on</span></div>
+      <div class="tw">
+        <table>
+          <thead><tr>
+            <th>Date</th><th class="num">State petrol</th><th class="num">Nayara petrol</th><th class="num">Gap</th>
+            <th class="num">State diesel</th><th class="num">Nayara diesel</th><th class="num">Gap</th>
+          </tr></thead>
+          <tbody>
+            <tr class="hl">
+              <td>3 Oct 2026<small>Nayara hike</small></td>
+              <td class="num">₹102.12</td><td class="num">₹107.12</td><td class="num">+₹5.00</td>
+              <td class="num">₹95.20</td><td class="num">₹98.20</td><td class="num">+₹3.00</td>
+            </tr>
+            <tr>
+              <td>23 Dec 2026<small>Nayara cut</small></td>
+              <td class="num">₹102.12</td><td class="num">₹102.37</td><td class="num">+₹0.25</td>
+              <td class="num">₹95.20</td><td class="num">₹95.15</td><td class="num">−₹0.05</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="formula-note">Sources: Financial Express, 3 Oct 2026 (hike); The Tribune / ANI, 23 Dec 2026 and CarDekho, 24 Dec 2026 (post-cut Delhi rates); state-run prices unchanged — Financial Express, 23 Dec 2026.</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>State-run prices, 24 Dec 2026</h2><span>₹ per litre, Goodreturns via Moneycontrol</span></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>City</th><th class="num">Petrol</th><th class="num">Diesel</th></tr></thead>
+          <tbody>
+            <tr><td>New Delhi</td><td class="num">102.12</td><td class="num">95.20</td></tr>
+            <tr><td>Mumbai</td><td class="num">111.21</td><td class="num">97.83</td></tr>
+            <tr><td>Chennai</td><td class="num">107.74</td><td class="num">99.55</td></tr>
+            <tr><td>Kolkata</td><td class="num">113.51</td><td class="num">99.82</td></tr>
+            <tr><td>Gurugram</td><td class="num">102.97</td><td class="num">95.64</td></tr>
+            <tr><td>Noida</td><td class="num">101.96</td><td class="num">95.44</td></tr>
+            <tr><td>Bengaluru</td><td class="num">111.68</td><td class="num">99.56</td></tr>
+            <tr><td>Lucknow</td><td class="num">102.23</td><td class="num">95.71</td></tr>
+            <tr><td>Patna</td><td class="num">113.37</td><td class="num">99.36</td></tr>
+            <tr><td>Jaipur</td><td class="num">113.19</td><td class="num">98.25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="formula-note">Prices vary by city because state VAT, transport cost and dealer commission differ. Source: Moneycontrol, 24 Dec 2026 (Goodreturns city list).</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>The arithmetic</h2><span>printed, so you can check it</span></div>
+      <div class="formula">
+        <div><span class="term">gap</span>          = private price − state-run price       (₹ per litre)</div>
+        <div><span class="term">monthly gap</span>  = litres per month × gap</div>
+        <div><span class="term">annual gap</span>   = litres per month × 12 × gap          <span class="res">← the headline number</span></div>
+        <div><span class="term">annual bill</span>  = litres per month × 12 × price per litre</div>
+        <div><span class="term">gap %</span>        = gap ÷ state-run price × 100</div>
+      </div>
+      <p class="formula-note">Every input enters at weight 1.0 — the litres, the gap and the price are all multiplied straight through. The 12 is the months in a year. There is no cap, no rounding inside the formula, and a negative gap simply means the private pump is cheaper.</p>
+      <table class="weights">
+        <thead><tr><th>Input</th><th>Weight</th><th>How it enters</th></tr></thead>
+        <tbody>
+          <tr><td>Litres a month</td><td>1.0</td><td>multiplies the gap and the annual bill</td></tr>
+          <tr><td>Gap per litre</td><td>1.0</td><td>multiplies litres; the whole of the annual gap</td></tr>
+          <tr><td>State-run price</td><td>1.0</td><td>annual bill only; the gap % divides by it</td></tr>
+          <tr><td>Months a year</td><td>constant 12</td><td>not an input</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Self-check</h2><span>runs on load; red means the arithmetic drifted</span></div>
+      <div class="check">
+        <div class="check-head"><span>Test cases</span><span id="check-summary">—</span></div>
+        <div id="check-list"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Questions</h2><span>answers carry dates</span></div>
+      <details open>
+        <summary>What is the gap between state-run and private pumps right now?</summary>
+        <p>In Delhi, after Nayara's 23 December 2026 cut, petrol at a Nayara pump is ₹102.37 a litre against ₹102.12 at state-run pumps — a gap of 25 paise. Diesel is ₹95.15 against ₹95.20, so Nayara is 5 paise cheaper. Between 3 October and 22 December 2026 the gap was ₹5 a litre on petrol and ₹3 on diesel (Financial Express, 3 October 2026).</p>
+      </details>
+      <details>
+        <summary>How do I work out what the gap costs me in a year?</summary>
+        <p>Annual gap = litres per month × 12 × gap per litre. At 60 litres a month and a ₹5 a litre gap that is 60 × 12 × 5 = ₹3,600 a year. As a share of the state-run price: ₹5 ÷ ₹102.12 × 100 = 4.90%.</p>
+      </details>
+      <details>
+        <summary>Did the state-run pumps cut prices after Nayara did?</summary>
+        <p>No. Indian Oil, Bharat Petroleum and Hindustan Petroleum, which hold about 90% of the fuel retail market, kept prices unchanged on 23 and 24 December 2026 (Financial Express, 23 December 2026; Moneycontrol, 24 December 2026). They last raised prices between 15 and 25 May 2026, by a cumulative ₹7.35 a litre on petrol and ₹7.53 on diesel in Delhi (Financial Express, 23 December 2026).</p>
+      </details>
+      <details>
+        <summary>Why did private pumps lose diesel sales when the gap opened?</summary>
+        <p>Private retailers, led by Reliance-BP and Nayara, recorded a 44% year-on-year fall in diesel sales and a 16% fall in petrol in October 2026 after raising pump prices ₹3–5 a litre while state-run pumps held. State-run diesel sales rose 20% and petrol 6% in the same month (ET Energyworld, 27 November 2026).</p>
+      </details>
+      <details>
+        <summary>Is the cheaper pump always the state-run one?</summary>
+        <p>Not necessarily, and not always. After the 23 December 2026 cut Nayara's Delhi diesel was 5 paise cheaper than the state-run price while its petrol was 25 paise dearer. Prices vary by city because state VAT, transport and dealer commission differ, so check the price board at the pump before filling.</p>
+      </details>
+      <details>
+        <summary>Is fuel quality different at a private pump?</summary>
+        <p>This page does not compare fuel quality and makes no claim about it. It only prints price arithmetic from published pump prices.</p>
+      </details>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Sources</h2><span>all dated</span></div>
+      <ul class="src-list">
+        <li><b>Nayara cuts petrol ₹5, diesel ₹3; state OMCs hold</b> — PTI via The Hindu, 23 Dec 2026</li>
+        <li><b>State-run Delhi petrol ₹102.12, diesel ₹95.20; ~90% market share; May hike ₹7.35/₹7.53</b> — Financial Express, 23 Dec 2026</li>
+        <li><b>Nayara 3 Oct 2026 hike: Delhi ₹107.12 petrol, ₹98.20 diesel</b> — Financial Express, 3 Oct 2026</li>
+        <li><b>Post-cut Nayara Delhi ₹102.37 petrol, ₹95.15 diesel</b> — The Tribune / ANI, 23 Dec 2026; CarDekho, 24 Dec 2026</li>
+        <li><b>State-run prices unchanged 24 Dec 2026; city table</b> — Moneycontrol, 24 Dec 2026</li>
+        <li><b>Private diesel sales −44%, petrol −16%; state-run +20% / +6%; ₹3–5 gap</b> — ET Energyworld, 27 Nov 2026</li>
+        <li><b>Crude basket $83.22 (Jun) → $119.91 (Oct) → $93.28 (Nov)</b> — Financial Express, 23 Dec 2026</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- RECEIPT -->
+  <aside class="receipt" aria-live="polite">
+    <div class="receipt-top"><b>Your gap</b><span id="rcpt-mode">PETROL · 60 L/MO</span></div>
+    <div class="receipt-body">
+      <p class="hero-fig" id="out-annual">₹3,600</p>
+      <p class="hero-sub" id="out-annual-sub">a year, across <b>720 litres</b></p>
+      <p class="verdict" id="out-verdict">₹3,600 a year more at a private pump — 4.90% of your fuel bill.</p>
+
+      <div class="bar-row" id="bar-state">
+        <div class="bar-label"><span>State-run pump, a year</span><span class="amt" id="out-state">₹73,526</span></div>
+        <div class="bar-track"><div class="bar-fill" id="fill-state"></div></div>
+      </div>
+      <div class="bar-row" id="bar-private">
+        <div class="bar-label"><span>Private pump, a year</span><span class="amt" id="out-private">₹77,126</span></div>
+        <div class="bar-track"><div class="bar-fill" id="fill-private"></div></div>
+      </div>
+
+      <dl>
+        <div class="kv"><dt>Monthly gap</dt><dd id="out-monthly">₹300</dd></div>
+        <div class="kv"><dt>Gap per litre</dt><dd id="out-gap">₹5.00</dd></div>
+        <div class="kv"><dt>Gap as % of state price</dt><dd id="out-pct">4.90%</dd></div>
+        <div class="kv"><dt>Litres a year</dt><dd id="out-litres">720</dd></div>
+      </dl>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <p>Staging build for <b>petrolpumpsnearme</b> · slug <code>pump-price-gap-calculator</code> · built 27 Dec 2026 · noindex while in the hub. Arithmetic only — not advice on which pump to use. Prices are dated snapshots; check the board at the pump.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var F = { petrol:{gap:5.00, price:102.12}, diesel:{gap:3.00, price:95.20} };
+  var fuel = "petrol";
+  var el = function(id){ return document.getElementById(id); };
+
+  function compute(l, g, p){
+    var annualLitres = l * 12;
+    var monthlyGap = l * g;
+    var annualGap = l * 12 * g;
+    var stateBill = l * 12 * p;
+    var privateBill = l * 12 * (p + g);
+    var pct = (p > 0) ? (g / p * 100) : 0;
+    return { annualLitres:annualLitres, monthlyGap:monthlyGap, annualGap:annualGap,
+             stateBill:stateBill, privateBill:privateBill, pct:pct };
+  }
+
+  function money(v){
+    var s = Math.abs(v) >= 100 ? Math.abs(v).toLocaleString("en-IN",{maximumFractionDigits:0})
+                               : Math.abs(v).toLocaleString("en-IN",{maximumFractionDigits:2});
+    return (v < 0 ? "−" : "") + "₹" + s;
+  }
+  function pctfmt(v){ return (v<0?"−":"") + Math.abs(v).toFixed(2) + "%"; }
+
+  function render(){
+    var l = parseFloat(el("litres").value); if(isNaN(l)) l = 0;
+    var g = parseFloat(el("gap").value); if(isNaN(g)) g = 0;
+    var p = parseFloat(el("price").value); if(isNaN(p)) p = 0;
+    var r = compute(l, g, p);
+
+    el("out-annual").textContent = money(r.annualGap);
+    el("out-annual").className = "hero-fig" + (r.annualGap < 0 ? " good" : "");
+    el("out-annual-sub").innerHTML = "a year, across <b>" + r.annualLitres.toLocaleString("en-IN") + " litres</b>";
+    el("out-monthly").textContent = money(r.monthlyGap);
+    el("out-gap").textContent = (g<0?"−":"") + "₹" + Math.abs(g).toFixed(2);
+    el("out-pct").textContent = pctfmt(r.pct);
+    el("out-litres").textContent = r.annualLitres.toLocaleString("en-IN");
+    el("out-state").textContent = money(r.stateBill);
+    el("out-private").textContent = money(r.privateBill);
+    el("rcpt-mode").textContent = fuel.toUpperCase() + " · " + (isNaN(l)?0:l) + " L/MO";
+
+    var max = Math.max(Math.abs(r.stateBill), Math.abs(r.privateBill), 1);
+    el("fill-state").style.width = (Math.abs(r.stateBill)/max*100) + "%";
+    el("fill-private").style.width = (Math.abs(r.privateBill)/max*100) + "%";
+    el("bar-private").className = "bar-row" + (r.annualGap > 0 ? " cost" : "");
+
+    var v;
+    if (r.annualGap > 0) {
+      v = money(r.annualGap) + " a year more at a private pump — " + pctfmt(r.pct) + " of your fuel bill.";
+    } else if (r.annualGap < 0) {
+      v = money(r.annualGap) + " a year cheaper at the private pump — you keep " + pctfmt(r.pct) + " of the state-run price.";
+    } else {
+      v = "No gap — the two pumps cost you the same.";
+    }
+    el("out-verdict").textContent = v;
+  }
+
+  function setFuel(f, gap, price){
+    fuel = f;
+    el("btnPetrol").setAttribute("aria-pressed", f === "petrol" ? "true" : "false");
+    el("btnDiesel").setAttribute("aria-pressed", f === "diesel" ? "true" : "false");
+    el("gap").value = (gap !== undefined ? gap : F[f].gap).toFixed(2);
+    el("price").value = (price !== undefined ? price : F[f].price).toFixed(2);
+    render();
+  }
+
+  el("btnPetrol").addEventListener("click", function(){ setFuel("petrol"); });
+  el("btnDiesel").addEventListener("click", function(){ setFuel("diesel"); });
+  ["litres","gap","price"].forEach(function(id){ el(id).addEventListener("input", render); });
+  document.querySelectorAll(".chips button").forEach(function(b){
+    b.addEventListener("click", function(){
+      setFuel(b.getAttribute("data-fuel"), parseFloat(b.getAttribute("data-gap")), parseFloat(b.getAttribute("data-price")));
+    });
+  });
+
+  /* self-check */
+  var CASES = [
+    {l:60,  g:5.00, p:102.12, annual:3600,  monthly:300,  pct:4.90},
+    {l:60,  g:3.00, p:95.20,  annual:2160,  monthly:180,  pct:3.15},
+    {l:200, g:3.00, p:95.20,  annual:7200,  monthly:600,  pct:3.15},
+    {l:60,  g:0.25, p:102.12, annual:180,   monthly:15,   pct:0.24},
+    {l:60,  g:-0.05,p:95.20,  annual:-36,   monthly:-3,   pct:-0.05},
+    {l:100, g:5.00, p:102.12, annual:6000,  monthly:500,  pct:4.90},
+    {l:0,   g:5.00, p:102.12, annual:0,     monthly:0,    pct:4.90},
+    {l:120, g:5.00, p:102.12, annual:7200,  monthly:600,  pct:4.90}
+  ];
+  function round2(v){ return Math.round(v*100)/100; }
+  function runCheck(){
+    var pass = 0, out = [];
+    CASES.forEach(function(c, i){
+      var r = compute(c.l, c.g, c.p);
+      var ok = round2(r.annualGap) === round2(c.annual)
+            && round2(r.monthlyGap) === round2(c.monthly)
+            && round2(r.pct) === round2(c.pct);
+      if (ok) pass++;
+      out.push('<div class="' + (ok ? 'pass' : 'fail') + '">' + (ok ? 'PASS' : 'FAIL') +
+        ' · ' + c.l + ' L/mo × ₹' + c.g + ' gap @ ₹' + c.p + ' → ' +
+        money(r.annualGap) + '/yr, ' + money(r.monthlyGap) + '/mo, ' + pctfmt(r.pct) + '</div>');
+    });
+    el("check-list").innerHTML = out.join("");
+    el("check-summary").textContent = pass + "/" + CASES.length + " pass";
+    el("check-summary").className = pass === CASES.length ? "pass" : "fail";
+  }
+
+  setFuel("petrol");
+  runCheck();
+})();
+</script>
+</body>
+</html>
