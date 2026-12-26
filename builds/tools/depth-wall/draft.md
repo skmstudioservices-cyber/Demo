@@ -12,6 +12,8 @@ AccuRanker, quoted by Search Engine Roundtable on 16 December 2026, said it fetc
 
 Keyword.com, quoted by Search Engine Journal a day later, said it still checks the top 30 as usual, that keywords ranked below 30 keep their last rank until 28 December, and that it has no fix yet. [Source: searchenginejournal.com/google-rank-trackers-hit-a-sign-in-wall-after-30-results/601921/, 17 December 2026]
 
+By 21 December 2026 the picture had split three ways. AccuRanker said on 17 December that it fetches results pages 4 to 10 again; DataForSEO said its endpoints have returned results beyond 30 since 23:00 UTC on 17 December; Keyword.com still stops at 30, has stopped selling Top 100 tracking and shows "> 30" below the line from 29 December; Semrush says paid plans still collect the top 100. None reports that Google has lifted the page. [Source: redditmarketingjournal.com/articles/google-sign-in-wall-rank-trackers.html, updated 21 December 2026]
+
 The cleanest measurement so far is from Nightwatch, which collects Google results for millions of keywords a day. From the 00:30 UTC bucket on 16 December, the share of successful desktop captures returning 40 or more results fell from 76% to about 0%, and the average number of results per capture fell from 42 to 27. A request for `start=30` was refused 179 times out of 179, including as the very first request of a fresh session. [Source: nightwatch.io/blog/google-search-sign-in-wall/, December 2026]
 
 That last detail matters more than it looks. You cannot cache pages one to three and fetch page four later from another IP. There is no state in which a signed-out request for result 31 is allowed.
@@ -34,7 +36,7 @@ Two things follow, and they usually surprise people.
 
 **Move the measurement you control.** Search Console is first-party and untouched by the wall. Its generative AI performance report, which Google had rolled out to all properties worldwide by 31 August 2026, is now the cleanest read on whether AI surfaces show your pages at all — a separate line from the regular Web data. [Source: aergos.ai/blog/google-sign-in-wall-top-30-rank-tracking-seo-geo-aeo, 17 December 2026, describing Google's rollout]
 
-**Watch the long tail by impressions, not rank.** For a query at position 45, the impressions line still moves when your page improves. The position number is the part that stopped being reliable. This is a change of habit, not of tool.
+**Watch the long tail by impressions, not rank.** For a query at position 45, the impressions line still moves when your page improves. The position number is the part that stopped being reliable.
 
 **Re-baseline once, today.** Export your query list with positions as they stand. From here on, that export is the reference for what was already past 30 before the freeze — and there is no second chance to take it.
 
@@ -44,9 +46,9 @@ Paste your Search Console export into the depth-wall calculator and it prints th
 
 ## FAQ
 
-**Does the wall affect mobile search?** In the first tests, no. The Verge and Android Authority both found the sign-in prompt on desktop while mobile browsers were unaffected. [Source: theverge.com/tech/1057988, 17 December 2026]
+**Does the wall affect mobile search?** The sources disagree. The Verge and Android Authority found mobile browsers unaffected on 17 December 2026; Keyword.com reported 8 of 8 mobile attempts to open page 4 by its URL hit the sign-in page on 16 December 2026. [Source: theverge.com/tech/1057988, 17 December 2026; keyword.com/blog/google-sign-in-wall-search-results/, updated 21 December 2026]
 
-**Do rank trackers still work?** For positions 1 to 30, yes. Below 30, several vendors are reporting a held or reconstructed number rather than a fresh one. Ask which.
+**Do rank trackers still work?** For positions 1 to 30, yes. Below 30 it depends on the vendor: AccuRanker and DataForSEO restored deeper fetching on 17 December 2026, Keyword.com still stops at 30, Semrush says paid plans still collect the top 100. Ask which state yours is in. [Source: redditmarketingjournal.com, updated 21 December 2026]
 
 **Is this happening in India?** The wall has been reported in US, UK and German tests and covered by Indian outlets on 17 December 2026. It is not documented as a global rollout, so treat the exact behaviour as something to verify on your own connection. [Source: indiatoday.in/technology/news/story/…-3063282-2026-12-17, 17 December 2026]
 
@@ -54,4 +56,4 @@ Paste your Search Console export into the depth-wall calculator and it prints th
 
 ---
 
-*Every figure above carries its source and date. The ten-row sample is labelled as sample data throughout. Built by SKM Studio, 18 December 2026.*
+*Every figure above carries its source and date. The ten-row sample is labelled as sample data throughout. Built by SKM Studio, 18 December 2026; vendor status refreshed 26 December 2026.*

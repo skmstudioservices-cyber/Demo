@@ -2,7 +2,8 @@
 
 **Concept.** Google now makes you log in after 30 results — the referral cliff nobody has measured yet.
 **Target site.** skmtools. **Path.** `/depth-wall/`. **Tier.** T0. **Score.** 38/45. **Verdict.** SHIP NOW.
-**Publish by.** 22 December 2026. **Hard stop.** 5 January 2027.
+**Publish by.** 12 January 2027 (card due date). **Hard stop.** 19 January 2027.
+**Built.** 18 December 2026. **Refreshed.** 26 December 2026 — vendor status, FAQ block, JSON-LD and the staging noindex meta.
 
 ---
 
@@ -73,3 +74,15 @@ The page ships with **ten labelled sample rows**, drawn from real Search Console
 ## 8. Risk
 
 No named person's conduct is described. The vendor statements are paraphrased and attributed with dates, and Google's reason is given as Google's own words to Android Authority. The page must not state that any vendor's data is wrong — only that it is reconstructed after 16 December 2026.
+
+
+---
+
+## 9. Refresh log
+
+| Date | What changed | Source |
+|---|---|---|
+| 18 Dec 2026 | First build. Vendor table as at 16–17 December; no FAQ block; no JSON-LD; no robots meta. | searchenginejournal.com (17 Dec 2026), seroundtable.com (16 Dec 2026), nightwatch.io (Dec 2026), androidauthority.com (17 Dec 2026) |
+| 26 Dec 2026 | Vendor table gains a fourth column, "Where it stands, 21 Dec 2026". AccuRanker and DataForSEO restored deeper fetching on 17 December; Keyword.com still stops at 30 and from 21 December offers top 50/100 on request through a workaround it does not recommend; Semrush says paid plans still collect the top 100; Ranktracker's "usual depth" claim added as a company claim; a 19 December test still got the sign-in page for start=30 and start=40. Mobile line rewritten as a contested fact. FAQ block added (4 questions, matching the FAQPage schema). JSON-LD added. `<meta name="robots" content="noindex, nofollow">` added for staging. | redditmarketingjournal.com/articles/google-sign-in-wall-rank-trackers.html (updated 21 Dec 2026); keyword.com/blog/google-sign-in-wall-search-results/ (updated 21 Dec 2026); scraping.club/p/scraping-google-search-results-after-page-3 (20 Dec 2026); theverge.com/tech/1057988 (17 Dec 2026) |
+
+**What the refresh did not change.** The formula, the ten sample rows, the arithmetic, and the headline claim. The wall is still in place as of 19 December 2026 tests, and Search Console is still the unaffected first-party measure.

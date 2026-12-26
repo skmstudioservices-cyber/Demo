@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Google's 30-Result Wall | Check how much of your rank data is still measurable</title>
 <meta name="description" content="Paste a Search Console export and see how many of your queries now sit past result 30, where Google's sign-in wall hides the rank. Free, runs in the browser.">
 <style>
@@ -50,7 +51,7 @@ footer{margin-top:28px;font-size:.84rem;color:var(--mut)}
 <header>
   <h1>Google stops showing results past 30 unless you sign in. Here is what that does to your rank data.</h1>
   <p class="sub">Paste a Search Console export. The page splits your queries at the wall and prints the arithmetic.</p>
-  <p class="stamp">Free tool, runs entirely in this page. No upload, no login, no tracking. Wall began 16 December 2026.</p>
+  <p class="stamp">Free tool, runs entirely in this page. No upload, no login, no tracking. Wall began 16 December 2026. Refreshed 26 December 2026.</p>
 </header>
 
 <div class="card">
@@ -61,7 +62,7 @@ footer{margin-top:28px;font-size:.84rem;color:var(--mut)}
     <div class="stat"><div class="k">Still fetched fresh</div><div class="v">1–30</div><div class="n">desktop, signed out</div></div>
     <div class="stat"><div class="k">Now stale</div><div class="v">31–100</div><div class="n">held at the last full pull</div></div>
   </div>
-  <p class="note" style="margin-top:12px">Mobile Google was not affected in the first tests. Desktop, incognito and guest mode all were.</p>
+  <p class="note" style="margin-top:12px">Desktop, incognito and guest mode all hit the wall in the first tests. On mobile the sources disagree: The Verge and Android Authority found mobile browsers unaffected on 17 December 2026, while Keyword.com reported 8 of 8 mobile attempts to open page 4 by its URL hit the sign-in page on 16 December 2026. Test your own connection.</p>
 </div>
 
 <div class="card">
@@ -95,31 +96,44 @@ frozen_impr_share   = frozen_impr / total_impressions x 100</div>
 <div class="card">
   <h2>4. What the vendors said, and when</h2>
   <table>
-    <thead><tr><th>Source</th><th>Date</th><th>What it reported</th></tr></thead>
+    <thead><tr><th>Source</th><th>Date</th><th>What it reported</th><th>Where it stands, 21 Dec 2026</th></tr></thead>
     <tbody>
-      <tr><td>AccuRanker, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Top 30 fetched daily; ranks 31–100 copied from the last full pull and now "get older each day".</td></tr>
-      <tr><td>DataForSEO, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Requests for the first three pages unaffected; asked integrations that rely on deeper results to review how they process SERP data.</td></tr>
-      <tr><td>Semrush, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Position Tracking normal on paid plans, top 100 still collected; Organic Research updates paused, showing 15 Dec data.</td></tr>
-      <tr><td>Keyword.com, quoted by Search Engine Journal</td><td>17 Dec 2026</td><td>Top 30 checked as usual; keywords ranked below 30 keep their last rank until 28 Dec; no fix yet.</td></tr>
-      <tr><td>Nightwatch, own collector data</td><td>December 2026</td><td>Desktop captures returning 40+ results fell from 76% to about 0% from the 00:30 UTC bucket on 16 Dec; average results per capture 42 to 27; a request for start=30 refused 179 times out of 179.</td></tr>
-      <tr><td>Google, to Android Authority</td><td>17 Dec 2026</td><td>Confirmed the sign-in requirement, described as a measure against spam and abuse including automated scraping.</td></tr>
+      <tr><td>AccuRanker, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Top 30 fetched daily; ranks 31–100 copied from the last full pull and now "get older each day".</td><td>Fixed on 17 Dec: fetches results pages 4–10 again, so positions 31–100 update on the plan's normal top-100 schedule.</td></tr>
+      <tr><td>DataForSEO, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Requests for the first three pages unaffected; asked integrations that rely on deeper results to review how they process SERP data.</td><td>Fixed: its Google Organic and Google Web Mode endpoints returned results beyond 30 again from 23:00 UTC on 17 Dec.</td></tr>
+      <tr><td>Semrush, quoted by Search Engine Roundtable</td><td>16 Dec 2026</td><td>Position Tracking normal on paid plans, top 100 still collected; Organic Research updates paused, showing 15 Dec data.</td><td>No later statement in the reporting reviewed here; Organic Research and Domain Analytics were showing 15 Dec data as of 17 Dec.</td></tr>
+      <tr><td>Keyword.com, quoted by Search Engine Journal</td><td>17 Dec 2026</td><td>Top 30 checked as usual; keywords ranked below 30 keep their last rank until 28 Dec; no fix yet.</td><td>Still stops at 30 and has stopped selling Top 100 tracking; below 30 shows as "&gt; 30" from 29 Dec. From 21 Dec it will switch on top 50 / top 100 tracking on request as a workaround it does not recommend.</td></tr>
+      <tr><td>Ranktracker, own statement</td><td>16 Dec 2026</td><td>Said its run of more than 3 million checks that day kept its usual depth.</td><td>Company claim, in a post that also promotes a discount; not independently tested here.</td></tr>
+      <tr><td>Nightwatch, own collector data</td><td>December 2026</td><td>Desktop captures returning 40+ results fell from 76% to about 0% from the 00:30 UTC bucket on 16 Dec; average results per capture 42 to 27; a request for start=30 refused 179 times out of 179.</td><td>Not restated since; the measurement covers the first day of the wall.</td></tr>
+      <tr><td>Google, to Android Authority</td><td>17 Dec 2026</td><td>Confirmed the sign-in requirement, described as a measure against spam and abuse including automated scraping.</td><td>No public notice published and no statement that the wall is lifted. A test on 19 Dec 2026 still got the sign-in page for start=30 and start=40.</td></tr>
     </tbody>
   </table>
-  <p class="note" style="margin-top:10px">Sources: seroundtable.com/google-search-login-30-results-42783.html (16 Dec 2026); searchenginejournal.com/google-rank-trackers-hit-a-sign-in-wall-after-30-results/601921/ (17 Dec 2026); nightwatch.io/blog/google-search-sign-in-wall/ (December 2026); androidauthority.com/google-search-require-login-3747502/ (17 Dec 2026).</p>
+  <p class="note" style="margin-top:10px">Sources: seroundtable.com/google-search-login-30-results-42783.html (16 Dec 2026); searchenginejournal.com/google-rank-trackers-hit-a-sign-in-wall-after-30-results/601921/ (17 Dec 2026); nightwatch.io/blog/google-search-sign-in-wall/ (December 2026); androidauthority.com/google-search-require-login-3747502/ (17 Dec 2026); theverge.com/tech/1057988 (17 Dec 2026); keyword.com/blog/google-sign-in-wall-search-results/ (updated 21 Dec 2026); redditmarketingjournal.com/articles/google-sign-in-wall-rank-trackers.html (updated 21 Dec 2026); scraping.club/p/scraping-google-search-results-after-page-3 (20 Dec 2026).</p>
 </div>
 
 <div class="card">
   <h2>5. What to do about it</h2>
   <ul>
-    <li><strong>Stop buying depth.</strong> If a tool plan is priced on top-100 tracking, the depth is now reconstructed, not measured. Ask the vendor for the date of its last real 10-page pull.</li>
+    <li><strong>Ask your vendor which of the three states it is in.</strong> By 21 December 2026 two of the named vendors had a workaround running again (AccuRanker, DataForSEO), one sells the top 30 only (Keyword.com), and one says paid plans still collect the top 100 (Semrush). Ask for the date of its last real ten-page pull. If that date is before 16 December, the number is remembered, not measured.</li>
     <li><strong>Move the measurement you control.</strong> Search Console is first-party and unaffected by the wall. Its generative AI performance report, which Google had rolled out to all properties worldwide by 31 August 2026, is the cleanest read on whether AI surfaces show your pages at all.</li>
     <li><strong>Watch the long tail by impression, not rank.</strong> For a query at position 45, the impressions line in Search Console still moves; the position number is the part that is now unreliable.</li>
     <li><strong>Re-baseline once, today.</strong> Export your query list with positions now, so you know which of your queries were already past 30 before the freeze.</li>
   </ul>
 </div>
 
+<div class="card">
+  <h2>6. Questions</h2>
+  <details open><summary><strong>Why does Google ask me to sign in past page 3?</strong></summary>
+    <p class="note">Google confirmed the sign-in requirement to Android Authority on 17 December 2026 and described it as a measure against spam and abuse, including automated scraping. It has not published a notice of its own.</p></details>
+  <details><summary><strong>Does the wall affect mobile search?</strong></summary>
+    <p class="note">The sources disagree. The Verge and Android Authority found mobile browsers unaffected in their tests on 17 December 2026. Keyword.com reported that 8 of 8 mobile attempts to open page 4 by its URL hit the sign-in page on 16 December 2026. Test your own connection before relying on either answer.</p></details>
+  <details><summary><strong>Do rank trackers still work?</strong></summary>
+    <p class="note">For positions 1 to 30, yes. Below 30 it depends on the vendor: AccuRanker and DataForSEO said they restored deeper fetching on 17 December 2026; Keyword.com still stops at 30 and has stopped selling Top 100 tracking; Semrush says paid plans still collect the top 100. Ask which state yours is in.</p></details>
+  <details><summary><strong>Can I still measure positions below 30?</strong></summary>
+    <p class="note">Not by reading signed-out Google. Search Console average position is first-party and unaffected by the wall, so it is the number to trust for your own site. A third-party rank below 30 after 16 December 2026 is a reconstruction unless the vendor says otherwise.</p></details>
+</div>
+
 <footer>
-  Sample data is sample data: ten rows, labelled as such, and not a live Search Console export. Built by SKM Studio as part of the Newsjack Radar run of 18 December 2026. Not affiliated with Google.
+  Sample data is sample data: ten rows, labelled as such, and not a live Search Console export. Built by SKM Studio as part of the Newsjack Radar run of 18 December 2026; vendor status refreshed 26 December 2026. Not affiliated with Google.
 </footer>
 
 </div>
@@ -227,6 +241,43 @@ frozen_impr_share   = frozen_impr / total_impressions x 100</div>
   $in.value = SAMPLE.map(function(r){return r.join(', ');}).join('\n');
   render();
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "The 30-result wall — how much of your rank data is still measurable",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "description": "Paste a Search Console export and see how many of your queries sit past position 30, where Google's sign-in wall hides the rank. Runs in the browser, no upload."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Why does Google ask me to sign in past page 3?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Google confirmed the sign-in requirement to Android Authority on 17 December 2026 and described it as a measure against spam and abuse, including automated scraping. It has not published a notice of its own."}},
+        {"@type": "Question", "name": "Does the wall affect mobile search?",
+         "acceptedAnswer": {"@type": "Answer", "text": "The sources disagree. The Verge and Android Authority found mobile browsers unaffected in tests on 17 December 2026. Keyword.com reported that 8 of 8 mobile attempts to open page 4 by its URL hit the sign-in page on 16 December 2026."}},
+        {"@type": "Question", "name": "Do rank trackers still work?",
+         "acceptedAnswer": {"@type": "Answer", "text": "For positions 1 to 30, yes. Below 30 it depends on the vendor: AccuRanker and DataForSEO said they restored deeper fetching on 17 December 2026; Keyword.com still stops at 30; Semrush says paid plans still collect the top 100."}},
+        {"@type": "Question", "name": "Can I still measure positions below 30?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Not by reading signed-out Google. Search Console average position is first-party and unaffected by the wall, so it is the number to trust for your own site."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skmtools.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://skmtools.pages.dev/tools/"},
+        {"@type": "ListItem", "position": 3, "name": "Depth wall", "item": "https://skmtools.pages.dev/depth-wall/"}
+      ]
+    }
+  ]
+}
 </script>
 </body>
 </html>
