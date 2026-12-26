@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>How many tolls before the FASTag Annual Pass pays for itself &mdash; the &radic;3,075 break-even</h2><span class="pill">staging</span></div>
+      <p class="concept">The FASTag Annual Pass is &#8377;3,075 for 200 National Highway crossings or 12 months, whichever comes first. Enter your plaza's one-way toll and how often you cross: the page prints the crossing number where the fee is repaid, the round trips that is, the months to get there, and the crossings that lapse unused. NHAI revised the fee from &#8377;3,000 on 1 April 2026; booking and renewal were reported suspended on 24 December 2026 (tollplazanearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>tollplazanearme</code> &rarr; <code>/fastag-annual-pass-breakeven/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-27 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>perCrossing = P &divide; N; beCrossings = ceil(P &divide; T); used = min(months &times; c, N); netSaving = used &times; T &minus; P; W = 100 &times; (0.45&middot;Sv + 0.30&middot;Hd + 0.25&middot;Wt). P = fee &#8377;3,075, N = 200 crossings, T = your one-way toll, c = crossings a month, months = 12. Every input enters at weight 1.0; the only truncation is the 200-crossing cap.</dd></div>
+        <div><dt>Sample</dt><dd>T = &#8377;70, c = 8/month &rarr; 3075 &divide; 200 = &#8377;15.375 a crossing; ceil(3075 &divide; 70) = 44 crossings (22 round trips, 5.5 months); used = min(96, 200) = 96; toll value &#8377;6,720; net saving &#8377;3,645; Sv 0.5424 &rarr; 24.41 + Hd 1.0 &rarr; 30.00 + Wt 0.48 &rarr; 12.00 = W 66.41 &rarr; 66. Page self-check: 9/9 cases pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fastag-annual-pass-breakeven/">Open build</a>
+        <a href="/builds/tools/fastag-annual-pass-breakeven/spec.md">Spec</a>
+        <a href="/builds/tools/fastag-annual-pass-breakeven/draft.md">Draft</a>
+        <a href="/builds/tools/fastag-annual-pass-breakeven/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What your old UP electricity bill costs in January, February and March &mdash; the Bijli Bill Samadhan calculator</h2><span class="pill">staging</span></div>
       <p class="concept">UPPCL's Bijli Bill Samadhan Yojana 2026-27 waives 100% of the interest and surcharge on an old Uttar Pradesh electricity bill cleared between 1 and 31 January 2027, 50% in February and 25% in March, and nothing after 31 March. Enter the principal, interest and surcharge: the page prints all four months, the ladder, and what waiting one month costs. Then it gates on the 4 kW / 2 kW load ceilings and the 30 November 2026 connection cut-off (skmtools)</p>
       <dl>

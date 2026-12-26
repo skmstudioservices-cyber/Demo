@@ -1,0 +1,28 @@
+{
+  "slug": "fastag-annual-pass-breakeven",
+  "build_type": "tools",
+  "title": "FASTag Annual Pass break-even calculator — how many tolls before ₹3,075 pays for itself",
+  "concept": "The FASTag Annual Pass break-even — ₹3,075 ÷ your crossings, and the day the pass stopped being bookable (tollplazanearme)",
+  "status": "staging",
+  "target_site": "tollplazanearme",
+  "target_url_path": "/fastag-annual-pass-breakeven/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-26",
+  "publish_by": "2026-12-27",
+  "hard_stop": "2027-01-05",
+  "source_trend": "https://www.dinakaran.com/news/disruption-fastag-services-processes-obtaining-renewing-annua-l-passes-affected/",
+  "source_date": "2026-12-24",
+  "formula": "perCrossing = P/N; beCrossings = ceil(P/T); beRoundTrips = ceil(beCrossings/2); needPerMonth = beCrossings/months; used = min(months*c, N); tollValue = used*T; netSaving = tollValue - P; W = 100*(0.45*Sv + 0.30*Hd + 0.25*Wt) with Sv = clamp(netSaving/tollValue,0,1), Hd = clamp((c - needPerMonth)/needPerMonth,0,1), Wt = clamp(used/N,0,1). P = fee (Rs 3,075), N = crossings included (200), T = one-way toll, c = crossings a month, months = 12. Every input enters at weight 1.0; the only truncation is used = min(months*c, N).",
+  "sample_run": "T = Rs 70, c = 8 crossings a month, P = Rs 3,075, N = 200, months = 12. perCrossing = 3075/200 = Rs 15.375. beCrossings = ceil(3075/70) = ceil(43.9286) = 44 crossings (22 round trips). needPerMonth = 44/12 = 3.6667. used = min(12*8, 200) = 96 (104 lapse). tollValue = 96*70 = Rs 6,720. netSaving = 6720 - 3075 = Rs 3,645. monthsToBE = 44/8 = 5.5. Sv = 3645/6720 = 0.542411 -> 0.45* = 24.41; Hd = (8 - 3.6667)/3.6667 = 1.1818 -> capped 1 -> 30.00; Wt = 96/200 = 0.48 -> 12.00. W = 24.41 + 30.00 + 12.00 = 66.41 -> 66. Cap case: T = Rs 70, c = 40 -> used = min(480,200) = 200, tollValue Rs 14,000, netSaving Rs 10,925, W = 35.12 + 30.00 + 25.00 = 90.12. Skip case: T = Rs 70, c = 2 -> used 24, tollValue Rs 1,680, netSaving -Rs 1,395. Page self-check: 9/9 cases pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as a server-rendered page on tollplazanearme at /fastag-annual-pass-breakeven/: keep the receipt panel, the break-even ladder and the nine-case self-check; move the fee, the 200 cap and the validity into the site's data layer so the 1 April 2027 revision is a row insert; inject each corridor page's own plaza toll as the default input so the calculator opens pre-filled. Carry the WebApplication, FAQPage and BreadcrumbList schema from spec.md section 6. Every plaza page links here with the plaza name in the anchor.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FASTag Annual Pass break-even calculator — how many tolls before ₹3,075 pays for itself</title>
+<meta name="description" content="The FASTag Annual Pass costs ₹3,075 for 200 crossings or 12 months, whichever comes first. Enter your plaza's toll and how often you cross: this page prints the crossing number where the pass pays for itself, the months to get there, and what you save.">
+<style>
+:root{
+  --paper:#f2ede2; --surface:#fffdf6; --ink:#16150f; --dim:#6a6355;
+  --rule:#d9d1bf; --stamp:#a3341c; --stamp-soft:#f0ded6;
+  --olive:#4d5a30; --olive-soft:#e4e7d6; --shadow:0 1px 0 rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#131210;--surface:#1c1a16;--ink:#f2ece0;--dim:#9c9384;
+  --rule:#332f27;--stamp:#e0703f;--stamp-soft:#33221a;
+  --olive:#b4c489;--olive-soft:#242a1a;--shadow:none}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* ---- masthead ---- */
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 18px;margin-bottom:0}
+.kicker{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kicker .dot{width:5px;height:5px;background:var(--stamp);border-radius:50%;display:inline-block}
+h1{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+  font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.06;letter-spacing:-.018em;margin:0 0 14px;font-weight:600}
+h1 em{font-style:normal;color:var(--stamp)}
+.standfirst{max-width:64ch;color:var(--dim);margin:0;font-size:1.02rem}
+.stamp-line{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;
+  font:600 10px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.stamp-line b{color:var(--ink);font-weight:600}
+
+/* ---- hero stat strip ---- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--rule)}
+.strip div{padding:18px 16px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font:700 1.55rem/1 ui-monospace,monospace;letter-spacing:-.03em}
+.strip span{display:block;font:600 9.5px/1.5 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-top:7px}
+@media (max-width:720px){.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+/* ---- layout ---- */
+.cols{display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;margin-top:28px}
+@media (max-width:900px){.cols{grid-template-columns:1fr;gap:24px}}
+
+section.block{margin-bottom:26px}
+.block-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:7px;margin-bottom:14px}
+.block-head h2{font:600 11px/1 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase;margin:0;color:var(--ink)}
+.block-head span{font:11px/1 ui-monospace,monospace;color:var(--dim);letter-spacing:.06em}
+
+/* ---- inputs ---- */
+.field{display:grid;grid-template-columns:1fr 138px;gap:14px;align-items:center;
+  padding:9px 0;border-bottom:1px dotted var(--rule)}
+.field:last-of-type{border-bottom:0}
+.field label{font-size:.93rem;line-height:1.35}
+.field label small{display:block;color:var(--dim);font-size:.79rem;margin-top:2px}
+.field input[type=number]{width:100%;text-align:right;font:600 17px/1 ui-monospace,monospace;
+  padding:9px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--ink)}
+.field input:focus{outline:2px solid var(--stamp);outline-offset:-1px;border-color:var(--stamp)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chips button{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 10px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:99px;cursor:pointer}
+.chips button:hover{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.note{background:var(--stamp-soft);border-left:3px solid var(--stamp);padding:12px 14px;margin:16px 0 0;border-radius:2px;font-size:.86rem}
+.note b{font:600 10px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--stamp)}
+
+/* ---- receipt ---- */
+.receipt{background:var(--surface);border:1px solid var(--rule);border-radius:3px;
+  box-shadow:var(--shadow);position:sticky;top:20px;overflow:hidden}
+@media (max-width:900px){.receipt{position:static}}
+.receipt-top{background:var(--ink);color:var(--paper);padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.receipt-top b{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.receipt-top span{font:10px/1 ui-monospace,monospace;letter-spacing:.1em;opacity:.65}
+.receipt-body{padding:18px 20px 20px}
+.verdict{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:1.42rem;line-height:1.2;
+  margin:0 0 4px;letter-spacing:-.01em}
+.verdict-sub{color:var(--dim);font-size:.87rem;margin:0 0 16px}
+.verdict-sub b{color:var(--ink)}
+
+.bar-row{margin-bottom:11px}
+.bar-label{display:flex;justify-content:space-between;align-items:baseline;
+  font:11.5px/1.4 ui-monospace,monospace;letter-spacing:.03em;margin-bottom:5px}
+.bar-label .amt{font-weight:700}
+.bar-track{height:9px;background:var(--paper);border:1px solid var(--rule);border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;width:0;transition:width .35s ease;background:var(--dim)}
+.bar-row.win .bar-fill{background:var(--olive)}
+.bar-row.win .bar-label{color:var(--olive);font-weight:700}
+.bar-row.win .amt{color:var(--olive)}
+
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px dotted var(--rule);font-size:.88rem}
+.kv:last-child{border-bottom:0}
+.kv dt{color:var(--dim);margin:0}
+.kv dd{margin:0;font:600 13px/1.5 ui-monospace,monospace;text-align:right}
+.saving{background:var(--olive-soft);border-left:3px solid var(--olive);
+  padding:12px 14px;margin:14px 0 4px;border-radius:2px}
+.saving b{font:700 19px/1.2 ui-monospace,monospace;display:block;letter-spacing:-.01em}
+.saving span{font-size:.8rem;color:var(--dim);display:block;margin-top:3px}
+.saving.lose{background:var(--stamp-soft);border-left-color:var(--stamp)}
+
+.score-wrap{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink)}
+.score-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.score-head span{font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.score-head b{font:700 26px/1 ui-monospace,monospace;letter-spacing:-.03em}
+.score-track{height:6px;background:var(--paper);border:1px solid var(--rule);overflow:hidden}
+.score-fill{height:100%;width:0;background:var(--stamp);transition:width .35s ease}
+.score-parts{margin:12px 0 0;font:11px/1.7 ui-monospace,monospace;color:var(--dim);letter-spacing:.02em}
+.score-parts b{color:var(--ink)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:2px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  background:var(--paper);position:sticky;top:0}
+td.n,th.n{text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.me{background:var(--olive-soft);font-weight:600}
+tbody tr:hover{background:var(--paper)}
+
+/* ---- method / formula ---- */
+.formula{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--stamp);
+  padding:14px 16px;border-radius:2px;font:12.5px/1.75 ui-monospace,monospace;white-space:pre-wrap;
+  overflow-wrap:break-word;color:var(--ink)}
+.weights{margin-top:14px}
+.weights td{padding:8px 12px}
+
+/* ---- gates ---- */
+.gate{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px dotted var(--rule)}
+.gate:last-child{border-bottom:0}
+.gate .tick{font:700 13px/1.4 ui-monospace,monospace;color:var(--olive)}
+.gate .no{color:var(--stamp)}
+.gate b{font-size:.92rem}
+.gate small{display:block;color:var(--dim);font-size:.8rem;margin-top:2px}
+
+/* ---- faq ---- */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:ui-monospace,monospace;color:var(--stamp);font-weight:700}
+details[open] summary::before{content:"– "}
+details p{margin:10px 0 0;color:var(--dim);font-size:.9rem}
+
+/* ---- sources ---- */
+.src{font-size:.82rem;color:var(--dim)}
+.src a{color:var(--stamp)}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:16px;color:var(--dim);font-size:.82rem}
+footer a{color:var(--stamp)}
+
+/* ---- self-check ---- */
+.check{margin-top:14px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);padding:12px 14px;
+  font:11.5px/1.8 ui-monospace,monospace}
+.check b{display:block;font:600 9.5px/1 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.check .ok{color:var(--olive)}
+.check .bad{color:var(--stamp);font-weight:700}
+@media (max-width:560px){ .field{grid-template-columns:1fr;gap:6px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker"><span class="dot"></span>tollplazanearme · the toll counter</div>
+  <h1>The ₹3,075 question: how many tolls before the <em>FASTag Annual Pass</em> pays for itself</h1>
+  <p class="standfirst">The Annual Pass buys 200 National Highway crossings, or twelve months, whichever runs out first. Enter your plaza's one-way toll and how often you cross it. This page prints the crossing number where the pass breaks even — and the crossing number where it does not.</p>
+  <div class="stamp-line">
+    <span>Fee <b>₹3,075</b> · FY 2026-27</span>
+    <span><b>200</b> crossings or <b>12</b> months</span>
+    <span>About <b>1,150</b> NH and NE plazas</span>
+    <span><b>83.3 lakh</b> passes sold to Jul 2026</span>
+  </div>
+</header>
+
+<div class="strip">
+  <div><b>₹15.38</b><span>cost per crossing at the 200-crossing cap</span></div>
+  <div><b>44</b><span>crossings to break even at a ₹70 plaza</span></div>
+  <div><b>26</b><span>crossings to break even at a ₹120 plaza</span></div>
+  <div><b>2.5 lakh</b><span>pass transactions a day, 2026 average</span></div>
+</div>
+
+<div class="cols">
+
+  <!-- ============ LEFT ============ -->
+  <div>
+
+    <section class="block">
+      <div class="block-head"><h2>Step 1 — your numbers</h2><span>four inputs, no signup</span></div>
+
+      <div class="field">
+        <label for="toll">One-way toll at your plaza (₹)<small>The single-crossing fee a car pays at the plaza you use most</small></label>
+        <input id="toll" type="number" inputmode="decimal" min="1" step="1" value="70">
+      </div>
+
+      <div class="field">
+        <label for="cross">Crossings a month<small>One passage through the plaza = 1 crossing. A round trip = 2 crossings. On a closed toll road, one entry-exit pair = 1 crossing.</small></label>
+        <input id="cross" type="number" inputmode="decimal" min="0" step="1" value="8">
+      </div>
+
+      <div class="field">
+        <label for="fee">Pass fee (₹)<small>₹3,075 for FY 2026-27. NHAI revises it on 1 April — change it when the notification does.</small></label>
+        <input id="fee" type="number" inputmode="decimal" min="1" step="1" value="3075">
+      </div>
+
+      <div class="field">
+        <label for="inc">Crossings included<small>200 under the published terms</small></label>
+        <input id="inc" type="number" inputmode="decimal" min="1" step="1" value="200">
+      </div>
+
+      <div class="field">
+        <label for="months">Validity (months)<small>12 months from activation, or the crossing cap, whichever comes first</small></label>
+        <input id="months" type="number" inputmode="decimal" min="1" step="1" value="12">
+      </div>
+
+      <div class="chips">
+        <button type="button" data-toll="70" data-cross="40">Office commute · ₹70 · 40</button>
+        <button type="button" data-toll="120" data-cross="4">Weekend trips · ₹120 · 4</button>
+        <button type="button" data-toll="85" data-cross="12">Long-haul regular · ₹85 · 12</button>
+        <button type="button" data-toll="70" data-cross="2">Rare user · ₹70 · 2</button>
+      </div>
+
+      <div class="note">
+        <b>Booked it on 24 December?</b>
+        New Annual Pass booking, renewal and recharge on the Rajmargyatra app and NHAI website were reported temporarily suspended on 24 December 2026, with more than 70 lakh pass holders said to be affected (Dinakaran, 24 Dec 2026, 12:02 PM IST). NHAI's own Annual Pass page showed “booking is open” when this page was checked on 26 December 2026. Check the app before you pay.
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Step 2 — the break-even ladder</h2><span>your toll row is marked</span></div>
+      <div class="tw">
+        <table id="ladder">
+          <thead><tr>
+            <th class="n">Plaza toll</th>
+            <th class="n">Crossings to break even</th>
+            <th class="n">Round trips</th>
+            <th class="n">Crossings a month to break even inside 12 months</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="src">Every number in this table is ₹3,075 ÷ the toll, rounded up. The last column is that figure ÷ 12. No plaza rate is assumed: type your own above.</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Step 3 — who the pass is for</h2><span>from NHAI's published terms</span></div>
+      <div class="gate"><span class="tick">✓</span><div><b>Non-commercial vehicles only</b><small>Cars, jeeps and vans. A commercial vehicle on the pass is deactivated without refund.</small></div></div>
+      <div class="gate"><span class="tick">✓</span><div><b>A valid RC and a working FASTag, affixed to the same vehicle</b><small>Mapped to the registration number. A FASTag registered only to a chassis number cannot get the pass until the VRN is updated.</small></div></div>
+      <div class="gate"><span class="tick no">✗</span><div><b>Blacklisted or hotlisted FASTags are ineligible</b><small>So is a FASTag that is not affixed to the vehicle.</small></div></div>
+      <div class="gate"><span class="tick no">✗</span><div><b>Paytm FASTags are not eligible</b><small>Per NHAI's terms, on regulatory grounds.</small></div></div>
+      <div class="gate"><span class="tick no">✗</span><div><b>National Highway and National Expressway plazas only</b><small>About 1,150 NHAI-operated fee plazas. State highway and municipal tolls are charged as usual.</small></div></div>
+      <div class="gate"><span class="tick no">✗</span><div><b>Unused crossings lapse</b><small>No carry-over, no refund. Once issued, the pass is non-refundable and non-cancellable.</small></div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>The method</h2><span>the whole calculation, in the open</span></div>
+      <div class="formula" id="formulaBlock"></div>
+      <div class="tw weights">
+        <table>
+          <thead><tr><th>Score part</th><th>What it measures</th><th class="n">Weight</th></tr></thead>
+          <tbody>
+            <tr><td><code>Sv</code></td><td>Share of your 12-month toll bill the pass keeps — net saving ÷ toll value</td><td class="n">0.45</td></tr>
+            <tr><td><code>Hd</code></td><td>Headroom over break-even — your monthly crossings vs the monthly crossings needed</td><td class="n">0.30</td></tr>
+            <tr><td><code>Wt</code></td><td>How much of the 200-crossing cap you actually use</td><td class="n">0.25</td></tr>
+            <tr><td colspan="2"><b>W</b> = 100 × (0.45·Sv + 0.30·Hd + 0.25·Wt), each part capped at 1</td><td class="n"><b>1.00</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src">Each of the four inputs — toll, crossings a month, fee, crossings included — enters the arithmetic at weight 1.0. The only thing that truncates a value is the crossing cap: <code>used = min(months × crossings, crossings included)</code>.</p>
+      <div class="check" id="selfCheck"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Sources</h2><span>every figure dated</span></div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Figure</th><th>Value</th><th>Source</th><th>Date</th></tr></thead>
+          <tbody>
+            <tr><td>Annual Pass fee, FY 2026-27</td><td class="n">₹3,075</td><td class="src">NHAI press release · <a href="https://nhai.gov.in/nhai/sites/default/files/2026-03/NHAI_Press_Release-EN_15-03-2026.pdf">nhai.gov.in</a></td><td class="n">15 Mar 2026</td></tr>
+            <tr><td>Fee before revision</td><td class="n">₹3,000</td><td class="src">NHAI press release; PIB PRID 2240305</td><td class="n">15 Mar 2026</td></tr>
+            <tr><td>Crossings included / validity</td><td class="n">200 · 12 months</td><td class="src">Rajmargyatra Annual Pass terms · <a href="https://rajmargyatra.nhai.gov.in/annual-pass/terms-and-conditions">nhai.gov.in</a></td><td class="n">accessed 26 Dec 2026</td></tr>
+            <tr><td>Definition of a crossing</td><td>1 one-way passage; round trip = 2; closed-toll entry-exit pair = 1</td><td class="src">Rajmargyatra terms</td><td class="n">accessed 26 Dec 2026</td></tr>
+            <tr><td>Eligible plazas</td><td class="n">about 1,150</td><td class="src">NHAI press release</td><td class="n">15 Mar 2026</td></tr>
+            <tr><td>Activation time</td><td>within 2 hours</td><td class="src">NHAI press release</td><td class="n">15 Mar 2026</td></tr>
+            <tr><td>Passes sold to July 2026</td><td class="n">83.3 lakh</td><td class="src">IHMCL Annual Report 2025-26, p.29 · <a href="https://ihmcl.co.in/wp-content/uploads/2026/10/ANNUAL-REPORT-2025-26.pdf">ihmcl.co.in</a></td><td class="n">Oct 2026</td></tr>
+            <tr><td>Pass transactions, daily average</td><td class="n">2.5 lakh</td><td class="src">IHMCL Annual Report 2025-26</td><td class="n">Oct 2026</td></tr>
+            <tr><td>Share of FASTag transaction volume</td><td class="n">about 20%</td><td class="src">IHMCL Annual Report 2025-26</td><td class="n">Oct 2026</td></tr>
+            <tr><td>Users at the March 2026 revision</td><td class="n">56 lakh+</td><td class="src">NHAI press release</td><td class="n">15 Mar 2026</td></tr>
+            <tr><td>24 Dec booking and renewal disruption</td><td>temporarily suspended, reported</td><td class="src">Dinakaran · <a href="https://www.dinakaran.com/news/disruption-fastag-services-processes-obtaining-renewing-annua-l-passes-affected/">dinakaran.com</a></td><td class="n">24 Dec 2026</td></tr>
+            <tr><td>UPI, cards and non-bank PPIs may link to FASTags</td><td>para 10.1 of the RBI Directions</td><td class="src">RBI, Payment Systems (Miscellaneous) Directions, 2026 · <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&amp;Mode=0">rbi.org.in</a></td><td class="n">24 Dec 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Questions</h2><span>six answers</span></div>
+      <details><summary>How many crossings does the FASTag Annual Pass include?</summary><p>200 toll plaza crossings, or twelve months from activation, whichever happens first. At ₹3,075 that is ₹15.38 a crossing if you use all 200. (Rajmargyatra Annual Pass terms, accessed 26 Dec 2026)</p></details>
+      <details><summary>Is ₹3,075 the current fee?</summary><p>Yes for FY 2026-27. NHAI revised the fee from ₹3,000 to ₹3,075 with effect from 1 April 2026. (NHAI press release, 15 Mar 2026) Rates are revisable annually, so check the app before paying in a new financial year.</p></details>
+      <details><summary>Does a round trip count as one crossing or two?</summary><p>Two, at a plaza that charges per crossing. One crossing is one unidirectional passage. On a closed toll system, one entry-exit pair counts as a single crossing. (Rajmargyatra Annual Pass terms)</p></details>
+      <details><summary>What happens to the crossings I do not use?</summary><p>They lapse. There is no carry-over and no refund for unused crossings, and the pass is non-refundable once issued. (Rajmargyatra Annual Pass terms)</p></details>
+      <details><summary>Who is not eligible?</summary><p>Commercial vehicles; vehicles without a valid RC or a working FASTag affixed to the same vehicle; blacklisted or hotlisted FASTags; and Paytm FASTags. (Rajmargyatra Annual Pass terms)</p></details>
+      <details><summary>Can I pay a toll with UPI instead of a FASTag now?</summary><p>RBI's Payment Systems (Miscellaneous) Directions, 2026, dated 24 December 2026, permit UPI, cards and non-bank prepaid payment instruments to be linked with FASTags for toll, parking and similar payments. The permission is at the framework level — your issuer has to enable it. (RBI, 24 Dec 2026)</p></details>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>What else is on this site</h2><span>internal links</span></div>
+      <p class="src">Toll plazas near you → <a href="/plazas-near-me/">the plaza finder</a> · <a href="/corridors/">corridor pages</a> · the local pass calculator → <a href="/fastag-local-pass-calculator/">FASTag local pass calculator</a> · <a href="/toll-rates/">plaza toll rates</a> · <a href="/fastag/">FASTag basics</a>.</p>
+    </section>
+
+  </div>
+
+  <!-- ============ RIGHT ============ -->
+  <div>
+    <div class="receipt">
+      <div class="receipt-top"><b>Break-even receipt</b><span id="stampNow">₹3,075 · 200 crossings</span></div>
+      <div class="receipt-body">
+        <p class="verdict" id="verdict">—</p>
+        <p class="verdict-sub" id="verdictSub">—</p>
+
+        <div class="bar-row" id="barToll">
+          <div class="bar-label"><span>Paying per crossing, 12 months</span><span class="amt" id="vToll">—</span></div>
+          <div class="bar-track"><div class="bar-fill" id="fToll"></div></div>
+        </div>
+        <div class="bar-row" id="barPass">
+          <div class="bar-label"><span>Annual Pass</span><span class="amt" id="vPass">—</span></div>
+          <div class="bar-track"><div class="bar-fill" id="fPass"></div></div>
+        </div>
+
+        <dl>
+          <div class="kv"><dt>Break-even crossing</dt><dd id="kBe">—</dd></div>
+          <div class="kv"><dt>Break-even round trips</dt><dd id="kRt">—</dd></div>
+          <div class="kv"><dt>Months to break even</dt><dd id="kMon">—</dd></div>
+          <div class="kv"><dt>Crossings you will use in 12 months</dt><dd id="kUsed">—</dd></div>
+          <div class="kv"><dt>Crossings that lapse</dt><dd id="kLapse">—</dd></div>
+          <div class="kv"><dt>Cost per crossing, at 200 used</dt><dd id="kPer">—</dd></div>
+          <div class="kv"><dt>Cost per crossing, at your usage</dt><dd id="kPerYou">—</dd></div>
+        </dl>
+
+        <div class="saving" id="saveBox">
+          <b id="vSave">—</b>
+          <span id="vSaveSub">net saving over 12 months</span>
+        </div>
+
+        <div class="score-wrap">
+          <div class="score-head"><span>Worth-it score</span><b id="vW">—</b></div>
+          <div class="score-track"><div class="score-fill" id="fW"></div></div>
+          <p class="score-parts" id="vParts">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Every figure on this page carries a source and a date; see the Sources table. The calculator runs in your browser and sends nothing anywhere. Fees and terms are NHAI's — confirm them on <a href="https://rajmargyatra.nhai.gov.in/annual-pass/">rajmargyatra.nhai.gov.in</a> before you pay. This page is arithmetic, not financial advice.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"FASTag Annual Pass break-even calculator",
+      "url":"https://tollplazanearme.pages.dev/fastag-annual-pass-breakeven/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"Any",
+      "description":"Enter your plaza's toll and your monthly crossings to see how many crossings the ₹3,075 FASTag Annual Pass takes to pay for itself, the months to break even, and the net saving over 12 months.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},
+      "featureList":["Break-even crossings","Months to break even","Net saving over 12 months","Worth-it score with printed weights"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"How many crossings does the FASTag Annual Pass include?","acceptedAnswer":{"@type":"Answer","text":"200 toll plaza crossings, or twelve months from activation, whichever happens first. At Rs 3,075 that is Rs 15.38 a crossing if all 200 are used."}},
+        {"@type":"Question","name":"Is Rs 3,075 the current FASTag Annual Pass fee?","acceptedAnswer":{"@type":"Answer","text":"Yes for FY 2026-27. NHAI revised the fee from Rs 3,000 to Rs 3,075 with effect from 1 April 2026."}},
+        {"@type":"Question","name":"Does a round trip count as one crossing or two?","acceptedAnswer":{"@type":"Answer","text":"Two at a plaza that charges per crossing, because one crossing is one unidirectional passage. On a closed toll system one entry-exit pair counts as one crossing."}},
+        {"@type":"Question","name":"What happens to unused FASTag Annual Pass crossings?","acceptedAnswer":{"@type":"Answer","text":"They lapse. There is no carry-over and no refund, and the pass is non-refundable once issued."}},
+        {"@type":"Question","name":"Who is not eligible for the FASTag Annual Pass?","acceptedAnswer":{"@type":"Answer","text":"Commercial vehicles, vehicles without a valid RC or a working FASTag affixed to the same vehicle, blacklisted or hotlisted FASTags, and Paytm FASTags."}},
+        {"@type":"Question","name":"Can I pay a toll with UPI instead of a FASTag?","acceptedAnswer":{"@type":"Answer","text":"RBI's Payment Systems (Miscellaneous) Directions, 2026, dated 24 December 2026, permit UPI, cards and non-bank prepaid payment instruments to be linked with FASTags. The permission is at framework level and depends on the issuer enabling it."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Toll plaza near me","item":"https://tollplazanearme.pages.dev/"},
+        {"@type":"ListItem","position":2,"name":"FASTag Annual Pass break-even calculator","item":"https://tollplazanearme.pages.dev/fastag-annual-pass-breakeven/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+  function ceil0(x){ return Math.ceil(x - 1e-9); }
+
+  /* ---- the whole computation ---- */
+  function compute(P, N, T, c, months){
+    var perCrossing   = P / N;
+    var beCrossings   = ceil0(P / T);              // crossing number at which the fee is repaid
+    var beRoundTrips  = ceil0(beCrossings / 2);
+    var needPerMonth  = beCrossings / months;      // crossings a month to break even inside the validity
+    var used          = Math.min(months * c, N);
+    var tollValue     = used * T;
+    var netSaving     = tollValue - P;
+    var lapsed        = N - used;
+    var monthsToBE    = c > 0 ? beCrossings / c : Infinity;
+    var Sv = clamp(tollValue > 0 ? netSaving / tollValue : 0, 0, 1);
+    var Hd = clamp(needPerMonth > 0 ? (c - needPerMonth) / needPerMonth : 0, 0, 1);
+    var Wt = clamp(used / N, 0, 1);
+    var W  = 100 * (0.45 * Sv + 0.30 * Hd + 0.25 * Wt);
+    return {perCrossing:perCrossing, beCrossings:beCrossings, beRoundTrips:beRoundTrips,
+            needPerMonth:needPerMonth, used:used, tollValue:tollValue, netSaving:netSaving,
+            lapsed:lapsed, monthsToBE:monthsToBE, Sv:Sv, Hd:Hd, Wt:Wt, W:W,
+            buy: netSaving > 0};
+  }
+
+  function inr(x){ return "₹" + Math.round(x).toLocaleString("en-IN"); }
+  function num(x, d){ return Number(x).toFixed(d === undefined ? 2 : d); }
+
+  var tollEl = $("toll"), crossEl = $("cross"), feeEl = $("fee"), incEl = $("inc"), monEl = $("months");
+
+  function readInputs(){
+    var T = parseFloat(tollEl.value), c = parseFloat(crossEl.value),
+        P = parseFloat(feeEl.value), N = parseFloat(incEl.value),
+        m = parseFloat(monEl.value);
+    if (!isFinite(T) || T <= 0) T = 1;
+    if (!isFinite(c) || c < 0) c = 0;
+    if (!isFinite(P) || P <= 0) P = 1;
+    if (!isFinite(N) || N <= 0) N = 1;
+    if (!isFinite(m) || m <= 0) m = 1;
+    return {T:T, c:c, P:P, N:N, m:m};
+  }
+
+  function render(){
+    var i = readInputs();
+    var r = compute(i.P, i.N, i.T, i.c, i.m);
+
+    $("stampNow").textContent = inr(i.P) + " · " + Math.round(i.N) + " crossings";
+
+    /* verdict */
+    if (r.buy){
+      $("verdict").textContent = "Buy it — it repays itself at crossing " + r.beCrossings + ".";
+      $("verdictSub").innerHTML = "At " + inr(i.T) + " a crossing and " + num(i.c,1) + " crossings a month, that is <b>" +
+        num(r.monthsToBE,1) + " months</b> in.";
+    } else {
+      $("verdict").textContent = "Skip it — you will not reach crossing " + r.beCrossings + ".";
+      $("verdictSub").innerHTML = "At " + inr(i.T) + " a crossing you would use <b>" + Math.round(r.used) +
+        " of " + Math.round(i.N) + "</b> crossings in " + Math.round(i.m) + " months.";
+    }
+
+    /* bars */
+    var maxV = Math.max(r.tollValue, i.P, 1);
+    $("vToll").textContent = inr(r.tollValue);
+    $("vPass").textContent = inr(i.P);
+    $("fToll").style.width = (100 * r.tollValue / maxV) + "%";
+    $("fPass").style.width = (100 * i.P / maxV) + "%";
+    $("barToll").classList.toggle("win", r.buy);
+    $("barPass").classList.toggle("win", !r.buy);
+
+    /* key numbers */
+    $("kBe").textContent = r.beCrossings + " crossings";
+    $("kRt").textContent = r.beRoundTrips + " round trips";
+    $("kMon").textContent = isFinite(r.monthsToBE) ? num(r.monthsToBE,1) + " months" : "never at 0/month";
+    $("kUsed").textContent = Math.round(r.used) + " of " + Math.round(i.N);
+    $("kLapse").textContent = Math.round(r.lapsed) + " crossings";
+    $("kPer").textContent = "₹" + num(r.perCrossing,2);
+    $("kPerYou").textContent = r.used > 0 ? "₹" + num(i.P / r.used, 2) : "—";
+
+    /* saving box */
+    var box = $("saveBox");
+    box.classList.toggle("lose", !r.buy);
+    $("vSave").textContent = (r.buy ? "" : "−") + inr(Math.abs(r.netSaving));
+    $("vSaveSub").textContent = r.buy
+      ? "net saving over " + Math.round(i.m) + " months · " + inr(r.tollValue) + " of tolls for " + inr(i.P)
+      : "net loss over " + Math.round(i.m) + " months · " + inr(r.tollValue) + " of tolls for " + inr(i.P);
+
+    /* score */
+    $("vW").textContent = Math.round(r.W);
+    $("fW").style.width = clamp(r.W, 0, 100) + "%";
+    $("vParts").innerHTML =
+      "Sv " + num(r.Sv,4) + " × 0.45 = <b>" + num(r.Sv*45,2) + "</b> · " +
+      "Hd " + num(r.Hd,4) + " × 0.30 = <b>" + num(r.Hd*30,2) + "</b> · " +
+      "Wt " + num(r.Wt,4) + " × 0.25 = <b>" + num(r.Wt*25,2) + "</b> → <b>W = " + num(r.W,2) + "</b>";
+
+    /* formula block */
+    $("formulaBlock").textContent =
+      "perCrossing   = P ÷ N                       = " + inr(i.P) + " ÷ " + Math.round(i.N) + " = ₹" + num(r.perCrossing,2) + "\n" +
+      "beCrossings   = ceil(P ÷ T)                 = ceil(" + inr(i.P) + " ÷ " + inr(i.T) + ") = " + r.beCrossings + " crossings\n" +
+      "beRoundTrips  = ceil(beCrossings ÷ 2)       = " + r.beRoundTrips + " round trips\n" +
+      "needPerMonth  = beCrossings ÷ months        = " + r.beCrossings + " ÷ " + Math.round(i.m) + " = " + num(r.needPerMonth,2) + " crossings a month\n" +
+      "used          = min(months × c, N)          = min(" + Math.round(i.m) + " × " + num(i.c,1) + ", " + Math.round(i.N) + ") = " + Math.round(r.used) + " crossings\n" +
+      "tollValue     = used × T                    = " + Math.round(r.used) + " × " + inr(i.T) + " = " + inr(r.tollValue) + "\n" +
+      "netSaving     = tollValue − P               = " + inr(r.tollValue) + " − " + inr(i.P) + " = " + inr(r.netSaving) + "\n" +
+      "Sv = clamp(netSaving ÷ tollValue, 0, 1)     = " + num(r.Sv,4) + "\n" +
+      "Hd = clamp((c − needPerMonth) ÷ needPerMonth, 0, 1) = " + num(r.Hd,4) + "\n" +
+      "Wt = clamp(used ÷ N, 0, 1)                  = " + num(r.Wt,4) + "\n" +
+      "W  = 100 × (0.45·Sv + 0.30·Hd + 0.25·Wt)   = " + num(r.W,2);
+
+    renderLadder(i);
+  }
+
+  /* ---- break-even ladder ---- */
+  var LADDER = [50,60,70,80,90,100,110,120,130,150];
+  function renderLadder(i){
+    var tb = document.querySelector("#ladder tbody");
+    var rows = LADDER.slice();
+    if (rows.indexOf(Math.round(i.T)) === -1) rows.push(Math.round(i.T));
+    rows.sort(function(a,b){ return a-b; });
+    var html = "";
+    rows.forEach(function(T){
+      var be = ceil0(i.P / T);
+      var me = Math.abs(T - i.T) < 0.5;
+      html += '<tr class="' + (me ? 'me' : '') + '"><td class="n">₹' + T + '</td><td class="n">' + be +
+              '</td><td class="n">' + ceil0(be/2) + '</td><td class="n">' + num(be/i.m,1) + '</td></tr>';
+    });
+    tb.innerHTML = html;
+  }
+
+  /* ---- self-check: arithmetic cases printed on the page ---- */
+  function selfCheck(){
+    var cases = [
+      {name:"cost per crossing at the cap", got:compute(3075,200,70,8,12).perCrossing, want:15.375, dp:3},
+      {name:"break-even at a ₹70 plaza", got:compute(3075,200,70,8,12).beCrossings, want:44, dp:0},
+      {name:"break-even at a ₹120 plaza", got:compute(3075,200,120,8,12).beCrossings, want:26, dp:0},
+      {name:"sample: ₹70, 8/month → used", got:compute(3075,200,70,8,12).used, want:96, dp:0},
+      {name:"sample: ₹70, 8/month → net saving", got:compute(3075,200,70,8,12).netSaving, want:3645, dp:0},
+      {name:"sample: ₹70, 8/month → W", got:compute(3075,200,70,8,12).W, want:66.41, dp:2},
+      {name:"cap bites: ₹70, 40/month → used", got:compute(3075,200,70,40,12).used, want:200, dp:0},
+      {name:"cap bites: ₹70, 40/month → W", got:compute(3075,200,70,40,12).W, want:90.12, dp:2},
+      {name:"skip: ₹70, 2/month → net saving", got:compute(3075,200,70,2,12).netSaving, want:-1395, dp:0}
+    ];
+    var pass = 0, out = "<b>Self-check — this page recomputes its own arithmetic on load</b>";
+    cases.forEach(function(c){
+      var ok = Math.abs(c.got - c.want) < 0.005 + 1e-9 || Math.abs(Number(c.got.toFixed(c.dp)) - c.want) < 1e-6;
+      if (ok) pass++;
+      out += '<div class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'PASS ' : 'FAIL ') + c.name +
+             ' → ' + Number(c.got).toFixed(c.dp) + (ok ? '' : ' (expected ' + c.want + ')') + '</div>';
+    });
+    out += '<div class="' + (pass === cases.length ? 'ok' : 'bad') + '"><b>' + pass + ' / ' + cases.length +
+           ' cases pass</b></div>';
+    $("selfCheck").innerHTML = out;
+  }
+
+  [tollEl, crossEl, feeEl, incEl, monEl].forEach(function(el){
+    el.addEventListener("input", render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chips button"), function(b){
+    b.addEventListener("click", function(){
+      tollEl.value = b.dataset.toll;
+      crossEl.value = b.dataset.cross;
+      feeEl.value = 3075; incEl.value = 200; monEl.value = 12;
+      render();
+    });
+  });
+
+  selfCheck();
+  render();
+})();
+</script>
+</body>
+</html>
