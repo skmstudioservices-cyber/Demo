@@ -4,7 +4,7 @@
 
 ---
 
-Uttar Pradesh announced a one-time settlement scheme for old electricity bills on 24 December 2026. Chief Minister Yogi Adityanath launched the **Bijli Bill Samadhan Yojana 2026-27** in Lucknow that day, and it opens on 1 January 2027. [Times of India, Lucknow, 24 December 2026](https://timesofindia.indiatimes.com/city/lucknow/up-rolls-out-new-ots-scheme-covering-1-75-crore-electricity-consumers-doubles-load-eligibility-limit-but-withdraws-rebate-on-principal-dues-surcharge-waiver-to-decline-from-100-in-january-to-25-in-march/articleshow/137018728.cms)
+Uttar Pradesh announced a one-time settlement scheme for old electricity bills on 24 December 2026, when Chief Minister Yogi Adityanath launched the **Bijli Bill Samadhan Yojana 2026-27** in Lucknow. It opens on 1 January 2027. [Times of India, Lucknow, 24 December 2026](https://timesofindia.indiatimes.com/city/lucknow/up-rolls-out-new-ots-scheme-covering-1-75-crore-electricity-consumers-doubles-load-eligibility-limit-but-withdraws-rebate-on-principal-dues-surcharge-waiver-to-decline-from-100-in-january-to-25-in-march/articleshow/137018728.cms)
 
 The scheme waives interest and late-payment surcharge, not the bill itself. How much it waives depends entirely on the month in which you clear the **whole** outstanding — the condition most people get wrong.
 
@@ -60,7 +60,7 @@ You also have to keep paying the new monthly bills raised after you register, in
 
 ## The size of it
 
-UPPCL data puts 1,75,33,872 consumers inside the scheme — 1,70,68,843 domestic connections and 4,65,029 commercial accounts. Together they owe **₹27,931 crore** in outstanding principal and **₹21,836 crore** in interest, taking total arrears to **₹49,767 crore** (WowNews24x7, 24 December 2026, citing UPPCL data; News Lane, 24 December 2026, for the ₹27,931 crore and ₹21,836 crore split).
+UPPCL data puts 1,75,33,872 consumers inside the scheme — 1,70,68,843 domestic connections and 4,65,029 commercial accounts. Together they owe **₹27,931 crore** in outstanding principal and **₹21,836 crore** in interest, taking total arrears to **₹49,767 crore** (WowNews24x7 and News Lane, both 24 December 2026, citing UPPCL data).
 
 ## How to register
 
