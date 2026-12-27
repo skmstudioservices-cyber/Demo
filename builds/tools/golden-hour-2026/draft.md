@@ -14,6 +14,7 @@ That is the figure worth keeping. Not because it is final — the investigation 
 | 20 Dec 2026 | Of the total, a BCCI account was hit, and a state road scheme's funds | ₹3.5 crore (BCCI), ₹88 crore (Mukhya Mantri Gram Sadak Yojana) | Indian Express, 20 Dec 2026 |
 | 20 Dec 2026 | Traced and frozen | ₹9 crore | Pune Police, 20 Dec 2026 |
 | 20 Dec 2026 | Returned to the original accounts | ₹2.5 crore | Pune Police, 20 Dec 2026 |
+| 26–27 Dec 2026 | First arrests; police allege the money moved through 1,113 transfers across 57 banks | — | Pune Police, via Indian Express and Economic Times, 27 Dec 2026 (police allegation) |
 
 Two of the accounts were not ordinary savers. One belonged to the Board of Control for Cricket in India. The other carried money for a Maharashtra rural roads programme. If an institutional account with a finance department behind it recovers 2.7% in the first week, the arithmetic for a salary account is not going to be kinder.
 
@@ -71,3 +72,6 @@ A BCCI account (₹3.5 crore) and funds linked to Maharashtra's Mukhya Mantri Gr
 
 **Is 2.7% the recovery rate for cyber-fraud in India?**
 No. It is the rate in this one case as reported on 20 December 2026. No national rate is being claimed here.
+
+**Has anyone been arrested?**
+Pune Police said on 27 December 2026 that two people had been arrested; police allege the money was routed through 1,113 transfers across 57 banks (Indian Express and Economic Times, 27 December 2026). These are police allegations, not court findings.

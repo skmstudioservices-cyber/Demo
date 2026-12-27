@@ -18,6 +18,7 @@ Pune Police say ₹92.5 crore left Bank of Maharashtra accounts between 14 and 1
    - 14–17 Dec 2026 — breach of the OTP system, ₹92.5 crore moved. Pune Police Commissioner Amitesh Kumar, 19 Dec 2026.
    - ₹3.5 crore of it from a BCCI account; ₹88 crore linked to the Mukhya Mantri Gram Sadak Yojana. Indian Express, 20 Dec 2026.
    - ₹9 crore traced and frozen; ₹2.5 crore returned to the original accounts. Pune Police, 20 Dec 2026.
+   - 26–27 Dec 2026 — first arrests; police allege the money was routed through 1,113 transfers across 57 banks. Pune Police, via Indian Express and Economic Times, 27 Dec 2026 (police allegation).
 4. **The three doors.** 1930 (national cyber-fraud helpline), cybercrime.gov.in (the National Cyber Crime Reporting Portal), and the bank's own written complaint with a reference number. Names and links only — no invented deadlines.
 5. **The district layer.** Link to the cyber-cell finder: which district cyber cell takes the complaint, by pincode. This is the page that earns the click and the money page.
 6. **FAQ block.** Five questions, each answered from the ledger, each dated.
@@ -30,6 +31,7 @@ Pune Police say ₹92.5 crore left Bank of Maharashtra accounts between 14 and 1
 | Amount traced and frozen | Pune Police, 20 Dec 2026 (via TOI live blog, 20 Dec 2026) |
 | Amount returned | Pune Police, 20 Dec 2026 (via TOI live blog, 20 Dec 2026) |
 | Account break-up | Indian Express, 20 Dec 2026 |
+| First arrests; 1,113 transfers across 57 banks | Pune Police, via Indian Express and Economic Times, 27 Dec 2026 (police allegation) |
 | Cyber-cell contact list | State police cyber-cell pages, one row per district, dated on the row |
 
 ## Copy blocks
