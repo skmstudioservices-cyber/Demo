@@ -53,3 +53,11 @@ NCT of Delhi Laws (Special Provisions) Second Act 2011 and its 31 December 2026 
 ## Risk
 
 Property and legal. Never advise whether a specific colony is legal - report the register's own status and the Act's own wording, each with a date. The Bill may pass on day one of the session, so the page must show live bill status, not a prediction. Do not characterise the unauthorised-colony question politically.
+
+---
+
+## Update — 27 December 2026
+
+President Droupadi Murmu gave her assent on 26 December 2026 to the National Capital Territory of Delhi Laws (Special Provisions) Second (Amendment) Act, 2026; a gazette notification the same day confirmed it. Protection now runs to 31 December 2030 (The Hindu, 27 Dec 2026; PTI, 26 Dec 2026; Akashvani, 27 Dec 2026).
+
+**Verdict: BUILD NEXT to PARK. Score 36 to 30. Revival 7 to 6. Revisit 1 June 2027.** The card's own rule was to build the colony lookup only if the Bill stalled past 26 December; it did not (Rajya Sabha 22 Dec, Lok Sabha 23 Dec, assent 26 Dec). The cliff page is dead; the colony-status lookup survives.
