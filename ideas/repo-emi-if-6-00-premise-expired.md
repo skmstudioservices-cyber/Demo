@@ -64,3 +64,7 @@ Medium. Any page that tells a borrower what a rate change "means for them" reads
 ## Why revival is 4, not 8
 
 The arithmetic is good and the shape is reusable, but there is no measured demand, no money page behind it, and the moment has passed. It becomes worth building when the next MPC date approaches and only as the fold-in described above — never as this card.
+
+## 27 December 2026 — re-scored, skipped on the window
+
+The highest-scored Draft card in the Pipeline this run (40/45, PARK, T0, window 10 days, no due date set). It was skipped because the trend is the 4 December 2026 RBI decision and its 10-day window closed on 14 December 2026. The score was fine; the calendar was not. Revisit when the next MPC date is announced.

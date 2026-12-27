@@ -1,0 +1,28 @@
+{
+  "slug": "cuet-pg-2027-document-checker",
+  "title": "CUET PG 2027 closes on 11 January — is your document set actually ready?",
+  "concept": "CUET PG 2027 registration opens this week — the document checklist that fails at step 2 (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/cuet-pg-2027-document-checker/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-27",
+  "publish_by": "2027-01-08",
+  "hard_stop": "2027-01-11",
+  "source_trend": "https://www.hindustantimes.com/education/competitive-exams/cuet-pg-2027-registration-begins-at-nta-gov-in-exams-cuet-pg-direct-link-exam-dates-here-101797919294223.html",
+  "source_date": "2026-12-22",
+  "formula": "Readiness: score = 100 x (sum of weights of items marked Have) / (sum of weights of items not marked N/A). Ten items, weights 20 My NTA Profile (blocker), 20 MeriPehchaan identity + name/DOB match Class 10 (blocker), 12 Aadhaar Re-KYC, 10 photograph, 8 signature, 8 Class 10 certificate, 6 Class 12 marksheet, 6 graduation marksheets, 6 category certificate (N/A if General), 4 UDID certificate (N/A if not PwD); 20+20+12+10+8+8+6+6+6+4 = 100. Any blocker missing forces the verdict 'Will fail at step 1' whatever the score. Fee: fee = base[category] + max(0, papers - 2) x extra[category] + late, late = 500 only while now is between 12 Jan 00:00 and 15 Jan 23:50 IST; base/extra = General 1400/700, Gen-EWS-OBC-NCL 1200/600, SC-ST-ThirdGender 1100/600, PwD-PwBD 1000/600, Outside India 7000/3500. Clock: days_left = floor((2027-01-11 23:50 IST - now) / 86400000). File band: photograph PASS if 10 <= KB <= 200, signature PASS if 4 <= KB <= 30.",
+  "sample_run": "Sample: General category, 3 test papers, run on 27 December 2026 18:33 IST, checklist all Have except signature (General so category certificate and UDID are N/A). Applicable weight = 100 - 6 - 4 = 90; satisfied = 90 - 8 = 82; score = 100 x 82 / 90 = 91.11 -> the page prints 91.1/100, verdict 'Almost ready', '1 item still missing, worth 8 of 90 applicable points'. Fee = 1400 + max(0,3-2) x 700 + 0 = 1400 + 700 = 2100 -> 'Payable today Rs 2,100'. Clock = floor((11 Jan 2027 23:50 IST - 27 Dec 2026 18:33 IST) / 1 day) = 15 days, phase 'Regular window'. Photo 140 KB -> pass (10-200), signature 18 KB -> pass (4-30). Self-check on load: 20+20+12+10+8+8+6+6+6+4 = 100; General + 3 papers = 1400 + 700 = Rs 2,100; 21 Dec 2026 00:00 -> 11 Jan 2027 23:50 = 21 whole days; 10 items.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy index.html to examstatus at /cuet-pg-2027-document-checker/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 5, add the URL to the examstatus sitemap, point the alert CTA at the CUET PG 2027 hub page and link the sibling /cuet-pg-2027-paper-checker/. Re-verify the 11 January 2027 close date on nta.gov.in the morning it ships. After 11 January 2027 turn the page into the correction-window page (16-18 January), then admit card (23 February), then result.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline that was not overdue, not already built and inside its window: score 38/45, BUILD NEXT, T2, due 2026-12-31, registration closes 2027-01-11 23:50 IST. Skipped this run: the score-40 repo-rate card (window closed 14 Dec), the score-38 'golden hour' card (already built at builds/golden-hour-2026), the duplicate AI Search Visibility Scorecard, and the 38s that lost the tie-break on due date (Google $1B AI Mode opt-out, DigiPIN go-live countdown, 22-airport fog board, WB Madhyamik). Every date is the NTA notice of 21 December 2026 as carried by dated newspaper reports; NTA calls them tentative and the page says so. No eligibility or admission advice on the page."
+}

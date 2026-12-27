@@ -57,3 +57,7 @@ The revised dates are a proposal until notified — label every mention. Do not 
 ## Why this revival score
 
 Right idea, wrong month. The routine is the query and it does not exist yet; build on 5 January 2027 when it does.
+
+## 27 December 2026 — re-scored, skipped on the tie-break
+
+38/45, due 27 February 2027, window 90 days. It lost on due date alone to the CUET PG 2027 document checker. The window is long; build it in January.

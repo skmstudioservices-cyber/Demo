@@ -53,3 +53,7 @@ The primary settlement or announcement document (opt-out mechanics, funding figu
 ## Risk
 
 Education policy and a named company's settlement - attribute every claim to the primary document and to whoever reported it, never characterise the settlement as an admission. Brand safety: a story about children's search results, so no framing that turns pupils into a traffic segment.
+
+## 27 December 2026 — re-scored, skipped on the tie-break
+
+A 38/45 Draft, due 5 January 2027, window to about 30 January 2027. It lost to the CUET PG 2027 document checker (also 38/45) on due date alone: 31 December against 5 January. The blocker is unchanged — no host site in education policy, and the story is a US regulatory matter that an Indian audience can only read as a click-consequence story. Not revisited on 27 December 2026.

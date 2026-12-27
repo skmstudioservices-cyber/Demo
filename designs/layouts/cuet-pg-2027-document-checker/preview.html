@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CUET PG 2027 registration: is your file ready before 11 January? — document checker</title>
+<meta name="description" content="CUET PG 2027 closes 11 January 2027 at 11:50 pm IST. Tick the documents you hold and get a readiness score, the fee you will pay, and the days left — with the arithmetic printed.">
+<style>
+:root{
+  --bg:#f4efe4; --surface:#fffdf8; --surface-2:#ece5d5; --surface-3:#e2d9c5;
+  --ink:#1c2733; --dim:#5d6570; --rule:#d8cfbd; --rule-strong:#b9ac93;
+  --stamp:#b23a2f; --stamp-soft:#f7ddd8; --ok:#1c6b4a; --ok-soft:#dbeade;
+  --amber:#8a5a10; --amber-soft:#f3e3c4; --navy:#1d3f6e; --navy-soft:#dde6f1;
+  --shadow:3px 3px 0 var(--rule);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14181c; --surface:#1c2127; --surface-2:#252c34; --surface-3:#2e3741;
+  --ink:#e8e6df; --dim:#9aa1aa; --rule:#2f3941; --rule-strong:#46525c;
+  --stamp:#e88376; --stamp-soft:#3a1f1c; --ok:#6fd09a; --ok-soft:#16281f;
+  --amber:#d9a24e; --amber-soft:#2c2113; --navy:#8fb4e0; --navy-soft:#1b2634;
+  --shadow:3px 3px 0 var(--rule);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 "Avenir Next","Segoe UI","Helvetica Neue",sans-serif;
+  background-image:radial-gradient(circle at 1px 1px,var(--rule) 1px,transparent 0);
+  background-size:22px 22px;background-attachment:fixed}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;letter-spacing:-.01em}
+
+header{padding:44px 0 22px;border-bottom:3px solid var(--ink)}
+.kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stamp);margin-bottom:14px}
+h1{font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.04;margin:0 0 14px;max-width:22ch}
+h1 em{font-style:normal;color:var(--stamp)}
+.sub{max-width:66ch;margin:0;color:var(--dim);font-size:1.02rem}
+.stampstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin:22px 0 0;border:1px solid var(--rule);background:var(--rule)}
+.stampstrip div{background:var(--surface);padding:11px 13px}
+.stampstrip .k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:5px}
+.stampstrip .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.stampstrip .v.hot{color:var(--stamp)}
+
+section{margin:34px 0 0}
+.shead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:16px}
+.snum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;color:var(--stamp);border:1px solid var(--stamp);padding:3px 7px;border-radius:2px}
+h2{font-size:1.42rem;margin:0}
+.lede{color:var(--dim);font-size:.95rem;margin:0 0 16px;max-width:70ch}
+
+.panel{background:var(--surface);border:1px solid var(--rule-strong);box-shadow:var(--shadow);border-radius:3px;padding:22px}
+.panel + .panel{margin-top:16px}
+
+.clock{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.bigclock{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(2.6rem,9vw,4.4rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.bigclock small{font-size:.24em;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-top:10px;font-weight:600}
+.phase{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:8px 11px;border-radius:2px;background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok);white-space:nowrap}
+.phase.late{background:var(--amber-soft);color:var(--amber);border-color:var(--amber)}
+.phase.closed{background:var(--stamp-soft);color:var(--stamp);border-color:var(--stamp)}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600;background:var(--surface-2)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+td.num{text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule)}
+.src{color:var(--dim);font-size:.78rem}
+.date{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* checklist */
+.chk{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.chk .row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start;background:var(--surface);padding:12px 14px}
+.chk .row.missing{background:color-mix(in srgb,var(--stamp-soft) 45%,var(--surface))}
+.chk .row.na{opacity:.55}
+.chk .lbl{font-size:.94rem;font-weight:600}
+.chk .why{font-size:.8rem;color:var(--dim);margin-top:3px;font-weight:400}
+.chk .w{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.seg{display:flex;gap:0;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;flex-shrink:0}
+.seg button{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--surface);color:var(--dim);border:0;border-right:1px solid var(--rule-strong);padding:9px 10px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed="true"][data-v="missing"]{background:var(--stamp);color:#fff}
+.seg button[aria-pressed="true"][data-v="have"]{background:var(--ok);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+
+.verdict{margin-top:18px;border-radius:3px;padding:18px 20px;border:1px solid var(--rule-strong);border-left-width:8px;background:var(--surface-2)}
+.verdict .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.verdict .score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.verdict .score span{font-size:.3em;letter-spacing:.1em;color:var(--dim);font-weight:600}
+.verdict p{margin:8px 0 0;font-size:.92rem}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.verdict.ok .tag{color:var(--ok)}
+.verdict.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.verdict.warn .tag{color:var(--amber)}
+.verdict.bad{border-left-color:var(--stamp);background:var(--stamp-soft)}
+.verdict.bad .tag{color:var(--stamp)}
+
+.working{margin-top:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;color:var(--dim);background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}.clock{grid-template-columns:1fr}.chk .row{grid-template-columns:1fr}}
+
+label.f{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+select,input[type=number]{width:100%;font:16px/1.4 "Avenir Next","Segoe UI",sans-serif;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:2px;background:var(--surface);color:var(--ink)}
+input[type=number]{font-family:ui-monospace,Menlo,Consolas,monospace}
+.field{margin-bottom:14px}
+.out{margin-top:6px;border-top:1px solid var(--rule);padding-top:14px}
+.outrow{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;padding:5px 0}
+.outrow .k{color:var(--dim)}
+.outrow .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:600}
+.outrow.total{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:1.08rem}
+.outrow.total .v{font-size:1.3rem}
+.pill{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:2px;font-weight:700}
+.pill.pass{background:var(--ok-soft);color:var(--ok)}
+.pill.fail{background:var(--stamp-soft);color:var(--stamp)}
+
+.selfcheck{margin-top:22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.8;border-top:1px solid var(--rule);padding-top:14px;color:var(--ok)}
+.selfcheck.bad{color:var(--stamp)}
+
+footer{margin-top:44px;border-top:3px solid var(--ink);padding-top:18px;font-size:.82rem;color:var(--dim)}
+footer a{color:var(--navy)}
+.faq dt{font-weight:700;margin-top:14px}
+.faq dd{margin:4px 0 0;color:var(--dim);font-size:.93rem}
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:700;font-size:.95rem}
+details p{color:var(--dim);font-size:.92rem;margin:8px 0 0}
+.note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:12px 14px;font-size:.88rem;border-radius:0 3px 3px 0}
+a{color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">examstatus · CUET PG 2027 · registration open now</div>
+  <h1>CUET PG 2027 closes on 11 January. Your form dies at <em>step one</em>, not at the fee.</h1>
+  <p class="sub">NTA moved CUET PG registration to a one-time <strong>My NTA Profile</strong> verified through MeriPehchaan, DigiLocker or APAAR. A candidate whose name does not match the Class 10 certificate cannot reach the form at all. Tick what you actually hold: the page scores your file out of 100, prices your fee and counts the days.</p>
+  <div class="stampstrip" id="strip"></div>
+</header>
+
+<section>
+  <div class="shead"><span class="snum">01</span><h2>The clock</h2></div>
+  <p class="lede">Computed from your device clock, converted to IST (UTC+5:30, no daylight saving). Dates are from the NTA public notice of 21 December 2026, carried by the Times of India and Jagran Josh on 22 December 2026. NTA calls all of them tentative.</p>
+  <div class="panel clock">
+    <div>
+      <div class="bigclock" id="bigclock">—<small id="bigsub">days to 11 January 2027, 11:50 pm IST</small></div>
+    </div>
+    <div><span class="phase" id="phase">—</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">02</span><h2>The document checker</h2></div>
+  <p class="lede">Ten items, weighted by what actually stops an application. Weights add to 100. An item marked <strong>N/A</strong> leaves both the score and the denominator. Two items are blockers: miss either and the form never opens, whatever the score says.</p>
+  <div class="chk" id="chk"></div>
+  <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+  <div class="working" id="working"></div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">03</span><h2>What the form will cost</h2></div>
+  <p class="lede">Fee table from the NTA notice of 21 December 2026 as printed by the Times of India and Adda247 on 22 December 2026. The base fee covers up to two test papers; each extra paper is charged at the category rate. ₹500 late fee applies only to applications filed 12–15 January 2027.</p>
+  <div class="grid2">
+    <div class="panel">
+      <div class="field">
+        <label class="f" for="cat">Category</label>
+        <select id="cat">
+          <option value="general">General — ₹1,400 up to 2 papers, ₹700 each extra</option>
+          <option value="ews">Gen-EWS / OBC-NCL — ₹1,200, then ₹600 each</option>
+          <option value="scst">SC / ST / Third Gender — ₹1,100, then ₹600 each</option>
+          <option value="pwd">PwD / PwBD — ₹1,000, then ₹600 each</option>
+          <option value="abroad">Outside India — ₹7,000, then ₹3,500 each</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="f" for="papers">Test papers you will pick (1–5)</label>
+        <input id="papers" type="number" min="1" max="5" step="1" value="3">
+      </div>
+      <p class="src">Processing charges and GST are extra and are not computed here. OBC-NCL must be on the central list; a state-list OBC certificate is filed as General.</p>
+    </div>
+    <div class="panel">
+      <div class="out" id="feeout"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">04</span><h2>Will your photograph and signature upload?</h2></div>
+  <p class="lede">NTA publishes a size band for both files, and the correction window does not cover a wrong photograph or signature. Type the size of each file in KB and the page says pass or fail.</p>
+  <div class="grid2">
+    <div class="panel">
+      <div class="field"><label class="f" for="photokb">Photograph file size (KB)</label><input id="photokb" type="number" min="0" step="1" value="140"></div>
+      <div class="field"><label class="f" for="sigkb">Signature file size (KB)</label><input id="sigkb" type="number" min="0" step="1" value="18"></div>
+      <p class="src">Photograph: JPG/JPEG, 10–200 KB, 200×230 px at 200 DPI, colour, white background, 80% of the face visible including ears, no mask. Signature: JPG/JPEG, 4–30 KB, 140×60 px at 200 DPI.</p>
+    </div>
+    <div class="panel">
+      <div class="out" id="fileout"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">05</span><h2>Every date, with its source</h2></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Event</th><th>Date (IST)</th><th>Source</th></tr></thead>
+      <tbody id="dates"></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">06</span><h2>The documents, and the rule behind each</h2></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Document</th><th>Why it is asked for</th><th>Spec / rule</th><th>Source</th></tr></thead>
+      <tbody id="docs"></tbody>
+    </table>
+  </div>
+  <div class="note" style="margin-top:14px">The page is arithmetic on published rules, not admission advice. NTA has not opened a query channel for this page; check the official notice at <strong>nta.gov.in/exams/cuet-pg</strong> before you submit. Dates are the NTA's, and NTA calls them tentative.</div>
+</section>
+
+<section>
+  <div class="shead"><span class="snum">07</span><h2>Questions the checker answers</h2></div>
+  <details><summary>What is the last date for CUET PG 2027 registration?</summary><p>11 January 2027, 11:50 pm IST, for the form and for the fee payment. A late window runs 12–15 January 2027 with a ₹500 late fee on top of your category fee (NTA notice dated 21 December 2026, as reported by the Times of India and Jagran Josh, 22 December 2026).</p></details>
+  <details><summary>Can I correct my photograph or signature later?</summary><p>Do not plan for it. The correction window runs 16–18 January 2027, but NTA advises that correction of the photograph and signature may not be available. Get both files right before you submit (Shiksha, 24 December 2026; UniList, 24 December 2026).</p></details>
+  <details><summary>Do I upload my documents, or does DigiLocker send them?</summary><p>This year NTA's advisory of 14 December 2026 asks candidates to log in with their own DigiLocker, JanParichay or e-Pramaan (MeriPehchaan) credentials and to do a Re-KYC through DigiLocker so the latest details are fetched. Careers360 reported on 22 December 2026 that documents are shared through that login rather than uploaded by hand.</p></details>
+  <details><summary>What happens if my name does not match my Class 10 certificate?</summary><p>NTA's advisory of 14 December 2026 says the name and date of birth in the application must be the same as on the Class 10 certificate or marksheet. A mismatch is the most common way a candidate stalls at identity verification, which is why the checker treats it as a blocker worth 20 points.</p></details>
+  <details><summary>How many papers are there in CUET PG 2027?</summary><p>109 subjects, per the NTA notice of 21 December 2026 as reported by AglaSem on 22 December 2026. The fee covers two papers; each extra paper costs ₹600–₹700 depending on category.</p></details>
+</section>
+
+<div class="selfcheck" id="selfcheck"></div>
+
+<footer>
+  <p><strong>Sources.</strong> NTA public notice dated 21 December 2026 and advisory dated 14 December 2026; Times of India, 22 December 2026; Jagran Josh, 22 December 2026; Adda247, 22 December 2026; Shiksha, 24 December 2026; Careers360, 22 and 26 December 2026; UniList, 24 December 2026; AglaSem, 22 December 2026.</p>
+  <p>Built by SKM Studio as a staging prototype. Not affiliated with the National Testing Agency. No personal data leaves this page — every number is computed in your browser and nothing is sent anywhere.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var IST = 330 * 60000;
+function ist(y,m,d,h,mi){ return Date.UTC(y,m-1,d,h,mi) - IST; }
+
+var OPENED   = ist(2026,12,21,0,0);
+var CLOSES   = ist(2027,1,11,23,50);
+var LATE_OP  = ist(2027,1,12,0,0);
+var LATE_CL  = ist(2027,1,15,23,50);
+var CORR_OP  = ist(2027,1,16,0,0);
+var CORR_CL  = ist(2027,1,18,23,50);
+var CITY     = ist(2027,2,10,0,0);
+var ADMIT    = ist(2027,2,23,0,0);
+var EXAM     = ist(2027,3,2,0,0);
+var DAY = 86400000;
+
+var ITEMS = [
+ {id:"profile", w:20, blocker:true, label:"My NTA Profile created at exams.nta.gov.in", why:"CUET PG 2027 registration runs through the one-time My NTA Profile. No profile, no application form."},
+ {id:"identity", w:20, blocker:true, label:"Identity linked through MeriPehchaan / DigiLocker, and name + date of birth match the Class 10 certificate", why:"NTA advisory, 14 Dec 2026: name and date of birth must match the Class 10 certificate. A mismatch stalls verification."},
+ {id:"aadhaar", w:12, label:"Aadhaar accurate, Re-KYC done through DigiLocker", why:"NTA advisory, 14 Dec 2026: do a Re-KYC through DigiLocker before filling the form so the latest details are fetched."},
+ {id:"photo", w:10, label:"Photograph ready: JPG/JPEG, 10–200 KB, 200×230 px", why:"Size and format band published by NTA; the correction window may not cover a wrong photograph."},
+ {id:"signature", w:8, label:"Scanned signature ready: JPG/JPEG, 4–30 KB, 140×60 px", why:"Same rule as the photograph; a blurry or oversize signature is a re-submission."},
+ {id:"class10", w:8, label:"Class 10 certificate or marksheet", why:"The name and date of birth proof NTA checks the form against."},
+ {id:"class12", w:6, label:"Class 12 marksheet or certificate", why:"Educational qualification details entered in the form."},
+ {id:"grad", w:6, label:"Graduation marksheets, and degree or provisional certificate", why:"Undergraduate academic details; the degree or provisional certificate where applicable."},
+ {id:"category", w:6, conditional:true, label:"Category certificate (SC / ST / OBC-NCL / EWS)", why:"Needed only if you claim a reserved category. OBC-NCL must be on the central list."},
+ {id:"udid", w:4, conditional:true, label:"UDID / disability certificate (PwD / PwBD)", why:"Needed only if you apply under the PwD / PwBD category. PDF, 50–300 KB."}
+];
+
+var FEES = {
+ general:{name:"General", base:1400, extra:700},
+ ews:{name:"Gen-EWS / OBC-NCL", base:1200, extra:600},
+ scst:{name:"SC / ST / Third Gender", base:1100, extra:600},
+ pwd:{name:"PwD / PwBD", base:1000, extra:600},
+ abroad:{name:"Outside India", base:7000, extra:3500}
+};
+
+var state = {};
+ITEMS.forEach(function(it){ state[it.id] = it.conditional ? "na" : "missing"; });
+
+var NOW = Date.now();
+
+function phaseOf(now){
+  if(now < OPENED)  return {tag:"Not open yet", cls:"", sub:"days to registration open"};
+  if(now <= CLOSES) return {tag:"Regular window", cls:"", sub:"days to 11 January 2027, 11:50 pm IST"};
+  if(now <= LATE_CL)return {tag:"Late window · +₹500", cls:"late", sub:"days to the late close, 15 January 2027"};
+  if(now <= CORR_CL)return {tag:"Correction window", cls:"late", sub:"days to the correction close, 18 January 2027"};
+  return {tag:"Registration closed", cls:"closed", sub:"days since 11 January 2027"};
+}
+
+function daysTo(target, now){ return Math.floor((target - now)/DAY); }
+
+/* ---------- 01 clock ---------- */
+function renderClock(){
+  var p = phaseOf(NOW);
+  var target = NOW <= CLOSES ? CLOSES : (NOW <= LATE_CL ? LATE_CL : CORR_CL);
+  var d = daysTo(target, NOW);
+  document.getElementById("bigclock").innerHTML = (d >= 0 ? d : "0") + '<small id="bigsub">' + p.sub + "</small>";
+  var ph = document.getElementById("phase");
+  ph.textContent = p.tag; ph.className = "phase " + p.cls;
+}
+
+/* ---------- 02 checklist ---------- */
+function renderChecklist(){
+  var host = document.getElementById("chk");
+  var html = "";
+  ITEMS.forEach(function(it){
+    html += '<div class="row" data-id="'+it.id+'">'
+      + '<div><div class="lbl">'+it.label+(it.blocker?' <span class="w" style="color:var(--stamp)">· blocker</span>':'')+'</div>'
+      + '<div class="why">'+it.why+'</div>'
+      + '<div class="w">weight '+it.w+'</div></div>'
+      + '<div class="seg" role="group" aria-label="'+it.label+'">'
+      + '<button type="button" data-id="'+it.id+'" data-v="have" aria-pressed="false">Have</button>'
+      + '<button type="button" data-id="'+it.id+'" data-v="missing" aria-pressed="true">Missing</button>'
+      + (it.conditional ? '<button type="button" data-id="'+it.id+'" data-v="na" aria-pressed="true">N/A</button>' : '')
+      + '</div></div>';
+  });
+  host.innerHTML = html;
+  host.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-id]");
+    if(!b) return;
+    state[b.getAttribute("data-id")] = b.getAttribute("data-v");
+    syncSegments(); computeReadiness();
+  });
+  syncSegments(); computeReadiness();
+}
+
+function syncSegments(){
+  ITEMS.forEach(function(it){
+    var row = document.querySelector('.row[data-id="'+it.id+'"]');
+    var val = state[it.id];
+    row.className = "row" + (val === "missing" ? " missing" : (val === "na" ? " na" : ""));
+    row.querySelectorAll("button[data-v]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-v") === val ? "true" : "false");
+    });
+  });
+}
+
+function computeReadiness(){
+  var applicable = 0, satisfied = 0, missingW = 0, missingN = 0, blockers = [];
+  ITEMS.forEach(function(it){
+    if(state[it.id] === "na") return;
+    applicable += it.w;
+    if(state[it.id] === "have") satisfied += it.w;
+    else { missingW += it.w; missingN += 1; if(it.blocker) blockers.push(it); }
+  });
+  var score = applicable ? (100 * satisfied / applicable) : 0;
+  var band, cls;
+  if(blockers.length){ band = "Will fail at step 1"; cls = "bad"; }
+  else if(score >= 100){ band = "Ready to submit"; cls = "ok"; }
+  else if(score >= 90){ band = "Almost ready"; cls = "warn"; }
+  else if(score >= 70){ band = "Not yet"; cls = "warn"; }
+  else { band = "Not ready"; cls = "bad"; }
+
+  var v = document.getElementById("verdict");
+  v.className = "verdict " + cls;
+  var line = "";
+  if(blockers.length){
+    line = "Blocker missing: " + blockers.map(function(b){return b.label;}).join(" · ") + ". Fix this before anything else on the list matters.";
+  } else if(missingN === 0){
+    line = "Every applicable item is ticked. Take the printout after paying — the application number is on it.";
+  } else {
+    line = missingN + " item" + (missingN === 1 ? "" : "s") + " still missing, worth " + missingW + " of " + applicable + " applicable points.";
+  }
+  v.innerHTML = '<div class="tag">'+band+'</div>'
+    + '<div class="score">'+score.toFixed(1)+'<span>/ 100</span></div>'
+    + '<p>'+line+'</p>';
+
+  var arith = "score = 100 × (satisfied weight) ÷ (applicable weight)\n"
+    + "       = 100 × " + satisfied + " ÷ " + applicable + " = " + score.toFixed(2) + "\n"
+    + "weights: " + ITEMS.map(function(it){ return it.w; }).join(" + ") + " = "
+    + ITEMS.reduce(function(a,it){ return a + it.w; }, 0) + "\n"
+    + "applicable = " + applicable + "  ·  marked N/A = "
+    + ITEMS.filter(function(it){ return state[it.id] === "na"; }).length
+    + "  ·  blockers missing = " + blockers.length;
+  document.getElementById("working").textContent = arith;
+}
+
+/* ---------- 03 fee ---------- */
+function computeFee(){
+  var cat = document.getElementById("cat").value;
+  var papers = parseInt(document.getElementById("papers").value, 10);
+  if(isNaN(papers) || papers < 1) papers = 1;
+  if(papers > 5) papers = 5;
+  var f = FEES[cat];
+  var extra = Math.max(0, papers - 2);
+  var late = (NOW > CLOSES && NOW <= LATE_CL) ? 500 : 0;
+  var total = f.base + extra * f.extra + late;
+  var html = ""
+    + '<div class="outrow"><span class="k">Category</span><span class="v">'+f.name+'</span></div>'
+    + '<div class="outrow"><span class="k">Base fee (up to 2 papers)</span><span class="v">₹'+f.base.toLocaleString("en-IN")+'</span></div>'
+    + '<div class="outrow"><span class="k">Extra papers ('+papers+' − 2 = '+extra+') × ₹'+f.extra.toLocaleString("en-IN")+'</span><span class="v">₹'+(extra*f.extra).toLocaleString("en-IN")+'</span></div>'
+    + '<div class="outrow"><span class="k">Late fee (only 12–15 January)</span><span class="v">₹'+late.toLocaleString("en-IN")+'</span></div>'
+    + '<div class="outrow total"><span class="k">Payable today</span><span class="v">₹'+total.toLocaleString("en-IN")+'</span></div>'
+    + '<p class="src">fee = base + max(0, papers − 2) × extra + late = '+f.base+' + '+extra+' × '+f.extra+' + '+late+' = '+total+'. Processing charges and GST are extra.</p>';
+  document.getElementById("feeout").innerHTML = html;
+}
+
+/* ---------- 04 file check ---------- */
+function computeFiles(){
+  var p = parseFloat(document.getElementById("photokb").value);
+  var s = parseFloat(document.getElementById("sigkb").value);
+  function verdict(v, lo, hi){
+    if(isNaN(v)) return '<span class="pill fail">enter a size</span>';
+    if(v < lo) return '<span class="pill fail">too small — min '+lo+' KB</span>';
+    if(v > hi) return '<span class="pill fail">too large — max '+hi+' KB</span>';
+    return '<span class="pill pass">pass</span>';
+  }
+  document.getElementById("fileout").innerHTML =
+      '<div class="outrow"><span class="k">Photograph '+ (isNaN(p)?'':'('+p+' KB)') +' — band 10–200 KB</span><span class="v">'+verdict(p,10,200)+'</span></div>'
+    + '<div class="outrow"><span class="k">Signature '+ (isNaN(s)?'':'('+s+' KB)') +' — band 4–30 KB</span><span class="v">'+verdict(s,4,30)+'</span></div>'
+    + '<p class="src">Check the pixels too: photo 200×230 px, signature 140×60 px, both at 200 DPI, both JPG/JPEG. A 1,000×1,000 px photo inside the KB band can still be rejected for dimensions.</p>';
+}
+
+/* ---------- 05 dates table ---------- */
+var DATES = [
+ ["Registration opens", "21 December 2026", "NTA public notice, 21 Dec 2026 (TOI, 22 Dec 2026)"],
+ ["Last date to submit form and pay fee", "11 January 2027, 11:50 pm", "NTA notice, 21 Dec 2026 (TOI, Jagran Josh, 22 Dec 2026)"],
+ ["Late submission with ₹500 late fee", "12–15 January 2027, 11:50 pm", "NTA notice, 21 Dec 2026 (Adda247, 22 Dec 2026)"],
+ ["Correction window", "16–18 January 2027, 11:50 pm", "NTA notice, 21 Dec 2026 (TOI, 22 Dec 2026)"],
+ ["Exam city intimation slip", "10 February 2027", "NTA notice, 21 Dec 2026 (Adda247, 22 Dec 2026)"],
+ ["Admit card download", "23 February 2027", "NTA notice, 21 Dec 2026 (Adda247, 22 Dec 2026)"],
+ ["Examination begins", "2 March 2027", "NTA notice, 21 Dec 2026 (Education Post, 22 Dec 2026)"],
+ ["Result", "To be notified", "NTA notice, 21 Dec 2026"]
+];
+function renderDates(){
+  document.getElementById("dates").innerHTML = DATES.map(function(r){
+    return "<tr><td>"+r[0]+"</td><td class=\"date\">"+r[1]+"</td><td class=\"src\">"+r[2]+"</td></tr>";
+  }).join("");
+}
+
+/* ---------- 06 documents table ---------- */
+var DOCS = [
+ ["My NTA Profile", "The one-time account every NTA application now runs through", "Created at exams.nta.gov.in", "Careers360, 26 Dec 2026"],
+ ["MeriPehchaan / DigiLocker identity", "Identity verification before the form opens", "Log in with your own DigiLocker, JanParichay or e-Pramaan credentials; name and date of birth must match Class 10", "NTA advisory, 14 Dec 2026"],
+ ["Aadhaar", "Identity and Re-KYC", "Accurate, valid, Re-KYC done through DigiLocker before the form", "NTA advisory, 14 Dec 2026"],
+ ["Photograph", "Uploaded with the form", "JPG/JPEG, 10–200 KB, 200×230 px, 200 DPI, white background, 80% face visible with ears, no mask", "Shiksha, 24 Dec 2026; Careers360, 14 Dec 2026"],
+ ["Signature", "Uploaded with the form", "JPG/JPEG, 4–30 KB, 140×60 px, 200 DPI", "Shiksha, 24 Dec 2026; Careers360, 14 Dec 2026"],
+ ["Class 10 certificate / marksheet", "The name and date of birth proof", "Name and date of birth in the form must match it exactly", "NTA advisory, 14 Dec 2026"],
+ ["Class 12 marksheet / certificate", "Educational qualification", "Entered in the form", "Shiksha, 24 Dec 2026"],
+ ["Graduation marksheets, degree or provisional certificate", "Undergraduate academic details", "Entered in the form; degree or provisional certificate where applicable", "Shiksha, 24 Dec 2026"],
+ ["Category certificate (SC/ST/OBC-NCL/EWS)", "Reservation category", "OBC-NCL must be on the central list; a state-list certificate is filed as General", "Shiksha, 24 Dec 2026; Adda247, 22 Dec 2026"],
+ ["UDID / disability certificate", "PwD / PwBD category", "PDF, 50–300 KB", "Shiksha, 24 Dec 2026"]
+];
+function renderDocs(){
+  document.getElementById("docs").innerHTML = DOCS.map(function(r){
+    return "<tr><td><strong>"+r[0]+"</strong></td><td>"+r[1]+"</td><td class=\"src\">"+r[2]+"</td><td class=\"src\">"+r[3]+"</td></tr>";
+  }).join("");
+}
+
+/* ---------- stamp strip ---------- */
+function renderStrip(){
+  var d = daysTo(CLOSES, NOW);
+  var rows = [
+    ["Opens", "21 Dec 2026"],
+    ["Closes", "11 Jan 2027 · 11:50 pm"],
+    ["Late window", "12–15 Jan · +₹500"],
+    ["Correction", "16–18 Jan"],
+    ["Admit card", "23 Feb 2027"],
+    ["Exam", "2 Mar 2027"],
+    ["Days left", (d >= 0 ? d + " days" : "closed"), true]
+  ];
+  document.getElementById("strip").innerHTML = rows.map(function(r){
+    return '<div><span class="k">'+r[0]+'</span><span class="v'+(r[2]?' hot':'')+'">'+r[1]+'</span></div>';
+  }).join("");
+}
+
+/* ---------- self check ---------- */
+function selfCheck(){
+  var wsum = ITEMS.reduce(function(a,it){ return a + it.w; }, 0);
+  var feeGen3 = FEES.general.base + 1 * FEES.general.extra;
+  var span = Math.floor((CLOSES - OPENED)/DAY);
+  var ok = (wsum === 100) && (feeGen3 === 2100) && (span === 21) && (ITEMS.length === 10);
+  var el = document.getElementById("selfcheck");
+  el.className = "selfcheck" + (ok ? "" : " bad");
+  el.textContent = (ok ? "self-check ✓ " : "self-check ✗ ")
+    + "weights " + ITEMS.map(function(i){return i.w;}).join("+") + " = " + wsum
+    + "  ·  General + 3 papers = 1400 + 700 = ₹" + feeGen3
+    + "  ·  21 Dec → 11 Jan = " + span + " days"
+    + "  ·  items = " + ITEMS.length;
+}
+
+renderStrip(); renderClock(); renderChecklist(); computeFee(); computeFiles(); renderDates(); renderDocs(); selfCheck();
+document.getElementById("cat").addEventListener("change", computeFee);
+document.getElementById("papers").addEventListener("input", computeFee);
+document.getElementById("photokb").addEventListener("input", computeFiles);
+document.getElementById("sigkb").addEventListener("input", computeFiles);
+})();
+</script>
+</body>
+</html>

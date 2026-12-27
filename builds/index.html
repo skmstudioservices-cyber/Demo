@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>CUET PG 2027 closes on 11 January &mdash; is your document set actually ready?</h2><span class="pill">staging</span></div>
+      <p class="concept">CUET PG 2027 registration opened on 21 December 2026 and closes 11 January 2027 at 11:50 pm IST. Ten documents, two of them blockers; a readiness score out of 100, the fee you will pay today, and the days left &mdash; with the arithmetic printed (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/cuet-pg-2027-document-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-08 &middot; hard stop 2027-01-11 (registration closes 11:50 pm IST)</dd></div>
+        <div><dt>Computes</dt><dd>score = 100 &times; (weight of items marked Have) &divide; (weight of items not marked N/A); weights 20 My NTA Profile (blocker) + 20 MeriPehchaan identity &amp; name/DOB match Class 10 (blocker) + 12 Aadhaar Re-KYC + 10 photograph + 8 signature + 8 Class 10 + 6 Class 12 + 6 graduation marksheets + 6 category certificate (N/A if General) + 4 UDID (N/A if not PwD) = 100; any blocker missing forces &ldquo;Will fail at step 1&rdquo;. fee = base[category] + max(0, papers &minus; 2) &times; extra[category] + late (500 only 12&ndash;15 Jan); General 1400/700, Gen-EWS-OBC-NCL 1200/600, SC-ST 1100/600, PwD 1000/600, Outside India 7000/3500. days_left = floor((2027-01-11 23:50 IST &minus; now) / 86,400,000). File band: photo PASS 10&ndash;200 KB, signature PASS 4&ndash;30 KB.</dd></div>
+        <div><dt>Sample</dt><dd>General, 3 papers, run 27 Dec 2026 18:33 IST, all Have except signature (category and UDID N/A): applicable 100 &minus; 6 &minus; 4 = 90, satisfied 90 &minus; 8 = 82, score = 100 &times; 82 &divide; 90 = 91.11 &rarr; prints 91.1/100, &ldquo;Almost ready&rdquo;, 1 item short worth 8 of 90. Fee 1400 + 1 &times; 700 + 0 = &#8377;2,100. Clock 15 days, &ldquo;Regular window&rdquo;. Photo 140 KB pass, signature 18 KB pass. Self-check on load: weights 20+20+12+10+8+8+6+6+6+4 = 100; 1400 + 700 = 2100; 21 Dec 00:00 &rarr; 11 Jan 23:50 = 21 whole days; 10 items.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/cuet-pg-2027-document-checker/">Open build</a>
+        <a href="/builds/tools/cuet-pg-2027-document-checker/spec.md">Spec</a>
+        <a href="/builds/tools/cuet-pg-2027-document-checker/draft.md">Draft</a>
+        <a href="/builds/tools/cuet-pg-2027-document-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>My NTA Profile &mdash; the CUET-PG 2027 deadline clock and readiness check</h2><span class="pill">staging</span></div>
       <p class="concept">My NTA Profile — one registration for every NTA exam, and the CUET-PG 2027 deadline it gates (examstatus)</p>
       <dl>

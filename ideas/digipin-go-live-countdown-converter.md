@@ -58,3 +58,7 @@ DIGIPIN spec (10-character alphanumeric, 4 m × 4 m grid, IIT Hyderabad + NRSC-I
 ## Risk
 
 Low. Do not claim PIN codes are being abolished — DigiPIN is additive; the "phased out" line is one official's view and must be attributed. Never state a domain is available.
+
+## 27 December 2026 — re-scored, skipped on the tie-break
+
+Still 38/45, due 15 January 2027. It lost to the CUET PG 2027 document checker on due date alone. The blocker is unchanged: the official DIGIPIN algorithm and portal API are not confirmed public, so only the countdown half of this idea is buildable today.

@@ -65,3 +65,7 @@ At Delhi on 23 December 2026 visibility at Palam fell from 600 m the previous mo
 What this changes: nothing about the verdict, and everything about the evidence. The 50 m / 300 m split inside one city is the asymmetry the table explains, and it is now on the record with a timestamp. The blocker is still no host site and no public per-airport RVR feed.
 
 Revival held at 7. Window tightened from 62 to 55 days because the fog window closes on 15 February 2027.
+
+## 27 December 2026 — re-scored, skipped on the tie-break
+
+38/45, PARK, due 10 January 2027, window 55 days. It lost to the CUET PG 2027 document checker on due date alone, and the blocker is unchanged: no airportnearme site exists. The fog window runs to 15 February 2027, so there is still time.

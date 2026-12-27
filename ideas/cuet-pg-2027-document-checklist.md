@@ -66,6 +66,17 @@ https://indianexpress.com/article/education/today-news-headlines-for-school-asse
 
 https://app.notion.com/p/439d732a925f810d901ce671bcb61de1
 
+
+## 27 December 2026 — BUILT
+
+The window was open, so the parked record became a build. Shipped to the staging hub as `builds/tools/cuet-pg-2027-document-checker/` (index.html, spec.md, draft.md, meta.json) and to `designs/layouts/cuet-pg-2027-document-checker/`.
+
+- Hub: https://skm-lab.pages.dev/builds/tools/cuet-pg-2027-document-checker/
+- Close date confirmed: **11 January 2027, 11:50 pm IST** (NTA notice of 21 December 2026; Times of India, Jagran Josh, 22 December 2026). The 22 December report the card was written from gave only the exam start; the deadline is now sourced.
+- The failure point moved to step 1: registration runs through a one-time **My NTA Profile** verified through MeriPehchaan / DigiLocker / APAAR (NTA advisory, 14 December 2026; Careers360, 26 December 2026).
+- What it computes: readiness score out of 100 on ten weighted documents (two blockers), the fee by category and paper count, the days left, and a photograph / signature file-size pass.
+- Publish by 8 January 2027, hard stop 11 January 2027.
+
 ---
 
 *Filed by Newsjack Radar on 26 December 2026. A parked idea is not a discarded idea; the record is the asset.*
