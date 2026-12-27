@@ -61,3 +61,7 @@ Right idea, wrong month. The routine is the query and it does not exist yet; bui
 ## 27 December 2026 — re-scored, skipped on the tie-break
 
 38/45, due 27 February 2027, window 90 days. It lost on due date alone to the CUET PG 2027 document checker. The window is long; build it in January.
+
+## 28 December 2026 — re-scored, skipped on the tie-break
+
+38/45, Draft, due 27 February 2027, window 90 days. It lost to the golden-hour board (also 38/45, due 30 December 2026) on due date alone. The window is long; build it in January.

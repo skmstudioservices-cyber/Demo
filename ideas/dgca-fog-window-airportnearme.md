@@ -69,3 +69,7 @@ Revival held at 7. Window tightened from 62 to 55 days because the fog window cl
 ## 27 December 2026 — re-scored, skipped on the tie-break
 
 38/45, PARK, due 10 January 2027, window 55 days. It lost to the CUET PG 2027 document checker on due date alone, and the blocker is unchanged: no airportnearme site exists. The fog window runs to 15 February 2027, so there is still time.
+
+## 28 December 2026 — re-scored, skipped on the tie-break
+
+38/45, PARK, due 10 January 2027, window 55 days. It lost to the golden-hour board (also 38/45, due 30 December 2026) on due date alone. The blocker is unchanged: no airportnearme host site and no public per-airport RVR feed. The fog window runs to 15 February 2027.

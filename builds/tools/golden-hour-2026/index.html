@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Cyber crime police station near me | What the first hour actually recovers</title>
 <meta name="description" content="Rs 92.5 crore was siphoned from Bank of Maharashtra accounts and Rs 2.5 crore came back. Enter your debit time and amount to see where your case sits on the same arithmetic.">
 <style>
@@ -12,12 +13,13 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    font:16px/1.6 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
   .wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}
   header{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:24px}
   .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
-  h2{font-size:20px;margin:36px 0 10px;letter-spacing:-.01em}
+  h1,h2{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:700}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+  h2{font-size:21px;margin:36px 0 10px;letter-spacing:-.01em}
   p{margin:0 0 14px}
   .lede{font-size:18px;color:#2b3340}
   .big{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 8px}
@@ -33,6 +35,14 @@
   .out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
   .out .line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e7eaf0;font-variant-numeric:tabular-nums}
   .out .line:last-child{border-bottom:0;font-weight:700}
+  .out .line span:last-child,.working,.num{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .working{margin:12px 0 0;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+  .selfcheck{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--green);margin:0 0 10px}
+  .selfcheck.bad{color:var(--red)}
+  details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+  summary{font-weight:650;cursor:pointer}
+  details p{margin:8px 0 0;font-size:14px;color:#2b3340}
+  @media (prefers-color-scheme:dark){.working,details{background:#1a1f26} details p{color:#c3cad6}}
   .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
   .p1{background:#fdecea;color:var(--red)} .p2{background:#fff4e0;color:var(--amber)} .p3{background:#e8f2ec;color:var(--green)}
   table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 6px;background:#fff}
@@ -112,7 +122,15 @@
 </div>
 <p class="src" style="margin-top:12px">The fourth door is your district cyber cell, and it varies by district. That is a page per district, not a paragraph — see the cyber-cell finder on policestationsnearme.</p>
 
+<h2>FAQ</h2>
+<details><summary>How much of the ₹92.5 crore has come back?</summary><p>₹2.5 crore, per Pune Police on 20 December 2026. ₹9 crore has been traced and frozen.</p></details>
+<details><summary>What is the difference between frozen and returned?</summary><p>Frozen means the receiving bank is holding the money on instruction. Returned means it is back in the original account. The police statement gives the frozen figure and the returned figure separately.</p></details>
+<details><summary>Which accounts were hit?</summary><p>A BCCI account (₹3.5 crore) and funds linked to Maharashtra's Mukhya Mantri Gram Sadak Yojana (₹88 crore), per Indian Express on 20 December 2026.</p></details>
+<details><summary>Where do I report a fraudulent debit?</summary><p>1930, cybercrime.gov.in, and your bank in writing. The district cyber cell is a fourth route that depends on where you live.</p></details>
+<details><summary>Is 2.7% the recovery rate for cyber-fraud in India?</summary><p>No. It is the rate in this one case as reported on 20 December 2026. No national rate is being claimed here.</p></details>
+
 <footer>
+  <p id="selfcheck" class="selfcheck"></p>
   Built by SKM Studio Network, 21 December 2026. Every figure carries a source and a date. Nothing here is legal, financial or recovery advice.
 </footer>
 </div>
@@ -161,6 +179,7 @@ function render(){
     '<div class="line"><span>Your amount</span><span>' + inr(amt) + '</span></div>' +
     '<div class="line"><span>Traced at this case\u2019s 9.73%</span><span>' + inr(amt*TRACE) + '</span></div>' +
     '<div class="line"><span>Returned at this case\u2019s 2.70%</span><span>' + inr(amt*RATE) + '</span></div>' +
+    '<p class="working">printed working: ' + inr(amt) + ' \u00d7 9 \u00f7 92.5 = ' + inr(amt*TRACE) + ' traced &nbsp;|&nbsp; ' + inr(amt) + ' \u00d7 2.5 \u00f7 92.5 = ' + inr(amt*RATE) + ' returned</p>' +
     '<p class="src" style="margin:12px 0 0">' + s.text + '</p>';
 }
 
@@ -174,6 +193,16 @@ document.getElementById('amt').addEventListener('input', render);
   document.getElementById('when').value =
     d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
   render();
+})();
+
+// self-check on load: the ratios the page prints must come from the police figures
+(function(){
+  const el = document.getElementById('selfcheck');
+  const a = Math.round(9/92.5*10000)/100, b = Math.round(2.5/92.5*10000)/100;
+  const t = Math.round(50000*TRACE), r = Math.round(50000*RATE);
+  const ok = a === 9.73 && b === 2.70 && t === 4865 && r === 1351 && Math.abs(RATE - 0.027027027) < 1e-6;
+  el.className = 'selfcheck' + (ok ? '' : ' bad');
+  el.textContent = 'Self-check: 9 \u00f7 92.5 = ' + a.toFixed(2) + '%, 2.5 \u00f7 92.5 = ' + b.toFixed(2) + '%, \u20b950,000 \u2192 \u20b9' + t.toLocaleString('en-IN') + ' traced / \u20b9' + r.toLocaleString('en-IN') + ' returned \u2014 ' + (ok ? 'PASS' : 'FAIL');
 })();
 </script>
 </body>

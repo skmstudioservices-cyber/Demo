@@ -1,8 +1,9 @@
 # Build spec — The golden hour: ₹92.5 crore gone, ₹2.5 crore back
 
 **Concept:** The first-60-minutes board for an Indian cyber-fraud debit.
-**Host:** policestationsnearme (cyber-cell layer) · **Tier:** T0 breaking, decaying into T4 · **Window:** 10 days
-**Due date:** 24 December 2026 · **Assignee:** Big Boss · **Score:** 37/45
+**Host:** policestationsnearme (cyber-cell layer) · **Tier:** T0 breaking, decaying into T4 · **Window:** 7 days
+**Due date:** 30 December 2026 · **Assignee:** Big Boss · **Score:** 38/45
+**Filed:** `builds/tools/golden-hour-2026/` · **Hub:** https://skm-lab.pages.dev/builds/tools/golden-hour-2026/ · **Design:** `designs/layouts/golden-hour-2026/`
 **Source trend:** https://www.thehindu.com/news/top-news-of-the-day-december-20-2026/article71838097.ece (20 Dec 2026)
 
 ## The one-line pitch
@@ -45,9 +46,24 @@ Pune Police say ₹92.5 crore left Bank of Maharashtra accounts between 14 and 1
 - The cyber cell finder build (BUILD NEXT, card 43dd732a925f8117a029ef40e74754b2)
 - Caseclock — the cyber-fraud claim tracker (PARK, card 43dd732a925f813baec7e5a5d3067f32)
 
-## Outreach list
+## Outreach list (named)
 
-- Pune-based local news desks covering the Bank of Maharashtra case (they need the recovery percentage; nobody has printed it).
-- Consumer-tech and personal-finance newsletters that cover UPI fraud (the 2.7% is a clean, quotable stat).
-- District cyber-cell social accounts — they repost practical boards.
-- One personal-finance YouTube channel per language, for the Reels cut of the clock.
+Each row is a named target and the one sentence it would take.
+
+| Target | Why it would care | The sentence |
+|---|---|---|
+| The Hindu — the reporter on the 20 Dec top-news story | published the ₹92.5 crore and ₹9 crore figures first | "₹9 crore of ₹92.5 crore was traced and ₹2.5 crore returned — 2.7%; here is what that ratio means for a ₹50,000 debit." |
+| Indian Express — Pune edition | published the account break-up (BCCI ₹3.5 crore, MMGSY ₹88 crore) on 20 Dec | "The account break-up you reported implies a 2.7% return rate; the board applies it to any amount." |
+| Times of India — Pune | ran the live blog carrying the frozen and returned figures | "Your frozen-vs-returned numbers are the page's three-stage table." |
+| Sakal (Marathi, Pune) | the affected accounts are in Pune; Marathi readers are the account holders | "पुण्यातील 92.5 कोटी रुपयांपैकी 2.5 कोटी परत — पहिल्या तासाचा हिशेब." |
+| Lokmat (Marathi) | same reach, same city | same Marathi line |
+| Maharashtra Times (Marathi, Pune) | same | same Marathi line |
+| The Ken | writes consumer-facing explainers on money mechanics | "The three stages of a fraudulent debit — traced, frozen, returned — with this case's numbers." |
+| Mint (LiveMint) personal finance | runs "money deducted from bank account" explainers | "The first hour is the only hour with a number attached: 2.7% returned in this case." |
+| ETtech | covers cyber-fraud policy and 1930/cybercrime.gov.in process | "The board is the process page: 1930, the portal reference number, the written complaint." |
+| r/pune and r/India (Reddit) | city subreddit where the case is being discussed | "Board: enter your debit time and amount; it prints the arithmetic, not advice." |
+| r/personalfinanceindia | the "money deducted, what do I do" question set | same post, FAQ-first |
+| One personal-finance YouTube channel per language (Hindi, Marathi, Tamil) | the Reels cut of the clock is a 30-second screen recording | "₹50,000 debited 6 hours ago → ₹4,865 traced at this case's rate." |
+| District cyber-cell accounts (Pune city, Pimpri-Chinchwad) | they repost practical complaint boards | "Share the three doors and the clock." |
+
+Not contacted: any outlet that would ask for the bank's internal details or a named individual's conduct — the page reports police figures only, attributed and dated.

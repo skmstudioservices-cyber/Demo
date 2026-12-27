@@ -68,3 +68,7 @@ The arithmetic is good and the shape is reusable, but there is no measured deman
 ## 27 December 2026 — re-scored, skipped on the window
 
 The highest-scored Draft card in the Pipeline this run (40/45, PARK, T0, window 10 days, no due date set). It was skipped because the trend is the 4 December 2026 RBI decision and its 10-day window closed on 14 December 2026. The score was fine; the calendar was not. Revisit when the next MPC date is announced.
+
+## 28 December 2026 — re-scored, skipped on the tie-break
+
+40/45, PARK, no due date. Still skipped: the trend is the 4 December 2026 RBI MPC and its 10-day window closed on 14 December 2026. It remains one of the highest-scored Draft cards in the Pipeline and is still not buildable.

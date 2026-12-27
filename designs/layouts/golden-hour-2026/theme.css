@@ -1,0 +1,57 @@
+:root{
+    --ink:#12161c; --muted:#5a6472; --line:#dfe3e9; --bg:#f7f8fa;
+    --red:#b3261e; --amber:#9a6700; --green:#1c6b3f; --blue:#1f4e8c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:24px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1,h2{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:700}
+  h1{font-size:clamp(28px,4.6vw,42px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.02em}
+  h2{font-size:21px;margin:36px 0 10px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .lede{font-size:18px;color:#2b3340}
+  .big{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 8px}
+  .stat{flex:1 1 200px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stat .n{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px}
+  .n.gone{color:var(--red)} .n.back{color:var(--green)} .n.pct{color:var(--blue)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+  label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin:0 0 6px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #c6ccd6;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+  .row{display:flex;flex-wrap:wrap;gap:14px}
+  .row>div{flex:1 1 190px}
+  .out{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .out .line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e7eaf0;font-variant-numeric:tabular-nums}
+  .out .line:last-child{border-bottom:0;font-weight:700}
+  .out .line span:last-child,.working,.num{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .working{margin:12px 0 0;font-size:13px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+  .selfcheck{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:12px;color:var(--green);margin:0 0 10px}
+  .selfcheck.bad{color:var(--red)}
+  details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+  summary{font-weight:650;cursor:pointer}
+  details p{margin:8px 0 0;font-size:14px;color:#2b3340}
+  @media (prefers-color-scheme:dark){.working,details{background:#1a1f26} details p{color:#c3cad6}}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+  .p1{background:#fdecea;color:var(--red)} .p2{background:#fff4e0;color:var(--amber)} .p3{background:#e8f2ec;color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 6px;background:#fff}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef1f5;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#46505f}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .src{font-size:12px;color:var(--muted);margin-top:4px}
+  .doors{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .door{flex:1 1 220px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px}
+  .door b{display:block;font-size:15px}
+  .door span{font-size:13px;color:var(--muted)}
+  .note{background:#fffbe6;border:1px solid #f0e2a8;border-radius:8px;padding:14px;font-size:14px;margin:16px 0}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  a{color:var(--blue)}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e8eaee;--muted:#9aa4b2;--line:#2c333d;--bg:#12161c}
+    .card,.stat,table,.door{background:#1a1f26}
+    th{background:#232a33;color:#c3cad6}
+    input,select{background:#1a1f26;color:#e8eaee;border-color:#3a434f}
+    .note{background:#2a2413;border-color:#4a3f1a}
+  }
