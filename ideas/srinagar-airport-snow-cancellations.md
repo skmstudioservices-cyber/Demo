@@ -2,7 +2,7 @@
 
 **Verdict:** WEAK · **Original score:** 22/45 · **Revival:** 4/10 · **Tier:** T0 · **Window:** 2 days
 **Notion card:** https://app.notion.com/p/441d732a925f81e5b2a5cc31d1aa0cf1
-**Source trend:** https://www.aajtak.in/india/news/story/kashmir-snowfall-christmas-srinagar-jammu-highway-closed-flights-cancelled-ntc-aktw-rpti-2730660-2026-12-25 (2026-12-25)
+**Source trend:** https://www.aajtak.in/india/news/story/kashmir-snowfall-christmas-srinagar-jammu-highway-closed-flights-cancelled-ntc-aktw-rpti-2730660-2026-12-25
 
 ## Where it would live
 
@@ -24,15 +24,11 @@ Nothing. The nearest portfolio money page - the Srinagar fog-hotel board - has n
 
 ## Pros
 
-- A clear, answerable question ('srinagar airport open today') on a day when the answer is no
-- Public sources: AajTak, ANI, the airport and the airline
+["A clear, answerable question ('srinagar airport open today') on a day when the answer is no", 'Public sources: AajTak, ANI, the airport and the airline']
 
 ## Cons
 
-- Window of about 2 days; the page is stale by the weekend
-- No airport host, and the same niche already has an NH-44 card in this run
-- No data feed - every row is a manual quote
-- No purchase intent
+['Window of about 2 days; the page is stale by the weekend', 'No airport host, and the same niche already has an NH-44 card in this run', 'No data feed - every row is a manual quote', 'No purchase intent']
 
 ## The fix
 
@@ -42,7 +38,9 @@ Do not build a page per event. Build one 'is my airport open today' board coveri
 
 A row template for an 'is my airport open today' board - airport, date, cancelled or diverted, airline, source, last updated.
 
-**Revisit after:** 2027-11-01
+## Revisit after
+
+2027-11-01
 
 ## Keywords
 
@@ -50,18 +48,8 @@ srinagar airport flights cancelled today | srinagar airport open today | srinaga
 
 ## Data needed
 
-AajTak 25 Dec 2026 14:44 IST: all flights to and from Srinagar airport cancelled; Lokmat/ANI 25 Dec 2026 14:41 IST: Mumbai-Srinagar flight diverted back to Mumbai; Kulgam police travel advisory; IMD J&K forecast.
+Srinagar airport flight operations update for 27 Dec 2026 (Greater Kashmir 26 Dec 23:35 IST; India Today 27 Dec 05:19 IST; Kashmir Life; JK Media): all flights up to 11:00 cancelled; flights after 17:00 on hold; 11:00-17:00 runway maintenance window. Cancelled: IndiGo 6E 877/6249, 6E 5304/527; Air India AI 3427/3428, AI 3365/3366, AI 1709/1811; Air India Express IX 1012/1037, IX 1980/1017; Akasa QP 1121/1122. 26 Dec: about 40 flights and 16 train services cancelled (NDTV 26 Dec); two special trains Srinagar-Katra (9:30 am, noon) and one Katra-New Delhi (2 pm). IMD: unsettled weather till Sunday evening, improvement likely from 29 Dec.
 
 ## Risk
 
 Low. Quote the airport and the airline; never state a flight will operate; no speculation about stranded passengers.
-
----
-
-*Revival score 4/10 — 4 - a two-day weather event with no airport host and no data feed; it is only worth anything as one row inside a wider 'is my airport open today' board covering Srinagar, Leh and the fog airports.*
-
-## Refreshed 26 December 2026 — the second cancelled day, and the line not to cross
-
-Srinagar airport had a second consecutive day with no flights (Business Standard, 26 Dec 2026, 10:04 IST) and the Vaishno Devi yatra was temporarily suspended with pilgrims held at Katra (Times of India live blog, 26 Dec 2026). The same day, seven people died in two weather incidents in Jammu and Kashmir — an avalanche at Bandipora and a boulder on the Jammu-Srinagar highway (News9live, 26 Dec 2026).
-
-That is the line: deaths and disasters are off-limits, so the page can never be built on this day. Revival held at 4. The only honest form remains one row inside a wider 'is my airport open today' board, with no incident framing.

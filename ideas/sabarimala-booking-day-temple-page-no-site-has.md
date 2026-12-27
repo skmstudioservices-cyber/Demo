@@ -1,7 +1,8 @@
 # Sabarimala's 10,000-search booking day and the temple page no portfolio site has (templesnearme)
 
-**Verdict given:** WEAK · **Notion score:** 22/45 · **Revival score:** 3/10
-**Tier:** T3 · **Type:** Portfolio asset · **Pipeline status:** Draft · **Window when proposed:** 40 days
+**Verdict:** WEAK · **Original score:** 32/45 · **Revival:** 6/10 · **Tier:** T3 · **Window:** 25 days
+**Notion card:** https://app.notion.com/p/42ed732a925f818aac06c60754900710
+**Source trend:** https://english.mathrubhumi.com/news/kerala/sabarimala-makaravilakku-online-bookings-to-be-cut-darshan-for-only-30000-people-on-january-14-y8lf595a
 
 ## Where it would live
 
@@ -15,65 +16,40 @@ On 6 December 2026 'Sabarimala Online Booking' was a new entrant in Google Trend
 
 Nothing worth building as a page. The honest version is a single 'book darshan at these temples' row on templesnearme city pages that links out to each temple's official portal with a last-checked date. 3 hours, and it is a link list, not an asset.
 
-**Effort:** about 3 hours.
+**Effort:** 3 hours.
 
-## How it makes money
+## How it earns
 
 templesnearme city pages. No paid offer exists on the site; display revenue at best. No affiliate path exists because the booking itself is free and state-run.
 
 ## Pros
 
-- The query is large, dated and repeats every year, so the shape is at least predictable
-- A dated outbound link table is cheap and cannot be wrong if every row carries a last-checked date
-- It would give templesnearme its first non-map page shape
+['The query is large, dated and repeats every year, so the shape is at least predictable', 'A dated outbound link table is cheap and cannot be wrong if every row carries a last-checked date', 'It would give templesnearme its first non-map page shape']
 
 ## Cons
 
-- The searcher needs the board's portal, not a temple map - the site cannot intercept the booking
-- templesnearme has no measurable Search Console footprint, so there is no evidence of any traffic to build on
-- Religious subject matter sits close to the brand-safety line even when the content is purely transactional
-- The booking portal is a single national destination, which is exactly the 'single national answer' the portfolio says to avoid
+["The searcher needs the board's portal, not a temple map - the site cannot intercept the booking", 'templesnearme has no measurable Search Console footprint, so there is no evidence of any traffic to build on', 'Religious subject matter sits close to the brand-safety line even when the content is purely transactional', "The booking portal is a single national destination, which is exactly the 'single national answer' the portfolio says to avoid"]
 
-## The fix - what would make it worth building
+## The fix
 
 Stop trying to serve the booking. Serve the one thing a map can do: 'which temples near me take an online darshan booking, and what is the official link'. That is a reference table, not a page, and it belongs inside templesnearme's city template rather than as its own URL.
 
-## If it ships as a tool instead
+## Reuse as
 
 A reference table inside the templesnearme city template: temple name, city, whether online booking exists, official portal link, last-checked date. No commentary, no ritual content.
 
-## Revisit
+## Revisit after
 
 2027-10-15 - one month before the next Mandala season, and only if templesnearme has recorded any Search Console impressions by then.
 
 ## Keywords
 
-sabarimala online booking | sabarimala darshan booking | sabarimala virtual queue | temples near me. Demand evidence: Google Trends India, 6 Dec 2026, 'Sabarimala Online Booking' 10,000+ searches, new that day - third-party aggregation of Google's rounded band.
+sabarimala online booking | sabarimala virtual queue booking | sabarimala darshan booking 2027 | makaravilakku darshan booking | sabarimala temple opening date | sabarimala spot booking stopped
 
 ## Data needed
 
-The official booking portal and season dates must be read from the temple board's own site. Nothing in this run verified a season date, so none is asserted anywhere in the record.
+Travancore Devaswom Board, reported 26 Dec 2026 (Economic Times, ABP Live, LiveChennai, The Bharath News): spot booking discontinued from 25 Dec 2026 on Kerala High Court directions; Virtual-Q compulsory; temple closes after Mandala Pooja 27 Dec, reopens 30 Dec 5 pm; Virtual-Q free at sabarimalaonline.org; slots at 10 am and 10 pm; phase 1 opened 26 Dec 10 am (30 Dec-9 Jan + half the 10-14 Jan quota), phase 2 on 4 Jan 2027 10 am; caps 30 Dec 30,000; 10 Jan 70,000; 11 Jan 60,000; 12 Jan 50,000; 13 Jan 40,000; 14 Jan 30,000; 24,000 spot slots (18,000 Nilackal-Pamba, 4,000 Erumeli, 2,000 Vandiperiyar-Sathram) moved online; 66,000 slots for 31 Dec-9 Jan reported booked. Google Trends India 'Sabarimala online booking' 200,000+ searches, +400% (Trendomap, 26 Dec 2026, third-party).
 
 ## Risk
 
 Religious subject matter. Brand safety forbids religious controversy; a booking link is not controversy, but the page must stay purely transactional - no commentary on ritual, belief or access disputes. Owner review before any build.
-
-## Source trend
-
-https://www.48hrstrends.com/India (2026-12-06)
-
-## Pipeline
-
-Notion card: https://app.notion.com/p/42ed732a925f818aac06c60754900710
-
-## Re-score — 9 December 2026 (12:05 IST run)
-
-**22/45 to 24/45, still WEAK.** 'sabarimala' and 'sabarimala booking' both sat inside India's Google Trends top 50 on 9 December 2026 (in.trend-calendar.com, 11:45 IST). The score moves only because the trend evidence is now dated rather than inferred. The cons are unchanged and decisive: no portfolio site owns the Kerala Devaswom booking system, and the strongest version of this idea is already a separate card — Sabarimala 41-day clock at BUILD NEXT 36/45 — which is the one to build.
-
-## Refreshed 23 December 2026 — the 16-day slot ladder
-
-The Travancore Devaswom Board, with Kerala High Court approval, cut the Makaravilakku ladder: 30,000 darshan slots on 14 January, 70,000 on 10 January, stepping down by 10,000 a day in between. Booking for 30 December to 14 January opens on 26 December 2026 at 10:00, and a second phase for 10-14 January opens on 4 January 2027 at 10:00. Spot booking stops on 25 December and stays suspended through the season; the temple reopens at 5 pm on 30 December and the season closes on 20 January 2027. (Mathrubhumi, 23 Dec 2026, 15:50 IST; ETV Bharat, 22 Dec 2026, 19:45 IST; LiveChennai, 23 Dec 2026.)
-
-Two caveats the page must carry: the published ladders disagree on 12-13 January (50,000/40,000 in two reports, 40,000/30,000 in another), and Drik Panchang gives Makaravilakku on 15 January where the board's schedule and every news report give 14 January.
-
-Score raised 22 to 31, revival 3 to 5. Still no measured demand on templesnearme, so it stays parked — but the shape is annual and now has a dated spine.
