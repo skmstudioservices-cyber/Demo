@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>My NTA Profile — the CUET-PG 2027 deadline clock and readiness check</title>
+<meta name="description" content="NTA's My NTA Profile is one registration for every NTA exam. See the CUET-PG 2027 deadline clock, the ₹500 late-fee window, and your own profile readiness score out of 100.">
+<style>
+:root{
+  --paper:#f5f2ea; --surface:#fffdf7; --surface-2:#ece7d9; --ink:#16181c; --dim:#5f6470;
+  --rule:#dcd6c6; --rule-2:#c6beaa;
+  --signal:#c2410c; --signal-soft:#f7e3d7;
+  --teal:#0f6b6b; --teal-soft:#dcecea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Segoe UI",Candara,Optima,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#121417; --surface:#1b1e22; --surface-2:#23272c; --ink:#efeae0; --dim:#9aa0a8;
+    --rule:#2c3138; --rule-2:#3a4048;
+    --signal:#e0703f; --signal-soft:#33221a;
+    --teal:#5fb8b0; --teal-soft:#16302f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:radial-gradient(var(--rule) 1px,transparent 1px);
+  background-size:22px 22px;}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--signal)}
+.staging{background:var(--signal-soft);border-bottom:1px solid var(--rule-2);color:var(--signal);
+  font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:9px 20px;text-align:center}
+header{padding:42px 0 24px}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.07;margin:0 0 16px;letter-spacing:-.015em;font-weight:600}
+.lede{font-size:1.05rem;max-width:66ch;margin:0 0 20px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px}
+.stamp{font:600 9.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--rule-2);padding:6px 9px;border-radius:2px;background:var(--surface)}
+.stamp b{color:var(--ink)}
+section{margin:36px 0 0}
+.sec-label{display:flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.sec-label::before{content:"";width:7px;height:7px;background:var(--signal);border-radius:50%}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.15;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.small{font-size:.86rem;color:var(--dim)}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);overflow:hidden}
+.clock>div{padding:18px 18px 16px;border-right:1px solid var(--rule)}
+.clock>div:last-child{border-right:0}
+.clock .lbl{font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.clock .big{font:600 clamp(1.7rem,4vw,2.3rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.clock .big.warn{color:var(--signal)}
+.clock .unit{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:4px}
+.clock .sub{font-size:.8rem;color:var(--dim);margin-top:7px}
+
+/* input row */
+.datebar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
+.datebar label{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.datebar input[type=date]{font:600 14px/1 var(--mono);padding:8px 10px;border:1px solid var(--rule-2);
+  border-radius:2px;background:var(--surface);color:var(--ink)}
+.datebar button{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;
+  border:1px solid var(--rule-2);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+.datebar button:hover{background:var(--ink);color:var(--paper)}
+.band{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border-radius:2px;background:var(--signal-soft);color:var(--signal)}
+.band.ok{background:var(--teal-soft);color:var(--teal)}
+
+/* two-column is / is not */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);padding:16px 18px}
+.card h3{font:600 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px;color:var(--dim)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:0 0 7px}
+.card.is{border-top:3px solid var(--teal)}
+.card.isnt{border-top:3px solid var(--signal)}
+
+/* readiness */
+.check-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.check{border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);padding:6px 0}
+.check label{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:11px 16px;border-bottom:1px solid var(--rule);cursor:pointer}
+.check label:last-child{border-bottom:0}
+.check input{margin:4px 0 0;accent-color:var(--signal)}
+.check .txt{font-size:.94rem}
+.check .txt small{display:block;color:var(--dim);font-size:.8rem;margin-top:2px}
+.check .wt{font:600 11px/1.4 var(--mono);color:var(--signal);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scorebox{border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);padding:18px}
+.scorebox .big{font:600 clamp(2.4rem,6vw,3.2rem)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.scorebox .big span{font-size:.34em;color:var(--dim)}
+.bar{height:12px;background:var(--surface-2);border:1px solid var(--rule-2);border-radius:2px;margin:12px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--signal);transition:width .25s}
+.verdict{font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.verdict.ready{color:var(--teal)}
+.verdict.risk{color:var(--signal)}
+.brk{margin:12px 0 0;font:12px/1.7 var(--mono);color:var(--dim);font-variant-numeric:tabular-nums;word-break:break-word}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule-2);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:600 9.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--surface-2);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.past td{color:var(--dim)}
+tr.next td{background:var(--signal-soft)}
+code{font:12.5px/1.5 var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:2px}
+
+/* formula */
+.formula{border:1px solid var(--rule-2);border-left:3px solid var(--signal);background:var(--surface);border-radius:3px;padding:14px 16px;font:13px/1.8 var(--mono);font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* self-check */
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);padding:11px 13px;font:12px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+.chk .pass{color:var(--teal);font-weight:700}
+.chk .fail{color:var(--signal);font-weight:700}
+
+/* faq */
+details{border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;font-size:.94rem}
+
+/* sources */
+.sources{font-size:.82rem;color:var(--dim);line-height:1.7}
+.sources li{margin-bottom:4px}
+
+footer{border-top:1px solid var(--rule-2);margin-top:38px;padding-top:16px;color:var(--dim);font-size:.84rem}
+footer a{color:var(--signal);text-decoration:none}
+@media (max-width:640px){
+  .clock{grid-template-columns:1fr}
+  .clock>div{border-right:0;border-bottom:1px solid var(--rule)}
+  .clock>div:last-child{border-bottom:0}
+  .two,.check-grid,.checks{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="staging">Staging build &middot; not indexed &middot; examstatus &middot; target /cuet-pg-2027/nta-profile/</div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">examstatus &middot; CUET-PG 2027 &middot; NTA registration</p>
+  <h1>My NTA Profile: one registration, and the 15 days it gates</h1>
+  <p class="lede">NTA's notice of 24 December 2026 opens a single profile for every NTA exam. It is <b>not</b> the application. The CUET-PG 2027 form it feeds closes on 11 January 2027 at 11:50 pm. Check the clock, then check your five readiness items.</p>
+  <div class="stamps">
+    <span class="stamp">Notice <b>24 Dec 2026</b></span>
+    <span class="stamp">Registration opened <b>21 Dec 2026</b></span>
+    <span class="stamp">Deadline <b>11 Jan 2027, 11:50 pm</b></span>
+    <span class="stamp">Late fee <b>₹500</b></span>
+    <span class="stamp">Exam from <b>2 Mar 2027</b></span>
+  </div>
+</header>
+
+<section>
+  <p class="sec-label">The clock</p>
+  <div class="clock">
+    <div>
+      <p class="lbl">Days to the CUET-PG 2027 deadline</p>
+      <p class="big" id="c-deadline">–</p>
+      <p class="sub">11 January 2027, 11:50 pm IST</p>
+    </div>
+    <div>
+      <p class="lbl">Days to the dashboard's 7-day flag</p>
+      <p class="big" id="c-flag">–</p>
+      <p class="sub">NTA's dashboard flags a deadline within 7 days &rarr; 4 Jan 2027</p>
+    </div>
+    <div>
+      <p class="lbl">Days to the exam start</p>
+      <p class="big" id="c-exam">–</p>
+      <p class="sub">2 March 2027 onwards (tentative)</p>
+    </div>
+  </div>
+  <div class="datebar">
+    <label for="today">Read as of</label>
+    <input type="date" id="today">
+    <button type="button" id="reset">Use today's date</button>
+    <span class="band" id="band">–</span>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label">What it is, and what it is not</p>
+  <div class="two">
+    <div class="card is">
+      <h3>My NTA Profile is</h3>
+      <ul>
+        <li>One candidate account, created once at <code>exams.nta.gov.in</code>.</li>
+        <li>Verified by mobile OTP (Indian candidates and NRIs with Aadhaar) or email OTP (NRI without Aadhaar, OCI, foreign candidates).</li>
+        <li>Details entered exactly as on a government-issued ID.</li>
+        <li>A dashboard that lists the exams you are eligible for, what is open, and deadlines within 7 days.</li>
+        <li>Pre-filled into each exam form you then open.</li>
+      </ul>
+    </div>
+    <div class="card isnt">
+      <h3>My NTA Profile is not</h3>
+      <ul>
+        <li>The exam application. You still submit a separate form and pay the fee for each exam.</li>
+        <li>A guarantee of eligibility &mdash; each exam's own information bulletin still applies.</li>
+        <li>Migrated from existing JEE Main 2027 session-1 applications (NTA says they are not moved).</li>
+        <li>Stated as compulsory for NEET-UG 2027 &mdash; the notice says candidates are <i>advised</i>.</li>
+        <li>Open to correction by any published route &mdash; NTA has not said how to fix a submitted profile.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label">Your readiness score, out of 100</p>
+  <h2>Tick what is already true</h2>
+  <div class="check-grid">
+    <div class="check" id="checklist">
+      <label><input type="checkbox" data-w="30"><span class="txt">My NTA Profile is created and shows <b>Done</b><small>Profile, not application.</small></span><span class="wt">30</span></label>
+      <label><input type="checkbox" data-w="25"><span class="txt">Name and date of birth match my government ID exactly<small>The notice asks for details "exactly as per government identity".</small></span><span class="wt">25</span></label>
+      <label><input type="checkbox" data-w="15"><span class="txt">The mobile number is one I or my parents will keep for years<small>Not a school, coaching centre or cyber-cafe number.</small></span><span class="wt">15</span></label>
+      <label><input type="checkbox" data-w="15"><span class="txt">The Aadhaar-linked mobile is active (or the email you check)<small>Indian / NRI with Aadhaar: mobile. NRI without Aadhaar, OCI, foreign: email.</small></span><span class="wt">15</span></label>
+      <label><input type="checkbox" data-w="15"><span class="txt">The separate CUET-PG 2027 application is submitted and the fee paid<small>A completed profile alone does not register you.</small></span><span class="wt">15</span></label>
+    </div>
+    <div class="scorebox">
+      <p class="lbl" style="font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px">Readiness score</p>
+      <p class="big"><span id="score">0</span><span>/100</span></p>
+      <div class="bar"><i id="bar" style="width:0%"></i></div>
+      <p class="verdict risk" id="verdict">Not ready</p>
+      <p class="brk" id="breakdown">R = 0</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label">The dated schedule</p>
+  <h2>CUET-PG 2027 milestones, each with the days left</h2>
+  <div class="tw">
+    <table id="schedule">
+      <thead><tr><th>Milestone</th><th>Date (IST)</th><th class="num">Days left</th><th>Source</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="small">Days left is computed from the "read as of" date above. All dates are from the NTA public notice of 21 December 2026 and are tentative unless the notice says otherwise.</p>
+</section>
+
+<section>
+  <p class="sec-label">The arithmetic</p>
+  <h2>Formula and weights</h2>
+  <div class="formula" id="formula">days_left = ceil((milestone - today) / 86,400,000)
+flag_date = deadline - 7 days            // NTA dashboard flags deadlines within 7 days
+R = 30*profile + 25*id_match + 15*phone_kept + 15*aadhaar_mobile + 15*application_paid
+band: R>=90 Ready to apply | R>=70 Almost | R>=40 At risk | else Not ready
+fee: today<=11 Jan 2027 -> Rs 0 | to 15 Jan -> Rs 500 late fee | to 18 Jan -> correction only | else closed</div>
+  <div class="tw" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Input</th><th class="num">Weight</th><th>Why it carries that weight</th></tr></thead>
+      <tbody>
+        <tr><td>My NTA Profile created (Done)</td><td class="num">30</td><td>Without it the CUET-PG form is not reachable at all.</td></tr>
+        <tr><td>Name and date of birth match the government ID</td><td class="num">25</td><td>The notice requires details exactly as on the ID; a mismatch is the costliest to fix.</td></tr>
+        <tr><td>Mobile number you will keep for years</td><td class="num">15</td><td>The profile is created once in a lifetime; a dead number locks you out.</td></tr>
+        <tr><td>Aadhaar-linked mobile active (or email you check)</td><td class="num">15</td><td>OTP is the only verification step.</td></tr>
+        <tr><td>Separate CUET-PG 2027 application submitted and fee paid</td><td class="num">15</td><td>A finished profile is not the application; the fee is the last gate.</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>100</b></td><td>The weights are our checklist heuristic, not an NTA score.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <p class="sec-label">Self-check</p>
+  <h2>Nine cases, computed in the page</h2>
+  <div class="checks" id="checks"></div>
+</section>
+
+<section>
+  <p class="sec-label">Questions people ask</p>
+  <h2>FAQ</h2>
+  <details open><summary>Is My NTA Profile the same as the CUET-PG 2027 application?</summary>
+    <p>No. NTA says creating a profile is not applying. You still open the CUET-PG 2027 application, complete it (your details arrive pre-filled) and pay the fee. The application deadline is 11 January 2027, 11:50 pm.</p></details>
+  <details><summary>When does CUET-PG 2027 registration close?</summary>
+    <p>11 January 2027 at 11:50 pm. A late window runs 12&ndash;15 January 2027 with a ₹500 late fee. The correction window is 16&ndash;18 January 2027.</p></details>
+  <details><summary>Which exams does My NTA Profile cover?</summary>
+    <p>The notice covers NTA exams, naming JEE Main, NEET-UG, CUET and UGC-NET. The facility is open now for CUET-PG 2027, and covers fresh registrations for CUET-UG, NEET-UG and UGC-NET. Existing JEE Main 2027 session-1 applications are not migrated.</p></details>
+  <details><summary>Is My NTA Profile compulsory for NEET-UG 2027?</summary>
+    <p>The notice of 24 December 2026 does not say so &mdash; it advises candidates to create one. It gives no last date and no fee. NEET-UG 2027's own bulletin is listed for February 2027.</p></details>
+  <details><summary>What happens if the profile details are wrong?</summary>
+    <p>NTA has not published how to correct a submitted profile. That is why the checklist asks you to match your name and date of birth to your government ID before you submit.</p></details>
+  <details><summary>Does the profile cost anything?</summary>
+    <p>No fee is mentioned for creating the profile. Each exam application carries its own prescribed fee.</p></details>
+</section>
+
+<section>
+  <p class="sec-label">Sources</p>
+  <ol class="sources">
+    <li>NTA public notice, "Introduction of My NTA Profile &ndash; One Registration for Every NTA Examination", 24 December 2026 &mdash; nta.ac.in notice board.</li>
+    <li>The Times of India, "NTA introduces lifetime registration for its exams", 26 December 2026.</li>
+    <li>NDTV, "NTA introduces My NTA Profile for easier applications", 25 December 2026.</li>
+    <li>AglaSem News, "My NTA Profile: How to register at exams.nta.gov.in", 25 December 2026.</li>
+    <li>Careers360, "NTA introduces My NTA Profile", 25 December 2026.</li>
+    <li>The Times of India, "CUET-PG 2027 registration open", 22 December 2026 &mdash; dates: 21 Dec 2026 to 11 Jan 2027 (11:50 pm), late window 12&ndash;15 Jan, correction 16&ndash;18 Jan, city slip 10 Feb, admit card 23 Feb, exam 2 Mar 2027 onwards.</li>
+    <li>NTA NEET-UG page, last reviewed 16 September 2026 &mdash; information bulletin February 2027, registration February&ndash;March 2027, exam first Sunday of May 2027.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Staging prototype for examstatus. Dates are from the NTA notices dated 21 and 24 December 2026 and can change &mdash; always check the official NTA portal. This page does no advice, only arithmetic and the published process.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var DAY = 86400000;
+  var D = function(y,m,d){ return new Date(y, m-1, d, 12, 0, 0); };
+  var DEADLINE = D(2027,1,11);     // 11 Jan 2027
+  var LATE_END = D(2027,1,15);     // 15 Jan 2027
+  var CORR_END = D(2027,1,18);     // 18 Jan 2027
+  var EXAM_START = D(2027,3,2);    // 2 Mar 2027
+  var FLAG_DATE = new Date(DEADLINE.getTime() - 7*DAY); // 4 Jan 2027
+
+  function parseISO(s){
+    var p = (s||'').split('-');
+    if(p.length!==3) return new Date();
+    return D(+p[0], +p[1], +p[2]);
+  }
+  function daysBetween(a,b){ return Math.round((b - a)/DAY); }
+  function todayStr(d){
+    var y=d.getFullYear(), m=('0'+(d.getMonth()+1)).slice(-2), dd=('0'+d.getDate()).slice(-2);
+    return y+'-'+m+'-'+dd;
+  }
+
+  var MILESTONES = [
+    ['Registration opened', '2026-12-21', 'NTA notice, 21 Dec 2026'],
+    ['My NTA Profile notice', '2026-12-24', 'NTA notice, 24 Dec 2026'],
+    ['Application deadline (11:50 pm)', '2027-01-11', 'NTA notice, 21 Dec 2026'],
+    ['Late window opens (₹500)', '2027-01-12', 'NTA notice, 21 Dec 2026'],
+    ['Late window closes', '2027-01-15', 'NTA notice, 21 Dec 2026'],
+    ['Correction window closes', '2027-01-18', 'NTA notice, 21 Dec 2026'],
+    ['Exam city slip', '2027-02-10', 'NTA notice, 21 Dec 2026'],
+    ['Admit card', '2027-02-23', 'NTA notice, 21 Dec 2026'],
+    ['Exam begins', '2027-03-02', 'NTA notice, 21 Dec 2026 (tentative)']
+  ];
+
+  var todayInput = document.getElementById('today');
+  var scoreEl = document.getElementById('score');
+  var barEl = document.getElementById('bar');
+  var verdictEl = document.getElementById('verdict');
+  var brkEl = document.getElementById('breakdown');
+  var bandEl = document.getElementById('band');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input'));
+
+  function readDate(){ return parseISO(todayInput.value); }
+
+  function bandFor(today){
+    if(today.getTime() <= DEADLINE.getTime()) return {txt:'On time — ₹0 late fee', ok:true};
+    if(today.getTime() <= LATE_END.getTime()) return {txt:'Late window — ₹500 late fee', ok:false};
+    if(today.getTime() <= CORR_END.getTime()) return {txt:'Correction only — new applications closed', ok:false};
+    return {txt:'Registration closed', ok:false};
+  }
+
+  function renderClock(){
+    var today = readDate();
+    var dDead = daysBetween(today, DEADLINE);
+    var dFlag = daysBetween(today, FLAG_DATE);
+    var dExam = daysBetween(today, EXAM_START);
+    document.getElementById('c-deadline').textContent = dDead;
+    document.getElementById('c-flag').textContent = dFlag;
+    document.getElementById('c-exam').textContent = dExam;
+    document.getElementById('c-deadline').className = 'big' + (dDead < 0 ? ' warn' : '');
+    var b = bandFor(today);
+    bandEl.textContent = b.txt;
+    bandEl.className = 'band' + (b.ok ? ' ok' : '');
+
+    var tbody = document.querySelector('#schedule tbody');
+    tbody.innerHTML = '';
+    MILESTONES.forEach(function(row){
+      var dt = parseISO(row[1]);
+      var left = daysBetween(today, dt);
+      var tr = document.createElement('tr');
+      if(left < 0) tr.className = 'past';
+      tr.innerHTML = '<td>'+row[0]+'</td><td>'+row[1]+'</td><td class="num">'+left+'</td><td>'+row[2]+'</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderScore(){
+    var total = 0, parts = [];
+    boxes.forEach(function(b){
+      var w = +b.getAttribute('data-w');
+      if(b.checked){ total += w; parts.push(w); }
+    });
+    scoreEl.textContent = total;
+    barEl.style.width = total + '%';
+    var v, cls;
+    if(total >= 90){ v = 'Ready to apply'; cls = 'ready'; }
+    else if(total >= 70){ v = 'Almost — one gap left'; cls = 'ready'; }
+    else if(total >= 40){ v = 'At risk'; cls = 'risk'; }
+    else { v = 'Not ready'; cls = 'risk'; }
+    verdictEl.textContent = v;
+    verdictEl.className = 'verdict ' + cls;
+    brkEl.textContent = 'R = ' + (parts.length ? parts.join(' + ') : '0') + ' = ' + total + ' / 100';
+  }
+
+  function scoreFrom(flags){
+    var ws = [30,25,15,15,15], s = 0;
+    flags.forEach(function(f,i){ if(f) s += ws[i]; });
+    return s;
+  }
+
+  // ---- self-check cases ----
+  var cases = [
+    ['today 2026-12-27 → days to deadline', daysBetween(D(2026,12,27), DEADLINE), 15],
+    ['today 2026-12-27 → days to flag date', daysBetween(D(2026,12,27), FLAG_DATE), 8],
+    ['today 2026-12-27 → days to exam start', daysBetween(D(2026,12,27), EXAM_START), 65],
+    ['today 2027-01-11 → band on time', bandFor(D(2027,1,11)).txt.indexOf('On time')===0, true],
+    ['today 2027-01-12 → band late window', bandFor(D(2027,1,12)).txt.indexOf('Late window')===0, true],
+    ['today 2027-01-16 → band correction only', bandFor(D(2027,1,16)).txt.indexOf('Correction only')===0, true],
+    ['today 2027-01-19 → band closed', bandFor(D(2027,1,19)).txt.indexOf('Closed')===0, true],
+    ['R: all five true → 100', scoreFrom([1,1,1,1,1]), 100],
+    ['R: sample 30+15+15 → 60', scoreFrom([1,0,1,1,0]), 60]
+  ];
+  var wrap = document.getElementById('checks');
+  cases.forEach(function(c){
+    var pass = (c[1] === c[2]);
+    var div = document.createElement('div');
+    div.className = 'chk';
+    div.innerHTML = c[0] + '<br>got <b>' + c[1] + '</b> &middot; expected <b>' + c[2] + '</b> <span class="' + (pass?'pass':'fail') + '">' + (pass?'PASS':'FAIL') + '</span>';
+    wrap.appendChild(div);
+  });
+
+  // init
+  todayInput.value = todayStr(new Date());
+  todayInput.addEventListener('change', renderClock);
+  document.getElementById('reset').addEventListener('click', function(){
+    todayInput.value = todayStr(new Date());
+    renderClock();
+  });
+  boxes.forEach(function(b){ b.addEventListener('change', renderScore); });
+  renderClock();
+  renderScore();
+})();
+</script>
+</body>
+</html>

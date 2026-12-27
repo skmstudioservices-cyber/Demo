@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>My NTA Profile &mdash; the CUET-PG 2027 deadline clock and readiness check</h2><span class="pill">staging</span></div>
+      <p class="concept">My NTA Profile — one registration for every NTA exam, and the CUET-PG 2027 deadline it gates (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/cuet-pg-2027/nta-profile/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-08 &middot; hard stop 2027-01-11</dd></div>
+        <div><dt>Computes</dt><dd>days_left = ceil((milestone - today) / 86,400,000); flag_date = deadline - 7 days; R = 30*profile + 25*id_match + 15*phone_kept + 15*aadhaar_mobile + 15*application_paid (weights total 100)</dd></div>
+        <div><dt>Sample</dt><dd>today 2026-12-27: 15 days to the 11 Jan 2027 deadline, 8 to the 7-day flag, 65 to exam start; readiness 30+15+15 = 60 &rarr; At risk; all five = 100 &rarr; Ready to apply</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/my-nta-profile-deadline-clock/">Open build</a>
+        <a href="/builds/tools/my-nta-profile-deadline-clock/spec.md">Spec</a>
+        <a href="/builds/tools/my-nta-profile-deadline-clock/draft.md">Draft</a>
+        <a href="/builds/tools/my-nta-profile-deadline-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What a &#8377;10,000-a-month SIP did in the Nifty&#8217;s first losing year since 2015 &mdash; the 2026 SIP board</h2><span class="pill">staging</span></div>
       <p class="concept">The Nifty 50 closed 24 December 2026 at 25,280.40, down 3.25% from 26,129.60 &mdash; its first annual loss since 2015. Enter a monthly SIP and the month it started: the page buys units at each of the twelve 2026 month-end closes and prints the value at the 24 December close, against a lump sum at the 2 January record, against the 10-year CAGR and against 2015 &mdash; plus the points the index needs in the last four sessions to finish flat (skmtools)</p>
       <dl>

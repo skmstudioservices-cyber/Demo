@@ -1,0 +1,28 @@
+{
+  "slug": "my-nta-profile-deadline-clock",
+  "title": "My NTA Profile — the CUET-PG 2027 deadline clock and readiness check",
+  "concept": "My NTA Profile — one registration for every NTA exam, and the CUET-PG 2027 deadline it gates (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/cuet-pg-2027/nta-profile/",
+  "tier": "T1",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-27",
+  "publish_by": "2027-01-08",
+  "hard_stop": "2027-01-11",
+  "source_trend": "https://timesofindia.indiatimes.com/india/nta-introduces-lifetime-registration-for-its-exams/articleshow/137048881.cms",
+  "source_date": "2026-12-26",
+  "formula": "days_left = ceil((milestone - today) / 86,400,000); flag_date = deadline - 7 days; R = 30*profile + 25*id_match + 15*phone_kept + 15*aadhaar_mobile + 15*application_paid (weights total 100); band R>=90 Ready to apply, R>=70 Almost, R>=40 At risk, else Not ready; fee band: today<=11 Jan 2027 Rs 0, to 15 Jan Rs 500 late fee, to 18 Jan correction only, else closed.",
+  "sample_run": "today 2026-12-27: days to deadline 15, days to 7-day flag date (2027-01-04) 8, days to exam start (2027-03-02) 65, band On time - Rs 0 late fee. Readiness: profile yes (30) + ID match no (0) + phone kept yes (15) + Aadhaar mobile yes (15) + application paid no (0) = 60 -> At risk. All five ticked = 30+25+15+15+15 = 100 -> Ready to apply.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into examstatus at /cuet-pg-2027/nta-profile/, strip the staging bar and the noindex meta, add the site header/footer, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md, and link it from the CUET-PG 2027 hub and every CUET-PG page. Refresh trigger: any NTA notice that changes a date - edit the MILESTONES array and the deadline constants at the top of the script and the clock, table and self-check all move together.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
