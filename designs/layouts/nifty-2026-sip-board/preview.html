@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nifty 50 2026 return — what a ₹10,000-a-month SIP was worth on 24 December</title>
+<meta name="description" content="The Nifty 50 closed 24 December 2026 at 25,280.40, down 3.25% for the year — its first annual loss since 2015. Enter your monthly SIP and its start month: this page buys units at each 2026 month-end close and prints what the SIP was worth, against a lump sum and against the 10-year average.">
+<style>
+:root{
+  --paper:#f2ede2; --surface:#fffdf6; --ink:#16150f; --dim:#6a6355;
+  --rule:#d9d1bf; --stamp:#a3341c; --stamp-soft:#f0ded6;
+  --olive:#4d5a30; --olive-soft:#e4e7d6; --shadow:0 1px 0 rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#131210;--surface:#1c1a16;--ink:#f2ece0;--dim:#9c9384;
+  --rule:#332f27;--stamp:#e0703f;--stamp-soft:#33221a;
+  --olive:#b4c489;--olive-soft:#242a1a;--shadow:none}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* masthead */
+header.top{border-bottom:2px solid var(--ink);padding:26px 0 18px}
+.kicker{font:600 10.5px/1 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);margin-bottom:12px}
+h1{font:700 clamp(1.75rem,4.4vw,2.7rem)/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:-.015em;margin:0 0 12px;max-width:22ch}
+.standfirst{color:var(--dim);max-width:66ch;margin:0 0 16px;font-size:1.02rem}
+.stamprow{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 11.5px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--dim);border-top:1px solid var(--rule);padding-top:10px}
+.stamprow b{color:var(--ink)}
+.stamprow .dn{color:var(--stamp)}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-top:0;margin-bottom:30px}
+.strip div{padding:14px 14px 12px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip .k{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.strip .v{font:700 1.5rem/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:4px}
+.strip .v.dn{color:var(--stamp)}
+.strip .n{font-size:.78rem;color:var(--dim);margin-top:3px}
+
+/* panels */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:20px 22px;margin-bottom:22px;box-shadow:var(--shadow)}
+.panel h2{font:700 1.12rem/1.25 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0 0 4px}
+.panel h2 .num{font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--stamp);display:block;margin-bottom:6px}
+.panel p.lede{color:var(--dim);font-size:.93rem;margin:0 0 16px;max-width:74ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}.strip div:nth-child(2){border-right:0}}
+
+/* inputs */
+label.f{display:block;font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.field{margin-bottom:14px}
+.field .row{display:flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--paper);border-radius:2px;padding:0 10px}
+.field .row span{color:var(--dim);font-size:1.05rem}
+input[type=number],select{font:600 1.15rem/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;width:100%;padding:10px 2px;border:0;background:transparent;color:var(--ink);outline:0}
+input[type=number]{-moz-appearance:textfield}
+select{font-size:1rem;padding:11px 4px;border:1px solid var(--rule);background:var(--paper);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.chip{font:600 11px/1 ui-monospace,monospace;letter-spacing:.03em;padding:7px 10px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:2px;cursor:pointer}
+.chip:hover{background:var(--ink);color:var(--paper)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.hint{font-size:.8rem;color:var(--dim);margin-top:4px}
+
+/* receipt */
+.receipt{border:1px solid var(--ink);background:var(--surface);border-radius:3px}
+.receipt .bar{background:var(--ink);color:var(--paper);font:600 10px/1 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.receipt .body{padding:16px 16px 6px}
+.rline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px dotted var(--rule)}
+.rline:last-child{border-bottom:0}
+.rline .lbl{font-size:.86rem;color:var(--dim)}
+.rline .val{font:600 1rem/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums;text-align:right}
+.rline.big{padding-top:12px}
+.rline.big .val{font-size:1.75rem;letter-spacing:-.02em}
+.rline.big .lbl{font-size:.95rem;color:var(--ink);font-weight:600}
+.val.up{color:var(--olive)}
+.val.dn{color:var(--stamp)}
+.verdict{border-top:2px solid var(--ink);padding:12px 16px 14px;font-size:.95rem;line-height:1.5}
+.verdict b{font-weight:700}
+.verdict .ol{color:var(--olive);font-weight:700}
+.verdict .st{color:var(--stamp);font-weight:700}
+.cmp{border:1px solid var(--rule);border-radius:3px;margin-top:16px}
+.cmp .h{font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:9px 12px;border-bottom:1px solid var(--rule)}
+.cmp .c{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 12px;border-bottom:1px dotted var(--rule);font-size:.86rem}
+.cmp .c:last-child{border-bottom:0}
+.cmp .c b{font:600 .92rem/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{font:600 9.5px/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);text-align:right;padding:8px 6px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 6px;border-bottom:1px dotted var(--rule);text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+td.m{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600}
+tr.me{background:var(--olive-soft)}
+tr.off{opacity:.42}
+td.dn{color:var(--stamp)}
+td.up{color:var(--olive)}
+.tblwrap{overflow-x:auto}
+
+/* blocks */
+.formula{background:var(--paper);border:1px dashed var(--rule);border-radius:3px;padding:14px 16px;font:12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap;overflow-wrap:break-word}
+.formula b{color:var(--stamp);font-weight:600}
+.weights{width:100%;font-size:.85rem}
+.weights td{text-align:left;font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.weights td:last-child{text-align:right;font-family:ui-monospace,monospace}
+.note{background:var(--stamp-soft);border-left:3px solid var(--stamp);padding:11px 14px;font-size:.88rem;border-radius:0 3px 3px 0;margin:14px 0}
+.note.ol{background:var(--olive-soft);border-left-color:var(--olive)}
+.selfcheck{font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.selfcheck .ok{color:var(--olive)}
+.selfcheck .bad{color:var(--stamp);font-weight:700}
+details{border-bottom:1px dotted var(--rule);padding:10px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem}
+details p{color:var(--dim);font-size:.9rem;margin:8px 0 2px}
+.srcs{font-size:.8rem;color:var(--dim);line-height:1.75}
+.srcs li{margin-bottom:5px}
+.srcs a{color:var(--stamp);text-decoration:none;border-bottom:1px solid var(--stamp-soft);overflow-wrap:anywhere}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:14px;font-size:.8rem;color:var(--dim)}
+footer a{color:var(--stamp);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">SKM Studio · Nifty 2026 close watch · as of 24 Dec 2026</div>
+  <h1>The Nifty fell 3.25% in 2026. A ₹10,000-a-month SIP still ended the year up 4.90%.</h1>
+  <p class="standfirst">The Nifty 50 closed at 25,280.40 on 24 December 2026 — down 3.25% from 26,129.60 on 31 December 2025, its first annual loss since 2015. Enter a monthly SIP and the month it started: this page buys units at each month-end close of 2026 and prints what the SIP is worth. The arithmetic is exact; the year is not over.</p>
+  <div class="stamprow">
+    <span>CLOSE <b>25,280.40</b></span>
+    <span>YTD <b class="dn">−3.25%</b></span>
+    <span>4 SESSIONS LEFT <b>28–31 Dec</b></span>
+    <span>2025 CLOSE <b>26,129.60</b></span>
+    <span>LAST DOWN YEAR <b>2015, −4.06%</b></span>
+  </div>
+</header>
+
+<div class="strip" aria-label="Key numbers">
+  <div><div class="k">Nifty YTD (price)</div><div class="v dn">−3.25%</div><div class="n">26,129.60 → 25,280.40</div></div>
+  <div><div class="k">To finish 2026 flat</div><div class="v">+3.36%</div><div class="n">+849.20 points in 4 sessions</div></div>
+  <div><div class="k">2026 high / low</div><div class="v">26,328 / 22,232</div><div class="n">2 Jan · 8 Oct 2026</div></div>
+  <div><div class="k">₹10,000 SIP, Jan–Dec</div><div class="v up">₹1,25,884</div><div class="n">on ₹1,20,000 invested</div></div>
+</div>
+
+<section class="panel" id="board">
+  <h2><span class="num">01 — THE SIP BOARD</span>What a monthly SIP into the Nifty did in 2026</h2>
+  <p class="lede">Each instalment buys units at that month's closing level. Units are valued at the 24 December 2026 close, 25,280.40. The price index leaves dividends out, so this is the price return an index fund tracks before its fee.</p>
+  <div class="grid2">
+    <div>
+      <div class="field">
+        <label class="f" for="amt">Monthly SIP (₹)</label>
+        <div class="row"><span>₹</span><input id="amt" type="number" value="10000" min="500" step="500" inputmode="numeric" aria-describedby="amthint"></div>
+        <div class="hint" id="amthint">Try 5,000 · 10,000 · 25,000. Presets:</div>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-amt="5000">₹5,000</button>
+          <button class="chip on" type="button" data-amt="10000">₹10,000</button>
+          <button class="chip" type="button" data-amt="25000">₹25,000</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="f" for="start">First instalment — month of 2026</label>
+        <select id="start"></select>
+        <div class="hint">An instalment is assumed on the last trading day of each month, Jan–Dec 2026.</div>
+      </div>
+      <div class="note">Method: a monthly SIP is not the index's return. The index fell 3.25% over the year; a SIP that bought through March (−11.31%) and September (−6.06%) bought more units in the red months, so its own result differs. No fees, no dividends, no exit load — the price index only.</div>
+    </div>
+
+    <div class="receipt" aria-live="polite">
+      <div class="bar"><span>SIP receipt</span><span id="rpt-period">Jan–Dec 2026 · 12 instalments</span></div>
+      <div class="body">
+        <div class="rline"><span class="lbl">Instalments</span><span class="val" id="r-n">12</span></div>
+        <div class="rline"><span class="lbl">Total invested</span><span class="val" id="r-inv">₹1,20,000.00</span></div>
+        <div class="rline"><span class="lbl">Units bought</span><span class="val" id="r-units">4.979496</span></div>
+        <div class="rline"><span class="lbl">Average cost per unit</span><span class="val" id="r-avg">₹24,098.83</span></div>
+        <div class="rline big"><span class="lbl">Value on 24 Dec 2026</span><span class="val up" id="r-val">₹1,25,883.65</span></div>
+        <div class="rline"><span class="lbl">Gain / loss</span><span class="val up" id="r-gain">+₹5,883.65 · +4.90%</span></div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+
+  <div class="cmp" aria-label="Comparisons">
+    <div class="h">The same money, three other ways</div>
+    <div class="c"><span>One lump sum on 2 Jan 2026 at the record close 26,328.55</span><b id="c-lump">₹1,15,222.75 · −3.98%</b></div>
+    <div class="c"><span>Same SIP at the 10-year Nifty CAGR, 12.32% a year</span><b id="c-cagr">₹1,27,865.89 · +6.55%</b></div>
+    <div class="c"><span>Same SIP through 2015 — the last losing year, −4.06%</span><b id="c-2015">₹1,17,344.29 · −2.21%</b></div>
+  </div>
+</section>
+
+<section class="panel" id="path">
+  <h2><span class="num">02 — THE 2026 PATH</span>Twelve month-end closes, and what the SIP bought in each</h2>
+  <p class="lede">NSE closing levels of the Nifty 50 at each month-end of 2026 (December: 24 December close). Monthly move is measured against the previous month-end, starting from the 31 December 2025 close of 26,129.60. Rows from your chosen start month are highlighted.</p>
+  <div class="tblwrap">
+    <table id="pathtable">
+      <thead><tr><th>Month</th><th>Close</th><th>Month move</th><th>Units bought</th><th>Units held</th><th>Value at month end</th></tr></thead>
+      <tbody id="pathbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" id="finish">
+  <h2><span class="num">03 — THE FINISH LINE</span>What the last four sessions would have to do</h2>
+  <p class="lede">The exchange is shut on 25 and 26 December. Four sessions remain in 2026: 28, 29, 30 and 31 December. Two reference levels, computed from the 24 December close of 25,280.40.</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Reference</th><th>Level</th><th>Move needed from 25,280.40</th><th>Points</th></tr></thead>
+      <tbody>
+        <tr><td class="m">Finish 2026 flat (2025 close 26,129.60)</td><td>26,129.60</td><td class="up">+3.36%</td><td class="up">+849.20</td></tr>
+        <tr><td class="m">Match 2015, the last down year (−4.06%)</td><td>25,068.74</td><td class="dn">−0.84%</td><td class="dn">−211.66</td></tr>
+        <tr><td class="m">Back to the 2 Jan 2026 record close</td><td>26,328.55</td><td class="up">+4.15%</td><td class="up">+1,048.15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note ol">To finish flat the Nifty needs <b>+3.36%</b> — +849.20 points — across four sessions. It last closed above its 2025 level on 30 November 2026; before that, five times in the first week of January (The Hindu BusinessLine, 26 December 2026).</div>
+</section>
+
+<section class="panel" id="formula">
+  <h2><span class="num">04 — THE FORMULA</span>Printed with your numbers substituted</h2>
+  <p class="lede">Every figure on this page comes from these lines. There is no model, no forecast and no smoothing.</p>
+  <div class="formula" id="formulablock"></div>
+  <h2 style="margin-top:22px"><span class="num">WEIGHTS</span>Every input enters at weight 1.00</h2>
+  <table class="weights">
+    <thead><tr><th>Input</th><th>What it does</th><th>Weight</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly SIP (P)</td><td>Divided by each month-end close to buy units; multiplies every line of the receipt</td><td>1.00</td></tr>
+      <tr><td>Start month</td><td>Chooses which of the 12 month-end closes are used; sets n = 12 − start index</td><td>1.00</td></tr>
+      <tr><td>Month-end closes (12 constants)</td><td>NSE closing levels, fixed and dated — not an input the reader changes</td><td>1.00</td></tr>
+      <tr><td>24 Dec close (25,280.40)</td><td>The valuation level for every unit held</td><td>1.00</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel" id="check">
+  <h2><span class="num">05 — SELF-CHECK</span>Twelve cases, recomputed in your browser on load</h2>
+  <p class="lede">If any line reads FAIL, the page is wrong and the numbers above cannot be trusted. A pass means the arithmetic in this file reproduces the expected value to the paisa.</p>
+  <div class="selfcheck" id="selfcheck">Running…</div>
+</section>
+
+<section class="panel" id="faq">
+  <h2><span class="num">06 — FAQ</span>The questions this page answers</h2>
+  <details open><summary>Is 2026 the Nifty 50's first losing year since 2015?</summary>
+    <p>On the 24 December 2026 close, yes: 25,280.40 against 26,129.60 at the end of 2025 is −3.25%, the first annual fall since 2015, when the index fell 4.06% (The Hindu BusinessLine, 25 December 2026). Four sessions remain — 28 to 31 December — so the year is not closed yet.</p></details>
+  <details><summary>Why is the SIP up when the index is down?</summary>
+    <p>A monthly SIP buys a fixed rupee amount, so it buys more units when the index is low. Through 2026 a ₹10,000 instalment bought 0.4478 units at the March close of 22,331.40 and 0.3824 at the November close of 26,150.55. The average cost came to ₹24,098.83 a unit against a 24 December close of 25,280.40.</p></details>
+  <details><summary>Is this the total return?</summary>
+    <p>No. It uses the Nifty 50 price index, which leaves out dividends. The Nifty 50 Total Return Index was down 1.85% year-to-date on 24 December 2026, against −3.25% for the price index (The Hindu BusinessLine, 25 December 2026). An index fund's own result would sit between the two, minus its fee.</p></details>
+  <details><summary>Does the SIP include fees or exit load?</summary>
+    <p>No. The page applies no expense ratio, no exit load and no tax. It is the index arithmetic, not the return of any particular fund.</p></details>
+  <details><summary>What does the Nifty need to finish 2026 flat?</summary>
+    <p>26,129.60 — a gain of 3.36%, or 849.20 points, from 25,280.40, across the four sessions of 28–31 December 2026. That is arithmetic, not a forecast.</p></details>
+  <details><summary>Is this investment advice?</summary>
+    <p>No. It is arithmetic on published closing levels. It says nothing about what any index, fund or SIP will do next.</p></details>
+</section>
+
+<section class="panel" id="sources">
+  <h2><span class="num">07 — SOURCES</span>Every number, with its date</h2>
+  <ul class="srcs">
+    <li>Nifty 50 closed 25,280.40 on 24 Dec 2026 (−245.60, −0.96% on the day); YTD −3.25%; 2025 close 26,129.60; 2015 −4.06%; total-return index −1.85% YTD — The Hindu BusinessLine, 25 Dec 2026. <a href="https://www.thehindubusinessline.com/data-stories/data-focus/nifty-likely-to-end-2026-in-the-red-for-the-first-time-since-2015/article71856404.ece">thehindubusinessline.com</a></li>
+    <li>Month-end closes Jan–Dec 2026 (25,320.65 · 25,178.65 · 22,331.40 · 23,997.55 · 23,547.75 · 23,865.75 · 24,383.60 · 24,080.40 · 22,620.45 · 23,053.10 · 26,150.55 · 25,280.40) — NSE closing levels as tabulated by arthneeti.com (26 Dec 2026) and VerityRank (26 Dec 2026). <a href="https://www.arthneeti.com/nifty-return-2026">arthneeti.com/nifty-return-2026</a></li>
+    <li>2026 high 26,328.55 on 2 Jan 2026; low 22,231.80 on 8 Oct 2026 — ProfitGuruOnline, 24 Dec 2026 close page. <a href="https://www.profitguruonline.com/indices/nifty-50">profitguruonline.com</a></li>
+    <li>10-year Nifty CAGR 12.32% a year (price index) — ProfitGuruOnline, as of 24 Dec 2026. <a href="https://www.profitguruonline.com/indices/nifty-50">profitguruonline.com</a></li>
+    <li>Calendar-year returns 2025 +10.51% (price) — ProfitGuruOnline, as of 24 Dec 2026. <a href="https://www.profitguruonline.com/indices/nifty-50">profitguruonline.com</a></li>
+    <li>Six closes above the 2025 level in 240 sessions to 21 Dec 2026; the last on 30 Nov 2026 — The Hindu BusinessLine, 26 Dec 2026. <a href="https://www.thehindubusinessline.com/portfolio/big-story/indian-stock-market-2026-nifty-50-returns-best-worst-performing-stocks-sectors-multibaggers/article71852120.ece">thehindubusinessline.com</a></li>
+    <li>Sessions remaining: 28–31 Dec 2026; the exchange is shut 25 and 26 Dec — NSE 2026 trading-holiday list as reported by BusinessLine, 25 Dec 2026.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>SKM Studio · pre-deploy hub build · staging (noindex). This page is arithmetic on published closing levels, not investment advice and not a forecast. Built 27 Dec 2026. <a href="https://skm-lab.pages.dev/builds/">All builds</a></p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Nifty 2026 SIP board — what a ₹10,000-a-month SIP was worth",
+      "url": "https://skmtools.pages.dev/nifty-2026-sip-board/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any browser",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
+      "description": "Enter a monthly SIP and its start month in 2026: the page buys units at each Nifty 50 month-end close and prints the value at the 24 December 2026 close of 25,280.40, against a lump sum and against the 10-year CAGR.",
+      "datePublished": "2026-12-27",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is 2026 the Nifty 50's first losing year since 2015?", "acceptedAnswer": {"@type": "Answer", "text": "On the 24 December 2026 close, yes: 25,280.40 against 26,129.60 at the end of 2025 is −3.25%, the first annual fall since 2015, when the index fell 4.06% (The Hindu BusinessLine, 25 December 2026). Four sessions remain, 28 to 31 December."}},
+        {"@type": "Question", "name": "Why is a SIP up when the Nifty is down 3.25%?", "acceptedAnswer": {"@type": "Answer", "text": "A monthly SIP buys a fixed rupee amount, so it buys more units in the red months. A ₹10,000 instalment bought 0.4478 units at the March close of 22,331.40. The average cost came to ₹24,098.83 a unit against the 24 December close of 25,280.40."}},
+        {"@type": "Question", "name": "Is this the Nifty total return?", "acceptedAnswer": {"@type": "Answer", "text": "No. It uses the Nifty 50 price index, which leaves out dividends. The Nifty 50 Total Return Index was down 1.85% year-to-date on 24 December 2026, against −3.25% for the price index (The Hindu BusinessLine, 25 December 2026)."}},
+        {"@type": "Question", "name": "What does the Nifty need to finish 2026 flat?", "acceptedAnswer": {"@type": "Answer", "text": "26,129.60 — a gain of 3.36%, or 849.20 points, from 25,280.40 across the four sessions of 28–31 December 2026. That is arithmetic, not a forecast."}},
+        {"@type": "Question", "name": "Is this investment advice?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is arithmetic on published closing levels and says nothing about what any index, fund or SIP will do next."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "SKM Studio", "item": "https://skmtools.pages.dev/"},
+        {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://skmtools.pages.dev/tools/"},
+        {"@type": "ListItem", "position": 3, "name": "Nifty 2026 SIP board", "item": "https://skmtools.pages.dev/nifty-2026-sip-board/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  // NSE closing levels of the Nifty 50 at each 2026 month-end (December = 24 Dec close).
+  var CLOSES = [25320.65, 25178.65, 22331.40, 23997.55, 23547.75, 23865.75,
+                24383.60, 24080.40, 22620.45, 23053.10, 26150.55, 25280.40];
+  var NAMES  = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var C2025  = 26129.60;   // 31 Dec 2025 close
+  var RECORD = 26328.55;   // 2 Jan 2026 close, the 2026 high
+  var NOW    = 25280.40;   // 24 Dec 2026 close
+  var CAGR10 = 0.1232;     // 10-year Nifty CAGR, price index
+  var R2015  = -0.0406;    // 2015, the last losing year
+
+  var inr = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 2, minimumFractionDigits: 2});
+  var inr0 = new Intl.NumberFormat("en-IN", {maximumFractionDigits: 0});
+  function rs(x){ return "₹" + inr.format(x); }
+  function pct(x){ return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(2) + "%"; }
+
+  // Core arithmetic. Every input enters at weight 1.00.
+  function sip(P, start){
+    var units = 0, n = 0, i;
+    for (i = start; i < 12; i++){ units += P / CLOSES[i]; n++; }
+    var invested = P * n;
+    var corpus   = units * NOW;
+    return {
+      n: n, units: units, invested: invested, corpus: corpus,
+      gain: corpus - invested, pct: (corpus / invested - 1) * 100,
+      avgCost: invested / units
+    };
+  }
+  // Same SIP at a constant annual rate R: r = (1+R)^(1/12) - 1; FV = P*(((1+r)^n - 1)/r)*(1+r)
+  function constRate(P, R, n){
+    var r = Math.pow(1 + R, 1/12) - 1;
+    if (Math.abs(r) < 1e-12) return P * n;
+    return P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+  }
+
+  var sel = document.getElementById("start");
+  NAMES.forEach(function(nm, i){
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = nm + " 2026";
+    sel.appendChild(o);
+  });
+
+  function render(){
+    var P = Math.max(0, Number(document.getElementById("amt").value) || 0);
+    var start = Number(sel.value) || 0;
+    var r = sip(P, start);
+
+    document.getElementById("r-n").textContent = String(r.n);
+    document.getElementById("r-inv").textContent = rs(r.invested);
+    document.getElementById("r-units").textContent = r.units.toFixed(6);
+    document.getElementById("r-avg").textContent = rs(r.avgCost);
+    document.getElementById("r-val").textContent = rs(r.corpus);
+    document.getElementById("r-val").className = "val " + (r.gain >= 0 ? "up" : "dn");
+    document.getElementById("r-gain").textContent = (r.gain >= 0 ? "+" : "−") + rs(Math.abs(r.gain)) + " · " + pct(r.pct);
+    document.getElementById("r-gain").className = "val " + (r.gain >= 0 ? "up" : "dn");
+    document.getElementById("rpt-period").textContent = NAMES[start] + "–Dec 2026 · " + r.n + " instalment" + (r.n === 1 ? "" : "s");
+
+    var v = document.getElementById("verdict");
+    if (r.gain > 0) {
+      v.innerHTML = "The index lost 3.25% in 2026. This SIP is <span class='ol'>up " + Math.abs(r.pct).toFixed(2) + "%</span> — " +
+        (r.n === 12 ? "because the red months bought more units." : "on " + r.n + " instalment" + (r.n === 1 ? "" : "s") + ", bought between " + NAMES[start] + " and December 2026.");
+    } else if (r.gain < 0) {
+      v.innerHTML = "This SIP is <span class='st'>down " + Math.abs(r.pct).toFixed(2) + "%</span> — a " + NAMES[start] + " start missed the cheap months of March and September.";
+    } else {
+      v.innerHTML = "One instalment only: the units are worth what was paid for them on the day they were bought.";
+    }
+
+    // comparisons on the same invested amount
+    var lump = r.invested * NOW / RECORD;
+    var cagr = constRate(P, CAGR10, r.n);
+    var y15  = constRate(P, R2015, r.n);
+    document.getElementById("c-lump").textContent = rs(lump) + " · " + pct((lump / r.invested - 1) * 100);
+    document.getElementById("c-cagr").textContent = rs(cagr) + " · " + pct((cagr / r.invested - 1) * 100);
+    document.getElementById("c-2015").textContent = rs(y15) + " · " + pct((y15 / r.invested - 1) * 100);
+
+    // path table
+    var body = document.getElementById("pathbody");
+    body.innerHTML = "";
+    var units = 0, prev = C2025, i;
+    for (i = 0; i < 12; i++){
+      var mv = (CLOSES[i] / prev - 1) * 100;
+      var tr = document.createElement("tr");
+      if (i < start) tr.className = "off";
+      else if (i === start) tr.className = "me";
+      if (i >= start){ units += P / CLOSES[i]; }
+      tr.innerHTML =
+        "<td class='m'>" + NAMES[i] + " 2026</td>" +
+        "<td>" + inr.format(CLOSES[i]) + "</td>" +
+        "<td class='" + (mv >= 0 ? "up" : "dn") + "'>" + (mv >= 0 ? "+" : "−") + Math.abs(mv).toFixed(2) + "%</td>" +
+        "<td>" + (i >= start ? (P / CLOSES[i]).toFixed(4) : "—") + "</td>" +
+        "<td>" + (i >= start ? units.toFixed(4) : "—") + "</td>" +
+        "<td>" + (i >= start ? inr.format(units * CLOSES[i]) : "—") + "</td>";
+      body.appendChild(tr);
+      prev = CLOSES[i];
+    }
+
+    // formula block with substituted numbers
+    var f = document.getElementById("formulablock");
+    f.innerHTML =
+      "<b>units = Σ (P ÷ close)</b>  over the months from the start month to December\n" +
+      "  = " + inr0.format(P) + " ÷ " + inr.format(CLOSES[start]) + " + … (to Dec) = <b>" + r.units.toFixed(6) + " units</b>\n" +
+      "<b>invested = P × n</b> = " + inr0.format(P) + " × " + r.n + " = <b>" + rs(r.invested) + "</b>\n" +
+      "<b>value = units × 25,280.40</b> = " + r.units.toFixed(6) + " × 25,280.40 = <b>" + rs(r.corpus) + "</b>\n" +
+      "<b>gain = value − invested</b> = " + rs(r.corpus) + " − " + rs(r.invested) + " = <b>" + (r.gain >= 0 ? "+" : "−") + rs(Math.abs(r.gain)) + " (" + pct(r.pct) + ")</b>\n" +
+      "<b>average cost = invested ÷ units</b> = " + rs(r.avgCost) + " a unit\n" +
+      "<b>lump sum = invested × 25,280.40 ÷ 26,328.55</b> = " + rs(lump) + "\n" +
+      "<b>constant rate: r = (1+R)^(1/12) − 1;  FV = P × ((1+r)^n − 1) ÷ r × (1+r)</b>\n" +
+      "  R = 12.32% → r = " + (Math.pow(1 + CAGR10, 1/12) - 1).toFixed(6) + " → FV = " + rs(cagr) + "\n" +
+      "<b>finish flat = 26,129.60 ÷ 25,280.40 − 1</b> = " + pct((C2025 / NOW - 1) * 100) + " = +" + (C2025 - NOW).toFixed(2) + " points";
+  }
+
+  document.getElementById("amt").addEventListener("input", render);
+  sel.addEventListener("change", render);
+  Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("amt").value = b.getAttribute("data-amt");
+      Array.prototype.forEach.call(document.querySelectorAll("#chips .chip"), function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      render();
+    });
+  });
+
+  // ---- self-check: 10 fixed cases, recomputed on load ----
+  function close(a, b, tol){ return Math.abs(a - b) <= tol; }
+  var cases = [
+    ["₹10,000 Jan–Dec → units",        sip(10000, 0).units,      4.979496, 1e-6],
+    ["₹10,000 Jan–Dec → value",        sip(10000, 0).corpus,     125883.65, 0.02],
+    ["₹10,000 Jan–Dec → gain %",       sip(10000, 0).pct,        4.903,    0.002],
+    ["₹10,000 Nov–Dec → value",        sip(10000, 10).corpus,    19667.25, 0.02],
+    ["₹10,000 Nov–Dec → loss %",       sip(10000, 10).pct,       -1.664,   0.002],
+    ["₹10,000 Dec only → value",       sip(10000, 11).corpus,    10000.00, 0.02],
+    ["₹25,000 Jan–Dec → value",        sip(25000, 0).corpus,     314709.12, 0.05],
+    ["₹5,000 Mar–Dec → value",         sip(5000, 2).corpus,      52929.57, 0.05],
+    ["₹1,20,000 lump at 26,328.55",    120000 * NOW / RECORD,    115222.75, 0.05],
+    ["constant 12.32% SIP, 12 months", constRate(10000, 0.1232, 12), 127865.89, 0.05],
+    ["finish-flat gap %",              (C2025 / NOW - 1) * 100,  3.359,    0.002],
+    ["2015 match level",               C2025 * 0.9594,           25068.74, 0.02]
+  ];
+  var out = document.getElementById("selfcheck"), pass = 0, i;
+  for (i = 0; i < cases.length; i++){
+    var ok = close(cases[i][1], cases[i][2], cases[i][3]);
+    if (ok) pass++;
+    out.innerHTML += "<div>" + (ok ? "<span class='ok'>PASS</span>" : "<span class='bad'>FAIL</span>") +
+      "  " + cases[i][0] + " — got " + cases[i][1].toFixed(4) + ", expected " + cases[i][2] + "</div>";
+  }
+  out.innerHTML += "<div style='margin-top:8px;font-weight:700'>" + pass + " / " + cases.length + " cases pass</div>";
+
+  render();
+})();
+</script>
+</body>
+</html>

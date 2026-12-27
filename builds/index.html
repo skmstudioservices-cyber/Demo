@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What a &#8377;10,000-a-month SIP did in the Nifty&#8217;s first losing year since 2015 &mdash; the 2026 SIP board</h2><span class="pill">staging</span></div>
+      <p class="concept">The Nifty 50 closed 24 December 2026 at 25,280.40, down 3.25% from 26,129.60 &mdash; its first annual loss since 2015. Enter a monthly SIP and the month it started: the page buys units at each of the twelve 2026 month-end closes and prints the value at the 24 December close, against a lump sum at the 2 January record, against the 10-year CAGR and against 2015 &mdash; plus the points the index needs in the last four sessions to finish flat (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T3 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/nifty-2026-sip-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop 2027-01-05</dd></div>
+        <div><dt>Computes</dt><dd>units = &Sigma; (P &divide; close_m); invested = P &times; n; value = units &times; 25,280.40; gain = value &minus; invested; avgCost = invested &divide; units; lumpSum = invested &times; 25,280.40 &divide; 26,328.55; constRate FV = P &times; ((1+r)^n &minus; 1) &divide; r &times; (1+r), r = (1+R)^(1/12) &minus; 1. P = monthly SIP, n = 12 &minus; start index, close_m = the 12 dated NSE month-end closes. Every input at weight 1.00.</dd></div>
+        <div><dt>Sample</dt><dd>&#8377;10,000 from January 2026 &rarr; 4.979496 units; invested &#8377;1,20,000; value 4.979496 &times; 25,280.40 = &#8377;1,25,883.65; gain +&#8377;5,883.65 = +4.90%; average cost &#8377;24,098.83; lump sum at 26,328.55 = &#8377;1,15,222.75 (&minus;3.98%); same SIP at 12.32% = &#8377;1,27,865.89; finish flat needs +3.36% = +849.20 points. Page self-check: 12/12 cases pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/nifty-2026-sip-board/">Open build</a>
+        <a href="/builds/tools/nifty-2026-sip-board/spec.md">Spec</a>
+        <a href="/builds/tools/nifty-2026-sip-board/draft.md">Draft</a>
+        <a href="/builds/tools/nifty-2026-sip-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What the state-run vs private pump gap costs you a year &mdash; the pump price gap calculator</h2><span class="pill">staging</span></div>
       <p class="concept">Nayara Energy cut petrol &#8377;5 and diesel &#8377;3 a litre across about 7,200 outlets on 23 December 2026 while state-run pumps held prices. Enter your monthly litres and the gap: the page prints your monthly gap, your annual gap, the annual bill at each pump, and the gap as a share of the state-run price &mdash; with four presets for before and after the 23 December cut (petrolpumpsnearme)</p>
       <dl>

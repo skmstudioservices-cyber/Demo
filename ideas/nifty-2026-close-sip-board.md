@@ -1,6 +1,6 @@
 # The 31 December close — Nifty 2026 is down 3.25%, the first losing year since 2015, and the ₹10,000-a-month SIP board (skmtools)
 
-**Verdict:** PARK · **Original score:** 38/45 · **Revival:** 7/10 · **Tier:** T3 · **Window:** 5 days
+**Verdict:** SHIP NOW · **Original score:** 38/45 · **Revival:** 9/10 · **Tier:** T3 · **Window:** 5 days
 **Notion card:** https://app.notion.com/p/43dd732a925f81b896aec761220ad8a4
 **Source trend:** https://www.thehindubusinessline.com/data-stories/data-focus/nifty-likely-to-end-2026-in-the-red-for-the-first-time-since-2015/article71856404.ece (2026-12-25)
 
@@ -25,7 +25,7 @@ skmtools audit enquiry via the SIP / return board CTA; SKM-Studio tools page.
 ## Pros
 
 - Tied highest-scored Draft not overdue (38/45) on 27 Dec 2026
-- Clean calculator on the right site — skmtools owns "a number, not an essay"
+- Clean calculator on the right site — skmtools owns 'a number, not an essay'
 - T3 recurring: the year-in-review SIP board returns every 31 December
 - NSE closes are dated and checkable
 
@@ -41,7 +41,7 @@ Ship the calculator as an evergreen SIP board and date the 2026 close block; ref
 
 ## Reuse as
 
-A free SIP / return calculator with a dated year-in-review panel.
+A free SIP / return calculator with a dated year-in-review panel; refreshes every 31 December on the same URL.
 
 ## Revisit after
 
@@ -58,3 +58,7 @@ NSE daily close: Nifty 50 closed 2025 at 26,129.60; closed 25,280.40 on 24 Dec 2
 ## Risk
 
 Arithmetic, not advice. State the figure is the price index (dividends excluded); quote NSE closes with dates; no forecast of the 31 December close.
+
+## Revival reason
+
+9 — built 27 Dec 2026. Hub: https://skm-lab.pages.dev/builds/tools/nifty-2026-sip-board/ · design: /designs/layouts/nifty-2026-sip-board/ · Demo tag build/nifty-2026-sip-board-2026-12-27. Was 7 (parked) on 27 Dec 2026; the card tied at 38/45 and was the earliest-due non-overdue Draft (due 30 Dec).
