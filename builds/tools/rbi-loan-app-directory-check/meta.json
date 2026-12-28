@@ -1,0 +1,28 @@
+{
+  "slug": "rbi-loan-app-directory-check",
+  "title": "Is this loan app in the RBI's 3,207-entry directory? — the DLA lookup and the 1 January 2027 recovery rules",
+  "concept": "Is this loan app in the RBI's 3,207-entry directory? — the DLA lookup, and the 1 January 2027 recovery rules (skmtools)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/rbi-loan-app-directory-check/",
+  "tier": "T0",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-29",
+  "publish_by": "2027-01-01",
+  "hard_stop": "2027-01-12",
+  "source_trend": "https://economictimes.indiatimes.com/industry/banking/finance/govt-blocks-674-fraudulent-loan-apps-3207-listed-in-rbi-directory/articleshow/137116207.cms",
+  "source_date": "2026-12-28",
+  "formula": "R = 45*L + 20*N + 20*K + 15*D (weights total 100). L = 45 if the app name normalises to an exact match in the directory pull, 20 if it is a partial match (substring of length 4+, or every query word appears in the entry name), 0 if no match. N = 20 if the lender named inside the app / in the Key Facts Statement is the regulated entity the directory names, else 0. K = 20 if a Key Facts Statement (APR, total repayment, cooling-off period) was shown before signing, else 0. D = 15 if the app did not ask for contacts, photos, files or call logs, else 0. Bands: 85-100 Checks clear, 60-84 One check missing, 20-59 Not confirmed, 0-19 Red flags. Clock: days_since = (read_as_of - 2026-12-22) in whole days at UTC midnight; days_to_rules = (2027-01-01 - read_as_of). Door check is a count out of 4, not a score.",
+  "sample_run": "Input: query 'Kiran Finserv Personal Loan' (an exact row in the 24-row SAMPLE directory), lender-match ticked, Key Facts Statement NOT ticked, no-contacts-access ticked, read as of 2026-12-29. L = 45 (exact), N = 20, K = 0, D = 15. R = 45*1 + 20*1 + 20*0 + 15*1 = 45 + 20 + 0 + 15 = 80 / 100 -> band 'One check missing' -> verdict line 'Found in the directory as on 2026-12-22'. Same input with the KFS ticked = 100 -> 'Checks clear'. Query 'Zzzz Unknown App' with all three checks ticked = 0 + 20 + 20 + 15 = 55 -> 'Not confirmed'. Clock on 2026-12-29: 7 days since the directory count, 3 days to the 1 January 2027 recovery rules. Page self-check on load: 21 / 21 assertions pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into skmtools at /tools/rbi-loan-app-directory-check/, strip the staging bar and the noindex meta, add the site header/footer and the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md. Replace the 24 SAMPLE rows with the Data Collector's dated pull of the RBI directory (rbi.org.in -> Citizen's Corner -> DLA's deployed by Regulated Entities; the page is an SAP BusinessObjects open-document viewer, so it needs a headless render, not curl) and print the pull date beside every answer. Refresh trigger: every re-pull, and on 1 January 2027 when the nine amendment directions take effect (relabel the clock from 'days to' to 'in force since').",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Is this loan app in the RBI&rsquo;s 3,207-entry directory? &mdash; the DLA lookup and the 1 January 2027 recovery rules</h2><span class="pill">staging</span></div>
+      <p class="concept">Is this loan app in the RBI's 3,207-entry directory? — the DLA lookup, and the 1 January 2027 recovery rules (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/tools/rbi-loan-app-directory-check/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-01 &middot; hard stop 2027-01-12</dd></div>
+        <div><dt>Computes</dt><dd>R = 45&middot;L + 20&middot;N + 20&middot;K + 15&middot;D (weights total 100): L = 45 on an exact match of the app name in the directory pull, 20 on a partial match, 0 on none; N = 20 if the lender named inside the app / in the Key Facts Statement is the regulated entity the directory names; K = 20 if a Key Facts Statement was shown before signing; D = 15 if the app did not ask for contacts, photos, files or call logs. Bands 85&ndash;100 / 60&ndash;84 / 20&ndash;59 / 0&ndash;19. Clock: days since the 22 Dec 2026 directory count, days to 1 Jan 2027, from a &ldquo;read as of&rdquo; date input.</dd></div>
+        <div><dt>Sample</dt><dd>&ldquo;Kiran Finserv Personal Loan&rdquo; (exact sample row), lender match ticked, Key Facts Statement not ticked, no contacts access ticked, read as of 2026-12-29: 45&middot;1 + 20&middot;1 + 20&middot;0 + 15&middot;1 = 45 + 20 + 0 + 15 = 80/100 &rarr; &ldquo;One check missing&rdquo;. Same input with the KFS ticked = 100 &rarr; &ldquo;Checks clear&rdquo;. Unlisted app with all three checks clear = 0 + 20 + 20 + 15 = 55 &rarr; &ldquo;Not confirmed&rdquo;. Self-check on load: 21 / 21 pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rbi-loan-app-directory-check/">Open build</a>
+        <a href="/builds/tools/rbi-loan-app-directory-check/spec.md">Spec</a>
+        <a href="/builds/tools/rbi-loan-app-directory-check/draft.md">Draft</a>
+        <a href="/builds/tools/rbi-loan-app-directory-check/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The six-member rule is gone &mdash; the UP Ayushman card eligibility board</h2><span class="pill">staging</span></div>
       <p class="concept">The six-member rule is gone — the UP Ayushman card eligibility board, and the nearest centre that prints the card (aadhaarcenternearme)</p>
       <dl>
