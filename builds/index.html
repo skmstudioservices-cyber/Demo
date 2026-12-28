@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Fifteen carmakers raise prices on 1 January &mdash; what does your car cost then?</h2><span class="pill">staging</span></div>
+      <p class="concept">Fifteen brands have announced January 2027 price hikes &mdash; Maruti Suzuki, Hyundai and Skoda up to &#8377;30,000, Honda up to &#8377;29,000, Tata Motors up to &#8377;35,000, Mahindra and Renault up to 3.5% (average 1.5%), MG and BYD up to 5%, Audi, Jeep and Kia up to 2%, BMW &amp; Mini 3%, Citroen 3%, Mercedes-Benz 2.5% on locally made models. Enter your ex-showroom price and pick a brand: the ceiling price on 1 January 2027, the rupee delta, the weight of your price in it, and the days left to book (NEW NICHE / skmtools tool)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> (NEW NICHE) &rarr; <code>/january-2027-car-price-hike-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-29 &middot; hard stop 2027-01-01 (hikes take effect)</dd></div>
+        <div><dt>Computes</dt><dd>Rule A rupee-cap makers: delta = cap (weight on ex-showroom price 0.00, weight on cap 1.00), ceiling = P + cap. Rule B percentage makers: delta = P &times; rate &divide; 100 (weight on price 1.00, weight on rate 1.00), ceiling = P + delta. Published average (Mahindra 1.5%, Renault 1.5%, Skoda 1%): expected delta = P &times; average &divide; 100. delta share = delta &divide; P &times; 100. days left = (1 Jan 2027 IST midnight &minus; today IST midnight) &divide; 86,400,000 ms.</dd></div>
+        <div><dt>Sample</dt><dd>Maruti Suzuki, &#8377;8,00,000 ex-showroom, run 28 Dec 2026: delta = &#8377;30,000 (cap, weight on price 0.00); ceiling = 8,00,000 + 30,000 = &#8377;8,30,000; share = 30,000 &divide; 8,00,000 &times; 100 = 3.75%; days left = 4. Mahindra &#8377;15,00,000: ceiling delta 15,00,000 &times; 3.5 &divide; 100 = &#8377;52,500 &rarr; &#8377;15,52,500; expected 15,00,000 &times; 1.5 &divide; 100 = &#8377;22,500 &rarr; &#8377;15,22,500. Self-check on load: 19/19 pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/january-2027-car-price-hike-calculator/">Open build</a>
+        <a href="/builds/tools/january-2027-car-price-hike-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/january-2027-car-price-hike-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/january-2027-car-price-hike-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>CUET PG 2027 closes on 11 January &mdash; is your document set actually ready?</h2><span class="pill">staging</span></div>
       <p class="concept">CUET PG 2027 registration opened on 21 December 2026 and closes 11 January 2027 at 11:50 pm IST. Ten documents, two of them blockers; a readiness score out of 100, the fee you will pay today, and the days left &mdash; with the arithmetic printed (examstatus)</p>
       <dl>

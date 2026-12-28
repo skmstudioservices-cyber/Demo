@@ -1,0 +1,30 @@
+{
+  "slug": "january-2027-car-price-hike-calculator",
+  "title": "January 2027 car price hike calculator — the ceiling price for all 15 brands at your ex-showroom price",
+  "concept": "Every carmaker's 1 January 2027 price hike on one page — the booking-date calculator (NEW NICHE / skmtools tool, SHIP NOW)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools / SKM-Studio free tools (NEW NICHE — no car site in the portfolio)",
+  "target_url_path": "/january-2027-car-price-hike-calculator/",
+  "tier": "T2",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-28",
+  "publish_by": "2026-12-29",
+  "hard_stop": "2027-01-01",
+  "source_trend": "https://www.autocarindia.com/car-news/every-carmaker-that-announced-a-price-hike-for-january-2027-441626",
+  "source_date": "2026-12-20",
+  "formula": "Rule A (rupee-cap makers: Maruti Suzuki, Hyundai, Tata Motors, Honda, Skoda): delta = cap, weight on ex-showroom price 0.00, weight on announced cap 1.00; ceiling = P + cap. Rule B (percentage makers: Audi, BMW & Mini, BYD, Citroen, Jeep, Kia, Mahindra, Mercedes-Benz, MG, Renault): delta = P × rate ÷ 100, weight on price 1.00, weight on rate 1.00; ceiling = P + delta. Where an average is published (Mahindra 1.5%, Renault 1.5%, Skoda 1%): expected delta = P × average ÷ 100, weight 1.00. delta share = delta ÷ P × 100. days left = (1 Jan 2027 IST midnight − today IST midnight) ÷ 86,400,000 ms.",
+  "sample_run": "Maruti Suzuki, ₹8,00,000 ex-showroom, run 28 Dec 2026: delta = ₹30,000 (cap, weight on price 0.00); ceiling = 8,00,000 + 30,000 = ₹8,30,000; share = 30,000 ÷ 8,00,000 × 100 = 3.75%; days left = 4. Second: Mahindra ₹15,00,000 → ceiling delta 15,00,000 × 3.5 ÷ 100 = ₹52,500 → ₹15,52,500; expected delta 15,00,000 × 1.5 ÷ 100 = ₹22,500 → ₹15,22,500. Self-check on load: 19/19 pass (15 maker cases, the Mahindra average, three fixed-date days-left cases, two weight values, the 15-brand count).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild the calculator in skmtools' (or SKM-Studio's) own stack as /january-2027-car-price-hike-calculator/, drop the noindex meta, keep the FAQPage + WebApplication + BreadcrumbList JSON-LD and add datePublished 2026-12-28 and a Dataset wrapper around the 15-row hike table. Wire the CTA to the skmtools visibility-audit form and add the tool to SKM-Studio's /tools/ index. Data Collector re-checks the 15 ceilings against the makers' filings on 30 and 31 Dec 2026 and adds model-wise figures if any maker publishes them; Design owns the promotion page; Dev ships schema and sitemap entry. Hard stop 1 Jan 2027 — after that the page becomes an annual refresh.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "window": 6,
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/january-2027-car-price-hike-calculator/"
+}
