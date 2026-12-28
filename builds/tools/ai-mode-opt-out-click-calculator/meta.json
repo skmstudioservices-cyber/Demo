@@ -1,0 +1,30 @@
+{
+  "slug": "ai-mode-opt-out-click-calculator",
+  "title": "Google's AI Mode opt-out — who can switch AI off, and what it returns to your clicks",
+  "concept": "Google pays $1B and lets schools turn AI Mode off — the opt-out list, and what it does to an Indian shop's clicks (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools / SKM-Studio free tools",
+  "target_url_path": "/ai-mode-opt-out-click-calculator/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-28",
+  "publish_by": "2026-12-29",
+  "hard_stop": "2027-02-11",
+  "source_trend": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+  "source_date": "2026-12-16",
+  "formula": "exposed = C x s; lost = C x s x d; returned = C x s x d x p; still_lost = C x s x d x (1 - p); rupees = returned x v. C = monthly Google organic clicks (Search Console), s = share of searches showing an AI Overview/AI Mode (default 0.36, arXiv 2608.18352 baseline), d = share of those clicks an AI answer takes (default 0.42 = 18.8pp / 44.57% baseline CTR), p = share of your Google audience inside an opt-out pool (default 0.02, user-set), v = value of one click in rupees (default 5). Weights (elasticity = % change in output per 1% change in input): C 1.00 on every output; s 1.00 on exposed, lost, returned, still_lost; d 0.00 on exposed, 1.00 on lost, returned, still_lost; p 0.00 on exposed and lost, 1.00 on returned, -p/(1-p) on still_lost (-0.0204 at p = 2%); v 1.00 on the rupee lines only.",
+  "sample_run": "Defaults, run 28 Dec 2026: C = 2,000 monthly Google clicks, s = 36%, d = 42%, p = 2%, v = Rs 5. exposed = 2,000 x 0.36 = 720; lost = 720 x 0.42 = 302.4; returned = 302.4 x 0.02 = 6.05 clicks; still_lost = 302.4 x 0.98 = 296.35; rupees returned = 6.05 x 5 = Rs 30.24 a month; still lost = 296.35 x 5 = Rs 1,481.76 a month; lost share = 302.4 / 2,000 x 100 = 15.12%. Derived default: baseline CTR 4.1 / 9.2 = 44.57%, 18.8 / 44.57 = 42.19% -> 42%. Self-check on load: 22/22 pass (6 sample, 6 boundary, 7 elasticity, 3 default-derivation assertions).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild the calculator in skmtools' (or SKM-Studio's) own stack as /ai-mode-opt-out-click-calculator/, drop the noindex meta, keep the WebApplication + FAQPage + BreadcrumbList JSON-LD and add datePublished 2026-12-28 plus a Dataset wrapper around the 6-row opt-out list (temporalCoverage 2026-12-16). Wire the CTA to the skmtools AI-visibility audit enquiry form and add the tool to SKM-Studio's /tools/ index. Data Collector owns the missing number: the share of a site's Google audience actually inside an opt-out pool (nobody outside Google knows it; a Search Console or Analytics segment by device/account type is the only route, and the page must keep saying the default 2% is a placeholder). Design owns the promotion page look; Dev owns schema, sitemap entry and the redirect-free URL. Hard stop 11 Feb 2027 - after that it becomes a standing reference page with a dated tracker row for the day Google ships the admin toggle.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "window": 45,
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/ai-mode-opt-out-click-calculator/"
+}

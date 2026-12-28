@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google AI Mode opt-out calculator — who can switch AI off, and what it returns to your clicks | SKM Lab</title>
+<meta name="description" content="Google will let K-12 school administrators and parents switch AI Overviews, AI Mode and Lens off. Enter your monthly Google clicks and see what the opt-out returns — with the formula, the weights and the arithmetic printed.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"AI Mode opt-out click calculator","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"about":"Computes how many monthly Google organic clicks the AI Mode / AI Overviews opt-out returns to a site, from the site's own monthly clicks, the share of searches showing an AI answer, the click-through drop on those searches, and the share of the audience inside an opt-out pool.","datePublished":"2026-12-28","dateModified":"2026-12-28"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Who can turn AI Overviews and AI Mode off in Google Search?","acceptedAnswer":{"@type":"Answer","text":"K-12 school administrators globally, through their admin settings, and parents, for their children's accounts through Family Link. Google's education blog of 16 December 2026 says both will be able to choose a version of Search without AI Overviews, AI Mode or Lens, keeping the Web, Images, Videos, News and Books tabs. Google says this arrives 'in the coming months'."}},
+{"@type":"Question","name":"Can a business turn AI Mode off for its own site's visitors?","acceptedAnswer":{"@type":"Answer","text":"No. Google's announcement of 16 December 2026 names two groups only — K-12 school administrators and Family Link parents. No opt-out exists for a business or an ordinary adult account."}},
+{"@type":"Question","name":"How much did Google pay, and for what?","acceptedAnswer":{"@type":"Answer","text":"$1 billion, to settle US Federal Trade Commission claims under the Children's Online Privacy Protection Act. The FTC's complaint was filed on 16 December 2026 in federal court in California and alleged Google had integrated AI features into Search for children without letting parents turn them off (Associated Press, 16 December 2026). Google admitted no wrongdoing (Los Angeles Times, 16 December 2026)."}},
+{"@type":"Question","name":"How many clicks does an AI answer actually take?","acceptedAnswer":{"@type":"Answer","text":"A preregistered field experiment (N=1,100) found click-through to external sites fell 18.8 percentage points when searches were forced into AI Mode, 95% CI 22.2 to 15.3 points, p<0.001, and rose 8.8 points when AI Overviews were hidden (arXiv 2608.18352, 18 August 2026). Against the paper's baseline of 4.1 clicks per 9.2 searches, an 18.8-point drop is about 42% of the clicks."}},
+{"@type":"Question","name":"Does the opt-out help an Indian business's Google traffic?","acceptedAnswer":{"@type":"Answer","text":"Only by the share of your Google audience that sits inside an opt-out pool — school-managed accounts and Family Link children's accounts. The calculator shows that number as the 'pool' input. At a 2% pool, a shop with 2,000 monthly clicks gets back about 6 of the 302 clicks an AI answer takes."}},
+{"@type":"Question","name":"Is the opt-out live today?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Google's blog of 16 December 2026 says K-12 administrators 'in the coming months' will be able to choose the no-AI Search version, and that the change is made in admin settings. No date has been published."}},
+{"@type":"Question","name":"Does the calculator use my Search Console data?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser from the numbers you type. Nothing is sent anywhere and nothing is stored."}}
+]},
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"SKM Lab","item":"https://skm-lab.pages.dev/"},
+{"@type":"ListItem","position":2,"name":"Builds","item":"https://skm-lab.pages.dev/builds/"},
+{"@type":"ListItem","position":3,"name":"AI Mode opt-out click calculator","item":"https://skm-lab.pages.dev/builds/tools/ai-mode-opt-out-click-calculator/"}
+]}
+]}
+</script>
+<style>
+:root{
+  --ground:#e9e4d4; --paper:#fcf9ef; --paper-2:#f3eede;
+  --ink:#17231d; --dim:#5c6b62;
+  --rule:#cfc9b6; --rule-2:#a9a48f;
+  --band:#1c3b31; --band-ink:#eef3ec; --chalk:#f3f6f0;
+  --accent:#a8322a; --accent-soft:#f4dcd8;
+  --save:#1c6a4f; --save-soft:#d9ede4;
+  --amber:#c99a1e;
+  --f-display:"Rockwell","Rockwell Nova","Roboto Slab",Georgia,serif;
+  --f-body:"Optima",Candara,"Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#111814; --paper:#18221c; --paper-2:#1f2b24;
+    --ink:#eceee5; --dim:#9aa89f;
+    --rule:#2c3a32; --rule-2:#44564b;
+    --band:#0c1713; --band-ink:#e6ece3; --chalk:#eef4ee;
+    --accent:#f0857a; --accent-soft:#3a1d19;
+    --save:#6fc79d; --save-soft:#123226;
+    --amber:#e0b64a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  background-image:repeating-linear-gradient(180deg,transparent 0 23px,rgba(0,0,0,.028) 23px 24px);}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(180deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px)}}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.band{background:var(--band);color:var(--band-ink);border-bottom:4px solid var(--amber);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 46px);}
+.band .wrap{padding:28px 20px 24px}
+.kicker{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,4.4vw,2.8rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 12px}
+h1 em{font-style:normal;color:var(--amber)}
+.standfirst{max-width:66ch;margin:0;font-size:1.02rem;color:var(--band-ink);opacity:.94}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stamps span{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px dashed rgba(238,243,236,.4);padding:6px 9px;border-radius:2px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule-2);border-top:0;background:var(--paper)}
+.strip div{padding:14px 16px;border-right:1px solid var(--rule)}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.strip div:nth-child(2) b{color:var(--accent)}
+.strip span{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-top:6px;line-height:1.5}
+section{margin-top:36px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.sec-num{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--accent)}
+.sec-head h2{font-family:var(--f-display);font-size:1.16rem;letter-spacing:.01em;margin:0}
+.sec-head .hint{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cols{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--rule-2);border-radius:3px;padding:20px}
+.panel.output{background:var(--paper-2);border-color:var(--ink)}
+.field{margin-bottom:16px}
+label{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+label small{display:block;letter-spacing:.02em;text-transform:none;font-size:11.5px;color:var(--dim);margin-top:4px;font-family:var(--f-body)}
+input[type=number]{width:100%;font-family:var(--f-mono);font-size:1.1rem;padding:11px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule-2);border-radius:2px;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--save);outline-offset:1px}
+.note{font-size:.9rem;color:var(--dim);border-left:3px solid var(--rule-2);padding-left:12px;margin-top:16px}
+.note b{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0}
+.big{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:clamp(2rem,5.4vw,3.1rem);line-height:1.05;margin:6px 0 2px;letter-spacing:-.02em;color:var(--save)}
+.delta{display:inline-block;font-family:var(--f-mono);font-size:.86rem;padding:5px 9px;border-radius:2px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
+.workline{margin-top:14px;font-family:var(--f-mono);font-size:.82rem;border:1px dashed var(--rule-2);padding:10px 12px;border-radius:2px;overflow-wrap:break-word;line-height:1.7}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);margin-top:14px;background:var(--paper)}
+.ledger div{padding:10px 12px;border-right:1px solid var(--rule)}
+.ledger div:last-child{border-right:0}
+.ledger b{display:block;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:1.12rem}
+.ledger div:nth-child(2) b{color:var(--accent)}
+.ledger span{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-top:3px;line-height:1.45}
+.verdict{margin-top:14px;font-size:.93rem;border-left:3px solid var(--save);padding-left:12px}
+.verdict strong{color:var(--save)}
+.verdict.bad{border-left-color:var(--accent)}
+.verdict.bad strong{color:var(--accent)}
+.tblwrap{overflow-x:auto;border:1px solid var(--rule-2);border-radius:3px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.87rem;min-width:720px}
+thead th{position:sticky;top:0;background:var(--paper-2);text-align:left;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:9px 10px;border-bottom:2px solid var(--ink);font-weight:600}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(0,0,0,.022)}
+@media (prefers-color-scheme:dark){tbody tr:nth-child(even){background:rgba(255,255,255,.03)}}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.who{font-family:var(--f-display);font-size:.9rem}
+td small{display:block;font-size:10.5px;color:var(--dim);font-weight:400}
+td a{color:var(--save);text-decoration:none;border-bottom:1px dotted var(--save)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:2px;background:var(--save-soft);color:var(--save)}
+.tag.no{background:var(--accent-soft);color:var(--accent)}
+.tag.soon{background:transparent;border:1px solid var(--amber);color:var(--amber)}
+.formula{background:var(--paper);border:1px solid var(--rule-2);padding:18px 20px;font-family:var(--f-mono);font-size:.83rem;line-height:1.85;white-space:pre-wrap;overflow-wrap:break-word}
+details{background:var(--paper);border:1px solid var(--rule);border-radius:3px;margin-bottom:8px}
+summary{cursor:pointer;padding:12px 14px;font-family:var(--f-display);font-size:.98rem;letter-spacing:.01em}
+details p{padding:0 14px 14px;margin:0;font-size:.93rem}
+.sources{font-size:.86rem;padding-left:18px}
+.sources li{margin-bottom:9px}
+.sources a{color:var(--save);text-decoration:none;border-bottom:1px dotted var(--save);overflow-wrap:anywhere}
+.check{font-family:var(--f-mono);font-size:.78rem;line-height:1.7}
+.check .pass{color:var(--save)}
+.check .fail{color:var(--accent);font-weight:700}
+.check summary{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+footer{margin-top:44px;border-top:2px solid var(--ink);padding:18px 0 60px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);line-height:1.9}
+footer a{color:var(--save);text-decoration:none}
+@media (max-width:820px){
+  .cols{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip div:nth-child(2){border-right:0}
+  .strip div:nth-child(1),.strip div:nth-child(2){border-bottom:1px solid var(--rule)}
+  .ledger{grid-template-columns:1fr}
+  .ledger div{border-right:0;border-bottom:1px solid var(--rule)}
+  .ledger div:last-child{border-bottom:0}
+  .sec-head .hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">SKM Lab · staging · 28 Dec 2026 · SKM-Studio free tool</p>
+    <h1>Google will let schools switch AI Mode off. <em>What does that return to your clicks?</em></h1>
+    <p class="standfirst">On 16 December 2026 Google agreed to pay the US Federal Trade Commission $1 billion and to let K-12 school administrators and parents choose a version of Search with no AI Overviews, no AI Mode and no Lens. It is the first time a slice of search traffic can be switched back to plain links. This page lists exactly who can flip the switch, then computes what the opt-out returns to a site at your own monthly click count.</p>
+    <div class="stamps">
+      <span>Settlement · 16 Dec 2026</span>
+      <span>K-12 administrators, worldwide</span>
+      <span>“In the coming months” — not live yet</span>
+      <span>No opt-out for a business</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="strip">
+  <div><b>$1bn</b><span>FTC penalty — the largest under the US child-privacy rule, per the FTC (NBC News, 16 Dec 2026)</span></div>
+  <div><b>18.8pp</b><span>Click-through drop when searches go to AI Mode (arXiv 2608.18352, 18 Aug 2026)</span></div>
+  <div><b>36%</b><span>Of searches showed an AI Overview at baseline (same paper, Figure S3)</span></div>
+  <div><b>24.72 cr</b><span>Students in India's 14.67 lakh schools — in scope, because the opt-out is global (UDISE+ 2025–26, 26 Dec 2026)</span></div>
+</div>
+
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>The opt-out list</h2><span class="hint">who can turn AI off, and who cannot</span></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Who</th><th>What they can switch off</th><th>Where the switch is</th><th>When</th><th>Source, date</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="who">K-12 school administrators <small>anywhere in the world — the word Google used is “globally”</small></td>
+          <td>AI Overviews, AI Mode and Lens. The Search they get keeps the <b>Web, Images, Videos, News and Books</b> tabs.</td>
+          <td>Admin settings</td>
+          <td><span class="tag soon">Coming months</span></td>
+          <td><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google blog</a>, 16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td class="who">Parents <small>for their children's accounts</small></td>
+          <td>The same no-AI Search version — AI Overviews, AI Mode and Lens off</td>
+          <td>Family Link</td>
+          <td><span class="tag soon">Coming months</span></td>
+          <td><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google blog</a>, 16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td class="who">Parents</td>
+          <td>Gemini — parents can disable it for their child</td>
+          <td>Family Link</td>
+          <td><span class="tag">Settlement term</span></td>
+          <td><a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/">Reuters</a>, 16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td class="who">Schools <small>by group, not by pupil</small></td>
+          <td>Which Search experience each student group they have defined gets — the example Google gives is grade level</td>
+          <td>Admin settings</td>
+          <td><span class="tag soon">With the rollout</span></td>
+          <td><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google blog</a>, 16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td class="who">Schools</td>
+          <td>Gemini — off by default for schools, as previously announced</td>
+          <td>Admin settings</td>
+          <td><span class="tag">Already announced</span></td>
+          <td><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google blog</a>, 16 Dec 2026</td>
+        </tr>
+        <tr>
+          <td class="who">A business, or an ordinary adult account</td>
+          <td><b>Nothing.</b> No switch is offered. The announcement names two groups only — K-12 administrators and Family Link parents.</td>
+          <td>—</td>
+          <td><span class="tag no">No opt-out</span></td>
+          <td><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">Google blog</a>, 16 Dec 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>What the FTC alleged — and what Google said</b>
+  The FTC's complaint, filed on 16 December 2026 in federal court in California, alleged that Google had “deceptively and unfairly” integrated AI features into Search for children without giving parents a way to turn them off (Associated Press, 16 December 2026). Google admitted no wrongdoing and described the deal as a voluntary settlement (Los Angeles Times, 16 December 2026). This page takes no view on the complaint; it only records the product change that follows from it.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>What the opt-out returns to your clicks</h2><span class="hint">five inputs, one answer</span></div>
+  <div class="cols">
+    <div class="panel">
+      <div class="field">
+        <label for="clicks">Monthly Google organic clicks<small>Search Console, Performance, last 28 days</small></label>
+        <input id="clicks" type="number" min="0" step="100" value="2000" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="aishare">Share of your searches that show an AI answer, %<small>AI Overview or AI Mode. Default 36% is the study baseline.</small></label>
+        <input id="aishare" type="number" min="0" max="100" step="1" value="36" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="drop">Clicks an AI answer takes on those searches, %<small>Default 42% = 18.8pp ÷ 44.6% baseline CTR.</small></label>
+        <input id="drop" type="number" min="0" max="100" step="1" value="42" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="pool">Share of your Google audience inside an opt-out pool, %<small>School-managed accounts + Family Link children. Your estimate — start at 2%.</small></label>
+        <input id="pool" type="number" min="0" max="100" step="0.5" value="2" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="value">Value of one click, ₹<small>Order value × conversion rate. A rough figure is fine.</small></label>
+        <input id="value" type="number" min="0" step="1" value="5" inputmode="numeric">
+      </div>
+      <div class="note">
+        <b>What this cannot know</b>
+        Nobody outside Google knows what share of <i>your</i> searchers are on a school-managed device or a Family Link account. That is the fourth input and it is yours to set. The default 2% is a placeholder, not a measurement.
+      </div>
+    </div>
+
+    <div class="panel output" aria-live="polite">
+      <p class="eyebrow">Clicks the opt-out returns to you, per month</p>
+      <div class="big" id="out-returned">6</div>
+      <span class="delta" id="out-delta">of the 302 clicks an AI answer takes</span>
+      <div class="workline" id="out-work">returned = C × s × d × p = 2,000 × 0.36 × 0.42 × 0.02 = 6.05</div>
+      <div class="ledger">
+        <div><b id="out-exposed">720</b><span>Clicks on searches that show an AI answer (C × s)</span></div>
+        <div><b id="out-lost">302</b><span>Clicks the AI answer takes today (C × s × d)</span></div>
+        <div><b id="out-still">296</b><span>Still lost after the opt-out (C × s × d × (1 − p))</span></div>
+      </div>
+      <p class="verdict" id="out-verdict"><strong>₹30 a month returned.</strong> ₹1,482 a month is still lost. To get back half the 302 lost clicks, 50% of your Google searchers would have to be in an opt-out pool.</p>
+      <p class="eyebrow" style="margin-top:16px">Clicks lost as a share of your Google clicks: <b id="out-share" style="color:var(--accent)">15.12%</b></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>The arithmetic</h2><span class="hint">weights are elasticities</span></div>
+  <div class="formula">Inputs
+  C = monthly Google organic clicks                      (Search Console, 28 days)
+  s = share of searches showing an AI Overview / AI Mode  (0–1; default 0.36)
+  d = share of clicks an AI answer takes on those searches (0–1; default 0.42)
+  p = share of your Google audience inside an opt-out pool (0–1; default 0.02)
+  v = value of one click, ₹                               (default 5)
+
+exposed   = C × s
+lost      = C × s × d
+returned  = C × s × d × p
+still_lost = C × s × d × (1 − p)
+rupees    = returned × v
+
+WEIGHT of each input — the % change in the output for a 1% change in the input (elasticity)
+  C  → 1.00 on every output
+  s  → 1.00 on exposed, lost, returned, still_lost
+  d  → 0.00 on exposed; 1.00 on lost, returned, still_lost
+  p  → 0.00 on exposed and lost; 1.00 on returned; −p ÷ (1 − p) on still_lost  (= −0.0204 at p = 2%)
+  v  → 1.00 on the rupee lines only; 0.00 on every click line
+
+WHERE THE TWO DEFAULTS COME FROM
+  s = 36%  36% of searches triggered an AI Overview during the baseline period
+           (arXiv 2608.18352, 18 Aug 2026, Figure S3; AI Mode used for 0.6% of searches)
+  d = 42%  the paper reports a drop in click-through of 18.8 percentage points
+           (AI Mode vs Current Search, ITT, N = 714, 95% CI −22.2 to −15.3pp, p < 0.001)
+           its baseline is 4.1 clicks per 9.2 searches a day = 44.6 clicks per 100 searches
+           18.8 ÷ 44.6 = 42.2%  → the default is 42%
+           the paper also reports +8.8pp when AI Overviews are hidden (LATE, N = 615,
+           95% CI 2.3 to 15.3pp, p = 0.008)
+
+SAMPLE RUN — 28 Dec 2026, defaults: C = 2,000 · s = 36% · d = 42% · p = 2% · v = ₹5
+  exposed    = 2,000 × 0.36            = 720.0 clicks
+  lost       = 720 × 0.42              = 302.4 clicks
+  returned   = 302.4 × 0.02            = 6.05 clicks
+  still_lost = 302.4 × 0.98            = 296.35 clicks
+  rupees     = 6.05 × 5 = ₹30.24 a month returned; 296.35 × 5 = ₹1,481.76 a month still lost
+  share lost = 302.4 ÷ 2,000 × 100     = 15.12% of your Google clicks</div>
+  <details class="check" id="checkbox" open>
+    <summary>Self-check — <span id="check-summary">…</span></summary>
+    <div id="check-list" style="padding:0 14px 14px"></div>
+  </details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>If the opt-out pool were bigger</h2><span class="hint">at your click count</span></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Share of your Google audience in an opt-out pool</th><th style="text-align:right">Clicks returned a month</th><th style="text-align:right">Rupees a month at your click value</th><th style="text-align:right">Share of the AI-lost clicks recovered</th></tr></thead>
+      <tbody id="scenario-rows"></tbody>
+    </table>
+  </div>
+  <p class="note"><b>Read this row first</b>
+  At a 2% pool the opt-out returns about 6 of the 302 clicks an AI answer takes. It is a real switch, but it is not a fix for a shop's Google traffic: the pool is schools and Family Link children, not customers. The bigger number on this page is the 302 — that is the click loss an AI answer already causes, and the opt-out does not touch it.</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>Questions</h2></div>
+
+  <details><summary>Who can turn AI Overviews and AI Mode off in Google Search?</summary>
+  <p>K-12 school administrators globally, through their admin settings, and parents, for their children's accounts through Family Link. Google's education blog of 16 December 2026 says both will be able to choose a version of Search without AI Overviews, AI Mode or Lens, keeping the Web, Images, Videos, News and Books tabs. Google says this arrives “in the coming months”.</p></details>
+
+  <details><summary>Can a business turn AI Mode off for its own site's visitors?</summary>
+  <p>No. Google's announcement of 16 December 2026 names two groups only — K-12 school administrators and Family Link parents. No opt-out exists for a business or an ordinary adult account.</p></details>
+
+  <details><summary>How much did Google pay, and for what?</summary>
+  <p>$1 billion, to settle US Federal Trade Commission claims under the Children's Online Privacy Protection Act. The complaint was filed on 16 December 2026 in federal court in California and alleged Google had integrated AI features into Search for children without letting parents turn them off (Associated Press, 16 December 2026). Google admitted no wrongdoing (Los Angeles Times, 16 December 2026). The FTC called it the largest penalty obtained under the child internet privacy rule (NBC News, 16 December 2026).</p></details>
+
+  <details><summary>How many clicks does an AI answer actually take?</summary>
+  <p>A preregistered field experiment with 1,100 participants found click-through to external sites fell 18.8 percentage points when searches were forced into AI Mode — 95% CI 22.2 to 15.3 points, p&lt;0.001 — and rose 8.8 points when AI Overviews were hidden (arXiv 2608.18352, 18 August 2026). Against the paper's baseline of 4.1 clicks per 9.2 searches a day, an 18.8-point drop is about 42% of the clicks. That conversion is our arithmetic on the paper's averages, not a figure the authors report.</p></details>
+
+  <details><summary>Does the opt-out help an Indian business's Google traffic?</summary>
+  <p>Only by the share of your Google audience that sits inside an opt-out pool — school-managed accounts and Family Link children's accounts. At a 2% pool, a shop with 2,000 monthly clicks gets back about 6 of the 302 clicks an AI answer takes. India has 14.67 lakh schools and 24.72 crore students (UDISE+ 2025–26, reported 26 December 2026), and the opt-out is global, so Indian schools are in scope — but a school's pupils are not a shop's buyers.</p></details>
+
+  <details><summary>Is the opt-out live today?</summary>
+  <p>Not yet. Google's blog of 16 December 2026 says K-12 administrators will be able to choose the no-AI Search version “in the coming months”, and that the change is made in admin settings. No date has been published.</p></details>
+
+  <details><summary>Does the calculator use my Search Console data?</summary>
+  <p>No. Everything runs in your browser from the numbers you type. Nothing is sent anywhere and nothing is stored.</p></details>
+</section>
+
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>Sources</h2><span class="hint">read 28 Dec 2026</span></div>
+  <ul class="sources">
+    <li>Google, “Providing schools and parents controls for AI products” — Chris Phillips, VP &amp; General Manager, Education, 16 December 2026 — <a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/">blog.google</a>. The opt-out wording, the tabs kept, admin settings, Family Link, the “in the coming months” timing.</li>
+    <li>Reuters, “Google to pay $1 billion, let schools opt out of AI mode in FTC settlement”, 16 December 2026 — <a href="https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/">reuters.com</a>.</li>
+    <li>Associated Press, “Google says it will let schools turn off its AI features following a $1B settlement”, 16 December 2026 — <a href="https://apnews.com/article/google-artificial-intelligence-education-students-39f1e77e7fe235b8b00e10af06ef8b27">apnews.com</a>. The complaint filed in federal court in California.</li>
+    <li>NBC News, “Google AI search on student devices: Schools can disable features in $1B FTC settlement”, 16 December 2026 — <a href="https://www.nbcnews.com/tech/tech-news/google-ai-search-student-devices-schools-can-disable-features-1b-ftc-s-rcna614970">nbcnews.com</a>. Largest penalty under the child internet privacy rule.</li>
+    <li>Los Angeles Times, “Google scraps AI requirement for schools using its search tool”, 16 December 2026 — <a href="https://www.latimes.com/california/story/2026-12-16/google-ai-search-ftc-settlement">latimes.com</a>. No admission of wrongdoing.</li>
+    <li>Wang, Gleason, Bart, Wilson, Metaxa, “AI in Search Reduces Publisher Referrals Without Improving User Experience: Experimental Evidence”, arXiv 2608.18352, 18 August 2026 — <a href="https://arxiv.org/abs/2608.18352">arxiv.org</a>. −18.8pp click-through in AI Mode; +8.8pp with AI Overviews hidden; 36% of searches showed an AI Overview; baseline 9.2 searches and 4.1 clicks a day.</li>
+    <li>Axios, “Exclusive: Small publishers hit hardest by search traffic declines”, 17 March 2026 — <a href="https://www.axios.com/2026/03/17/chartbeat-search-traffic-ai-chatbots">axios.com</a> (Chartbeat data). Search referrals −60% for small publishers, −47% medium, −22% large over two years; Google Search pageviews −34% Dec 2024 to Dec 2025.</li>
+    <li>ETEducation, “India's 2026 Education Divide”, 26 December 2026 — <a href="https://education.economictimes.indiatimes.com/news/school-education/one-lakh-single-teacher-schools-ai-enabled-classrooms-indias-contrasting-education-realities-in-2026/137040136">education.economictimes.indiatimes.com</a>. UDISE+ 2025–26: 14.67 lakh schools, 24.72 crore students, 1.03 crore teachers.</li>
+  </ul>
+</section>
+
+<footer>
+  SKM Lab staging build · not indexed · SKM-Studio free tool · data read 28 Dec 2026<br>
+  Built by Newsjack Radar. Promoted by the owner only. <a href="/builds/">All builds</a> · <a href="/designs/">Designs</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var BASE_SEARCHES = 9.2, BASE_CLICKS = 4.1, DROP_PP = 18.8, AIO_SHARE = 36;
+  var BASE_CTR = BASE_CLICKS / BASE_SEARCHES * 100;           /* 44.565% */
+  var DERIVED_D = DROP_PP / BASE_CTR * 100;                    /* 42.18%  */
+
+  function compute(C, s, d, p, v){
+    var exposed = C * s;
+    var lost = exposed * d;
+    var returned = lost * p;
+    var stillLost = lost - returned;
+    return {
+      exposed: exposed, lost: lost, returned: returned, stillLost: stillLost,
+      valReturned: returned * v, valLost: stillLost * v,
+      shareLost: C > 0 ? lost / C * 100 : 0
+    };
+  }
+  /* elasticity: the % change in an output per 1% change in an input */
+  function weightP_onStillLost(p){ return -p / (1 - p); }
+
+  function el(id){ return document.getElementById(id); }
+  function num(v){ return Math.round(v).toLocaleString("en-IN"); }
+  function dec2(v){ return v.toFixed(2).toLocaleString("en-IN"); }
+  function inr(v){ return "₹" + Math.round(v).toLocaleString("en-IN"); }
+
+  var C = el("clicks"), S = el("aishare"), D = el("drop"), P = el("pool"), V = el("value");
+
+  function read(){
+    return {
+      C: Math.max(0, parseFloat(C.value) || 0),
+      s: Math.min(100, Math.max(0, parseFloat(S.value) || 0)) / 100,
+      d: Math.min(100, Math.max(0, parseFloat(D.value) || 0)) / 100,
+      p: Math.min(100, Math.max(0, parseFloat(P.value) || 0)) / 100,
+      v: Math.max(0, parseFloat(V.value) || 0)
+    };
+  }
+
+  function render(){
+    var i = read();
+    var r = compute(i.C, i.s, i.d, i.p, i.v);
+
+    el("out-returned").textContent = num(r.returned);
+    el("out-delta").textContent = "of the " + num(r.lost) + " clicks an AI answer takes";
+    el("out-work").textContent = "returned = C × s × d × p = " + num(i.C) + " × " + i.s.toFixed(2) +
+      " × " + i.d.toFixed(2) + " × " + i.p.toFixed(3) + " = " + dec2(r.returned);
+    el("out-exposed").textContent = num(r.exposed);
+    el("out-lost").textContent = num(r.lost);
+    el("out-still").textContent = num(r.stillLost);
+    el("out-share").textContent = r.shareLost.toFixed(2) + "%";
+
+    var vd = el("out-verdict");
+    var halfPool = r.lost > 0 ? 50 : 0;
+    vd.className = "verdict" + (r.returned < 1 ? " bad" : "");
+    vd.innerHTML = "<strong>" + inr(r.valReturned) + " a month returned.</strong> " + inr(r.valLost) +
+      " a month is still lost. To get back half the " + num(r.lost) +
+      " lost clicks, " + halfPool + "% of your Google searchers would have to be in an opt-out pool.";
+
+    /* scenario table */
+    var pools = [1, 2, 5, 10, 25, 50];
+    var rows = pools.map(function(pc){
+      var rr = compute(i.C, i.s, i.d, pc / 100, i.v);
+      return '<tr><td class="num">' + pc + '%</td><td class="num">' + num(rr.returned) +
+        '</td><td class="num">' + inr(rr.valReturned) + '</td><td class="num">' + pc + '%</td></tr>';
+    }).join("");
+    el("scenario-rows").innerHTML = rows;
+  }
+
+  /* ---------- self-check ---------- */
+  function runCheck(){
+    var pass = 0, out = [], total = 0;
+    function t(name, ok, line){
+      total++;
+      if (ok) pass++;
+      out.push('<div class="' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + " · " + name + " · " + line + "</div>");
+    }
+    var r = compute(2000, 0.36, 0.42, 0.02, 5);
+    t("sample exposed", Math.round(r.exposed) === 720, "2,000 × 0.36 = 720");
+    t("sample lost", Math.abs(r.lost - 302.4) < 1e-9, "720 × 0.42 = 302.4");
+    t("sample returned", Math.abs(r.returned - 6.048) < 1e-9, "302.4 × 0.02 = 6.048");
+    t("sample still lost", Math.abs(r.stillLost - 296.352) < 1e-9, "302.4 × 0.98 = 296.352");
+    t("sample rupees returned", Math.abs(r.valReturned - 30.24) < 1e-9, "6.048 × 5 = 30.24");
+    t("sample share lost", Math.abs(r.shareLost - 15.12) < 1e-9, "302.4 ÷ 2,000 × 100 = 15.12%");
+
+    var r0 = compute(2000, 0.36, 0.42, 0, 5);
+    t("p = 0", r0.returned === 0 && Math.abs(r0.stillLost - r0.lost) < 1e-9, "nothing returned, all lost");
+    var r1 = compute(2000, 0.36, 0.42, 1, 5);
+    t("p = 1", Math.abs(r1.returned - r1.lost) < 1e-9 && Math.abs(r1.stillLost) < 1e-9, "everything returned, nothing lost");
+    var r5 = compute(2000, 0.36, 0.42, 0.05, 5);
+    t("p = 5%", Math.abs(r5.returned - 15.12) < 1e-9, "302.4 × 0.05 = 15.12");
+    t("s = 0", compute(2000, 0, 0.42, 0.02, 5).lost === 0, "no AI answers, no loss");
+    t("d = 0", compute(2000, 0.36, 0, 0.02, 5).lost === 0, "no click drop, no loss");
+    t("C = 0", compute(0, 0.36, 0.42, 0.02, 5).lost === 0, "no clicks, no loss");
+
+    /* elasticities */
+    var base = compute(2000, 0.36, 0.42, 0.02, 5).lost;
+    var doubledC = compute(4000, 0.36, 0.42, 0.02, 5).lost;
+    var doubledD = compute(2000, 0.36, 0.84, 0.02, 5).lost;
+    var doubledS = compute(2000, 0.72, 0.42, 0.02, 5).lost;
+    t("weight C = 1.00", Math.abs(doubledC / base - 2) < 1e-9, "C × 2 → lost × 2");
+    t("weight s = 1.00", Math.abs(doubledS / base - 2) < 1e-9, "s × 2 → lost × 2");
+    t("weight d = 1.00", Math.abs(doubledD / base - 2) < 1e-9, "d × 2 → lost × 2");
+    t("weight d on exposed = 0.00", compute(2000, 0.36, 0.84, 0.02, 5).exposed === compute(2000, 0.36, 0.42, 0.02, 5).exposed, "exposed ignores d");
+    var retBase = compute(2000, 0.36, 0.42, 0.02, 5).returned;
+    var retDbl = compute(2000, 0.36, 0.42, 0.04, 5).returned;
+    t("weight p on returned = 1.00", Math.abs(retDbl / retBase - 2) < 1e-9, "p × 2 → returned × 2");
+    t("weight p on still_lost = −p/(1−p)", Math.abs(weightP_onStillLost(0.02) - (-0.02040816326530612)) < 1e-9, "−0.02 ÷ 0.98 = −0.0204");
+    t("weight v = 1.00", Math.abs(compute(2000, 0.36, 0.42, 0.02, 10).valReturned / compute(2000, 0.36, 0.42, 0.02, 5).valReturned - 2) < 1e-9, "v × 2 → rupees × 2");
+
+    /* the two defaults */
+    t("baseline CTR", Math.abs(BASE_CTR - 44.56521739130435) < 1e-9, "4.1 ÷ 9.2 × 100 = 44.57%");
+    t("derived d", Math.abs(DERIVED_D - 42.18536585365854) < 1e-9, "18.8 ÷ 44.57 × 100 = 42.19% → default 42");
+    t("default s", AIO_SHARE === 36, "36% of searches showed an AI Overview");
+
+    el("check-list").innerHTML = out.join("");
+    el("check-summary").textContent = pass + "/" + total + " pass";
+    el("check-summary").className = (pass === total) ? "pass" : "fail";
+  }
+
+  [C, S, D, P, V].forEach(function(x){ x.addEventListener("input", render); });
+  render();
+  runCheck();
+})();
+</script>
+</body>
+</html>
