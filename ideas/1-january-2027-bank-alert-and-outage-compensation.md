@@ -53,3 +53,10 @@ RBI circular on electronic transaction notifications (effective 1 Jan 2027, Rs 5
 ## Risk
 
 Money-adjacent. Quote each bank's own notice for its own cut-off date, never generalise a bank's policy to the industry. Attribute the TRAI compensation rules to the regulation, not to a news summary, and do not promise a specific compensation amount.
+
+
+## Update 29 December 2026 — the bundle is now three days out and fully carded
+
+Nine changes take effect on 1 January 2027 and each now has its own card: RBI customer liability for unauthorised electronic banking transactions (85% of the net loss or ₹25,000, whichever is lower, once in a lifetime, ₹50,000 loss cap, five calendar days to report to the bank and to the NCRP or helpline 1930); RBI SMS alerts under ₹500 (HDFC Bank from 1 January, ICICI Bank from 7 January, Canara Bank at ₹200 debit and ₹500 credit); RBI mis-selling directions; RBI loan-recovery-agent directions (contact 8 am to 7 pm, one day's notice before a first visit); TRAI compensation for qualifying outages over 24 hours; DoT SIM-binding for messaging platforms including WhatsApp and Telegram; the Consumer Protection (E-Commerce) (Amendment) Rules 2026 (prior-price disclosure, sponsored-listing disclosure, dark-pattern audit; notified 9 September 2026); the Central Motor Vehicles (Eighteenth Amendment) Rules 2026 on used-vehicle dealers (10 days to take a vehicle back, dealer-to-dealer on VAHAN in Form 29CA, ownership to the dealer after six months; G.S.R. 1059(E), 11 December 2026); and the Bharatiya Vayuyan Niyam 2026 replacing the Aircraft Rules 1937.
+
+The honest verdict does not change. Every one of these is a compliance date with no site in the portfolio carrying buying intent, and the cards now outnumber the pages that could host them. Revival held at 4: the consolidation is useful as an index, not as a build.

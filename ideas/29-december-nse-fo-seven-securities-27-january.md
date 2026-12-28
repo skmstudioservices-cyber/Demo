@@ -56,3 +56,10 @@ A seven-row table of symbols and their F&O start date, reusable for every quarte
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+
+## Update 29 December 2026 — the lot size and strike scheme is due today
+
+NSE added seven stocks — Meesho, Ola Electric Mobility, Tata Motors CV and four others — to futures and options from 27 January 2027 (ET Now, 28 Dec 2026). The exchange said the market lot and strike price scheme will be published in a separate circular on 25 January 2027; ET Now also reported the lot and strike scheme is scheduled for release on 29 December 2026. The two dates conflict — resolve it against the NSE circular before publishing a lot size. The contracts are introduced only if the seven stocks clear NSE's eligibility criteria in the January 2027 quarterly review and receive SEBI approval.
+
+Revival held at 4: still a clean recurring dataset with no site to hold it.

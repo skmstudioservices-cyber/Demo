@@ -62,3 +62,9 @@ Crowd, security and traffic instructions must come from the police advisory only
 Rashtraparv's 2027 ticket notice, dated 9 December 2026, still reads 'will be available soon' as at 21 December 2026; the 2027 route map, seating layout, traffic and parking map and programme all point at placeholder documents (dalimss.news, 21 Dec 2026; visitdilli.com, 16 Dec 2026). For 2026 the sale ran 5-14 January, each day's quota opened at 9 am and closed when sold out, parade tickets cost ₹20 and ₹100, and they were sold only on aamantran.mod.gov.in and at Ministry of Defence counters — every ticket tied to the buyer's photo ID. The 2027 parade date is confirmed as Tuesday 26 January 2027 in the DoPT holiday memorandum.
 
 Revival held at 3: the timing problem is the same one the card was written for — the useful document appears in the last week.
+
+## Update 29 December 2026 — the MHA memorandum and the Beating Retreat dates
+
+The Ministry of Home Affairs has issued security instructions ahead of the 2027 parade and the Beating Retreat Ceremony, whose retreat is sounded on 27, 28 and 29 January 2027 (ANI via Asianet Newsable, 24 Dec 2026). Rashtraparv listed Republic Day 2027 on Tuesday 26 January 2027 at Kartavya Path; its 2027 page still showed ticket, route, seating and traffic sections as 'will be available soon' when checked on 16 December 2026 (visitdilli.com, 16 Dec 2026). Nothing on the 2027 traffic plan is published yet — Delhi Traffic Police publishes advisories a day or two before. Do not carry 2026's 10:30 start, its 3 am metro timings or its rehearsal curbs forward as 2027 facts.
+
+Revival held at 3: the useful document still appears in the last week, and carparkingnearme still has no measured demand.
