@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UP Ayushman card: the six-member rule, what is confirmed, and your own eligibility score</title>
+<meta name="description" content="Uttar Pradesh said on 27 December 2026 it will drop the six-member family rule for Ayushman cards. This board prints what is confirmed, what is still pending, and a dated score of the published conditions your household already clears.">
+<style>
+:root{
+  --ground:#eef2ec; --surface:#ffffff; --surface-2:#e3e9e0; --ink:#14211e; --dim:#5c6b66;
+  --rule:#d3dbd3; --rule-2:#b6c2b8;
+  --green:#17694a; --green-soft:#dcefe4;
+  --amber:#9a5600; --amber-soft:#f7e7cd;
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:Optima,Candara,"Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0f1513; --surface:#18201d; --surface-2:#212b27; --ink:#ecefe9; --dim:#9aa8a1;
+    --rule:#2b3531; --rule-2:#3a4641;
+    --green:#6fc79c; --green-soft:#16301f;
+    --amber:#e2a44a; --amber-soft:#33240f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);
+  background-blend-mode:multiply}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--green)}
+.staging{background:var(--amber-soft);border-bottom:1px solid var(--rule-2);color:var(--amber);
+  font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:9px 20px;text-align:center}
+header{padding:40px 0 22px}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h1{font-family:var(--serif);font-size:clamp(1.9rem,4.6vw,2.85rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.015em;font-weight:600}
+.lede{font-size:1.05rem;max-width:68ch;margin:0 0 20px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px}
+.stamp{font:600 9.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--rule-2);padding:6px 9px;border-radius:2px;background:var(--surface)}
+.stamp b{color:var(--ink)}
+section{margin:34px 0 0}
+.sec-label{display:flex;align-items:center;gap:10px;font:600 10px/1 var(--mono);letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+.sec-label::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.16;margin:0 0 10px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 12px}
+.small{font-size:.86rem;color:var(--dim)}
+
+/* clock strip */
+.clock{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);overflow:hidden}
+.clock>div{padding:18px 18px 15px;border-right:1px solid var(--rule)}
+.clock>div:last-child{border-right:0}
+.clock .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.clock .v{font:600 1.9rem/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:0 0 6px}
+.clock .v.amber{color:var(--amber)}
+.clock .n{font-size:.8rem;color:var(--dim);margin:0}
+
+/* is / is not */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule-2);border-radius:3px;background:var(--surface);overflow:hidden}
+.two>div{padding:18px 20px}
+.two>div:first-child{border-right:1px solid var(--rule)}
+.two h3{font:600 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px}
+.two .is{border-top:3px solid var(--green)}
+.two .is h3{color:var(--green)}
+.two .isnot{border-top:3px solid var(--amber)}
+.two .isnot h3{color:var(--amber)}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{position:relative;padding-left:18px;margin:0 0 10px;font-size:.95rem}
+.two li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.two .isnot li::before{background:var(--amber)}
+.two li small{display:block;color:var(--dim);font-size:.78rem;margin-top:2px}
+
+/* the board */
+.board{display:grid;grid-template-columns:1fr 1.12fr;gap:0;border:1px solid var(--rule-2);border-radius:3px;overflow:hidden;background:var(--surface)}
+.inputs{padding:20px 20px 18px;border-right:1px solid var(--rule)}
+.outputs{padding:20px 22px 18px;background:var(--surface-2)}
+label{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.field{margin:0 0 14px}
+select,input[type=number],input[type=date]{width:100%;font:15px/1.4 var(--sans);padding:10px 11px;border:1px solid var(--rule-2);
+  border-radius:2px;background:var(--surface);color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--green);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--dim);margin:4px 0 0}
+.score{font:600 3.1rem/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:0}
+.score span{font-size:1rem;color:var(--dim);font-weight:400;letter-spacing:0}
+.band{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 9px;border-radius:2px;margin:10px 0 12px}
+.band.green{background:var(--green-soft);color:var(--green)}
+.band.amber{background:var(--amber-soft);color:var(--amber)}
+.verdict{font-size:.97rem;margin:0 0 12px;min-height:3em}
+.bar{height:9px;border-radius:2px;background:var(--surface);border:1px solid var(--rule-2);overflow:hidden;margin:0 0 12px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .18s ease}
+.working{font:12px/1.7 var(--mono);font-variant-numeric:tabular-nums;background:var(--surface);
+  border:1px solid var(--rule-2);border-radius:2px;padding:10px 12px;color:var(--dim);overflow-wrap:anywhere}
+.working b{color:var(--ink)}
+
+/* formula */
+.formula{font:13px/1.9 var(--mono);background:var(--surface);border:1px solid var(--rule-2);border-left:3px solid var(--green);
+  border-radius:2px;padding:14px 16px;overflow-x:auto;white-space:pre;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface);border:1px solid var(--rule-2)}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+.tag{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:2px;white-space:nowrap}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.selfcheck{font:12px/1.8 var(--mono);background:var(--surface);border:1px solid var(--rule-2);border-radius:2px;padding:12px 14px}
+.selfcheck .pass{color:var(--green)}
+.selfcheck .fail{color:var(--amber);font-weight:600}
+details{border:1px solid var(--rule-2);border-radius:2px;background:var(--surface);padding:12px 16px;margin:0 0 8px}
+details summary{cursor:pointer;font-weight:600;font-size:.96rem}
+details p{margin:10px 0 0;font-size:.93rem}
+.sources{font-size:.86rem;color:var(--dim);padding-left:18px;margin:0}
+.sources li{margin-bottom:8px}
+.sources a{color:var(--green);word-break:break-word}
+footer{margin-top:40px;border-top:1px solid var(--rule-2);padding-top:16px;font-size:.82rem;color:var(--dim)}
+@media(max-width:720px){
+  .board{grid-template-columns:1fr}
+  .inputs{border-right:0;border-bottom:1px solid var(--rule)}
+  .two{grid-template-columns:1fr}
+  .two>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
+  .clock{grid-template-columns:1fr}
+  .clock>div{border-right:0;border-bottom:1px solid var(--rule)}
+  .clock>div:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="staging">Staging build · skm-lab hub · not indexed · owner promotes</div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Ayushman Bharat · Uttar Pradesh · 28 December 2026</p>
+  <h1>The six-member rule is gone &mdash; what that does and does not change for your Ayushman card</h1>
+  <p class="lede">On 27 December 2026 the Uttar Pradesh Chief Minister said his government will remove the condition that kept families with fewer than six members off the Ayushman Bharat card, and promised &#8377;5 lakh of annual cover for every UP resident. The guidelines are not published. This board separates the announcement from the rule, and scores your household against the rules that exist today.</p>
+  <div class="stamps">
+    <span class="stamp">Announced <b>27 Dec 2026</b></span>
+    <span class="stamp">Guidelines <b>not published</b></span>
+    <span class="stamp">Six-member condition live since <b>17 Sep 2023</b></span>
+    <span class="stamp">Checked <b>28 Dec 2026</b></span>
+  </div>
+</header>
+
+<section aria-labelledby="clock-h">
+  <div class="sec-label" id="clock-h">The clock</div>
+  <div class="clock">
+    <div><p class="k">Days since the announcement</p><p class="v amber" id="c-since">&mdash;</p><p class="n">from 27 Dec 2026, Barabanki</p></div>
+    <div><p class="k">Days the window has left</p><p class="v" id="c-window">&mdash;</p><p class="n">window closes 17 Jan 2027</p></div>
+    <div><p class="k">Days to publish-by</p><p class="v" id="c-pub">&mdash;</p><p class="n">staging publish-by 31 Dec 2026</p></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Read as of <input type="date" id="asof" style="width:auto;display:inline-block;padding:5px 8px;font-size:13px" aria-label="Read the clock as of this date"> &mdash; change the date and every number on this page re-computes.</p>
+</section>
+
+<section aria-labelledby="change-h">
+  <div class="sec-label" id="change-h">What changed, and what did not</div>
+  <h2>One announcement, two claims, zero guidelines</h2>
+  <div class="two">
+    <div class="is">
+      <h3>Confirmed &mdash; said on the record, 27 Dec 2026</h3>
+      <ul>
+        <li>The Chief Minister said the condition that families with fewer than six members cannot get an Ayushman card will be removed.<small>Economic Times, 27 Dec 2026; NDTV India, 27 Dec 2026</small></li>
+        <li>He promised &#8377;5 lakh of annual health cover for every resident of Uttar Pradesh, treatment at any empanelled hospital.<small>Economic Times, 27 Dec 2026</small></li>
+        <li>The six-member condition was a <em>state</em> addition to a central scheme that has no family-size cap.<small>Argus English, 28 Dec 2026</small></li>
+        <li>Age 70 and above: the Ayushman Vay Vandana card is already open irrespective of income.<small>Economic Times, 28 Dec 2026</small></li>
+      </ul>
+    </div>
+    <div class="isnot">
+      <h3>Not confirmed &mdash; do not act on these yet</h3>
+      <ul>
+        <li>Detailed guidelines, the enrolment process and revised eligibility criteria are yet to be announced.<small>Economic Times, 28 Dec 2026, 2:05 pm IST</small></li>
+        <li>No start date for new applications, no income limit published.<small>CNBC Awaaz, 28 Dec 2026</small></li>
+        <li>&ldquo;Every resident&rdquo; is a promise, not a notified criterion: being a UP resident alone does not make you eligible today.<small>CNBC Awaaz, 28 Dec 2026</small></li>
+        <li>It is an announcement made before the UP Assembly election; treat it as a statement, not an order.<small>Attribute it to the Chief Minister, never to &ldquo;the government has ruled&rdquo;</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="board-h">
+  <div class="sec-label" id="board-h">The eligibility board</div>
+  <h2>Score your household against the rule as it stands today</h2>
+  <p class="small">Four answers. The board prints a score out of 100, the weights it used and the one condition, if any, that blocks you. This is our arithmetic on published rules, not an official eligibility test.</p>
+  <div class="board">
+    <div class="inputs">
+      <div class="field">
+        <label for="card">Ration card in the household</label>
+        <select id="card">
+          <option value="aay">Antyodaya (AAY) ration card</option>
+          <option value="phh" selected>Patra Grihasthi (eligible household) card</option>
+          <option value="none">Neither / not sure</option>
+        </select>
+        <p class="hint">The state list covers AAY holders, and Patra Grihasthi holders with six or more members since 17 Sep 2023.</p>
+      </div>
+      <div class="field">
+        <label for="members">Members named on that ration card</label>
+        <input type="number" id="members" min="1" max="30" step="1" value="4" inputmode="numeric">
+        <p class="hint">Count the names printed on the card, not the people in the house.</p>
+      </div>
+      <div class="field">
+        <label for="age">Age of the person applying</label>
+        <input type="number" id="age" min="0" max="110" step="1" value="34" inputmode="numeric">
+        <p class="hint">Age is read from the date of birth on the Aadhaar card.</p>
+      </div>
+      <div class="field">
+        <label for="conflict">Already covered by CGHS, ECHS or CAPF?</label>
+        <select id="conflict">
+          <option value="no" selected>No</option>
+          <option value="yes">Yes &mdash; a central government scheme</option>
+        </select>
+        <p class="hint">A senior citizen on those schemes must choose between the two.</p>
+      </div>
+    </div>
+    <div class="outputs">
+      <p class="score" id="score">&mdash;<span> / 100</span></p>
+      <span class="band amber" id="band">&mdash;</span>
+      <p class="verdict" id="verdict">&mdash;</p>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="working" id="working">&mdash;</div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="formula-h">
+  <div class="sec-label" id="formula-h">The arithmetic</div>
+  <h2>The formula, and the weight of every input</h2>
+  <div class="formula">R = 60&middot;L + 30&middot;F + 10&middot;X
+
+L  on a published list                     60   AAY card, or Patra Grihasthi card, or a name in SECC-2011 / NFSA
+F  family-size condition cleared           30   AAY = no family-size condition applies (30)
+                                                 Patra Grihasthi with 6 or more members (30)
+                                                 Patra Grihasthi with 1-5 members (0)  <- the announced rule
+X  no conflicting central scheme           10   CGHS / ECHS / CAPF = 0
+                                              --
+                                             100
+
+Override: age >= 70 -> the Ayushman Vay Vandana route is open on the published
+central rule, whatever R says and whatever the ration card says.
+Band: R = 100 Ready today | 60-99 One condition short | 10-59 Not on today's list | 0 No route found</div>
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>Input</th><th>Weight</th><th>What earns the weight</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td>On a published list (L)</td><td class="num">60</td><td>Antyodaya ration card, or Patra Grihasthi ration card, or a name in SECC-2011 / NFSA</td><td>Economic Times, 28 Dec 2026; Amar Ujala, 28 Sep 2023</td></tr>
+        <tr><td>Family-size condition cleared (F)</td><td class="num">30</td><td>AAY: no size condition. Patra Grihasthi: 6 or more members. Fewer than 6: 0</td><td>Amar Ujala, 28 Sep 2023 (order effective 17 Sep 2023); CNBC Awaaz, 28 Dec 2026</td></tr>
+        <tr><td>No conflicting scheme (X)</td><td class="num">10</td><td>Not on CGHS, ECHS or CAPF cover</td><td>Economic Times, 28 Dec 2026</td></tr>
+        <tr><td><strong>Total</strong></td><td class="num"><strong>100</strong></td><td colspan="2">Weights are our heuristic. They are not an NHA or UP government score.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="rules-h">
+  <div class="sec-label" id="rules-h">The rules, dated</div>
+  <h2>What the published rule says this week</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Condition</th><th>Who it applies to</th><th>Status</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td>Antyodaya (AAY) ration card holders are on the state list</td><td>UP households</td><td><span class="tag green">In force</span></td><td>Amar Ujala, 28 Sep 2023</td></tr>
+        <tr><td>Patra Grihasthi card holders with <strong>6 or more</strong> members are on the state list</td><td>UP households</td><td><span class="tag green">In force</span></td><td>Amar Ujala, 28 Sep 2023; Hindustan, 14 Sep 2023</td></tr>
+        <tr><td>Patra Grihasthi card holders with <strong>fewer than 6</strong> members are not on the state list</td><td>UP households</td><td><span class="tag green">In force</span></td><td>Amar Ujala, 28 Sep 2023</td></tr>
+        <tr><td>Six-member condition to be removed</td><td>UP households</td><td><span class="tag amber">Announced, not notified</span></td><td>Economic Times, 27 Dec 2026</td></tr>
+        <tr><td>&#8377;5 lakh cover for every UP resident</td><td>UP residents</td><td><span class="tag amber">Announced, not notified</span></td><td>Economic Times, 27 Dec 2026</td></tr>
+        <tr><td>Guidelines, enrolment steps, revised eligibility criteria</td><td>UP</td><td><span class="tag amber">Not published</span></td><td>Economic Times, 28 Dec 2026</td></tr>
+        <tr><td>Age 70+: Ayushman Vay Vandana card, no income limit</td><td>All states</td><td><span class="tag green">In force</span></td><td>Economic Times, 28 Dec 2026</td></tr>
+        <tr><td>Senior citizens on CGHS / ECHS / CAPF choose one scheme</td><td>All states</td><td><span class="tag green">In force</span></td><td>Economic Times, 28 Dec 2026</td></tr>
+        <tr><td>All ration card holders in UP (about 3.63 crore cards, 14.61 crore members) brought under the scheme</td><td>UP households</td><td><span class="tag amber">Reported in principle, Oct 2026; no order</span></td><td>sarkariyojana.com, 21 Dec 2026 (third-party guide, not an official order)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="print-h">
+  <div class="sec-label" id="print-h">Where the card is printed</div>
+  <h2>Four places that print an Ayushman card today</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>What you bring</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td><strong>beneficiary.nha.gov.in</strong> &mdash; the NHA Beneficiary Identification System, or the Ayushman app</td><td>Aadhaar with a linked mobile, for the OTP</td><td>NHA BIS workflow PDF, 19 Jun 2024</td></tr>
+        <tr><td><strong>Nearest CSC</strong> (Common Service Centre / Jan Seva Kendra)</td><td>Aadhaar and the ration card; the operator searches and does the e-KYC</td><td>NHA BIS workflow PDF, 19 Jun 2024</td></tr>
+        <tr><td><strong>Pradhan Mantri Arogya Mitra kiosk</strong> at a public or empanelled hospital</td><td>Aadhaar and the ration card</td><td>NHA BIS workflow PDF, 19 Jun 2024</td></tr>
+        <tr><td><strong>Ayushman Mitra</strong> help desk at an empanelled hospital</td><td>Aadhaar and the ration card</td><td>NHA BIS workflow PDF, 19 Jun 2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small" style="margin-top:12px">The card is free. A CSC operator or an Arogya Mitra does the e-KYC on the same portal, with your consent. Find a centre near you on the aadhaarcenternearme city pages &mdash; the site this build is written for.</p>
+</section>
+
+<section aria-labelledby="check-h">
+  <div class="sec-label" id="check-h">Self-check</div>
+  <h2>The page tests its own arithmetic on load</h2>
+  <div class="selfcheck" id="selfcheck">running&hellip;</div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <div class="sec-label" id="faq-h">Questions</div>
+  <h2>What people are typing today</h2>
+  <details><summary>Is the six-member rule gone now?</summary><p>Not yet. The Chief Minister announced on 27 December 2026 that the condition will be removed. The guidelines that would make it operational had not been published as of 28 December 2026 (Economic Times, 28 Dec 2026). Until they are, the published rule still requires six or more members on a Patra Grihasthi card.</p></details>
+  <details><summary>My family has four members and a Patra Grihasthi card. Can I get the card today?</summary><p>On the published rule, no &mdash; the six-member condition is the thing that blocks you, and it is exactly the condition the announcement names. Wait for the government order, and check your name on beneficiary.nha.gov.in in the meantime.</p></details>
+  <details><summary>Does the six-member rule apply to an Antyodaya card?</summary><p>No. The six-member condition was attached to the Patra Grihasthi category. Antyodaya ration card holders are on the state list without a family-size condition (Amar Ujala, 28 Sep 2023).</p></details>
+  <details><summary>Will every UP resident get an Ayushman card from January?</summary><p>That is what the 27 December announcement promised. No start date, income limit or enrolment process has been published (CNBC Awaaz, 28 Dec 2026). A promise is not a criterion yet.</p></details>
+  <details><summary>I am 70 or older. Am I covered regardless of income?</summary><p>Yes &mdash; the Ayushman Vay Vandana card covers senior citizens aged 70 and above irrespective of income or socio-economic status, with age read from the Aadhaar date of birth (Economic Times, 28 Dec 2026).</p></details>
+  <details><summary>I have a government job or a CGHS / ECHS card. What happens?</summary><p>Senior citizens covered under CGHS, ECHS or the CAPF scheme have to choose between their existing scheme and the Ayushman cover (Economic Times, 28 Dec 2026).</p></details>
+  <details><summary>Where do I actually get the card printed?</summary><p>At a Common Service Centre, at a Pradhan Mantri Arogya Mitra kiosk in a public hospital, at an empanelled hospital&rsquo;s Ayushman Mitra desk, or yourself on beneficiary.nha.gov.in with an Aadhaar OTP (NHA BIS workflow PDF, 19 Jun 2024).</p></details>
+</section>
+
+<section aria-labelledby="src-h">
+  <div class="sec-label" id="src-h">Sources</div>
+  <h2>Every number above, with its date</h2>
+  <ol class="sources">
+    <li>Economic Times, &ldquo;Yogi Adityanath removes Ayushman Bharat family-size rule, promises Rs 5 lakh cover for UP residents&rdquo;, 27 Dec 2026 (updated 10:11 pm IST) &mdash; <a href="https://economictimes.indiatimes.com/news/elections/assembly-elections/uttar-pradesh/yogi-adityanath-removes-ayushman-bharat-family-size-rule-promises-rs-5-lakh-cover-for-up-residents/articleshow/137086790.cms">economictimes.indiatimes.com</a></li>
+    <li>Economic Times, &ldquo;Ayushman Bharat Scheme: Yogi promises Rs 5 lakh cover to all UP residents; see eligibility criteria and how to apply&rdquo;, 28 Dec 2026, 2:05 pm IST &mdash; guidelines pending; 70+ Vay Vandana; CGHS/ECHS/CAPF choice &mdash; <a href="https://economictimes.indiatimes.com/wealth/insure/life-insurance/ayushman-bharat-scheme-yogi-promises-rs-5-lakh-cover-to-all-up-residents-see-eligibility-criteria-and-how-to-apply-online-for-ayushman-card/articleshow/137103024.cms">economictimes.indiatimes.com</a></li>
+    <li>NDTV India, 27 Dec 2026 &mdash; the Chief Minister&rsquo;s statement and post on X &mdash; <a href="https://ndtv.in/utility-news/up-cm-yogi-adityanath-announces-to-remove-ayushman-yojana-six-members-family-condition-12518219">ndtv.in</a></li>
+    <li>CNBC Awaaz, 28 Dec 2026, 3:00 pm IST &mdash; no guidelines, no start date, no income limit; AAY and 6+ member Patra Grihasthi categories &mdash; <a href="https://hindi.cnbctv18.com/budget/up-ayushman-card-new-rules-2027-cm-yogi-announcement-6-members-condition-rs-5-lakh-free-treatment-eligibility-apply-online-207837.htm">hindi.cnbctv18.com</a></li>
+    <li>Amar Ujala (Gorakhpur), 28 Sep 2023 &mdash; the 17 September 2023 order adding Patra Grihasthi card holders with six or more members &mdash; <a href="https://www.amarujala.com/gorakhpur/ayushman-card-can-be-made-only-if-there-are-six-or-more-members-in-ration-card-2023-09-28">amarujala.com</a></li>
+    <li>Argus English, 28 Dec 2026 &mdash; the central PM-JAY framework has no cap on the number or age of family members &mdash; <a href="https://argusenglish.in/india/ayushman-bharat-yojana-families-with-fewer-than-6-members-may-get-health-cover-check-what-changes">argusenglish.in</a></li>
+    <li>National Health Authority, BIS Card Generation Workflow PDF, 19 Jun 2024 &mdash; CSC centre or Pradhan Mantri Arogya Mitra kiosk for e-KYC &mdash; <a href="https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2024/06/202406191771462369.pdf">cdnbbsr.s3waas.gov.in</a></li>
+    <li>sarkariyojana.com, 21 Dec 2026 (third-party guide) &mdash; the reported in-principle approval to cover all ration card holders, 3.63 crore cards and 14.61 crore members; no order issued &mdash; <a href="https://sarkariyojana.com/up-mukhyamantri-jan-arogya-yojana-yogi-adityanath/">sarkariyojana.com</a></li>
+  </ol>
+</section>
+
+<footer>
+  Built 28 Dec 2026 for the skm-lab hub &mdash; staging, noindex. Target site: aadhaarcenternearme. This page prints arithmetic on published rules; it is not medical, legal or eligibility advice, and no card is promised. Guidelines were unpublished when this build was written &mdash; re-check the UP government order before promoting.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ANNOUNCED = Date.UTC(2026,11,27);        // 27 Dec 2026
+  var WINDOW_END = Date.UTC(2027,0,17);        // 27 Dec 2026 + 21 days
+  var PUBLISH_BY = Date.UTC(2026,11,31);       // 31 Dec 2026
+  var DAY = 86400000;
+  var W_L = 60, W_F = 30, W_X = 10;
+
+  function daysBetween(a,b){ return Math.round((b-a)/DAY); }
+  function isoToUtc(s){ var p=(s||"").split("-"); if(p.length!==3) return null;
+    return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+
+  // R = 60*L + 30*F + 10*X
+  function evaluate(card, members, age, conflict){
+    var L = (card==="aay" || card==="phh") ? W_L : 0;
+    var F;
+    if(card==="aay"){ F = W_F; }                       // no family-size condition applies
+    else if(card==="phh"){ F = (members >= 6) ? W_F : 0; }
+    else { F = 0; }
+    var X = (conflict==="yes") ? 0 : W_X;
+    var R = L + F + X;
+
+    var band, bandClass, verdict;
+    if(age >= 70){
+      band = "Vay Vandana route open"; bandClass = "green";
+      verdict = "Age 70 or above: the Ayushman Vay Vandana card is open to you irrespective of income, on the published central rule (Economic Times, 28 Dec 2026)."
+        + (conflict==="yes" ? " You already hold CGHS, ECHS or CAPF cover, so you have to choose between the two schemes." : "");
+    } else if(R === 100){
+      band = "Ready today"; bandClass = "green";
+      verdict = "On today's published list. Take your Aadhaar and the ration card to a CSC, or to an Arogya Mitra kiosk at an empanelled hospital, and do the e-KYC.";
+    } else if(card === "phh" && members < 6){
+      band = "One condition short"; bandClass = "amber";
+      verdict = "Blocked today by the six-member condition on a Patra Grihasthi card. The 27 December announcement names exactly this condition; the guidelines that would remove it are not published.";
+    } else if(conflict === "yes"){
+      band = "One condition short"; bandClass = "amber";
+      verdict = "You already hold CGHS, ECHS or CAPF cover. Under the published rule a senior citizen on those schemes must choose one scheme or the other.";
+    } else if(R >= 60){
+      band = "One condition short"; bandClass = "amber";
+      verdict = "One condition on the published list is not met. Check the two rules above it in the table.";
+    } else if(R > 0){
+      band = "Not on today's list"; bandClass = "amber";
+      verdict = "Your household is not on a published list. Search your Aadhaar or Family ID on beneficiary.nha.gov.in, and check your name on the ration card.";
+    } else {
+      band = "No route found"; bandClass = "amber";
+      verdict = "Nothing on today's published list matches these answers. Search your Aadhaar on beneficiary.nha.gov.in before assuming you are out.";
+    }
+    return { L:L, F:F, X:X, R:R, band:band, bandClass:bandClass, verdict:verdict };
+  }
+
+  function render(){
+    var card = document.getElementById("card").value;
+    var members = parseInt(document.getElementById("members").value,10) || 0;
+    var age = parseInt(document.getElementById("age").value,10) || 0;
+    var conflict = document.getElementById("conflict").value;
+    var r = evaluate(card, members, age, conflict);
+
+    document.getElementById("score").innerHTML = r.R + '<span> / 100</span>';
+    var b = document.getElementById("band");
+    b.textContent = r.band; b.className = "band " + r.bandClass;
+    document.getElementById("verdict").textContent = r.verdict;
+    document.getElementById("barfill").style.width = r.R + "%";
+    document.getElementById("barfill").style.background = (r.bandClass === "green") ? "var(--green)" : "var(--amber)";
+
+    var cardLabel = card === "aay" ? "AAY card" : (card === "phh" ? "Patra Grihasthi card" : "no card");
+    var famNote = card === "aay" ? "no size condition" : (card === "phh" ? (members + " members " + (members >= 6 ? ">= 6" : "< 6")) : "n/a");
+    document.getElementById("working").innerHTML =
+      "R = " + W_L + "&middot;L + " + W_F + "&middot;F + " + W_X + "&middot;X<br>" +
+      "  = " + W_L + "&middot;" + (r.L ? 1 : 0) + " + " + W_F + "&middot;" + (r.F ? 1 : 0) + " + " + W_X + "&middot;" + (r.X ? 1 : 0) + "<br>" +
+      "  = " + r.L + " + " + r.F + " + " + r.X + " = <b>" + r.R + "</b> / 100<br>" +
+      "L: " + cardLabel + " &rarr; " + r.L + " &nbsp;|&nbsp; F: " + famNote + " &rarr; " + r.F + " &nbsp;|&nbsp; X: " + (conflict === "yes" ? "CGHS/ECHS/CAPF" : "no conflicting scheme") + " &rarr; " + r.X +
+      (age >= 70 ? "<br>Override: age " + age + " &gt;= 70 &rarr; Vay Vandana route." : "");
+
+    var d = isoToUtc(document.getElementById("asof").value) || Date.UTC(2026,11,28);
+    document.getElementById("c-since").textContent = daysBetween(ANNOUNCED, d);
+    document.getElementById("c-window").textContent = daysBetween(d, WINDOW_END);
+    document.getElementById("c-pub").textContent = daysBetween(d, PUBLISH_BY);
+  }
+
+  function selfCheck(){
+    var cases = [
+      ["weights 60 + 30 + 10 = 100", (W_L + W_F + W_X) === 100],
+      ["AAY, 3 members, 34, no conflict -> 60+30+10 = 100", evaluate("aay",3,34,"no").R === 100],
+      ["PHH, 4 members, 34, no conflict -> 60+0+10 = 70", evaluate("phh",4,34,"no").R === 70],
+      ["PHH, 5 members -> still 70", evaluate("phh",5,34,"no").R === 70],
+      ["PHH, 6 members -> 60+30+10 = 100", evaluate("phh",6,34,"no").R === 100],
+      ["no card, 4 members, 34, no conflict -> 0+0+10 = 10", evaluate("none",4,34,"no").R === 10],
+      ["PHH, 4 members, conflict -> 60+0+0 = 60", evaluate("phh",4,34,"yes").R === 60],
+      ["AAY, conflict -> 60+30+0 = 90", evaluate("aay",3,34,"yes").R === 90],
+      ["age 72 with no card -> Vay Vandana verdict", evaluate("none",2,72,"yes").band.indexOf("Vay Vandana") === 0],
+      ["27 Dec 2026 to 28 Dec 2026 = 1 day", daysBetween(Date.UTC(2026,11,27), Date.UTC(2026,11,28)) === 1],
+      ["27 Dec 2026 to 31 Dec 2026 = 4 days", daysBetween(Date.UTC(2026,11,27), Date.UTC(2026,11,31)) === 4],
+      ["window: 27 Dec 2026 + 21 days = 17 Jan 2027", daysBetween(Date.UTC(2026,11,27), WINDOW_END) === 21]
+    ];
+    var html = "", pass = 0;
+    for(var i=0;i<cases.length;i++){
+      var ok = cases[i][1];
+      if(ok) pass++;
+      html += '<div class="' + (ok ? "pass" : "fail") + '">' + (ok ? "PASS" : "FAIL") + " &mdash; " + cases[i][0] + "</div>";
+    }
+    html += '<div style="margin-top:8px;color:var(--dim)">' + pass + " / " + cases.length + " cases pass</div>";
+    document.getElementById("selfcheck").innerHTML = html;
+    return pass + "/" + cases.length;
+  }
+
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+  document.getElementById("asof").value = iso;
+  ["card","members","age","conflict","asof"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+  selfCheck();
+  render();
+})();
+</script>
+</body>
+</html>

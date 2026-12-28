@@ -1,0 +1,28 @@
+{
+  "slug": "up-ayushman-card-board",
+  "title": "The six-member rule is gone — the UP Ayushman card eligibility board",
+  "concept": "The six-member rule is gone — the UP Ayushman card eligibility board, and the nearest centre that prints the card (aadhaarcenternearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "aadhaarcenternearme",
+  "target_url_path": "/uttar-pradesh/ayushman-card/",
+  "tier": "T0",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-28",
+  "publish_by": "2026-12-31",
+  "hard_stop": "2027-01-17",
+  "source_trend": "https://economictimes.indiatimes.com/news/elections/assembly-elections/uttar-pradesh/yogi-adityanath-removes-ayushman-bharat-family-size-rule-promises-rs-5-lakh-cover-for-up-residents/articleshow/137086790.cms",
+  "source_date": "2026-12-27",
+  "formula": "R = 60*L + 30*F + 10*X (weights total 100): L = 60 if the household is on a published list (AAY ration card, Patra Grihasthi ration card, or a name in SECC-2011 / NFSA), else 0; F = 30 if the family-size condition is cleared (AAY = no size condition; Patra Grihasthi with 6 or more members; fewer than 6 = 0), else 0; X = 10 if not already on CGHS / ECHS / CAPF cover, else 0. Override: age >= 70 opens the Ayushman Vay Vandana route whatever R says. Bands: 100 Ready today, 60-99 One condition short, 10-59 Not on today's list, 0 No route found. Clock: days_since = floor((read_as_of - 2026-12-27)/86,400,000); days_to_window_end = floor((2027-01-17 - read_as_of)/86,400,000); days_to_publish_by = floor((2026-12-31 - read_as_of)/86,400,000).",
+  "sample_run": "Input: Patra Grihasthi ration card, 4 members on the card, age 34, no CGHS/ECHS/CAPF cover, read as of 2026-12-28. L = 60 (PHH card is a published list), F = 0 (4 < 6), X = 10 (no conflicting scheme). R = 60*1 + 30*0 + 10*1 = 60 + 0 + 10 = 70 / 100 -> band One condition short -> verdict 'Blocked today by the six-member condition on a Patra Grihasthi card.' Same household with 6 members = 60 + 30 + 10 = 100 -> Ready today. Antyodaya card, 3 members = 60 + 30 + 10 = 100. Clock on 2026-12-28: 1 day since the announcement, 20 days of window left, 3 days to publish-by. Page self-check on load: 12 / 12 cases pass.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Lift index.html into aadhaarcenternearme at /uttar-pradesh/ayushman-card/, strip the staging bar and the noindex meta, add the site header/footer, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md, and link it from the Uttar Pradesh state hub and the eight UP city pages (Lucknow, Kanpur, Varanasi, Agra, Prayagraj, Gorakhpur, Meerut, Bareilly). Refresh trigger: the UP government order - edit the weights in evaluate() and the rule table; if the order removes the six-member condition, F becomes 30 for every Patra Grihasthi card and the self-check cases 3, 4 and 5 change with it. Re-check the 'guidelines pending' line (Economic Times, 28 Dec 2026) before promoting.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

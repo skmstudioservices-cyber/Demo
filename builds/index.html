@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The six-member rule is gone &mdash; the UP Ayushman card eligibility board</h2><span class="pill">staging</span></div>
+      <p class="concept">The six-member rule is gone — the UP Ayushman card eligibility board, and the nearest centre that prints the card (aadhaarcenternearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT</dd></div>
+        <div><dt>Target</dt><dd><code>aadhaarcenternearme</code> &rarr; <code>/uttar-pradesh/ayushman-card/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-31 &middot; hard stop 2027-01-17</dd></div>
+        <div><dt>Computes</dt><dd>R = 60&middot;L + 30&middot;F + 10&middot;X (weights total 100): L = 60 on a published list (AAY card, Patra Grihasthi card, SECC-2011 / NFSA), else 0; F = 30 if the family-size condition is cleared (AAY = no size condition, Patra Grihasthi at 6 or more members; fewer than 6 = 0); X = 10 if not already on CGHS / ECHS / CAPF, else 0. Override: age &ge; 70 &rarr; Ayushman Vay Vandana route. Bands 100 / 60&ndash;99 / 10&ndash;59 / 0. Clock: days since 27 Dec 2026, days to 17 Jan 2027, days to 31 Dec 2026, from a &ldquo;read as of&rdquo; date input.</dd></div>
+        <div><dt>Sample</dt><dd>Patra Grihasthi card, 4 members, age 34, no CGHS/ECHS/CAPF cover, read as of 2026-12-28: 60&middot;1 + 30&middot;0 + 10&middot;1 = 60 + 0 + 10 = 70/100 &rarr; &ldquo;One condition short&rdquo; &rarr; blocked today by the six-member condition. Same household with 6 members = 60 + 30 + 10 = 100 &rarr; &ldquo;Ready today&rdquo;. Antyodaya card, 3 members = 100. Self-check on load: 12 / 12 pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/up-ayushman-card-board/">Open build</a>
+        <a href="/builds/tools/up-ayushman-card-board/spec.md">Spec</a>
+        <a href="/builds/tools/up-ayushman-card-board/draft.md">Draft</a>
+        <a href="/builds/tools/up-ayushman-card-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Google's AI Mode opt-out — who can switch AI off, and what it returns to your clicks</h2><span class="pill">staging</span></div>
       <p class="concept">Google pays $1B and lets schools turn AI Mode off — the opt-out list, and what it does to an Indian shop's clicks (skmtools)</p>
       <dl>
