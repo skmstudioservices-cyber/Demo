@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The 85% clock &mdash; what RBI pays for a small fraudulent debit, and the five days you have to report it</h2><span class="pill">staging</span></div>
+      <p class="concept">From 1 January 2027 the RBI pays 85% of your net loss, capped at ₹25,000, once in a lifetime, for a fraudulent electronic banking transaction of up to ₹50,000 &mdash; if you report it to your bank and on the NCRP or 1930 within five calendar days. Enter the amount, the transaction date and the report date: the page prints the compensation, the deadline, the days used and left, and a gate list showing which condition fails (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/rbi-85-percent-clock/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-31 &middot; hard stop none &mdash; rule permanent, news value peaks 1&ndash;15 January 2027</dd></div>
+        <div><dt>Computes</dt><dd>net = max(0, gross &minus; recoveries); raw = 0.85 &times; net; compensation = min(raw, ₹25,000) only if the gates pass (0 &lt; gross &le; ₹50,000; report date &minus; transaction date between 0 and 5 calendar days; NCRP/1930 complaint filed; once-in-a-lifetime compensation unused; transaction on or after 1 Jan 2027 and within a year of it); days left = 5 &minus; days used. Weights: gross +₹0.85 per ₹1, recoveries &minus;₹0.85 per ₹1, hard cap ₹25,000 binding at a net loss of ₹29,411.77, report date is a gate (0 or 1) not a weight. RBI Third Amendment Directions, 2026, para 76T, 24 June 2026.</dd></div>
+        <div><dt>Sample</dt><dd>Gross ₹40,000, ₹15,000 recovered, transaction 12 Jan 2027, reported 14 Jan 2027 &rarr; net ₹25,000, 85% = ₹21,250, capped at ₹25,000 &rarr; ₹21,250; days used 2, days left 3, deadline 17 Jan 2027. That is RBI's own illustration 1. Gross ₹30,000 &rarr; ₹25,500 capped to ₹25,000. Reported on day 6 &rarr; ₹0. Gross ₹60,000 &rarr; ₹0. Net ₹29,412 &rarr; ₹25,000.20 capped to ₹25,000. Self-check on load: those five cases, pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/rbi-85-percent-clock/">Open build</a>
+        <a href="/builds/tools/rbi-85-percent-clock/spec.md">Spec</a>
+        <a href="/builds/tools/rbi-85-percent-clock/draft.md">Draft</a>
+        <a href="/builds/tools/rbi-85-percent-clock/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Madhyamik 2027 date sheet &mdash; pick your paper and see the days you have left</h2><span class="pill">staging</span></div>
       <p class="concept">West Bengal Madhyamik and HS 2027 &mdash; the revised WBBSE routine (2 to 16 March) and the WBCHSE Semester IV routine (19 March to 12 April), with the days-left checker (examcentrenearme)</p>
       <dl>

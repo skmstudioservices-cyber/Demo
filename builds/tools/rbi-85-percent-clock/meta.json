@@ -1,0 +1,28 @@
+{
+  "slug": "rbi-85-percent-clock",
+  "title": "The 85% clock — what RBI pays for a small fraudulent debit, and the five days you have to report it",
+  "concept": "The 85% clock — what the RBI's new fraud-compensation rule pays you, and the five days you have to claim it (skmtools, SHIP NOW)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/rbi-85-percent-clock/",
+  "tier": "T0",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-29",
+  "publish_by": "2026-12-31",
+  "hard_stop": "none for the page — the rule is permanent; the news value peaks 1–15 January 2027",
+  "source_trend": "https://www.indiatoday.in/technology/news/story/sbi-yono-digital-banking-hit-by-overnight-outage-bank-blames-technical-issue-3070532-2026-12-29",
+  "source_date": "2026-12-29",
+  "formula": "net = max(0, gross - recoveries); raw = 0.85 x net; compensation = min(raw, 25000) only if four computable gates pass (0 < gross <= 50000; report date - transaction date between 0 and 5 calendar days; NCRP/1930 complaint filed as well as the bank complaint; once-in-a-lifetime compensation unused) and the transaction falls on or after 2027-01-01 and within one year of it; else 0. Clock: days used = report date - transaction date, days left = 5 - days used, deadline = transaction date + 5 days. Weights: gross loss +0.85 per rupee, recoveries -0.85 per rupee, hard cap 25000 binding at a net loss of 29411.77, report date is a gate (0 or 1) not a weight. Sources: RBI (Commercial Banks - Responsible Business Conduct) Third Amendment Directions, 2026, para 76T, 24 June 2026.",
+  "sample_run": "Gross loss Rs 40,000, Rs 15,000 already recovered, transaction 2027-01-12, reported 2027-01-14. net = 40,000 - 15,000 = 25,000. raw = 0.85 x 25,000 = 21,250. capped = min(21,250, 25,000) = 21,250. days used = 2, days left = 3, deadline 2027-01-17. Output: Rs 21,250 — the figure RBI prints in its own illustration 1. Further checks run by the page on load: gross 30,000 no recovery -> 85% = 25,500 -> capped 25,000; reported on day 6 -> 0; gross 60,000 -> 0; net 29,412 -> 85% = 25,000.20 -> capped 25,000.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Publish on skmtools at /rbi-85-percent-clock/, drop the noindex meta, add the WebApplication + FAQPage + BreadcrumbList JSON-LD from spec.md section 7, add the URL to the skmtools sitemap and llms.txt, wire the six internal links in spec.md section 8, and set a cron for 1 January 2027 to flip the copy from future to present tense. Keep it free and un-gated. Keep the SBI outage described as a technical issue (SBI's own words, Mint 29 Dec 2026) — the reports do not establish a cyberattack. Do not merge it with the 19 December rbi-fraud-compensation board on banksnearme; cross-link the two.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored Draft card in the Newsjack Pipeline whose window had not closed: the top Draft (score 40, Bank of Maharashtra recovery board, due 2026-12-23) is overdue and was skipped; the next (score 40, PARK, no due date, revisit 2027-02-10) is a parked what-if whose premise date has passed; the 38-point duplicate card is a merged copy of an already-built page. This card is score 38, SHIP NOW, T0, window 5 days, due 2026-12-31."
+}
