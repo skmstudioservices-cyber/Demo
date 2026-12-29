@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Madhyamik 2027 date sheet — pick your paper and see the days you have left</title>
+<meta name="description" content="The revised WBBSE Madhyamik 2027 routine (2 to 16 March) and the WBCHSE HS Semester IV 2027 routine (19 March to 12 April), with a checker that computes the days left to your paper, the gap since the last one, and the study hours you actually have.">
+<style>
+:root{
+  --bg:#f5f1e6; --surface:#fffdf6; --surface-2:#ebe5d4;
+  --ink:#1b1c17; --dim:#6b6759; --rule:#d8d1bd; --rule-strong:#b8b09a;
+  --accent:#b3301f; --accent-soft:#f6e3dc;
+  --green:#1f5a43; --green-soft:#dce9e1;
+  --gold:#8a6a15;
+  --serif:"Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 0 rgba(27,28,23,.05),0 16px 30px -24px rgba(27,28,23,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12140f; --surface:#191c16; --surface-2:#20241c;
+    --ink:#ece7d8; --dim:#9a9684; --rule:#2c3027; --rule-strong:#3d4236;
+    --accent:#e2705c; --accent-soft:#2e1a16;
+    --green:#63c090; --green-soft:#17251d;
+    --gold:#d9b34a;
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 16px 30px -26px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--serif)}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 72px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+header{padding:42px 0 22px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+h1{font:600 clamp(1.9rem,5vw,2.85rem)/1.07 var(--display);letter-spacing:-.022em;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{font-size:1.04rem;color:var(--dim);max-width:60ch;margin:0}
+.stamp{font:600 10px/1.6 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
+  margin-top:18px;display:flex;gap:6px 16px;flex-wrap:wrap}
+.stamp b{color:var(--ink);font-weight:600}
+
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 30px}
+.proof .cell{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:15px 17px;box-shadow:var(--shadow);min-width:0}
+.proof .lab{font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.proof .n{font:600 2.05rem/1 var(--mono);letter-spacing:-.03em}
+.proof .n.hot{color:var(--accent)}
+.proof .note{font-size:.8rem;color:var(--dim);margin-top:6px}
+@media (max-width:620px){.proof{grid-template-columns:1fr}}
+
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px 24px 20px;box-shadow:var(--shadow)}
+.panel h2{font:600 1.05rem/1.3 var(--display);margin:0 0 4px;letter-spacing:-.01em}
+.panel .hint{color:var(--dim);font-size:.86rem;margin:0 0 16px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label,.seg-label{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field input[type=date],.field select{width:100%;font:600 1rem/1.2 var(--mono);padding:11px 12px;border:1px solid var(--rule-strong);
+  border-radius:3px;background:var(--surface-2);color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;
+  border:1px solid var(--rule-strong);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+input[type=range]{width:100%;accent-color:var(--green);margin-top:8px}
+.rangeout{font:600 1rem/1 var(--mono);color:var(--green);margin-left:6px}
+
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.out .o{background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:12px 13px;min-width:0}
+.out .o .lab{font:600 9px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.out .o .v{font:600 1.5rem/1 var(--mono);letter-spacing:-.02em}
+.out .o .v small{font-size:.7rem;font-weight:400;color:var(--dim);letter-spacing:0;margin-left:3px}
+.out .o .note{font-size:.76rem;color:var(--dim);margin-top:6px;line-height:1.4}
+@media (max-width:700px){.out{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:1fr}}
+
+.verdict{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:.94rem}
+.verdict b{font-weight:600}
+
+h2.sec{font:600 1.32rem/1.2 var(--display);letter-spacing:-.015em;margin:40px 0 6px}
+h2.sec .n{font:600 10px/1 var(--mono);letter-spacing:.15em;color:var(--accent);display:block;margin-bottom:8px}
+p.lead{color:var(--dim);margin:0 0 16px;max-width:66ch}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+thead th{position:sticky;top:0;background:var(--surface-2);text-align:left;font:600 9.5px/1.4 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:11px 12px;border-bottom:1px solid var(--rule-strong);white-space:nowrap}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(120,110,80,.04)}
+tbody tr:hover{background:var(--green-soft)}
+td.date{font:600 .92rem/1.4 var(--mono);white-space:nowrap}
+td.day{font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+td.days{font:600 1rem/1.3 var(--mono);white-space:nowrap}
+td.days.soon{color:var(--accent)}
+td.gap{font:600 .9rem/1.3 var(--mono);color:var(--dim);white-space:nowrap}
+tr.past td{opacity:.45}
+tr.next td{background:var(--accent-soft)}
+
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 0}
+.nums .k{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--green);border-radius:2px;padding:13px 15px;min-width:0}
+.nums .k .big{font:600 1.35rem/1.1 var(--mono);letter-spacing:-.02em}
+.nums .k .cap{font-size:.82rem;color:var(--dim);margin-top:5px}
+@media (max-width:620px){.nums{grid-template-columns:1fr}}
+
+.method{background:var(--surface-2);border-left:3px solid var(--green);padding:16px 18px;margin:16px 0 0;
+  font:13px/1.75 var(--mono);white-space:pre-wrap;overflow-x:auto;border-radius:2px}
+.srcs{list-style:none;padding:0;margin:14px 0 0;font-size:.88rem}
+.srcs li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.srcs li:last-child{border-bottom:0}
+.srcs .d{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:4px}
+.srcs a{color:var(--green);word-break:break-word}
+
+details{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font:600 1rem/1.4 var(--display);letter-spacing:-.01em}
+details p{margin:10px 0 0;color:var(--dim);font-size:.92rem}
+
+footer{border-top:1px solid var(--rule);margin-top:36px;padding-top:18px;color:var(--dim);font-size:.85rem}
+footer b{color:var(--ink)}
+.selfcheck{font:600 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+.selfcheck.pass{color:var(--green)}
+.selfcheck.fail{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">WBBSE Madhyamik 2027 &middot; WBCHSE HS Semester IV 2027</div>
+  <h1>Madhyamik 2027: <em><span id="h1n">73</span> days</em> to <span id="h1sub">Mathematics</span></h1>
+  <p class="sub">Both West Bengal 2027 date sheets are now official notifications, not proposals. Pick your paper and the page computes the days you have left, the gap since your last paper, and the study hours that fits in.</p>
+  <div class="stamp">
+    <span>Routine &middot; <b>WBBSE EMU/C/35, 8 Dec 2026</b></span>
+    <span>Routine &middot; <b>WBCHSE L/Secy/09/2026, 9 Dec 2026</b></span>
+    <span>Built <b>29 Dec 2026</b></span>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="cell">
+    <div class="lab">Candidates, Madhyamik 2027</div>
+    <div class="n">10,79,322</div>
+    <div class="note">including 1,56,325 compartmental and private &mdash; Millennium Post, 8 Dec 2026</div>
+  </div>
+  <div class="cell">
+    <div class="lab">Exam centres</div>
+    <div class="n">2,721</div>
+    <div class="note">948 main + 1,773 sub-centres &mdash; Millennium Post, 8 Dec 2026</div>
+  </div>
+  <div class="cell">
+    <div class="lab">Days to the first paper</div>
+    <div class="n hot" id="firstDays">63</div>
+    <div class="note">Madhyamik, First Language, Tuesday 2 March 2027, 10:45 am</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>The checker</h2>
+  <p class="hint">Change the date and the hours and every number on this page moves with you. Nothing is sent anywhere &mdash; the arithmetic runs in this file.</p>
+  <div class="controls">
+    <div class="field">
+      <label for="today">Today's date</label>
+      <input id="today" type="date" value="2026-12-29">
+    </div>
+    <div class="field">
+      <div class="seg-label">Board</div>
+      <div class="seg" role="group" aria-label="Board">
+        <button type="button" data-board="m" aria-pressed="true">Madhyamik</button>
+        <button type="button" data-board="h" aria-pressed="false">HS Sem IV</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="paper">Your paper</label>
+      <select id="paper"></select>
+    </div>
+    <div class="field">
+      <label for="hours">Study hours a day <span class="rangeout" id="hoursOut">4</span></label>
+      <input id="hours" type="range" min="1" max="12" step="1" value="4">
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="o"><div class="lab">Days left</div><div class="v" id="oDays">73<small>days</small></div><div class="note" id="oDaysNote">to Mathematics, 12 March 2027</div></div>
+    <div class="o"><div class="lab">Weeks left</div><div class="v" id="oWeeks">10.4<small>weeks</small></div><div class="note">days left &divide; 7</div></div>
+    <div class="o"><div class="lab">Study hours</div><div class="v" id="oHours">292<small>hrs</small></div><div class="note" id="oHoursNote">73 days &times; 4 hours</div></div>
+    <div class="o"><div class="lab">Gap from the last paper</div><div class="v" id="oGap">4<small>days</small></div><div class="note" id="oGapNote">Geography, 8 March &rarr; Mathematics, 12 March</div></div>
+    <div class="o"><div class="lab">Hours inside that gap</div><div class="v" id="oGapHours">16<small>hrs</small></div><div class="note">gap &times; hours a day</div></div>
+    <div class="o"><div class="lab">Hours per paper left</div><div class="v" id="oShare">36.5<small>hrs</small></div><div class="note" id="oShareNote">292 hours &divide; 8 papers still to sit</div></div>
+  </div>
+
+  <div class="verdict" id="verdict"><b>73 days to Mathematics.</b> That is 10.4 weeks, or 292 study hours at 4 hours a day &mdash; and the paper you sit before it, Geography on 8 March, leaves you a 4-day gap.</div>
+</div>
+
+<h2 class="sec"><span class="n">01 &middot; WBBSE</span>Madhyamik 2027 &mdash; the revised date sheet</h2>
+<p class="lead">Notification No. EMU/C/35, dated 8 December 2026, signed by the WBBSE president. One paper a day. The first 15 minutes, 10:45 to 11:00, are for reading the question paper only.</p>
+<div class="tbl-wrap">
+<table id="tblM">
+  <thead><tr><th>Date</th><th>Day</th><th>Paper</th><th>Time</th><th>Days left</th><th>Gap</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="lead" style="margin-top:12px">Optional electives on 16 March finish at different times: Sewing and Needle Craft 10:45&ndash;15:00, Music Vocal and Instrumental 10:45&ndash;13:00, Computer Application 10:45&ndash;13:30, vocational subjects 10:45&ndash;12:30, the rest 10:45&ndash;14:00. Physical Education and Social Service, and Work Education, have no date yet &mdash; the board says it will announce them.</p>
+
+<h2 class="sec"><span class="n">02 &middot; WBCHSE</span>HS Semester IV 2027 &mdash; the date sheet</h2>
+<p class="lead">Notification No. L/Secy/09/2026, dated 9 December 2026. Papers run 10:00 am to 12:15 pm, except Visual Arts, Music and the vocational subjects, which finish at 11:30 am.</p>
+<div class="tbl-wrap">
+<table id="tblH">
+  <thead><tr><th>Date</th><th>Day</th><th>Papers</th><th>Days left</th><th>Gap</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+
+<h2 class="sec"><span class="n">03 &middot; the numbers</span>What sits behind the date sheet</h2>
+<div class="nums">
+  <div class="k"><div class="big">10,79,322</div><div class="cap">Candidates registered for Madhyamik 2027, of whom 1,56,325 are compartmental or private. Leaving 9,22,997 first-time candidates. (Millennium Post, 8 Dec 2026)</div></div>
+  <div class="k"><div class="big">948 + 1,773</div><div class="cap">Main centres and sub-centres, which add to the 2,721 centres the board quoted. (Millennium Post, 8 Dec 2026)</div></div>
+  <div class="k"><div class="big">9,320</div><div class="cap">Schools that had finished Madhyamik 2027 enrolment when the first window closed on 19 December. (Anandabazar, 21 Dec 2026)</div></div>
+  <div class="k"><div class="big">15 Feb &rarr; 2 Mar</div><div class="cap">The move. Madhyamik was first set for 15&ndash;25 February 2027 and now runs 2&ndash;16 March. (Indian Express, 8 Dec 2026)</div></div>
+  <div class="k"><div class="big">25 Jan &ndash; 28 Feb</div><div class="cap">The Census 2027 second phase in Bengal, the reason the board moved: teachers on enumeration duty cannot invigilate. (Telegraph India, 9 Dec 2026)</div></div>
+  <div class="k"><div class="big">31 Dec, 4 pm</div><div class="cap">The late enrolment window with late fee, 22 to 31 December 2026. Schools only. (Anandabazar, 21 Dec 2026)</div></div>
+</div>
+
+<h2 class="sec"><span class="n">04 &middot; method</span>The formula this page runs</h2>
+<div class="method">days(paper)   = round( (date(paper) &minus; today) / 86,400,000 ms )
+weeks(paper)  = days(paper) / 7
+hours(paper)  = days(paper) &times; h            h = study hours a day, the slider
+gap(paper)    = date(paper) &minus; date(previous paper)   in days
+gapHours      = gap &times; h
+papersLeft    = count of papers dated today or later
+share         = hours(paper) / papersLeft
+
+Worked example, today = 29 Dec 2026, h = 4, paper = Mathematics (12 Mar 2027):
+  days   = 2 (to 31 Dec) + 31 (Jan) + 28 (Feb) + 12 (Mar) = 73
+  weeks  = 73 / 7 = 10.4
+  hours  = 73 &times; 4 = 292
+  gap    = 12 Mar &minus; 8 Mar (Geography) = 4 days, so gapHours = 4 &times; 4 = 16
+  share  = 292 / 8 papers left = 36.5 hours per paper</div>
+<p class="selfcheck" id="selfcheck">Self-check on load: running&hellip;</p>
+
+<h2 class="sec"><span class="n">05 &middot; sources</span>Every number, with its date</h2>
+<ul class="srcs">
+  <li><span class="d">8 Dec 2026 &middot; official</span>WBBSE, Notification No. EMU/C/35, Revised Programme, Madhyamik Pariksha 2027 &mdash; <a href="https://wbbse.wb.gov.in/ReadWriteData/Notification/134411866796147999.pdf">wbbse.wb.gov.in (PDF)</a></li>
+  <li><span class="d">9 Dec 2026 &middot; official</span>WBCHSE, Notification No. L/Secy/09/2026, Routine of Semester IV of Higher Secondary Examination 2027 &mdash; <a href="https://wbchse.wb.gov.in/routine/">wbchse.wb.gov.in/routine</a></li>
+  <li><span class="d">8 Dec 2026</span>Millennium Post: 10,79,322 candidates, 1,56,325 compartmental and private, 948 main and 1,773 sub-centres &mdash; <a href="https://www.millenniumpost.in/bengal/madhyamik-exams-2027-to-be-held-from-march-2-to-16-686229">millenniumpost.in</a></li>
+  <li><span class="d">8 Dec 2026</span>The Indian Express: Madhyamik 2 to 16 March, subject-wise order, 10,79,322 candidates &mdash; <a href="https://indianexpress.com/article/cities/kolkata/west-bengal-school-holidays-madhyamik-exam-dates-2027-10996813/">indianexpress.com</a></li>
+  <li><span class="d">9 Dec 2026</span>The Telegraph: the Census second phase runs 25 January to 28 February, the stated reason for the move &mdash; <a href="https://www.telegraphindia.com/west-bengal/kolkata/madhyamik-dates-out-examination-to-start-from-march-2-and-continue-till-march-16-prnt/cid/2193439">telegraphindia.com</a></li>
+  <li><span class="d">10 Dec 2026</span>Times of India Education: WBCHSE Semester IV routine, 19 March to 12 April, subject-wise &mdash; <a href="https://www.educationtimes.com/news/wb-hs-semester-4-routine-2027-released-download-wbchse-class-12-semester-iv-exam-dates-here/articleshow/136611143.cms">educationtimes.com</a></li>
+  <li><span class="d">21 Dec 2026</span>Anandabazar: late enrolment 22&ndash;31 December, 9,320 schools finished in the first window &mdash; <a href="https://www.anandabazar.com/education-career/wbbse-opens-special-window-for-madhyamik-2027-enrolment-with-late-fee-dgtl/cid/1734553">anandabazar.com</a></li>
+  <li><span class="d">28 Dec 2026</span>The Telegraph: WBBSE releases the Madhyamik 2027 test paper; about 7,000 questions received, 124 schools selected &mdash; <a href="https://www.telegraphindia.com/edugraph/news/wbbse-releases-wb-madhyamik-2027-test-paper-questions-from-124-schools-selected-after-screening/cid/2196497">telegraphindia.com</a></li>
+</ul>
+
+<h2 class="sec"><span class="n">06 &middot; FAQ</span>The questions that come with a date sheet</h2>
+<details><summary>Has the Madhyamik 2027 date been changed again?</summary><p>No. The last change is notification EMU/C/35 of 8 December 2026, which replaced the earlier 15&ndash;25 February window with 2&ndash;16 March. The board's own notification says it reserves the right to change a date or time "in case of need, with due intimation". Check wbbse.wb.gov.in before you plan around any date here.</p></details>
+<details><summary>Why did both boards move the exams to March?</summary><p>The Census 2027 second phase runs from 25 January to 28 February 2027 in Bengal. Teachers who would be invigilating are on enumeration duty, so the school education department asked the Registrar General's directive to be respected and moved both boards past 1 March. (Telegraph India, 9 Dec 2026; Times of India, 4 Nov 2026)</p></details>
+<details><summary>How many papers does Madhyamik 2027 have?</summary><p>Eight sitting days: first language, second language, History, Geography, Mathematics, Physical Science, Life Science and the optional elective. One paper a day.</p></details>
+<details><summary>When are the admit cards?</summary><p>WBBSE has not published a date. Its circular says schools receive admit cards at a camp office at least 10 days before the exam, and students collect them from their school. With the first paper on 2 March 2027, that puts the handover in the third week of February.</p></details>
+<details><summary>What is the longest gap between two HS papers?</summary><p>Seven days, between the 1 April papers (Cyber Security, AI, Data Science, Sociology, Fisheries and Aquaculture) and Philosophy on 8 April 2027. The table above computes each gap as you change the date.</p></details>
+
+<footer>
+  <p><b>Built 29 December 2026</b> from the two board notifications and the dated press reports listed above. Dates only &mdash; this page does not tell anyone whether they are eligible, which centre they will sit at, or what they should study. Every date can be changed by the board with due intimation; the source notification is the authority.</p>
+  <p>Pre-deploy hub build. Not indexed. Companion pages: examcentrenearme West Bengal district pages, examstatus /wbbse/.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var DAY = 86400000;
+
+  /* ---- the two date sheets, exactly as notified ---- */
+  var M = [
+    {d:"2027-03-02", day:"Tue", paper:"First Language", time:"10:45\u201314:00"},
+    {d:"2027-03-03", day:"Wed", paper:"Second Language", time:"10:45\u201314:00"},
+    {d:"2027-03-05", day:"Fri", paper:"History", time:"10:45\u201314:00"},
+    {d:"2027-03-08", day:"Mon", paper:"Geography", time:"10:45\u201314:00"},
+    {d:"2027-03-12", day:"Fri", paper:"Mathematics", time:"10:45\u201314:00"},
+    {d:"2027-03-13", day:"Sat", paper:"Physical Science", time:"10:45\u201314:00"},
+    {d:"2027-03-15", day:"Mon", paper:"Life Science", time:"10:45\u201314:00"},
+    {d:"2027-03-16", day:"Tue", paper:"Optional Elective", time:"varies by subject"}
+  ];
+  var H = [
+    {d:"2027-03-19", day:"Fri", paper:"Bengali (A), English (A), Hindi (A), Nepali (A), Urdu, Santhali, Odia, Telugu, Punjabi"},
+    {d:"2027-03-20", day:"Sat", paper:"English (B), Bengali (B), Hindi (B), Nepali (B), Alternative English"},
+    {d:"2027-03-24", day:"Wed", paper:"Physics, Nutrition, Education, Accountancy"},
+    {d:"2027-03-25", day:"Thu", paper:"All vocational subjects"},
+    {d:"2027-03-29", day:"Mon", paper:"Mathematics, Business Mathematics, Basic Mathematics for Social Sciences, Agriculture (AGRI), Journalism and Mass Communication, Sanskrit, Persian, Arabic"},
+    {d:"2027-03-30", day:"Tue", paper:"Computer Science, Modern Computer Application, Environmental Studies, Environmental Science, Health and Physical Education, Music, Visual Arts"},
+    {d:"2027-03-31", day:"Wed", paper:"Statistics, Psychology, Commercial Law and Preliminaries of Auditing, History"},
+    {d:"2027-04-01", day:"Thu", paper:"Cyber Security, Artificial Intelligence, Data Science, Sociology, AI and Data Science, Fisheries and Aquaculture"},
+    {d:"2027-04-08", day:"Thu", paper:"Philosophy"},
+    {d:"2027-04-09", day:"Fri", paper:"Chemistry, Geography, Human Development and Resource Management, Business Studies"},
+    {d:"2027-04-10", day:"Sat", paper:"Economics, Anthropology, Science of Well Being, Applied Artificial Intelligence"},
+    {d:"2027-04-12", day:"Mon", paper:"Biological Science, Political Science, Costing and Taxation"}
+  ];
+
+  function utc(iso){
+    var p = iso.split("-");
+    return Date.UTC(+p[0], +p[1]-1, +p[2]);
+  }
+  function days(fromIso, toIso){ return Math.round((utc(toIso) - utc(fromIso)) / DAY); }
+
+  function board(){ return document.querySelector('.seg button[aria-pressed="true"]').dataset.board; }
+  function sheet(){ return board() === "h" ? H : M; }
+
+  function fillPapers(){
+    var sel = document.getElementById("paper"), s = sheet(), keep = sel.value;
+    sel.innerHTML = "";
+    s.forEach(function(row, i){
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = row.d + "  \u00b7  " + row.paper.slice(0, 46);
+      sel.appendChild(o);
+    });
+    // default: the paper closest to (but not before) 29 Dec 2026 baseline -> index of the first paper after today, else the middle
+    sel.value = keep && keep < String(s.length) ? keep : String(defaultIndex(s));
+  }
+
+  // Default paper = the one with the biggest gap before it, among papers not yet held.
+  // Madhyamik: Mathematics (4-day gap after Geography). HS: 8 April (7-day gap after 1 April).
+  function defaultIndex(s){
+    var today = document.getElementById("today").value || "2026-12-29";
+    var best = -1, bestGap = -1;
+    for (var i = 0; i < s.length; i++){
+      if (days(today, s[i].d) < 0) continue;
+      var g = i === 0 ? 0 : days(s[i-1].d, s[i].d);
+      if (g > bestGap){ bestGap = g; best = i; }
+    }
+    return best === -1 ? s.length - 1 : best;
+  }
+
+  function render(){
+    var today = document.getElementById("today").value || "2026-12-29";
+    var h = parseInt(document.getElementById("hours").value, 10) || 4;
+    var s = sheet();
+    var i = parseInt(document.getElementById("paper").value, 10) || 0;
+    var row = s[i];
+    var d = days(today, row.d);
+    var gap = i === 0 ? 0 : days(s[i-1].d, row.d);
+    var papersLeft = s.filter(function(r){ return days(today, r.d) >= 0; }).length;
+
+    document.getElementById("hoursOut").textContent = h;
+    document.getElementById("h1n").textContent = d;
+    document.getElementById("h1sub").textContent = row.paper.length > 26 ? row.paper.slice(0, 24) + "\u2026" : row.paper;
+
+    document.getElementById("oDays").innerHTML = d + '<small>days</small>';
+    document.getElementById("oDaysNote").textContent = "to " + (row.paper.length > 40 ? row.paper.slice(0,38) + "\u2026" : row.paper) + ", " + row.d;
+    document.getElementById("oWeeks").innerHTML = (d/7).toFixed(1) + '<small>weeks</small>';
+    document.getElementById("oHours").innerHTML = (d*h) + '<small>hrs</small>';
+    document.getElementById("oHoursNote").textContent = d + " days \u00d7 " + h + " hours";
+    document.getElementById("oGap").innerHTML = gap + '<small>days</small>';
+    document.getElementById("oGapNote").textContent = i === 0 ? "first paper of the sheet" : (s[i-1].d + " \u2192 " + row.d);
+    document.getElementById("oGapHours").innerHTML = (gap*h) + '<small>hrs</small>';
+    document.getElementById("oShare").innerHTML = (papersLeft ? (d*h/papersLeft).toFixed(1) : "0") + '<small>hrs</small>';
+    document.getElementById("oShareNote").textContent = (d*h) + " hours \u00f7 " + papersLeft + " papers still to sit";
+
+    document.getElementById("verdict").innerHTML = d < 0
+      ? "<b>That paper has already been held.</b> Pick a later paper, or move the date back."
+      : "<b>" + d + " days to " + row.paper + ".</b> That is " + (d/7).toFixed(1) + " weeks, or " + (d*h) + " study hours at " + h + " hours a day" + (i ? " \u2014 and the paper before it leaves a " + gap + "-day gap." : ".");
+
+    document.getElementById("firstDays").textContent = days(today, M[0].d);
+
+    paint("tblM", M, today, h, board() === "m");
+    paint("tblH", H, today, h, board() === "h");
+    document.getElementById("selfcheck").className = "selfcheck " + (selfCheck() ? "pass" : "fail");
+    document.getElementById("selfcheck").textContent = "Self-check on load: " + passed + " / " + total + " pass";
+  }
+
+  function paint(id, s, today, h, active){
+    var tb = document.querySelector("#" + id + " tbody");
+    tb.innerHTML = "";
+    s.forEach(function(r, i){
+      var d = days(today, r.d);
+      var gap = i === 0 ? "\u2014" : days(s[i-1].d, r.d) + "d";
+      var tr = document.createElement("tr");
+      if (d < 0) tr.className = "past";
+      tr.innerHTML = '<td class="date">' + r.d + '</td>'
+        + '<td class="day">' + r.day + '</td>'
+        + '<td>' + r.paper + '</td>'
+        + (id === "tblM" ? '<td class="mono">' + r.time + '</td>' : '')
+        + '<td class="days' + (d >= 0 && d <= 30 ? ' soon' : '') + '">' + (d < 0 ? "\u2014" : d) + '</td>'
+        + '<td class="gap">' + gap + '</td>';
+      tb.appendChild(tr);
+    });
+  }
+
+  /* ---- the page proves its own arithmetic on load ---- */
+  var passed = 0, total = 0;
+  function check(ok){ total++; if (ok) passed++; return ok; }
+  function selfCheck(){
+    passed = 0; total = 0;
+    check(days("2026-12-29","2027-03-02") === 63);
+    check(days("2026-12-29","2027-03-12") === 73);
+    check(days("2026-12-29","2027-03-16") === 77);
+    check(days("2026-12-29","2027-03-19") === 80);
+    check(days("2026-12-29","2027-04-09") === 101);
+    check(days("2026-12-29","2027-04-12") === 104);
+    check(days("2027-03-08","2027-03-12") === 4);
+    check(days("2027-04-01","2027-04-08") === 7);
+    check(73 * 4 === 292);
+    check(+(292/8).toFixed(1) === 36.5);
+    check(948 + 1773 === 2721);
+    check(1079322 - 156325 === 922997);
+    check(M.length === 8 && H.length === 12);
+    check(M[0].d === "2027-03-02" && M[7].d === "2027-03-16");
+    check(H[0].d === "2027-03-19" && H[11].d === "2027-04-12");
+    check(M.every(function(r){ return r.day === new Date(utc(r.d)).toUTCString().slice(0,3); }));
+    check(H.every(function(r){ return r.day === new Date(utc(r.d)).toUTCString().slice(0,3); }));
+    check(days("2026-12-29","2027-03-12") > 0 && days("2027-03-12","2026-12-29") === -73);
+    return passed === total;
+  }
+
+  /* ---- wiring ---- */
+  var todayEl = document.getElementById("today");
+  var iso = new Date();
+  todayEl.value = iso.getFullYear() + "-" + String(iso.getMonth()+1).padStart(2,"0") + "-" + String(iso.getDate()).padStart(2,"0");
+
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".seg button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      document.getElementById("paper").value = "";
+      fillPapers();
+      render();
+    });
+  });
+  todayEl.addEventListener("change", function(){ document.getElementById("paper").value = ""; fillPapers(); render(); });
+  document.getElementById("paper").addEventListener("change", render);
+  document.getElementById("hours").addEventListener("input", render);
+
+  fillPapers();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Madhyamik 2027 date sheet &mdash; pick your paper and see the days you have left</h2><span class="pill">staging</span></div>
+      <p class="concept">West Bengal Madhyamik and HS 2027 &mdash; the revised WBBSE routine (2 to 16 March) and the WBCHSE Semester IV routine (19 March to 12 April), with the days-left checker (examcentrenearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/west-bengal/madhyamik-2027-routine/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-15 &middot; hard stop 2027-03-02</dd></div>
+        <div><dt>Computes</dt><dd>days(paper) = round((date(paper) &minus; today) / 86,400,000 ms); weeks = days / 7; hours = days &times; h (h = study hours a day, slider 1&ndash;12); gap = date(paper) &minus; date(previous paper); gapHours = gap &times; h; papersLeft = papers dated today or later; share = hours / papersLeft.</dd></div>
+        <div><dt>Sample</dt><dd>today 2026-12-29, h = 4, Mathematics (12 Mar 2027): days = 2 + 31 + 28 + 12 = 73; weeks 10.4; hours 73 &times; 4 = 292; gap from Geography (8 Mar) = 4 days, gapHours 16; papersLeft 8, share 292 / 8 = 36.5. 18 self-check assertions on load, 18 pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/wb-board-2027-date-checker/">Open build</a>
+        <a href="/builds/tools/wb-board-2027-date-checker/spec.md">Spec</a>
+        <a href="/builds/tools/wb-board-2027-date-checker/draft.md">Draft</a>
+        <a href="/builds/tools/wb-board-2027-date-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Delhi was the worst of 269 cities at 7am &mdash; where would yours have landed?</h2><span class="pill">staging</span></div>
       <p class="concept">Delhi is the worst of 269 cities at 7am — the CPCB city-rank table (airqualitynearme)</p>
       <dl>

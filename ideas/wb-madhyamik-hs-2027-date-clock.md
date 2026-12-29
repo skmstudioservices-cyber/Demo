@@ -65,3 +65,9 @@ Right idea, wrong month. The routine is the query and it does not exist yet; bui
 ## 28 December 2026 — re-scored, skipped on the tie-break
 
 38/45, Draft, due 27 February 2027, window 90 days. It lost to the golden-hour board (also 38/45, due 30 December 2026) on due date alone. The window is long; build it in January.
+
+## 29 December 2026 — built
+
+This card was the winner of the 29 December 2026 build run (Draft, 38/45, due 27 February 2027, window 90 days, BUILD NEXT). Both notifications have now published — WBBSE EMU/C/35 on 8 December 2026 and WBCHSE L/Secy/09/2026 on 9 December 2026 — so the "routine not published yet" blocker is gone.
+
+Built as a checker, not a countdown: `builds/tools/wb-board-2027-date-checker/` (index.html, spec.md, draft.md, meta.json) at https://skm-lab.pages.dev/builds/tools/wb-board-2027-date-checker/ ; design kept at `designs/layouts/wb-board-2027-date-checker/`. It computes days left, weeks, study hours, the gap since the previous paper and the hours inside that gap, for both boards.
