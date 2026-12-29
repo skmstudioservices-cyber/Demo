@@ -1,8 +1,10 @@
 # Delhi's 48-hour flip — a 19.2°C afternoon, a 5–7°C Wednesday, and the fog window to 31 December (airqualitynearme)
 
-**Verdict:** PARK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T0 · **Window:** 4 days
+**Verdict:** PARK · **Original score:** 27/45 · **Revival:** 4/10 · **Tier:** T0 · **Window:** 4 days
 **Notion card:** https://app.notion.com/p/444d732a925f81098e1ad31f0292e8de
 **Source trend:** https://www.theweek.in/wire-updates/national/2026/12/28/cold-intensifies-in-delhi-min-temp-likely-to-dip-to-5-deg-celsius-imd.html (2026-12-28)
+
+**Refreshed 29 Dec 2026:** the fog arrived as forecast — IMD dense-to-very-dense fog alert for Delhi-NCR, Punjab, Haryana and UP on 29 Dec; Delhi AQI 169 (Business Standard, 29 Dec 2026). 'weather' is the top Google Trends India term at 200K+ searches. Revival stays 4: airqualitynearme still has no measurable Search Console footprint.
 
 ## Where it would live
 

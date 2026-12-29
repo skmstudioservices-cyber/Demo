@@ -1,7 +1,9 @@
 # yes bank smfg open offer 30 december
 
-**Verdict given:** WEAK · **Notion score:** 30/45 · **Revival score:** 2/10
+**Verdict given:** WEAK · **Notion score:** 32/45 · **Revival score:** 3/10
 **Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 4 days
+
+**Refreshed 29 Dec 2026:** SMFG has confirmed it is considering additional shares, the board meets 30 December, Moneycontrol (28 Dec 2026) reports 60–62% at roughly ₹18–19.50 a share, and 'yes bank limited' is the No. 1 Google Trends India search at 20,000+ (third-party estimate). Demand proven; no host still.
 
 ## Where it would live
 

@@ -5,6 +5,8 @@
 **Notion card:** https://app.notion.com/p/444d732a925f81d8b0dfc00f9d08414f
 **Source trend:** https://news.ycombinator.com/item?id=51080837 (2026-12-28)
 
+**Refreshed 29 Dec 2026:** day two on Hacker News — 'Time to DeClaude' 1,225 points, a community local-log checker (github.com/layoutxml) 686 points, 'Anthropic Wall of Shame' 406 points (HN, 28 Dec 2026). A checker now exists, which weakens the table as an original asset. Revival stays 5.
+
 ## Where it would live
 
 No host. skmtools (AI-visibility checker) is the nearest surface and still a forced match.
