@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Google Play Trader Status Checker | The 1 February 2027 Deadline, Scored on Google's Own Four Criteria</title>
+<meta name="description" content="Answer four questions to score your Google Play trader status on the European Commission criteria Google prints, and count the days to the 1 February 2027 declaration deadline and the 1 March 2027 public display of your address. Runs offline.">
+<style>
+:root{
+  --ground:#edf0ec;
+  --ground-2:#e3e8e2;
+  --card:#fffefb;
+  --ink:#15201b;
+  --ink-2:#33423b;
+  --dim:#5f6b63;
+  --rule:#cdd6ce;
+  --rule-2:#aebbb0;
+  --pine:#14584a;
+  --pine-soft:#dce9e4;
+  --amber:#9a5a06;
+  --amber-soft:#f3e6cf;
+  --flag:#8f2b1c;
+  --flag-soft:#f4dfd9;
+  --sans:"Avenir Next","Century Gothic","Trebuchet MS","Segoe UI",Calibri,sans-serif;
+  --serif:Georgia,Charter,"Palatino Linotype",Palatino,"Book Antiqua",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --rule-line:rgba(20,88,74,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0f1512; --ground-2:#151d19; --card:#18211c; --ink:#e9efe9; --ink-2:#c3cfc7;
+    --dim:#93a198; --rule:#2b3730; --rule-2:#3c4b42;
+    --pine:#6fb39f; --pine-soft:#172a24; --amber:#d9a05a; --amber-soft:#2c2114;
+    --flag:#d98b7d; --flag-soft:#2e1b17; --rule-line:rgba(111,179,159,.07);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16.5px/1.62 var(--serif);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule-line) 31px 32px),
+    radial-gradient(820px 380px at 92% -8%, rgba(154,90,6,.10), transparent 64%),
+    var(--ground);
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--pine)}
+code{font-family:var(--mono);font-size:.86em}
+/* masthead */
+header{padding:38px 0 22px}
+.stamp{display:flex;align-items:center;gap:10px;font:700 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--pine)}
+.stamp .bar{flex:1;height:1px;background:var(--rule-2)}
+h1{font:700 clamp(1.7rem,4.3vw,2.5rem)/1.1 var(--sans);letter-spacing:-.025em;margin:16px 0 14px;max-width:24ch}
+h1 em{font-style:normal;color:var(--amber);border-bottom:3px solid var(--amber-soft)}
+.dek{font-size:1.06rem;color:var(--ink-2);max-width:64ch;margin:0}
+.dek b{color:var(--ink)}
+/* self-test strip */
+.selftest{margin-top:22px;background:var(--pine-soft);border:1px solid var(--pine);border-left:4px solid var(--pine);border-radius:2px;padding:13px 16px}
+.selftest .lab{font:700 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--pine);margin-bottom:8px}
+.selftest p{margin:0;font:12px/1.7 var(--mono);color:var(--ink-2)}
+.selftest .pass{color:var(--pine);font-weight:700}
+.selftest .fail{color:var(--flag);font-weight:700}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:3px;padding:22px 22px 20px;margin:20px 0;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.panel--hero{border-color:var(--rule-2);box-shadow:0 2px 0 var(--rule),0 16px 36px -28px rgba(0,0,0,.5)}
+.ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.ph .num{font:700 10px/1 var(--mono);letter-spacing:.14em;color:var(--card);background:var(--ink);padding:5px 7px;border-radius:2px}
+.ph h2{font:700 1.16rem/1.25 var(--sans);letter-spacing:-.01em;margin:0}
+.pnote{color:var(--dim);font-size:.9rem;margin:0 0 16px}
+/* the four questions */
+.qlist{display:grid;gap:10px;margin:0 0 16px}
+.q{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:start;background:var(--ground-2);border:1px solid var(--rule);border-radius:2px;padding:11px 13px;cursor:pointer}
+.q:hover{border-color:var(--rule-2)}
+.q input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--pine)}
+.q .qt{font-size:.95rem;line-height:1.45}
+.q .qt small{display:block;color:var(--dim);font:11.5px/1.45 var(--mono);margin-top:3px}
+.q .w{font:700 12px/1 var(--mono);color:var(--pine);white-space:nowrap;padding-top:3px}
+.gate{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px dashed var(--rule-2);border-radius:2px;padding:11px 13px;margin:0 0 18px;background:var(--card)}
+.gate label{font-size:.93rem}
+.gate select{font:13px/1.4 var(--mono);padding:6px 8px;border:1px solid var(--rule-2);border-radius:2px;background:var(--card);color:var(--ink)}
+/* output */
+.out{border-top:2px solid var(--ink);padding-top:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.scorebox .big{font:700 clamp(2.4rem,7vw,3.4rem)/1 var(--mono);letter-spacing:-.03em}
+.scorebox .of{font:12px/1 var(--mono);color:var(--dim);margin-left:6px}
+.bar{height:10px;background:var(--ground-2);border:1px solid var(--rule);border-radius:2px;margin:12px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pine);transition:width .25s ease}
+.verdict{font:700 1.05rem/1.3 var(--sans);margin:0 0 6px}
+.verdict.nt{color:var(--pine)}
+.verdict.mid{color:var(--amber)}
+.verdict.tr{color:var(--flag)}
+.verdictnote{font-size:.88rem;color:var(--ink-2);margin:0}
+.fired{margin:0;padding:0;list-style:none;font:12.5px/1.65 var(--mono);color:var(--ink-2)}
+.fired li{padding:3px 0;border-bottom:1px dotted var(--rule)}
+.fired li b{color:var(--ink)}
+.gateout{margin-top:12px;font:12.5px/1.6 var(--mono);border-left:3px solid var(--amber);padding:8px 12px;background:var(--amber-soft);color:var(--ink-2)}
+.gateout.off{display:none}
+/* clock */
+.clockrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.cell{border:1px solid var(--rule);border-radius:2px;padding:13px 14px;background:var(--ground-2)}
+.cell .k{font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.cell .v{font:700 1.9rem/1 var(--mono);letter-spacing:-.02em}
+.cell .s{font:11.5px/1.4 var(--mono);color:var(--dim);margin-top:5px}
+.cell.past .v{color:var(--flag)}
+.asof{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.asof label{font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.asof input{font:13px/1.4 var(--mono);padding:6px 8px;border:1px solid var(--rule-2);border-radius:2px;background:var(--card);color:var(--ink)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:700 9.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--ground-2)}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--ground-2)}
+/* formula */
+.formula{font:13px/1.8 var(--mono);background:var(--ground-2);border:1px solid var(--rule);border-left:3px solid var(--pine);border-radius:2px;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* faq + sources */
+details{border-bottom:1px solid var(--rule);padding:11px 0}
+details summary{font:700 .98rem/1.4 var(--sans);cursor:pointer}
+details p{margin:8px 0 0;font-size:.93rem;color:var(--ink-2)}
+.sources{font-size:.86rem;color:var(--ink-2);padding-left:20px}
+.sources li{margin-bottom:7px}
+.sources time{font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:14px;font:12px/1.6 var(--mono);color:var(--dim)}
+@media (max-width:640px){
+  .out{grid-template-columns:1fr}
+  .clockrow{grid-template-columns:1fr}
+  .q{grid-template-columns:24px 1fr}
+  .q .w{grid-column:2;padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="stamp">Google Play &middot; trader declaration &middot; 1 February 2027<span class="bar"></span></div>
+  <h1>Will your <em>home address</em> be on the Play Store from 1 March 2027?</h1>
+  <p class="dek">Google Play requires every active developer account to declare whether it is a <b>trader</b> under EEA and UK law by <b>1 February 2027</b>. If you declare as a trader on a personal account, Google's own help page says your <b>phone number and address will be publicly displayed</b>. Answer the four criteria below to see where you land, and how many days are left.</p>
+  <div class="selftest" id="selftest">
+    <div class="lab">Self-check &mdash; run in this page on load</div>
+    <p id="selftestlines">running&hellip;</p>
+  </div>
+</header>
+
+<section class="panel panel--hero">
+  <div class="ph"><span class="num">01</span><h2>The four criteria, scored</h2></div>
+  <p class="pnote">These are the four criteria Google's own &ldquo;Trader status declaration&rdquo; help page prints, quoting the European Commission guidance (Section 2.2, &ldquo;The concept of trader&rdquo;). Tick what is true for you. The number beside each question is its weight out of 100.</p>
+
+  <div class="qlist" id="qlist">
+    <label class="q"><input type="checkbox" id="R"><span class="qt">Your apps earn money &mdash; a paid app, in-app purchases, or ads<small>Google's criterion: profit-seeking motive &mdash; you receive or intend to receive remuneration for your apps on a regular or commercial basis</small></span><span class="w">30</span></label>
+    <label class="q"><input type="checkbox" id="V"><span class="qt">That income is regular or high volume &mdash; monthly payouts, many transactions<small>Google's criterion: transaction volume &mdash; a high or consistent number, amount, or frequency of transactions</small></span><span class="w">20</span></label>
+    <label class="q"><input type="checkbox" id="B"><span class="qt">You run the app work as a business &mdash; invoices, expenses, a team, a trading name<small>Google's criterion: business setup &mdash; you manage your app development and publishing as a business</small></span><span class="w">25</span></label>
+    <label class="q"><input type="checkbox" id="L"><span class="qt">You have a legal status used for commercial activity &mdash; a company, GST registration, or a D-U-N-S number for the business<small>Google's criterion: legal status &mdash; such as a D-U-N-S number that enables you to engage in commercial activities</small></span><span class="w">25</span></label>
+  </div>
+
+  <div class="gate">
+    <label for="gate">Do you distribute your apps in the <b>EEA or the UK</b>?</label>
+    <select id="gate"><option value="yes">Yes &mdash; in the EEA or UK</option><option value="no">No &mdash; nowhere in the EEA or UK</option></select>
+  </div>
+
+  <div class="out">
+    <div class="scorebox">
+      <div><span class="big" id="score">0</span><span class="of">/ 100</span></div>
+      <div class="bar"><i id="barfill"></i></div>
+      <p class="verdict nt" id="verdict">Non-trader looks right</p>
+      <p class="verdictnote" id="verdictnote"></p>
+      <div class="gateout off" id="gateout"></div>
+    </div>
+    <div>
+      <ul class="fired" id="fired"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">02</span><h2>The clock</h2></div>
+  <p class="pnote">Two dated milestones on Google's help page: the declaration is due <b>1 February 2027</b>; the public display starts <b>1 March 2027</b>, the day Google Play moves to an online marketplace model in the EEA and the UK. Change the read-as-of date to check any day.</p>
+  <div class="asof">
+    <label for="asof">Read as of</label>
+    <input type="date" id="asof" value="2026-12-30">
+  </div>
+  <div class="clockrow">
+    <div class="cell" id="cellDeadline"><div class="k">To declare &mdash; 1 Feb 2027</div><div class="v" id="dDeadline">33</div><div class="s" id="sDeadline">days left</div></div>
+    <div class="cell" id="cellDisplay"><div class="k">To public display &mdash; 1 Mar 2027</div><div class="v" id="dDisplay">61</div><div class="s" id="sDisplay">days left</div></div>
+    <div class="cell"><div class="k">Where you are</div><div class="v" id="dPhase" style="font-size:1rem">Before the deadline</div><div class="s" id="sPhase">declare in Play Console</div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">03</span><h2>What goes public on 1 March 2027</h2></div>
+  <p class="pnote">From Google's help page, read 30 December 2026. &ldquo;Users everywhere&rdquo; is Google's own wording &mdash; the display is not limited to the EEA and the UK.</p>
+  <table>
+    <thead><tr><th>What is shown</th><th>Who sees it</th><th>From</th></tr></thead>
+    <tbody>
+      <tr><td>Contact details &mdash; a phone number and, for an individual account, your address</td><td>Users everywhere</td><td class="num">1 Mar 2027</td></tr>
+      <tr><td>D-U-N-S number, in the &ldquo;App support&rdquo; section</td><td>Users everywhere</td><td class="num">1 Mar 2027</td></tr>
+      <tr><td>Link to the app's terms of service, if you provided one</td><td>Users everywhere</td><td class="num">1 Mar 2027</td></tr>
+      <tr><td>Your developer/trader name replaces Google in the &ldquo;Offered by&rdquo; field</td><td>Users in the EEA and UK</td><td class="num">1 Mar 2027</td></tr>
+      <tr><td>Self-certification that you offer products or services that comply with local laws</td><td>Users in the EEA and UK</td><td class="num">1 Mar 2027</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">04</span><h2>The formula, and one worked example</h2></div>
+  <div class="formula">T = 30&middot;R + 20&middot;V + 25&middot;B + 25&middot;L        (R, V, B, L each 0 or 1)
+0&ndash;24    non-trader looks right
+25&ndash;49   unclear &mdash; the criteria disagree
+50&ndash;100  trader looks likely
+
+gate: distribute in the EEA or the UK?  No &rarr; Google's page says you can declare as a non-trader
+clock: days to 2027-02-01 = (2027-02-01 &minus; read-as-of date) in days
+       days to 2027-03-01 = (2027-03-01 &minus; read-as-of date) in days
+
+worked example: R=1, V=1, B=0, L=1 &rarr; 30 + 20 + 0 + 25 = 75 &rarr; trader looks likely
+                as of 30 December 2026: 33 days to 1 February 2027, 61 days to 1 March 2027</div>
+  <p class="pnote" style="margin-top:14px">This is arithmetic on Google's published criteria, not a legal determination. Google's page says it &ldquo;cannot evaluate your business activities or provide legal determinations of your trader status&rdquo; and recommends a legal professional if you are unsure. Under the EU Unfair Commercial Practices Directive and the UK Digital Markets, Competition and Consumers Act, falsely claiming non-trader status is prohibited.</p>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">05</span><h2>Questions developers ask</h2></div>
+  <details open><summary>What happens if I miss 1 February 2027?</summary><p>Google's help page says failure to declare by the deadline &ldquo;may trigger enforcement including app update blocks and removal from the Play Store globally&rdquo;. Misrepresenting your status, for example declaring non-trader to bypass verification, &ldquo;may result in account suspension or termination globally&rdquo;.</p></details>
+  <details><summary>I don't publish in Europe. Do I still have to declare?</summary><p>Yes &mdash; the declaration is required for all active developer accounts. But Google's page adds: if you don't distribute apps in the EEA or the UK, you can declare as a non-trader.</p></details>
+  <details><summary>Does this replace the D-U-N-S developer verification?</summary><p>No. Google says the trader declaration is separate from the existing developer identity verification. If you are a trader, the D-U-N-S number you already provided is displayed on the app's detail page.</p></details>
+  <details><summary>Is a free app with ads a trader?</summary><p>Android Authority, 26 November 2026, reads Google's page as: developers should declare as traders if they have ad-supported apps, paid apps, or apps with in-app purchases. The help page's own criterion is a profit-seeking motive &mdash; you receive or intend to receive remuneration for your apps.</p></details>
+  <details><summary>Can I use a PO box as my address?</summary><p>The Verge reported on 26 November 2026 that Google does not accept PO boxes for developer payment profile addresses, and that one independent developer told The Elec they were considering renting a private office to comply. Treat that as reported, not as a term on Google's help page.</p></details>
+  <details><summary>Where do I declare it in Play Console?</summary><p>Account level: Manage account &gt; Account details &gt; About you. Then, if you are a trader, confirm trader status for each app under Monitor and improve &gt; Policy and programs &gt; App content.</p></details>
+</section>
+
+<section class="panel">
+  <div class="ph"><span class="num">06</span><h2>Sources</h2></div>
+  <ol class="sources">
+    <li>Google Play Console Help, &ldquo;Trader status declaration&rdquo; &mdash; <a href="https://support.google.com/googleplay/android-developer/answer/17594752">support.google.com/googleplay/android-developer/answer/17594752</a> &mdash; <time>read 30 December 2026</time>. Deadline 1 February 2027; the four criteria; public display from 1 March 2027; enforcement wording.</li>
+    <li>The Verge, &ldquo;Android app developers will soon have to share their address publicly&rdquo; &mdash; <a href="https://www.theverge.com/tech/1043228/android-play-store-google-developer-address-eu">theverge.com</a> &mdash; <time>26 November 2026</time>. PO boxes not accepted; worldwide display; Google's statement.</li>
+    <li>Android Authority, &ldquo;New Play Store requirements force app developers to publish their addresses online&rdquo; &mdash; <a href="https://www.androidauthority.com/google-forcing-developers-publish-addresses-online-3739622/">androidauthority.com</a> &mdash; <time>26 November 2026, updated 30 November 2026</time>.</li>
+    <li>9to5Google, &ldquo;Android app developers will have to publicly post address, phone number in 2027&rdquo; &mdash; <a href="https://9to5google.com/2026/11/27/android-app-developers-will-have-to-publicly-post-address-phone-number-in-2027/">9to5google.com</a> &mdash; <time>27 November 2026</time>.</li>
+  </ol>
+</section>
+
+<footer>Staging prototype &middot; built 30 December 2026 &middot; no network requests, no cookies, nothing stored &middot; arithmetic only, not legal advice.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var W = {R:30, V:20, B:25, L:25};
+  var DEADLINE = Date.UTC(2027,1,1);   // 1 Feb 2027
+  var DISPLAY  = Date.UTC(2027,2,1);   // 1 Mar 2027
+  var DAY = 86400000;
+
+  function scoreOf(a){
+    return (a.R?W.R:0) + (a.V?W.V:0) + (a.B?W.B:0) + (a.L?W.L:0);
+  }
+  function bandOf(s){
+    if (s < 25) return {cls:"nt",  label:"Non-trader looks right", note:"None or one criterion fires. Google's page says a personal hobby or other non-commercial activity is unlikely to make you a trader."};
+    if (s < 50) return {cls:"mid", label:"Unclear \u2014 the criteria disagree", note:"At least one criterion fires. Google's page says it cannot make this determination for you; read the four criteria and, if you are unsure, take advice."};
+    return {cls:"tr", label:"Trader looks likely", note:"Two or more criteria fire, including a revenue or legal-status one. Declaring trader on a personal account means a phone number and address are displayed from 1 March 2027."};
+  }
+  function daysTo(target, asof){
+    var d = new Date(asof + "T00:00:00Z").getTime();
+    return Math.round((target - d) / DAY);
+  }
+  function verdictFor(a, gate){
+    var s = scoreOf(a), b = bandOf(s);
+    if (gate === "no") return {score:s, cls:"nt", label:"Non-trader is available", note:"You do not distribute apps in the EEA or the UK. Google's page says: if you don't distribute apps in the EEA or the UK, you can declare as a non-trader. The criteria score still stands at " + s + "/100."};
+    return {score:s, cls:b.cls, label:b.label, note:b.note};
+  }
+
+  var els = {
+    R: document.getElementById("R"), V: document.getElementById("V"),
+    B: document.getElementById("B"), L: document.getElementById("L"),
+    gate: document.getElementById("gate"),
+    score: document.getElementById("score"), barfill: document.getElementById("barfill"),
+    verdict: document.getElementById("verdict"), verdictnote: document.getElementById("verdictnote"),
+    gateout: document.getElementById("gateout"), fired: document.getElementById("fired"),
+    asof: document.getElementById("asof"),
+    dDeadline: document.getElementById("dDeadline"), sDeadline: document.getElementById("sDeadline"),
+    dDisplay: document.getElementById("dDisplay"), sDisplay: document.getElementById("sDisplay"),
+    cellDeadline: document.getElementById("cellDeadline"), cellDisplay: document.getElementById("cellDisplay"),
+    dPhase: document.getElementById("dPhase"), sPhase: document.getElementById("sPhase")
+  };
+
+  var CRITERIA = [
+    ["R", "profit-seeking motive", "you receive or intend to receive remuneration for your apps"],
+    ["V", "transaction volume", "a high or consistent number, amount, or frequency of transactions"],
+    ["B", "business setup", "you manage app development and publishing as a business"],
+    ["L", "legal status", "a legal status such as a D-U-N-S number used for commercial activity"]
+  ];
+
+  function render(){
+    var a = {R:els.R.checked, V:els.V.checked, B:els.B.checked, L:els.L.checked};
+    var gate = els.gate.value;
+    var v = verdictFor(a, gate);
+    els.score.textContent = String(v.score);
+    els.barfill.style.width = v.score + "%";
+    els.verdict.textContent = v.label;
+    els.verdict.className = "verdict " + v.cls;
+    els.verdictnote.textContent = v.note;
+
+    var rows = "";
+    for (var i=0;i<CRITERIA.length;i++){
+      var k = CRITERIA[i][0], on = a[k];
+      rows += "<li>" + (on ? "<b>+" + W[k] + "</b>" : "<b>+0</b>") + " &nbsp;" + CRITERIA[i][1] + " &mdash; " + (on ? "fires" : "does not fire") + "</li>";
+    }
+    els.fired.innerHTML = rows;
+
+    if (gate === "no"){
+      els.gateout.className = "gateout";
+      els.gateout.textContent = "Gate: you do not distribute in the EEA or the UK, so Google's page says you can declare as a non-trader.";
+    } else {
+      els.gateout.className = "gateout off";
+      els.gateout.textContent = "";
+    }
+
+    var asof = els.asof.value || "2026-12-30";
+    var dd = daysTo(DEADLINE, asof), dp = daysTo(DISPLAY, asof);
+    els.dDeadline.textContent = dd > 0 ? String(dd) : (dd === 0 ? "0" : String(dd));
+    els.sDeadline.textContent = dd > 0 ? "days left to declare" : (dd === 0 ? "declaration is due today" : Math.abs(dd) + " days past the deadline");
+    els.cellDeadline.className = "cell" + (dd < 0 ? " past" : "");
+    els.dDisplay.textContent = String(dp);
+    els.sDisplay.textContent = dp > 0 ? "days until contact details go public" : (dp === 0 ? "public display starts today" : Math.abs(dp) + " days since display started");
+    els.cellDisplay.className = "cell" + (dp <= 0 ? " past" : "");
+
+    if (dd > 0){ els.dPhase.textContent = "Before the deadline"; els.sPhase.textContent = "declare in Play Console by 1 Feb 2027"; }
+    else if (dp > 0){ els.dPhase.textContent = "Past the deadline"; els.sPhase.textContent = "Google's page: app update blocks and removal may follow"; }
+    else { els.dPhase.textContent = "Display has started"; els.sPhase.textContent = "trader contact details are public"; }
+  }
+
+  function selfTest(){
+    var t = [];
+    t.push(["all four off -> 0 -> non-trader band", scoreOf({}) === 0 && bandOf(0).cls === "nt"]);
+    t.push(["R only -> 30 -> unclear band", scoreOf({R:1}) === 30 && bandOf(30).cls === "mid"]);
+    t.push(["R=1,V=1,B=0,L=1 -> 75 -> trader band", scoreOf({R:1,V:1,L:1}) === 75 && bandOf(75).cls === "tr"]);
+    t.push(["all four on -> 100 -> trader band", scoreOf({R:1,V:1,B:1,L:1}) === 100 && bandOf(100).cls === "tr"]);
+    t.push(["R=1,B=1,L=1 -> 80 -> trader band", scoreOf({R:1,B:1,L:1}) === 80 && bandOf(80).cls === "tr"]);
+    t.push(["24 is the top of the non-trader band", bandOf(24).cls === "nt" && bandOf(25).cls === "mid"]);
+    t.push(["as of 2026-12-30 -> 33 days to 1 Feb 2027", daysTo(DEADLINE, "2026-12-30") === 33]);
+    t.push(["as of 2026-12-30 -> 61 days to 1 Mar 2027", daysTo(DISPLAY, "2026-12-30") === 61]);
+    t.push(["as of 2027-02-01 -> 0 days; 2027-02-02 -> -1", daysTo(DEADLINE, "2027-02-01") === 0 && daysTo(DEADLINE, "2027-02-02") === -1]);
+    t.push(["gate = no -> non-trader is available even at 100", verdictFor({R:1,V:1,B:1,L:1}, "no").label === "Non-trader is available"]);
+    var ok = 0, lines = "";
+    for (var i=0;i<t.length;i++){
+      if (t[i][1]) ok++;
+      lines += "<span class=\"" + (t[i][1] ? "pass" : "fail") + "\">" + (t[i][1] ? "PASS" : "FAIL") + "</span> " + t[i][0] + (i < t.length-1 ? "<br>" : "");
+    }
+    document.getElementById("selftestlines").innerHTML = ok + " of " + t.length + " assertions passed.<br>" + lines;
+  }
+
+  // default read-as-of date = today, local
+  var now = new Date();
+  var pad = function(n){ return (n<10?"0":"") + n; };
+  els.asof.value = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate());
+
+  ["R","V","B","L"].forEach(function(k){ els[k].addEventListener("change", render); });
+  els.gate.addEventListener("change", render);
+  els.asof.addEventListener("change", render);
+  els.asof.addEventListener("input", render);
+
+  selfTest();
+  render();
+})();
+</script>
+</body>
+</html>
