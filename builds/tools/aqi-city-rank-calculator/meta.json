@@ -1,0 +1,28 @@
+{
+  "slug": "aqi-city-rank-calculator",
+  "title": "Delhi was the worst of 269 cities at 7am — where would yours have landed?",
+  "concept": "Delhi is the worst of 269 cities at 7am — the CPCB city-rank table (airqualitynearme)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/delhi-aqi-city-rank/",
+  "tier": "T0",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-29",
+  "publish_by": "2026-12-30",
+  "hard_stop": "2027-03-15",
+  "source_trend": "https://www.business-standard.com/india-news/delhi-sees-rain-but-air-remains-very-poor-aqi-at-333-pm2-5-persists-126122800080_1.html",
+  "source_date": "2026-12-28",
+  "formula": "band(x) = CPCB breakpoints (Good 0-50, Satisfactory 51-100, Moderate 101-200, Poor 201-300, Very poor 301-400, Severe 401-500). place(x) = 1 + count(named city with AQI > x) across the 9 cities named in the CPCB 7am dataset of 28 Dec 2026 (Delhi 333, Sasaram 332, Charkhi Dadri 325, Gopalganj 324, Gurugram 315, Noida 261, Ghaziabad 222, Greater Noida 211, Faridabad 208), out of 10 with the reader as the tenth row; ties share a place. delta(x) = x - 333. drop(x) = x - (band floor - 1), 0 in Good. delhiStationShare(x) = count of Delhi's 59 stations in band(x) / 59 (Severe 6, Very poor 35, Poor 17, Moderate 1).",
+  "sample_run": "x = 261 (Noida) -> band Poor (201-300); place = 1 + 5 named cities above 261 = 6 of 10; delta = 261 - 333 = -72; drop = 261 - 200 = 61 points to reach Moderate; Delhi station share in Poor = 17/59 = 28.8%. x = 333 -> band Very poor, place 1 of 10 (tied with Delhi), delta 0, drop 333 - 300 = 33. x = 208 -> band Poor, place 9 of 10 (tied with Faridabad), delta -125, drop 8. Page self-check: 24 / 24 pass on load.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Port the calculator into airqualitynearme's Astro Delhi city page as a block above the affiliate units, at /delhi-aqi-city-rank/. Replace the hand-entered nine-city snapshot with the CPCB 7am pull the site already runs, stamp the snapshot time to the minute on every render, and keep the printed arithmetic. Add NCR city variants behind the same component with the city's own number pre-loaded, and keep the two CPCB dataset counts (269 at 7am, 268 in the 4pm bulletin) labelled separately.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Notion card 444d732a925f8164ab59ebd5df699c6d moved to In build; publish by 30 Dec 2026."
+}

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Delhi was the worst of 269 cities at 7am &mdash; where would yours have landed?</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi is the worst of 269 cities at 7am — the CPCB city-rank table (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; BUILD NEXT &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi-aqi-city-rank/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2026-12-30 &middot; hard stop 2027-03-15</dd></div>
+        <div><dt>Computes</dt><dd>band(x) = CPCB breakpoints (Good 0&ndash;50, Satisfactory 51&ndash;100, Moderate 101&ndash;200, Poor 201&ndash;300, Very poor 301&ndash;400, Severe 401&ndash;500). place(x) = 1 + count(named city with AQI &gt; x) over the 9 cities the CPCB 7am dataset of 28 Dec 2026 named (Delhi 333, Sasaram 332, Charkhi Dadri 325, Gopalganj 324, Gurugram 315, Noida 261, Ghaziabad 222, Greater Noida 211, Faridabad 208), out of 10 with the reader as the tenth row; ties share a place. delta(x) = x &minus; 333. drop(x) = x &minus; (band floor &minus; 1), 0 in Good. delhiStationShare(x) = Delhi&rsquo;s 59 stations in band(x) / 59 (Severe 6, Very poor 35, Poor 17, Moderate 1).</dd></div>
+        <div><dt>Sample</dt><dd>x = 261 (Noida): band Poor (201&ndash;300); place = 1 + 5 named cities above 261 = 6 of 10; delta = 261 &minus; 333 = &minus;72; drop = 261 &minus; 200 = 61 points to reach Moderate; Delhi station share in Poor = 17/59 = 28.8%. x = 333 &rarr; Very poor, place 1 of 10 (tied with Delhi), delta 0, drop 33. x = 208 &rarr; Poor, place 9 of 10 (tied with Faridabad), delta &minus;125, drop 8. Self-check on load: 24 / 24 pass.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/aqi-city-rank-calculator/">Open build</a>
+        <a href="/builds/tools/aqi-city-rank-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/aqi-city-rank-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/aqi-city-rank-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Is this loan app in the RBI&rsquo;s 3,207-entry directory? &mdash; the DLA lookup and the 1 January 2027 recovery rules</h2><span class="pill">staging</span></div>
       <p class="concept">Is this loan app in the RBI's 3,207-entry directory? — the DLA lookup, and the 1 January 2027 recovery rules (skmtools)</p>
       <dl>

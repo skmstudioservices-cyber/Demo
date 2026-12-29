@@ -59,3 +59,7 @@ No health advice. Print the snapshot time (7am IST, 28 Dec 2026) and CPCB's own 
 ## Why it was parked on 28 December 2026
 
 5 — right shape, wrong half-life. A city-rank row is a two-hour job on the existing Delhi page and the CPCB 7am table is public, but the snapshot is dead by evening and airqualitynearme still has no measurable Search Console footprint (portfolio note, 5 Dec 2026), so there is no demand to defend and no rank to keep. Passed over on 28 Dec 2026 because the UP Ayushman card board scored the same 37 with a 21-day window against this card's 5 days.
+
+## Built
+
+Built 29 December 2026 as `builds/tools/aqi-city-rank-calculator/` — a rank calculator (CPCB band, place of ten among the nine named cities, gap to Delhi's 333, drop to the next band, Delhi's 59-station band share). Staging URL: https://skm-lab.pages.dev/builds/tools/aqi-city-rank-calculator/ · design frozen at `designs/layouts/aqi-city-rank-calculator/`. The Notion card was still Draft with a 30 December 2026 publish-by, so it was the highest-scored live Draft card this run.

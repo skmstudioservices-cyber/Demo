@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Where would your city land in the CPCB 269-city AQI table? — the 7am rank checker</title>
+<meta name="description" content="Type your city's AQI. Get the CPCB band, your place in the 269-city 7am table of 28 December 2026, the gap to Delhi's 333, and the points you need to shed to reach the next cleaner band.">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#e3e9ee; --ink:#131d26; --dim:#5a6b79;
+  --rule:#cfd8e0; --rule-strong:#aebcc8; --accent:#b3301f; --accent-soft:#f7e2dd;
+  --teal:#1c6b86; --teal-soft:#dbeaf1;
+  --good:#2f7d32; --sat:#6f9c1c; --mod:#b58900; --poor:#c2570a; --vpoor:#a52020; --sev:#6d1414;
+  --shadow:0 1px 0 rgba(19,29,38,.05),0 18px 34px -24px rgba(19,29,38,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#10161c; --surface:#171f27; --surface-2:#1f2831; --ink:#e8eef3; --dim:#93a3b0;
+    --rule:#2a3540; --rule-strong:#3d4b58; --accent:#e2604c; --accent-soft:#2e1a16;
+    --teal:#6fc0d8; --teal-soft:#152a33;
+    --good:#4fae54; --sat:#96c23a; --mod:#d9ad2b; --poor:#e5792c; --vpoor:#d4483f; --sev:#a8443c;
+    --shadow:0 1px 0 rgba(255,255,255,.03),0 18px 34px -26px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 "Charter","Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 72px}
+
+header{padding:42px 0 22px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+h1{font-size:clamp(1.95rem,5.2vw,2.9rem);line-height:1.06;letter-spacing:-.022em;margin:0 0 14px;font-weight:600}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:1.05rem;color:var(--dim);max-width:58ch;margin:0}
+.stamp{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+.stamp b{color:var(--ink)}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 30px}
+.proof .cell{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:15px 17px;box-shadow:var(--shadow);min-width:0}
+.proof .lab{font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.proof .n{font:600 2.1rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.03em}
+.proof .n.hot{color:var(--vpoor)}
+.proof .band{font-size:.82rem;color:var(--dim);margin-top:5px}
+@media (max-width:600px){.proof{grid-template-columns:1fr}}
+
+/* calculator */
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:22px 24px 20px;box-shadow:var(--shadow)}
+.panel h2{font-size:1.02rem;margin:0 0 4px;letter-spacing:-.01em}
+.panel .hint{color:var(--dim);font-size:.86rem;margin:0 0 16px}
+.inputs{display:grid;grid-template-columns:1fr 220px;gap:14px;align-items:end}
+.field label{display:block;font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.field input[type=number]{width:100%;font:600 1.5rem/1 ui-monospace,Menlo,monospace;padding:10px 12px;border:1px solid var(--rule-strong);
+  border-radius:3px;background:var(--surface-2);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--teal);margin-top:12px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.presets button{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 10px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.out .o{background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:12px 13px;min-width:0}
+.out .o .lab{font:600 9px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.out .o .v{font:600 1.5rem/1 ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+.out .o .v small{font-size:.72rem;font-weight:400;color:var(--dim);letter-spacing:0}
+.out .o .note{font-size:.76rem;color:var(--dim);margin-top:6px;line-height:1.4}
+@media (max-width:700px){.out{grid-template-columns:repeat(2,1fr)}.inputs{grid-template-columns:1fr}}
+
+.verdict{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:.94rem}
+.verdict b{font-weight:600}
+
+/* ladder */
+h2.sec{font-size:1.28rem;letter-spacing:-.015em;margin:40px 0 6px}
+.sec-note{color:var(--dim);font-size:.88rem;margin:0 0 16px;max-width:64ch}
+.ladder{width:100%;border-collapse:collapse;font-size:.92rem}
+.ladder th{text-align:left;font:600 9.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--dim);padding:0 8px 8px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.ladder td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+.ladder td.rank{width:34px;font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--dim)}
+.ladder td.city{font-weight:600}
+.ladder td.city small{display:block;font-weight:400;color:var(--dim);font-size:.76rem}
+.ladder td.aqi{width:64px;text-align:right;font:600 15px/1 ui-monospace,Menlo,monospace}
+.ladder td.bar{width:42%}
+.bar-track{height:10px;background:var(--surface-2);border-radius:1px;overflow:hidden}
+.bar-fill{height:100%;display:block}
+.ladder tr.you td{background:var(--accent-soft)}
+.ladder tr.you td.city{color:var(--accent)}
+.ladder tr.you td.city::after{content:" · you";font:600 9px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:560px){.ladder td.bar{display:none}.ladder td.bar, .ladder th.bar{width:0}}
+
+/* delhi stations */
+.stack{display:flex;height:26px;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;margin:6px 0 10px}
+.stack span{display:block;position:relative}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.82rem}
+.legend div{border-left:3px solid;padding:2px 0 2px 8px;min-width:0}
+.legend b{font:600 13px/1.3 ui-monospace,Menlo,monospace;display:block}
+.legend small{color:var(--dim)}
+@media (max-width:600px){.legend{grid-template-columns:repeat(2,1fr)}}
+
+.stations{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;margin-top:14px;font-size:.88rem}
+.stations div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--rule);padding:4px 0}
+.stations b{font:600 13px/1 ui-monospace,Menlo,monospace}
+@media (max-width:600px){.stations{grid-template-columns:1fr}}
+
+/* method */
+.method{margin-top:38px;border-left:3px solid var(--teal);background:var(--surface);border:1px solid var(--rule);border-left-width:3px;padding:18px 20px;border-radius:3px}
+.method h3{margin:0 0 8px;font-size:1rem}
+.method ol{margin:0;padding-left:20px;font-size:.88rem;color:var(--dim)}
+.method li{margin-bottom:7px}
+.method code{font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:2px;color:var(--ink)}
+.selfcheck{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-top:12px}
+
+/* faq */
+details{border-bottom:1px solid var(--rule);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;font-size:.97rem}
+details summary::marker{color:var(--accent)}
+details p{color:var(--dim);font-size:.9rem;margin:8px 0 2px}
+
+footer{margin-top:40px;border-top:1px solid var(--rule);padding-top:18px;font-size:.82rem;color:var(--dim)}
+footer h3{font-size:.95rem;color:var(--ink);margin:0 0 10px}
+footer ol{padding-left:18px;margin:0 0 14px}
+footer li{margin-bottom:6px;overflow-wrap:anywhere}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">airqualitynearme · CPCB 7am city table · 28 Dec 2026</div>
+  <h1>Delhi was the worst of 269 cities at 7am. <em>Where would yours have landed?</em></h1>
+  <p class="sub">One number in, four numbers out: the CPCB band, your place in the 9-city named table, the gap to Delhi's 333, and the points you would have to shed to reach the next cleaner band.</p>
+  <div class="stamp">
+    <span>Snapshot <b>28 Dec 2026, 07:00 IST</b></span>
+    <span>Source <b>CPCB 7am dataset via Business Standard, 08:08 IST</b></span>
+    <span>Snapshot age <b id="age">—</b></span>
+  </div>
+</header>
+
+<div class="proof">
+  <div class="cell"><div class="lab">Cities measured</div><div class="n">269</div><div class="band">CPCB 7am dataset, 28 Dec 2026</div></div>
+  <div class="cell"><div class="lab">Delhi, rank 1</div><div class="n hot">333</div><div class="band">Very poor · highest of 269</div></div>
+  <div class="cell"><div class="lab">Sasaram, rank 2</div><div class="n">332</div><div class="band">Bihar · one point behind</div></div>
+</div>
+
+<section class="panel">
+  <h2>Type your city's AQI</h2>
+  <p class="hint">Any value 0–500. The bands are CPCB's own. The nine named cities are every city the 28 December 7am report named by name.</p>
+  <div class="inputs">
+    <div class="field">
+      <label for="aqi">AQI value</label>
+      <input id="aqi" type="number" min="0" max="500" step="1" value="261" inputmode="numeric" aria-describedby="aqiHint">
+      <input id="slider" type="range" min="0" max="500" step="1" value="261" aria-label="AQI value slider">
+      <span id="aqiHint" class="hint">Try 333 (Delhi), 261 (Noida) or 208 (Faridabad).</span>
+    </div>
+    <div class="field">
+      <div class="presets">
+        <button type="button" data-v="333">Delhi 333</button>
+        <button type="button" data-v="332">Sasaram 332</button>
+        <button type="button" data-v="261">Noida 261</button>
+        <button type="button" data-v="208">Faridabad 208</button>
+        <button type="button" data-v="120">120 · Moderate</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="o"><div class="lab">CPCB band</div><div class="v" id="o-band">—</div><div class="note" id="o-bandnote">—</div></div>
+    <div class="o"><div class="lab">Place of 10</div><div class="v" id="o-place">—</div><div class="note" id="o-placenote">—</div></div>
+    <div class="o"><div class="lab">Gap to Delhi 333</div><div class="v" id="o-delta">—</div><div class="note" id="o-deltanote">—</div></div>
+    <div class="o"><div class="lab">Drop to next band</div><div class="v" id="o-drop">—</div><div class="note" id="o-dropnote">—</div></div>
+  </div>
+
+  <p class="verdict" id="verdict">—</p>
+</section>
+
+<h2 class="sec">The 9 cities the report named, ranked</h2>
+<p class="sec-note">CPCB's 7am dataset held 269 cities. The 28 December report named nine of them. Your value is slotted in live — place is 1 + the number of named cities strictly above you, so ties share a place.</p>
+<table class="ladder">
+  <thead><tr><th>#</th><th>City</th><th style="text-align:right">AQI</th><th class="bar">0 — 500 scale</th></tr></thead>
+  <tbody id="ladder"></tbody>
+</table>
+
+<h2 class="sec">Delhi's own 59 stations, same 7am</h2>
+<p class="sec-note">The city average was 333. Underneath it: 59 monitors with valid readings at 7am, split by CPCB band. Your band is highlighted.</p>
+<div class="stack" id="stack" aria-hidden="true"></div>
+<div class="legend" id="legend"></div>
+<div class="stations" id="stations"></div>
+
+<div class="method">
+  <h3>How the four numbers are computed</h3>
+  <ol>
+    <li><b>Band</b> — CPCB's published breakpoints: Good 0–50, Satisfactory 51–100, Moderate 101–200, Poor 201–300, Very poor 301–400, Severe 401–500.</li>
+    <li><b>Place of 10</b> — <code>place = 1 + count(named city with AQI &gt; x)</code> across the nine named cities (Delhi 333, Sasaram 332, Charkhi Dadri 325, Gopalganj 324, Gurugram 315, Noida 261, Ghaziabad 222, Greater Noida 211, Faridabad 208). You make the tenth row. Ties share a place.</li>
+    <li><b>Gap to Delhi</b> — <code>delta = x − 333</code>. Negative means cleaner than Delhi's 7am reading.</li>
+    <li><b>Drop to next band</b> — <code>drop = x − (band floor − 1)</code>, or 0 if you are already in Good. It is the number of points you would have to shed to enter the band below.</li>
+    <li><b>Delhi station share</b> — the count of Delhi's 59 monitors that sat in your band at 7am, over 59: Severe 6, Very poor 35, Poor 17, Moderate 1.</li>
+  </ol>
+  <div class="selfcheck" id="selfcheck">self-check pending</div>
+</div>
+
+<h2 class="sec">Questions people type</h2>
+<details><summary>Which city had the highest AQI in India on 28 December 2026?</summary>
+<p>Delhi, at 333 in CPCB's 7am dataset of 269 cities. Sasaram in Bihar followed at 332 and Charkhi Dadri in Haryana at 325 (Business Standard, 08:08 IST, 28 Dec 2026). A rank moves every hour — this is one morning's snapshot, not a standing table.</p></details>
+<details><summary>Is an AQI of 333 safe?</summary>
+<p>CPCB puts 301–400 in its 'very poor' band. The scale is a public-health banding, not a personal diagnosis; the page prints the band and stops there. Anyone deciding what to do about their own exposure should follow their doctor's advice.</p></details>
+<details><summary>Why does Delhi read 333 in one report and 274 in another?</summary>
+<p>Different datasets. 333 was the 7am hourly figure; the daily bulletin published at 4pm that day put Delhi at 274 ('Poor'), and in that bulletin Delhi was the 13th worst of 268 cities, with Sasaram first at 377 (Hindustan Times Delhi pollution dashboard, 28 Dec 2026). Same city, same day, two official numbers, two different ranks.</p></details>
+<details><summary>How many of Delhi's stations were in the 'severe' band?</summary>
+<p>Six of the 59 with valid readings at 7am — Sonia Vihar 413, Nehru Nagar 412, Sirifort 412, Vivek Vihar 411, Wazirpur 403 and Jahangirpuri 402, with R K Puram at 400 on the top edge of 'very poor' (Business Standard, 28 Dec 2026).</p></details>
+
+<footer>
+  <h3>Sources</h3>
+  <ol>
+    <li>Business Standard, "Parts of Delhi receive rain, air quality remains very poor at AQI 333", published 07:58 IST, updated 08:08 IST, 28 December 2026 — the CPCB 7am dataset: 269 cities, Delhi 333, Sasaram 332, Charkhi Dadri 325, Gopalganj 324, Gurugram 315, Noida 261, Ghaziabad 222, Greater Noida 211, Faridabad 208; 59 Delhi stations: 6 severe, 35 very poor, 17 poor, 1 moderate; CPCB band definitions.</li>
+    <li>Hindustan Times, Delhi pollution dashboard, 28 December 2026 — CPCB daily bulletin (4pm): Delhi 274 'Poor', 13th worst of 268 cities; Sasaram 377 first; hourly Delhi 336 at 7am.</li>
+    <li>CAQM, Graded Response Action Plan for the NCR (revision 29.09.2026) — Stage II 'Very poor', Delhi AQI 301–400.</li>
+  </ol>
+  <p>Built for airqualitynearme · staging build · snapshot dated 28 Dec 2026, 07:00 IST · no health advice on this page.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  var NAMED = [
+    {city:"Delhi",        state:"Delhi",         aqi:333},
+    {city:"Sasaram",      state:"Bihar",         aqi:332},
+    {city:"Charkhi Dadri",state:"Haryana",       aqi:325},
+    {city:"Gopalganj",    state:"Bihar",         aqi:324},
+    {city:"Gurugram",     state:"Haryana",       aqi:315},
+    {city:"Noida",        state:"Uttar Pradesh", aqi:261},
+    {city:"Ghaziabad",    state:"Uttar Pradesh", aqi:222},
+    {city:"Greater Noida",state:"Uttar Pradesh", aqi:211},
+    {city:"Faridabad",    state:"Haryana",       aqi:208}
+  ];
+
+  var BANDS = [
+    {name:"Good",        lo:0,   hi:50,  v:"--good"},
+    {name:"Satisfactory",lo:51,  hi:100, v:"--sat"},
+    {name:"Moderate",    lo:101, hi:200, v:"--mod"},
+    {name:"Poor",        lo:201, hi:300, v:"--poor"},
+    {name:"Very poor",   lo:301, hi:400, v:"--vpoor"},
+    {name:"Severe",      lo:401, hi:500, v:"--sev"}
+  ];
+
+  var STATIONS = {"Severe":6, "Very poor":35, "Poor":17, "Moderate":1};
+  var STATION_TOTAL = 59;
+  var DELHI_7AM = 333;
+
+  function bandOf(x){
+    for (var i=0;i<BANDS.length;i++){ if (x <= BANDS[i].hi) return BANDS[i]; }
+    return BANDS[BANDS.length-1];
+  }
+  function placeOf(x){
+    var n = 0;
+    for (var i=0;i<NAMED.length;i++){ if (NAMED[i].aqi > x) n++; }
+    return 1 + n;
+  }
+  function deltaToDelhi(x){ return x - DELHI_7AM; }
+  function dropToNextBand(x){
+    var b = bandOf(x);
+    if (b.lo === 0) return 0;
+    return x - (b.lo - 1);
+  }
+  function stationSharePct(x){
+    var n = STATIONS[bandOf(x).name];
+    if (!n) return 0;
+    return Math.round(n / STATION_TOTAL * 1000) / 10;
+  }
+
+  /* ---------- self-check ---------- */
+  function selfCheck(){
+    var checks = [
+      ["band(50)=Good", bandOf(50).name === "Good"],
+      ["band(51)=Satisfactory", bandOf(51).name === "Satisfactory"],
+      ["band(200)=Moderate", bandOf(200).name === "Moderate"],
+      ["band(201)=Poor", bandOf(201).name === "Poor"],
+      ["band(300)=Poor", bandOf(300).name === "Poor"],
+      ["band(301)=Very poor", bandOf(301).name === "Very poor"],
+      ["band(400)=Very poor", bandOf(400).name === "Very poor"],
+      ["band(401)=Severe", bandOf(401).name === "Severe"],
+      ["band(500)=Severe", bandOf(500).name === "Severe"],
+      ["place(333)=1", placeOf(333) === 1],
+      ["place(332)=2", placeOf(332) === 2],
+      ["place(261)=6", placeOf(261) === 6],
+      ["place(208)=9", placeOf(208) === 9],
+      ["place(0)=10", placeOf(0) === 10],
+      ["delta(261)=-72", deltaToDelhi(261) === -72],
+      ["delta(333)=0", deltaToDelhi(333) === 0],
+      ["drop(261)=61", dropToNextBand(261) === 61],
+      ["drop(333)=33", dropToNextBand(333) === 33],
+      ["drop(50)=0", dropToNextBand(50) === 0],
+      ["drop(401)=1", dropToNextBand(401) === 1],
+      ["stations sum 59", (6+35+17+1) === STATION_TOTAL],
+      ["share(333)=59.3", stationSharePct(333) === 59.3],
+      ["share(208)=28.8", stationSharePct(208) === 28.8],
+      ["named count 9", NAMED.length === 9]
+    ];
+    var pass = 0;
+    for (var i=0;i<checks.length;i++){ if (checks[i][1]) pass++; }
+    return {pass: pass, total: checks.length, failed: checks.filter(function(c){return !c[1];}).map(function(c){return c[0];})};
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $("aqi"), slider = $("slider");
+
+  function clamp(v){ if (isNaN(v)) v = 0; if (v < 0) v = 0; if (v > 500) v = 500; return Math.round(v); }
+  function value(){ return clamp(parseFloat(input.value)); }
+
+  function fmtDelta(d){
+    if (d === 0) return "0";
+    return (d > 0 ? "+" : "−") + Math.abs(d);
+  }
+
+  function render(){
+    var x = value();
+    var b = bandOf(x);
+    var place = placeOf(x);
+    var delta = deltaToDelhi(x);
+    var drop = dropToNextBand(x);
+    var share = stationSharePct(x);
+
+    $("o-band").textContent = b.name;
+    $("o-band").style.color = "var(" + b.v + ")";
+    $("o-bandnote").textContent = "CPCB " + b.lo + "–" + b.hi;
+
+    $("o-place").innerHTML = place + ' <small>of 10</small>';
+    var above = place - 1;
+    $("o-placenote").textContent = above === 0
+      ? "top of the named nine"
+      : above + " named cit" + (above === 1 ? "y" : "ies") + " above you";
+
+    $("o-delta").textContent = fmtDelta(delta);
+    $("o-deltanote").textContent = delta === 0
+      ? "level with Delhi at 7am"
+      : (delta < 0 ? Math.abs(delta) + " points cleaner than Delhi" : Math.abs(delta) + " points dirtier than Delhi");
+
+    $("o-drop").textContent = drop;
+    var idx = BANDS.indexOf(b);
+    $("o-dropnote").textContent = idx === 0
+      ? "already in the cleanest band"
+      : "points to reach " + BANDS[idx-1].name;
+
+    var v = $("verdict");
+    if (idx === 0) {
+      v.innerHTML = "<b>" + x + "</b> sits in CPCB's <b>Good</b> band — cleaner than all nine named cities, and " +
+        Math.abs(delta) + " points under Delhi's 7am reading of 333.";
+    } else if (place === 1) {
+      v.innerHTML = "<b>" + x + "</b> would have tied or beaten Delhi's 333 — the top of the 269-city 7am table. " +
+        "Delhi's own band share is the check: " + share + "% of its 59 stations sat in " + b.name + " at 7am.";
+    } else {
+      v.innerHTML = "<b>" + x + "</b> would have landed <b>" + place + "th of the ten</b> (nine named cities plus you), " +
+        fmtDelta(delta) + " against Delhi, and " + drop + " points from the floor of the " + b.name + " band. " +
+        "In Delhi, " + share + "% of the 59 working monitors were in " + b.name + " at 7am.";
+    }
+
+    renderLadder(x);
+    renderStack(b.name);
+  }
+
+  function renderLadder(x){
+    var rows = NAMED.map(function(c){ return {city:c.city, state:c.state, aqi:c.aqi, you:false}; });
+    rows.push({city:"Your city", state:"value you typed", aqi:x, you:true});
+    rows.sort(function(a,b){
+      if (b.aqi !== a.aqi) return b.aqi - a.aqi;
+      return (a.you ? 1 : 0) - (b.you ? 1 : 0);
+    });
+    var html = "";
+    var rank = 1;
+    for (var i=0;i<rows.length;i++){
+      var r = rows[i];
+      if (i > 0 && rows[i].aqi < rows[i-1].aqi) rank = i + 1;
+      var bd = bandOf(r.aqi);
+      var pct = Math.max(1, Math.min(100, r.aqi / 500 * 100));
+      html += '<tr' + (r.you ? ' class="you"' : '') + '>' +
+        '<td class="rank">' + rank + '</td>' +
+        '<td class="city">' + r.city + '<small>' + r.state + '</small></td>' +
+        '<td class="aqi">' + r.aqi + '</td>' +
+        '<td class="bar"><div class="bar-track"><span class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:var(' + bd.v + ')"></span></div></td>' +
+        '</tr>';
+    }
+    $("ladder").innerHTML = html;
+  }
+
+  function renderStack(activeBand){
+    var order = ["Severe","Very poor","Poor","Moderate"];
+    var colours = {"Severe":"--sev","Very poor":"--vpoor","Poor":"--poor","Moderate":"--mod"};
+    var stack = "", legend = "";
+    for (var i=0;i<order.length;i++){
+      var name = order[i], n = STATIONS[name], pct = n / STATION_TOTAL * 100;
+      stack += '<span style="width:' + pct.toFixed(2) + '%;background:var(' + colours[name] + ');opacity:' +
+        (name === activeBand ? 1 : 0.28) + '" title="' + name + ' ' + n + ' stations"></span>';
+      legend += '<div style="border-left-color:var(' + colours[name] + ')"><b>' + n + '</b> <small>' + name + ' · ' +
+        (Math.round(pct*10)/10) + '% of 59</small></div>';
+    }
+    $("stack").innerHTML = stack;
+    $("legend").innerHTML = legend;
+  }
+
+  var TOP_STATIONS = [
+    ["Sonia Vihar",413],["Nehru Nagar",412],["Sirifort",412],["Vivek Vihar",411],
+    ["Wazirpur",403],["Jahangirpuri",402],["R K Puram",400]
+  ];
+  (function(){
+    var html = "";
+    for (var i=0;i<TOP_STATIONS.length;i++){
+      var bd = bandOf(TOP_STATIONS[i][1]);
+      html += '<div><span>' + TOP_STATIONS[i][0] + '</span><b style="color:var(' + bd.v + ')">' + TOP_STATIONS[i][1] + '</b></div>';
+    }
+    $("stations").innerHTML = html;
+  })();
+
+  function setValue(v){
+    v = clamp(v);
+    input.value = v;
+    slider.value = v;
+    render();
+  }
+
+  input.addEventListener("input", function(){ slider.value = clamp(parseFloat(input.value)); render(); });
+  slider.addEventListener("input", function(){ input.value = slider.value; render(); });
+  var btns = document.querySelectorAll(".presets button");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ setValue(parseFloat(this.getAttribute("data-v"))); });
+  }
+
+  /* snapshot age, from the 28 Dec 2026 07:00 IST reading */
+  (function(){
+    var snap = new Date("2026-12-28T07:00:00+05:30").getTime();
+    var days = Math.floor((Date.now() - snap) / 86400000);
+    $("age").textContent = days <= 0 ? "same day" : days + (days === 1 ? " day old" : " days old");
+  })();
+
+  var sc = selfCheck();
+  $("selfcheck").textContent = sc.pass + " / " + sc.total + " checks pass" + (sc.failed.length ? " — FAILED: " + sc.failed.join(", ") : "");
+  window.__aqiRankSelfCheck = sc;
+
+  setValue(261);
+})();
+</script>
+</body>
+</html>
