@@ -57,3 +57,9 @@ IIP November 2026 at 4 pm on 28 Dec (MoSPI); NSE monthly F&O expiry Tue 29 Dec; 
 ## Risk
 
 No advice. Present dates and the exchange's own calendar only; attribute every level to the analyst who gave it. Never a view on direction.
+
+## Update 29 December 2026 — the expiry day, as it traded
+
+At 2:22 pm the Sensex was 81,886.08 (-633 points, -0.77%) and the Nifty 25,171.35 (-219.30, -0.86%); PSU Bank -2.06%, Realty -1.23%, IT -1.22%, pharma the only gainer; the rupee hit an intraday low of 93.7825/USD; Brent rose 1.3% to $91.4 on attacks on shipping in the Strait of Hormuz; India VIX 13.03 (Moneycontrol live blog, 29 Dec 2026, 14:48 IST; Economic Times, 29 Dec 2026, 13:40 IST).
+
+Revival stays 4. The week is now a closed record and the portfolio still has no markets surface to hold it.

@@ -69,3 +69,9 @@ A second, higher-scoring card on the same trend reached the pipeline: **"The eat
 It was **PARK** again this run, and the kill stands unchanged. The 38 score is a score for the *asset shape* (a licence-status strip is a good shape), not for this portfolio: restaurantsnearme has no licence-lookup audience, the page's only asset is named companies' regulatory trouble, and the forced-connection sentence still needs a clause of justification. A higher score on the same trend does not repair a missing host.
 
 **Revival stays 0.** Revisit: never, unless a food-safety or licence-lookup domain is acquired. If one is, the shape to build is the one in this card — a dated strip of regulator actions with order numbers — not an essay.
+
+## Update 29 December 2026 — the count has grown again
+
+Maharashtra's FDA suspended 71 licences and ordered 13 closures in its current drive (Business Standard, 29 Dec 2026). The rounds now read: 18 named (12 Dec), 43 Mumbai from 112 inspections (19 Dec), 71 suspensions and 13 closures (29 Dec).
+
+Revival stays 0. The kill reason was never the count — a named-outlet board needs a buyer and a host with standing to publish outlet names, and neither exists. Card score 24 -> 26.

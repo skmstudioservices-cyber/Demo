@@ -59,3 +59,9 @@ Report the outage as the project reported it, with the time. No speculation on c
 ## Source trend
 
 https://news.ycombinator.com/front?day=2026-12-28 · 2026-12-28
+
+## Update 29 December 2026 — the outage is now a breach
+
+A major breach of Ansible's official registry was reported by lava.security on 29 December 2026 (519 points on Hacker News, 29 Dec 2026). The checklist's first question changes from "is the registry up" to "is the artefact I just installed the one that was published".
+
+Revival stays 3: the question got sharper, the host site still does not exist. Card score 24 -> 26.

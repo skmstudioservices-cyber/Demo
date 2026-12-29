@@ -55,3 +55,9 @@ A one-page 'what your AI desktop app can see' disclosure table — an install-ti
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Update 29 December 2026 — Anthropic has answered in its own words
+
+Anthropic published "Removing a fraud prevention test from Claude" on 29 December 2026: the test ran 15-27 December 2026, reached fewer than 10% of Free, Pro, Max and Ultra accounts on Claude Desktop, skipped Team and Enterprise, and Anthropic says it did not read chats, documents or anything users typed (support.claude.com via Hacker News, 29 Dec 2026, 577 points). The same front page carried "Time to DeClaude" at 1,493 points and "Check if Claude Desktop's hidden device check ran on your computer" at 928 points.
+
+The ledger's first column is now Anthropic's own statement rather than a third-party claim, which is the strongest version of the evidence table. Revival 5 -> 6; card score 30 -> 32. Still no host site.

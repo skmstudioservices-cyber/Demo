@@ -53,3 +53,9 @@ Ansible Galaxy: Hacker News submission of 28 Dec 2026 (167 points, geerlingguy) 
 ## Risk
 
 Never assert an outage without the operator's own status page. Separate 'users report' from 'confirmed', and date each line.
+
+## Update 29 December 2026 — the ledger gains a bank
+
+SBI restored its digital banking, including YONO and UPI, at 3:01 am on 29 December 2026 after a disruption that began on 28 December; YONO resumed at 11:22 pm (indianopinion.org daily digest, 29 Dec 2026, 00:31 UTC). That is a third row for the same ledger, and the first one where a bank the portfolio's banksnearme pages actually cover is the subject.
+
+The verdict does not change. banksnearme answers "nearest branch or ATM" and has no standing on a bank's uptime; the row is evidence, not a host. Card score 29 -> 31.

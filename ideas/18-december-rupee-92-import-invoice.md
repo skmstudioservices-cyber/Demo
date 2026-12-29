@@ -46,3 +46,9 @@ https://app.notion.com/p/43ad732a925f81db8887d9326a38e201
 
 ## Revival reasoning
 High search volume, no buyer. The queries are forecast intent - 'usd to inr forecast', 'will rupee fall further' - and a forecast page is exactly the thing a site with no financial standing should not publish. Revival 5 because the same arithmetic becomes a genuinely useful free tool for an importer, and tools do not need standing.
+
+## Update 29 December 2026 — the rate moved again
+
+The rupee hit an intraday low of 93.7825/USD on 29 December 2026, its weakest in more than a month and about 2% weaker over nine sessions (Economic Times, 29 Dec 2026). At 93.78 a $10,000 invoice costs ₹9,37,825; at 88 it costs ₹8,80,000. The calculator's three rates become 88, 92.79 and 93.78.
+
+Revival stays 5: the arithmetic is still good and the host is still missing.
