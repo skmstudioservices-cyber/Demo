@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The ₹25,000 EPF ceiling &mdash; what your payslip deducts now, and what ₹1,800 became ₹3,000</h2><span class="pill">staging</span></div>
+      <p class="concept">The EPF wage ceiling went from ₹15,000 to ₹25,000 on 17 September 2026. Enter basic pay and DA: the page prints your 12% deduction, your employer's 12% split into EPS 8.33% and EPF 3.67%, the yearly total, and what the old ceiling would have taken — reproducing all five rows of the EPFO's own FAQ illustration (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/epf-25000-ceiling-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-05 &middot; hard stop 2027-02-04</dd></div>
+        <div><dt>Computes</dt><dd>W = basic + DA; B = min(W, 25000); employee = round(0.12 &times; B); employer total = round(0.12 &times; B); EPS = round(0.0833 &times; B) if EPS-eligible else 0; employer EPF = employer total &minus; EPS; monthly total = employee + employer total; annual = 12 &times; monthly; old ceiling B0 = min(W, 15000), old employee = round(0.12 &times; B0), old total = 2 &times; round(0.12 &times; B0); delta = employee &minus; old employee</dd></div>
+        <div><dt>Sample</dt><dd>Basic ₹18,000 + DA ₹2,000 = PF wages ₹20,000 (under the ₹25,000 cap, so B = ₹20,000) -&gt; employee 12% &times; 20,000 = ₹2,400; employer 12% &times; 20,000 = ₹2,400 split EPS 8.33% &times; 20,000 = ₹1,666 and EPF 3.67% &times; 20,000 = ₹734; total 24% &times; 20,000 = ₹4,800 a month, ₹57,600 a year; old ₹15,000 ceiling gives ₹1,800 and ₹3,600, so the payslip loses ₹600 more a month and the fund gains ₹1,200 a month (₹14,400 a year). Self-test: 6 of 6 assertions passed against the EPFO FAQ Q13 rows on 30 Dec 2026 (₹10,000 / ₹15,000 / ₹20,000 / ₹25,000 / ₹35,000 above-cap, plus ₹35,000 as an existing EPS member)</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/epf-25000-ceiling-calculator/">Open build</a>
+        <a href="/builds/tools/epf-25000-ceiling-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/epf-25000-ceiling-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/epf-25000-ceiling-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Will your home address be on the Play Store from 1 March 2027? — the Google Play trader status checker</h2><span class="pill">staging</span></div>
       <p class="concept">Google Play trader declaration — the 1 February deadline and the 'am I a trader?' checker (NEW NICHE)</p>
       <dl>

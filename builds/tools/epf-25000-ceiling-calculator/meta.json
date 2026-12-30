@@ -1,0 +1,29 @@
+{
+  "slug": "epf-25000-ceiling-calculator",
+  "title": "The ₹25,000 EPF ceiling — what your payslip deducts now, and what ₹1,800 became ₹3,000",
+  "concept": "The ₹25,000 EPF ceiling on your payslip — what ₹1,800 becomes ₹3,000, and the 2.86 lakh who joined (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/epf-25000-ceiling-calculator/",
+  "tier": "T1",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-30",
+  "publish_by": "2027-01-05",
+  "hard_stop": "2027-02-04",
+  "source_trend": "https://www.financialexpress.com/money/epfo-expands-pf-coverage-2-86-lakh-more-employees-join-after-rs-25000-wage-limit-hike-4421599/",
+  "source_date": "2026-12-29",
+  "formula": "W = basic pay + DA; B = min(W, 25000); employee = round(0.12*B); employer total = round(0.12*B); EPS = round(0.0833*B) if EPS-eligible (wages <= 25000 at joining, or the user says yes) else 0; employer EPF = employer total - EPS; monthly total = employee + employer total; annual = 12*monthly total; old ceiling B0 = min(W, 15000), old employee = round(0.12*B0), old total = 2*round(0.12*B0); delta = employee - old employee",
+  "sample_run": "Basic ₹18,000 + DA ₹2,000 = PF wages ₹20,000 (below the ₹25,000 cap, so B = ₹20,000). Employee 12% × 20,000 = ₹2,400. Employer 12% × 20,000 = ₹2,400, split EPS 8.33% × 20,000 = ₹1,666 and EPF 3.67% × 20,000 = ₹734. Total 24% × 20,000 = ₹4,800 a month, ₹57,600 a year. Old ₹15,000 ceiling: 12% × 15,000 = ₹1,800, total ₹3,600. Delta: payslip loses ₹600 more a month; the fund gains ₹1,200 a month, ₹14,400 a year. Self-test 30 Dec 2026: 6 of 6 assertions passed against the EPFO FAQ Q13 illustration — ₹10,000 -> 1,200/833/367/2,400; ₹15,000 -> 1,800/1,250/550/3,600; ₹20,000 -> 2,400/1,666/734/4,800; ₹25,000 -> 3,000/2,083/917/6,000; ₹35,000 -> 3,000/0/3,000/6,000; ₹35,000 as an existing EPS member -> 3,000/2,083/917/6,000.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an inline island on skmtools /epf-25000-ceiling-calculator/, keep the ledger-paper tokens (designs/layouts/epf-25000-ceiling-calculator/), take title, meta and the three JSON-LD blocks from spec.md, strip noindex on the production copy only, add the reciprocal link from every existing salary/tax tool page, and re-date the page whenever the ceiling or the Lok Sabha count changes.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/epf-25000-ceiling-calculator/"
+}

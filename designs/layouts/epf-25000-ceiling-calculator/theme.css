@@ -1,0 +1,102 @@
+/* EPF ₹25,000 ceiling calculator - extracted style block.
+   Source: builds/tools/epf-25000-ceiling-calculator/index.html (built 2026-12-30)
+   Payslip-ledger blueprint: ruled paper ground, a sheet laid on it, one vermilion accent that
+   only marks the answer and the live input underline, all money in tabular monospace.
+   No web fonts - degrades to Trebuchet MS and the system mono, so the page keeps its
+   character offline and in print. Every rule is scoped by class so the block can be dropped
+   into any single-purpose page that leads with one rupee figure and a reference table under it. */
+
+:root{
+  --paper:#eef2ec; --sheet:#ffffff; --sheet-2:#f6f8f4; --ink:#12261f; --dim:#5c6d63;
+  --rule:#ccd6cc; --rule-2:#a9b8ac; --accent:#bf3a1d; --accent-soft:#f7e4de;
+  --ok:#1e6b4a; --warn:#8a6a17;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0c1310;--sheet:#121c17;--sheet-2:#18241e;--ink:#e7f0e9;--dim:#92a79a;
+        --rule:#26362d;--rule-2:#3a4d42;--accent:#e0684a;--accent-soft:#33201a;--ok:#6fb894;--warn:#d9b45e;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);
+  background-blend-mode:multiply;
+}
+@media (prefers-color-scheme:dark){ body{background-image:none} }
+.wrap{max-width:920px;margin:0 auto;padding:30px 18px 90px}
+.slip{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:3px;padding:24px 26px}
+header.slip{border-left:3px solid var(--ink);padding-top:22px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:800 clamp(27px,4.6vw,40px)/1.08 var(--display);letter-spacing:-.025em;margin:0 0 12px}
+h1 .rupee{color:var(--accent)}
+.sub{color:var(--dim);margin:0;max-width:66ch;font-size:16.5px}
+.stamp{float:right;border:1.5px solid var(--accent);color:var(--accent);font:700 10px/1.35 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:2px;transform:rotate(-3.5deg);
+  margin:2px 0 12px 16px;text-align:center;opacity:.92}
+@media (max-width:560px){.stamp{float:none;display:inline-block;transform:none;margin:0 0 14px}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;border-top:1px solid var(--rule-2)}
+.facts div{padding:13px 14px 2px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:700 21px/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+h2{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+   margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+
+.calc{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:18px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel.out{background:var(--sheet-2);border-color:var(--rule-2)}
+.field{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dotted var(--rule-2)}
+.field:last-of-type{border-bottom:0}
+.field label{font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.field input[type=number]{width:150px;text-align:right;background:transparent;border:0;border-bottom:1.5px solid var(--rule-2);
+  color:var(--ink);font:700 22px/1.1 var(--mono);font-variant-numeric:tabular-nums;padding:2px 0}
+.field input[type=number]:focus{outline:0;border-bottom-color:var(--accent)}
+.field select{font:600 14px/1.2 var(--sans);background:var(--sheet-2);color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:7px 9px}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+
+.hero{padding:2px 0 14px;border-bottom:1px solid var(--rule-2)}
+.hero .lbl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .big{font:800 clamp(40px,8vw,62px)/1 var(--mono);letter-spacing:-.045em;color:var(--accent);
+  font-variant-numeric:tabular-nums;margin-top:6px}
+.hero .big small{font:600 15px/1 var(--sans);letter-spacing:0;color:var(--dim)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row em{font-style:normal;color:var(--dim);font-size:14px}
+.row b{font:700 17px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row b.up{color:var(--accent)}
+.workline{margin:12px 0 0;padding:11px 13px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+  background:var(--sheet);font:13px/1.65 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.workline b{color:var(--ink);font-weight:700}
+.verdict{margin:12px 0 0;font-size:14.5px;color:var(--dim)}
+.verdict strong{color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--sheet);border:1px solid var(--rule)}
+caption{text-align:left;font-size:13px;color:var(--dim);padding:0 0 9px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--rule);text-align:left}
+th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tr.mark td{background:var(--accent-soft);font-weight:700}
+.tblwrap{overflow-x:auto}
+
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--accent);font-family:var(--mono)}
+details[open] summary::before{content:"– "}
+details p{color:var(--dim);font-size:14.5px;margin:9px 0 0;max-width:74ch}
+details p b{color:var(--ink)}
+
+.src{font-size:13px;color:var(--dim);margin:10px 0 0;padding-left:18px}
+.src li{margin:6px 0}
+.src a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:12.5px;background:var(--sheet-2);border:1px solid var(--rule);padding:1px 5px;border-radius:2px}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+footer{margin-top:34px;font-size:13px;color:var(--dim);border-top:1px solid var(--rule);padding-top:14px}

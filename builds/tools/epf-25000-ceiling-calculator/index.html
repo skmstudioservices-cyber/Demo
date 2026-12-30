@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EPF Contribution Calculator, ₹25,000 Ceiling | What Your Payslip Deducts Now</title>
+<meta name="description" content="The EPF wage ceiling rose from ₹15,000 to ₹25,000 on 17 September 2026. Enter your basic pay and DA to get your 12% deduction, your employer's split between EPS and EPF, and what the old ceiling would have taken.">
+<style>
+:root{
+  --paper:#eef2ec; --sheet:#ffffff; --sheet-2:#f6f8f4; --ink:#12261f; --dim:#5c6d63;
+  --rule:#ccd6cc; --rule-2:#a9b8ac; --accent:#bf3a1d; --accent-soft:#f7e4de;
+  --ok:#1e6b4a; --warn:#8a6a17;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0c1310;--sheet:#121c17;--sheet-2:#18241e;--ink:#e7f0e9;--dim:#92a79a;
+        --rule:#26362d;--rule-2:#3a4d42;--accent:#e0684a;--accent-soft:#33201a;--ok:#6fb894;--warn:#d9b45e;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);
+  background-blend-mode:multiply;
+}
+@media (prefers-color-scheme:dark){ body{background-image:none} }
+.wrap{max-width:920px;margin:0 auto;padding:30px 18px 90px}
+.slip{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:3px;padding:24px 26px}
+header.slip{border-left:3px solid var(--ink);padding-top:22px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:800 clamp(27px,4.6vw,40px)/1.08 var(--display);letter-spacing:-.025em;margin:0 0 12px}
+h1 .rupee{color:var(--accent)}
+.sub{color:var(--dim);margin:0;max-width:66ch;font-size:16.5px}
+.stamp{float:right;border:1.5px solid var(--accent);color:var(--accent);font:700 10px/1.35 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:2px;transform:rotate(-3.5deg);
+  margin:2px 0 12px 16px;text-align:center;opacity:.92}
+@media (max-width:560px){.stamp{float:none;display:inline-block;transform:none;margin:0 0 14px}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;border-top:1px solid var(--rule-2)}
+.facts div{padding:13px 14px 2px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:700 21px/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+h2{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+   margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+
+.calc{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:18px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel.out{background:var(--sheet-2);border-color:var(--rule-2)}
+.field{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dotted var(--rule-2)}
+.field:last-of-type{border-bottom:0}
+.field label{font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.field input[type=number]{width:150px;text-align:right;background:transparent;border:0;border-bottom:1.5px solid var(--rule-2);
+  color:var(--ink);font:700 22px/1.1 var(--mono);font-variant-numeric:tabular-nums;padding:2px 0}
+.field input[type=number]:focus{outline:0;border-bottom-color:var(--accent)}
+.field select{font:600 14px/1.2 var(--sans);background:var(--sheet-2);color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:7px 9px}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+
+.hero{padding:2px 0 14px;border-bottom:1px solid var(--rule-2)}
+.hero .lbl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .big{font:800 clamp(40px,8vw,62px)/1 var(--mono);letter-spacing:-.045em;color:var(--accent);
+  font-variant-numeric:tabular-nums;margin-top:6px}
+.hero .big small{font:600 15px/1 var(--sans);letter-spacing:0;color:var(--dim)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row em{font-style:normal;color:var(--dim);font-size:14px}
+.row b{font:700 17px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row b.up{color:var(--accent)}
+.workline{margin:12px 0 0;padding:11px 13px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+  background:var(--sheet);font:13px/1.65 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.workline b{color:var(--ink);font-weight:700}
+.verdict{margin:12px 0 0;font-size:14.5px;color:var(--dim)}
+.verdict strong{color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--sheet);border:1px solid var(--rule)}
+caption{text-align:left;font-size:13px;color:var(--dim);padding:0 0 9px}
+th,td{padding:9px 11px;border-bottom:1px solid var(--rule);text-align:left}
+th{font:600 10px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--sheet-2)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tr.mark td{background:var(--accent-soft);font-weight:700}
+.tblwrap{overflow-x:auto}
+
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--accent);font-family:var(--mono)}
+details[open] summary::before{content:"– "}
+details p{color:var(--dim);font-size:14.5px;margin:9px 0 0;max-width:74ch}
+details p b{color:var(--ink)}
+
+.src{font-size:13px;color:var(--dim);margin:10px 0 0;padding-left:18px}
+.src li{margin:6px 0}
+.src a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:12.5px;background:var(--sheet-2);border:1px solid var(--rule);padding:1px 5px;border-radius:2px}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+footer{margin-top:34px;font-size:13px;color:var(--dim);border-top:1px solid var(--rule);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="slip">
+  <p class="kicker">skmtools · EPF wage ceiling, 17 September 2026</p>
+  <div class="stamp">Ceiling ₹25,000<br>w.e.f. 17 Sep 2026</div>
+  <h1>Your EPF wages are capped at <span class="rupee">₹25,000</span>.<br>Here is what that does to your payslip.</h1>
+  <p class="sub">On 17 September 2026 the government raised the EPF wage ceiling from ₹15,000 to ₹25,000 a month. Your 12% is now worked out on up to ₹25,000 — a maximum of ₹3,000 instead of ₹1,800. Enter your basic pay and DA to see your own numbers and what the old ceiling would have taken.</p>
+  <div class="facts">
+    <div><b>₹25,000</b><span>EPF wage ceiling, from 17 Sep 2026</span></div>
+    <div><b>₹3,000</b><span>Max employee share a month, was ₹1,800</span></div>
+    <div><b>2,85,598</b><span>New EPF members in the ₹15,001–25,000 band, 17 Sep–20 Dec 2026</span></div>
+    <div><b>₹820 cr</b><span>Government cost in 2026-27, ₹1,361 cr by 2030-31</span></div>
+  </div>
+</header>
+
+<h2>Your monthly EPF contribution</h2>
+<div class="calc">
+  <div class="panel">
+    <div class="field">
+      <label for="basic">Basic pay (₹ per month)</label>
+      <input type="number" id="basic" value="18000" min="0" max="1000000" step="500" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="da">Dearness allowance (₹ per month)</label>
+      <input type="number" id="da" value="2000" min="0" max="1000000" step="500" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="eps">EPS member?</label>
+      <select id="eps">
+        <option value="auto">Auto — eligible if wages ≤ ₹25,000</option>
+        <option value="yes">Yes — I am an EPS member</option>
+        <option value="no">No — I joined above the ceiling</option>
+      </select>
+    </div>
+    <p class="hint">PF wages are basic pay + DA + retaining allowance (if any) — not your gross salary. House rent allowance, conveyance, overtime, bonus and gratuity are excluded.</p>
+    <p class="hint" id="wagesLine">PF wages: ₹20,000 → capped at ₹20,000.</p>
+  </div>
+
+  <div class="panel out">
+    <div class="hero">
+      <div class="lbl">Your 12% deduction, this month</div>
+      <div class="big">₹<span id="emp">2,400</span> <small>/ month</small></div>
+    </div>
+    <div class="row"><em>Employer share — EPS (8.33%)</em><b id="epsAmt">₹1,666</b></div>
+    <div class="row"><em>Employer share — EPF (3.67%)</em><b id="erEpf">₹734</b></div>
+    <div class="row"><em>Employer total (12%)</em><b id="erTot">₹2,400</b></div>
+    <div class="row"><em>Both sides, per month (24%)</em><b id="tot">₹4,800</b></div>
+    <div class="row"><em>Both sides, per year</em><b id="yr">₹57,600</b></div>
+    <div class="row"><em>Your share under the old ₹15,000 ceiling</em><b id="oldEmp">₹1,800</b></div>
+    <div class="row"><em>Extra your payslip loses each month</em><b id="delta" class="up">₹600</b></div>
+    <p class="workline" id="work">12% × ₹20,000 = <b>₹2,400</b></p>
+    <p class="verdict" id="verdict"></p>
+  </div>
+</div>
+
+<h2>The arithmetic the EPFO published</h2>
+<div class="tblwrap">
+<table>
+  <caption>EPFO's own FAQ illustration, for the wage month of October 2026 onwards. Employee share is 12% of PF wages; the employer's 12% splits into EPS at 8.33% and EPF at the balance. (Source: EPFO FAQs on the wage-ceiling revision, September 2026.)</caption>
+  <thead><tr><th>Monthly PF wages (basic + DA)</th><th class="n">Employee EPF 12%</th><th class="n">Employer EPS 8.33%</th><th class="n">Employer EPF 3.67%</th><th class="n">Total 24%</th></tr></thead>
+  <tbody>
+    <tr><td>₹10,000</td><td class="n">₹1,200</td><td class="n">₹833</td><td class="n">₹367</td><td class="n">₹2,400</td></tr>
+    <tr class="mark"><td>₹15,000 — the old ceiling</td><td class="n">₹1,800</td><td class="n">₹1,250</td><td class="n">₹550</td><td class="n">₹3,600</td></tr>
+    <tr><td>₹20,000 — the new bracket</td><td class="n">₹2,400</td><td class="n">₹1,666</td><td class="n">₹734</td><td class="n">₹4,800</td></tr>
+    <tr class="mark"><td>₹25,000 — the new ceiling</td><td class="n">₹3,000</td><td class="n">₹2,083</td><td class="n">₹917</td><td class="n">₹6,000</td></tr>
+    <tr><td>₹35,000 — above the ceiling</td><td class="n">₹3,000</td><td class="n">₹0 *</td><td class="n">₹3,000</td><td class="n">₹6,000</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">* EPS membership is available only to an employee whose wages, on the date of joining or on the date the new ceiling took effect, did not exceed the ceiling — ₹25,000 a month from 17 September 2026. An employee already in EPS keeps the EPS split, and the split moves to 8.33% of ₹25,000 (₹2,083) instead of ₹15,000 (₹1,250).</p>
+
+<h2>Who joined: the government's own count</h2>
+<div class="tblwrap">
+<table>
+  <caption>New EPF member enrolments between 17 September and 20 December 2026, as answered in the Lok Sabha on 28 December 2026. The three scheme rows are separate and are not additive.</caption>
+  <thead><tr><th>Scheme</th><th class="n">New enrolments</th><th class="n">Of these, wages ₹15,001–₹25,000</th></tr></thead>
+  <tbody>
+    <tr><td>Employees' Provident Fund (EPF)</td><td class="n">21,22,244</td><td class="n">2,85,598</td></tr>
+    <tr><td>Employees' Pension Scheme (EPS)</td><td class="n">37,10,224</td><td class="n">13,05,182</td></tr>
+    <tr><td>Employees' Deposit Linked Insurance (EDLI)</td><td class="n">21,50,731</td><td class="n">2,95,886</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="tblwrap" style="margin-top:14px">
+<table>
+  <caption>Where the new EPF members in the ₹15,001–₹25,000 band were enrolled, 17 September–20 December 2026.</caption>
+  <thead><tr><th>State</th><th class="n">Additional EPF enrolments</th><th class="n">In the ₹15,001–₹25,000 band</th></tr></thead>
+  <tbody>
+    <tr><td>Maharashtra</td><td class="n">3,67,304</td><td class="n">53,349</td></tr>
+    <tr><td>Karnataka</td><td class="n">2,16,538</td><td class="n">38,494</td></tr>
+    <tr><td>Delhi</td><td class="n">1,69,886</td><td class="n">29,818</td></tr>
+    <tr><td>Gujarat</td><td class="n">1,70,506</td><td class="n">25,190</td></tr>
+    <tr><td>Tamil Nadu</td><td class="n">2,00,737</td><td class="n">24,074</td></tr>
+    <tr><td>Haryana</td><td class="n">1,59,302</td><td class="n">21,708</td></tr>
+    <tr><td>Uttar Pradesh</td><td class="n">1,43,702</td><td class="n">19,614</td></tr>
+    <tr><td>Kerala</td><td class="n">1,03,134</td><td class="n">16,600</td></tr>
+    <tr><td>Telangana</td><td class="n">1,11,186</td><td class="n">14,565</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Questions</h2>
+<details open>
+  <summary>Why does my deduction go from ₹1,800 to ₹3,000?</summary>
+  <p>Because the wage ceiling — the highest monthly wage the EPF is calculated on — rose from ₹15,000 to ₹25,000 on 17 September 2026. Twelve per cent of ₹15,000 is ₹1,800; twelve per cent of ₹25,000 is ₹3,000. <b>But this is not automatic for everyone.</b> If your PF wages are ₹20,000, you contribute ₹2,400 — twelve per cent of your actual wages — not ₹3,000. Only someone whose PF wages are ₹25,000 or more reaches ₹3,000.</p>
+</details>
+<details>
+  <summary>My basic + DA is between ₹15,000 and ₹25,000. What changed for me?</summary>
+  <p>You are now inside mandatory EPF coverage. Before 17 September 2026, an employee whose wages were above ₹15,000 was outside mandatory coverage; now the line is ₹25,000. Your contribution is 12% of your actual PF wages, and your employer's 12% splits 8.33% to EPS and the balance to EPF. EPFO's example: at ₹20,000 of PF wages, ₹2,400 from you, ₹1,666 to EPS and ₹734 to EPF.</p>
+</details>
+<details>
+  <summary>My salary is above ₹25,000. Does anything change for me?</summary>
+  <p>The total stays the same: 12% of ₹25,000, capped, from you and from your employer. What can change is the split. If you are an EPS member, the pension share is now 8.33% of ₹25,000 — ₹2,083 — instead of 8.33% of ₹15,000, ₹1,250, and the employer's EPF share falls to ₹917. If you joined at wages above the ceiling and are not an EPS member, the whole employer share (₹3,000) goes to EPF.</p>
+</details>
+<details>
+  <summary>What about my September 2026 payslip?</summary>
+  <p>September 2026 was split in two. EPFO's FAQs say contributions for 1–16 September 2026 are worked out on the old ₹15,000 ceiling and for 17–30 September 2026 on the new ₹25,000 ceiling, reported in a single September ECR — no second return. For an employee whose wages are above ₹25,000, that means PF wages of ₹8,000 for the first 16 days and ₹11,667 for the last 14, a total of ₹19,667 for the month. From the October 2026 wage month the full ₹25,000 applies.</p>
+</details>
+<details>
+  <summary>Is this a pay cut?</summary>
+  <p>Your take-home falls and your EPF balance rises by the same amount, plus your employer's matching share. The government's reply to the Lok Sabha puts its own additional cost at ₹820 crore in 2026-27, rising to ₹1,361 crore by 2030-31. This page is arithmetic only — it does not tell you what to do about it and it does not print an interest rate.</p>
+</details>
+<details>
+  <summary>Does this page know my actual payslip?</summary>
+  <p>No. Nothing is sent anywhere and the page makes no network request. It takes the two numbers you type and applies the published rates: 12% employee, 12% employer split 8.33% EPS and 3.67% EPF, capped at 12% of ₹25,000. Check your own payslip against it.</p>
+</details>
+
+<h2>Method and sources</h2>
+<p class="note"><b>Formula.</b> PF wages W = basic pay + DA. Contribution base B = min(W, ₹25,000). Employee EPF = 12% × B. Employer 12% × B splits into EPS = 8.33% × B (only if EPS-eligible) and EPF = the balance. The old ceiling used B₀ = min(W, ₹15,000). All figures are rounded to the nearest rupee; totals are taken from the unrounded rates.</p>
+<ul class="src">
+  <li>Ministry of Labour and Employment notification S.O. 5109(E) dated 17 September 2026 — wage ceiling ₹25,000 a month under Chapter III of the Code on Social Security, 2020, with effect from the date of publication (17 Sep 2026). <a href="https://taxbykk.com/news/labour-ministry/2026-09/epf-wage-ceiling-25000/so-5109-e-2026-09-17.pdf">Gazette copy, 17 Sep 2026</a></li>
+  <li>Press Information Bureau, 18 September 2026 — ceiling raised from ₹15,000 to ₹25,000 per month with effect from 17 September 2026. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311968">pib.gov.in</a></li>
+  <li>EPFO FAQs on the revision of the statutory wage ceiling, September 2026 — the contribution table and the September 2026 pro-rata rule. <a href="https://egazette.labourcodesadvisor.com/state-notifications/central-faq-on-revision-of-epfo-statutory-wage-ceiling-from-rs-15-000-per-month-to-rs-25-000-per-month.pdf">FAQ text</a></li>
+  <li>EY Tax Alert, 25 September 2026 — the EPFO FAQs on implementation: wages below ₹15,000 no change; ₹15,000–₹25,000 on actual wages; above ₹25,000 total unchanged, split may change. <a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/technical/alerts-hub/documents/2026/09/faqs-issued-by-the-employees-pf-organisation-on-implementation.pdf">ey.com</a></li>
+  <li>JSA Prism, Employment Law, September 2026 — 12% each, cap at 12% of the wage ceiling, ₹1,800 to ₹3,000, and what counts as 'wages' under the Labour Codes. <a href="https://www.jsalaw.com/wp-content/uploads/2026/09/JSA-Prism-Employment-September-2026-EPF-wage-hike.Final_.pdf">jsalaw.com</a></li>
+  <li>Ministry of Labour and Employment, written reply to Lok Sabha Unstarred Question No. 1002, answered 28 December 2026 — enrolment figures 17 September to 20 December 2026 and the ₹820 crore / ₹1,361 crore cost, reported by <a href="https://www.financialexpress.com/money/epfo-expands-pf-coverage-2-86-lakh-more-employees-join-after-rs-25000-wage-limit-hike-4421599/">Financial Express, 29 December 2026</a></li>
+</ul>
+<p class="note">The three scheme-wise enrolment figures are separate counts and are not additive — the government's reply says so.</p>
+
+<footer>Built as a staging prototype on the SKM Studio hub. Arithmetic only — not financial advice. No EPF interest rate is shown because none is sourced here.</footer>
+</div>
+
+<script>
+(function(){
+  var basic=document.getElementById('basic'), da=document.getElementById('da'), epsSel=document.getElementById('eps');
+  var CAP=25000, OLD=15000, RATE=0.12, EPS_RATE=0.0833;
+
+  function compute(basic, da, epsMode){
+    var W = basic + da;
+    var B = Math.min(W, CAP);
+    var emp = Math.round(RATE * B);
+    var erTotal = Math.round(RATE * B);
+    var epsEligible = epsMode === 'yes' || (epsMode === 'auto' && W <= CAP);
+    var eps = epsEligible ? Math.round(EPS_RATE * B) : 0;
+    var erEpf = erTotal - eps;
+    var total = emp + erTotal;
+    var oldB = Math.min(W, OLD);
+    var oldEmp = Math.round(RATE * oldB);
+    var oldTotal = 2 * Math.round(RATE * oldB);
+    return {W:W, B:B, emp:emp, erTotal:erTotal, eps:eps, erEpf:erEpf, epsEligible:epsEligible,
+            total:total, year:total*12, oldEmp:oldEmp, oldTotal:oldTotal,
+            delta:emp-oldEmp, yearDelta:(total-oldTotal)*12, capped:W>CAP};
+  }
+
+  function inr(n){ return '₹' + n.toLocaleString('en-IN'); }
+
+  function render(){
+    var b = Math.max(0, Number(basic.value) || 0);
+    var d = Math.max(0, Number(da.value) || 0);
+    var r = compute(b, d, epsSel.value);
+    document.getElementById('emp').textContent = r.emp.toLocaleString('en-IN');
+    document.getElementById('epsAmt').textContent = inr(r.eps);
+    document.getElementById('erEpf').textContent = inr(r.erEpf);
+    document.getElementById('erTot').textContent = inr(r.erTotal);
+    document.getElementById('tot').textContent = inr(r.total);
+    document.getElementById('yr').textContent = inr(r.year);
+    document.getElementById('oldEmp').textContent = inr(r.oldEmp);
+    document.getElementById('delta').textContent = inr(r.delta);
+    document.getElementById('wagesLine').textContent = 'PF wages: ' + inr(r.W) +
+      (r.capped ? ' → capped at ₹25,000.' : ' → no cap applied.');
+    document.getElementById('work').innerHTML =
+      '12% × ' + inr(r.B) + ' = <b>' + inr(r.emp) + '</b> &middot; 8.33% × ' + inr(r.B) + ' = <b>' + inr(r.eps) + '</b>' +
+      ' &middot; 3.67% × ' + inr(r.B) + ' = <b>' + inr(r.erEpf) + '</b> &middot; 24% × ' + inr(r.B) + ' = <b>' + inr(r.total) + '</b>' +
+      ' &middot; old ceiling 12% × ' + inr(Math.min(r.W, OLD)) + ' = <b>' + inr(r.oldEmp) + '</b>';
+    var v;
+    if (r.W === 0) v = 'Enter your basic pay and DA to see the arithmetic.';
+    else if (r.W < OLD) v = 'Your PF wages are below the old ceiling too, so the 17 September 2026 change did not move your contribution.';
+    else if (r.W <= CAP) v = 'Your PF wages are inside the new ceiling, so 12% is charged on your actual wages — ' + inr(r.emp) + ' a month from you and ' + inr(r.erTotal) + ' from your employer.';
+    else v = 'Your PF wages are above ₹25,000, so the ceiling bites: ' + inr(r.emp) + ' from you, ' + inr(r.erTotal) + ' from your employer, ' + inr(r.year) + ' a year into the fund.';
+    if (r.W > 0 && !r.epsEligible) v += ' EPS is ₹0 here because you are not treated as an EPS member, so the whole employer share goes to EPF.';
+    document.getElementById('verdict').textContent = v;
+  }
+
+  basic.addEventListener('input', render);
+  da.addEventListener('input', render);
+  epsSel.addEventListener('change', render);
+  render();
+
+  window.__epfCompute = compute;
+})();
+</script>
+</body>
+</html>
