@@ -53,3 +53,7 @@ One row per disclosed incident: lender, date of the exchange filing, what the fi
 ## Risk
 
 Attributed fact only. Every row says 'per the lender's exchange filing dated X'. Never state that core banking was breached, never state a number of affected customers — neither Bank of India nor CSB disclosed one — and never use 'hack' where the filing says 'attempted' or 'suspected'.
+
+## Update 30 December 2026 — nine lenders, and Bandhan closed the list on 28 December
+
+Hindustan Times (29 December 2026) names nine banks that disclosed a cybersecurity incident in December: Kotak Mahindra Bank (suspicious cloud activity, 14 Dec), Bank of Maharashtra (₹92.54 crore across 1,113 unauthorised transactions through 57 banks, 14–17 Dec), Punjab & Sind Bank (attempted, 22 Dec), Bank of India (suspected credential compromise, 24 Dec), CSB Bank (unauthorised transactions, 24 Dec), Karur Vysya Bank (KVB DLite, 26 Dec), Saraswat Co-operative Bank (27 Dec), Axis Bank (27 Dec) and Bandhan Bank (28 Dec, SEBI LODR filing). The government told the Lok Sabha on 28 December that SBI records exposed on the dark web in October 2026 affected 4,280 customers (Financial Express, 29 Dec 2026). Gujarati 'બેંક' trending at 100+ searches (Trends24, 30 Dec 2026, 06:40 IST). Revival held at 8 — the ledger is still the right shape, still has no host site.

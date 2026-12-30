@@ -61,3 +61,7 @@ never — Killed on the same grounds as every sports idea in this library: no si
 ## Source trend
 
 https://timesofindia.indiatimes.com/india/evening-news-wrap-amit-shah-takes-dig-at-rahul-gandhi-in-parliament-mea-hits-back-at-bangladesh-more/articleshow/136329494.cms
+
+## Update 30 December 2026 — the biggest search in India today
+
+'South Africa vs India' at 500K+ searches, +1000%, started 10 hours earlier; 'wtc table after 2nd test' at 200+ (Trendomap and Trends24 India, 30 Dec 2026; Google Trends data, third-party estimate). Revival stays at 0: the arithmetic is the right asset and the portfolio has no cricket surface, and building it on a near-me site would be a forced match.
