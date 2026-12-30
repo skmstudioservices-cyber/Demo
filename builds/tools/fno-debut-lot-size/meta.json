@@ -1,0 +1,28 @@
+{
+  "slug": "fno-debut-lot-size",
+  "title": "The seven F&O debutants of 30 December — and what one lot actually costs",
+  "concept": "Cupid fell 23% on its F&O debut — the seven stocks that entered derivatives on 30 December, their lot sizes and the nine-strike ladder (skmtools, BUILD NEXT)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/fno-debut-lot-size/",
+  "tier": "T0",
+  "score": 31,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-30",
+  "publish_by": "2027-01-03",
+  "hard_stop": "the January F&O series runs to late January 2027; the news spike is 48 hours",
+  "source_trend": "https://www.moneycontrol.com/news/business/markets/cupid-shares-hit-10-lower-circuit-on-f-o-debut-14113542.html",
+  "source_date": "2026-12-30",
+  "formula": "notional value of one lot = share price x lot size. Strike ladder: at-the-money strike = round(price / interval) x interval, where interval = 10 for near- and mid-month contracts and 20 for far-month contracts; then nine strikes at that interval, four above, one at the money, four below. Cupid lot size 1,200 (NSE circular, 29 December 2026). No weighting, no margin model — margin is not published in the circular read for this run.",
+  "sample_run": "Cupid Ltd, 30 December 2026 close Rs 292.05, lot size 1,200, near-month interval Rs 10. Notional = 292.05 x 1,200 = Rs 3,50,460. At-the-money strike = round(292.05 / 10) x 10 = Rs 290. Ladder = 250, 260, 270, 280, 290, 300, 310, 320, 330. Far-month interval Rs 20 gives an at-the-money strike of Rs 300. The ladder is derived from the published strike-interval rule, not copied from the exchange's own strike list, and the page says so.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Fill the six missing lot sizes from the NSE circular of 29 December 2026 before publishing — the page leaves them blank rather than guessed. Publish on skmtools at /fno-debut-lot-size/, drop the noindex meta, add the WebApplication + Dataset JSON-LD from spec.md, add the URL to the skmtools sitemap and llms.txt, and wire the internal link from the expiry-day scoreboard page. Keep it free and un-gated. Never use buy, sell, short or target language.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Built from the highest-scored NEW Draft card in the Newsjack Pipeline this run; the higher-scored cards from today are already built and in this repo (rbi-85-percent-clock, rbi-fraud-compensation), so nothing was duplicated. Flagged on angle fit 2/5: skmtools' audience is Indian small businesses, not derivatives traders."
+}

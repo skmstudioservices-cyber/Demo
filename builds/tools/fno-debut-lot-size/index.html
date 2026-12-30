@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F&amp;O Debut Lot Size Calculator | What One Lot Costs on the Seven Stocks That Entered Derivatives</title>
+<meta name="description" content="Seven stocks entered the NSE F&amp;O segment on 30 December 2026. Enter a price and a lot size to get the notional value of one lot and the nine strikes NSE will quote.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6fa;color:#131a26;font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:1px solid #e0e6f0;padding-bottom:18px;margin-bottom:20px}
+  .eyebrow{font:600 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.16em;color:#1d4ed8;text-transform:uppercase}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.035em;line-height:1.1;margin:10px 0 8px}
+  .sub{color:#5a6779;margin:0;max-width:64ch}
+  .card{background:#fff;border:1px solid #e0e6f0;border-radius:12px;padding:20px;margin:16px 0}
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  label{display:block;font:600 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.05em;color:#41506b;margin-bottom:6px;text-transform:uppercase}
+  input,select{width:100%;font:inherit;font-size:19px;padding:11px 13px;border:1px solid #cfd8e6;border-radius:9px;background:#fff;color:#131a26}
+  input:focus,select:focus{outline:2px solid #1d4ed8;outline-offset:1px}
+  .out{background:#0e1a2f;color:#e9f0ff;border-radius:12px;padding:22px;margin:16px 0}
+  .out .big{font-size:clamp(36px,6.6vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1.03;margin:6px 0}
+  .out .lbl{font:600 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;color:#8ba6e0;text-transform:uppercase}
+  .out .why{color:#b7c7e8;font-size:14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e8edf5}
+  th{font:600 11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em;color:#5a6779;text-transform:uppercase}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,monospace}
+  tr.atm td{background:#eaf1ff;font-weight:700}
+  tr.ce td{background:#fff4e5;font-weight:600}
+  h2{font-size:20px;letter-spacing:-.02em;margin:30px 0 8px}
+  .method{font-size:14px;color:#41506b;background:#fff;border-left:3px solid #1d4ed8;padding:14px 16px;border-radius:0 8px 8px 0}
+  .src{font-size:12px;color:#6c7b93;margin-top:8px}
+  .flag{background:#fff8e6;border:1px solid #f0dcae;border-radius:8px;padding:12px 14px;font-size:13px;color:#6b4e12;margin:14px 0}
+  .cta{display:block;background:#1d4ed8;color:#fff;text-decoration:none;text-align:center;padding:15px;border-radius:10px;font-weight:700;margin-top:16px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">SKM Tools &middot; free browser tool</div>
+  <h1>The seven F&amp;O debutants of 30 December &mdash; and what one lot actually costs</h1>
+  <p class="sub">Cupid fell 23% on its first day in the derivatives segment. Enter a price and a lot size to see the notional value of one lot and the nine strikes NSE will quote.</p>
+</header>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label for="price">Share price (&#8377;)</label>
+      <input id="price" type="number" inputmode="decimal" min="0" step="0.05" value="292.05">
+    </div>
+    <div>
+      <label for="lot">Lot size (shares)</label>
+      <input id="lot" type="number" inputmode="numeric" min="1" step="1" value="1200">
+    </div>
+    <div>
+      <label for="expiry">Contract</label>
+      <select id="expiry">
+        <option value="near">Near or mid month</option>
+        <option value="far">Far month</option>
+      </select>
+    </div>
+  </div>
+  <p class="src">Defaults are Cupid Ltd on 30 December 2026: close &#8377;292.05, futures lot 1,200 shares (NSE circular, 29 December 2026).</p>
+</div>
+
+<div class="out" aria-live="polite">
+  <div class="lbl">Notional value of one lot</div>
+  <div class="big" id="notional">&#8377;3,50,460</div>
+  <div class="why" id="why"></div>
+</div>
+
+<h2>The strike ladder</h2>
+<div class="card">
+  <table id="ladder">
+    <thead><tr><th>Strike</th><th style="text-align:right">Distance from spot</th><th>Position</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="src" id="ladderNote"></p>
+</div>
+
+<div class="flag">
+  <strong>What this tool does not know.</strong> NSE publishes the exact strike list and lot size for each stock in its own circular. This ladder is derived from the published rule &mdash; four strikes above the prevailing price, one at the money, four below, at the stated interval &mdash; and rounds to the nearest interval. Check the exchange circular before you trade. Nothing here is a price forecast or a recommendation.
+</div>
+
+<h2>How the number was made</h2>
+<p class="method">
+  Method: notional value of one lot = share price &times; lot size. The strike ladder is built by rounding the price to the nearest multiple of the published strike interval and stepping nine strikes at that interval &mdash; four above, one at the money, four below. The strike interval is &#8377;10 for near- and mid-month contracts and &#8377;20 for far-month contracts. Source: NSE circular of 29 December 2026 on the market lot and scheme of strikes for the seven securities entering the futures and options segment from 30 December 2026, and NSE's announcement of 9 December 2026 naming the seven. Cupid's closing price of &#8377;292.05 and the 23% fall are from the 30 December 2026 session.
+</p>
+
+<h2>The seven that entered derivatives on 30 December 2026</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>Stock</th><th>What it is</th><th style="text-align:right">Lot size</th></tr></thead>
+    <tbody>
+      <tr><td>Cupid Ltd</td><td>Condom and lubricant maker; the day's biggest mover</td><td class="n">1,200</td></tr>
+      <tr><td>Billionbrains Garage Ventures</td><td>Parent of the broking app Groww</td><td class="n">not read</td></tr>
+      <tr><td>HBL Engineering</td><td>&mdash;</td><td class="n">not read</td></tr>
+      <tr><td>Lenskart Solutions</td><td>Eyewear retailer</td><td class="n">not read</td></tr>
+      <tr><td>Lloyds Metals and Energy</td><td>&mdash;</td><td class="n">not read</td></tr>
+      <tr><td>TD Power Systems</td><td>&mdash;</td><td class="n">not read</td></tr>
+      <tr><td>Wockhardt</td><td>Pharmaceuticals</td><td class="n">not read</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Lot sizes other than Cupid's were not read from the NSE circular for this run and are left blank rather than guessed. Data Collector to fill them from the circular of 29 December 2026.</p>
+</div>
+
+<h2>Why Cupid moved</h2>
+<div class="card">
+  <table>
+    <tbody>
+      <tr><td>Close, 30 December 2026</td><td class="n">&#8377;292.05</td></tr>
+      <tr><td>Fall on the day</td><td class="n">&minus;23%</td></tr>
+      <tr><td>Intraday low reported</td><td class="n">&#8377;280.95</td></tr>
+      <tr><td>52-week high (10 December 2026)</td><td class="n">&#8377;474.45</td></tr>
+      <tr><td>52-week low (5 January 2026)</td><td class="n">&#8377;67.51</td></tr>
+      <tr><td>Gain in 2026 before this fall</td><td class="n">+262%</td></tr>
+      <tr><td>Market capitalisation erased, per Moneycontrol</td><td class="n">~&#8377;13,000 cr</td></tr>
+      <tr><td>Retail shareholders (up to &#8377;2 lakh authorised capital)</td><td class="n">4.65 lakh, 14.91%</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Sources: Moneycontrol, 30 December 2026, 15:48 IST; Business Today, 30 December 2026, 09:19 IST; NDTV Profit, 30 December 2026, 12:05 IST; Livemint, 30 December 2026, 17:45 IST. Cupid was also placed in Stage I of the exchanges' Long-Term Additional Surveillance Measure framework &mdash; a surveillance measure, not a finding of wrongdoing.</p>
+</div>
+
+<a class="cta" href="/audit/">Do you run a small business that people search for? See what they find &mdash; free audit &rarr;</a>
+
+<p class="src" style="margin-top:24px">Not investment advice. This page does arithmetic on published exchange circulars and reported closing prices. Figures are as reported on 30 December 2026.</p>
+
+</div>
+
+<script>
+(function(){
+  var pEl=document.getElementById('price'),
+      lEl=document.getElementById('lot'),
+      eEl=document.getElementById('expiry'),
+      nEl=document.getElementById('notional'),
+      wEl=document.getElementById('why'),
+      tb=document.querySelector('#ladder tbody'),
+      note=document.getElementById('ladderNote');
+
+  var inr=function(n){return '\u20B9'+Math.round(n).toLocaleString('en-IN');};
+
+  function render(){
+    var price=Math.max(0,Number(pEl.value)||0),
+        lot=Math.max(1,Math.round(Number(lEl.value)||1)),
+        far=eEl.value==='far',
+        step=far?20:10;
+
+    var notional=price*lot;
+    nEl.textContent=inr(notional);
+    wEl.textContent = price>0
+      ? lot.toLocaleString('en-IN')+' shares \u00D7 '+inr(price)+' = '+inr(notional)+' of stock per lot, before any margin.'
+      : 'Enter a share price.';
+
+    // nearest interval multiple = at-the-money strike
+    var atm=Math.round(price/step)*step;
+    tb.innerHTML='';
+    for(var k=4;k>=-4;k--){
+      var strike=atm+k*step;
+      if(strike<=0) continue;
+      var tr=document.createElement('tr');
+      if(k===0) tr.className='atm';
+      var a=document.createElement('td'); a.textContent=inr(strike);
+      var b=document.createElement('td'); b.className='n';
+      var d=strike-price;
+      b.textContent=(d===0?'at the money':(d>0?'+':'')+inr(d));
+      var c=document.createElement('td');
+      c.textContent = k===0?'At the money':(k>0?k+(k===1?' strike above':' strikes above'):Math.abs(k)+(k===-1?' strike below':' strikes below'));
+      tr.appendChild(a); tr.appendChild(b); tr.appendChild(c); tb.appendChild(tr);
+    }
+    note.textContent='Interval used: '+inr(step)+' ('+(far?'far-month':'near- or mid-month')+'). Derived from the NSE strike-interval rule, not from the exchange\u2019s published strike list.';
+  }
+
+  [pEl,lEl].forEach(function(el){el.addEventListener('input',render);});
+  eEl.addEventListener('change',render);
+  render();
+})();
+</script>
+</body>
+</html>
