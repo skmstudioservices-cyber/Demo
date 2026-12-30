@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>226 clean days &mdash; Delhi&rsquo;s 2026 air in one table, 187 against 200 and 209, and the 6,205 AQI point-days between here and 170</h2><span class="pill">staging</span></div>
+      <p class="concept">The Delhi government said on 29 December 2026 that Delhi recorded 226 clean air days in 2026 and that its average AQI fell to 187, from 200 in 2025 and 209 in 2024. CAQM&rsquo;s 30 November 2026 release puts the January&ndash;November average at 179 with 220 days at AQI 200 or below &mdash; a different measure, kept separate. The page holds both, the five-year table, and a calculator for what a target would take (airqualitynearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; BUILD NEXT &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>airqualitynearme</code> &rarr; <code>/delhi/2026-report-card/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-06 &middot; hard stop 2027-01-19</dd></div>
+        <div><dt>Computes</dt><dd>clean-day share = clean &divide; days; AQI point-days = average &times; days; gap = (average &minus; target) &times; days; per-day cut = average &minus; target; days at 100 points = gap &divide; 100; what-if average = average &minus; (days improved &times; points per day) &divide; days</dd></div>
+        <div><dt>Sample</dt><dd>365 days, 226 clean, average 187, target 170 &rarr; 226 &divide; 365 = 61.92%; 365 &minus; 226 = 139; 187 &times; 365 = 68,255 point-days; 170 &times; 365 = 62,050; gap 6,205 (9.09%); 17.0 points a day; 6,205 &divide; 100 = 62.05 days; 20 days improved by 100 points &rarr; 187 &minus; 2,000 &divide; 365 = 181.52. Self-test 31 Dec 2026: 16 of 16 assertions passed</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-2026-air-year-report-card/">Open build</a>
+        <a href="/builds/tools/delhi-2026-air-year-report-card/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-2026-air-year-report-card/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-2026-air-year-report-card/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>92 days to DigiPIN &mdash; the April 2027 go-live countdown, the ten-level grid ladder, and how many 3.8-metre addresses fit in one PIN code</h2><span class="pill">staging</span></div>
       <p class="concept">An India Post assistant director told the New Indian Express on 8 August 2026 that DigiPIN should go live as a finished product in April 2027. The page counts the days, lists every dated milestone to today, keeps the &ldquo;PIN codes are being abolished&rdquo; claim attributed to the official who said it, and computes how many 3.8 m cells any area in square kilometres splits into (digipincode-india)</p>
       <dl>

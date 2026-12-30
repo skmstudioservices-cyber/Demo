@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delhi's 2026 air in one table — 226 clean days, an average AQI of 187, and the 6,205 point-days to 170</title>
+<meta name="description" content="Delhi recorded 226 clean air days in 2026 and its average AQI fell to 187, the Delhi government said on 29 December 2026. The five-year table, the two counts that are not the same, and a calculator for what a target would take.">
+<style>
+:root{
+  --bg:#f1f0e8; --bg-2:#e9e8dc; --surface:#fbfbf5; --surface-2:#eef0e4;
+  --ink:#1b211b; --dim:#5c6559; --rule:#d5d4c5; --rule-2:#b7b8a4;
+  --leaf:#3f6b3a; --leaf-soft:#e3ecd9;
+  --clay:#a4472a; --clay-soft:#f3e3da;
+  --ink-soft:#e7e6d8;
+  --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --disp:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",serif;
+  --body:"Segoe UI",Candara,"Gill Sans",Optima,system-ui,sans-serif;
+  --rule-tex:rgba(27,33,27,.055);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12150f; --bg-2:#181c14; --surface:#1a1e16; --surface-2:#22271c;
+    --ink:#e8e7d8; --dim:#9aa08c; --rule:#2e3326; --rule-2:#454c39;
+    --leaf:#9cc47f; --leaf-soft:#243019;
+    --clay:#e08a63; --clay-soft:#33200f;
+    --ink-soft:#23281c;
+    --rule-tex:rgba(232,231,216,.05);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--body);
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--rule-tex) 1px,transparent 1px);
+  background-size:100% 28px;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--leaf)}
+
+.band{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);padding:18px 0 12px;border-bottom:1px solid var(--rule-2)}
+.band b{color:var(--ink)}
+
+header{padding:40px 0 26px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:14px}
+h1{font:700 clamp(2.3rem,7vw,4.1rem)/0.98 var(--disp);letter-spacing:-.02em;margin:0 0 6px}
+h1 .small{display:block;font:600 clamp(1rem,2.4vw,1.35rem)/1.25 var(--body);letter-spacing:0;color:var(--dim);margin-top:12px}
+.sub{font-size:1.06rem;max-width:68ch;margin:16px 0 0;color:var(--ink)}
+.sub b{font-weight:600}
+
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:26px 0 0}
+.cells > div{background:var(--surface);padding:18px 16px 16px}
+.cells .n{display:block;font:700 clamp(1.5rem,4vw,2.1rem)/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cells .n.g{color:var(--leaf)}
+.cells .n.c{color:var(--clay)}
+.cells .l{display:block;font:600 9.5px/1.55 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.cap{font-size:.82rem;color:var(--dim);margin:12px 0 0;max-width:78ch}
+
+section{padding:40px 0 8px;border-bottom:1px solid var(--rule)}
+h2{font:700 clamp(1.35rem,3.2vw,1.75rem)/1.15 var(--disp);letter-spacing:-.01em;margin:0 0 6px}
+h2 .num{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:8px}
+.lede{max-width:70ch;color:var(--ink);margin:10px 0 20px}
+
+.tw{overflow-x:auto;border:1px solid var(--rule-2);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--surface-2);font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+tbody tr:nth-child(even){background:var(--bg-2)}
+tbody tr:hover{background:var(--leaf-soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now{background:var(--leaf-soft) !important;font-weight:600}
+tr.now td:first-child{box-shadow:inset 3px 0 0 var(--leaf)}
+tfoot td{color:var(--dim);font-size:.82rem;border-bottom:none}
+
+.bars{display:grid;gap:8px;margin:18px 0 6px}
+.bar{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center;font:600 11px/1 var(--mono);letter-spacing:.06em}
+.bar .track{height:18px;background:var(--surface-2);border:1px solid var(--rule);position:relative}
+.bar .fill{height:100%;background:var(--leaf);opacity:.85}
+.bar.y2026 .fill{background:var(--leaf)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+
+.calc{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--rule-2);background:var(--surface)}
+.calc-in{padding:20px;border-right:1px solid var(--rule-2);background:var(--surface-2)}
+.calc-out{padding:20px 22px;background:var(--surface)}
+.field{margin-bottom:16px}
+.field label{display:block;font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field input{width:100%;padding:10px 12px;font:600 1.05rem/1 var(--mono);color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule-2);border-radius:0}
+.field input:focus{outline:2px solid var(--leaf);outline-offset:1px}
+.hint{font-size:.8rem;color:var(--dim);margin:6px 0 0}
+.btn{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:11px 14px;
+  background:var(--ink);color:var(--bg);border:1px solid var(--ink);cursor:pointer}
+.btn:hover{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.verdict{border-left:3px solid var(--leaf);padding:2px 0 2px 14px;margin-bottom:18px;font-size:.98rem}
+.out-row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dotted var(--rule-2)}
+.out-row:last-child{border-bottom:none}
+.out-k{font-size:.88rem;color:var(--dim)}
+.out-v{font:600 1.02rem/1.2 var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.out-v small{display:block;font:400 10px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:18px 0}
+.pair > div{background:var(--surface);padding:18px 20px}
+.pair h3{margin:0 0 4px;font:700 1.2rem/1.2 var(--disp)}
+.pair .who{font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);margin-bottom:10px}
+.pair .big{font:700 2.3rem/1 var(--disp);font-variant-numeric:tabular-nums}
+.pair p{font-size:.86rem;color:var(--dim);margin:10px 0 0}
+
+.note{border:1px solid var(--rule-2);border-left:4px solid var(--clay);background:var(--clay-soft);padding:16px 20px;margin:20px 0 8px}
+.note h3{margin:0 0 8px;font:700 1.05rem/1.2 var(--disp)}
+.note ul{margin:0;padding-left:18px}
+.note li{font-size:.9rem;margin-bottom:6px}
+
+ol.src{font-size:.86rem;color:var(--dim);padding-left:22px;margin:14px 0 6px}
+ol.src li{margin-bottom:8px}
+ol.src b{color:var(--ink);font-weight:600}
+
+.selftest{margin:22px 0 0;padding:12px 14px;border:1px solid var(--rule-2);background:var(--surface-2);
+  font:600 11px/1.5 var(--mono);letter-spacing:.04em}
+.selftest.ok{border-left:4px solid var(--leaf)}
+.selftest.fail{border-left:4px solid var(--clay);color:var(--clay)}
+
+footer{padding:26px 0 0;color:var(--dim);font-size:.86rem}
+footer p{max-width:74ch}
+footer b{color:var(--ink)}
+
+@media (max-width:760px){
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .calc{grid-template-columns:1fr}
+  .calc-in{border-right:none;border-bottom:1px solid var(--rule-2)}
+  .pair{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="band"><span>airqualitynearme · <b>Delhi · 2026 air report card</b></span><span>Updated 31 December 2026</span></div>
+
+<header>
+  <div class="kicker">Delhi · the year in one table · 2026</div>
+  <h1>226 clean days<span class="small">Delhi's 2026 air, in one table — and the arithmetic behind 187</span></h1>
+  <p class="sub">The Delhi government said on 29 December 2026 that Delhi recorded <b>226 clean air days</b> in 2026 and that the year's average AQI fell to <b>187</b>, from 200 in 2025 and 209 in 2024. Both are government statements, attributed. Below: the five-year table, the two clean-day counts that are <em>not</em> the same number, and a calculator for what a target would take.</p>
+</header>
+
+<div class="cells">
+  <div><span class="n g">226</span><span class="l">Clean air days in 2026<br>Delhi govt statement, 29 Dec 2026</span></div>
+  <div><span class="n">187</span><span class="l">Annual average AQI, 2026<br>against 200 (2025), 209 (2024)</span></div>
+  <div><span class="n">61.9%</span><span class="l">Of the year counted clean<br>226 ÷ 365</span></div>
+  <div><span class="n c">139</span><span class="l">Days not counted clean<br>365 − 226</span></div>
+</div>
+<p class="cap">Source: Delhi government statement, 29 December 2026, reported by PTI (Hindustan Times, 30 December 2026, 00:13 IST; NDTV, 30 December 2026). The clean-day share and the 139 are this page's arithmetic on the government's 226.</p>
+
+<section>
+  <h2><span class="num">01 — The five-year table</span>January to November, CAQM's own numbers</h2>
+  <p class="lede">CAQM's press release of 30 November 2026 gives the comparable series — the same eleven months each year, so the years can be read against each other. It is a different measure from the Delhi government's full-year figure in section 02, and the two must not be added or equated.</p>
+
+  <div class="bars" aria-label="January to November average AQI by year">
+    <div class="bar"><span>2026</span><span class="track"><span class="fill" style="width:89.5%"></span></span><span class="v">179</span></div>
+    <div class="bar"><span>2025</span><span class="track"><span class="fill" style="width:93.5%"></span></span><span class="v">187</span></div>
+    <div class="bar"><span>2024</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">201</span></div>
+    <div class="bar"><span>2023</span><span class="track"><span class="fill" style="width:95%"></span></span><span class="v">190</span></div>
+    <div class="bar"><span>2022</span><span class="track"><span class="fill" style="width:99.5%"></span></span><span class="v">199</span></div>
+  </div>
+  <p class="cap">Bars are scaled to the 2024 figure of 201. January–November average AQI: CAQM press release, 30 November 2026.</p>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Year</th><th class="n">Jan–Nov avg AQI</th><th class="n">Days ≤ 200</th><th class="n">Days &gt; 200</th><th class="n">Days &gt; 400</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr class="now"><td>2026</td><td class="n">179</td><td class="n">220</td><td class="n">114</td><td class="n">2</td><td>CAQM, 30 Nov 2026</td></tr>
+        <tr><td>2025</td><td class="n">187</td><td class="n">200</td><td class="n">134</td><td class="n">3</td><td>CAQM, 30 Nov 2026</td></tr>
+        <tr><td>2024</td><td class="n">201</td><td class="n">201</td><td class="n">134</td><td class="n">11</td><td>CAQM, 30 Nov 2026</td></tr>
+        <tr><td>2023</td><td class="n">190</td><td class="n">206</td><td class="n">128</td><td class="n">12</td><td>CAQM, 30 Nov 2026</td></tr>
+        <tr><td>2022</td><td class="n">199</td><td class="n">160</td><td class="n">174</td><td class="n">4</td><td>CAQM, 30 Nov 2026</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="6">Days ≤ 200 is CAQM's “Good to Moderate” category (daily average AQI 200 or below). Days &gt; 200 is its “Poor to Severe+” count. Days &gt; 400 is its “Severe to Severe+” count. November 2026 alone averaged 299, against 354 in November 2025 (CAQM, 30 November 2026).</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">02 — The two counts</span>226 clean days and 220 good-to-moderate days are not the same number</h2>
+  <p class="lede">Both are real, both are official, and they measure different things. The 226 is the Delhi government's full-year 2026 count. The 220 is CAQM's January-to-November count of days with a daily average AQI of 200 or below. The gap is not a discrepancy to be “corrected” — it is a month plus a definition.</p>
+
+  <div class="pair">
+    <div>
+      <div class="who">Delhi government · 29 Dec 2026 · full year 2026</div>
+      <div class="big">226</div>
+      <h3>clean air days</h3>
+      <p>“Delhi recorded 226 clean air days so far this year, while its average annual Air Quality Index has improved to 187 from 200 in 2025 and 209 in 2024.” — Delhi government statement, 29 December 2026 (PTI via Hindustan Times, 30 December 2026).</p>
+    </div>
+    <div>
+      <div class="who">CAQM · 30 Nov 2026 · January–November 2026</div>
+      <div class="big">220</div>
+      <h3>days at AQI 200 or below</h3>
+      <p>“The period of January to November in 2026 witnessed 220 'Good to Moderate' category days (daily average AQI less than or equal to 200), against the number of such days being 200 in 2025.” — CAQM press release, 30 November 2026.</p>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>What the Delhi government reported, 29 Dec 2026</th><th class="n">2026</th><th class="n">2025</th><th class="n">2024</th></tr></thead>
+      <tbody>
+        <tr><td>Average annual AQI</td><td class="n">187</td><td class="n">200</td><td class="n">209</td></tr>
+        <tr><td>AQI on 29 December</td><td class="n">172</td><td class="n">401</td><td class="n">225</td></tr>
+        <tr><td>Clean air days</td><td class="n">226</td><td class="n">not stated</td><td class="n">not stated</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Source: Delhi government statement, 29 December 2026 (PTI via Hindustan Times, 30 December 2026; NDTV, 30 December 2026). The statement also said Anand Vihar recorded an AQI of 113 on 29 December 2026.</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="note">
+    <h3>Read the difference before quoting either number</h3>
+    <ul>
+      <li><b>226 is full-year 2026</b> (to 29 December) and is the Delhi government's own count of “clean air days”.</li>
+      <li><b>220 is January–November 2026</b> and is CAQM's count of days with a daily average AQI of 200 or below.</li>
+      <li><b>179 is CAQM's January–November average</b>; <b>187 is the Delhi government's full-year average</b>. They cover different periods.</li>
+      <li>Neither is a CPCB-published annual average for 2026. Both are government claims, and each is attributed to the body that issued it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="calc">
+  <h2><span class="num">03 — The arithmetic</span>What is one clean day worth, and what would 170 take?</h2>
+  <p class="lede">The defaults are the Delhi government's own 2026 figures: 365 days, 226 clean, an annual average of 187. Change any of them. The page prints the formula with each answer so the arithmetic can be checked by hand.</p>
+
+  <div class="calc">
+    <div class="calc-in">
+      <div class="field">
+        <label for="days">Days in the year</label>
+        <input id="days" type="number" value="365" min="1" max="366" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="clean">Clean days reported</label>
+        <input id="clean" type="number" value="226" min="0" max="366" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="avg">Average annual AQI</label>
+        <input id="avg" type="number" value="187" min="0" max="500" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="target">Target average AQI</label>
+        <input id="target" type="number" value="170" min="0" max="500" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="nfix">Days you would improve</label>
+        <input id="nfix" type="number" value="20" min="0" max="366" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="pfix">AQI points each improved day drops</label>
+        <input id="pfix" type="number" value="100" min="0" max="500" step="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="reset" type="button">Reset to the 2026 figures</button>
+    </div>
+
+    <div class="calc-out" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <div class="out-row"><span class="out-k">Clean-day share of the year</span><span class="out-v" id="o-share">—</span></div>
+      <div class="out-row"><span class="out-k">Days not counted clean</span><span class="out-v" id="o-dirty">—</span></div>
+      <div class="out-row"><span class="out-k">AQI point-days in the year</span><span class="out-v" id="o-points">—</span></div>
+      <div class="out-row"><span class="out-k">Point-days the target allows</span><span class="out-v" id="o-tpoints">—</span></div>
+      <div class="out-row"><span class="out-k">Point-days to cut</span><span class="out-v" id="o-gap">—</span></div>
+      <div class="out-row"><span class="out-k">Average cut needed per day</span><span class="out-v" id="o-perday">—</span></div>
+      <div class="out-row"><span class="out-k">Days at 100 points each that would do it</span><span class="out-v" id="o-days100">—</span></div>
+      <div class="out-row"><span class="out-k">What-if: new average after the improvement</span><span class="out-v" id="o-whatif">—</span></div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:12px">Formulas: clean-day share = clean days ÷ days. AQI point-days = average AQI × days. Point-days to cut = (average AQI − target) × days. Average cut per day = average AQI − target. Days at 100 points = point-days to cut ÷ 100. What-if average = average AQI − (days improved × points per day) ÷ days. Weights: one clean day is worth 1 ÷ 365 = 0.274 percentage points of the year; one AQI point of the annual average is worth 365 point-days; one improved day at 100 points is worth 100 ÷ 365 = 0.274 AQI points off the annual average.</p>
+</section>
+
+<section>
+  <h2><span class="num">04 — The enforcement ledger</span>What the 29 December statement also counted</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Measure</th><th>Period</th><th class="n">Figure</th></tr></thead>
+      <tbody>
+        <tr><td>Notices and challans issued for pollution violations</td><td>Since 1 October 2026</td><td class="n">10,059</td></tr>
+        <tr><td>Cumulative penalties imposed</td><td>Since 1 October 2026</td><td class="n">₹2.96 crore</td></tr>
+        <tr><td>Vehicle challans</td><td>2026, to 29 December</td><td class="n">6.45 lakh</td></tr>
+        <tr><td>Overage vehicles impounded</td><td>2026, to 29 December</td><td class="n">5,304</td></tr>
+        <tr><td>Inspections in the 24 hours to 29 December</td><td>28–29 December 2026</td><td class="n">780</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3">Source: Delhi government statement, 29 December 2026 (PTI via Hindustan Times, 30 December 2026; NDTV, 30 December 2026).</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05 — Sources</span>Every number on this page, with its date</h2>
+  <ol class="src">
+    <li><b>Delhi government statement, 29 December 2026</b> — 226 clean air days in 2026; average annual AQI 187, against 200 in 2025 and 209 in 2024; 29 December AQI 172 against 401 in 2025 and 225 in 2024; Anand Vihar 113. Reported by PTI: Hindustan Times, 30 December 2026, 00:13 IST; NDTV, 30 December 2026.</li>
+    <li><b>CAQM press release, 30 November 2026</b> — January–November 2026 average AQI 179, against 187 (2025), 201 (2024), 190 (2023), 199 (2022); 220 days at AQI 200 or below, against 200 (2025), 201 (2024), 206 (2023), 160 (2022); 114 days above 200, against 134 (2025), 134 (2024), 128 (2023), 174 (2022); 2 days above 400, against 3 (2025), 11 (2024), 12 (2023), 4 (2022); November 2026 monthly average 299 against 354 in November 2025.</li>
+    <li><b>CPCB AQI bands</b>, as restated by The Hindu, 30 November 2026 — 0–50 good; 51–100 satisfactory; 101–200 moderate; 201–300 poor; 301–400 very poor; 401–500 severe.</li>
+    <li><b>Delhi government statement, 29 December 2026</b> — 10,059 notices and challans since 1 October 2026 with ₹2.96 crore in penalties; 6.45 lakh vehicle challans; 5,304 overage vehicles impounded; 780 inspections in 24 hours.</li>
+  </ol>
+  <div class="selftest" id="selftest">Running the self-test…</div>
+</section>
+
+<footer>
+  <p><b>What this page is not.</b> It is not an official CPCB, CAQM or Delhi government page, and it does not give health advice. The 226 and the 187 are the Delhi government's own claims, attributed and dated; the 220 and the 179 are CAQM's January–November figures. No “safe air” claim is made anywhere on this page.</p>
+  <p><b>Next:</b> today's Delhi AQI by station on the airqualitynearme Delhi page, and the Delhi December AQI ledger for the December-only view.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var DEFAULTS = {days:365, clean:226, avg:187, target:170, nfix:20, pfix:100};
+  var ids = ["days","clean","avg","target","nfix","pfix"];
+  function el(id){ return document.getElementById(id); }
+  function fmt(n, d){
+    if (d === undefined) d = 0;
+    return Number(n).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
+  }
+  function num(id, fallback){
+    var v = parseFloat(el(id).value);
+    if (!isFinite(v) || v < 0) return fallback;
+    return v;
+  }
+
+  function render(){
+    var days = Math.max(1, num("days", DEFAULTS.days));
+    var clean = Math.min(days, num("clean", DEFAULTS.clean));
+    var avg = num("avg", DEFAULTS.avg);
+    var target = num("target", DEFAULTS.target);
+    var nfix = Math.min(days, num("nfix", DEFAULTS.nfix));
+    var pfix = num("pfix", DEFAULTS.pfix);
+
+    var share = clean / days * 100;                 // %
+    var dirty = days - clean;
+    var points = avg * days;                        // AQI point-days
+    var tpoints = target * days;
+    var gap = (avg - target) * days;                // may be negative if target is higher
+    var perday = avg - target;
+    var days100 = gap / 100;
+    var newAvg = avg - (nfix * pfix) / days;
+
+    el("o-share").innerHTML = fmt(share, 2) + "%<small>" + fmt(clean) + " \u00f7 " + fmt(days) + " \u00d7 100</small>";
+    el("o-dirty").innerHTML = fmt(dirty) + "<small>" + fmt(days) + " \u2212 " + fmt(clean) + "</small>";
+    el("o-points").innerHTML = fmt(points) + "<small>" + fmt(avg) + " \u00d7 " + fmt(days) + "</small>";
+    el("o-tpoints").innerHTML = fmt(tpoints) + "<small>" + fmt(target) + " \u00d7 " + fmt(days) + "</small>";
+    el("o-gap").innerHTML = fmt(gap) + "<small>(" + fmt(avg) + " \u2212 " + fmt(target) + ") \u00d7 " + fmt(days) +
+      (points > 0 ? " \u00b7 " + fmt(gap / points * 100, 2) + "% of the year's total" : "") + "</small>";
+    el("o-perday").innerHTML = fmt(perday, 1) + "<small>" + fmt(avg) + " \u2212 " + fmt(target) + " AQI points</small>";
+    el("o-days100").innerHTML = fmt(days100, 2) + "<small>" + fmt(gap) + " \u00f7 100</small>";
+    el("o-whatif").innerHTML = fmt(newAvg, 2) + "<small>" + fmt(avg) + " \u2212 (" + fmt(nfix) + " \u00d7 " + fmt(pfix) + ") \u00f7 " + fmt(days) +
+      " = " + fmt(newAvg - avg, 2) + "</small>";
+
+    var verdict;
+    if (gap > 0){
+      verdict = "<b>" + fmt(clean) + " clean days is " + fmt(share, 1) + "% of a " + fmt(days) + "-day year.</b> " +
+        "To bring the average from " + fmt(avg) + " to " + fmt(target) + " the year would have to shed " + fmt(gap) +
+        " AQI point-days — " + fmt(perday, 1) + " points a day, or " + fmt(days100, 1) + " days improved by 100 points each.";
+    } else if (gap < 0){
+      verdict = "<b>" + fmt(target) + " is already above the " + fmt(avg) + " average.</b> " +
+        "The target allows " + fmt(-gap) + " more point-days than the year used — set a lower target to see what a cut would take.";
+    } else {
+      verdict = "<b>The " + fmt(avg) + " average is exactly at the target.</b> Any further fall needs point-days cut from the year.";
+    }
+    el("verdict").innerHTML = verdict;
+  }
+
+  for (var i = 0; i < ids.length; i++) el(ids[i]).addEventListener("input", render);
+  el("reset").addEventListener("click", function(){
+    for (var k in DEFAULTS) el(k).value = DEFAULTS[k];
+    render();
+  });
+
+  // ---- self-test ----
+  (function(){
+    var t = [];
+    function ok(name, cond){ t.push({name:name, pass:!!cond}); }
+    function r(x, d){ var p = Math.pow(10, d === undefined ? 2 : d); return Math.round(x * p) / p; }
+
+    ok("226 of 365 days = 61.92%", r(226 / 365 * 100) === 61.92);
+    ok("365 - 226 = 139 days not clean", 365 - 226 === 139);
+    ok("187 x 365 = 68,255 AQI point-days", 187 * 365 === 68255);
+    ok("170 x 365 = 62,050 point-days allowed", 170 * 365 === 62050);
+    ok("68,255 - 62,050 = 6,205 point-days to cut", 68255 - 62050 === 6205);
+    ok("6,205 / 68,255 = 9.09% of the year's total", r(6205 / 68255 * 100) === 9.09);
+    ok("187 - 170 = 17.0 points a day", r(187 - 170, 1) === 17);
+    ok("6,205 / 100 = 62.05 days at 100 points each", r(6205 / 100) === 62.05);
+    ok("187 - (20 x 100)/365 = 181.52 what-if average", r(187 - 2000 / 365) === 181.52);
+    ok("187 - 200 = -13, which is -6.5% on 2025", r((187 - 200) / 200 * 100, 1) === -6.5);
+    ok("187 - 209 = -22, which is -10.5% on 2024", r((187 - 209) / 209 * 100, 1) === -10.5);
+    ok("179 - 187 = -8, which is -4.28% on Jan-Nov 2025", r((179 - 187) / 187 * 100) === -4.28);
+    ok("220 - 200 = +20 good-to-moderate days, Jan-Nov", 220 - 200 === 20);
+    ok("114 - 134 = -20 days above 200, Jan-Nov", 114 - 134 === -20);
+    ok("one clean day = 1/365 = 0.274 percentage points", r(1 / 365 * 100, 3) === 0.274);
+    ok("one improved day at 100 points = 100/365 = 0.274 AQI points", r(100 / 365, 3) === 0.274);
+
+    var pass = t.filter(function(x){ return x.pass; }).length;
+    var box = el("selftest");
+    box.textContent = "Self-test, 31 Dec 2026: " + pass + " of " + t.length + " assertions passed" +
+      (pass === t.length ? " — 226/365 = 61.92%; 187 x 365 = 68,255 point-days; the gap to 170 is 6,205." :
+        " — FAILED: " + t.filter(function(x){ return !x.pass; }).map(function(x){ return x.name; }).join("; "));
+    box.className = "selftest " + (pass === t.length ? "ok" : "fail");
+    window.__selftest = {passed:pass, total:t.length};
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>

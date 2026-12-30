@@ -1,0 +1,28 @@
+{
+  "slug": "delhi-2026-air-year-report-card",
+  "title": "Delhi's 2026 air in one table — 226 clean days, an average AQI of 187, and the 6,205 point-days to 170",
+  "concept": "The 226-day year — Delhi's 2026 air in one table, 187 against 200 and 209 (airqualitynearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "airqualitynearme",
+  "target_url_path": "/delhi/2026-report-card/",
+  "tier": "T1",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-31",
+  "publish_by": "2027-01-06",
+  "hard_stop": "2027-01-19",
+  "source_trend": "https://www.hindustantimes.com/cities/delhi-news/delhi-records-226-clean-air-days-in-2026-annual-average-aqi-improves-to-187-govt-101798569835863.html",
+  "source_date": "2026-12-30",
+  "formula": "clean_share = clean_days / days * 100; point_days = avg_aqi * days; target_point_days = target * days; gap = (avg_aqi - target) * days; per_day = avg_aqi - target; days_at_100 = gap / 100; what_if_average = avg_aqi - (days_improved * points_per_day) / days",
+  "sample_run": "days 365, clean 226, avg 187, target 170: 226/365 = 61.92%; 365-226 = 139; 187*365 = 68,255 point-days; 170*365 = 62,050; gap 6,205 (9.09%); 17.0 points a day; 6,205/100 = 62.05 days at 100 points each; with 20 days improved by 100 points the average falls to 187 - 2,000/365 = 181.52. Self-test 31 Dec 2026: 16 of 16 assertions passed.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Dev publishes at airqualitynearme.pages.dev/delhi/2026-report-card/ in the site's Astro stack, adds the FAQPage + BreadcrumbList JSON-LD from spec.md section 5, adds the page to the sitemap, and links it from /delhi/ and from the Delhi station board build. Drop the noindex meta at that point. Keep the 226 (Delhi government, full year) and the 220 (CAQM, Jan-Nov) visibly separate in every headline and link text. Re-check the figures on 31 December 2027 and when CPCB publishes its annual 2026 average.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
