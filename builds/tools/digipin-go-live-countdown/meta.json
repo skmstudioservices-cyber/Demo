@@ -1,0 +1,28 @@
+{
+  "slug": "digipin-go-live-countdown",
+  "title": "DigiPIN go-live countdown — 92 days to April 2027, and how many 3.8-metre addresses fit in one PIN code",
+  "concept": "DigiPIN go-live countdown and converter",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "digipincode-india",
+  "target_url_path": "/digipin/go-live/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "BUILD NEXT",
+  "built": "2026-12-30",
+  "publish_by": "2027-01-15",
+  "hard_stop": "2027-04-01",
+  "source_trend": "https://www.newindianexpress.com/states/karnataka/2026/Aug/08/india-post-digi-pins-pilot-to-go-live-in-2-months-in-karnataka",
+  "source_date": "2026-08-08",
+  "formula": "days = 1 Apr 2027 - today; cells_per_km2 = 1,000,000 / (side * side) with side 3.8 m or 10 m; cells = area_km2 * cells_per_km2; share = cells / 16^10 * 100; pin_equivalent = area / (3,287,263 / 19,101); cells_per_asset = cells / 1,993,000",
+  "sample_run": "Area 29,354 km2, cell 3.8 m: 29,354 x 1,000,000 / 14.44 = 2,032,825,485 DIGIPINs; 69,252 per km2; 0.18% of the 16^10 = 1,099,511,627,776 grid; 170.6 average PIN codes; 1 tagged asset per 1,020 cells (19,93,000 assets); 92 days from 30 Dec 2026 to 1 Apr 2027. Self-test 30 Dec 2026: 12 of 12 assertions passed.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Dev publishes at digipincode.pages.dev/digipin/go-live/ in the site's Astro stack, adds the FAQPage + BreadcrumbList JSON-LD from spec.md section 5, adds the page to the sitemap, and links it from /digipin/ and from the DigiPIN converter build. Drop the noindex meta at that point. The days-left figure must stay computed in JS, never hard-coded in prose. Re-check the April 2027 target on indiapost.gov.in/digipin before publish and again on 1 March 2027.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DigiPIN go-live countdown — 92 days to April 2027, and how many 3.8-metre addresses fit in one PIN code</title>
+<meta name="description" content="India Post's DigiPIN is scheduled to go live as a finished product in April 2027. The countdown, the ten-level grid ladder, and a calculator that turns any area in square kilometres into the number of DigiPINs inside it.">
+<style>
+:root{
+  --bg:#0d1a24; --bg-2:#122430; --surface:#152836; --surface-2:#1b3242;
+  --ink:#e6eef4; --dim:#8fa6b5; --rule:#27404f; --rule-2:#37576b;
+  --accent:#7fc4e0; --accent-soft:#17323f;
+  --amber:#e8a33d; --amber-soft:#33280f;
+  --ok:#5fd0a0; --bad:#e58a7a;
+  --grid-fine:rgba(127,196,224,.05); --grid-bold:rgba(127,196,224,.11);
+  --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --disp:"Avenir Next","Segoe UI Semibold","Trebuchet MS",Candara,sans-serif;
+  --body:"Segoe UI",Candara,"Gill Sans",Optima,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#eef3f6; --bg-2:#e4edf2; --surface:#fbfdfe; --surface-2:#e9f1f5;
+    --ink:#0f2532; --dim:#5a7385; --rule:#cfdde6; --rule-2:#aec3d0;
+    --accent:#1a6f92; --accent-soft:#dceaf2;
+    --amber:#9a6410; --amber-soft:#f5e9cf;
+    --ok:#1f6b4d; --bad:#9b3a26;
+    --grid-fine:rgba(26,111,146,.05); --grid-bold:rgba(26,111,146,.12);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);font:16px/1.62 var(--body);
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid-bold) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),
+    linear-gradient(var(--grid-fine) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-fine) 1px,transparent 1px);
+  background-size:128px 128px,128px 128px,32px 32px,32px 32px;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--accent)}
+/* ---------- top band ---------- */
+.band{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-2);padding:14px 0;margin-bottom:0;
+  font:600 9.5px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.band b{color:var(--amber);font-weight:600}
+/* ---------- header ---------- */
+header{padding:38px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+h1{font-family:var(--disp);font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.0;letter-spacing:-.025em;margin:0 0 14px;font-weight:700}
+h1 span{color:var(--accent);font-variant-numeric:tabular-nums}
+.sub{color:var(--dim);max-width:64ch;margin:0;font-size:1.02rem}
+.kicker{font:600 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:14px}
+/* ---------- countdown cells ---------- */
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);border-radius:2px;margin:0 0 10px}
+.cells div{background:var(--surface);padding:18px 16px;min-width:0}
+.cells .n{font-family:var(--disp);font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1;letter-spacing:-.02em;display:block;font-variant-numeric:tabular-nums}
+.cells .n.amber{color:var(--amber)}
+.cells .l{font:600 9px/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);margin-top:9px;display:block}
+.cap{color:var(--dim);font-size:.86rem;margin:0 0 30px}
+/* ---------- sections ---------- */
+section{margin:0 0 36px}
+h2{font-family:var(--disp);font-size:clamp(1.3rem,2.8vw,1.7rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 6px;font-weight:700}
+h2 .num{font:600 10px/1 var(--mono);letter-spacing:.18em;color:var(--amber);display:block;margin-bottom:9px;text-transform:uppercase}
+.lede{color:var(--dim);margin:0 0 16px;max-width:66ch;font-size:.95rem}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:2px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.89rem;min-width:520px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);background:var(--surface-2)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:rgba(127,196,224,.035)}
+@media (prefers-color-scheme:light){tbody tr:nth-child(even){background:rgba(26,111,146,.035)}}
+tbody tr:hover{background:var(--accent-soft)}
+tr.now{background:var(--amber-soft)!important}
+tr.now td:first-child{font-weight:700}
+.tag{font:600 9px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:2px 6px;border-radius:2px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.done{background:var(--amber-soft);color:var(--amber)}
+tfoot td{border-bottom:0;color:var(--dim);font-size:.79rem;padding:10px 12px}
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);border-radius:2px;overflow:hidden}
+.calc-in{background:var(--surface);padding:20px}
+.calc-out{background:var(--surface-2);padding:20px;min-width:0}
+label{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+input[type=number]{width:100%;font:600 1.45rem/1.2 var(--mono);padding:10px 12px;border:1px solid var(--rule-2);border-radius:2px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin-bottom:18px}
+.hint{font-size:.78rem;color:var(--dim);margin:6px 0 0;line-height:1.45}
+.radios{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.radios label{display:flex;align-items:flex-start;gap:9px;font:400 13.5px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--ink);margin:0;cursor:pointer}
+.radios input{margin-top:3px;accent-color:var(--accent)}
+.radios small{display:block;color:var(--dim);font-size:11.5px}
+.btn{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:11px 14px;border:1px solid var(--rule-2);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;margin-top:4px}
+.btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.out-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.out-row:last-of-type{border-bottom:0}
+.out-k{font:600 10px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);max-width:58%}
+.out-v{font-family:var(--disp);font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.1;letter-spacing:-.01em;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.out-v small{font-family:var(--mono);font-size:.5em;color:var(--dim);letter-spacing:.04em;display:block;margin-top:4px;font-weight:400}
+.verdict{background:var(--surface);border-left:3px solid var(--accent);padding:12px 14px;margin:0 0 16px;font-size:.92rem;line-height:1.5}
+/* ---------- caveat ---------- */
+.caveat{background:var(--amber-soft);border:1px solid var(--rule-2);border-radius:2px;padding:18px 20px}
+.caveat h3{font:600 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+.caveat ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.6}
+.caveat li{margin-bottom:9px}
+ol.src{margin:0;padding-left:20px;font-size:.88rem;line-height:1.55;color:var(--dim)}
+ol.src li{margin-bottom:9px}
+ol.src a{word-break:break-word}
+code{font:12.5px/1.5 var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:2px}
+.selftest{margin-top:14px;font:600 10.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border-top:1px solid var(--rule);padding-top:12px}
+.selftest.ok{color:var(--ok)} .selftest.fail{color:var(--bad)}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:18px;color:var(--dim);font-size:.84rem;line-height:1.55}
+footer b{font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--amber)}
+@media (max-width:760px){
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="band"><span>digipincode-india · <b>DIGIPIN go-live board</b></span><span>30 December 2026</span></div>
+
+<header>
+  <div class="kicker">Department of Posts · DIGIPIN · status board</div>
+  <h1><span id="heroDays">92</span> days to DigiPIN</h1>
+  <p class="sub">India Post's DigiPIN is scheduled to go live as a finished product in April 2027. It is not live at any major marketplace's checkout yet. Here is the countdown, the ten-level grid ladder, and the arithmetic of how many 3.8-metre addresses fit inside one PIN code.</p>
+</header>
+
+<div class="cells">
+  <div><span class="n amber" id="cDays">92</span><span class="l">Days to 1 April 2027<br>(target go-live)</span></div>
+  <div><span class="n">3.8 m</span><span class="l">Side of one level-10<br>DIGIPIN cell</span></div>
+  <div><span class="n">1.10 tn</span><span class="l">Cells in the grid<br>16<sup>10</sup> = 1,099,511,627,776</span></div>
+  <div><span class="n">19,101</span><span class="l">PIN codes in use<br>today (India Post)</span></div>
+</div>
+<p class="cap">Go-live date: “the service as a finished product should start to go live in April 2027” — P Guruprasad, assistant director, India Post Bengaluru HQ Region, New Indian Express, 8 August 2026. Cell size and 16<sup>10</sup>: Department of Posts, DIGIPIN technical document, final version, March 2025.</p>
+
+<section>
+  <h2><span class="num">01 — The countdown ladder</span>What has happened, and what is left</h2>
+  <p class="lede">Every row is a dated public milestone. The 8 August 2026 interview set the phases: Bengaluru pilot first, test deliveries in Bengaluru and other metros “in two months”, rural Karnataka districts as the third phase, then go-live.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Date</th><th>Milestone</th><th>Status</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td class="num">7 Mar 2025</td><td>DIGIPIN launched; source code released to the public domain</td><td><span class="tag done">done</span></td><td>PIB, 19 Dec 2025</td></tr>
+        <tr><td class="num">Mar 2025</td><td>Final DIGIPIN technical document published (10-character code, 4 m × 4 m grid, IIT Hyderabad + NRSC-ISRO)</td><td><span class="tag done">done</span></td><td>Department of Posts, Mar 2025</td></tr>
+        <tr><td class="num">May 2025</td><td>Know Your DIGIPIN portal opens</td><td><span class="tag done">done</span></td><td>Clickpost, 17 Nov 2026</td></tr>
+        <tr><td class="num">Aug 2025</td><td>MoU with MapmyIndia for base maps; September 2025 MoU with Esri India to add DIGIPIN to its GIS portal</td><td><span class="tag done">done</span></td><td>Clickpost, 17 Nov 2026</td></tr>
+        <tr><td class="num">Jan 2026</td><td>DIGIPIN pilots begin across public services</td><td><span class="tag done">done</span></td><td>Clickpost, 17 Nov 2026</td></tr>
+        <tr><td class="num">Apr 2026</td><td>TPCODL maps assets across 29,354 km² of central Odisha — 93,000+ transformers and 19 lakh poles tagged</td><td><span class="tag done">done</span></td><td>Clickpost, 17 Nov 2026</td></tr>
+        <tr><td class="num">May 2026</td><td>First digital-ID pilot: five states, 30 users, Speed Post, delivered on an address like <code>MY@Dhruva-462003</code></td><td><span class="tag done">done</span></td><td>Onmanorama, 9 May 2026</td></tr>
+        <tr><td class="num">8 Aug 2026</td><td>Bengaluru named Karnataka's pilot site; phase 2 test deliveries in metros “in two months”; phase 3 rural Karnataka districts</td><td><span class="tag done">announced</span></td><td>New Indian Express, 8 Aug 2026</td></tr>
+        <tr class="now"><td class="num">1 Apr 2027</td><td>Service as a finished product should start to go live</td><td><span class="tag">target</span></td><td>New Indian Express, 8 Aug 2026</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">No public confirmation was found, as of 17 November 2026, of DIGIPIN running at checkout for a major Indian marketplace or a national courier, and no record of the DHRUVA Post Office Act amendment being enacted (Clickpost, 17 November 2026).</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section id="calc">
+  <h2><span class="num">02 — The grid arithmetic</span>How many DigiPINs are in your area?</h2>
+  <p class="lede">One DIGIPIN is a level-10 cell: about 3.8 m × 3.8 m, 14.44 m², roughly 69,000 of them to a square kilometre. Enter an area to see how many addresses it splits into, and how much of the national grid that uses. The default is the 29,354 km² patch a central Odisha power utility already mapped.</p>
+  <div class="calc">
+    <div class="calc-in">
+      <div class="field">
+        <label for="area">Area, in square kilometres</label>
+        <input id="area" type="number" value="29354" min="0.01" max="3287263" step="0.01" inputmode="decimal">
+        <p class="hint">India: 3,287,263 km² (Survey of India). Delhi: about 1,484 km². One average PIN code: about 172 km².</p>
+      </div>
+      <div class="field">
+        <label>Which cell size do you want?</label>
+        <div class="radios">
+          <label><input type="radio" name="grid" value="3.8" checked><span>3.8 m × 3.8 m <small>India Post technical document, level 10</small></span></label>
+          <label><input type="radio" name="grid" value="10"><span>10 m × 10 m — 100 m² <small>The figure the New Indian Express reported, 8 Aug 2026</small></span></label>
+        </div>
+        <p class="hint">The two sources disagree. Both are shown here; the Department of Posts document is the specification.</p>
+      </div>
+      <button class="btn" id="reset" type="button">Reset to Odisha</button>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <div class="verdict" id="verdict"></div>
+      <div class="out-row"><span class="out-k">DIGIPINs in this area</span><span class="out-v" id="o-cells">—</span></div>
+      <div class="out-row"><span class="out-k">DIGIPINs per square kilometre</span><span class="out-v" id="o-perkm">—</span></div>
+      <div class="out-row"><span class="out-k">Share of the 16<sup>10</sup> national grid</span><span class="out-v" id="o-share">—</span></div>
+      <div class="out-row"><span class="out-k">PIN codes this area equals<br>(at 172.1 km² each)</span><span class="out-v" id="o-pins">—</span></div>
+      <div class="out-row"><span class="out-k">One tagged asset per … DIGIPINs<br>(if 19.93 lakh assets sat in this area)</span><span class="out-v" id="o-assets">—</span></div>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:12px">DIGIPINs = area × 1,000,000 ÷ (side × side), where side is 3.8 m or 10 m. Share of grid = DIGIPINs ÷ 16<sup>10</sup>. PIN codes = area ÷ (3,287,263 ÷ 19,101). Assets per cell = 1,993,000 ÷ DIGIPINs, using the 19 lakh poles plus 93,000 transformers TPCODL tagged.</p>
+</section>
+
+<section>
+  <h2><span class="num">03 — The ten-level ladder</span>From a 1,000 km square down to 3.8 metres</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">Code length</th><th class="num">Grid width</th><th class="num">Approx. distance</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">9°</td><td class="num">1,000 km</td><td>one of 16 regions over the bounding box (63.5–99.5°E, 2.5–38.5°N)</td></tr>
+        <tr><td class="num">2</td><td class="num">2.25°</td><td class="num">250 km</td><td>16<sup>2</sup> = 256 sub-regions</td></tr>
+        <tr><td class="num">3</td><td class="num">33.75′</td><td class="num">62.5 km</td><td></td></tr>
+        <tr><td class="num">4</td><td class="num">8.44′</td><td class="num">15.6 km</td><td></td></tr>
+        <tr><td class="num">5</td><td class="num">2.11′</td><td class="num">3.9 km</td><td></td></tr>
+        <tr><td class="num">6</td><td class="num">0.53′</td><td class="num">1 km</td><td>a village-sized square</td></tr>
+        <tr><td class="num">7</td><td class="num">0.13′</td><td class="num">250 m</td><td></td></tr>
+        <tr><td class="num">8</td><td class="num">0.03′</td><td class="num">60 m</td><td></td></tr>
+        <tr><td class="num">9</td><td class="num">0.5″</td><td class="num">15 m</td><td></td></tr>
+        <tr class="now"><td class="num">10</td><td class="num">0.12″</td><td class="num">3.8 m</td><td>the full DIGIPIN — one building plot, or one doorway</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">Source: Department of Posts, “Digital Postal Index Number (DIGIPIN): National Level Addressing Grid — Technical Document, Final version”, March 2025, Table 1. The 16 symbols are 2, 3, 4, 5, 6, 7, 8, 9, C, F, J, K, L, M, P, T.</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04 — Read the claim carefully</span>What DigiPIN is, and what it is not</h2>
+  <div class="caveat">
+    <h3>Three things the headlines get wrong</h3>
+    <ul>
+      <li><b>It is not live yet.</b> As of 17 November 2026 there was no public confirmation of DIGIPIN running at checkout for a major Indian marketplace or a national courier (Clickpost, 17 November 2026). The largest verified deployment is a power utility — 93,000+ transformers and 19 lakh poles across central Odisha (TPCODL, April 2026, 29,354 km²). India Post's own digital-ID pilot covered five states and 30 users (Onmanorama, 9 May 2026).</li>
+      <li><b>PIN codes are not being abolished.</b> The Department of Posts describes DIGIPIN as an additional attribute alongside the existing addressing system. The “death knell for pin codes … phased out” line is one official's view — P Guruprasad, assistant director, India Post Bengaluru HQ Region, quoted in the New Indian Express on 8 August 2026 — not a policy announcement.</li>
+      <li><b>The cell size is disputed.</b> The Department of Posts technical document says 4 m × 4 m (approx.), with level-10 cells of about 3.8 m × 3.8 m at the equator. The New Indian Express report of 8 August 2026 says a delivery destination is an area of 100 square metres. Those are 14.44 m² and 100 m² — a factor of 6.9. Report both; the specification is the Department's.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">05 — Sources</span>Every number, with its date</h2>
+  <ol class="src">
+    <li>Department of Posts, <a href="https://www.indiapost.gov.in/documents/offerings/intiatives/DIGIPIN_Technical_document.pdf">Digital Postal Index Number (DIGIPIN): National Level Addressing Grid — Technical Document, Final version</a>, March 2025 — bounding box 63.5–99.5°E and 2.5–38.5°N, 16 symbols, 4 m × 4 m grid, the ten-level table (1,000 km down to 3.8 m), 16<sup>10</sup> cells.</li>
+    <li>New Indian Express, <a href="https://www.newindianexpress.com/states/karnataka/2026/Aug/08/india-post-digi-pins-pilot-to-go-live-in-2-months-in-karnataka">“India Post Digi Pin pilot to go live in 2 months in Karnataka”</a>, 8 August 2026 — Bengaluru pilot, phase 2 test deliveries in metros, phase 3 rural Karnataka districts, April 2027 go-live, the 100 square metre figure, the “phased out” quote attributed to P Guruprasad.</li>
+    <li>Onmanorama, <a href="https://www.onmanorama.com/news/business/2026/05/09/india-post-digital-ids-precision-delivery.html">“India Post moves towards precision delivery with digital IDs and DigiPIN network”</a>, 9 May 2026 — the five-state, 30-user Speed Post pilot and the <code>name@dhruva</code> address format.</li>
+    <li>Clickpost, <a href="https://www.clickpost.ai/blog/address-quality-digipin-statistics-india">“Address Quality &amp; DIGIPIN Stats India”</a>, 17 November 2026 — the 2025–2026 milestone table, the TPCODL Odisha deployment (93,000+ transformers, 19 lakh poles, 29,354 km²), and the finding that no major marketplace or national courier was confirmed live at checkout.</li>
+    <li>PIB, <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206480">19 December 2025</a> — DIGIPIN launched 7 March 2025, source code released in the public domain.</li>
+    <li>Area 3,287,263 km² (Survey of India, via the Ministry of Statistics and Programme Implementation's state-wise geographical area table); 19,101 PIN codes (India Post figure, widely published, e.g. <a href="https://www.dnaindia.com/india/report-post-office-news-why-do-pin-codes-always-have-6-digits-know-here-india-post-2914300">DNA, 6 October 2021</a>).</li>
+  </ol>
+  <div class="selftest" id="selftest">Running the arithmetic check…</div>
+</section>
+
+<footer>
+  <b>What this page is</b>
+  A status board and a piece of arithmetic, not a policy statement and not an official India Post page. DigiPIN is described as an additional addressing layer, not a replacement for the PIN code. The April 2027 date is a target given by an India Post official to a newspaper on 8 August 2026 and has not been re-confirmed since; nothing here should be read as a confirmed launch date.
+  <br><br>Built for the digipincode-india DIGIPIN hub. Where it goes next: countdown → what changes and when → the DigiPIN converter.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GO_LIVE = Date.UTC(2027, 3, 1);        // 1 April 2027, the stated target
+  var TODAY   = Date.UTC(2026, 11, 30);      // 30 December 2026, the day this was built
+  var GRID_CAP = Math.pow(16, 10);           // 1,099,511,627,776 cells
+  var INDIA_KM2 = 3287263;                   // Survey of India
+  var PINCODES = 19101;                      // India Post
+  var ASSETS = 1993000;                      // 19,00,000 poles + 93,000 transformers (TPCODL, Apr 2026)
+  var DEFAULT_AREA = 29354;                  // km2, the TPCODL central Odisha patch
+
+  var DAY_MS = 86400000;
+  function daysBetween(a, b){ return Math.round((b - a) / DAY_MS); }
+
+  var days = daysBetween(TODAY, GO_LIVE);    // 92
+  document.getElementById("heroDays").textContent = days;
+  document.getElementById("cDays").textContent = days;
+
+  function cellsPerKm2(side){ return 1000000 / (side * side); }
+  function cellsIn(areaKm2, side){ return areaKm2 * cellsPerKm2(side); }
+
+  function fmt(n, d){
+    if (d === undefined) d = 0;
+    return Number(n).toLocaleString("en-IN", {maximumFractionDigits:d, minimumFractionDigits:d});
+  }
+
+  var elArea = document.getElementById("area");
+  var radios = document.querySelectorAll('input[name="grid"]');
+
+  function currentSide(){
+    for (var i = 0; i < radios.length; i++) if (radios[i].checked) return parseFloat(radios[i].value);
+    return 3.8;
+  }
+
+  function render(){
+    var area = parseFloat(elArea.value);
+    if (!isFinite(area) || area <= 0) area = DEFAULT_AREA;
+    var side = currentSide();
+    var cells = cellsIn(area, side);
+    var perKm = cellsPerKm2(side);
+    var share = cells / GRID_CAP * 100;
+    var pinAvgKm2 = INDIA_KM2 / PINCODES;              // 172.1 km2
+    var pinEquiv = area / pinAvgKm2;
+    var perAsset = cells / ASSETS;                      // DIGIPINs per tagged asset
+
+    document.getElementById("o-cells").innerHTML = fmt(cells) + "<small>at " + side + " m \u00d7 " + side + " m</small>";
+    document.getElementById("o-perkm").innerHTML = fmt(perKm) + "<small>1,000,000 m\u00b2 \u00f7 " + (side * side).toFixed(2) + " m\u00b2</small>";
+    document.getElementById("o-share").innerHTML = (share < 0.01 ? share.toFixed(4) : fmt(share, 2)) + "%<small>of 16\u00b9\u2070 = " + fmt(GRID_CAP) + "</small>";
+    document.getElementById("o-pins").innerHTML = fmt(pinEquiv, 1) + "<small>3,287,263 km\u00b2 \u00f7 19,101</small>";
+    document.getElementById("o-assets").innerHTML = "1 per " + fmt(perAsset) + "<small>19,93,000 assets \u00f7 " + fmt(cells) + "</small>";
+
+    var verdict;
+    if (side === 3.8){
+      verdict = "<b>" + fmt(area, area < 100 ? 2 : 0) + " km\u00b2 holds " + fmt(cells) + " DigiPINs at 3.8 m.</b> " +
+        "That is " + fmt(perKm) + " to a square kilometre — about " + fmt(pinEquiv, 1) + " average PIN codes' worth, and " +
+        (share < 0.01 ? share.toFixed(4) : fmt(share, 2)) + "% of the national grid.";
+    } else {
+      verdict = "<b>At the 100 m\u00b2 figure the newspaper used, the same area holds " + fmt(cells) + " DigiPINs.</b> " +
+        "That is " + fmt(perKm) + " to a square kilometre — " + fmt(cellsIn(area, 3.8) / cells, 1) + "\u00d7 fewer than the Department's 3.8 m cell.";
+    }
+    document.getElementById("verdict").innerHTML = verdict;
+  }
+
+  elArea.addEventListener("input", render);
+  for (var i = 0; i < radios.length; i++) radios[i].addEventListener("change", render);
+  document.getElementById("reset").addEventListener("click", function(){
+    elArea.value = DEFAULT_AREA;
+    radios[0].checked = true;
+    render();
+  });
+
+  // ---- self-test ----
+  (function(){
+    var t = [];
+    function ok(name, cond){ t.push({name:name, pass:!!cond}); }
+    ok("16^10 = 1,099,511,627,776", GRID_CAP === 1099511627776);
+    ok("30 Dec 2026 to 1 Apr 2027 = 92 days", days === 92);
+    ok("cells per km2 at 3.8 m = 69,252", Math.round(cellsPerKm2(3.8)) === 69252);
+    ok("cells per km2 at 10 m = 10,000", cellsPerKm2(10) === 10000);
+    ok("29,354 km2 at 3.8 m = 2,032,825,485 cells", Math.round(cellsIn(29354, 3.8)) === 2032825485);
+    ok("1 tagged asset per 1,020 cells in Odisha", Math.round(cellsIn(29354, 3.8) / ASSETS) === 1020);
+    ok("India uses 20.7% of the grid at 3.8 m", Math.round(cellsIn(INDIA_KM2, 3.8) / GRID_CAP * 1000) / 10 === 20.7);
+    ok("3,287,263 / 19,101 = 172.1 km2 per PIN code", Math.round(INDIA_KM2 / PINCODES * 10) / 10 === 172.1);
+    ok("one average PIN code = 11,918,213 DigiPINs", Math.round(cellsIn(INDIA_KM2 / PINCODES, 3.8)) === 11918213);
+    ok("19,00,000 poles + 93,000 transformers = 19,93,000", ASSETS === 1993000);
+    ok("3.8 x 3.8 = 14.44 m2", Math.round(3.8 * 3.8 * 100) === 1444);
+    ok("100 m2 / 14.44 m2 = 6.9x fewer cells", Math.round(cellsPerKm2(3.8) / cellsPerKm2(10) * 10) / 10 === 6.9);
+    var pass = t.filter(function(x){return x.pass;}).length;
+    var el = document.getElementById("selftest");
+    el.textContent = "Self-test, 30 Dec 2026: " + pass + " of " + t.length + " assertions passed" +
+      (pass === t.length ? " — countdown " + days + " days, grid " + fmt(GRID_CAP) + " cells." :
+        " — FAILED: " + t.filter(function(x){return !x.pass;}).map(function(x){return x.name;}).join("; "));
+    el.className = "selftest " + (pass === t.length ? "ok" : "fail");
+    window.__selftest = {passed:pass, total:t.length};
+  })();
+
+  render();
+})();
+</script>
+</body>
+</html>
