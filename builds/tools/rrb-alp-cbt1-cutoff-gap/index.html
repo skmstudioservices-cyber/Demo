@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RRB ALP CBT-1 cut-off gap board — CEN 01/2026 | examstatus</title>
+<meta name="description" content="Enter your RRB zone, category and CBT-1 normalised score: the page prints your gap to the zone cut-off printed on 29 December 2026, the 15x shortlist ratio, and the days left to download your scorecard.">
+<style>
+:root{
+  --board:#0f1216; --panel:#161b21; --flap:#1e242c; --flap-2:#232a33;
+  --ink:#e9e2d0; --dim:#8d949e; --rule:#2b323b;
+  --amber:#f2b31a; --amber-soft:#2a2110;
+  --ok:#7ad18a; --bad:#ff7a68; --warn:#ffa04d;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --display:"Bricolage Grotesque","Trebuchet MS","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --board:#efe9dc; --panel:#fffdf7; --flap:#f7f1e3; --flap-2:#efe7d6;
+    --ink:#1b1a17; --dim:#6a6255; --rule:#d8cfbc;
+    --amber:#8a5a00; --amber-soft:#f6e9c8;
+    --ok:#1c6b34; --bad:#a52a1b; --warn:#8a4a00;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.10) 3px 4px);}
+@media (prefers-color-scheme:light){body{background-image:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.035) 3px 4px)}}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 72px}
+header{padding:38px 0 22px;border-bottom:2px solid var(--rule);margin-bottom:24px}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5.4vw,46px);line-height:1.03;letter-spacing:-.025em;margin:0 0 14px}
+.lede{color:var(--dim);max-width:64ch;margin:0}
+.flag{border:1px solid var(--amber);background:var(--amber-soft);color:var(--amber);font:600 12.5px/1.6 var(--mono);
+  padding:11px 14px;margin:0 0 26px;letter-spacing:.01em}
+.flag b{color:var(--ink)}
+
+/* split-flap board */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:0 0 30px;border:1px solid var(--rule);background:var(--rule)}
+.flap{background:var(--flap);padding:16px 15px 14px;position:relative;min-width:0}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+@media (prefers-color-scheme:light){.flap::after{background:rgba(0,0,0,.12)}}
+.flap .k{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.flap .v{font:700 21px/1.1 var(--mono);letter-spacing:-.02em;color:var(--amber);font-variant-numeric:tabular-nums}
+.flap .s{font:500 10.5px/1.4 var(--mono);color:var(--dim);margin-top:7px}
+
+h2{font-family:var(--display);font-weight:700;font-size:clamp(19px,2.6vw,25px);letter-spacing:-.015em;margin:38px 0 6px}
+h2 .num{font:700 11px/1 var(--mono);color:var(--amber);letter-spacing:.1em;margin-right:9px;vertical-align:2px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 16px;max-width:70ch}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1.12fr;gap:2px;background:var(--rule);border:1px solid var(--rule);margin-top:14px}
+.calc > div{background:var(--panel);padding:20px}
+.calc .out{background:var(--flap)}
+label{display:block;font:600 9.5px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+select,input[type=number]{width:100%;font:600 16px/1.4 var(--mono);color:var(--ink);background:var(--flap-2);
+  border:0;border-bottom:2px solid var(--amber);padding:9px 10px;margin:0 0 17px;border-radius:0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--amber) 50%),linear-gradient(135deg,var(--amber) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 19px,calc(100% - 10px) 19px;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}
+input[type=number]{font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--amber);outline-offset:1px}
+.hero{font:700 clamp(38px,8vw,60px)/1 var(--mono);letter-spacing:-.035em;color:var(--amber);font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.hero.neg{color:var(--bad)} .hero.pos{color:var(--ok)}
+.hero-label{font:600 10px/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.verdict{font:600 14px/1.5 var(--sans);margin:0 0 14px}
+.workline{font:500 11.5px/1.9 var(--mono);color:var(--dim);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:10px 0;margin:0 0 14px;overflow-wrap:break-word}
+.workline b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.kv div{min-width:0}
+.kv .k{font:600 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.kv .v{font:700 18px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.kv .n{font:500 10.5px/1.4 var(--mono);color:var(--dim);margin-top:4px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--rule);margin:14px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+thead th{background:var(--flap);font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+tbody td{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13.5px}
+tbody tr:nth-child(even) td{background:var(--flap)}
+tbody tr:nth-child(even) td:first-child{background:var(--flap)}
+tbody td:first-child{font-family:var(--sans);font-size:14px;font-weight:600}
+td.na{color:var(--dim)}
+tr.mark td{background:var(--amber-soft)!important;color:var(--amber)}
+.hint{font:500 11px/1.6 var(--mono);color:var(--dim);margin:10px 0 0}
+
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--amber);font-family:var(--mono);font-weight:700}
+details[open] summary::before{content:"\2212 "}
+details p{color:var(--dim);margin:10px 0 2px;font-size:14.5px;max-width:70ch}
+
+ol.src{padding-left:20px;font-size:13.5px;color:var(--dim)}
+ol.src li{margin:7px 0}
+ol.src a{color:var(--amber);text-decoration:none;border-bottom:1px dotted var(--amber);overflow-wrap:anywhere}
+ol.src a:hover{border-bottom-style:solid}
+footer{margin-top:44px;border-top:2px solid var(--rule);padding-top:16px;font-size:13px;color:var(--dim)}
+footer b{color:var(--ink)}
+.st{font:500 11px/1.8 var(--mono);border:1px solid var(--rule);background:var(--flap);padding:10px 13px;margin:14px 0 0;color:var(--dim)}
+.st .pass{color:var(--ok)} .st .fail{color:var(--bad)}
+@media (max-width:760px){
+  .board{grid-template-columns:1fr 1fr}
+  .calc{grid-template-columns:1fr}
+  th:first-child,td:first-child{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">examstatus · CEN 01/2026 · Assistant Loco Pilot · CBT-1</div>
+  <h1>The RRB ALP CBT-1 result board</h1>
+  <p class="lede">Railway Recruitment Boards declared the CBT-1 result for Assistant Loco Pilot on 29 December 2026 and printed a zone-wise cut-off with it. Enter your board, your category and your normalised score: the page prints the gap to the cut-off, the size of the CBT-2 field, and the days you have left to download your scorecard.</p>
+</header>
+
+<div class="flag"><b>Zone-wise, and still being published.</b> Six of the 21 boards had uploaded a cut-off sheet by the morning of 30 December 2026 (Education Times, 30 Dec 2026). Numbers below are re-keyed from those sheets and are not an official record — check your own RRB's PDF.</div>
+
+<div class="board">
+  <div class="flap"><div class="k">Result declared</div><div class="v">29 Dec 2026</div><div class="s">zone-wise PDFs, RRB sites</div></div>
+  <div class="flap"><div class="k">Scorecard window</div><div class="v">15 days</div><div class="s">opens 30 Dec 2026 · closes 13 Jan 2027</div></div>
+  <div class="flap"><div class="k">CBT-2 (tentative)</div><div class="v">2–3 Feb 2027</div><div class="s">second stage CBT</div></div>
+  <div class="flap"><div class="k">Vacancies</div><div class="v">14,627</div><div class="s">revised from 11,127 on 10 Nov 2026</div></div>
+</div>
+
+<h2><span class="num">01</span>Your cut-off gap</h2>
+<p class="sub">Cut-offs are normalised marks out of 100, printed per board and per community. Your raw score and a normalised cut-off are not directly comparable — use the normalised figure shown on your scorecard.</p>
+
+<div class="calc">
+  <div>
+    <label for="zone">Your RRB</label>
+    <select id="zone"></select>
+    <label for="cat">Your category</label>
+    <select id="cat"></select>
+    <label for="score">Your CBT-1 normalised score (out of 100)</label>
+    <input id="score" type="number" min="0" max="100" step="0.01" value="70" inputmode="decimal">
+  </div>
+  <div class="out">
+    <div class="hero-label" id="heroLabel">Gap to the cut-off</div>
+    <div class="hero" id="hero">−3.18</div>
+    <p class="verdict" id="verdict">Below the cut-off.</p>
+    <p class="workline" id="workline"></p>
+    <div class="kv">
+      <div><div class="k">Zone cut-off, your category</div><div class="v" id="kCut">—</div><div class="n" id="kCutNote">—</div></div>
+      <div><div class="k">Qualifying floor</div><div class="v" id="kFloor">—</div><div class="n" id="kFloorNote">—</div></div>
+      <div><div class="k">Shortlisted ÷ revised posts</div><div class="v" id="kRatio">—</div><div class="n" id="kRatioNote">—</div></div>
+      <div><div class="k">Days left on the scorecard</div><div class="v" id="kDays">—</div><div class="n" id="kDaysNote">—</div></div>
+    </div>
+  </div>
+</div>
+<p class="hint">Cut-offs and shortlist counts: zone-wise RRB sheets of 29 Dec 2026, as reproduced by Education Times (30 Dec 2026) and qmaths (30 Dec 2026). Revised vacancies: RRB Amendment/Corrigendum No. 1 to CEN 01/2026, 10 Nov 2026. Nothing here is an official result.</p>
+
+<h2><span class="num">02</span>What the 15× rule actually produced</h2>
+<p class="sub">CEN 01/2026 shortlists 15 candidates for CBT-2 per notified post, board-wise and community-wise, on CBT-1 merit (CEN 01/2026, para 12.2). The cap is 15 × the revised vacancies. Three boards landed on it almost exactly; one did not.</p>
+<div class="tw"><table id="tblRatio">
+  <thead><tr><th>RRB</th><th>Revised posts</th><th>15× cap</th><th>Shortlisted</th><th>Ratio</th><th>Cap used</th></tr></thead>
+  <tbody></tbody>
+</table></div>
+<p class="hint">Muzaffarpur's published list of 667 is 1.95× its 342 revised posts — 13% of the 15× cap. That is either a partial list or a different vacancy base. Treat the Muzaffarpur row as unverified until the notice is read.</p>
+
+<h2><span class="num">03</span>The cut-offs as printed, 29 December 2026</h2>
+<p class="sub">Normalised marks of the last candidate shortlisted for CBT-2, per board and per community. "—" means the board printed no cut-off for that community.</p>
+<div class="tw"><table id="tblCut">
+  <thead><tr><th>RRB</th><th>UR</th><th>EWS</th><th>OBC</th><th>SC</th><th>ST</th><th>ExSM</th></tr></thead>
+  <tbody></tbody>
+</table></div>
+
+<h2><span class="num">04</span>What happens next</h2>
+<div class="tw"><table>
+  <thead><tr><th>Step</th><th>Date</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td>CBT-1 result and cut-off</td><td>29 Dec 2026</td><td>Zone-wise PDF of roll numbers shortlisted for CBT-2, with normalised cut-offs</td></tr>
+    <tr><td>Scorecard download</td><td>30 Dec 2026 – 13 Jan 2027</td><td>15 days only, log in with registration number and date of birth</td></tr>
+    <tr><td>CBT-2</td><td>2–3 Feb 2027 (tentative)</td><td>Second stage CBT; CBT-1 marks do not count in the final panel</td></tr>
+    <tr><td>CBT-2 result</td><td>not announced</td><td>RRB has published no date for it</td></tr>
+  </tbody>
+</table></div>
+<p class="hint">Dates: Times of India (29 Dec 2026), Education Times (30 Dec 2026). "Tentative" is the boards' own word for the CBT-2 date.</p>
+
+<h2><span class="num">05</span>Questions people ask on the day</h2>
+<details open><summary>My roll number is not in the list. Did I fail?</summary><p>Not necessarily — but the CBT-1 result is the screen for CBT-2, so if your 14-digit roll number is absent from your own board's PDF, you are not in the CBT-2 list. Check that you opened the right RRB's notice and that you searched all digits; roll numbers are listed in ascending order, not in merit order.</p></details>
+<details><summary>Is the list in merit order?</summary><p>No. The boards print shortlisted roll numbers in ascending order. The first roll number is not the topper and the last is not the last-ranked candidate. Your rank is not published here.</p></details>
+<details><summary>Why is my board's cut-off not on this page?</summary><p>Because your board had not published its sheet by the morning of 30 December 2026. Six of the 21 boards were out at that point. This page shows what was printed; it does not estimate the rest.</p></details>
+<details><summary>How many posts are there — 11,127 or 14,627?</summary><p>14,627. CEN 01/2026 notified 11,127 posts; Amendment/Corrigendum No. 1 dated 10 November 2026 raised the total to 14,627 and printed a revised board-wise table (Annexure B1).</p></details>
+<details><summary>Is the shortlisting final?</summary><p>No. Shortlisting for CBT-2 is provisional and gives no right to an appointment. Final selection runs through CBT-2, the CBAT, document verification and the medical examination.</p></details>
+<details><summary>What is the qualifying floor for CBT-1?</summary><p>UR 40%, EWS 40%, OBC 30%, SC 30%, ST 25% of marks, the same floors as CEN 01/2025. Ex-servicemen follow the percentage of their community.</p></details>
+
+<h2><span class="num">06</span>Method</h2>
+<div class="st" id="selftest">Running the self-test…</div>
+<p class="hint">gap = your score − the cut-off printed for your board and category. ratio = shortlisted ÷ revised posts. cap used = shortlisted ÷ (15 × revised posts). Days = the calendar date minus today, in IST. Every figure on the page is someone else's published number; the only arithmetic this page does is subtraction and division.</p>
+
+<h2><span class="num">07</span>Sources</h2>
+<ol class="src">
+  <li>Times of India, 29 Dec 2026 — RRB ALP CBT 1 result 2026 declared; scorecard from 30 Dec for 15 days; CBT 2 tentatively 2 and 3 Feb 2027. <a href="https://timesofindia.indiatimes.com/education/news/rrb-alp-cbt-1-result-2026-declared-direct-link-to-check-list-of-shortlisted-candidates-here/articleshow/137144011.cms">timesofindia.indiatimes.com</a></li>
+  <li>Education Times, 30 Dec 2026 — zone-wise cut-off table for six boards; "only six of the 21 regions had uploaded the PDF". <a href="https://www.educationtimes.com/news-rrb-alp-cbt-1-result-2026-out-check-zone-wise-merit-list-pdf-cut-off-marks-and-scorecard-download-date/articleshow/137157700.cms">educationtimes.com</a></li>
+  <li>qmaths rank page, updated 30 Dec 2026, 11:31 IST — per-board cut-off tables and shortlist counts. <a href="https://rank.qmaths.in/results/rrb/alp-01-2026-cbt-1-result-cbt-2-shortlist">rank.qmaths.in</a></li>
+  <li>RRB Amendment/Corrigendum No. 1 to CEN 01/2026, dated 10 Nov 2026 — vacancies raised from 11,127 to 14,627; revised board-wise table at Annexure B1. <a href="https://www.rrbbbs.gov.in/documentexplorer.php?prmt=TVRnMU5nPT0%3D">rrbbbs.gov.in</a></li>
+  <li>CEN 01/2026 notification — 15× shortlisting rule (para 12.2), CBT-1 held 3–5 Nov 2026. <a href="https://www.rrbbbs.gov.in/documentexplorer.php?prmt=TVRnMU5nPT0%3D">rrbbbs.gov.in</a></li>
+  <li>Pareeksha, checked 13 Nov 2026 — CBT-1 minimum qualifying percentages by community (UR/EWS 40%, OBC/SC 30%, ST 25%). <a href="https://pareeksha.in/rrb-alp/cut-off">pareeksha.in</a></li>
+</ol>
+
+<footer>
+  <b>examstatus</b> · a dated board, not an official source. Verify every figure against your own RRB's PDF at rrb.indianrailways.gov.in. Built 30 December 2026 from the sheets published on 29 December 2026. Nothing on this page predicts a candidate's result.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ZONES = {
+    "Ajmer":{vac:718,short:10650,cut:{UR:73.1758,EWS:40.06429,OBC:60.44444,SC:56.57223,ST:53.0419,EXSM:30.22979}},
+    "Bilaspur":{vac:722,short:8917,cut:{UR:58.21862,EWS:40.02927,OBC:30.00425,SC:43.06208,ST:46.20344,EXSM:40.44444}},
+    "Gorakhpur":{vac:105,short:1580,cut:{UR:81.867,EWS:50.52611,OBC:74.71415,SC:67.53194,ST:62.19716,EXSM:35.85595}},
+    "Guwahati":{vac:676,short:10085,cut:{UR:75.82489,EWS:40,OBC:69.16453,SC:61.23669,ST:58.36475,EXSM:40.15226}},
+    "Muzaffarpur":{vac:342,short:667,cut:{UR:40.2846,EWS:null,OBC:30.15358,SC:30.02899,ST:30.77774,EXSM:58.07243}},
+    "Thiruvananthapuram":{vac:64,short:966,cut:{UR:72.31111,EWS:40.88889,OBC:52.89054,SC:58.64606,ST:40.44444,EXSM:37.59377}}
+  };
+  var CATS = ["UR","EWS","OBC","SC","ST","EXSM"];
+  var FLOOR = {UR:40,EWS:40,OBC:30,SC:30,ST:25,EXSM:null};
+  var WINDOW_CLOSE = "2027-01-13", CBT2 = "2027-02-02";
+
+  function daysBetween(a,b){ // a,b as YYYY-MM-DD, whole days
+    var A = Date.UTC(+a.slice(0,4), +a.slice(5,7)-1, +a.slice(8,10));
+    var B = Date.UTC(+b.slice(0,4), +b.slice(5,7)-1, +b.slice(8,10));
+    return Math.round((B-A)/86400000);
+  }
+  function todayISO(){
+    var d = new Date();
+    var y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,"0"), dd = String(d.getDate()).padStart(2,"0");
+    return y+"-"+m+"-"+dd;
+  }
+  function gap(zone,cat,score){
+    var c = ZONES[zone].cut[cat];
+    if(c === null || c === undefined) return null;
+    return Math.round((score - c)*100000)/100000;
+  }
+  function ratio(zone){ return ZONES[zone].short / ZONES[zone].vac; }
+  function capUsed(zone){ return ZONES[zone].short / (15*ZONES[zone].vac) * 100; }
+
+  // ---------- populate ----------
+  var zSel = document.getElementById("zone"), cSel = document.getElementById("cat");
+  Object.keys(ZONES).forEach(function(z){ var o=document.createElement("option"); o.value=z; o.textContent=z; zSel.appendChild(o); });
+  CATS.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; cSel.appendChild(o); });
+
+  // ---------- tables ----------
+  var tb = document.querySelector("#tblRatio tbody");
+  Object.keys(ZONES).forEach(function(z){
+    var d = ZONES[z], r = document.createElement("tr");
+    if(z === "Muzaffarpur") r.className = "mark";
+    r.innerHTML = "<td>"+z+"</td><td>"+d.vac.toLocaleString("en-IN")+"</td><td>"+(15*d.vac).toLocaleString("en-IN")+
+      "</td><td>"+d.short.toLocaleString("en-IN")+"</td><td>"+ratio(z).toFixed(2)+"×</td><td>"+capUsed(z).toFixed(1)+"%</td>";
+    tb.appendChild(r);
+  });
+  var tc = document.querySelector("#tblCut tbody");
+  Object.keys(ZONES).forEach(function(z){
+    var d = ZONES[z], r = document.createElement("tr");
+    r.innerHTML = "<td>"+z+"</td>"+["UR","EWS","OBC","SC","ST","EXSM"].map(function(c){
+      var v = d.cut[c];
+      return v === null || v === undefined ? '<td class="na">—</td>' : "<td>"+v+"</td>";
+    }).join("");
+    tc.appendChild(r);
+  });
+
+  // ---------- calculator ----------
+  var hero = document.getElementById("hero"), vd = document.getElementById("verdict"),
+      wl = document.getElementById("workline"), kCut = document.getElementById("kCut"),
+      kCutNote = document.getElementById("kCutNote"), kFloor = document.getElementById("kFloor"),
+      kFloorNote = document.getElementById("kFloorNote"), kRatio = document.getElementById("kRatio"),
+      kRatioNote = document.getElementById("kRatioNote"), kDays = document.getElementById("kDays"),
+      kDaysNote = document.getElementById("kDaysNote"), heroLabel = document.getElementById("heroLabel");
+
+  function render(){
+    var z = zSel.value, c = cSel.value, s = parseFloat(document.getElementById("score").value);
+    if(isNaN(s)) s = 0;
+    var d = ZONES[z], cut = d.cut[c], g = gap(z,c,s);
+
+    kRatio.textContent = ratio(z).toFixed(2)+"×";
+    kRatioNote.textContent = d.short.toLocaleString("en-IN")+" shortlisted for "+d.vac.toLocaleString("en-IN")+" posts";
+    var dl = daysBetween(todayISO(), WINDOW_CLOSE);
+    kDays.textContent = dl > 0 ? dl : 0;
+    kDaysNote.textContent = dl > 0 ? "scorecard closes "+WINDOW_CLOSE+" · CBT-2 "+CBT2 : "scorecard window closed on "+WINDOW_CLOSE;
+
+    if(cut === null || cut === undefined){
+      hero.textContent = "—"; hero.className = "hero";
+      heroLabel.textContent = "No cut-off printed";
+      vd.textContent = "RRB "+z+" printed no "+c+" cut-off with its 29 December sheet. Check the board's own PDF.";
+      wl.innerHTML = "gap = score − cut-off: <b>not computable</b> for "+z+" / "+c+"<br>"+
+        "ratio = "+d.short.toLocaleString("en-IN")+" ÷ "+d.vac.toLocaleString("en-IN")+" = <b>"+ratio(z).toFixed(2)+"×</b>";
+      kCut.textContent = "—"; kCutNote.textContent = "not printed for this board and category";
+    } else {
+      var gs = (g > 0 ? "+" : (g < 0 ? "−" : "±")) + Math.abs(g).toFixed(2);
+      hero.textContent = gs;
+      hero.className = "hero " + (g >= 0 ? "pos" : "neg");
+      heroLabel.textContent = "Gap to the cut-off";
+      vd.textContent = g >= 0
+        ? (g === 0 ? "Exactly on the cut-off — the board shortlists every candidate tied at the cut-off." : "Above the cut-off printed for "+z+" ("+c+") by "+g.toFixed(2)+" marks.")
+        : "Below the cut-off printed for "+z+" ("+c+") by "+Math.abs(g).toFixed(2)+" marks.";
+      wl.innerHTML = "gap = "+s.toFixed(2)+" − "+cut+" = <b>"+g.toFixed(5)+"</b><br>"+
+        "ratio = "+d.short.toLocaleString("en-IN")+" ÷ "+d.vac.toLocaleString("en-IN")+" = <b>"+ratio(z).toFixed(2)+"×</b> · cap used = "+d.short.toLocaleString("en-IN")+" ÷ "+(15*d.vac).toLocaleString("en-IN")+" = <b>"+capUsed(z).toFixed(1)+"%</b>";
+      kCut.textContent = cut.toFixed(5);
+      kCutNote.textContent = "normalised marks, "+z+" sheet of 29 Dec 2026";
+    }
+
+    var f = FLOOR[c];
+    if(f === null){
+      kFloor.textContent = "community"; kFloorNote.textContent = "ex-servicemen follow their community's floor";
+    } else {
+      kFloor.textContent = f+"%";
+      kFloorNote.textContent = (s >= f ? "cleared (" : "below (") + s.toFixed(2) + " vs " + f + ")";
+    }
+  }
+  zSel.addEventListener("change", render);
+  cSel.addEventListener("change", render);
+  document.getElementById("score").addEventListener("input", render);
+  render();
+
+  // ---------- self-test ----------
+  var t = [], pass = 0;
+  function ok(name, cond){ t.push((cond ? '<span class="pass">PASS</span> ' : '<span class="fail">FAIL</span> ') + name); if(cond) pass++; }
+  ok("Ajmer UR, 73.1758 → gap 0", gap("Ajmer","UR",73.1758) === 0);
+  ok("Ajmer UR, 70 → gap −3.1758", gap("Ajmer","UR",70) === -3.1758);
+  ok("Bilaspur OBC cut-off 30.00425 → 30.00425 gap 0", gap("Bilaspur","OBC",30.00425) === 0);
+  ok("Muzaffarpur EWS cut-off is not printed → null", gap("Muzaffarpur","EWS",50) === null);
+  ok("Ajmer ratio 10,650 ÷ 718 = 14.83", Math.abs(ratio("Ajmer") - 14.8329) < 0.001);
+  ok("Gorakhpur cap used 1,580 ÷ 1,575 = 100.3%", Math.abs(capUsed("Gorakhpur") - 100.317) < 0.01);
+  ok("Thiruvananthapuram 15 × 64 = 960, shortlist 966 > cap (ties at the cut-off)", ZONES["Thiruvananthapuram"].short > 15*ZONES["Thiruvananthapuram"].vac);
+  ok("30 Dec 2026 → 13 Jan 2027 = 14 days", daysBetween("2026-12-30","2027-01-13") === 14);
+  ok("30 Dec 2026 → 2 Feb 2027 = 34 days", daysBetween("2026-12-30","2027-02-02") === 34);
+  ok("revised posts across the six published boards = 2,627", Object.keys(ZONES).reduce(function(a,z){return a+ZONES[z].vac;},0) === 2627);
+  document.getElementById("selftest").innerHTML = "<b>"+pass+" of "+t.length+" assertions passed</b> on the 30 Dec 2026 sample · " + t.join(" · ");
+})();
+</script>
+</body>
+</html>
