@@ -1,7 +1,7 @@
 # UCEED 2027 — final answer key 26 January, Part-A shortlist 4 February, result 6 March: the design-entrance clock
 
 **Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 4/10 · **Tier:** T2 · **Window:** 65 days
-**Notion card:** https://app.notion.com/p/447d732a925f8111a08dec9061e0f5f8
+**Notion card:** https://app.notion.com/p/447d732a925f8109a5e4e10c9d44991e
 **Source trend:** https://www.pw.live/design-architecture/exams/uceed-2027-admit-card-release-date-download-link (2026-12-30)
 
 ## Where it would live

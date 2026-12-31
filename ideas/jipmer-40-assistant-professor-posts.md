@@ -1,7 +1,7 @@
 # JIPMER's 40 Assistant Professor posts — online applications close 30 January 2027
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 30 days
-**Notion card:** https://app.notion.com/p/447d732a925f81d8b54df3fb47052fc6
+**Notion card:** https://app.notion.com/p/447d732a925f8146b0cfd29a6df22cba
 **Source trend:** https://www.yourmocktest.com/jobs/jipmer-assistant-professor-online-form-2027-i1o6eh (2026-12-30)
 
 ## Where it would live

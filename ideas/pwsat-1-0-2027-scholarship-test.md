@@ -1,7 +1,7 @@
 # PWSAT 1.0 2027 — registration to 24 January, offline test days 9, 10, 16 and 17 January, and a scholarship that expires 7 days after the result
 
 **Verdict:** WEAK · **Original score:** 20/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 24 days
-**Notion card:** https://app.notion.com/p/447d732a925f8128ac8cd96848686d5c
+**Notion card:** https://app.notion.com/p/447d732a925f81d1944defc26b0e9f0d
 **Source trend:** https://www.pw.live/vp-blogs/exams/pwsat-1-0-2027-registration-phase-1 (2026-12-30)
 
 ## Where it would live

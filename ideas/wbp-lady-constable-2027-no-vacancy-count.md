@@ -1,7 +1,7 @@
 # West Bengal Police Lady Constable 2027 — applications 15 January to 15 February 2027, and the notice publishes no vacancy count
 
 **Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 46 days
-**Notion card:** https://app.notion.com/p/447d732a925f8157a5dde47c061090c5
+**Notion card:** https://app.notion.com/p/447d732a925f813fa5a8e6846083ccc5
 **Source trend:** https://www.careerpower.in/blog/wbp-lady-constable-recruitment-2027 (2026-12-30)
 
 ## Where it would live

@@ -1,7 +1,7 @@
 # Kerala Road Fund Board's 241 contract posts — Project Engineer and Site Supervisor, applications close 15 January 2027
 
 **Verdict:** WEAK · **Original score:** 22/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 15 days
-**Notion card:** https://app.notion.com/p/447d732a925f81bdb8cbf44800648342
+**Notion card:** https://app.notion.com/p/447d732a925f8142b88ad18580898eb3
 **Source trend:** https://basics2brilliance.in/government-jobs/latest-jobs/kerala-road-fund-board-krfb-project-engineer-site-supervisor-recruitment-2026-241-posts-apply-online-by-15-january-2027/ (2026-12-30)
 
 ## Where it would live

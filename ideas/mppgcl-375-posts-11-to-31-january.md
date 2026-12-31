@@ -1,7 +1,7 @@
 # MPPGCL's 375 posts — Assistant Engineer, Junior Engineer and Plant Assistant, applications 11 to 31 January 2027
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 31 days
-**Notion card:** https://app.notion.com/p/447d732a925f815983e6e00949832dc9
+**Notion card:** https://app.notion.com/p/447d732a925f816089c9f6cde1ec12b0
 **Source trend:** https://testbook.com/news/mppgcl-recruitment-2026-27-notification-out/ (2026-12-30)
 
 ## Where it would live

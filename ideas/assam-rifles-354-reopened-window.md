@@ -1,7 +1,7 @@
 # Assam Rifles Technical and Tradesman — 354 posts re-opened 29 December 2026, applications close 18 January 2027
 
 **Verdict:** WEAK · **Original score:** 21/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 18 days
-**Notion card:** https://app.notion.com/p/447d732a925f815b92cafc6dfda7ce38
+**Notion card:** https://app.notion.com/p/447d732a925f81a1a09ed30125f347a7
 **Source trend:** https://www.sarkarinews.com/sarkari/assam-rifles-technical-tradesman-2026/ (2026-12-30)
 
 ## Where it would live

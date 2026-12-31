@@ -1,7 +1,7 @@
 # IIT Kharagpur's 78 non-teaching posts — Advertisement R/19/2026, applications close 29 January 2027
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 29 days
-**Notion card:** https://app.notion.com/p/447d732a925f81c58f44e7566ef65ebb
+**Notion card:** https://app.notion.com/p/447d732a925f81d1afaee49803653428
 **Source trend:** https://www.sarkariresult.app/iit-kharagpur-recruitment-2027-apply-online-for-78-junior-executive-junior-accounts-officer-and-more-posts/ (2026-12-30)
 
 ## Where it would live

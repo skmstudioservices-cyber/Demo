@@ -1,7 +1,7 @@
 # NMDC's 208 Junior Engineer and Junior Associate posts — applications 5 to 25 January 2027, CBT date not notified
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 25 days
-**Notion card:** https://app.notion.com/p/447d732a925f81dca306ea49e0e1338a
+**Notion card:** https://app.notion.com/p/447d732a925f81a2b582c26c2d189033
 **Source trend:** https://www.pw.live/ae-je/exams/nmdc-je-recruitment-2026-27 (2026-12-30)
 
 ## Where it would live
