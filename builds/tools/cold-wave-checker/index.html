@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cold wave checker — does your station meet IMD's cold wave criteria?</title>
+<meta name="description" content="Enter your station's minimum temperature and its normal for the date. This page applies IMD's own cold wave criteria — the departure test, the actual-temperature test, the two-day two-station declaration rule — and prints the arithmetic.">
+<style>
+:root{
+  --bg:#eef1f2; --paper:#fbfcfc; --paper-2:#e4eaed; --ink:#16222a; --dim:#5d6f7a;
+  --rule:#d2dde2; --rule-2:#b9c9d1;
+  --accent:#14556f; --accent-soft:#dbe9f0;
+  --wave:#a04e08; --wave-soft:#f6e6d2;
+  --severe:#8d1f1f; --severe-soft:#f6dcdc;
+  --calm:#3f5b68; --calm-soft:#e2eaee;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --body:"Segoe UI",Candara,-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1417; --paper:#161d21; --paper-2:#1e272c; --ink:#e9f0f3; --dim:#8fa3ad;
+    --rule:#27343b; --rule-2:#3a4a52;
+    --accent:#6fb8d2; --accent-soft:#12303a;
+    --wave:#e0a35c; --wave-soft:#33240f;
+    --severe:#e2877f; --severe-soft:#351a19;
+    --calm:#9db4bf; --calm-soft:#1d282e;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    repeating-linear-gradient(180deg, rgba(20,85,111,.055) 0 1px, transparent 1px 32px),
+    var(--bg);
+  color:var(--ink); font:16px/1.62 var(--body); -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 72px}
+.dateline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);border-bottom:2px solid var(--ink);padding:26px 0 10px;margin-bottom:26px}
+.dateline strong{color:var(--accent)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:400 clamp(1.9rem,4.4vw,3rem)/1.06 var(--display);letter-spacing:-.015em;margin:0 0 14px}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:1.05rem;color:var(--dim);max-width:68ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin:30px 0 0}
+.stat{background:var(--paper);padding:16px 16px 18px;min-width:0}
+.stat b{display:block;font:400 clamp(1.5rem,3vw,2.1rem)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{display:block;font:600 9.5px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:9px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+h2{font:400 clamp(1.25rem,2.4vw,1.6rem)/1.2 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+h2 .num{font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:9px}
+.section{margin-top:46px;border-top:1px solid var(--rule);padding-top:26px}
+.section > p.sub{color:var(--dim);margin:0 0 20px;max-width:70ch;font-size:.95rem}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:22px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:22px 22px 24px;min-width:0}
+.panel--hero{border-color:var(--accent);border-top-width:3px}
+.label{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.field{margin-bottom:16px}
+.field > span{display:block;font:600 10.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field small{display:block;font:400 11.5px/1.4 var(--body);color:var(--dim);margin-top:5px;letter-spacing:0}
+input[type=number],select{
+  width:100%;font:500 15px/1 var(--mono);color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--rule-2);border-radius:2px;padding:10px 11px;outline:none}
+input[type=number]:focus,select:focus{border-color:var(--accent);background:var(--paper)}
+.terrain{display:flex;gap:0;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden}
+.terrain label{flex:1;min-width:0}
+.terrain input{position:absolute;opacity:0;pointer-events:none}
+.terrain span{display:block;text-align:center;font:600 10.5px/1 var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;padding:11px 4px;color:var(--dim);cursor:pointer;border-right:1px solid var(--rule-2);background:var(--paper-2)}
+.terrain label:last-child span{border-right:0}
+.terrain input:checked + span{background:var(--accent);color:var(--paper)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.presets button{font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  background:var(--paper-2);border:1px solid var(--rule-2);border-radius:2px;padding:8px 9px;color:var(--ink)}
+.presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+.ticket{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:16px}
+.verdict{font:400 clamp(1.6rem,3.6vw,2.4rem)/1.05 var(--display);letter-spacing:-.015em;margin:0}
+.levelpill{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  padding:7px 10px;border-radius:2px;white-space:nowrap;border:1px solid currentColor}
+.lv-green{color:var(--calm);background:var(--calm-soft)}
+.lv-yellow{color:var(--wave);background:var(--wave-soft)}
+.lv-orange{color:var(--wave);background:var(--wave-soft)}
+.lv-red{color:var(--severe);background:var(--severe-soft)}
+.verdict.sev{color:var(--severe)} .verdict.wav{color:var(--wave)}
+
+.rows{margin:0;display:grid;gap:0}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dotted var(--rule-2);font-size:.9rem}
+.row:last-child{border-bottom:0}
+.row .k{font:600 10.5px/1.5 var(--mono);letter-spacing:.08em;color:var(--dim)}
+.row .v{min-width:0;overflow-wrap:break-word}
+.row .f{font:600 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pass{color:var(--severe)} .fail{color:var(--calm)} .na{color:var(--dim)}
+.work{font:12.5px/1.6 var(--mono);color:var(--ink);background:var(--paper-2);border-left:3px solid var(--accent);
+  padding:12px 14px;margin:16px 0 0;white-space:pre-wrap;overflow-wrap:break-word;overflow-x:auto}
+.work b{color:var(--accent)}
+.note{font-size:.86rem;color:var(--dim);margin:12px 0 0}
+.decl{border-left:3px solid var(--rule-2);padding:10px 0 10px 14px;margin:14px 0 0;font-size:.92rem}
+.decl.on{border-left-color:var(--severe);color:var(--severe)}
+.decl.off{border-left-color:var(--wave);color:var(--wave)}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--paper);border:1px solid var(--rule)}
+caption{text-align:left;font:600 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 0 9px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+  background:var(--paper-2);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.85rem}
+tbody tr:hover{background:var(--accent-soft)}
+tbody tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto}
+.tag{font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border-radius:2px;white-space:nowrap}
+.t-none{color:var(--calm);background:var(--calm-soft)}
+.t-wave{color:var(--wave);background:var(--wave-soft)}
+.t-sev{color:var(--severe);background:var(--severe-soft)}
+
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:600;font-size:.96rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:600 12px/1 var(--mono);color:var(--accent);margin-right:10px;display:inline-block;width:12px}
+details[open] summary::before{content:"\2212"}
+details p{margin:10px 0 0;font-size:.92rem;color:var(--dim);max-width:72ch}
+
+ol.sources{margin:0;padding-left:22px;font-size:.86rem;color:var(--dim);line-height:1.7}
+ol.sources a{color:var(--accent);word-break:break-all}
+ol.sources b{color:var(--ink);font-weight:600}
+.self{margin-top:22px;font:11.5px/1.7 var(--mono);color:var(--dim);border-top:1px solid var(--rule);padding-top:14px}
+.self .ok{color:var(--accent)} .self .bad{color:var(--severe);font-weight:700}
+footer{margin-top:48px;border-top:2px solid var(--ink);padding-top:16px;font-size:.84rem;color:var(--dim)}
+footer a{color:var(--accent)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="dateline">
+    <span>Reading of <strong>30 December 2026</strong> · Delhi stations</span>
+    <span>IMD criteria, not a forecast</span>
+  </div>
+
+  <p class="kicker">Cold wave checker</p>
+  <h1>Delhi's coldest morning was a <em>cold wave</em> at two stations and <em>not</em> at the third.</h1>
+  <p class="lede">IMD decides a cold wave with four tests and a declaration rule. Enter one station's minimum and its normal for the date — this page runs the tests, names the one you met, and prints the arithmetic, so you can check it against the bulletin yourself.</p>
+
+  <div class="stats">
+    <div class="stat"><b>2 of 5</b><span>Delhi stations that met a cold wave criterion on 30 Dec 2026</span></div>
+    <div class="stat"><b>2.8&nbsp;°C</b><span>Palam's minimum, the city's lowest this season</span></div>
+    <div class="stat"><b>&minus;1.6&nbsp;°C</b><span>Safdarjung's departure from its normal &mdash; not a cold wave</span></div>
+    <div class="stat"><b>2 days</b><span>Consecutive days, at 2 stations, before IMD declares</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">01</span>The checker</h2>
+    <p class="sub">Plains, hilly and coastal stations are judged by different thresholds. Every number below is IMD's, from the sources at the foot of this page.</p>
+
+    <div class="grid">
+      <div class="panel">
+        <p class="label">Your station</p>
+
+        <div class="field">
+          <span>Terrain</span>
+          <div class="terrain" role="radiogroup" aria-label="Terrain">
+            <label><input type="radio" name="terrain" value="plains" checked><span>Plains</span></label>
+            <label><input type="radio" name="terrain" value="hilly"><span>Hilly</span></label>
+            <label><input type="radio" name="terrain" value="coastal"><span>Coastal</span></label>
+          </div>
+          <small>Cold wave is considered when the minimum is 10 °C or less on the plains, 0 °C or less in hilly regions.</small>
+        </div>
+
+        <div class="field">
+          <span>Minimum temperature today (°C)</span>
+          <input type="number" id="tmin" value="5.2" step="0.1" inputmode="decimal">
+        </div>
+
+        <div class="field">
+          <span>Normal minimum for this date at this station (°C)</span>
+          <input type="number" id="nmin" value="6.8" step="0.1" inputmode="decimal">
+          <small>IMD's own normals, not the monthly average. Safdarjung's normal minimum for 27–31 December is 6.8 °C.</small>
+        </div>
+
+        <div class="field">
+          <span>Maximum temperature today (°C) &mdash; optional</span>
+          <input type="number" id="tmax" value="18.0" step="0.1" inputmode="decimal">
+          <small>Only used for the Cold Day test.</small>
+        </div>
+
+        <div class="field">
+          <span>Normal maximum for this date (°C) &mdash; optional</span>
+          <input type="number" id="nmax" value="20.4" step="0.1" inputmode="decimal">
+          <small>Safdarjung's normal maximum for 27–31 December is 20.4 °C.</small>
+        </div>
+
+        <div class="field">
+          <span>Stations in the sub-division meeting the criterion</span>
+          <select id="stations">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4 or more</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span>Consecutive days the criterion has been met</span>
+          <select id="days">
+            <option value="1" selected>1 (today)</option>
+            <option value="2">2</option>
+            <option value="3">3 or more</option>
+          </select>
+          <small>IMD declares on the second day.</small>
+        </div>
+
+        <div class="field">
+          <span>Load a Delhi station from 30 December 2026</span>
+          <div class="presets" id="presets">
+            <button type="button" data-min="2.8" data-name="Palam" aria-pressed="false">Palam 2.8</button>
+            <button type="button" data-min="3.4" data-name="Ridge" aria-pressed="false">Ridge 3.4</button>
+            <button type="button" data-min="4.8" data-name="Aya Nagar" aria-pressed="false">Aya Nagar 4.8</button>
+            <button type="button" data-min="5.2" data-name="Safdarjung" data-normal="6.8" aria-pressed="true">Safdarjung 5.2</button>
+            <button type="button" data-min="5.3" data-name="Lodhi Road" aria-pressed="false">Lodhi Road 5.3</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel panel--hero">
+        <p class="label">The verdict</p>
+
+        <div class="ticket">
+          <h3 class="verdict" id="verdict">No cold wave</h3>
+          <span class="levelpill lv-green" id="levelpill">Green · no warning</span>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <span class="k">A</span>
+            <span class="v">Departure from normal</span>
+            <span class="f fail" id="rA">fail</span>
+          </div>
+          <div class="row">
+            <span class="k">B</span>
+            <span class="v">Actual minimum (plain stations only)</span>
+            <span class="f fail" id="rB">fail</span>
+          </div>
+          <div class="row">
+            <span class="k">C</span>
+            <span class="v">Coastal stations</span>
+            <span class="f na" id="rC">n/a</span>
+          </div>
+          <div class="row">
+            <span class="k">D</span>
+            <span class="v">Cold Day (maximum-temperature departure)</span>
+            <span class="f fail" id="rD">fail</span>
+          </div>
+        </div>
+
+        <div class="work" id="work"></div>
+
+        <p class="decl" id="decl"></p>
+        <p class="note" id="caveat"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">02</span>The five Delhi stations, 30 December 2026</h2>
+    <p class="sub">The same tests, run on every station the papers reported that morning. Two of five meet a cold wave criterion — both by the actual-minimum test, not the departure test.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>Station readings, 30 December 2026 · normals from IMD's own bulletin</caption>
+        <thead>
+          <tr>
+            <th>Station</th>
+            <th class="num">Min °C</th>
+            <th class="num">Normal min °C</th>
+            <th class="num">Departure °C</th>
+            <th>Criterion met</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="boardRows"></tbody>
+      </table>
+    </div>
+    <p class="note">Normal minima for Palam, Ridge, Aya Nagar and Lodhi Road were not fetched in this run, so the departure column reads &ldquo;not fetched&rdquo; for those four and only the actual-minimum test is shown. Safdarjung's normal is IMD's published figure for 27–31 December.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">03</span>What the four colours mean</h2>
+    <p class="sub">IMD's warning scale, from the Standard Operating Procedure. The colour is chosen from likelihood and impact together — it is not a formula — so the pill on this page is a reading aid, not an IMD alert.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>IMD warning levels (SOP for Weather Forecasting and Warning Services, March 2021, Table 10.6)</caption>
+        <thead><tr><th>Level</th><th>Colour</th><th>IMD's label</th><th>What it asks you to do</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><span class="tag t-none">Green</span></td><td>No warning</td><td>No particular awareness required</td></tr>
+          <tr><td>2</td><td><span class="tag t-wave">Yellow</span></td><td>Watch</td><td>Be updated — potentially dangerous, but not unusual</td></tr>
+          <tr><td>3</td><td><span class="tag t-wave">Orange</span></td><td>Alert</td><td>Be prepared — potentially dangerous and unusual phenomena</td></tr>
+          <tr><td>4</td><td><span class="tag t-sev">Red</span></td><td>Warning</td><td>Take action — particularly dangerous and intense meteorological phenomena</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">04</span>Questions</h2>
+
+    <details open>
+      <summary>Is a 5.2 °C morning in Delhi a cold wave?</summary>
+      <p>Not at Safdarjung. On 30 December 2026 the station's minimum was 5.2 °C against a normal of 6.8 °C for 27–31 December — a departure of −1.6 °C, well short of the −4.5 °C the departure test needs. The actual-minimum test needs 4 °C or lower on the plains, and 5.2 is above it. The same morning was a cold wave at Palam (2.8 °C) and Ridge (3.4 °C), which clear the 4 °C line.</p>
+    </details>
+
+    <details>
+      <summary>Why are there two ways to reach a cold wave?</summary>
+      <p>IMD's criteria give two routes. By departure from normal: −4.5 °C to −6.4 °C is a cold wave, −6.5 °C or less is a severe cold wave. By actual minimum temperature, for plain stations only: 4 °C or lower is a cold wave, 2 °C or lower is a severe cold wave. Either route gets you there.</p>
+    </details>
+
+    <details>
+      <summary>What is a Cold Day, and why is it a different test?</summary>
+      <p>A Cold Day uses the maximum temperature. In north Indian winter the fog keeps the minimum above normal while the daytime maximum collapses. So a Cold Day is defined on the departure of the maximum: −4.5 °C to −6.4 °C is a Cold Day, below −6.5 °C is a Severe Cold Day — and the minimum still has to be 10 °C or less on the plains, 0 °C or less in the hills.</p>
+    </details>
+
+    <details>
+      <summary>When does IMD actually declare a cold wave?</summary>
+      <p>When the criteria are met at least at 2 stations in a meteorological sub-division for at least 2 consecutive days. It is declared on the second day. One cold station is not a declared cold wave — which is why a single station's reading and a sub-division's declaration can disagree, and neither is wrong.</p>
+    </details>
+
+    <details>
+      <summary>Does this page issue a weather warning?</summary>
+      <p>No. It is an arithmetic check of IMD's published criteria against a number you type in. For the warning itself, read your station's bulletin on mausam.imd.gov.in. If your district is on an orange or red alert tonight, follow that alert, not this page.</p>
+    </details>
+
+    <details>
+      <summary>What does a coastal station need?</summary>
+      <p>A different rule. For coastal stations, IMD describes a cold wave when the departure of the minimum temperature is −4.5 °C or less and the actual minimum is 15 °C or less. IMD's documents define no separate severe category for coastal stations.</p>
+    </details>
+  </div>
+
+  <div class="section">
+    <h2><span class="num">05</span>Sources</h2>
+    <ol class="sources">
+      <li><b>India Meteorological Department, FAQ on Cold Wave</b> — the four criteria, the Cold Day definition, and the 2-station, 2-consecutive-day declaration rule. <a href="https://mausam.imd.gov.in/pdfs/heatcolduser/faq.pdf">mausam.imd.gov.in/pdfs/heatcolduser/faq.pdf</a> (accessed 31 December 2026).</li>
+      <li><b>IMD, Cold Wave Warning Services (brochure)</b> — the same criteria in table form, including the coastal line. <a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/pubbrochures/Cold%20Wave%20Warning%20Services.pdf">mausam.imd.gov.in — Cold Wave Warning Services</a> (accessed 31 December 2026).</li>
+      <li><b>IMD, Standard Operation Procedure — Weather Forecasting and Warning Services, March 2021</b> — §7.3.2 cold wave criteria; Table 10.6 the four warning levels. <a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf">mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf</a></li>
+      <li><b>National Disaster Management Authority, National Guidelines for Preparation of Action Plan — Prevention and Management of Cold Wave and Frost</b>, §1.6 — restates IMD's criteria. <a href="https://ndma.gov.in/sites/default/files/PDF/Guidelines/Guidelines-on-Cold-Wave-and-Frost.pdf">ndma.gov.in — Guidelines on Cold Wave and Frost</a></li>
+      <li><b>IMD, Daily Weather Report &amp; Forecast Bulletin, New Delhi, dated 18 December 2026</b> — temperature normals of Safdarjung: 27–31 December max 20.4 °C, min 6.8 °C; 1–5 January max 19.3 °C, min 6.9 °C. <a href="https://mausam.imd.gov.in/newdelhi/mcdata/delhi_forecast.pdf">mausam.imd.gov.in — Delhi forecast bulletin</a></li>
+      <li><b>The Hindu, 30 December 2026</b> — Delhi's first cold wave of the season; Palam 2.8 °C (the city's lowest this season), Safdarjung 5.2 °C (the season's lowest minimum), Ridge 3.4 °C, Aya Nagar 4.8 °C, Lodhi Road 5.3 °C.</li>
+      <li><b>Times of India, 30 December 2026</b> — the same morning's station readings.</li>
+      <li><b>Hindustan Times, 30 December 2026</b> — Delhi AQI 213 &ldquo;poor&rdquo; at 4 pm on 30 December; 29 of 59 stations poor; Jahangirpuri 320, the worst.</li>
+      <li><b>Akashvani News, 31 December 2026</b> — IMD orange alert for very dense fog over Delhi, Haryana, Punjab and adjoining areas.</li>
+      <li><b>Google Trends India via Trendomap, 26 December 2026</b> — &ldquo;cold wave&rdquo; 10,000+ searches, +600%, starting 26 December 2026. A third-party estimate, not a volume census.</li>
+    </ol>
+
+    <p class="self" id="selftest"></p>
+  </div>
+
+  <footer>
+    <p>Built as a staging prototype for the SKM Studio hub. It reads no network and stores nothing. It is an arithmetic check of published IMD criteria, not a weather warning, not medical advice, and not a forecast for any place on any date. Where a criterion is met, read your district's bulletin on <a href="https://mausam.imd.gov.in/">mausam.imd.gov.in</a>.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function round1(x){ return Math.round(x*10)/10; }
+  function fmt(x){ return (x<0?"\u2212":"") + Math.abs(x).toFixed(1); }
+
+  /* Thresholds, all from IMD's published criteria (sources 1-4). */
+  var COLD_FLOOR = { plains:10, hilly:0, coastal:10 };
+
+  function classify(p){
+    var dep = round1(p.min - p.normalMin);
+    var maxdep = (p.max !== null && p.normalMax !== null) ? round1(p.max - p.normalMax) : null;
+    var floor = COLD_FLOOR[p.terrain];
+
+    var wave = false, severe = false, coldDay = false, severeColdDay = false;
+    var met = [], depMet = false, actualMet = false, coastalMet = false;
+
+    if (p.terrain === "coastal"){
+      if (p.min <= 15 && dep <= -4.5){ wave = true; coastalMet = true; met.push("C"); }
+    } else {
+      if (p.min <= floor){
+        if (dep <= -6.5){ severe = true; depMet = true; met.push("A severe"); }
+        else if (dep <= -4.5){ wave = true; depMet = true; met.push("A"); }
+      }
+      if (p.terrain === "plains"){
+        if (p.min <= 2){ severe = true; actualMet = true; met.push("B severe"); }
+        else if (p.min <= 4){ wave = true; actualMet = true; met.push("B"); }
+      }
+    }
+
+    if (maxdep !== null && p.min <= floor){
+      if (maxdep <= -6.5) severeColdDay = true;
+      else if (maxdep <= -4.5) coldDay = true;
+    }
+
+    var verdict, level, levelText, cls = "";
+    if (severe){ verdict = "Severe Cold Wave"; level = "red"; levelText = "Red \u00b7 take action"; cls = "sev"; }
+    else if (wave){ verdict = "Cold Wave"; level = "orange"; levelText = "Orange \u00b7 be prepared"; cls = "wav"; }
+    else if (severeColdDay){ verdict = "Severe Cold Day"; level = "red"; levelText = "Red \u00b7 take action"; cls = "sev"; }
+    else if (coldDay){ verdict = "Cold Day"; level = "yellow"; levelText = "Yellow \u00b7 be updated"; cls = "wav"; }
+    else { verdict = "No cold wave"; level = "green"; levelText = "Green \u00b7 no warning"; }
+
+    var isWave = wave || severe;
+    var decl, declOn = false;
+    if (!isWave){
+      decl = "Not applicable. IMD's 2-station, 2-consecutive-day rule is written for cold wave; a Cold Day is a station description.";
+    } else if (p.stations >= 2 && p.days >= 2){
+      declOn = true;
+      decl = "Declared. " + p.stations + " stations in the sub-division met it on " + p.days + " consecutive days \u2014 IMD declares on the second day.";
+    } else if (p.stations >= 2){
+      declOn = true;
+      decl = "Day " + p.days + " of 2. The 2-station leg is met; the 2-consecutive-day leg is not yet. IMD declares on the second day.";
+    } else {
+      decl = "One station only. IMD needs at least 2 stations in the meteorological sub-division, for at least 2 consecutive days.";
+    }
+
+    return {
+      dep: dep, maxdep: maxdep, verdict: verdict, level: level, levelText: levelText, cls: cls,
+      depMet: depMet, actualMet: actualMet, coastalMet: coastalMet,
+      coldDay: coldDay, severeColdDay: severeColdDay,
+      severe: severe, wave: wave, decl: decl, declOn: declOn, floor: floor, met: met
+    };
+  }
+
+  function state(){
+    var t = document.querySelector('input[name="terrain"]:checked');
+    function num(id){
+      var v = $(id).value.trim();
+      if (v === "") return null;
+      var n = Number(v);
+      return isFinite(n) ? n : null;
+    }
+    return {
+      terrain: t ? t.value : "plains",
+      min: num("tmin") === null ? 0 : num("tmin"),
+      normalMin: num("nmin") === null ? 0 : num("nmin"),
+      max: num("tmax"), normalMax: num("nmax"),
+      stations: Number($("stations").value),
+      days: Number($("days").value)
+    };
+  }
+
+  function render(){
+    var p = state();
+    var r = classify(p);
+
+    var v = $("verdict");
+    v.textContent = r.verdict;
+    v.className = "verdict " + r.cls;
+
+    var pill = $("levelpill");
+    pill.textContent = r.levelText;
+    pill.className = "levelpill lv-" + r.level;
+
+    $("rA").textContent = r.depMet ? "met" : "not met";
+    $("rA").className = "f " + (r.depMet ? "pass" : "fail");
+    $("rB").textContent = (p.terrain === "plains") ? (r.actualMet ? "met" : "not met") : "n/a";
+    $("rB").className = "f " + (p.terrain === "plains" ? (r.actualMet ? "pass" : "fail") : "na");
+    $("rC").textContent = (p.terrain === "coastal") ? (r.coastalMet ? "met" : "not met") : "n/a";
+    $("rC").className = "f " + (p.terrain === "coastal" ? (r.coastalMet ? "pass" : "fail") : "na");
+    $("rD").textContent = (r.maxdep === null) ? "n/a" : ((r.coldDay || r.severeColdDay) ? "met" : "not met");
+    $("rD").className = "f " + (r.maxdep === null ? "na" : ((r.coldDay || r.severeColdDay) ? "pass" : "fail"));
+
+    var lines = [];
+    lines.push("<b>departure</b> = min \u2212 normal = " + p.min.toFixed(1) + " \u2212 " + p.normalMin.toFixed(1) + " = " + fmt(r.dep) + " \u00b0C");
+    if (p.terrain === "coastal"){
+      lines.push("<b>test C</b>  min \u2264 15 \u2192 " + p.min.toFixed(1) + (p.min <= 15 ? " yes" : " no")
+        + " \u00b7 dep \u2264 \u22124.5 \u2192 " + fmt(r.dep) + (r.dep <= -4.5 ? " yes" : " no"));
+    } else {
+      lines.push("<b>test A</b>  min \u2264 " + r.floor + " \u2192 " + p.min.toFixed(1) + (p.min <= r.floor ? " yes" : " no")
+        + " \u00b7 dep \u2264 \u22124.5 \u2192 " + fmt(r.dep) + (r.dep <= -4.5 ? " yes" : " no")
+        + " \u00b7 dep \u2264 \u22126.5 \u2192 " + fmt(r.dep) + (r.dep <= -6.5 ? " yes" : " no"));
+      if (p.terrain === "plains"){
+        lines.push("<b>test B</b>  min \u2264 4 \u2192 " + p.min.toFixed(1) + (p.min <= 4 ? " yes" : " no")
+          + " \u00b7 min \u2264 2 \u2192 " + p.min.toFixed(1) + (p.min <= 2 ? " yes" : " no"));
+      }
+    }
+    if (r.maxdep !== null){
+      lines.push("<b>test D</b>  maxdep = " + (p.max).toFixed(1) + " \u2212 " + (p.normalMax).toFixed(1) + " = " + fmt(r.maxdep) + " \u00b0C"
+        + " \u00b7 \u2264 \u22124.5 \u2192 " + (r.maxdep <= -4.5 ? "yes" : "no")
+        + " \u00b7 \u2264 \u22126.5 \u2192 " + (r.maxdep <= -6.5 ? "yes" : "no"));
+    }
+    lines.push("<b>verdict</b> = " + r.verdict + (r.met.length ? "   (met: " + r.met.join(", ") + ")" : ""));
+    $("work").innerHTML = lines.join("\n");
+
+    var d = $("decl");
+    d.textContent = r.decl;
+    d.className = "decl " + (r.declOn ? "on" : (r.wave || r.severe ? "off" : ""));
+
+    $("caveat").textContent = "The colour pill is a reading aid: IMD assigns its colour from likelihood and impact together (SOP, March 2021), not from a formula. For the alert itself, read your district's bulletin.";
+
+    for (var i = 0; i < board.length; i++){
+      var b = board[i];
+      var rr = classify({terrain:"plains", min:b.min, normalMin:(b.normal === null ? b.min : b.normal), max:null, normalMax:null, stations:2, days:1});
+      var crit = b.normal === null ? "B: min \u2264 4 \u00b0C" : "A / B";
+      var tagCls = rr.severe ? "t-sev" : (rr.wave ? "t-wave" : "t-none");
+      $("boardRows").innerHTML += "<tr><td>" + b.name + "</td><td class='num'>" + b.min.toFixed(1)
+        + "</td><td class='num'>" + (b.normal === null ? "not fetched" : b.normal.toFixed(1))
+        + "</td><td class='num'>" + (b.normal === null ? "\u2014" : fmt(rr.dep))
+        + "</td><td>" + crit + "</td><td><span class='tag " + tagCls + "'>" + rr.verdict + "</span></td></tr>";
+    }
+  }
+
+  var board = [
+    { name:"Palam",      min:2.8, normal:null },
+    { name:"Ridge",      min:3.4, normal:null },
+    { name:"Aya Nagar",  min:4.8, normal:null },
+    { name:"Safdarjung", min:5.2, normal:6.8  },
+    { name:"Lodhi Road", min:5.3, normal:null }
+  ];
+
+  var btns = $("presets").querySelectorAll("button");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", "false");
+      this.setAttribute("aria-pressed", "true");
+      $("tmin").value = this.getAttribute("data-min");
+      if (this.getAttribute("data-normal")) $("nmin").value = this.getAttribute("data-normal");
+      render();
+    });
+  }
+
+  var ids = ["tmin","nmin","tmax","nmax","stations","days"];
+  for (var k = 0; k < ids.length; k++){
+    $(ids[k]).addEventListener("input", render);
+    $(ids[k]).addEventListener("change", render);
+  }
+  var radios = document.querySelectorAll('input[name="terrain"]');
+  for (var m = 0; m < radios.length; m++) radios[m].addEventListener("change", render);
+
+  render();
+
+  /* ---- self-test: the arithmetic, asserted, not assumed ---- */
+  var tests = [
+    ["Palam 2.8 on the plains is a Cold Wave by the actual-minimum test", function(){
+      return classify({terrain:"plains", min:2.8, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["Safdarjung 5.2 against a 6.8 normal is no cold wave", function(){
+      return classify({terrain:"plains", min:5.2, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["Safdarjung's departure is exactly \u22121.6", function(){
+      return classify({terrain:"plains", min:5.2, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).dep === -1.6;
+    }],
+    ["Ridge 3.4 is a Cold Wave", function(){
+      return classify({terrain:"plains", min:3.4, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["Aya Nagar 4.8 is no cold wave", function(){
+      return classify({terrain:"plains", min:4.8, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["Lodhi Road 5.3 is no cold wave", function(){
+      return classify({terrain:"plains", min:5.3, normalMin:6.8, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["dep \u22125.0 (8.0 against 13.0) is a Cold Wave by departure", function(){
+      return classify({terrain:"plains", min:8.0, normalMin:13.0, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["dep \u22126.5 (8.0 against 14.5) is a Severe Cold Wave", function(){
+      return classify({terrain:"plains", min:8.0, normalMin:14.5, max:null, normalMax:null, stations:2, days:1}).verdict === "Severe Cold Wave";
+    }],
+    ["dep \u22124.4 (8.0 against 12.4) is nothing", function(){
+      return classify({terrain:"plains", min:8.0, normalMin:12.4, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["min 4.0 on the plains is a Cold Wave (boundary)", function(){
+      return classify({terrain:"plains", min:4.0, normalMin:4.0, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["min 2.0 on the plains is a Severe Cold Wave (boundary)", function(){
+      return classify({terrain:"plains", min:2.0, normalMin:2.0, max:null, normalMax:null, stations:2, days:1}).verdict === "Severe Cold Wave";
+    }],
+    ["min 2.1 on the plains is a Cold Wave, not severe", function(){
+      return classify({terrain:"plains", min:2.1, normalMin:2.1, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["hilly: min 0.0 against a 5.0 normal is a Cold Wave; min 0.1 is not eligible", function(){
+      var a = classify({terrain:"hilly", min:0.0, normalMin:5.0, max:null, normalMax:null, stations:2, days:1});
+      var b = classify({terrain:"hilly", min:0.1, normalMin:5.0, max:null, normalMax:null, stations:2, days:1});
+      return a.verdict === "Cold Wave" && b.verdict === "No cold wave";
+    }],
+    ["hilly: min 1.0 against a 5.0 normal (dep \u22124.0) is nothing", function(){
+      return classify({terrain:"hilly", min:1.0, normalMin:5.0, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["coastal: min 15.0 with dep \u22125.0 is a Cold Wave", function(){
+      return classify({terrain:"coastal", min:15.0, normalMin:20.0, max:null, normalMax:null, stations:2, days:1}).verdict === "Cold Wave";
+    }],
+    ["coastal: min 15.1 with dep \u22125.0 is nothing", function(){
+      return classify({terrain:"coastal", min:15.1, normalMin:20.1, max:null, normalMax:null, stations:2, days:1}).verdict === "No cold wave";
+    }],
+    ["Cold Day: max 14.0 against a 20.4 normal is a Cold Day", function(){
+      return classify({terrain:"plains", min:9.0, normalMin:6.8, max:14.0, normalMax:20.4, stations:2, days:1}).verdict === "Cold Day";
+    }],
+    ["Severe Cold Day: max 13.0 against a 20.4 normal", function(){
+      return classify({terrain:"plains", min:9.0, normalMin:6.8, max:13.0, normalMax:20.4, stations:2, days:1}).verdict === "Severe Cold Day";
+    }],
+    ["a Cold Day alone never triggers the declaration rule", function(){
+      return classify({terrain:"plains", min:9.0, normalMin:6.8, max:14.0, normalMax:20.4, stations:4, days:3}).declOn === false;
+    }],
+    ["2 stations on day 1 is not yet declared; day 2 is", function(){
+      var a = classify({terrain:"plains", min:2.8, normalMin:6.8, max:null, normalMax:null, stations:2, days:1});
+      var b = classify({terrain:"plains", min:2.8, normalMin:6.8, max:null, normalMax:null, stations:2, days:2});
+      return a.declOn === true && /not yet/.test(a.decl) && /Declared/.test(b.decl);
+    }],
+    ["1 station on day 3 is still not declared", function(){
+      return /One station only/.test(classify({terrain:"plains", min:2.8, normalMin:6.8, max:null, normalMax:null, stations:1, days:3}).decl);
+    }],
+    ["every verdict maps to one of the four IMD colours", function(){
+      var seen = {};
+      [[2.8,6.8,null,null],[8.0,14.5,null,null],[9.0,6.8,14.0,20.4],[9.0,6.8,13.0,20.4],[5.2,6.8,null,null]].forEach(function(a){
+        seen[classify({terrain:"plains", min:a[0], normalMin:a[1], max:a[2], normalMax:a[3], stations:2, days:1}).level] = 1;
+      });
+      return Object.keys(seen).sort().join(",") === "green,orange,red,yellow";
+    }]
+  ];
+
+  var pass = 0, out = [];
+  for (var t = 0; t < tests.length; t++){
+    var ok = false;
+    try { ok = !!tests[t][1](); } catch (e) { ok = false; }
+    if (ok) pass++;
+    out.push(ok ? '<span class="ok">\u2713</span> ' + tests[t][0] : '<span class="bad">\u2717 ' + tests[t][0] + "</span>");
+  }
+  $("selftest").innerHTML = "<b>" + pass + " of " + tests.length + " assertions pass.</b><br>" + out.join("<br>");
+
+  /* exposed so the arithmetic can be checked outside the page */
+  window.ColdWave = { classify: classify, board: board };
+})();
+</script>
+</body>
+</html>

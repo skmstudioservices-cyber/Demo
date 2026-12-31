@@ -1,0 +1,29 @@
+{
+  "slug": "cold-wave-checker",
+  "title": "Cold Wave Checker — does your station meet IMD's cold wave criteria?",
+  "concept": "Cold wave near me — the district alert board",
+  "status": "staging",
+  "target_site": "NEW NICHE — coldwavenearme.in (check at a registrar; not assumed available)",
+  "target_url_path": "/checker/",
+  "tier": "T3",
+  "score": 38,
+  "verdict": "PARK",
+  "built": "2026-12-31",
+  "publish_by": "2027-01-05",
+  "hard_stop": "2027-02-28",
+  "source_trend": "https://mausam.imd.gov.in/pdfs/heatcolduser/faq.pdf",
+  "source_date": "2026-12-30",
+  "formula": "dep = round1(min - normalMin); maxdep = round1(max - normalMax); floor = 10 (plains) / 0 (hilly) / 10 (coastal); test A (departure): min <= floor AND dep <= -4.5 -> Cold Wave, dep <= -6.5 -> Severe Cold Wave; test B (actual minimum, plains only): min <= 4 -> Cold Wave, min <= 2 -> Severe Cold Wave; test C (coastal): min <= 15 AND dep <= -4.5 -> Cold Wave; test D (Cold Day): min <= floor AND maxdep <= -4.5 -> Cold Day, maxdep <= -6.5 -> Severe Cold Day; verdict = highest category met; declared when stations >= 2 AND consecutive days >= 2 (IMD declares on the second day)",
+  "sample_run": "Safdarjung, plains, min 5.2 C, normal 6.8 C (IMD bulletin, 27-31 Dec): dep = 5.2 - 6.8 = -1.6 C; test A fails (min <= 10 yes, dep -1.6 not <= -4.5); test B fails (5.2 not <= 4); verdict = No cold wave, level green. Palam, plains, min 2.8 C: test B passes (2.8 <= 4, not <= 2) -> verdict = Cold Wave, level orange; with 2 stations and 1 day the declaration line reads 'Day 1 of 2 - not yet declared'.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Register coldwavenearme.in (check availability at a registrar first) or embed as a widget on airqualitynearme and floodsnearme if no domain is registered by 5 Jan 2027. Rebuild as an Astro island, keep the frost-paper tokens, pull the station minimum and the IMD normal from the New Delhi bulletin's station pages and stamp the issue date, take title/meta/schema from spec.md, strip noindex on the production copy only, add the four missing station normals (Palam, Ridge, Aya Nagar, Lodhi Road) from Data Collector, and add a district page per IMD sub-division once the district warning feed is wired.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/cold-wave-checker/"
+}
