@@ -1,59 +1,59 @@
-# yes bank smfg open offer 30 december
+# The ₹74,617 crore handover — SMFG's move to 51% of Yes Bank, the 30 December board meeting, and the open-offer price a minority holder is waiting for (NEW NICHE: no markets site)
 
-**Verdict given:** WEAK · **Notion score:** 32/45 · **Revival score:** 3/10
-**Tier:** T0 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 4 days
-
-**Refreshed 29 Dec 2026:** SMFG has confirmed it is considering additional shares, the board meets 30 December, Moneycontrol (28 Dec 2026) reports 60–62% at roughly ₹18–19.50 a share, and 'yes bank limited' is the No. 1 Google Trends India search at 20,000+ (third-party estimate). Demand proven; no host still.
+**Verdict:** WEAK · **Original score:** 34/45 · **Revival:** 4/10 · **Tier:** T0 · **Window:** 24 days
+**Notion card:** https://app.notion.com/p/444d732a925f81158409e3be777c2f3e
+**Source trend:** https://www.business-standard.com/companies/news/smbc-yes-bank-acquisition-62-per-cent-stake-7-5-billion-deal-largest-fdi-financial-services-126123000690_1.html (2026-12-30)
 
 ## Where it would live
 
-No portfolio site. NEW NICHE - a markets-action site.
+No portfolio site. NEW NICHE - a markets-action site that does not exist yet. Name candidates: openoffertracker.in (recommended first), dalaldesk.in, openoffersindia.in.
 
 ## What it is
 
-A one-page explainer on SMFG's move to a majority stake in Yes Bank and what the open offer means for a minority shareholder - the deal size, the stake today, the 51% target, the extra 26% open offer, the 30 December board meeting, and the two caps (74% foreign ownership, 26% voting rights).
+One page: the deal value (up to ₹69,928 crore), the stake today (24.9%) and the target (at least 62%, cap 74%), the open offer at ₹22.10 a share for up to 26% of expanded voting capital, the ₹53,180 crore fresh-equity subscription, the merger of SMBC's four India branches, the EGM on 23 January 2027 and the approvals still needed.
 
 ## How to build it
 
-Read the Nikkei report, the Mint report and Yes Bank's own exchange filing; build one table: stake today, stake sought, open offer size, board date, approvals needed. 8 hours if the site existed - it does not, so this is a niche proposal first and a page second.
+Not buildable in the portfolio today. If the markets niche is opened: pull the exchange filing, the SEBI SAST open-offer price inputs and the 30 December outcome. About 8 hours as a new-site first page.
 
-**Effort:** about 8 hours.
+**Effort:** 8 hours.
 
-## How it makes money
+## How it earns
 
 None. No host site, no buyer, no click path. This is a new-niche proposal only.
 
 ## Pros
 
-- Primary sources and hard numbers from four outlets on one day
-- A dated board meeting on 30 December gives a second spike
-- 'japan smfg yes bank' is the No. 2 Google Trends IN search on 28 December 2026
+Primary sources and hard numbers: ¥1.3 trillion / $8.1 billion (Nikkei), ₹74,617 crore (Mint), ₹40,000 crore fresh capital and ₹16,078.6 crore open-offer payout at current prices (ET). A dated board meeting on 30 December 2026 gives the page a second spike. 'japan smfg yes bank' is the No. 2 Google Trends IN search on 28 December 2026 (2,000+ searches, stanrunge.dev, third-party estimate).
 
 ## Cons
 
-- Angle fit 2/5 - no portfolio site has standing on a bank's shareholding
-- Every figure is reported, not filed; the structure is not confirmed by either bank
-- The reader wants a broker, not a publisher
+Angle fit 2/5 - no site in the portfolio has standing on a bank's shareholding. Purchase intent is real but the reader wants a broker, not us. Every figure is reported, not filed, and the structure is not confirmed by either bank.
 
-## The fix — what would make it worth building
+## The fix
 
 Do not build on the current portfolio. Treat it as the second data point for a markets-action niche: an open-offer tracker (offer price, record date, acceptance ratio, timeline) that any Indian open offer feeds. Revisit only after the niche decision.
 
-## As a reusable asset
+## Reuse as
 
-If this never becomes a page, it can still ship as a small free tool or reference table — the kind of thing someone uses once, then browses the rest of the library from. That is worth more than a dead card: a free tool earns the visit, the visit earns the signup, the signup earns the conversion later.
+A 'who is buying which Indian company, and at what price' reference table - one row per open offer, updated from exchange filings. The table is the product; the article is optional.
 
-**Reusable as:** A 'who is buying which Indian company, and at what price' reference table - one row per open offer, updated from exchange filings. The table is the product; the article is optional.
+## Revisit after
 
-**Revisit after:** 2027-06-30
+2027-06-30
 
-## Carried from the Notion card
+## Keywords
 
-- **Compact keywords:** yes bank open offer price | smfg yes bank 51 percent | yes bank share price after open offer | yes bank board meeting 30 december | should i sell yes bank in open offer | yes bank open offer record date. Demand evidence: 'japan smfg yes bank' is the No. 2 Google Trends IN search on 28 December 2026, 2,000+ searches (stanrunge.dev Google Trends IN, 28 Dec 2026) and 1,000+ (socialtrends.app, observed 28 Dec 2026, 00:03 UTC) - third-party estimates. No Search Console rows; no portfolio site ranks for any of these.
-- **Data needed:** Nikkei Asia, 27 Dec 2026 20:14 JST: SMFG to spend more than ¥1.3 trillion ($8.1 billion) including its existing investment. Mint, 27 Dec 2026: about ₹74,617 crore; SMBC expected to launch an open offer for an additional 26%; RBI clearance needed. Business Standard, 27 Dec 2026: Yes Bank board meets 30 December 2026 to consider an equity fundraise; SMBC holds 24.99%. Economic Times, 25 Dec 2026: fresh capital up to ₹40,000 crore; open-offer payout ₹16,078.6 crore at current market prices; foreign ownership cap 74%, government approval above 49%; voting rights capped at 26%. Reuters via Moneycontrol, 27 Dec 2026: the deal would top Fairfax's $5 billion IDBI deal. Still needed: the exchange filing PDF and the SEBI SAST open-offer price inputs.
-- **Risk line:** Medium. Every figure is a report or a person-familiar quote - attribute it to Nikkei, Mint, Reuters and the ET report, and say the structure is not confirmed by either bank. No buy/sell/hold language. The board has not approved anything at the time of writing.
-- **Source trend:** https://asia.nikkei.com/business/business-deals/japan-s-smfg-set-to-acquire-india-s-yes-bank
-- **Notion card:** https://app.notion.com/p/444d732a925f81158409e3be777c2f3e
+yes bank open offer price | smfg yes bank 51 percent | yes bank share price after open offer | yes bank board meeting 30 december | should i sell yes bank in open offer | yes bank open offer record date. Demand evidence: 'japan smfg yes bank' is the No. 2 Google Trends IN search on 28 December 2026, 2,000+ searches (stanrunge.dev Google Trends IN, 28 Dec 2026) and 1,000+ (socialtrends.app, observed 28 Dec 2026, 00:03 UTC) - third-party estimates. No Search Console rows; no portfolio site ranks for any of these.
 
----
-*Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+## Data needed
+
+SMFG Form 6-K, 30 Dec 2026 (SEC): open offer ₹22.10 a share for up to 26% of expanded voting capital; subscription up to ₹531.8 billion (₹53,180 crore); shareholding 24.9% to at least 62%, cap 74%; EGM 23 January 2027. Business Standard, 30 Dec 2026: total transaction value up to ₹69,928 crore ($7.5 bn); approvals from RBI, GoI, CCI, SEBI, stock exchanges and Japan's FSA; completion during 2027; GIFT City branch excluded. The Hindu, 30 Dec 2026 20:44 IST; ET, 31 Dec 2026 05:30 IST.
+
+## Risk
+
+Medium. Everything now comes from the company's own filings — attribute to the SMFG Form 6-K and the Yes Bank exchange filing. The transaction is still subject to approvals, so write 'proposed' not 'done'. No buy/sell/hold language, no 'what you should do with your shares'.
+
+## Revival reason
+
+2 - the story is real, dated and well sourced (Nikkei, Mint, Reuters and ET all carried it on 27 December 2026), but nothing in the portfolio can host it: no markets site, no shareholding page, and banksnearme answers 'which branch is near me'. It rises only if the markets niche is opened. The same trigger returns with every Indian open offer. REFRESH 29 Dec 2026: SMFG has now confirmed it is considering additional shares, the Yes Bank board meets 30 December, and Moneycontrol (28 Dec 2026) reports a structure at 60–62% and roughly ₹18–19.50 a share. Demand is proven — 'yes bank limited' is the No. 1 Google Trends India search on 29 Dec 2026 at 20,000+ searches. Revival 2 -> 3 on the strength of the trigger; the host problem is unchanged. REFRESH 31 Dec 2026 15:05 IST: the board approved the composite scheme on 30 December 2026. The open offer price is ₹22.10 a share for up to 26% of expanded voting capital; SMBC subscribes up to ₹53,180 crore of fresh equity, merges its four India branches, and goes from 24.9% to at least 62% (cap 74%); total value up to ₹69,928 crore; EGM 23 January 2027; approvals from RBI, GoI, CCI, SEBI and Japan's FSA; completion in 2027 (SMFG Form 6-K 30 Dec 2026; Business Standard 30 Dec 2026; The Hindu 30 Dec 2026; ET 31 Dec 2026). 'yes bank share' is a 5,000+ Google Trends IN search on 31 Dec 2026 (anyflix.ai, third-party estimate). Revival 3 -> 4 and score 32 -> 34: the price is now known and the EGM is a second dated spike. The host problem is unchanged.
