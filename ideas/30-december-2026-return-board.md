@@ -1,6 +1,6 @@
 # The 2026 return board — Sensex, gold, the dollar and a one-year FD on one date, with no markets site to hold it
 
-**Verdict:** PARK · **Original score:** 26/45 · **Revival:** 6/10 · **Tier:** T3 · **Window:** 45 days
+**Verdict:** PARK · **Original score:** 27/45 · **Revival:** 7/10 · **Tier:** T3 · **Window:** 45 days
 **Notion card:** https://app.notion.com/p/445d732a925f81c38ca6d63e4ada65bc?pvs=204
 **Source trend:** https://m.economictimes.com/markets/forex/forex-news/rupee-slides-2-paise-to-settle-at-93-60-against-us-dollar/amp_articleshow/137137186.cms (2026-12-29)
 
@@ -40,7 +40,7 @@ A yearly return tracker that becomes one page updated each 31 December, with a o
 
 ## Revisit after
 
-2026-12-31 — the date the closes are final; after that the window is a year.
+2027-12-15 — the 2026 closes are final and recorded on the card; the next edition's data is a fortnight away.
 
 ## Keywords
 
@@ -48,7 +48,7 @@ sensex return 2026 | nifty 50 annual return 2026 | gold return 2026 india | fd i
 
 ## Data needed
 
-Sensex 82,181.98 on 29 December 2026 and Nifty 25,274.85 (Economic Times, 29 December 2026); rupee 93.5725 (Hindu BusinessLine, 29 December 2026); 31 December 2025 closes from BSE and NSE; gold from MCX or IBJA; FD rates from RBI; a dated dollar-index source.
+FINAL CLOSES, 31 December 2026: Sensex 82,249.19, +702.77 pts or +0.86% on the day, -2,971.41 pts or -3.48% in 2026 (first annual fall in 10 years); Nifty 50 25,309.90, +231.25 pts or +0.92% on the day, -819.7 pts or -3.13% in 2026; Nifty Bank 62,959.55; India VIX 13.37 (The Hindu / PTI 31 Dec 2026; Business Standard 31 Dec 2026; screenercharts.com 31 Dec 2026). Rupee 93.46 per dollar, +22 paise on the day, about -4% in 2026, ninth consecutive annual fall (Moneycontrol 31 Dec 2026; Kotak Neo 31 Dec 2026). MCX gold Rs 1,23,717 (+0.54%), silver Rs 1,49,401 (+2.83%), crude Rs 7,598 (+5.16%); MCX February gold futures Rs 1,24,800 (screenercharts.com 31 Dec 2026). Still needed: 31 December 2025 closes from BSE and NSE, one-year bank FD rate from RBI, a dated dollar-index source.
 
 ## Risk
 
@@ -56,4 +56,4 @@ Money-adjacent. Returns only — no advice, no forecast. Every number with its s
 
 ## Revival score
 
-6 — a clean, dated, comparable table that every Indian money page publishes badly, and the year-end window closes on 31 December 2026. It is parked because the portfolio has no markets site; if one is ever launched, this is its first page.
+7 — the sourcing gap that held it down is closed: every 31 December 2026 close is now published and dated. Still parked for the same reason — no markets site — and the next edition's window is 31 December 2027.
