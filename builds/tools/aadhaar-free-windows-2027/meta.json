@@ -1,0 +1,29 @@
+{
+  "slug": "aadhaar-free-windows-2027",
+  "title": "Aadhaar Free Windows 2027 — three deadlines and a bill calculator",
+  "concept": "Aadhaar email update is free until 31 December 2027 — the three free windows and the fee table (aadhaarcenternearme)",
+  "status": "staging",
+  "target_site": "aadhaarcenternearme",
+  "target_url_path": "/aadhaar-update-fees-free-till-when/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2027-01-01",
+  "publish_by": "2027-01-03",
+  "hard_stop": "2028-01-01",
+  "source_trend": "https://indianexpress.com/article/india/aadhaar-email-update-free-till-december-2027-uidai-11028482/",
+  "source_date": "2026-12-31",
+  "formula": "daysBetween(a,b)=round((Date.parse(b)-Date.parse(a))/86400000); a window is open while visit <= end. email.charged = 0 if channel=app AND visit<=2027-12-31 else 75; doc.charged = 0 if channel=myAadhaar AND visit<=2027-06-14 else 75; bio.charged = 0 if age 5-7 or 15-17, 0 if age 7-15 AND visit<=2027-09-30, else 125; demo.charged = 0 only if a biometric line is present AND its charged amount is 125 (MBU is stand-alone and cannot be clubbed), else 75; total = sum(charged); standard = sum(standard fee per selected line); waived = standard - total. Weights: email 75, demographic 75, document 75, biometric 125.",
+  "sample_run": "Adult, visit 1 Jan 2027, email in the Aadhaar app + name/address change + document on the myAadhaar portal, no biometric. email: 75 waived (1 Jan 2027 <= 31 Dec 2027) -> 0. demographic: done separately, no paid biometric to club with -> 75. document: 75 waived (1 Jan 2027 <= 14 Jun 2027) -> 0. total = 0 + 75 + 0 = Rs 75; standard Rs 225; waived Rs 150. Same set on 15 Jun 2027 = 0 + 75 + 75 = Rs 150; on 1 Jan 2028 = 75 + 75 + 75 = Rs 225. Days left from 1 Jan 2027: email 364, document 164, child biometrics 272. Page self-test 22/22 in a headless load, 1 Jan 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an Astro island on aadhaarcenternearme at /aadhaar-update-fees-free-till-when/, with a second placement on Aadhaar-Seva-Kendra-near-me. Take title, meta and the three schema blocks (FAQPage, WebApplication, BreadcrumbList) from spec.md section 6; copy the tokens from designs/layouts/aadhaar-free-windows-2027/theme.css; keep the 22-assertion self-test; strip noindex on the production copy only; add the reciprocal link from the centre finder. Data Collector: one demand number (Aadhaar Seva Kendra count or monthly update-request volume) to replace the missing search evidence. Dev: publish, sitemap entry, and the changelog line so the URL can be refreshed in December 2027 rather than re-slugged.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/aadhaar-free-windows-2027/"
+}

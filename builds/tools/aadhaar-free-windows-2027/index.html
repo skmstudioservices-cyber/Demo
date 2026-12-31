@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aadhaar Free Windows 2027 — three deadlines, one bill calculator</title>
+<meta name="description" content="UIDAI extended the free Aadhaar email update to 31 December 2027. Enter your visit date and the updates you want and the page prices each one, line by line, against UIDAI's own charge sheet.">
+<style>
+:root{
+  --bg:#f1efe9; --paper:#fffefb; --paper-2:#e9e5da; --ink:#1a2129; --dim:#5d6773;
+  --rule:#d6d2c6; --rule-2:#bfb9a8;
+  --brass:#8a5a12; --brass-soft:#f0e4cb;
+  --open:#2e6b4f; --open-soft:#dfeee5;
+  --closing:#96570d; --closing-soft:#f7ead2;
+  --shut:#8e2b2b; --shut-soft:#f6dede;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Candara,Optima,system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#11151a; --paper:#181d24; --paper-2:#212832; --ink:#e8eef5; --dim:#95a2af;
+    --rule:#2a323d; --rule-2:#3b4653;
+    --brass:#d9a441; --brass-soft:#33280f;
+    --open:#8ec4a2; --open-soft:#1c2c23;
+    --closing:#e0aa5c; --closing-soft:#30260f;
+    --shut:#e2877f; --shut-soft:#331a19;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.018) 0 1px, transparent 1px 30px);
+}
+@media (prefers-color-scheme:dark){body{background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 30px)}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 70px}
+a{color:var(--brass);text-underline-offset:2px}
+
+/* dateline band */
+.dateline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding:9px 0;font:600 10px/1.5 var(--mono);
+  letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.dateline b{color:var(--ink);font-weight:600}
+
+header.mast{padding:34px 0 24px;border-bottom:1px solid var(--rule);margin-bottom:30px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.03;
+  letter-spacing:-.015em;margin:14px 0 14px}
+h1 em{font-style:italic;color:var(--brass)}
+.dek{max-width:63ch;color:var(--dim);font-size:1.06rem;margin:0}
+.stamp{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;font:600 10px/1.5 var(--mono);
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.stamp span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--open);display:inline-block}
+
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.45rem,2.9vw,1.95rem);letter-spacing:-.01em;
+  margin:44px 0 6px;line-height:1.15}
+h2 .num{font:600 10.5px/1 var(--mono);letter-spacing:.18em;color:var(--brass);display:block;margin-bottom:9px}
+.lede{color:var(--dim);margin:0 0 18px;max-width:68ch}
+
+/* window ruler */
+.windows{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0 8px}
+.window{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--brass);
+  border-radius:3px;padding:17px 18px 15px;min-width:0}
+.window .wk{font:600 9.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.window .days{font-family:var(--serif);font-size:2.5rem;line-height:1;margin:9px 0 2px;letter-spacing:-.02em}
+.window .days small{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+.window .wdate{font:600 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--ink)}
+.window .wnote{color:var(--dim);font-size:.86rem;margin:9px 0 0}
+.bar{height:5px;background:var(--paper-2);border-radius:3px;margin:12px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brass)}
+.window.is-shut{border-top-color:var(--shut)}
+.window.is-shut .days{color:var(--shut)}
+.window.is-shut .bar i{background:var(--shut)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;margin-top:22px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--rule);border-radius:3px;background:var(--paper);padding:16px 18px 18px;margin:0 0 14px;min-width:0}
+legend{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--brass);padding:0 8px}
+label.row{display:flex;align-items:center;gap:10px;font-size:.94rem;padding:5px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--brass);width:16px;height:16px;margin:0;flex:0 0 auto}
+select,input[type=date]{font:inherit;font-size:.94rem;color:var(--ink);background:var(--paper-2);
+  border:1px solid var(--rule-2);border-radius:2px;padding:8px 10px;width:100%;min-width:0}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font:600 9.5px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.hint{color:var(--dim);font-size:.82rem;margin:8px 0 0}
+
+.ticket{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--brass);
+  border-radius:3px;padding:20px 20px 18px;position:sticky;top:16px;align-self:start;min-width:0}
+.ticket .tk{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.total{font-family:var(--serif);font-size:clamp(2.6rem,6vw,3.5rem);line-height:1;letter-spacing:-.02em;margin:8px 0 4px}
+.total small{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+.save{font-size:.9rem;color:var(--open);font-weight:600;margin:0 0 14px}
+.bill{width:100%;border-collapse:collapse;font-size:.86rem;margin:6px 0 0}
+.bill th{font:600 9px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  text-align:left;border-bottom:1px solid var(--rule-2);padding:6px 6px 6px 0}
+.bill td{padding:7px 6px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.bill td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.bill .strike{color:var(--dim);text-decoration:line-through}
+.tag{font:600 8.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 5px;border-radius:2px;white-space:nowrap}
+.tag.free{background:var(--open-soft);color:var(--open)}
+.tag.paid{background:var(--shut-soft);color:var(--shut)}
+.why{color:var(--dim);font-size:.78rem;display:block;margin-top:2px}
+.arith{font:11.5px/1.7 var(--mono);color:var(--dim);background:var(--paper-2);border-left:3px solid var(--brass);
+  border-radius:2px;padding:10px 12px;margin:14px 0 0;overflow-wrap:anywhere}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--paper)}
+table.fees{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+table.fees th{font:600 9px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
+  text-align:left;padding:11px 12px;border-bottom:1px solid var(--rule-2);background:var(--paper-2)}
+table.fees td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.fees tr:last-child td{border-bottom:0}
+table.fees tr:hover td{background:var(--brass-soft)}
+table.fees td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.fees .end{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+
+.callout{background:var(--closing-soft);border-left:4px solid var(--closing);border-radius:2px;
+  padding:15px 18px;margin:22px 0 0}
+.callout h3{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.callout p{margin:0;font-size:.93rem}
+
+details{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:13px 16px;margin-bottom:9px}
+details summary{cursor:pointer;font-weight:600;font-size:.96rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+ ";font-family:var(--mono);color:var(--brass)}
+details[open] summary::before{content:"– "}
+details p{margin:9px 0 0;font-size:.92rem;color:var(--dim)}
+
+ol.sources{font-size:.88rem;color:var(--dim);padding-left:20px;margin:14px 0 0}
+ol.sources li{margin-bottom:9px}
+ol.sources b{color:var(--ink);font-weight:600}
+
+footer{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px;color:var(--dim);font-size:.85rem}
+.selftest{font:11px/1.7 var(--mono);background:var(--paper-2);border-radius:2px;padding:9px 12px;
+  margin-top:14px;color:var(--dim);overflow-wrap:anywhere}
+.selftest b{color:var(--open)}
+.selftest.fail b{color:var(--shut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="dateline">
+  <span>Reading date <b id="today">1 January 2027</b></span>
+  <span>UIDAI charge sheet, 28 Sep 2026 · <b>not a UIDAI page</b></span>
+</div>
+
+<header class="mast">
+  <div class="kicker">Aadhaar free windows · 2027</div>
+  <h1>The email update is free again — <em>and two other windows close sooner</em></h1>
+  <p class="dek">On 31 December 2026 UIDAI extended the ₹75 email-update waiver through the Aadhaar app to 31 December 2027. Two other Aadhaar waivers run out sooner, and each one prices differently. Enter your date and what you need; the page prints the bill, line by line, against UIDAI's own charge sheet.</p>
+  <div class="stamp">
+    <span><i class="dot"></i>Extended 31 December 2026</span>
+    <span>Fees: UIDAI, 28 September 2026</span>
+    <span>No network requests</span>
+  </div>
+</header>
+
+<h2><span class="num">01</span>The three windows</h2>
+<p class="lede">Days left are counted from the visit date you set in the calculator below, so they move with you. A window is open on its last day and shut the morning after.</p>
+<div class="windows" id="windows">
+  <div class="window" data-end="2027-12-31" data-key="email">
+    <div class="wk">Email address · Aadhaar app</div>
+    <div class="days"><span data-days>–</span><small>days left</small></div>
+    <div class="wdate">31 December 2027</div>
+    <p class="wnote">₹75 waived in the Aadhaar app. Any other route still charges ₹75.</p>
+    <div class="bar"><i data-bar></i></div>
+  </div>
+  <div class="window" data-end="2027-06-14" data-key="doc">
+    <div class="wk">Documents · myAadhaar portal</div>
+    <div class="days"><span data-days>–</span><small>days left</small></div>
+    <div class="wdate">14 June 2027</div>
+    <p class="wnote">Proof of identity and address upload free online. At a centre, ₹75.</p>
+    <div class="bar"><i data-bar></i></div>
+  </div>
+  <div class="window" data-end="2027-09-30" data-key="mbu">
+    <div class="wk">Biometrics · child aged 7–15</div>
+    <div class="days"><span data-days>–</span><small>days left</small></div>
+    <div class="wdate">30 September 2027</div>
+    <p class="wnote">The MBU-1 fee for ages 7–15 is waived. Ages 5–7 and 15–17 stay free with no end date.</p>
+    <div class="bar"><i data-bar></i></div>
+  </div>
+</div>
+
+<h2><span class="num">02</span>Price your own combination</h2>
+<p class="lede">Three rules do the work: the email waiver is <strong>app-only</strong>; a demographic change is <strong>free when it rides with a paid biometric update</strong>; and a child's mandatory biometric update is <strong>stand-alone</strong> and cannot be clubbed with anything.</p>
+
+<div class="calc">
+  <div>
+    <fieldset>
+      <legend>When and who</legend>
+      <label class="field"><span>Visit date</span>
+        <input type="date" id="visit" value="2027-01-01" min="2026-12-31" max="2028-12-31">
+      </label>
+      <label class="field"><span>Who is updating</span>
+        <select id="age">
+          <option value="adult">Adult (18 or over)</option>
+          <option value="5-7">Child aged 5–7</option>
+          <option value="7-15">Child aged 7–15</option>
+          <option value="15-17">Child aged 15–17</option>
+        </select>
+      </label>
+      <p class="hint">Age decides whether a biometric update is a mandatory one (free) or a paid one (₹125).</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>What you need</legend>
+      <label class="field"><span>Email address update</span>
+        <select id="emailCh">
+          <option value="app">In the Aadhaar app</option>
+          <option value="centre">At a centre, or any other route</option>
+          <option value="none">Not needed</option>
+        </select>
+      </label>
+      <label class="field"><span>Document update — proof of identity or address</span>
+        <select id="docCh">
+          <option value="portal">On the myAadhaar portal</option>
+          <option value="centre">At an Aadhaar centre</option>
+          <option value="none">Not needed</option>
+        </select>
+      </label>
+      <label class="row"><input type="checkbox" id="demo" checked> <span>Name, gender, date of birth, address or mobile change</span></label>
+      <label class="row"><input type="checkbox" id="bio"> <span>Biometric update — fingerprints, iris, photo</span></label>
+      <p class="hint">Any combination of demographic fields in one request is still a single ₹75 — and it is free when done at the same time as a paid biometric update.</p>
+    </fieldset>
+  </div>
+
+  <aside class="ticket">
+    <div class="tk">Your bill, per UIDAI's charge sheet</div>
+    <div class="total" id="total">₹0</div>
+    <p class="save" id="save"></p>
+    <table class="bill">
+      <thead><tr><th>Line</th><th class="n">Charge</th></tr></thead>
+      <tbody id="lines"></tbody>
+    </table>
+    <div class="arith" id="arith"></div>
+  </aside>
+</div>
+
+<h2><span class="num">03</span>What waiting costs</h2>
+<p class="lede">The same set of updates, priced on six dates by the same function the calculator uses. Every row is computed on load — the table and the tool cannot drift apart.</p>
+<div class="tablewrap">
+  <table class="fees">
+    <thead><tr>
+      <th>If you go on</th><th class="n">Email</th><th class="n">Demographic</th><th class="n">Document</th><th class="n">Biometric</th><th class="n">Total</th>
+    </tr></thead>
+    <tbody id="ladder"></tbody>
+  </table>
+</div>
+<p class="hint" id="ladderNote"></p>
+
+<div class="callout">
+  <h3>The one rule that catches people</h3>
+  <p>A child's mandatory biometric update (MBU) is a <strong>stand-alone</strong> transaction — UIDAI's charge sheet says it may not be clubbed with any other transaction. So the free MBU does not make a name or address change free. If a child needs both, the biometric is ₹0 and the demographic change is ₹75. An adult's <em>paid</em> ₹125 biometric update is different: a demographic change done at the same time costs nothing extra.</p>
+</div>
+
+<h2><span class="num">04</span>UIDAI's charge sheet, as published</h2>
+<p class="lede">Inclusive of applicable taxes. One request covering any combination of demographic fields is one update.</p>
+<div class="tablewrap">
+  <table class="fees">
+    <thead><tr><th>Update</th><th class="n">Standard</th><th>Free when</th><th>Free until</th></tr></thead>
+    <tbody>
+      <tr><td>Email address — in the Aadhaar mobile app</td><td class="n">₹75</td><td>Aadhaar app only; the older mAadhaar app and the website do not offer it</td><td class="end">31 Dec 2027</td></tr>
+      <tr><td>Email address — at a centre or any other route</td><td class="n">₹75</td><td>Never waived</td><td class="end">—</td></tr>
+      <tr><td>Name, gender, date of birth, address or mobile — done separately</td><td class="n">₹75</td><td>When done at the same time as a paid biometric update</td><td class="end">no end date</td></tr>
+      <tr><td>Any combination of demographic fields in one request</td><td class="n">₹75</td><td>One update, one ₹75 — not ₹75 per field</td><td class="end">—</td></tr>
+      <tr><td>Documents (proof of identity / address) — myAadhaar portal</td><td class="n">₹75</td><td>myAadhaar portal only</td><td class="end">14 Jun 2027</td></tr>
+      <tr><td>Documents — at an Aadhaar centre</td><td class="n">₹75</td><td>Never waived</td><td class="end">—</td></tr>
+      <tr><td>Biometric — first time at age 5–7</td><td class="n">₹125</td><td>Mandatory biometric update (MBU)</td><td class="end">no end date</td></tr>
+      <tr><td>Biometric — first or second time at age 15–17</td><td class="n">₹125</td><td>Mandatory biometric update (MBU)</td><td class="end">no end date</td></tr>
+      <tr><td>Biometric — age 7–15</td><td class="n">₹125</td><td>MBU-1 waiver</td><td class="end">30 Sep 2027</td></tr>
+      <tr><td>Biometric — adult, or any other update</td><td class="n">₹125</td><td>Never waived</td><td class="end">—</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="hint">Source: UIDAI, <em>Aadhaar Enrolment and Update Charges</em>, uploaded 28 September 2026 — the sheet still prints 31 December 2026 for the email line; the new date comes from the IT ministry's statement of 31 December 2026.</p>
+
+<h2><span class="num">05</span>Questions people actually ask</h2>
+<details><summary>Is the free email update really extended to 31 December 2027?</summary><p>Yes. UIDAI extended the waiver of the ₹75 email-update charge through the Aadhaar mobile app for another year, from 1 January 2027 to 31 December 2027. The Ministry of Electronics and IT announced it on 31 December 2026, hours before the earlier waiver was due to end. The earlier waiver ran from 1 July 2026 to 31 December 2026.</p></details>
+<details><summary>Does the waiver work on the website or the old mAadhaar app?</summary><p>No. It applies to the Aadhaar mobile app published by UIDAI. The older mAadhaar app and the myAadhaar website do not offer the free email route; anywhere else the charge is ₹75.</p></details>
+<details><summary>What does a demographic update cost if I do it separately?</summary><p>₹75 for one request, covering any combination of name, gender, date of birth, address, mobile number and email. It is free when done at the same time as a paid biometric update, because then only the biometric charge applies.</p></details>
+<details><summary>Is a child's biometric update free, and can I add an address change at the same time?</summary><p>The mandatory biometric update is free for ages 5–7 and 15–17 with no end date, and free for ages 7–15 until 30 September 2027. It is a stand-alone transaction and may not be clubbed with any other transaction, so a demographic change in the same visit is a separate ₹75.</p></details>
+<details><summary>When does the free document update end?</summary><p>14 June 2027, and only on the myAadhaar portal. A document update at an Aadhaar centre is ₹75 at any time.</p></details>
+<details><summary>How many people have used the free email update?</summary><p>Over 1.61 crore Aadhaar number holders had updated their email through the app as of the IT ministry's statement of 28 December 2026. The same statement put the Aadhaar app at over 10.15 crore downloads.</p></details>
+<details><summary>Does missing a deadline make my Aadhaar invalid?</summary><p>No. These dates are the end of fee waivers for particular update routes. They are not an expiry date for an Aadhaar number. This page does no eligibility or legal assessment — it prices UIDAI's published charges.</p></details>
+
+<h2><span class="num">06</span>Sources</h2>
+<ol class="sources">
+  <li><b>Press Information Bureau / UIDAI, 31 December 2026</b> — UIDAI extends the waiver of charges for email address update through the Aadhaar mobile app till 31 December 2027. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357751">pib.gov.in release 2357751</a>.</li>
+  <li><b>The Indian Express, 31 December 2026</b> — Aadhaar email update free till December 31, 2027: UIDAI extends fee waiver. <a href="https://indianexpress.com/article/india/aadhaar-email-update-free-till-december-2027-uidai-11028482/">indianexpress.com</a>.</li>
+  <li><b>PTI, 31 December 2026</b> — No charges for email address updates through Aadhaar mobile app till Dec 2027: UIDAI. <a href="https://www.ptinews.com/story/business/no-charges-for-email-address-updates-through-aadhaar-mobile-app-till-dec-2027-uidai/4414547">ptinews.com</a>.</li>
+  <li><b>UIDAI, Aadhaar Enrolment and Update Charges, uploaded 28 September 2026</b> — the ₹75, ₹125 and free-till dates for every update type. <a href="https://backend.uidai.gov.in/get/files/media/document/2026-09/Aadhaar_Enrolment__and__Update__-__English.pdf">uidai.gov.in (PDF)</a>.</li>
+  <li><b>UIDAI office memorandum, 13 May 2026</b> — document update on the myAadhaar portal free up to 14 June 2027. <a href="https://backend.uidai.gov.in/get/files/media/document/2026-06/OM_dt_13_05_2026-Extn_of_relaxation_in_fee_myAadhaar_upto_14_6_27_0.pdf">uidai.gov.in (PDF)</a>.</li>
+  <li><b>UIDAI office memorandum, September 2026</b> — waiver of the MBU-1 charge for children aged 7–15 extended to 30 September 2027. <a href="https://backend.uidai.gov.in/get/files/media/document/2026-09/Extn-of-MBU-fee-waiver.pdf">uidai.gov.in (PDF)</a>.</li>
+  <li><b>Press Information Bureau, 28 December 2026</b> — Aadhaar App crosses 10.15 crore downloads; over 1.61 crore email IDs updated free. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356039">pib.gov.in release 2356039</a>.</li>
+  <li><b>CNBC-TV18, 30 December 2026</b> — Aadhaar update deadlines: the three dates for email, document and biometric updates. <a href="https://www.cnbctv18.com/personal-finance/aadhaar-update-deadlines-3-dates-email-document-biometric-updates-20062504.htm">cnbctv18.com</a>.</li>
+</ol>
+
+<footer>
+  <p>Not affiliated with UIDAI or the Ministry of Electronics and IT. No data is collected and no request leaves this page — the calculator runs in your browser. Charges are UIDAI's published fees, inclusive of applicable taxes; eligibility and process questions belong with UIDAI or an Aadhaar Seva Kendra.</p>
+  <div class="selftest" id="selftest">Running self-test…</div>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+
+  var EMAIL_END = "2027-12-31";
+  var DOC_END   = "2027-06-14";
+  var MBU_END   = "2027-09-30";
+  var FEE = { email: 75, demo: 75, doc: 75, bio: 125 };
+
+  function ms(d){ return Date.parse(d + "T00:00:00Z"); }
+  function daysBetween(a, b){ return Math.round((ms(b) - ms(a)) / 86400000); }
+  function onOrBefore(a, b){ return ms(a) <= ms(b); }
+
+  /* ---------- the one function the whole page uses ---------- */
+  function bill(inp){
+    var visit = inp.visit, age = inp.age;
+    var lines = [];
+    var isChild = age !== "adult";
+    var bioCharged = null, bioPaid = false;
+
+    if (inp.bio) {
+      if (age === "5-7")        bioCharged = 0;   // MBU, free, no end date
+      else if (age === "15-17") bioCharged = 0;   // MBU, free, no end date
+      else if (age === "7-15")  bioCharged = onOrBefore(visit, MBU_END) ? 0 : FEE.bio;
+      else                      bioCharged = FEE.bio;
+      bioPaid = bioCharged > 0;
+      lines.push({
+        key: "bio",
+        label: isChild ? "Biometric update — mandatory (MBU)" : "Biometric update — adult",
+        standard: FEE.bio,
+        charged: bioCharged,
+        why: bioCharged === 0
+          ? (age === "7-15" ? "MBU-1 waiver, open to " + MBU_END : "Mandatory biometric update is free")
+          : (age === "7-15" ? "MBU-1 waiver closed on " + MBU_END : "No waiver for an adult biometric update")
+      });
+    }
+
+    if (inp.emailCh !== "none") {
+      var emailFree = inp.emailCh === "app" && onOrBefore(visit, EMAIL_END);
+      lines.push({
+        key: "email",
+        label: "Email address update" + (inp.emailCh === "app" ? " — Aadhaar app" : " — at a centre"),
+        standard: FEE.email,
+        charged: emailFree ? 0 : FEE.email,
+        why: emailFree ? "App waiver open to " + EMAIL_END
+          : (inp.emailCh === "app" ? "App waiver closed on " + EMAIL_END : "The waiver is app-only")
+      });
+    }
+
+    if (inp.demo) {
+      var demoFree = inp.bio && bioPaid;   // clubbed with a PAID biometric update only
+      lines.push({
+        key: "demo",
+        label: "Name / gender / DOB / address / mobile",
+        standard: FEE.demo,
+        charged: demoFree ? 0 : FEE.demo,
+        why: demoFree ? "Free when done with a paid biometric update"
+          : (inp.bio && isChild ? "MBU is stand-alone and cannot be clubbed" : "Done separately: ₹75")
+      });
+    }
+
+    if (inp.docCh !== "none") {
+      var docFree = inp.docCh === "portal" && onOrBefore(visit, DOC_END);
+      lines.push({
+        key: "doc",
+        label: "Document update — " + (inp.docCh === "portal" ? "myAadhaar portal" : "Aadhaar centre"),
+        standard: FEE.doc,
+        charged: docFree ? 0 : FEE.doc,
+        why: docFree ? "Portal waiver open to " + DOC_END
+          : (inp.docCh === "portal" ? "Portal waiver closed on " + DOC_END : "No waiver at a centre")
+      });
+    }
+
+    var total = 0, standard = 0;
+    for (var i = 0; i < lines.length; i++){ total += lines[i].charged; standard += lines[i].standard; }
+    return { lines: lines, total: total, standard: standard, saved: standard - total };
+  }
+
+  /* ---------- rendering ---------- */
+  function rupee(n){ return "₹" + n.toLocaleString("en-IN"); }
+  function el(id){ return document.getElementById(id); }
+
+  function readInput(){
+    return {
+      visit: el("visit").value || "2027-01-01",
+      age: el("age").value,
+      emailCh: el("emailCh").value,
+      docCh: el("docCh").value,
+      demo: el("demo").checked,
+      bio: el("bio").checked
+    };
+  }
+
+  function renderWindows(visit){
+    var ws = document.querySelectorAll("#windows .window");
+    for (var i = 0; i < ws.length; i++){
+      var w = ws[i], end = w.getAttribute("data-end");
+      var left = daysBetween(visit, end);
+      var shut = left < 0;
+      w.classList.toggle("is-shut", shut);
+      w.querySelector("[data-days]").textContent = shut ? "0" : String(left);
+      var total = daysBetween("2027-01-01", end);
+      var pct = shut ? 0 : Math.max(0, Math.min(100, Math.round(left / total * 100)));
+      w.querySelector("[data-bar]").style.width = pct + "%";
+      var note = w.querySelector(".wnote");
+      if (shut) { if (note.getAttribute("data-orig") === null) note.setAttribute("data-orig", note.textContent); note.textContent = "Closed for a visit on " + visit + " — the standard fee applies."; }
+      else if (note.getAttribute("data-orig") !== null) { note.textContent = note.getAttribute("data-orig"); }
+    }
+  }
+
+  function renderBill(inp, b){
+    var tb = el("lines");
+    tb.innerHTML = "";
+    if (!b.lines.length){
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = 2; td.className = "why";
+      td.textContent = "Nothing selected yet — tick what you need.";
+      tr.appendChild(td); tb.appendChild(tr);
+    }
+    for (var i = 0; i < b.lines.length; i++){
+      var L = b.lines[i];
+      var row = document.createElement("tr");
+      var c1 = document.createElement("td");
+      c1.textContent = L.label;
+      var tag = document.createElement("span");
+      tag.className = "tag " + (L.charged === 0 ? "free" : "paid");
+      tag.textContent = L.charged === 0 ? "waived" : "payable";
+      c1.appendChild(document.createTextNode(" "));
+      c1.appendChild(tag);
+      var why = document.createElement("span");
+      why.className = "why"; why.textContent = L.why;
+      c1.appendChild(why);
+      var c2 = document.createElement("td");
+      c2.className = "n";
+      if (L.charged === 0 && L.standard > 0){
+        var s = document.createElement("span"); s.className = "strike"; s.textContent = rupee(L.standard);
+        c2.appendChild(s); c2.appendChild(document.createElement("br"));
+        c2.appendChild(document.createTextNode(rupee(0)));
+      } else {
+        c2.textContent = rupee(L.charged);
+      }
+      row.appendChild(c1); row.appendChild(c2);
+      tb.appendChild(row);
+    }
+    el("total").innerHTML = rupee(b.total) + "<small>due on " + inp.visit + "</small>";
+    el("save").textContent = b.saved > 0
+      ? "Standard price " + rupee(b.standard) + " — the open waivers take " + rupee(b.saved) + " off."
+      : (b.lines.length ? "No waiver applies to this combination on " + inp.visit + "." : "");
+
+    var parts = [];
+    for (var j = 0; j < b.lines.length; j++){
+      parts.push((b.lines[j].charged === 0 ? "0" : String(b.lines[j].charged)));
+    }
+    el("arith").textContent = b.lines.length
+      ? "total = " + parts.join(" + ") + " = " + rupee(b.total)
+        + "   ·   standard = " + rupee(b.standard) + "   ·   waived = " + rupee(b.saved)
+        + "   ·   " + (inp.age === "adult" ? "adult" : "child " + inp.age) + " on " + inp.visit
+      : "total = 0";
+  }
+
+  function renderLadder(inp){
+    var dates = ["2027-01-01", "2027-06-14", "2027-06-15", "2027-09-30", "2027-12-31", "2028-01-01"];
+    var tb = el("ladder");
+    tb.innerHTML = "";
+    for (var i = 0; i < dates.length; i++){
+      var t = Object.assign({}, inp, { visit: dates[i] });
+      var b = bill(t);
+      var get = function(k){ for (var j = 0; j < b.lines.length; j++) if (b.lines[j].key === k) return b.lines[j].charged; return null; };
+      var cells = [get("email"), get("demo"), get("doc"), get("bio")];
+      var tr = document.createElement("tr");
+      var th = document.createElement("td");
+      th.textContent = dates[i];
+      th.className = "end";
+      tr.appendChild(th);
+      for (var c = 0; c < cells.length; c++){
+        var td = document.createElement("td");
+        td.className = "n";
+        td.textContent = cells[c] === null ? "—" : rupee(cells[c]);
+        tr.appendChild(td);
+      }
+      var tt = document.createElement("td");
+      tt.className = "n";
+      tt.innerHTML = "<strong>" + rupee(b.total) + "</strong>";
+      tr.appendChild(tt);
+      tb.appendChild(tr);
+    }
+    el("ladderNote").textContent = "Same selections as the calculator above, priced on six dates. The row for the date you picked will match the ticket on the right.";
+  }
+
+  function render(){
+    var inp = readInput();
+    renderWindows(inp.visit);
+    var b = bill(inp);
+    renderBill(inp, b);
+    renderLadder(inp);
+    return b;
+  }
+
+  /* ---------- self-test ---------- */
+  function selfTest(){
+    var A = { visit: "2027-01-01", age: "adult", emailCh: "app", docCh: "portal", demo: true, bio: false };
+    var fails = [], n = 0;
+    function eq(got, want, name){ n++; if (got !== want) fails.push(name + " got " + got + " want " + want); }
+
+    // 1. the stated sample
+    var b1 = bill(A);
+    eq(b1.total, 75, "sample total 75");
+    eq(b1.standard, 225, "sample standard 225");
+    eq(b1.saved, 150, "sample saved 150");
+
+    // 2. the email waiver is app-only
+    var b2 = bill(Object.assign({}, A, { emailCh: "centre", docCh: "none", demo: false }));
+    eq(b2.total, 75, "email at a centre costs 75");
+
+    // 3. email waiver closes the day after 31 Dec 2027
+    var b3 = bill(Object.assign({}, A, { visit: "2027-12-31", docCh: "none", demo: false }));
+    eq(b3.total, 0, "email free on 31 Dec 2027");
+    var b4 = bill(Object.assign({}, A, { visit: "2028-01-01", docCh: "none", demo: false }));
+    eq(b4.total, 75, "email paid on 1 Jan 2028");
+
+    // 4. document waiver closes after 14 June 2027
+    var b5 = bill(Object.assign({}, A, { visit: "2027-06-14", emailCh: "none", demo: false }));
+    eq(b5.total, 0, "document free on 14 Jun 2027");
+    var b6 = bill(Object.assign({}, A, { visit: "2027-06-15", emailCh: "none", demo: false }));
+    eq(b6.total, 75, "document paid on 15 Jun 2027");
+
+    // 5. demographic free only when clubbed with a PAID biometric update
+    var b7 = bill({ visit: "2027-01-01", age: "adult", emailCh: "none", docCh: "none", demo: true, bio: true });
+    eq(b7.total, 125, "adult bio 125 makes demographic free");
+    // 6. a child MBU is stand-alone: demographic stays payable
+    var b8 = bill({ visit: "2027-01-01", age: "7-15", emailCh: "none", docCh: "none", demo: true, bio: true });
+    eq(b8.total, 75, "child MBU cannot be clubbed");
+    // 7. MBU free bands
+    var b9 = bill({ visit: "2027-01-01", age: "5-7", emailCh: "none", docCh: "none", demo: false, bio: true });
+    eq(b9.total, 0, "MBU free at 5-7");
+    var b10 = bill({ visit: "2027-01-01", age: "15-17", emailCh: "none", docCh: "none", demo: false, bio: true });
+    eq(b10.total, 0, "MBU free at 15-17");
+    // 8. the 7-15 waiver closes after 30 Sep 2027
+    var b11 = bill({ visit: "2027-09-30", age: "7-15", emailCh: "none", docCh: "none", demo: false, bio: true });
+    eq(b11.total, 0, "MBU 7-15 free on 30 Sep 2027");
+    var b12 = bill({ visit: "2027-10-01", age: "7-15", emailCh: "none", docCh: "none", demo: false, bio: true });
+    eq(b12.total, 125, "MBU 7-15 paid from 1 Oct 2027");
+
+    // 9. day counts from the reading date
+    eq(daysBetween("2027-01-01", "2027-12-31"), 364, "364 days to 31 Dec 2027");
+    eq(daysBetween("2027-01-01", "2027-06-14"), 164, "164 days to 14 Jun 2027");
+    eq(daysBetween("2027-01-01", "2027-09-30"), 272, "272 days to 30 Sep 2027");
+
+    // 10. the waiting ladder: same sample on 15 Jun 2027 and 1 Jan 2028
+    var b13 = bill(Object.assign({}, A, { visit: "2027-06-15" }));
+    eq(b13.total, 150, "sample on 15 Jun 2027 = 150");
+    var b14 = bill(Object.assign({}, A, { visit: "2028-01-01" }));
+    eq(b14.total, 225, "sample on 1 Jan 2028 = 225");
+
+    // 11. nothing selected
+    var b15 = bill({ visit: "2027-01-01", age: "adult", emailCh: "none", docCh: "none", demo: false, bio: false });
+    eq(b15.total, 0, "empty selection = 0");
+    eq(b15.lines.length, 0, "empty selection has no lines");
+
+    // 12. a document at a centre is never free
+    var b16 = bill({ visit: "2027-01-01", age: "adult", emailCh: "none", docCh: "centre", demo: false, bio: false });
+    eq(b16.total, 75, "document at a centre is 75");
+
+    var box = el("selftest");
+    if (fails.length){
+      box.className = "selftest fail";
+      box.innerHTML = "<b>" + (n - fails.length) + "/" + n + " assertions passed</b> — " + fails.join(" · ");
+    } else {
+      box.innerHTML = "<b>" + n + "/" + n + " assertions passed</b> · sample: adult, 1 Jan 2027, email in the app + demographic + document on myAadhaar = ₹75 (standard ₹225, waived ₹150) · self-test run on page load";
+    }
+    return fails.length === 0;
+  }
+
+  document.addEventListener("input", render);
+  document.addEventListener("change", render);
+  el("today").textContent = "1 January 2027";
+  render();
+  selfTest();
+})();
+</script>
+</body>
+</html>
