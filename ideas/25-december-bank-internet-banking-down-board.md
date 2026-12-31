@@ -57,3 +57,8 @@ Quote each bank's own exchange filing and nothing beyond it. None of the lenders
 ## 25 December 2026 update
 
 Bank of India Omni Retail and Omni Biz internet banking were still "temporarily unavailable until further notice" on the morning of 25 Dec 2026 (Hindu BusinessLine, 25 Dec 2026 01:55 IST). CSB Bank services restored (Business Standard, 24 Dec 2026). SBI Life also reported a security event on 24 Dec 2026 (New Indian Express, 24 Dec 2026). Google Trends India listed "banking cyber attack" at 2,000 traffic on 25 Dec 2026 03:00 IST (GlyphSignal, third-party estimate). Notion score moved 26 to 27; no other field changed.
+
+
+## 1 January 2027 update
+
+A second, much bigger incident landed on 31 December 2026: ICICI Bank's iMobile and net banking were down for hours, Downdetector peaking at about 880 reports shortly after noon (Business Today, 31 Dec 2026), app 53% / login 19% / online banking 14% at 12:49 pm (CNBC-TV18, 31 Dec 2026). ICICI said it was an internal technical issue and not linked to any cyber-breach (Business Standard, 31 Dec 2026). "ICICI net banking" was a Google Trends India trending query at 100K+ searches, +200% (trendomap.com snapshot, 31 Dec 2026 — third-party estimate). The row is written up in its own brief, ideas/31-december-icici-digital-banking-outage.md; revival unchanged at 4, because the host problem has not changed.

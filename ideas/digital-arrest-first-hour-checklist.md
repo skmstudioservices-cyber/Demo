@@ -57,3 +57,8 @@ digital arrest scam; digital arrest kya hai; digital arrest complaint number; cy
 ## Risk
 
 No legal advice. Never imply a named official is involved. Link only to government helplines and portals; warn against paying anyone who calls.
+
+
+## 1 January 2027 update
+
+"digital arrest scam" returned to Google Trends India at 5K+ searches, +700%, from about 12:50 UTC on 30 December (tallyrake.com snapshot, 31 Dec 2026 — third-party estimate). The checklist shape stays WEAK for the same reason: policestationsnearme answers where a station is, not what to do in the first hour. Notion score 26 to 23 on the 1 Jan 2027 sweep. Brand-safety line unchanged — report the scam as reported, name no victim.

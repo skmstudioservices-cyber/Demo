@@ -55,3 +55,8 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+
+## 1 January 2027 update
+
+The amended TRAI Quality of Service rules are in force from today. Operators must compensate subscribers for qualifying outages longer than 24 hours — additional plan validity for prepaid, a proportional rental rebate for postpaid — with force majeure events excluded, and some provisions starting 1 April 2027 (Business Standard, 31 Dec 2026). Operators must also publish typical 4G and 5G download and upload speeds beside each plan (IT Voice, 31 Dec 2026). Still no telecom property in the portfolio to host the calculator. Notion score 26 to 27, verdict WEAK.

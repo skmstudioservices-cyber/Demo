@@ -57,3 +57,8 @@ No alcohol-promotion or health angle. Duty is not shelf price — say so on the 
 ## Revival score
 
 4 — the arithmetic is sound and the notification is public, but no drinks, hospitality or markets host exists in the portfolio, and skmtools sells an audit to small businesses. The same shape (EU wine duty clock) was already parked; the UK tranche repeats every 1 January, so this becomes a page only if a food-and-drink surface is ever built.
+
+
+## 1 January 2027 update
+
+The second round of India-UK duty cuts is in force from today: basic customs duty on specified beer, rum, gin and vodka falls from 10% to 6.1%, and on one category of Scotch whisky from 60% to 56.1%, for eligible UK-origin goods; a dispute continues over how bulk Scotch imported for bottling is classified (The Skip, 31 Dec 2026). The page is now answering a live question rather than a future one. Notion score 27 to 24 on the 1 Jan 2027 sweep; verdict stays WEAK — no drinks or hospitality site to host it.
