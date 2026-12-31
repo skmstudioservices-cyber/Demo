@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Is this e-challan SMS real? Five checks before you pay | SKM Studio</title>
+<meta name="description" content="MoRTH's 30 December 2026 advisory says genuine transport SMS come only from a sender ID such as VAAHAN, and payment goes only to echallan.parivahan.gov.in. Answer five questions about the SMS and get a 0-100 risk score.">
+<style>
+:root{
+  --bg:#f5f1e6; --bg-2:#ece6d6; --surface:#fffdf6; --surface-2:#f1ebdb;
+  --ink:#1a1b18; --dim:#5c5b50; --rule:#d9d2bd; --rule-2:#bdb49b;
+  --green:#1c6647; --green-soft:#dcebdd;
+  --amber:#8a5a06; --amber-soft:#f4e6c2;
+  --red:#9c2517; --red-soft:#f5dcd3;
+  --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --disp:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --body:"Segoe UI",Candara,"Gill Sans",Optima,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12130f; --bg-2:#191b15; --surface:#1a1c16; --surface-2:#22251c;
+    --ink:#ece7d6; --dim:#9b9a89; --rule:#2e3026; --rule-2:#42463a;
+    --green:#7cc49a; --green-soft:#16301f;
+    --amber:#e0b257; --amber-soft:#2e2513;
+    --red:#e58a72; --red-soft:#331a15;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--body);
+  background-image:radial-gradient(circle at 1px 1px,var(--rule) 1px,transparent 0);
+  background-size:24px 24px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--green)}
+.band{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);padding:18px 0 12px;border-bottom:2px solid var(--ink)}
+.band b{color:var(--ink)}
+
+header{padding:38px 0 26px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+h1{font:700 clamp(2.2rem,6.2vw,3.8rem)/0.99 var(--disp);letter-spacing:-.02em;margin:0 0 6px}
+.sub{font-size:1.06rem;max-width:70ch;margin:16px 0 0}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:26px 0 0}
+.cells > div{background:var(--surface);padding:16px 15px 14px}
+.cells .n{display:block;font:700 clamp(1.15rem,2.6vw,1.55rem)/1.05 var(--disp);letter-spacing:-.02em}
+.cells .n.r{color:var(--red)} .cells .n.g{color:var(--green)}
+.cells .l{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.cap{font-size:.82rem;color:var(--dim);margin:12px 0 0;max-width:80ch}
+
+section{padding:40px 0 10px;border-bottom:1px solid var(--rule)}
+h2{font:700 clamp(1.3rem,3.2vw,1.7rem)/1.15 var(--disp);letter-spacing:-.01em;margin:0 0 6px}
+h2 .num{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.lede{max-width:72ch;margin:10px 0 20px}
+
+/* advisory quote */
+.quote{background:var(--surface);border:1px solid var(--rule-2);border-left:5px solid var(--red);padding:18px 20px;margin:22px 0 0}
+.quote p{margin:0;font-size:1.02rem}
+.quote .src{display:block;margin-top:10px;font:600 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+
+/* verifier board */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:6px}
+.panel{background:var(--surface);border:1px solid var(--rule-2);padding:18px 18px 20px}
+.panel h3{font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.q{border-top:1px dashed var(--rule-2);padding:14px 0 6px}
+.q:first-of-type{border-top:0}
+.q .qt{font:600 .95rem/1.4 var(--body);margin:0 0 2px}
+.q .qw{font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.92rem;line-height:1.4}
+.opt input{margin:3px 0 0;accent-color:var(--red);flex:none}
+.opt span{min-width:0}
+
+.ticket{background:var(--surface);border:1px solid var(--rule-2);border-top:4px solid var(--ink);position:sticky;top:16px}
+.ticket .tlabel{padding:14px 18px 0;font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ticket .body{padding:4px 18px 20px}
+.big{font:700 clamp(2.8rem,9vw,4.6rem)/1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:2px 0 2px}
+.big small{font:600 .24em/1.3 var(--body);letter-spacing:0;color:var(--dim);margin-left:8px}
+.pill{display:inline-block;font:600 10px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:2px;margin-top:4px}
+.pill.g{background:var(--green-soft);color:var(--green)}
+.pill.a{background:var(--amber-soft);color:var(--amber)}
+.pill.r{background:var(--red-soft);color:var(--red)}
+.arith{font:600 12.5px/1.6 var(--mono);background:var(--surface-2);border:1px solid var(--rule);padding:9px 11px;margin:14px 0 0;overflow-wrap:break-word}
+.advice{font-size:.94rem;margin:12px 0 0}
+.brk{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:.82rem}
+.brk th{text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:6px 6px 6px 0;border-bottom:1px solid var(--rule-2)}
+.brk td{padding:7px 6px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.brk td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.brk .w{color:var(--dim)}
+.zero{font:600 12px/1.5 var(--mono);color:var(--green)}
+.note{font-size:.82rem;color:var(--dim);margin:14px 0 0}
+
+/* five steps */
+.steps{display:grid;gap:12px;margin-top:16px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--rule-2);padding:14px 16px}
+.step .sn{font:700 1.7rem/1 var(--disp);color:var(--red)}
+.step h4{margin:0 0 4px;font-size:.98rem}
+.step p{margin:0;font-size:.9rem;color:var(--dim)}
+
+/* portals */
+.portal{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.portal code{font:600 15px/1.4 var(--mono);background:var(--surface-2);border:1px solid var(--rule-2);padding:10px 13px;border-radius:2px;user-select:all}
+.callout{background:var(--amber-soft);border:1px solid var(--amber);color:var(--ink);padding:14px 16px;margin:16px 0 0;font-size:.94rem}
+.callout strong{color:var(--amber)}
+
+/* numbers table */
+table.data{width:100%;border-collapse:collapse;margin-top:14px;font-size:.88rem}
+table.data th{text-align:left;font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:8px 8px 8px 0;border-bottom:2px solid var(--ink)}
+table.data td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+table.data td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+table.data small{color:var(--dim)}
+
+/* faq */
+details.faq{background:var(--surface);border:1px solid var(--rule-2);padding:13px 16px;margin-top:10px}
+details.faq summary{cursor:pointer;font-weight:600;font-size:.95rem}
+details.faq p{margin:10px 0 0;font-size:.92rem;color:var(--dim)}
+
+/* sources + self-test */
+.sources{font-size:.84rem;color:var(--dim);margin:14px 0 0;padding-left:18px}
+.sources li{margin-bottom:7px;overflow-wrap:break-word}
+.selftest{margin-top:22px;font:600 12px/1.6 var(--mono);padding:11px 13px;border:1px solid var(--rule-2);background:var(--surface)}
+.selftest.ok{border-color:var(--green);color:var(--green)}
+.selftest.fail{border-color:var(--red);color:var(--red)}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;color:var(--dim);font-size:.84rem}
+
+@media (max-width:720px){
+  .board{grid-template-columns:1fr}
+  .ticket{position:static}
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .step{grid-template-columns:34px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="band"><span><b>SKM Studio</b> &middot; skmtools preview</span><span>Built 31 Dec 2026 &middot; staging</span></div>
+
+<header>
+  <div class="kicker">e-Challan SMS verifier</div>
+  <h1>Is this e-challan SMS real?</h1>
+  <p class="sub">The Road Transport Ministry's advisory of 30 December 2026 names the two things a motorist can check before paying: the sender ID must be an authorised one such as <b>VAAHAN</b>, and the payment page must be the official e-Challan portal. Answer five questions about the SMS and get a 0&ndash;100 risk score with the arithmetic shown.</p>
+  <div class="cells">
+    <div><span class="n g">VAAHAN</span><span class="l">The authorised sender ID named in the advisory</span></div>
+    <div><span class="n">2</span><span class="l">Official e-Challan portals</span></div>
+    <div><span class="n r">1930</span><span class="l">National Cyber Crime Helpline</span></div>
+    <div><span class="n">30 Dec 2026</span><span class="l">Date of the MoRTH advisory</span></div>
+  </div>
+  <p class="cap">This is an independent checker, not a government service. It never connects to any portal and never sees your SMS. It only applies the rules published in the advisory.</p>
+</header>
+
+<div class="quote">
+  <p>&ldquo;Genuine SMS communications from the Transport ecosystem are sent only through authorised Sender ID such as VAAHAN.&rdquo; &mdash; and &ldquo;e-Challan services never ask for passwords, OTPs, payment details or other sensitive personal information through calls, emails, messages or links.&rdquo;</p>
+  <span class="src">Ministry of Road Transport &amp; Highways advisory, PIB release, 30 December 2026</span>
+</div>
+
+<section>
+  <h2><span class="num">Step 1 of 2 &middot; the checker</span>Answer five questions about the SMS</h2>
+  <p class="lede">Pick the option that matches the message you received. Each answer adds points to a risk score out of 100. The weights follow the advisory: the sender ID, the link and an APK file are the three hard signals, so they carry the most.</p>
+  <div class="board">
+    <div class="panel">
+      <h3>The five checks</h3>
+      <div id="form"></div>
+    </div>
+    <div class="ticket">
+      <div class="tlabel">Your risk score</div>
+      <div class="body">
+        <div class="big" id="big">0<small>of 100</small></div>
+        <div id="pillWrap"></div>
+        <div class="arith" id="arith"></div>
+        <p class="advice" id="advice"></p>
+        <table class="brk" id="brk"></table>
+        <p class="note">A correct vehicle registration number in the SMS proves nothing. The advisory says a message may quote the right number and still be fraudulent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">Step 2 of 2 &middot; the fix</span>The five steps, whatever the score</h2>
+  <p class="lede">The advisory gives five precautions. They do not depend on the score above &mdash; do all five.</p>
+  <div class="steps">
+    <div class="step"><div class="sn">1</div><div><h4>Check the sender ID</h4><p>Genuine transport SMS arrive only from an authorised sender ID such as VAAHAN. A message from an unknown or unauthorised sender ID, especially one carrying a shortened link, should be treated as fraudulent.</p></div></div>
+    <div class="step"><div class="sn">2</div><div><h4>Type the portal address yourself</h4><p>Do not tap the link. Type <b>echallan.parivahan.gov.in</b> into the browser and check pending challans with your vehicle registration number or challan details there.</p></div></div>
+    <div class="step"><div class="sn">3</div><div><h4>Never install an APK from a message</h4><p>No APK file sent through SMS, WhatsApp or any messaging app is genuine, even if it is named e-Challan, RTO or Parivahan.</p></div></div>
+    <div class="step"><div class="sn">4</div><div><h4>Never share an OTP, UPI PIN, password or card detail</h4><p>The e-Challan service never asks for these through calls, emails, messages or links.</p></div></div>
+    <div class="step"><div class="sn">5</div><div><h4>If you already clicked or paid, report it now</h4><p>Secure the device and your bank account, then call the National Cyber Crime Helpline <b>1930</b> or file at <b>cybercrime.gov.in</b>.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">Reference</span>The only two official e-Challan portals</h2>
+  <p class="lede">Type one of these addresses into the browser yourself. The advisory names exactly these two.</p>
+  <div class="portal">
+    <code>echallan.parivahan.gov.in</code>
+    <code>echallan.parivahan.nic.in</code>
+  </div>
+  <div class="callout"><strong>Look-alike domains.</strong> The advisory warns that fake websites often use addresses that closely resemble genuine government ones. Check every character of the domain before you type anything.</div>
+</section>
+
+<section>
+  <h2><span class="num">If it already went wrong</span>You clicked the link, installed the APK or shared a detail</h2>
+  <p class="lede">The advisory's order of play, plus what it does not cover.</p>
+  <div class="steps">
+    <div class="step"><div class="sn">A</div><div><h4>Secure the device and the bank account</h4><p>If you installed an APK, the phone can be under someone else's control. Stop using banking apps on it and contact your bank to block the account.</p></div></div>
+    <div class="step"><div class="sn">B</div><div><h4>Call 1930 or file at cybercrime.gov.in</h4><p>The National Cyber Crime Helpline and the National Cyber Crime Reporting Portal. Report financial cyber fraud without delay.</p></div></div>
+    <div class="step"><div class="sn">C</div><div><h4>Tell the police too</h4><p>The advisory says suspicious activity may also be reported to the police.</p></div></div>
+  </div>
+  <p class="note">This page cannot tell you whether a specific challan is real. Only the official portal can. Never pay a challan because of a screenshot, a link or a message.</p>
+</section>
+
+<section>
+  <h2><span class="num">Why now</span>What the cases show, with dates</h2>
+  <table class="data">
+    <thead><tr><th>What happened</th><th>Number</th><th>Date</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>MoRTH advisory on fake e-challan SMS and payment links</td><td class="n">&mdash;</td><td>30 Dec 2026</td><td><small>PIB, PRID 2357160</small></td></tr>
+      <tr><td>Fake traffic-challan APK circulated to people (Uttarakhand STF)</td><td class="n">~30,000</td><td>30 Dec 2026</td><td><small>PTI</small></td></tr>
+      <tr><td>People believed affected in Uttarakhand</td><td class="n">~130</td><td>30 Dec 2026</td><td><small>PTI</small></td></tr>
+      <tr><td>Victims who filed complaints on the NCRP</td><td class="n">13</td><td>30 Dec 2026</td><td><small>PTI / ThePrint</small></td></tr>
+      <tr><td>One Dehradun case registered after an APK was installed</td><td class="n">&#8377;1.50 lakh</td><td>30 Dec 2026</td><td><small>ThePrint (PTI)</small></td></tr>
+      <tr><td>Karnataka Cyber Command busts a fake m-Parivahan APK network</td><td class="n">3 arrested</td><td>7 Dec 2026</td><td><small>The Hindu</small></td></tr>
+      <tr><td>Deoghar police arrest 9 over fake government apps</td><td class="n">13 SIMs</td><td>5 Dec 2026</td><td><small>The420</small></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Every figure is as reported on the date shown. None is our estimate.</p>
+</section>
+
+<section>
+  <h2><span class="num">FAQ</span>Quick answers</h2>
+  <details class="faq"><summary>My SMS quoted my correct vehicle number. Is it real?</summary><p>No. The advisory says a message may look genuine and may even quote the correct vehicle registration number, and that this does not guarantee its authenticity.</p></details>
+  <details class="faq"><summary>Can I check a challan without paying anything?</summary><p>Yes. Enter the vehicle registration number or challan details on the official e-Challan portal. If the fine does not appear there, do not pay through the message.</p></details>
+  <details class="faq"><summary>What if I already installed the APK?</summary><p>Stop using the phone for banking, contact your bank to secure the account, and report on the National Cyber Crime Helpline 1930 or at cybercrime.gov.in. The advisory also says you may report to the police.</p></details>
+  <details class="faq"><summary>Is an e-Challan app from a WhatsApp message ever genuine?</summary><p>No. The advisory says never install APK files received through SMS, WhatsApp or other messaging platforms, even if they carry the name e-Challan, RTO or Parivahan.</p></details>
+  <details class="faq"><summary>Does this checker connect to the government portal?</summary><p>No. It only applies the advisory's rules to the answers you give and shows the arithmetic. To see a real challan, type echallan.parivahan.gov.in into the browser yourself.</p></details>
+</section>
+
+<section>
+  <h2><span class="num">Sources</span>Every claim, dated</h2>
+  <ul class="sources">
+    <li>Ministry of Road Transport &amp; Highways, press release via PIB, 30 December 2026 &mdash; <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&amp;lang=1&amp;reg=3">pib.gov.in, PRID 2357160</a></li>
+    <li>The Indian Express, &ldquo;Is the e-Challan SMS you got fake? Road Ministry issues advisory&rdquo;, 30 December 2026 &mdash; <a href="https://indianexpress.com/article/explained/e-challan-sms-fake-road-ministry-advisory-11027279/">indianexpress.com</a></li>
+    <li>The Economic Times, 30 December 2026 &mdash; <a href="https://economictimes.indiatimes.com/industry/transportation/roadways/road-transport-ministry-warns-motorists-against-fake-traffic-challans-heres-how-to-identify-fraudulent-sms-payment-links/articleshow/137176138.cms">economictimes.indiatimes.com</a></li>
+    <li>PTI, &ldquo;Fake traffic challan APK scam busted: Uttarakhand STF arrests youth from Jharkhand&rdquo;, 30 December 2026 &mdash; <a href="https://www.ptinews.com/story/national/fake-traffic-challan-apk-scam-busted-uttarakhand-stf-arrests-youth-from-jharkhand/4410786">ptinews.com</a></li>
+    <li>ThePrint Hindi (PTI), 30 December 2026 &mdash; <a href="https://hindi.theprint.in/india/uttarakhand-cyber-fraud-network-busted-for-sending-fake-apk-files-in-the-name-of-traffic-challans-2/1114119/">hindi.theprint.in</a></li>
+    <li>The Hindu, &ldquo;Minors used to run fake mParivahan cyber fraud network&rdquo;, 7 December 2026 &mdash; <a href="https://www.thehindu.com/news/national/karnataka/minors-used-to-run-fake-mparivahan-cyber-fraud-network-three-arrested/article71786855.ece">thehindu.com</a></li>
+    <li>The420, &ldquo;Nine Arrested In Deoghar As Fake Government Apps Fuel Nationwide Cyber Fraud&rdquo;, 5 December 2026 &mdash; <a href="https://the420.in/nine-arrested-in-deoghar-as-fake-government-apps-fuel-nationwide-cyber-fraud/">the420.in</a></li>
+  </ul>
+  <div class="selftest" id="selftest">Self-test</div>
+</section>
+
+<footer>
+  Independent tool, not affiliated with MoRTH or the e-Challan service. Built as a staging prototype on skm-lab &mdash; the live page will sit on skmtools. Rules from the MoRTH advisory of 30 December 2026.
+</footer>
+</div>
+
+<script>
+/* ---------- the model ---------- */
+var CHECKS = [
+  {id:'sender', w:25, q:'Who sent the SMS?', opts:[
+    {label:'Sender ID reads VAAHAN (or another govt sender ID)', pts:0},
+    {label:'An ordinary 10-digit mobile number', pts:25},
+    {label:'Another sender ID, or I am not sure', pts:15}
+  ]},
+  {id:'link', w:25, q:'Where does the link go?', opts:[
+    {label:'No link — it asks me to open the portal myself', pts:0},
+    {label:'echallan.parivahan.gov.in or echallan.parivahan.nic.in', pts:0},
+    {label:'A shortened link (bit.ly, t.co, tinyurl) or a lookalike domain', pts:25},
+    {label:'I am not sure', pts:15}
+  ]},
+  {id:'apk', w:25, q:'Does it carry a file to install?', opts:[
+    {label:'No attachment', pts:0},
+    {label:'An APK file (e-Challan.apk, Parivahan.apk, RTO Challan.apk)', pts:25}
+  ]},
+  {id:'ask', w:15, q:'What does it ask for?', opts:[
+    {label:'Just a payment on the official portal', pts:0},
+    {label:'An OTP, UPI PIN, card number or password', pts:15}
+  ]},
+  {id:'tone', w:10, q:'What is the tone?', opts:[
+    {label:'Neutral, no deadline', pts:0},
+    {label:'A threat or a deadline (pay in 24 hours, licence cancelled, court notice)', pts:10}
+  ]}
+];
+
+function bandFor(total){
+  if (total <= 14) return {key:'g', label:'Consistent with the advisory — still verify on the portal'};
+  if (total <= 44) return {key:'a', label:'Suspicious — do not click; verify on the portal'};
+  return {key:'r', label:'Treat as fraudulent — do not click, do not pay'};
+}
+
+function scoreOf(a){
+  var total = 0, parts = [];
+  for (var i = 0; i < CHECKS.length; i++){
+    var c = CHECKS[i];
+    var oi = a[c.id];
+    if (oi === undefined || oi === null) oi = 0;
+    var o = c.opts[oi];
+    total += o.pts;
+    parts.push({id:c.id, q:c.q, w:c.w, pts:o.pts, label:o.label});
+  }
+  return {total:total, band:bandFor(total), parts:parts};
+}
+
+/* ---------- UI ---------- */
+function el(id){ return document.getElementById(id); }
+
+function buildForm(){
+  var html = '';
+  for (var i = 0; i < CHECKS.length; i++){
+    var c = CHECKS[i];
+    html += '<div class="q"><p class="qt">' + (i+1) + ' &middot; ' + c.q + '</p>';
+    html += '<p class="qw">Weight ' + c.w + ' of 100</p>';
+    for (var j = 0; j < c.opts.length; j++){
+      html += '<label class="opt"><input type="radio" name="' + c.id + '" value="' + j + '"' +
+        (j === 0 ? ' checked' : '') + '><span>' + c.opts[j].label + '</span></label>';
+    }
+    html += '</div>';
+  }
+  el('form').innerHTML = html;
+}
+
+function readAnswers(){
+  var a = {};
+  for (var i = 0; i < CHECKS.length; i++){
+    var c = CHECKS[i];
+    var picked = document.querySelector('input[name="' + c.id + '"]:checked');
+    a[c.id] = picked ? +picked.value : 0;
+  }
+  return a;
+}
+
+function adviceFor(total, band){
+  if (band.key === 'g') return 'Nothing in these answers matches the advisory\'s fraud signals. Still do not trust the link: type echallan.parivahan.gov.in into the browser and check your challan there.';
+  if (band.key === 'a') return 'At least one signal matches the advisory\'s fraud pattern. Do not tap the link. Type echallan.parivahan.gov.in into the browser and check the challan with your vehicle registration number.';
+  return 'This message matches the advisory\'s fraud pattern. Do not click the link, do not install any file and do not pay. If you already did, call 1930 or file at cybercrime.gov.in.';
+}
+
+function render(){
+  var a = readAnswers();
+  var r = scoreOf(a);
+  el('big').innerHTML = r.total + '<small>of 100</small>';
+  el('pillWrap').innerHTML = '<span class="pill ' + r.band.key + '">' + r.band.label + '</span>';
+
+  var terms = [];
+  for (var i = 0; i < r.parts.length; i++) terms.push(r.parts[i].pts);
+  el('arith').textContent = terms.join(' + ') + ' = ' + r.total + ' / 100';
+
+  el('advice').textContent = adviceFor(r.total, r.band);
+
+  var rows = '<thead><tr><th>Check</th><th>Answer</th><th class="n">Weight</th><th class="n">Points</th></tr></thead><tbody>';
+  for (var k = 0; k < r.parts.length; k++){
+    var p = r.parts[k];
+    rows += '<tr><td>' + (k+1) + '</td><td>' + p.label + '</td><td class="n w">' + p.w + '</td><td class="n">' + p.pts + '</td></tr>';
+  }
+  rows += '</tbody>';
+  el('brk').innerHTML = rows;
+}
+
+/* ---------- self-test ---------- */
+function selfTest(){
+  var t = [];
+  function ok(name, cond){ t.push({name:name, ok:!!cond}); }
+  function ans(s, l, k, a, tn){ return {sender:s, link:l, apk:k, ask:a, tone:tn}; }
+
+  // weights sum to 100
+  var wsum = 0;
+  for (var i = 0; i < CHECKS.length; i++) wsum += CHECKS[i].w;
+  ok('weights sum to 100', wsum === 100);
+
+  // no option can exceed its check weight
+  var capOk = true;
+  for (var c = 0; c < CHECKS.length; c++){
+    for (var o = 0; o < CHECKS[c].opts.length; o++){
+      if (CHECKS[c].opts[o].pts > CHECKS[c].w) capOk = false;
+    }
+  }
+  ok('no option exceeds its check weight', capOk);
+
+  // all-safe sample -> 0
+  var s0 = scoreOf(ans(0,0,0,0,0));
+  ok('all-safe sample = 0', s0.total === 0);
+  ok('0 is band green (consistent)', s0.band.key === 'g');
+
+  // full-scam sample -> 25+25+25+15+10 = 100
+  var s100 = scoreOf(ans(1,2,1,1,1));
+  ok('scam sample = 100', s100.total === 100);
+  ok('100 is band red (fraudulent)', s100.band.key === 'r');
+  ok('scam parts are 25,25,25,15,10', s100.parts[0].pts===25 && s100.parts[1].pts===25 && s100.parts[2].pts===25 && s100.parts[3].pts===15 && s100.parts[4].pts===10);
+
+  // other sender + shortened link + threat = 15+25+0+0+10 = 50 -> fraudulent
+  var s50 = scoreOf(ans(2,2,0,0,1));
+  ok('15+25+0+0+10 = 50', s50.total === 50);
+  ok('50 is band red', s50.band.key === 'r');
+
+  // unknown 10-digit sender only = 25 -> suspicious
+  var s25 = scoreOf(ans(1,0,0,0,0));
+  ok('25 is band amber (suspicious)', s25.total === 25 && s25.band.key === 'a');
+
+  // band boundaries
+  ok('band 14 = green', bandFor(14).key === 'g');
+  ok('band 15 = amber', bandFor(15).key === 'a');
+  ok('band 44 = amber', bandFor(44).key === 'a');
+  ok('band 45 = red', bandFor(45).key === 'r');
+  ok('band 100 = red', bandFor(100).key === 'r');
+
+  // option counts
+  ok('5 checks', CHECKS.length === 5);
+  ok('sender check has 3 options', CHECKS[0].opts.length === 3);
+
+  var pass = 0;
+  for (var x = 0; x < t.length; x++) if (t[x].ok) pass++;
+  var box = el('selftest');
+  box.textContent = 'Self-test, 31 Dec 2026: ' + pass + ' of ' + t.length + ' assertions passed' +
+    (pass === t.length ? '.' : ' — FAILED: ' + t.filter(function(y){return !y.ok;}).map(function(y){return y.name;}).join('; '));
+  box.className = 'selftest ' + (pass === t.length ? 'ok' : 'fail');
+  window.__selftest = {passed:pass, total:t.length};
+}
+
+/* ---------- boot ---------- */
+buildForm();
+render();
+selfTest();
+
+document.getElementById('form').addEventListener('change', render);
+</script>
+</body>
+</html>

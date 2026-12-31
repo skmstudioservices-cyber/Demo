@@ -1,0 +1,39 @@
+{
+  "build_type": "tools",
+  "slug": "echallan-sms-verifier",
+  "title": "Is this e-challan SMS real? Five checks before you pay",
+  "concept": "Is this e-challan SMS real? - the five-step verifier after MoRTH's 30 December advisory (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/echallan-sms-verifier/",
+  "tier": "T0",
+  "score": 36,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-31",
+  "publish_by": "2027-01-02",
+  "hard_stop": "2027-01-15",
+  "window_days": 14,
+  "source_trend": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3",
+  "source_date": "2026-12-30",
+  "formula": "risk score out of 100 = senderID points (VAAHAN/govt 0, ordinary 10-digit mobile 25, other/not sure 15) + link points (no link 0, official portal domain 0, shortened/lookalike 25, not sure 15) + APK points (none 0, APK 25) + ask points (payment on official portal 0, OTP/UPI PIN/card/password 15) + tone points (neutral 0, threat/deadline 10). Weights: sender 25, link 25, APK 25, ask 15, tone 10 = 100. Bands: 0-14 consistent, 15-44 suspicious, 45-100 fraudulent.",
+  "sample_run": "Sample: sender = ordinary 10-digit mobile (25) + link = shortened or lookalike domain (25) + APK = yes (25) + asks for OTP/UPI PIN (15) + tone = threat/deadline (10) = 25 + 25 + 25 + 15 + 10 = 100/100 -> 'Treat as fraudulent'. Second sample: VAAHAN sender (0) + official portal link (0) + no attachment (0) + payment on official portal (0) + neutral (0) = 0 -> 'Consistent with the advisory'. Third: other sender (15) + shortened link (25) + no APK (0) + no OTP (0) + threat (10) = 50 -> fraudulent. Self-test 31 Dec 2026: 17 of 17 assertions passed.",
+  "verified_against": "Node vm run of the page's own functions (scoreOf, bandFor) returned 0 / 25 / 50 / 100 with bands green / amber / red / red; the in-page selfTest printed 17 of 17 assertions passed; an independent Python sum of the same weights returned the same totals. Weights sum to 100 and no option exceeds its check weight.",
+  "self_contained": true,
+  "external_requests": [],
+  "sources": [
+    "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357160&lang=1&reg=3 (MoRTH advisory via PIB, 30 Dec 2026)",
+    "https://indianexpress.com/article/explained/e-challan-sms-fake-road-ministry-advisory-11027279/ (Indian Express explainer, 30 Dec 2026)",
+    "https://economictimes.indiatimes.com/industry/transportation/roadways/road-transport-ministry-warns-motorists-against-fake-traffic-challans-heres-how-to-identify-fraudulent-sms-payment-links/articleshow/137176138.cms (Economic Times, 30 Dec 2026)",
+    "https://www.ptinews.com/story/national/fake-traffic-challan-apk-scam-busted-uttarakhand-stf-arrests-youth-from-jharkhand/4410786 (PTI, Uttarakhand STF, 30 Dec 2026)",
+    "https://hindi.theprint.in/india/uttarakhand-cyber-fraud-network-busted-for-sending-fake-apk-files-in-the-name-of-traffic-challans-2/1114119/ (ThePrint Hindi / PTI, 30 Dec 2026)",
+    "https://www.thehindu.com/news/national/karnataka/minors-used-to-run-fake-mparivahan-cyber-fraud-network-three-arrested/article71786855.ece (The Hindu, 7 Dec 2026)",
+    "https://the420.in/nine-arrested-in-deoghar-as-fake-government-apps-fuel-nationwide-cyber-fraud/ (The420, 5 Dec 2026)"
+  ],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Dev rebuilds it in skmtools' own stack at /echallan-sms-verifier/, carries the WebApplication + FAQPage schema from spec.md section 7, links it from /audit/ and the skmtools tool index, and drops the noindex tag. Owner promotes; the agent never marks it Shipped.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes."
+}
