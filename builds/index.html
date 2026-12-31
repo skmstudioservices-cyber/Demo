@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>JEE Main 2027 Session 1 exam city travel board &mdash; the city on the slip, how far it is, and the time you must leave</h2><span class="pill">staging</span></div>
+      <p class="concept">NTA released the JEE Main 2027 Session 1 city intimation slip on 30 December 2026 &mdash; 14,20,542 candidates registered, exam days 20, 21, 22, 23, 24 and 28 January 2027, admit card 13 January 2027. The slip names the exam city and the date, not the centre. Pick your home city and the exam city on your slip: straight-line distance, road-time estimate, travel band and the leave-by clock for both shifts (examcentrenearme)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; SHIP NOW &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>examcentrenearme</code> &rarr; <code>/jee-main-2027-exam-city-travel-board/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-01 &middot; hard stop 2027-01-13 (admit card)</dd></div>
+        <div><dt>Computes</dt><dd>haversine d (R = 6371 km); road = d &times; 1.25; travel min = road &divide; 55 &times; 60; report-by = shift start &minus; 60; leave-by = report-by &minus; travel &minus; 60; band: &le;150 km local, &le;400 same-day long, &gt;400 overnight; overnight flag when leave-by &lt; 05:00</dd></div>
+        <div><dt>Sample</dt><dd>Patna &rarr; Ranchi, shift 1 (9:00 am): d 250.46 km; road 250.46 &times; 1.25 = 313.07 km; travel 313.07 &divide; 55 &times; 60 = 341.5 min; report-by 08:00; leave-by 08:00 &minus; 341.5 &minus; 60 = 01:18 the night before; band same-day long; shift 2 leave-by 07:18. Self-test 31 Dec 2026: 16 of 16 assertions passed</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/jee-main-2027-exam-city-travel-board/">Open build</a>
+        <a href="/builds/tools/jee-main-2027-exam-city-travel-board/spec.md">Spec</a>
+        <a href="/builds/tools/jee-main-2027-exam-city-travel-board/draft.md">Draft</a>
+        <a href="/builds/tools/jee-main-2027-exam-city-travel-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>226 clean days &mdash; Delhi&rsquo;s 2026 air in one table, 187 against 200 and 209, and the 6,205 AQI point-days between here and 170</h2><span class="pill">staging</span></div>
       <p class="concept">The Delhi government said on 29 December 2026 that Delhi recorded 226 clean air days in 2026 and that its average AQI fell to 187, from 200 in 2025 and 209 in 2024. CAQM&rsquo;s 30 November 2026 release puts the January&ndash;November average at 179 with 220 days at AQI 200 or below &mdash; a different measure, kept separate. The page holds both, the five-year table, and a calculator for what a target would take (airqualitynearme)</p>
       <dl>

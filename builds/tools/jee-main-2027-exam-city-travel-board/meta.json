@@ -1,0 +1,33 @@
+{
+  "slug": "jee-main-2027-exam-city-travel-board",
+  "title": "JEE Main 2027 Session 1 — exam city travel board: distance, travel band and leave-by clock",
+  "concept": "JEE Main 2027 Session 1 — the city-slip centre board, live from 30 December (examcentrenearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examcentrenearme",
+  "target_url_path": "/jee-main-2027-exam-city-travel-board/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "SHIP NOW",
+  "built": "2026-12-31",
+  "publish_by": "2027-01-01",
+  "hard_stop": "2027-01-13",
+  "source_trend": "https://indianexpress.com/article/education/jee-main-2027-city-intimation-slip-out-live-updates-session-1-download-link-jeemain-nta-nic-in-11026493/",
+  "source_date": "2026-12-30",
+  "formula": "haversine d = 6371 x 2 x atan2(sqrt(a), sqrt(1-a)), a = sin^2(dLat/2) + cos(lat1)cos(lat2)sin^2(dLon/2); road_km = d x 1.25; travel_min = road_km / 55 x 60; report_by = shift_start - 60 min; leave_by = report_by - travel_min - 60 min; band: d<=150 local, 150<d<=400 same-day long, d>400 overnight; overnight flag when leave_by < 05:00.",
+  "sample_run": "Patna (25.5983, 85.1351) to Ranchi (23.3513, 85.3076), Shift 1 (9:00 am), 20 Jan 2027. d = 250.46 km; road = 250.46 x 1.25 = 313.07 km; travel = 313.07 / 55 x 60 = 341.5 min (5h 42m); report-by = 09:00 - 60 = 08:00; leave-by = 08:00 - 341.5 - 60 = 01:18 the night before; band = same-day long (250.46 km); overnight flag = true. Shift 2 leave-by = 07:18. Self-test 31 Dec 2026: 16 of 16 assertions passed.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on examcentrenearme's Astro stack at /jee-main-2027-exam-city-travel-board/ using the design at designs/layouts/jee-main-2027-exam-city-travel-board/. Strip the noindex meta on the production copy only. Add WebApplication + FAQPage + BreadcrumbList schema from spec.md. Link in from the examcentrenearme home page, the AFCAT 01/2027 centre-distance page and the site footer; link out to /jee-main-2027-centre/<city>/ for the selected exam city (hotel and travel affiliate). Re-verify the six exam dates against the NTA notice. On 13 Jan 2027 (admit card day) refresh the centre rows and the leave-by defaults from the admit card. Keep the URL after Session 1 ends and re-point it at Session 2 (registration 5 Jan - 3 Feb 2027).",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/jee-main-2027-exam-city-travel-board/",
+  "design_url": "https://skm-lab.pages.dev/designs/layouts/jee-main-2027-exam-city-travel-board/",
+  "notion_card": "https://app.notion.com/p/431d732a925f81a79e54de8f0b697a15",
+  "repo_commit": "see tag build/jee-main-2027-exam-city-travel-board-2026-12-31",
+  "tag": "build/jee-main-2027-exam-city-travel-board-2026-12-31"
+}
