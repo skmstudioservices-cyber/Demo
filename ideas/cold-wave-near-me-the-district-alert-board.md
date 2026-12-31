@@ -4,6 +4,8 @@
 **Tier:** T3 · **Type:** New niche · **Pipeline status:** Draft · **Window when proposed:** 90 days
 **Notion card:** https://app.notion.com/426d732a925f81da9bbefcdbcf8a5456
 
+> **BUILT 31 December 2026** as `builds/tools/cold-wave-checker/` — the IMD criteria checker. Hub: https://skm-lab.pages.dev/builds/tools/cold-wave-checker/ . Design: `designs/layouts/cold-wave-checker/`. Notion card moved to In build, not Shipped. The record below is kept as the original brief.
+
 ## Where it would live
 
 NEW NICHE. Candidate domains, all to be checked at a registrar, none assumed available: coldwavenearme.in (clearest match to the query), sheetlaharnearme.in (Hindi-first, broader seasonal reach), coldalert.in (short, tool-shaped).
