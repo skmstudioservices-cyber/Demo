@@ -65,3 +65,8 @@ https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-fa
 ## Revival score
 
 2 — the arithmetic is fine and the framing is not. Revival only rises if it is rebuilt as a retrospective of past peak recoveries, which is a research project, not a page for this window.
+
+
+## Update 1 January 2027 06:04 IST — gold closed 2026 about 30% below the January peak in INR
+
+Gold closed 2026 near $3,570–3,584/oz spot vs the $5,602 January peak (about -17% in USD); India ~₹1.23 lakh/10g on 31 Dec vs ₹1,76,306 in January (about -7.5% in INR); MCX 24K opened ₹1,23,375 on 31 Dec; silver led the 31 Dec rebound, +5% above $42/oz (Financial Express, 31 Dec 2026). Fill the final-close column. Notion card refreshed: score 27→28, still WEAK — NEW NICHE, no host site.

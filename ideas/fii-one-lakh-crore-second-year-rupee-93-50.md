@@ -53,3 +53,8 @@ FII net outflow of more than Rs 1 lakh crore from Indian equities in 2026, a sec
 ## Risk
 
 Market data only, each figure dated. No forecast, no advice on when to buy or convert.
+
+
+## Update 1 January 2027 06:04 IST — the rupee closed at 93.46
+
+Rupee closed 2026 at 93.46/USD, annual loss about 4%, ninth consecutive losing year; intraday six-week low 93.9050; Nuvama 96–98 outlook (Financial Express, 31 Dec 2026). Replace the 93.50 placeholder with 93.46 and the -4% figure. Notion card refreshed: score 31→30, still PARK — NEW NICHE markets, no host site.

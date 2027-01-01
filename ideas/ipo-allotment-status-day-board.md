@@ -55,3 +55,8 @@ Reason: Revival 5: as a board it is thin and unmaintainable; as a four-step free
 - **Risk:** Financial-adjacent. Never imply an allotment outcome, never say 'apply now', never present it as investment advice. Say plainly that the registrar's own portal is the only authoritative source.
 - **Source trend:** https://www.48hrstrends.com/India (2026-12-05)
 - **Notion card:** https://app.notion.com/p/42dd732a925f81f182e0eaf3da445cac
+
+
+## Update 1 January 2027 06:04 IST — Conceptia Technologies allotment day
+
+Conceptia Technologies SME IPO: allotment 31 Dec 2026, refund and share credit 1 Jan 2027, listing NSE SME 4 Jan 2027; issue ₹21.07 crore at ₹81, lot 1,600, minimum ₹1,29,600; subscription about 965x overall (retail 1,078x, NII 1,479x) (Moneycontrol 31 Dec 2026; IPOwiz 31 Dec 2026; HDFC Sky 31 Dec 2026). 'conceptia technologies ipo allotment' was a Google Trends India rising query on 1 Jan 2027 (1,000+ searches, trends24 snapshot 04:27 IST). Notion card refreshed: score 26→24, still WEAK — NEW NICHE, no host site. Do not quote GMP as a promise.

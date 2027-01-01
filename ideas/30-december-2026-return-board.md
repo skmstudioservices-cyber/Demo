@@ -57,3 +57,8 @@ Money-adjacent. Returns only — no advice, no forecast. Every number with its s
 ## Revival score
 
 7 — the sourcing gap that held it down is closed: every 31 December 2026 close is now published and dated. Still parked for the same reason — no markets site — and the next edition's window is 31 December 2027.
+
+
+## Update 1 January 2027 06:04 IST — the 2026 numbers are final
+
+Final 2026 closes are in: Nifty -3.14% (25,309.90), Sensex -3.48% (82,249.19) (The Hindu, 31 Dec 2026); rupee 93.46, -4% for the year and a ninth straight losing year (Financial Express, 31 Dec 2026); gold about -17% in USD from the $5,602 January peak, India ~₹1.23 lakh/10g vs ₹1,76,306 peak (Financial Express, 31 Dec 2026); silver ~$42.81/oz on 31 Dec. Notion card refreshed: score 27→29, still PARK — no host site with a money page. Due 3 Jan 2027 if it ever gets a host.
