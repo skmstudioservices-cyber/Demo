@@ -1,0 +1,29 @@
+{
+  "slug": "epf-admin-charge-calculator",
+  "title": "EPF admin charge calculator — 0.50% of PF wages, a ₹500 floor, and the arrears back to 29 June 2026",
+  "concept": "The EPF admin charge calculator — 0.50% of PF wages, a ₹500 floor, and the arrears back to 29 June 2026 (skmtools)",
+  "status": "staging",
+  "target_site": "skmtools",
+  "target_url_path": "/epf-admin-charge-calculator/",
+  "tier": "T1",
+  "score": 37,
+  "verdict": "SHIP NOW",
+  "built": "2027-01-01",
+  "publish_by": "2027-01-04",
+  "hard_stop": "2027-01-15",
+  "source_trend": "https://www.business-standard.com/finance/personal-finance/govt-fixes-epf-admin-charges-at-0-50-new-rules-and-rs-500-fee-explained-126123000523_1.html",
+  "source_date": "2026-12-30",
+  "formula": "raw = 0.005 * PF_wages ; floor = 500 if functional else 75 (non-functional establishment with no contributory member) ; charge = max(raw, floor) ; floor_bites_by = max(0, floor - raw) ; annual = charge * 12 ; months = (year - 2026) * 12 + (month - 6) + 1 counting June 2026 as month 1 because S.O. 6992(E) applies 'with effect from 29th June, 2026' ; arrears = charge * months ; context rows: employer_12pct = 0.12 * PF_wages ; edli = 0.005 * PF_wages ; employer_total = 0.12 * PF_wages + 0.005 * PF_wages + charge",
+  "sample_run": "PF wages ₹3,00,000 a month, functional establishment, arrears to December 2026: raw = 0.005 × 3,00,000 = ₹1,500; floor ₹500; charge = max(1,500, 500) = ₹1,500 (the percentage sets it, floor bites by ₹0); annual = 1,500 × 12 = ₹18,000; months = (2026−2026)×12 + (12−6) + 1 = 7; arrears = 1,500 × 7 = ₹10,500; employer 12% = ₹36,000; EDLI 0.50% = ₹1,500; employer-side total = ₹39,000. Second sample — ₹80,000 functional to December 2026: raw = ₹400, floor ₹500, charge ₹500 (floor bites by ₹100), months 7, arrears ₹3,500. Self-test 1 Jan 2027: 16 of 16 assertions passed (Node), including the four published examples ₹50,000→₹500, ₹80,000→₹500, ₹2,00,000→₹1,000, ₹3,00,000→₹1,500, the ₹1,00,000 crossover, the ₹0-wage case, the ₹75 non-functional floor and the month count.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as an inline island on skmtools /epf-admin-charge-calculator/, keep the register-grid tokens (designs/layouts/epf-admin-charge-calculator/), take title, meta and the three JSON-LD blocks from spec.md, strip noindex on the production copy only, add the reciprocal link from builds/tools/epf-25000-ceiling-calculator/ and from every existing salary/tax tool page, and re-date the page if the rate or either floor changes.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/epf-admin-charge-calculator/"
+}

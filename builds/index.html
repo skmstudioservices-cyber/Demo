@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>What 0.50% of your PF wage bill is &mdash; and the seven months of arrears behind it</h2><span class="pill">staging</span></div>
+      <p class="concept">The Ministry of Labour and Employment fixed EPF administrative charges at 0.50% of wages, with a &#8377;500 monthly floor (&#8377;75 for a non-functional establishment), with effect from 29 June 2026 &mdash; S.O. 6992(E) dated 28 December 2026, gazetted 29 December 2026 (Business Standard, 30 Dec 2026; Gazette ID CG-DL-E-29122026-279129). Enter your monthly PF wage bill and the page prints the charge, whether the floor or the percentage is doing the work, the month-by-month register back to 29 June 2026, and the employer's whole EPFO bill beside it. (skmtools)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T1 &middot; SHIP NOW &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>skmtools</code> &rarr; <code>/epf-admin-charge-calculator/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-04 &middot; hard stop 2027-01-15</dd></div>
+        <div><dt>Computes</dt><dd>raw = 0.005 &times; PF wages &middot; floor = &#8377;500 functional, &#8377;75 non-functional with no contributory member &middot; charge = max(raw, floor) &middot; months = (year &minus; 2026) &times; 12 + (month &minus; 6) + 1 &middot; arrears = charge &times; months &middot; context: employer 12% = 0.12 &times; wages, EDLI 0.50% = 0.005 &times; wages</dd></div>
+        <div><dt>Sample</dt><dd>PF wages &#8377;3,00,000 a month, functional, arrears to December 2026: 0.50% &times; 3,00,000 = &#8377;1,500 &middot; floor &#8377;500 &middot; charge = max(1,500, 500) = &#8377;1,500 &middot; months = 0 &times; 12 + 6 + 1 = 7 &middot; arrears = 1,500 &times; 7 = &#8377;10,500 &middot; employer 12% &#8377;36,000 + EDLI &#8377;1,500 + admin &#8377;1,500 = &#8377;39,000. Second sample &#8377;80,000: 0.50% = &#8377;400, floor bites by &#8377;100, charge &#8377;500, arrears &#8377;3,500. Reproduces the published examples &#8377;50,000&rarr;&#8377;500, &#8377;2,00,000&rarr;&#8377;1,000, &#8377;3,00,000&rarr;&#8377;1,500. Self-test 16/16, 1 Jan 2027</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/epf-admin-charge-calculator/">Open build</a>
+        <a href="/builds/tools/epf-admin-charge-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/epf-admin-charge-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/epf-admin-charge-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Eight HSSC advertisements, 10,983 posts, and the three other totals</h2><span class="pill">staging</span></div>
       <p class="concept">HSSC released Advertisement Nos. 01/2027 to 08/2027 on 1 January 2027 for 10,983 Group C posts (Adda247, 1 Jan 2027; NDTV India, 1 Jan 2027) &mdash; and the same morning CareerPower printed 9,513 across seven advertisements, Testbook 11,357 across nine, Jagran Josh 11,317. Tick the advertisements you are counting and the page prints your total, the shortlist seats at ten times the posts, the gap to each published figure, and the days left to 23 January 2027. (examstatus)</p>
       <dl>

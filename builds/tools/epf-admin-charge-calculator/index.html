@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EPF Admin Charge Calculator, 0.50% and the ₹500 Floor | What Your Establishment Pays</title>
+<meta name="description" content="From 29 June 2026 an employer pays EPF administrative charges of 0.50% of PF wages, at least ₹500 a month (₹75 for a non-functional establishment). Enter your monthly PF wage bill to get the charge, the floor, and the arrears back to June 2026.">
+<style>
+:root{
+  --paper:#eceff4; --sheet:#ffffff; --sheet-2:#f5f7fa; --ink:#16202b; --dim:#5b6775;
+  --rule:#d3dae3; --rule-2:#aab6c4; --accent:#0e6b5f; --accent-soft:#ddf0ec;
+  --ok:#1e6b4a; --warn:#8a6a17;
+  --mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans","Segoe UI",Candara,system-ui,sans-serif;
+  --display:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0b1116;--sheet:#111a20;--sheet-2:#16222a;--ink:#e6eef3;--dim:#8fa1ad;
+        --rule:#1f2d36;--rule-2:#2f4049;--accent:#4fb9a4;--accent-soft:#123029;--ok:#6fb894;--warn:#d9b45e;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to bottom,var(--rule) 1px,transparent 1px);
+  background-size:28px 28px;background-position:-1px -1px;
+}
+@media (prefers-color-scheme:dark){ body{background-image:none} }
+.wrap{max-width:920px;margin:0 auto;padding:30px 18px 90px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:24px 26px}
+header.sheet{border-top:3px solid var(--accent);padding-top:22px}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font:700 clamp(27px,4.6vw,40px)/1.1 var(--display);letter-spacing:-.015em;margin:0 0 12px}
+h1 .n{color:var(--accent);font-family:var(--mono);font-weight:700;letter-spacing:-.04em}
+.sub{color:var(--dim);margin:0;max-width:66ch;font-size:16.5px}
+.stamp{float:right;border:1.5px solid var(--accent);color:var(--accent);font:700 10px/1.35 var(--mono);
+  letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:2px;transform:rotate(-3deg);
+  margin:2px 0 12px 16px;text-align:center;opacity:.92}
+@media (max-width:560px){.stamp{float:none;display:inline-block;transform:none;margin:0 0 14px}}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;border-top:1px solid var(--rule-2)}
+.facts div{padding:13px 14px 2px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:700 21px/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+@media (max-width:700px){.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+
+h2{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+   margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+
+.calc{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:18px}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel.out{background:var(--sheet-2);border-color:var(--rule-2)}
+.field{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dotted var(--rule-2)}
+.field:last-of-type{border-bottom:0}
+.field label{font:600 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.field input[type=number]{width:160px;text-align:right;background:transparent;border:0;border-bottom:1.5px solid var(--rule-2);
+  color:var(--ink);font:700 22px/1.1 var(--mono);font-variant-numeric:tabular-nums;padding:2px 0}
+.field input[type=number]:focus{outline:0;border-bottom-color:var(--accent)}
+.field select{font:600 13.5px/1.2 var(--sans);background:var(--sheet-2);color:var(--ink);border:1px solid var(--rule);border-radius:2px;padding:7px 9px;max-width:210px}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+
+.hero{padding:2px 0 14px;border-bottom:1px solid var(--rule-2)}
+.hero .lbl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hero .big{font:700 clamp(40px,8vw,62px)/1 var(--mono);letter-spacing:-.045em;color:var(--accent);
+  font-variant-numeric:tabular-nums;margin-top:6px}
+.hero .big small{font:600 15px/1 var(--sans);letter-spacing:0;color:var(--dim)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border-bottom:0}
+.row em{font-style:normal;color:var(--dim);font-size:14px}
+.row b{font:700 17px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row b.up{color:var(--accent)}
+.workline{margin:12px 0 0;padding:11px 13px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+  background:var(--sheet);font:13px/1.65 var(--mono);color:var(--dim);overflow-wrap:anywhere}
+.workline b{color:var(--ink);font-weight:700}
+.verdict{margin:12px 0 0;font-size:14.5px;color:var(--dim)}
+.verdict strong{color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;background:var(--sheet);font-size:14px}
+th,td{padding:9px 11px;border:1px solid var(--rule);text-align:left;vertical-align:top}
+thead th{background:var(--sheet-2);font:600 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.mark td{background:var(--accent-soft)}
+tr.tot td{font-weight:700;border-top:1.5px solid var(--rule-2)}
+.tw{overflow-x:auto;margin:12px 0 0}
+
+details{border:1px solid var(--rule);border-radius:3px;background:var(--sheet);margin-bottom:8px;padding:0 14px}
+summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;gap:9px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--accent);font:700 15px/1 var(--mono)}
+details[open] summary::before{content:"–"}
+details p{margin:0 0 13px;color:var(--dim);font-size:14.5px}
+details p b{color:var(--ink)}
+
+.src{font-size:13.5px;color:var(--dim);margin:0 0 8px}
+.src a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--rule-2);overflow-wrap:anywhere}
+code{font:12.5px/1.5 var(--mono);background:var(--accent-soft);padding:1px 5px;border-radius:2px}
+footer{margin-top:30px;border-top:1px solid var(--rule-2);padding-top:16px;color:var(--dim);font-size:13px}
+.selftest{font:600 10.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="sheet">
+  <div class="stamp">S.O. 6992(E)<br>w.e.f. 29 Jun 2026</div>
+  <p class="kicker">skmtools · EPF administrative charges, 29 June 2026 onwards</p>
+  <h1>What <span class="n">0.50%</span> of your PF wage bill is — and the seven months of arrears behind it</h1>
+  <p class="sub">The Ministry of Labour and Employment fixed EPF administrative charges at 0.50% of wages, with a ₹500 monthly floor (₹75 for a non-functional establishment), with effect from 29 June 2026. Enter your monthly PF wages and this page prints the charge, whether the floor or the percentage is doing the work, and the arrears the retrospective date creates.</p>
+  <div class="facts">
+    <div><b>0.50%</b><span>of wages, per month</span></div>
+    <div><b>₹500</b><span>monthly floor, per establishment</span></div>
+    <div><b>₹75</b><span>floor, non-functional, no contributory member</span></div>
+    <div><b>29 Jun 2026</b><span>the date it applies from</span></div>
+  </div>
+</header>
+
+<div class="calc">
+  <section class="panel">
+    <h2 style="margin-top:0">Your numbers</h2>
+    <div class="field">
+      <label for="wages">PF wages for the month (₹)</label>
+      <input id="wages" type="number" min="0" step="1000" value="300000" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="kind">Establishment</label>
+      <select id="kind">
+        <option value="fn" selected>Functional — has contributory members</option>
+        <option value="nf">Non-functional — no contributory member</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tomonth">Arrears counted to</label>
+      <select id="tomonth">
+        <option value="2026-06">June 2026</option>
+        <option value="2026-07">July 2026</option>
+        <option value="2026-08">August 2026</option>
+        <option value="2026-09">September 2026</option>
+        <option value="2026-10">October 2026</option>
+        <option value="2026-11">November 2026</option>
+        <option value="2026-12" selected>December 2026</option>
+        <option value="2027-01">January 2027</option>
+        <option value="2027-02">February 2027</option>
+        <option value="2027-03">March 2027</option>
+      </select>
+    </div>
+    <p class="hint">PF wages are the wages on which provident fund is computed for the month — one establishment's whole wage bill, not one employee's salary. Nothing you type leaves this page.</p>
+  </section>
+
+  <section class="panel out" aria-live="polite">
+    <div class="hero">
+      <div class="lbl">Administrative charges, this month</div>
+      <div class="big" id="hero">₹1,500</div>
+    </div>
+    <div class="row"><em>0.50% × PF wages</em><b id="raw">₹1,500</b></div>
+    <div class="row"><em>Floor for this establishment</em><b id="floor">₹500</b></div>
+    <div class="row"><em>Floor bites by</em><b id="bites">₹0</b></div>
+    <div class="row"><em>Twelve months at this wage bill</em><b id="annual">₹18,000</b></div>
+    <div class="row"><em>Months from 29 Jun 2026 to the month chosen</em><b id="months">7</b></div>
+    <div class="row"><em>Arrears over those months</em><b id="arrears" class="up">₹10,500</b></div>
+    <div class="workline" id="workline"></div>
+    <p class="verdict" id="verdict"></p>
+  </section>
+</div>
+
+<h2>Your employer's whole monthly EPFO bill, for context</h2>
+<div class="tw"><table id="bill">
+  <thead><tr><th>Head</th><th class="n">Rate on PF wages</th><th class="n">This month</th></tr></thead>
+  <tbody>
+    <tr><td>Employer provident fund contribution — 8.33% EPS + 3.67% EPF</td><td class="n">12%</td><td class="n" id="c12">₹36,000</td></tr>
+    <tr><td>Employees' Deposit Linked Insurance</td><td class="n">0.50%</td><td class="n" id="cedli">₹1,500</td></tr>
+    <tr class="mark"><td>Administrative charges (this page)</td><td class="n">0.50%, min ₹500</td><td class="n" id="cadmin">₹1,500</td></tr>
+    <tr class="tot"><td>Total employer-side EPFO outgo</td><td class="n">13%</td><td class="n" id="ctotal">₹39,000</td></tr>
+  </tbody>
+</table></div>
+<p class="hint">The employee's own 12% is not in this table — it is deducted from wages and is unchanged by S.O. 6992(E) (Business Standard, 30 December 2026).</p>
+
+<h2>The arrears register — one row per month since 29 June 2026</h2>
+<div class="tw"><table id="ledger">
+  <thead><tr><th>Month</th><th class="n">Charge</th><th class="n">Running total</th></tr></thead>
+  <tbody id="ledgerbody"></tbody>
+</table></div>
+<p class="hint">Each month carries the same monthly charge at this wage bill. The notification sets the charge "with effect from 29th June, 2026" and states no due date, no interest and no penalty — the register is the arithmetic, not a demand.</p>
+
+<h2>Check the calculator against the published examples</h2>
+<div class="tw"><table>
+  <thead><tr><th>PF wages for the month</th><th class="n">0.50%</th><th class="n">Charge payable</th><th>Published by</th></tr></thead>
+  <tbody>
+    <tr><td>₹50,000</td><td class="n">₹250</td><td class="n">₹500 — floor applies</td><td>corplawupdates, 29 Dec 2026</td></tr>
+    <tr><td>₹80,000</td><td class="n">₹400</td><td class="n">₹500 — floor applies</td><td>leapbusiness, 29 Dec 2026</td></tr>
+    <tr><td>₹2,00,000</td><td class="n">₹1,000</td><td class="n">₹1,000</td><td>corplawupdates, 29 Dec 2026</td></tr>
+    <tr class="mark"><td>₹3,00,000</td><td class="n">₹1,500</td><td class="n">₹1,500</td><td>NDTV India, 29 Dec 2026</td></tr>
+    <tr><td>Non-functional, no contributory member</td><td class="n">—</td><td class="n">₹75</td><td>S.O. 6992(E), 28 Dec 2026</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Questions the notification leaves you with</h2>
+<details><summary>Is this a new charge, or the same one under a new scheme?</summary>
+<p>The rate is not a fresh increase. 0.50% with a ₹500 monthly floor was already the position under S.O. 2011(E) dated 21 May 2018. What S.O. 6992(E) does is fix the same charge under the <b>Employees' Provident Funds Scheme, 2026</b>, which came into force on 29 June 2026 under the Code on Social Security, 2020 — and it supersedes the 2018 notification. (CalcGuru, 31 Dec 2026; Business Standard, 30 Dec 2026)</p></details>
+<details><summary>Why does the notification say 29 June 2026 when it was published on 29 December 2026?</summary>
+<p>Because the 2026 Scheme itself started on 29 June 2026, and the charge is fixed under that Scheme. The notification is dated 28 December 2026 and published in the Gazette on 29 December 2026, but it applies "with effect from 29th June, 2026". That gap is what creates a reconciliation exercise for June to December 2026 rather than a fresh start in December. (S.O. 6992(E), 28 Dec 2026; Business Standard, 30 Dec 2026)</p></details>
+<details><summary>Is the ₹500 a month per employee or per establishment?</summary>
+<p>Per establishment. The notification reads "a minimum sum of seventy-five rupees per month for every non-functional establishment having no contributory member and five hundred rupees per month per establishment for other establishments". One establishment with 200 members and a ₹3,00,000 wage bill pays ₹1,500 — not ₹500 × 200. (S.O. 6992(E), 28 Dec 2026)</p></details>
+<details><summary>Does this come out of my salary?</summary>
+<p>No. Administrative charges are an employer-side statutory payment to the EPFO. Business Standard (30 December 2026) states the notification does not change the employee's mandatory provident fund contribution or the employer's regular PF contribution, and employees will see no direct reduction in take-home pay or PF balance from it. If your December payslip moved, the reason is elsewhere — the EPF wage ceiling went from ₹15,000 to ₹25,000 on 17 September 2026 under S.O. 5109(E).</p></details>
+<details><summary>What if my establishment has no contributing member this month?</summary>
+<p>The floor drops to ₹75 a month, and only for a non-functional establishment that has no contributory member. A running establishment that happens to have paid nothing this month does not get the ₹75 floor — it stays on the ₹500 floor. (S.O. 6992(E), 28 Dec 2026)</p></details>
+<details><summary>Does the notification say when to pay, or what happens if I do not?</summary>
+<p>No. S.O. 6992(E) fixes a rate and two minima and says nothing about a due date, interest or penalty. Anyone who tells you it does is reading something into the text. For how a June-to-December shortfall is regularised through the monthly return, take it to your accountant or to the EPFO — this page does arithmetic only.</p></details>
+
+<h2>Method and sources</h2>
+<p class="src"><b>The formula.</b> <code>charge = max(0.005 × PF wages, floor)</code>, where <code>floor</code> is ₹500 for a functional establishment and ₹75 for a non-functional establishment with no contributory member. <code>months = (year − 2026) × 12 + (month − 6) + 1</code>, counting June 2026 as month one because the notification applies "with effect from 29th June, 2026". <code>arrears = charge × months</code>. Context rows: employer contribution <code>0.12 × wages</code>, EDLI <code>0.005 × wages</code>, total <code>0.12 + 0.005 + charge</code>.</p>
+<p class="src">Ministry of Labour and Employment, <b>S.O. 6992(E) dated 28 December 2026</b>, Gazette of India Extraordinary Part II Section 3 Sub-section (ii), published 29 December 2026 — <a href="https://gazettetracker.com/g/CG-DL-E-29122026-279129">full text, Gazette ID CG-DL-E-29122026-279129</a>.</p>
+<p class="src">Business Standard, <a href="https://www.business-standard.com/finance/personal-finance/govt-fixes-epf-admin-charges-at-0-50-new-rules-and-rs-500-fee-explained-126123000523_1.html">"Govt fixes EPF admin charges at 0.50%: New rules and Rs 500 fee explained"</a>, 30 December 2026.</p>
+<p class="src">corplawupdates, <a href="https://www.corplawupdates.in/updates/epf-administrative-charges-so-6992-2026-scheme">"EPF Administrative Charges 0.50%, Min ₹500: S.O. 6992(E)"</a>, 29 December 2026 — the ₹50,000 and ₹2,00,000 worked examples.</p>
+<p class="src">leapbusiness, <a href="https://www.leapbusiness.in/notifications/epf-administrative-charges-2026/">"EPF Admin Charges 2026: 0.50%, Minimum Rs 500"</a>, 29 December 2026 — the ₹80,000 worked example.</p>
+<p class="src">CalcGuru, <a href="https://calcguru.in/tax-updates/epf-administrative-charges-0-50-percent-epf-scheme-2026/">"EPF admin charges fixed at 0.50% under the 2026 Scheme, Rs. 500 minimum"</a>, 31 December 2026 — that the rate and both minima are unchanged from the 1952 Scheme and only the legal basis moved.</p>
+<p class="src">Contribution rates (12% employer, split 8.33% EPS and 3.67% EPF; 0.50% EDLI): EPFO FAQ contribution table, as reproduced in the skmtools EPF ₹25,000 ceiling calculator, 30 December 2026. EPF wage ceiling ₹25,000 from 17 September 2026, S.O. 5109(E).</p>
+
+<footer>
+  <p class="selftest" id="selftest">self-test running…</p>
+  <p>Arithmetic only — not financial or compliance advice. Administrative charges are paid by the employer and are not deducted from employee wages. Every figure on this page carries the notification it came from and the date it was read. Read on 1 January 2027.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var RATE = 0.005, FLOOR_FN = 500, FLOOR_NF = 75;
+  var MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  function compute(wages, kind, toYear, toMonth){
+    var raw = RATE * wages;
+    var floor = kind === "nf" ? FLOOR_NF : FLOOR_FN;
+    var charge = Math.max(raw, floor);
+    var months = (toYear - 2026) * 12 + (toMonth - 6) + 1;
+    return {
+      raw: raw, floor: floor, charge: charge,
+      floorBites: raw < floor, bitesBy: Math.max(0, floor - raw),
+      annual: charge * 12, months: months, arrears: charge * months,
+      c12: 0.12 * wages, edli: 0.005 * wages, total: 0.12 * wages + 0.005 * wages + charge
+    };
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  function render(){
+    var wages = Math.max(0, Number($("wages").value) || 0);
+    var kind = $("kind").value;
+    var ym = $("tomonth").value.split("-");
+    var toYear = Number(ym[0]), toMonth = Number(ym[1]);
+    var r = compute(wages, kind, toYear, toMonth);
+
+    $("hero").textContent = inr(r.charge);
+    $("raw").textContent = inr(r.raw);
+    $("floor").textContent = inr(r.floor);
+    $("bites").textContent = inr(r.bitesBy);
+    $("annual").textContent = inr(r.annual);
+    $("months").textContent = r.months;
+    $("arrears").textContent = inr(r.arrears);
+    $("c12").textContent = inr(r.c12);
+    $("cedli").textContent = inr(r.edli);
+    $("cadmin").textContent = inr(r.charge);
+    $("ctotal").textContent = inr(r.total);
+
+    $("workline").innerHTML =
+      "0.50% × " + inr(wages) + " = " + inr(r.raw) + " · floor " + inr(r.floor) +
+      " · charge = max(" + inr(r.raw) + ", " + inr(r.floor) + ") = <b>" + inr(r.charge) + "</b>" +
+      " · " + r.months + " month" + (r.months === 1 ? "" : "s") + " × " + inr(r.charge) + " = <b>" + inr(r.arrears) + "</b>" +
+      " · 12% employer = " + inr(r.c12) + " · 0.50% EDLI = " + inr(r.edli);
+
+    var v;
+    if (kind === "nf") {
+      v = "A non-functional establishment with no contributory member pays the ₹75 monthly minimum, and " + inr(r.raw) + " of 0.50% is " + (r.floorBites ? "below it, so the floor sets the charge at ₹75." : "above it, so the percentage sets the charge.");
+    } else if (wages < 100000) {
+      v = "At " + inr(wages) + " of PF wages, 0.50% is " + inr(r.raw) + " — under the ₹500 floor, so the floor sets the charge at ₹500. The floor costs you " + inr(r.bitesBy) + " a month more than the percentage would.";
+    } else {
+      v = "At " + inr(wages) + " of PF wages, 0.50% is " + inr(r.raw) + " — above the ₹500 floor, so the percentage sets the charge. The floor stops mattering once the monthly wage bill crosses ₹1,00,000.";
+    }
+    $("verdict").innerHTML = "<strong>Reading:</strong> " + v;
+
+    var body = $("ledgerbody"), html = "", running = 0, y = 2026, m = 6;
+    while (y * 12 + m <= toYear * 12 + toMonth) {
+      running += r.charge;
+      html += "<tr><td>" + MONTH_NAMES[m - 1] + " " + y + "</td><td class='n'>" + inr(r.charge) + "</td><td class='n'>" + inr(running) + "</td></tr>";
+      m++; if (m > 12) { m = 1; y++; }
+    }
+    html += "<tr class='tot'><td>" + r.months + " month" + (r.months === 1 ? "" : "s") + " from 29 June 2026</td><td class='n'>—</td><td class='n'>" + inr(r.arrears) + "</td></tr>";
+    body.innerHTML = html;
+  }
+
+  function selfTest(){
+    var t = [
+      ["₹50,000 functional → floor sets the charge at ₹500", compute(50000, "fn", 2026, 12).charge === 500],
+      ["₹80,000 functional → 0.50% is ₹400, charge ₹500", compute(80000, "fn", 2026, 12).charge === 500],
+      ["₹2,00,000 functional → charge ₹1,000", compute(200000, "fn", 2026, 12).charge === 1000],
+      ["₹3,00,000 functional → charge ₹1,500 (NDTV India, 29 Dec 2026)", compute(300000, "fn", 2026, 12).charge === 1500],
+      ["₹1,00,000 functional → 0.50% exactly meets the floor, charge ₹500", compute(100000, "fn", 2026, 12).charge === 500],
+      ["₹0 wages, functional → the ₹500 minimum still applies", compute(0, "fn", 2026, 12).charge === 500],
+      ["₹10,000 non-functional → 0.50% is ₹50, floor ₹75 applies", compute(10000, "nf", 2026, 12).charge === 75],
+      ["₹3,00,000 non-functional → 0.50% of ₹1,500 beats the ₹75 floor", compute(300000, "nf", 2026, 12).charge === 1500],
+      ["June 2026 counts as one month from 29 June 2026", compute(300000, "fn", 2026, 6).months === 1],
+      ["29 June 2026 to December 2026 inclusive is seven months", compute(300000, "fn", 2026, 12).months === 7],
+      ["₹3,00,000 for seven months is ₹10,500 of arrears", compute(300000, "fn", 2026, 12).arrears === 10500],
+      ["₹3,00,000 to January 2027 inclusive is eight months, ₹12,000", compute(300000, "fn", 2027, 1).arrears === 12000],
+      ["Employer 12% on ₹3,00,000 is ₹36,000", compute(300000, "fn", 2026, 12).c12 === 36000],
+      ["EDLI 0.50% on ₹3,00,000 is ₹1,500", compute(300000, "fn", 2026, 12).edli === 1500],
+      ["Employer-side total on ₹3,00,000 is ₹39,000", compute(300000, "fn", 2026, 12).total === 39000],
+      ["Floor bites by ₹100 at ₹80,000", compute(80000, "fn", 2026, 12).bitesBy === 100]
+    ];
+    var passed = 0, fails = [];
+    for (var i = 0; i < t.length; i++) { if (t[i][1]) { passed++; } else { fails.push(t[i][0]); } }
+    var el = $("selftest");
+    el.textContent = "self-test " + passed + "/" + t.length + " passed · 1 Jan 2027";
+    el.style.color = passed === t.length ? "var(--ok)" : "var(--warn)";
+    if (fails.length) { console.warn("self-test failures:", fails); }
+    return passed;
+  }
+
+  ["wages","kind","tomonth"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+  selfTest();
+})();
+</script>
+</body>
+</html>

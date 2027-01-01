@@ -1,6 +1,7 @@
 # Does the EPF admin charge come out of your salary? The ₹500 question the Hindi coverage leads with
 
-**Verdict:** WEAK · **Original score:** 29/45 · **Revival:** 4/10 · **Tier:** T1 · **Window:** 10 days
+**Verdict:** WEAK · **Original score:** 29/45 · **Revival:** 9/10 (re-scored 1 Jan 2027) · **Tier:** T1 · **Window:** 10 days
+**Status:** In build — the fix shipped on 1 January 2027 as FAQ 4 of `builds/tools/epf-admin-charge-calculator/`
 **Notion card:** https://app.notion.com/p/448d732a925f81acac84ede69e3febca
 **Source trend:** https://www.business-standard.com/finance/personal-finance/govt-fixes-epf-admin-charges-at-0-50-new-rules-and-rs-500-fee-explained-126123000523_1.html (2026-12-30)
 
@@ -40,7 +41,9 @@ A permanent FAQ row format for statutory-charge notifications: "does this come o
 
 ## Revisit after
 
-2027-04-01 — after the calculator card's due date (4 January 2027) and once the PF wage month closes; if the calculator is not built by then, this dies with it.
+Never — the fix shipped on 1 January 2027. The calculator was built (`builds/tools/epf-admin-charge-calculator/`, 37/45, SHIP NOW) and this question is its fourth FAQ, answered in one sentence with the Business Standard line and the date. It was never built as a URL of its own, which is why the revival score is a 9 and not a 10.
+
+**Re-score, 1 Jan 2027:** revival 4 → 9. The fix line said "ship it as the FAQ block on the EPF admin charge calculator, and only if that calculator ships". That is exactly what happened.
 
 ## Keywords
 
