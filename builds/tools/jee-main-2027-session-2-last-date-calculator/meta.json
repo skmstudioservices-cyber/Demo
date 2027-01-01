@@ -1,0 +1,32 @@
+{
+  "slug": "jee-main-2027-session-2-last-date-calculator",
+  "title": "JEE Main 2027 Session 2 — last date, days left and form fee ledger",
+  "concept": "JEE Main 2027 Session 2 applications, 5 January to 3 February — the last-date calculator (examstatus)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/jee-main-2027-session-2-last-date/",
+  "tier": "T2",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2027-01-02",
+  "publish_by": "2027-01-04",
+  "hard_stop": "2027-02-03",
+  "source_trend": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf",
+  "source_date": "2026-10-24",
+  "formula": "base = FEE[centre][papers][category][gender] from the NTA JEE (Main) 2027 bulletin p.6 fee table; late = 500 if 2027-02-04 <= as_of <= 2027-02-07 else 0; payable = base + late; phase = before (<5 Jan) / open (5 Jan-3 Feb) / late (4-7 Feb) / correction (8-10 Feb) / closed (>10 Feb); days(m,a) = (date(m) - date(a)) / 86,400,000 in IST.",
+  "sample_run": "As of 2027-01-02, General, male, one paper, centre in India: base = FEE[in][one][general][male] = 1000; late = 0 (2 Jan is outside 4-7 Feb); payable = 1000 + 0 = Rs 1,000; phase = before; days to open = 5 Jan - 2 Jan = 3; days to close = 3 Feb - 2 Jan = 32; days to first exam day = 2 Apr - 2 Jan = 90. Second sample: Gen-EWS/OBC-NCL male, two or more papers, India, as of 2027-02-05: base = 2000, late = 500, payable = Rs 2,500, phase = late, days left = 7 Feb - 5 Feb = 2. Weights: category General 1.00 / Gen-EWS-OBC-NCL 0.90 / SC-ST-PwD 0.50; female 0.80 x male for General-EWS-OBC, 1.00 for SC-ST-PwD; two or more papers 2.00 x one paper (Gen-EWS-OBC-NCL male 2.22 x); centre outside India 5.00 x (Gen-EWS-OBC-NCL male 4.50 x); late fee flat +500. Self-test 30 of 30 assertions passed on load, 2 Jan 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild on examstatus's own stack at /jee-main-2027-session-2-last-date/ using the design at designs/layouts/jee-main-2027-session-2-last-date/. Strip the noindex meta on the production copy only. Add WebApplication + FAQPage + BreadcrumbList schema from spec.md. Link in from the examstatus home page, the JEE Main Session 1 page and the application-status pages; link out to the examcentrenearme JEE Main centre page when the city slip lands on 12 March 2027. Re-check the seven dates and the fee table against the bulletin (24 Oct 2026) and any NTA Session 2 public notice before publishing. After 3 Feb 2027 the page flips to the late window and after 10 Feb to closed - keep the URL and re-point it at Session 1 2028 when NTA announces it.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/jee-main-2027-session-2-last-date-calculator/",
+  "design_url": "https://skm-lab.pages.dev/designs/layouts/jee-main-2027-session-2-last-date-calculator/",
+  "notion_card": "https://app.notion.com/p/425d732a925f811d8ac9cde74f3d9801",
+  "tag": "build/jee-main-2027-session-2-last-date-calculator-2027-01-02"
+}

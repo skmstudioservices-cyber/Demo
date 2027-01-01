@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>JEE Main 2027 Session 2 &mdash; the last date, the days left and what the form costs</h2><span class="pill">staging</span></div>
+      <p class="concept">NTA's JEE (Main) 2027 Information Bulletin (24 October 2026, p.5) puts the Session 2 application window at 5 January to 3 February 2027, 11:50 pm IST, with a late window of 4&ndash;7 February (+&#8377;500 flat), corrections 8&ndash;10 February and the exam on 2&ndash;7 April 2027. Set an as-of date, category, gender, papers and centre: the page prints the days left to each of the seven milestones and the exact fee from the bulletin's p.6 table, with the arithmetic written out. (examstatus)</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; BUILD NEXT &middot; 37/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/jee-main-2027-session-2-last-date/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-04 &middot; hard stop 2027-02-03</dd></div>
+        <div><dt>Computes</dt><dd>base = FEE[centre][papers][category][gender] &middot; late = &#8377;500 if 2027-02-04 &le; as_of &le; 2027-02-07 else 0 &middot; payable = base + late &middot; phase = before / open / late / correction / closed &middot; days = (milestone date &minus; as_of) &divide; 86,400,000</dd></div>
+        <div><dt>Sample</dt><dd>2 Jan 2027, General male, one paper, centre in India: base &#8377;1,000 + late &#8377;0 = &#8377;1,000 &middot; opens in 3 days &middot; closes in 32 days &middot; first exam day in 90 days. Second sample 5 Feb 2027, Gen-EWS/OBC-NCL male, two papers, India: 2,000 + 500 = &#8377;2,500, 2 days left in the late window. Self-test 30/30, 2 Jan 2027</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/jee-main-2027-session-2-last-date-calculator/">Open build</a>
+        <a href="/builds/tools/jee-main-2027-session-2-last-date-calculator/spec.md">Spec</a>
+        <a href="/builds/tools/jee-main-2027-session-2-last-date-calculator/draft.md">Draft</a>
+        <a href="/builds/tools/jee-main-2027-session-2-last-date-calculator/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>What 0.50% of your PF wage bill is &mdash; and the seven months of arrears behind it</h2><span class="pill">staging</span></div>
       <p class="concept">The Ministry of Labour and Employment fixed EPF administrative charges at 0.50% of wages, with a &#8377;500 monthly floor (&#8377;75 for a non-functional establishment), with effect from 29 June 2026 &mdash; S.O. 6992(E) dated 28 December 2026, gazetted 29 December 2026 (Business Standard, 30 Dec 2026; Gazette ID CG-DL-E-29122026-279129). Enter your monthly PF wage bill and the page prints the charge, whether the floor or the percentage is doing the work, the month-by-month register back to 29 June 2026, and the employer's whole EPFO bill beside it. (skmtools)</p>
       <dl>

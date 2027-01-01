@@ -57,3 +57,7 @@ Arithmetic only. Written against an assumed pass-through, which is why it must n
 ## Revival score
 
 7 — card PARK at 40/45, T0, Portfolio asset, window 10 days. Host skmtools; the fix is the data pull, not a new idea. Re-scored 1 Jan 2027 by the monthly review rule; the sweep that filed the card did not score it.
+
+---
+
+**Re-checked 2 January 2027 (build run):** the T0 window (10 days from the 4 December 2026 RBI decision) closed on 14 December 2026, so the card was skipped as the highest-scored Draft and the next eligible card — JEE Main 2027 Session 2 last-date calculator, 37/45, due 2 January 2027 — was built instead. No record change: revival stays 7, revisit stays 2027-02-10 (next repo decision).

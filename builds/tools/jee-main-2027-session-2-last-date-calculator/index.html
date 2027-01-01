@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JEE Main 2027 Session 2 Last Date | Days Left and Form Fee Calculator</title>
+<meta name="description" content="NTA's JEE (Main) 2027 bulletin sets Session 2 applications for 5 January to 3 February 2027. Set your date, category and papers: the ledger prints the days left to every milestone and the exact fee from the bulletin table.">
+<style>
+:root{
+  --bg:#e9eff5; --bg-2:#dfe8f0; --surface:#fbfdff; --surface-2:#edf3f8;
+  --ink:#0d2233; --dim:#4d6379; --rule:#c2d0dc; --rule-2:#93a9be;
+  --blue:#0b4f7a; --blue-soft:#d6e6f2;
+  --amber:#8a5800; --amber-soft:#f6e7c6;
+  --red:#96281a; --red-soft:#f4dcd6;
+  --green:#1c6b45; --green-soft:#d6ecdf;
+  --mono:ui-monospace,"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --disp:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",Arial,sans-serif;
+  --body:"Segoe UI",Candara,"Gill Sans",Optima,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0a141d; --bg-2:#0e1c28; --surface:#122230; --surface-2:#16293a;
+    --ink:#dbe7f1; --dim:#8ba3b8; --rule:#22384b; --rule-2:#34506a;
+    --blue:#6fb2de; --blue-soft:#163247;
+    --amber:#e0b25c; --amber-soft:#2d2614;
+    --red:#e48d77; --red-soft:#341b16;
+    --green:#7cc79f; --green-soft:#14301f;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:26px 26px;background-position:-1px -1px}
+@media (prefers-color-scheme:dark){body{background-image:linear-gradient(rgba(111,178,222,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,178,222,.07) 1px,transparent 1px)}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px 72px}
+a{color:var(--blue)}
+.band{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font:600 10px/1.6 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--dim);padding:18px 0 11px;border-bottom:2px solid var(--ink)}
+.band b{color:var(--ink);font-weight:700}
+header{padding:36px 0 26px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 10.5px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+h1{font:700 clamp(2.1rem,5.6vw,3.5rem)/1.02 var(--disp);letter-spacing:-.01em;margin:0 0 8px;text-transform:uppercase}
+.sub{font-size:1.05rem;max-width:74ch;margin:14px 0 0}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule-2);border:1px solid var(--rule-2);margin:24px 0 0}
+.cells > div{background:var(--surface);padding:16px 14px 14px}
+.cells .n{display:block;font:700 clamp(1.3rem,3.2vw,1.9rem)/1 var(--disp);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.cells .n.b{color:var(--blue)}
+.cells .l{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+section{padding:38px 0 12px;border-bottom:1px solid var(--rule)}
+h2{font:700 clamp(1.35rem,3.1vw,1.85rem)/1.12 var(--disp);letter-spacing:.005em;margin:0 0 6px;text-transform:uppercase}
+h2 .num{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lede{max-width:74ch;margin:10px 0 20px}
+/* ---- board ---- */
+.board{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--rule-2);padding:18px 18px 20px}
+.panel h3{font:600 10px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
+label{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:13px 0 5px}
+select,input[type=date]{width:100%;font:14px/1.4 var(--body);padding:9px 10px;border:1px solid var(--rule-2);border-radius:2px;background:var(--bg);color:var(--ink)}
+input[type=date]{font-family:var(--mono);font-size:13px}
+.hint{font-size:.8rem;color:var(--dim);margin:14px 0 0;border-top:1px dashed var(--rule-2);padding-top:10px}
+.result{background:var(--surface);border:1px solid var(--ink);border-top:5px solid var(--ink);padding:16px 20px 18px}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stamp{font:600 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.pill{font:700 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border:1px solid currentColor;border-radius:2px;background:var(--blue-soft);color:var(--blue)}
+.pill.late{background:var(--amber-soft);color:var(--amber)}
+.pill.closed{background:var(--red-soft);color:var(--red)}
+.pill.open{background:var(--green-soft);color:var(--green)}
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 2px}
+.hero .big{font:700 clamp(3.6rem,12vw,6rem)/0.92 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hero .lab{font:600 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);max-width:30ch}
+.verdict{border-left:3px solid var(--blue);padding:2px 0 2px 12px;margin:10px 0 14px;font-size:1rem;max-width:70ch}
+.verdict.late{border-left-color:var(--amber)}
+.verdict.closed{border-left-color:var(--red)}
+.verdict.open{border-left-color:var(--green)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0}
+.facts > div{background:var(--surface-2);padding:10px 12px}
+.facts dt{font:600 9px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.facts dd{margin:3px 0 0;font:600 15px/1.35 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.math{margin:14px 0 0;padding:12px 14px 12px 32px;background:var(--bg-2);border:1px dashed var(--rule-2);font:12.5px/1.75 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.math li{margin-bottom:2px}
+/* ---- tables ---- */
+.tw{overflow-x:auto;margin:14px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--surface)}
+caption{caption-side:top;text-align:left;font:600 10px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 0 8px}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+thead th{background:var(--surface-2);font:600 9.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);position:sticky;top:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tr.live td{background:var(--green-soft)}
+tr.passed td{color:var(--dim)}
+.tag{font:600 9.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tag.up{color:var(--blue)} .tag.lv{color:var(--green);font-weight:700} .tag.ps{color:var(--dim)}
+/* ---- says / does not say ---- */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0 0}
+.two > div{background:var(--surface);border:1px solid var(--rule-2);padding:14px 16px 10px}
+.two h3{font:600 10px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;color:var(--blue)}
+.two ul{margin:0;padding-left:18px}
+.two li{margin-bottom:8px;font-size:.93rem}
+/* ---- sources ---- */
+ol.src{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+ol.src li{counter-increment:s;padding:9px 0 9px 44px;position:relative;border-bottom:1px dashed var(--rule);font-size:.93rem;overflow-wrap:anywhere}
+ol.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:10px;font:700 12px/1.5 var(--mono);color:var(--blue)}
+details{background:var(--surface);border:1px solid var(--rule);margin:10px 0 0;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:.96rem}
+details p,details ul{font-size:.94rem;margin:0 0 12px}
+.self{font:600 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--dim);border-top:1px solid var(--rule);margin-top:30px;padding-top:14px}
+.self.ok{color:var(--green)}
+.self.bad{color:var(--red)}
+footer{color:var(--dim);font-size:.85rem;padding-top:18px}
+footer a{color:var(--blue)}
+@media (max-width:760px){
+  .board{grid-template-columns:1fr}
+  .cells{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="band"><span><b>NTA</b> &middot; JEE (Main) 2027 &middot; Session 2</span><span>Bulletin <b>24 Oct 2026</b></span><span>Ledger built <b>2 Jan 2027</b></span></div>
+
+<header>
+  <div class="kicker">Deadline ledger &middot; examstatus</div>
+  <h1>JEE Main 2027 Session 2: the last date, the days left, and what the form costs</h1>
+  <p class="sub">NTA's JEE (Main) 2027 Information Bulletin, published 24 October 2026, puts the Session 2 application window at 5 January to 3 February 2027, 11:50 pm IST. Set a date, a category and a paper choice below: the ledger prints the days left to every milestone and the exact fee from the bulletin's own table.</p>
+  <div class="cells">
+    <div><span class="n b">5 Jan</span><span class="l">Form opens &middot; bulletin p.5</span></div>
+    <div><span class="n b">3 Feb</span><span class="l">Closes 11:50 pm IST &middot; bulletin p.5</span></div>
+    <div><span class="n b">&#8377;500</span><span class="l">Late fee, 4&ndash;7 Feb &middot; uniform</span></div>
+    <div><span class="n b">2&ndash;7 Apr</span><span class="l">Exam, six days &middot; bulletin p.5</span></div>
+  </div>
+</header>
+
+<section id="calc">
+  <h2><span class="num">01 &middot; the ledger</span>Days left, and the fee payable on that day</h2>
+  <p class="lede">The fee is a table lookup, not a formula: category &times; gender &times; papers &times; centre, plus a flat &#8377;500 if the date falls in the 4&ndash;7 February late window. The days are plain date subtraction against the bulletin's dates. Change the as-of date to see how the same candidate's answer moves.</p>
+
+  <div class="board">
+    <div class="panel">
+      <h3>Inputs</h3>
+      <label for="asof">As-of date (IST)</label>
+      <input type="date" id="asof">
+      <label for="cat">Category</label>
+      <select id="cat">
+        <option value="general">General</option>
+        <option value="ews">Gen-EWS / OBC-NCL</option>
+        <option value="sc">SC / ST / PwD / PwBD</option>
+      </select>
+      <label for="gen">Gender</label>
+      <select id="gen">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="third">Third gender</option>
+      </select>
+      <label for="pap">Papers</label>
+      <select id="pap">
+        <option value="one">One paper (Paper 1, 2A or 2B)</option>
+        <option value="multi">Two or more papers</option>
+      </select>
+      <label for="cen">Exam centre</label>
+      <select id="cen">
+        <option value="in">In India</option>
+        <option value="out">Outside India</option>
+      </select>
+      <p class="hint">Third gender sits in the SC/ST/PwD/PwBD row of the bulletin, so the ledger reads that row whatever category is picked. Processing charges and GST are added by the payment gateway and are not in the bulletin table.</p>
+    </div>
+
+    <div class="result">
+      <div class="res-head"><span class="stamp">Session 2 &middot; April 2027</span><span id="pill" class="pill">&#8212;</span></div>
+      <div class="hero"><span id="heroNum" class="big">&#8212;</span><span id="heroLab" class="lab">&#8212;</span></div>
+      <div id="verdict" class="verdict">&#8212;</div>
+      <dl class="facts">
+        <div><dt>Payable on this date</dt><dd id="fPay">&#8212;</dd></div>
+        <div><dt>Base fee (bulletin p.6)</dt><dd id="fBase">&#8212;</dd></div>
+        <div><dt>Late fee</dt><dd id="fLate">&#8212;</dd></div>
+        <div><dt>Next milestone</dt><dd id="fNext">&#8212;</dd></div>
+      </dl>
+      <ol class="math" id="math"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="calendar">
+  <h2><span class="num">02 &middot; the milestone calendar</span>Every Session 2 date in the bulletin, against your as-of date</h2>
+  <p class="lede">Seven rows, all from the JEE (Main) 2027 Information Bulletin (24 October 2026), page 5, "Important Information and Dates at a Glance". The bulletin calls the Session 2 schedule tentative and says NTA will issue a separate public notice for Session 2.</p>
+  <div class="tw">
+    <table>
+      <caption>Recomputed on every change to the as-of date</caption>
+      <thead><tr><th>Milestone</th><th>Date (IST)</th><th>From your date</th><th>Source</th></tr></thead>
+      <tbody id="msBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="fees">
+  <h2><span class="num">03 &middot; the fee table</span>What the bulletin charges, per session, before GST</h2>
+  <p class="lede">The fee is payable once per session. A candidate who applied for Session 1 pays again for Session 2; a candidate who wants only Session 2 registers when the Session 2 form opens. These are the bulletin's figures (page 6), unchanged.</p>
+  <div class="tw">
+    <table>
+      <caption>Centres in India &middot; fee in &#8377; per session &middot; bulletin p.6, 24 Oct 2026</caption>
+      <thead><tr><th>Candidate</th><th>Gender</th><th class="n">One paper</th><th class="n">Two or more papers</th></tr></thead>
+      <tbody>
+        <tr><td>General</td><td>Male</td><td class="n">1,000</td><td class="n">2,000</td></tr>
+        <tr><td>General</td><td>Female</td><td class="n">800</td><td class="n">1,600</td></tr>
+        <tr><td>Gen-EWS / OBC (NCL)</td><td>Male</td><td class="n">900</td><td class="n">2,000</td></tr>
+        <tr><td>Gen-EWS / OBC (NCL)</td><td>Female</td><td class="n">800</td><td class="n">1,600</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Male</td><td class="n">500</td><td class="n">1,000</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Female</td><td class="n">500</td><td class="n">1,000</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Third gender</td><td class="n">500</td><td class="n">1,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tw">
+    <table>
+      <caption>Centres outside India &middot; fee in &#8377; per session &middot; bulletin p.6, 24 Oct 2026</caption>
+      <thead><tr><th>Candidate</th><th>Gender</th><th class="n">One paper</th><th class="n">Two or more papers</th></tr></thead>
+      <tbody>
+        <tr><td>General</td><td>Male</td><td class="n">5,000</td><td class="n">10,000</td></tr>
+        <tr><td>General</td><td>Female</td><td class="n">4,000</td><td class="n">8,000</td></tr>
+        <tr><td>Gen-EWS / OBC (NCL)</td><td>Male</td><td class="n">4,500</td><td class="n">10,000</td></tr>
+        <tr><td>Gen-EWS / OBC (NCL)</td><td>Female</td><td class="n">4,000</td><td class="n">8,000</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Male</td><td class="n">2,500</td><td class="n">5,000</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Female</td><td class="n">2,500</td><td class="n">5,000</td></tr>
+        <tr><td>SC / ST / PwD / PwBD</td><td>Third gender</td><td class="n">2,500</td><td class="n">5,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="weights">
+  <h2><span class="num">04 &middot; the weights</span>What each input does to the number</h2>
+  <p class="lede">Every weight below is read off the bulletin's table, not chosen. The one additive term is the flat late fee.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Input</th><th>Weight</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Category</td><td>General 1.00 &middot; Gen-EWS/OBC-NCL 0.90 &middot; SC/ST/PwD/PwBD 0.50</td><td>&#8377;1,000 / &#8377;900 / &#8377;500 &mdash; one paper, male, centre in India</td></tr>
+        <tr><td>Gender</td><td>Female 0.80 &times; male for General, EWS and OBC; 1.00 for SC/ST/PwD and third gender</td><td>&#8377;800 against &#8377;1,000; &#8377;500 against &#8377;500</td></tr>
+        <tr><td>Papers</td><td>2.00 &times; one paper, except Gen-EWS/OBC-NCL male at 2.22 &times;</td><td>&#8377;1,000 &rarr; &#8377;2,000; &#8377;900 &rarr; &#8377;2,000</td></tr>
+        <tr><td>Centre</td><td>5.00 &times; for General and SC/ST; 4.50 &times; for Gen-EWS/OBC-NCL male</td><td>&#8377;1,000 &rarr; &#8377;5,000; &#8377;900 &rarr; &#8377;4,500</td></tr>
+        <tr><td>Late fee</td><td>Flat +&#8377;500, every category, 4&ndash;7 February 2027 only</td><td>Bulletin p.5: "uniform for all categories of candidates"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="says">
+  <h2><span class="num">05 &middot; the bulletin</span>What it says, and what it does not say</h2>
+  <div class="two">
+    <div>
+      <h3>Says</h3>
+      <ul>
+        <li>Session 2 application form: 5 January to 3 February 2027, up to 11:50 pm.</li>
+        <li>The fee must be paid successfully by 3 February 2027, 11:50 pm.</li>
+        <li>Late applications run 4 to 7 February 2027, with an extra &#8377;500 on top of the category fee.</li>
+        <li>Correction in particulars: 8 to 10 February 2027, 11:50 pm.</li>
+        <li>City intimation slip on 12 March 2027; admit card from 25 March 2027.</li>
+        <li>Exam on 2, 3, 4, 5, 6 and 7 April 2027.</li>
+        <li>A Session 1 applicant can apply for Session 2 with the same application number; someone applying only for Session 2 registers when the form opens.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Does not say</h3>
+      <ul>
+        <li>No centre address, no shift and no reporting time &mdash; those arrive with the admit card.</li>
+        <li>No result date for Session 2.</li>
+        <li>No confirmation: the bulletin calls the Session 2 schedule tentative and promises a separate public notice.</li>
+        <li>No cut-off, no rank and no college prediction. This page is a calendar and a fee table, not a predictor.</li>
+        <li>No GST or gateway charge figure &mdash; the bulletin says those are payable in addition.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2><span class="num">06 &middot; method and sources</span>Where every number comes from</h2>
+  <ol class="src">
+    <li><strong>NTA, JEE (Main) 2027 Information Bulletin</strong>, published 24 October 2026 &mdash; dates at a glance (p.5), fee table (p.6), Session 2 instructions. <a href="https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf">cdnbbsr.s3waas.gov.in &middot; 24 Oct 2026</a></li>
+    <li>NTA public notice of 24 October 2026, summarised by NextMarks &mdash; "Session 2 schedule tentative, a separate notification will follow". <a href="https://nextmarks.in/news/fc565dad-696b-4d45-b1e6-ae930d610138">nextmarks.in &middot; 24 Oct 2026</a></li>
+    <li>NTA JEE (Main) documents page &mdash; "Information Bulletin 2027" and the Session 1 notices, read 2 January 2027. <a href="https://jeemain.nta.nic.in/documents/">jeemain.nta.nic.in</a></li>
+    <li>Shiksha &mdash; Session 2 registration dates table, 31 December 2026. <a href="https://www.shiksha.com/engineering/articles/jee-main-2027-registration-date-session-2-blogId-250474">shiksha.com &middot; 31 Dec 2026</a></li>
+    <li>Times Now &mdash; "JEE Main 2027 Schedule: Session 1, Session 2 exam dates", 1 January 2027. <a href="https://www.timesnownews.com/education/jee-main-2027-schedule-check-session-1-session-2-exam-dates-shift-timings-article-156746884">timesnownews.com &middot; 1 Jan 2027</a></li>
+    <li>Physics Wallah &mdash; Session 2 registration explainer, 1 January 2027. <a href="https://www.pw.live/news/jee-main-2027-session-2-registration-application-form-dates">pw.live &middot; 1 Jan 2027</a></li>
+    <li>Marg-Darshan &mdash; fee table with the bulletin's page references, 16 December 2026. <a href="https://marg-darshan.com/blog/jee-main-2027-session-2-registration-dates-steps/176">marg-darshan.com &middot; 16 Dec 2026</a></li>
+  </ol>
+  <p class="hint" style="border-top:0;padding-top:6px">Method: the fee is a direct lookup in the bulletin's table (category, gender, papers, centre) plus &#8377;500 when the as-of date is between 4 and 7 February 2027. Days are whole-date differences against the bulletin's dates, computed in IST. Nothing on this page is estimated; where the bulletin is silent, the page says so.</p>
+</section>
+
+<section id="faq">
+  <h2><span class="num">07 &middot; FAQ</span>What candidates ask before 3 February</h2>
+  <details open>
+    <summary>What is the last date for JEE Main 2027 Session 2?</summary>
+    <p>3 February 2027, up to 11:50 pm IST, and the application fee must also be paid successfully by that time. The late-application window runs 4 to 7 February 2027 with an extra &#8377;500. (JEE (Main) 2027 Information Bulletin, 24 October 2026, p.5.)</p>
+  </details>
+  <details>
+    <summary>When does the Session 2 application form open?</summary>
+    <p>5 January 2027. NTA says the Session 2 window will also be notified through a separate public notice, so check jeemain.nta.nic.in on the day. (Information Bulletin, 24 October 2026, p.5.)</p>
+  </details>
+  <details>
+    <summary>How much is the JEE Main 2027 Session 2 fee?</summary>
+    <p>For centres in India, one paper: General male &#8377;1,000, General female &#8377;800, Gen-EWS/OBC-NCL male &#8377;900, Gen-EWS/OBC-NCL female &#8377;800, SC/ST/PwD/PwBD and third gender &#8377;500. Two or more papers: &#8377;2,000 for General, EWS and OBC-NCL male; &#8377;1,600 female; &#8377;1,000 for SC/ST/PwD/PwBD and third gender. Processing charges and GST are extra. (Information Bulletin, 24 October 2026, p.6.)</p>
+  </details>
+  <details>
+    <summary>I applied for Session 1. Do I need a new application number for Session 2?</summary>
+    <p>No. The bulletin says a Session 1 applicant can apply for Session 2 using the same application number and paying the Session 2 fee during that window. A candidate applying only for Session 2 registers when the Session 2 form is active. (Information Bulletin, 24 October 2026.)</p>
+  </details>
+  <details>
+    <summary>Can I correct my form after 3 February?</summary>
+    <p>Only in the correction window, 8 to 10 February 2027, up to 11:50 pm, and the bulletin says corrections are permitted only in certain fields. (Information Bulletin, 24 October 2026, p.5.)</p>
+  </details>
+  <details>
+    <summary>When is the JEE Main 2027 Session 2 exam and admit card?</summary>
+    <p>The exam is on 2, 3, 4, 5, 6 and 7 April 2027. The city intimation slip is due on 12 March 2027 and the admit card from 25 March 2027. (Information Bulletin, 24 October 2026, p.5.)</p>
+  </details>
+</section>
+
+<div id="selftest" class="self">Self-test: running&hellip;</div>
+
+<footer>
+  Built 2 January 2027 for examstatus &middot; staging copy, not indexed &middot; dates from the NTA JEE (Main) 2027 Information Bulletin (24 October 2026) and called tentative there. This page does arithmetic on published dates; it is not NTA advice. Check jeemain.nta.nic.in before acting.
+</footer>
+
+</div>
+
+<script>
+/* ---- core: pure functions, no DOM ---- */
+function dnum(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function daysBetween(a,b){return Math.round((dnum(b)-dnum(a))/86400000);}
+function todayIST(){var t=new Date(Date.now()+330*60000);return t.toISOString().slice(0,10);}
+
+var FEE_IN={one:{general:{male:1000,female:800},ews:{male:900,female:800},sc:{male:500,female:500,third:500}},
+            multi:{general:{male:2000,female:1600},ews:{male:2000,female:1600},sc:{male:1000,female:1000,third:1000}}};
+var FEE_OUT={one:{general:{male:5000,female:4000},ews:{male:4500,female:4000},sc:{male:2500,female:2500,third:2500}},
+             multi:{general:{male:10000,female:8000},ews:{male:10000,female:8000},sc:{male:5000,female:5000,third:5000}}};
+
+function baseFee(cat,gen,pap,cen){
+  var t=(cen==='out')?FEE_OUT:FEE_IN;
+  var c=(gen==='third')?'sc':cat;
+  return t[pap][c][gen];
+}
+function phase(a){
+  if(a<'2027-01-05')return 'before';
+  if(a<='2027-02-03')return 'open';
+  if(a<='2027-02-07')return 'late';
+  if(a<='2027-02-10')return 'correction';
+  return 'closed';
+}
+function lateFee(a){return (a>='2027-02-04'&&a<='2027-02-07')?500:0;}
+
+var MS=[
+ {name:'Application opens',s:'2027-01-05',e:'2027-01-05'},
+ {name:'Application + fee closes, 11:50 pm IST',s:'2027-02-03',e:'2027-02-03'},
+ {name:'Late application, +₹500, 11:50 pm IST',s:'2027-02-04',e:'2027-02-07'},
+ {name:'Correction window, 11:50 pm IST',s:'2027-02-08',e:'2027-02-10'},
+ {name:'City intimation slip',s:'2027-03-12',e:'2027-03-12'},
+ {name:'Admit card from',s:'2027-03-25',e:'2027-03-25'},
+ {name:'Exam, 2–7 April (six days)',s:'2027-04-02',e:'2027-04-07'}
+];
+function msState(a,m){
+  if(a<m.s)return 'in '+daysBetween(a,m.s)+' days';
+  if(a<=m.e){var n=daysBetween(m.s,a)+1,tot=daysBetween(m.s,m.e)+1;return 'live today, day '+n+' of '+tot;}
+  return 'passed '+daysBetween(m.e,a)+' days ago';
+}
+function nextMilestone(a){
+  for(var i=0;i<MS.length;i++){if(a<=MS[i].e)return MS[i];}
+  return null;
+}
+</script>
+
+<script>
+/* ---- ui ---- */
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var asof=$('asof'),cat=$('cat'),gen=$('gen'),pap=$('pap'),cen=$('cen');
+  asof.value=todayIST();
+
+  function inr(n){return '\u20B9'+n.toLocaleString('en-IN');}
+
+  function render(){
+    var a=asof.value||todayIST();
+    var ph=phase(a);
+    var base=baseFee(cat.value,gen.value,pap.value,cen.value);
+    var late=lateFee(a);
+    var pay=base+late;
+
+    /* hero number + label */
+    var hero,lab,pill,pillCls,verdict,vCls;
+    if(ph==='before'){
+      hero=daysBetween(a,'2027-01-05');
+      lab='days until the form opens \u00B7 5 Jan 2027';
+      pill='NOT OPEN YET';pillCls='';
+      vCls='';
+      verdict='The Session 2 form opens on 5 January 2027. On '+a+' the fee is the bulletin table only: '+inr(base)+'.';
+    }else if(ph==='open'){
+      hero=daysBetween(a,'2027-02-03');
+      lab='days left to apply \u00B7 closes 3 Feb 2027, 11:50 pm IST';
+      pill='OPEN';pillCls='open';
+      vCls='open';
+      verdict='Open today. Pay '+inr(base)+' now; after 3 February the same application costs '+inr(base+500)+' in the late window.';
+    }else if(ph==='late'){
+      hero=daysBetween(a,'2027-02-07');
+      lab='days left in the late window \u00B7 closes 7 Feb 2027, 11:50 pm IST';
+      pill='LATE WINDOW +'+'\u20B9500';pillCls='late';
+      vCls='late';
+      verdict='The normal window has closed. The form is still open with the flat \u20B9500 late fee: '+inr(base)+' + '+inr(500)+' = '+inr(pay)+'.';
+    }else if(ph==='correction'){
+      hero=daysBetween(a,'2027-02-10');
+      lab='days left in the correction window \u00B7 closes 10 Feb 2027';
+      pill='CORRECTION ONLY';pillCls='late';
+      vCls='late';
+      verdict='The application window is closed. Only corrections in particulars run, 8 to 10 February 2027, up to 11:50 pm. The fee shown is what the form cost.';
+    }else{
+      hero=daysBetween('2027-02-03',a);
+      lab='days since the Session 2 form closed \u00B7 3 Feb 2027';
+      pill='CLOSED';pillCls='closed';
+      vCls='closed';
+      verdict='The Session 2 application and late windows are closed. The fee shown is what the form cost; the exam runs 2 to 7 April 2027.';
+    }
+
+    $('heroNum').textContent=String(hero);
+    $('heroLab').textContent=lab;
+    var p=$('pill');p.textContent=pill;p.className='pill'+(pillCls?' '+pillCls:'');
+    var v=$('verdict');v.textContent=verdict;v.className='verdict'+(vCls?' '+vCls:'');
+
+    $('fPay').textContent=inr(pay);
+    $('fBase').textContent=inr(base);
+    $('fLate').textContent=(late?inr(late)+' (late window)':inr(0));
+
+    var nm=nextMilestone(a);
+    $('fNext').textContent=nm?(nm.name+' \u00B7 in '+daysBetween(a,nm.s)+' days'):'none left in Session 2';
+
+    /* arithmetic block */
+    var catName=cat.options[cat.selectedIndex].text;
+    var genName=gen.options[gen.selectedIndex].text;
+    var papName=(pap.value==='one')?'one paper':'two or more papers';
+    var cenName=(cen.value==='out')?'centre outside India':'centre in India';
+    var steps=[];
+    steps.push('base fee = table['+catName+' \u00B7 '+genName+' \u00B7 '+papName+' \u00B7 '+cenName+'] = '+inr(base)+'   (bulletin p.6)');
+    if(late) steps.push('late fee = \u20B9500 flat, as-of '+a+' is inside 4\u20137 Feb 2027   (bulletin p.5)');
+    else steps.push('late fee = \u20B90, as-of '+a+' is outside 4\u20137 Feb 2027');
+    steps.push('payable now = '+base+' + '+late+' = '+inr(pay));
+    steps.push('days to form open (5 Jan 2027) = 5 Jan \u2212 '+a+' = '+daysBetween(a,'2027-01-05')+' days');
+    steps.push('days to form close (3 Feb 2027) = 3 Feb \u2212 '+a+' = '+daysBetween(a,'2027-02-03')+' days');
+    steps.push('days to first exam day (2 Apr 2027) = 2 Apr \u2212 '+a+' = '+daysBetween(a,'2027-04-02')+' days');
+    var ol=$('math');ol.textContent='';
+    steps.forEach(function(s){var li=document.createElement('li');li.textContent=s;ol.appendChild(li);});
+
+    /* milestone table */
+    var tb=$('msBody');tb.textContent='';
+    MS.forEach(function(m){
+      var tr=document.createElement('tr');
+      var cls=(a>=m.s&&a<=m.e)?'live':(a>m.e?'passed':'');
+      if(cls)tr.className=cls;
+      var d1=m.s,d2=m.e;
+      var label=(d1===d2)?fmt(d1):(fmt(d1)+' \u2013 '+fmt(d2));
+      var st=msState(a,m);
+      var tagCls=(cls==='live')?'lv':(cls==='passed'?'ps':'up');
+      var cells=[m.name,label,st,'Bulletin p.5 \u00B7 24 Oct 2026'];
+      cells.forEach(function(c,i){
+        var td=document.createElement('td');
+        if(i===2){var sp=document.createElement('span');sp.className='tag '+tagCls;sp.textContent=c;td.appendChild(sp);}
+        else td.textContent=c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  function fmt(iso){
+    var p=iso.split('-');var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return (+p[2])+' '+mo[+p[1]-1]+' '+p[0];
+  }
+
+  ['change','input'].forEach(function(ev){[asof,cat,gen,pap,cen].forEach(function(el){el.addEventListener(ev,render);});});
+  render();
+
+  /* ---- self-test ---- */
+  var T=[
+    ['in, one, general, male = 1000',baseFee('general','male','one','in'),1000],
+    ['in, one, general, female = 800',baseFee('general','female','one','in'),800],
+    ['in, one, ews, male = 900',baseFee('ews','male','one','in'),900],
+    ['in, one, ews, female = 800',baseFee('ews','female','one','in'),800],
+    ['in, one, sc, male = 500',baseFee('sc','male','one','in'),500],
+    ['in, one, third gender = 500',baseFee('general','third','one','in'),500],
+    ['in, multi, general, male = 2000',baseFee('general','male','multi','in'),2000],
+    ['in, multi, general, female = 1600',baseFee('general','female','multi','in'),1600],
+    ['in, multi, ews, male = 2000',baseFee('ews','male','multi','in'),2000],
+    ['in, multi, ews, female = 1600',baseFee('ews','female','multi','in'),1600],
+    ['in, multi, sc, third = 1000',baseFee('sc','third','multi','in'),1000],
+    ['out, one, general, male = 5000',baseFee('general','male','one','out'),5000],
+    ['out, one, general, female = 4000',baseFee('general','female','one','out'),4000],
+    ['out, one, ews, male = 4500',baseFee('ews','male','one','out'),4500],
+    ['out, one, sc, female = 2500',baseFee('sc','female','one','out'),2500],
+    ['out, multi, general, male = 10000',baseFee('general','male','multi','out'),10000],
+    ['out, multi, ews, female = 8000',baseFee('ews','female','multi','out'),8000],
+    ['out, multi, sc, third = 5000',baseFee('sc','third','multi','out'),5000],
+    ['days 2 Jan to 3 Feb = 32',daysBetween('2027-01-02','2027-02-03'),32],
+    ['days 2 Jan to 5 Jan = 3',daysBetween('2027-01-02','2027-01-05'),3],
+    ['days 2 Jan to 2 Apr = 90',daysBetween('2027-01-02','2027-04-02'),90],
+    ['phase 2 Jan = before',phase('2027-01-02'),'before'],
+    ['phase 5 Jan = open',phase('2027-01-05'),'open'],
+    ['phase 3 Feb = open',phase('2027-02-03'),'open'],
+    ['phase 4 Feb = late',phase('2027-02-04'),'late'],
+    ['phase 7 Feb = late',phase('2027-02-07'),'late'],
+    ['phase 8 Feb = correction',phase('2027-02-08'),'correction'],
+    ['phase 11 Feb = closed',phase('2027-02-11'),'closed'],
+    ['late fee on 5 Feb = 500',lateFee('2027-02-05'),500],
+    ['late fee on 2 Feb = 0',lateFee('2027-02-02'),0]
+  ];
+  var pass=0,fails=[];
+  T.forEach(function(t){if(t[1]===t[2])pass++;else fails.push(t[0]);});
+  var st=$('selftest');
+  if(pass===T.length){st.textContent='Self-test: '+pass+' of '+T.length+' assertions passed \u00B7 run on load, 2 Jan 2027';st.className='self ok';}
+  else{st.textContent='Self-test FAILED: '+pass+' of '+T.length+' passed \u00B7 '+fails.join('; ');st.className='self bad';}
+})();
+</script>
+</body>
+</html>
