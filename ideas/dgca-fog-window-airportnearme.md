@@ -73,3 +73,11 @@ Revival held at 7. Window tightened from 62 to 55 days because the fog window cl
 ## 28 December 2026 — re-scored, skipped on the tie-break
 
 38/45, PARK, due 10 January 2027, window 55 days. It lost to the golden-hour board (also 38/45, due 30 December 2026) on due date alone. The blocker is unchanged: no airportnearme host site and no public per-airport RVR feed. The fog window runs to 15 February 2027.
+
+## 1 January 2027 — built
+
+Picked as the highest-scored card still in Draft that was not overdue (38/45, due 10 January 2027). The three cards above it on score were skipped: the ₹100-a-day failed-payment clock (41) is In build, "If the repo goes to 6.00% on 4 December" (40) has a 10-day window that closed on 14 December, and "The 18-month arrears table" (39) was due 15 December 2026. The cited-page-type swap (37) was also due 29 December 2026 and is closed.
+
+Shipped as a hub build, not a site: `builds/tools/fog-window-board/` — the RVR-to-CAT-III classifier, the 62-day fog window clock, the fog exposure index (0.60 RVR + 0.40 season), and the 22-airport table. Live at https://skm-lab.pages.dev/builds/tools/fog-window-board/. Design frozen at `designs/layouts/fog-window-board/`.
+
+The blocker is unchanged — airportnearme does not exist — so the interim host named in the fix line is `railwaystationnearme`'s Delhi and Mumbai station pages, where the airport-to-station link is real. Card moved to In build; the owner promotes.

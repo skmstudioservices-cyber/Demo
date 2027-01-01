@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>Can your flight land at 75 metres? &mdash; the DGCA fog window board</h2><span class="pill">staging</span></div>
+      <p class="concept">DGCA calls 15 December 2026 to 15 February 2027 the fog window, and 22 airports are on Air India Express's fog-response list (New Indian Express, 12 Dec 2026). Type the runway visual range at your airport and the page names the DGCA approach category that reading allows, the take-off minima row it clears, and how many of the 62 days are left. On 23 December 2026 Delhi read 75&ndash;150 m of RVR at 08:30 and Flightradar24's delay count moved from 132 to 150+ to 562+ through the day (Hindustan Times, India Today, PTI, The Hindu &mdash; all 23 Dec 2026). NEW NICHE: airportnearme</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T2 &middot; PARK &middot; 38/45</dd></div>
+        <div><dt>Target</dt><dd><code>NEW NICHE &mdash; airportnearme</code> &rarr; <code>/delhi-airport-fog-delay-today/</code> &middot; interim host <code>railwaystationnearme</code> Delhi and Mumbai pages</dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-10 &middot; hard stop 2027-02-15</dd></div>
+        <div><dt>Computes</dt><dd>daysLeft = round((2027-02-15 &minus; today)/86400000) &middot; approach band: RVR &ge;550 CAT I, &ge;300 CAT II, &ge;175 CAT IIIA, &ge;50 CAT IIIB, &lt;50 below minima &middot; take-off row = largest Table 10 minimum cleared (500/400/300/200/150/125/75) &middot; fog exposure index = 0.60 &times; 100&times;clamp((550&minus;RVR)/500,0,1) + 0.40 &times; 100&times;daysLeft/62</dd></div>
+        <div><dt>Sample</dt><dd>1 Jan 2027, RVR 75 m at Delhi: CAT IIIB, next band 175 m (CAT IIIA) 100 m away, take-off needs the 75 m facility row, 0.60&times;95.0 + 0.40&times;72.6 = 57.0 + 29.0 = 86.0 &rarr; index 86 (severe), day 18 of 62, 45 days left. Self-test 26/26, 1 Jan 2027</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/fog-window-board/">Open build</a>
+        <a href="/builds/tools/fog-window-board/spec.md">Spec</a>
+        <a href="/builds/tools/fog-window-board/draft.md">Draft</a>
+        <a href="/builds/tools/fog-window-board/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>Aadhaar's email update is free again &mdash; and two other windows close sooner</h2><span class="pill">staging</span></div>
       <p class="concept">UIDAI extended the &#8377;75 email-update waiver through the Aadhaar app to 31 December 2027 (PIB release 2357751, 31 Dec 2026). Two other Aadhaar waivers close sooner &mdash; the free myAadhaar document upload on 14 June 2027, and the child MBU-1 waiver on 30 September 2027 &mdash; and each one prices differently. Set a visit date and what you need; the page prices every line from UIDAI's own charge sheet (uploaded 28 Sep 2026) and then shows what the same set costs if you wait. The rule that catches families: an MBU is stand-alone and cannot be clubbed, so a free child biometric does not make a name or address change free. (aadhaarcenternearme)</p>
       <dl>

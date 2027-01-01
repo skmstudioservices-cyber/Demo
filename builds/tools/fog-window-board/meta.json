@@ -1,0 +1,29 @@
+{
+  "slug": "fog-window-board",
+  "title": "The fog window board — can your flight land at 75 metres?",
+  "concept": "The 22 airports in DGCA's fog window, 15 December to 15 February — and the 23 December morning that showed the 75 m line (NEW NICHE: airportnearme)",
+  "status": "staging",
+  "target_site": "NEW NICHE — airportnearme (not built); interim host railwaystationnearme Delhi and Mumbai pages",
+  "target_url_path": "/delhi-airport-fog-delay-today/",
+  "tier": "T2",
+  "score": 38,
+  "verdict": "PARK",
+  "built": "2027-01-01",
+  "publish_by": "2027-01-10",
+  "hard_stop": "2027-02-15",
+  "source_trend": "https://www.thehindu.com/news/cities/Delhi/over-100-flights-face-delays-as-dense-fog-impacts-operations-at-delhi-airport/article71847740.ece",
+  "source_date": "2026-12-23",
+  "formula": "daysLeft = round((2027-02-15 - today)/86400000); dayOfWindow = round((today - 2026-12-15)/86400000) + 1; window = 62 days. Approach band by DGCA CAR Sec 8 Series C Part I Issue II 28 Oct 2022 para 11.5.1 and Table 8: RVR >= 550 -> CAT I; >= 300 -> CAT II; >= 175 -> CAT IIIA; >= 50 -> CAT IIIB; < 50 -> below the published minima. Take-off row = largest Table 10 minimum the RVR clears: 500 / 400 / 300 / 200 / 150 / 125 / 75, none below 75. Fog exposure index = 0.60 x RVR score + 0.40 x season score, where RVR score = 100 x clamp((550 - RVR)/500, 0, 1) and season score = 100 x daysLeft/62. Weights: RVR 0.60, season 0.40.",
+  "sample_run": "1 January 2027, RVR 75 m at Delhi (DEL): approach band CAT IIIB (75 >= 50 and < 175); next band up 175 m (CAT IIIA), 100 m away; take-off needs the 75 m facility row. Index = 0.60 x 95.0 + 0.40 x 72.6 = 57.0 + 29.0 = 86.0 -> 86 (severe). daysLeft 45, day 18 of 62. Second run 14 Feb 2027, RVR 200 m: 0.60 x 70.0 + 0.40 x 1.6 = 42.0 + 0.6 = 42.6 -> 43 (moderate). Page self-test 26/26 assertions passed on load, 1 Jan 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild as a static Astro page on railwaystationnearme (Delhi and Mumbai station pages) at /delhi-airport-fog-delay-today/ while airportnearme does not exist; move it to airportnearme the day that domain ships. Take the SEO title, meta description and the three JSON-LD blocks (WebApplication, FAQPage, BreadcrumbList) from spec.md section 5; copy the tokens from designs/layouts/fog-window-board/theme.css; keep the 26-assertion self-test; strip noindex on the production copy only; re-check the DGCA minima against the CAR text before publish. Dev: publish, sitemap entry, and the reciprocal link from the station pages. Design: the mobile width of the sticky result panel. Data Collector: the per-airport CAT III ILS status for the 22 — do not print a 'CAT III capable' column until a source exists per airport; and one Search Console number once the page has been live a week. Writer: the outreach emails in spec.md section 7.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/fog-window-board/"
+}

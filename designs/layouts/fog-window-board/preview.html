@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The fog window board — what 75 metres of RVR lets your flight do | SKM Lab</title>
+<meta name="description" content="DGCA's fog window runs 15 December 2026 to 15 February 2027. Type the runway visual range at your airport and the page names the approach category it allows, the take-off minima line it clears, and how many days of the season are left.">
+<style>
+:root{
+  --bg:#eaeef1; --paper:#fffefd; --paper-2:#e2e8ed; --ink:#101a23; --dim:#55646f;
+  --rule:#cdd7de; --rule-2:#b3c1cb;
+  --signal:#0d5b73; --signal-soft:#d8e7ee;
+  --open:#1f6b4a; --open-soft:#dcebe3;
+  --caution:#8d5600; --caution-soft:#f4e8d2;
+  --shut:#93261f; --shut-soft:#f6dedb;
+  --serif:"Baskerville","Hoefler Text","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Optima,Candara,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1318; --paper:#151d25; --paper-2:#1d2731; --ink:#e4ecf2; --dim:#8fa0ad;
+    --rule:#26333e; --rule-2:#38495a;
+    --signal:#69bcd6; --signal-soft:#12303a;
+    --open:#84c9a5; --open-soft:#162c22;
+    --caution:#dfaa5b; --caution-soft:#2e2413;
+    --shut:#e08d84; --shut-soft:#301a18;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:repeating-linear-gradient(0deg,rgba(13,91,115,.028) 0 1px,transparent 1px 26px)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 72px}
+.dateline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--ink);color:var(--bg);font:600 10.5px/1.5 var(--mono);letter-spacing:.09em;
+  text-transform:uppercase;padding:9px 20px;margin:0 -20px}
+header{padding:34px 0 24px;border-bottom:2px solid var(--ink)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--signal);margin:0 0 14px}
+h1{font:400 clamp(2rem,5.4vw,3.3rem)/1.04 var(--serif);letter-spacing:-.015em;margin:0 0 14px}
+h1 em{font-style:italic;color:var(--signal)}
+.sub{color:var(--dim);max-width:66ch;margin:0;font-size:1.02rem}
+h2{font:400 clamp(1.35rem,2.6vw,1.75rem)/1.15 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+h2 .num{font:600 10.5px/1 var(--mono);letter-spacing:.16em;color:var(--signal);display:block;margin-bottom:9px;text-transform:uppercase}
+.lede{color:var(--dim);max-width:70ch;margin:0 0 20px;font-size:.95rem}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:20px 22px}
+.clock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:26px;align-items:center}
+@media(max-width:720px){.clock{grid-template-columns:1fr;gap:16px}}
+.big{font:400 clamp(3.2rem,10vw,5.2rem)/1 var(--serif);letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
+.big small{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-top:10px}
+.bar{height:12px;background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;overflow:hidden;margin:0 0 10px}
+.bar i{display:block;height:100%;background:var(--signal)}
+.bar-meta{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.ticks{display:flex;justify-content:space-between;font:600 10px/1 var(--mono);letter-spacing:.08em;color:var(--dim);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+input[type=number],input[type=text],select{width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:2px;
+  background:var(--paper-2);color:var(--ink);font:600 15px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--signal-soft);border-color:var(--signal)}
+.field{margin-bottom:16px}
+.hint{font:400 11.5px/1.5 var(--sans);color:var(--dim);margin:6px 0 0}
+.seg{display:flex;gap:0;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;width:100%}
+.seg button{flex:1;padding:10px 8px;border:0;background:var(--paper-2);color:var(--dim);cursor:pointer;
+  font:600 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.seg button[aria-pressed=true]{background:var(--signal);color:var(--paper)}
+.result{background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--signal);border-radius:3px;padding:20px 22px;position:sticky;top:14px}
+.verdict{font:400 clamp(1.7rem,4.4vw,2.4rem)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 4px}
+.verdict-note{color:var(--dim);font-size:.9rem;margin:0 0 16px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:.9rem;margin:0}
+.kv dt{font:600 10px/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.work{background:var(--paper-2);border-left:3px solid var(--signal);border-radius:2px;padding:12px 14px;
+  font:600 12.5px/1.65 var(--mono);letter-spacing:.01em;margin-top:16px;overflow-wrap:break-word}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 7px;border-radius:2px;background:var(--signal-soft);color:var(--signal)}
+.tag.open{background:var(--open-soft);color:var(--open)}
+.tag.caution{background:var(--caution-soft);color:var(--caution)}
+.tag.shut{background:var(--shut-soft);color:var(--shut)}
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:600 10px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+tbody tr:hover{background:var(--paper-2)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--paper)}
+.scroll{max-height:520px;overflow-y:auto}
+.apt button{border:1px solid var(--rule-2);background:var(--paper-2);color:var(--signal);border-radius:2px;
+  padding:4px 8px;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.apt button:hover{background:var(--signal);color:var(--paper);border-color:var(--signal)}
+.callout{background:var(--caution-soft);border:1px solid var(--caution);border-radius:3px;padding:16px 18px;color:var(--ink)}
+.callout strong{color:var(--caution)}
+.src{font-size:.84rem;color:var(--dim);margin:14px 0 0}
+.src li{margin-bottom:6px;overflow-wrap:break-word}
+.src a{color:var(--signal)}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;color:var(--dim);font-size:.84rem}
+footer a{color:var(--signal)}
+.selftest{font:600 11px/1.5 var(--mono);letter-spacing:.06em;color:var(--dim);margin-top:14px}
+.selftest b{color:var(--open)}
+.ok{color:var(--open)} .no{color:var(--shut)}
+.wt{font-variant-numeric:tabular-nums}
+ul{padding-left:20px}
+@media(max-width:560px){
+  .wrap{padding:0 14px 56px}
+  .dateline{margin:0 -14px;padding:9px 14px}
+  table{font-size:.82rem}
+  th,td{padding:8px 7px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="dateline">
+  <span id="dl-left">Reading date: 1 January 2027</span>
+  <span>DGCA fog window · 15 Dec 2026 – 15 Feb 2027 · not a DGCA page</span>
+</div>
+
+<header>
+  <p class="kicker">SKM Lab · the fog window board</p>
+  <h1>Can your flight land at <em>75 metres</em>?</h1>
+  <p class="sub">India's aviation regulator calls 15 December 2026 to 15 February 2027 the fog window. Type the runway visual range at your airport and this page names the approach category that reading allows, the take-off minima line it clears, and how many days of the season are left.</p>
+</header>
+
+<section>
+  <h2><span class="num">01 — the clock</span>How much fog season is left</h2>
+  <p class="lede">The window is 62 days long. Both numbers below are counted from your own date, not typed in.</p>
+  <div class="card clock">
+    <div>
+      <p class="big" id="days-left">45<small>days left in the fog window</small></p>
+    </div>
+    <div>
+      <div class="bar" role="img" aria-label="Progress through the fog window"><i id="bar-fill" style="width:29%"></i></div>
+      <div class="bar-meta"><span id="day-of">Day 18 of 62</span><span id="win-end">Closes 15 Feb 2027</span></div>
+      <div class="ticks"><span>15 Dec 2026</span><span>15 Jan 2027</span><span>15 Feb 2027</span></div>
+      <p class="hint" id="window-state">Window open.</p>
+    </div>
+  </div>
+  <p class="src">Window dates: DGCA, as quoted by Air India's newsroom on 11 December 2026, and IMD at the Ministry of Civil Aviation's fog preparedness meeting (PIB, 27 October 2026).</p>
+</section>
+
+<section>
+  <h2><span class="num">02 — the classifier</span>What your RVR reading allows</h2>
+  <p class="lede">Runway visual range (RVR) is how far a pilot can pick out the runway markings and lights. The bands below are the DGCA's own, from the Civil Aviation Requirements on low-visibility operations.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="field">
+        <label for="airport">Airport</label>
+        <select id="airport"></select>
+        <p class="hint">The 22 airports Air India Express named as its fog-response targets (New Indian Express, 12 December 2026).</p>
+      </div>
+      <div class="field">
+        <label for="rvr">Runway visual range, metres</label>
+        <input id="rvr" type="number" inputmode="numeric" min="0" max="2000" step="25" value="75" aria-describedby="rvr-hint">
+        <p class="hint" id="rvr-hint">Use the lowest of the reported RVRs — touchdown, mid-point and stop-end. 75 to 2000.</p>
+      </div>
+      <div class="field">
+        <label>Operation</label>
+        <div class="seg" role="group" aria-label="Operation">
+          <button type="button" id="op-land" aria-pressed="true">Landing</button>
+          <button type="button" id="op-take" aria-pressed="false">Take-off</button>
+        </div>
+      </div>
+      <p class="hint">This page classifies the weather against the published minima. It does not say whether a particular aircraft, crew or airline is approved to fly them — only the operator can.</p>
+    </div>
+
+    <div class="result">
+      <p class="verdict" id="v-head">CAT IIIB</p>
+      <p class="verdict-note" id="v-note">An approach down to 50 m of RVR.</p>
+      <dl class="kv">
+        <dt>Your RVR</dt><dd id="v-rvr">75 m</dd>
+        <dt>Next band up</dt><dd id="v-next">175 m — CAT IIIA, 100 m away</dd>
+        <dt>Take-off line</dt><dd id="v-to">Needs a runway rated to 125 m</dd>
+        <dt>Season</dt><dd id="v-season">Day 18 of 62 · 45 days left</dd>
+      </dl>
+      <div class="work" id="v-work"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">03 — the index</span>Fog exposure, with the weights printed</h2>
+  <p class="lede">A single number for how disruptive a morning like this is, built from two inputs and a stated weighting. It is an exposure measure, not a forecast: nobody here can tell you whether your flight will go.</p>
+  <div class="grid2">
+    <div class="card">
+      <table>
+        <caption class="hint" style="text-align:left;padding-bottom:8px">Fog exposure index = 0.60 × RVR score + 0.40 × season score</caption>
+        <thead><tr><th>Input</th><th class="num">Weight</th><th>How it is scored, 0–100</th></tr></thead>
+        <tbody>
+          <tr><td>Runway visual range</td><td class="num">0.60</td><td><code>100 × clamp((550 − RVR) ÷ 500, 0, 1)</code> — 0 at 550 m and above, 100 at 50 m and below</td></tr>
+          <tr><td>Days left in the window</td><td class="num">0.40</td><td><code>100 × daysLeft ÷ 62</code> — the share of the fog season still ahead</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:14px">Bands: 0–24 low · 25–49 moderate · 50–74 high · 75–100 severe. The two weights are an editorial choice made for this page, not a published model.</p>
+    </div>
+    <div class="result">
+      <p class="verdict" id="ix-val">86</p>
+      <p class="verdict-note" id="ix-band">Severe fog exposure</p>
+      <div class="work" id="ix-work"></div>
+      <p class="hint" style="margin-top:12px">Recomputed whenever the RVR field or your date changes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">04 — the list</span>The 22 airports in the fog-response plan</h2>
+  <p class="lede">Filter by name, code or state. Press a row to load that airport into the classifier above.</p>
+  <div class="field" style="max-width:320px">
+    <label for="filter">Filter</label>
+    <input id="filter" type="text" placeholder="Delhi, CCU, Assam…">
+  </div>
+  <div class="tw scroll">
+    <table id="apt-table">
+      <thead><tr><th>Airport</th><th>IATA</th><th>State</th><th class="num">RVR</th></tr></thead>
+      <tbody id="apt-body"></tbody>
+    </table>
+  </div>
+  <p class="src" id="apt-count"></p>
+  <p class="src">The 22-airport list is Air India Express's, published 12 December 2026 (New Indian Express; News18, 14 December 2026). DGCA announced the window itself; no DGCA-published table of the 22 was found on 1 January 2027, so this list is labelled as the airline's.</p>
+</section>
+
+<section>
+  <h2><span class="num">05 — what CAT III B means</span>One paragraph, from the regulation</h2>
+  <div class="card">
+    <p style="margin-top:0">Under the DGCA's Civil Aviation Requirements (Section 8, Series C, Part I, Issue II, dated 28 October 2022), a Category III approach is one flown to a decision height lower than 100 feet, or with no decision height at all. Category III A is that, with a runway visual range of not less than <strong>175 m</strong>. Category III B is the same, with a visual range <strong>lower than 175 m but not less than 50 m</strong> — and the regulation's own table puts 50 m only where the aircraft has a fail-operational landing system and the decision height is under 50 ft or there is none. Below 50 m there is no published Category III B minimum to fly.</p>
+    <p>Take-off is a separate table. The lowest take-off minima run from 500 m with adequate visual reference in daylight, down through 400, 300, 200, 150 and 125 m, to 75 m — and the 75 m row needs an approved lateral guidance system as well as high-intensity edge lights, centreline lights spaced 15 m or less, and RVR information. No low-visibility take-off below 400 m is allowed without DGCA approval, and no take-off at all below 550 m RVR without low-visibility procedures in force.</p>
+    <p class="src" style="margin-bottom:0">Source: DGCA, Civil Aviation Requirements, Section 8 — Aircraft Operations, Series C, Part I, Issue II, 28 October 2022 (paragraphs 5.2, 5.3, 11.5.1, Table 8, Table 10).</p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">06 — the proof case</span>The morning of 23 December 2026</h2>
+  <p class="lede">The same morning, five outlets, four different delay counts. The reading is the stable part; the count is not.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>What was measured</th><th class="num">Reading</th><th>When</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Visibility at Palam and Noida airport</td><td class="num">50 m</td><td>08:00–08:30 IST</td><td>Hindustan Times, 23 Dec 2026, 09:38 IST</td></tr>
+        <tr><td>Visibility at Palam the previous morning</td><td class="num">600 m</td><td>22 Dec 2026</td><td>Hindustan Times, 23 Dec 2026</td></tr>
+        <tr><td>Visibility at Safdarjung</td><td class="num">300 m</td><td>08:00 IST</td><td>Hindustan Times, 23 Dec 2026</td></tr>
+        <tr><td>Runway visual range at Palam</td><td class="num">75–150 m</td><td>08:30 IST</td><td>Hindustan Times, 23 Dec 2026</td></tr>
+        <tr><td>Runway visual range at Noida airport</td><td class="num">75 m</td><td>08:30 IST</td><td>Hindustan Times, 23 Dec 2026</td></tr>
+        <tr><td>RVR across IGI runways</td><td class="num">75–175 m</td><td>Morning</td><td>India Today, 23 Dec 2026, 09:33 IST</td></tr>
+        <tr><td>Flights delayed at IGI (Flightradar24)</td><td class="num">132</td><td>Morning snapshot, average delay 12 min</td><td>Hindustan Times, 23 Dec 2026</td></tr>
+        <tr><td>Flights delayed at IGI (Flightradar24)</td><td class="num">150+</td><td>11:21 IST</td><td>PTI via Telegraph India, 23 Dec 2026</td></tr>
+        <tr><td>Flights delayed at IGI (Flightradar24)</td><td class="num">562+</td><td>Full day, 42+ cancelled</td><td>The Hindu, 23 Dec 2026, 20:01 IST</td></tr>
+        <tr><td>Cancellations confirmed by airport sources</td><td class="num">11</td><td>Morning</td><td>The Hindu, 23 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Every count is Flightradar24's or the airport's, with its own timestamp. They moved through the morning, which is why the page prints the time beside the number.</p>
+</section>
+
+<section>
+  <h2><span class="num">07 — the next step</span>If your flight is cancelled</h2>
+  <div class="card">
+    <p style="margin-top:0">A fog cancellation is a cancellation. The refund and compensation arithmetic — refund deadlines by payment channel, the compensation band by block time, the cap at basic fare plus fuel charge — is already built on this hub as its own tool.</p>
+    <p style="margin-bottom:0"><a href="/builds/tools/dgca-cancelled-flight-refund/">Open the cancelled-flight refund calculator →</a></p>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">08 — sources</span>Every number, with its date</h2>
+  <ol class="src">
+    <li>DGCA fog window, 15 December 2026 to 15 February 2027 — Air India newsroom, 11 December 2026. <span>https://www.airindia.com/in/en/newsroom/press-release/air-india-fog-care-initiatives-fog-season.html</span></li>
+    <li>IMD's fog-season dates, Ministry of Civil Aviation fog preparedness meeting — PIB, 27 October 2026. <span>https://www.pib.gov.in/PressReleasePage.aspx?PRID=2329268</span></li>
+    <li>The 22 fog-response airports — New Indian Express, 12 December 2026. <span>https://www.newindianexpress.com/india/2026/Dec/12/air-india-group-gears-up-with-extensive-measures-to-minimise-fog-related-flight-disruptions</span></li>
+    <li>DGCA CAR Section 8, Series C, Part I, Issue II, 28 October 2022 — Table 8 (Category III RVR) and Table 10 (take-off RVR). <span>https://www.dgca.gov.in/</span></li>
+    <li>23 December 2026 readings — Hindustan Times, 23 December 2026, 09:38 IST. <span>https://www.hindustantimes.com/india-news/dense-fog-envelops-parts-of-delhi-ncr-aqi-remains-very-poor-weather-pollution-update-101797997777034.html</span></li>
+    <li>23 December 2026 flight counts — The Hindu, 23 December 2026, 20:01 IST. <span>https://www.thehindu.com/news/cities/Delhi/over-100-flights-face-delays-as-dense-fog-impacts-operations-at-delhi-airport/article71847740.ece</span></li>
+    <li>23 December 2026 runway readings and the 125 m take-off line — India Today, 23 December 2026, 09:33 IST. <span>https://www.indiatoday.in/cities/delhi/story/take-offs-impacted-at-delhi-airport-only-one-runway-operational-as-fog-blankets-capital-3067149-2026-12-23</span></li>
+    <li>23 December 2026 delay count at 11:21 IST — PTI via Telegraph India, 23 December 2026. <span>https://www.telegraphindia.com/india/delhi-airport-sees-flight-delays-amid-dense-fog-airlines-issue-advisories/cid/2195747</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Built for the SKM Lab pre-deploy hub. Not a DGCA page and not an airline page. The minima are quoted from the regulation; the readings are quoted from the outlets named beside them. This page does not say whether your flight will operate.</p>
+  <p><a href="/builds/">All builds</a> · <a href="/designs/layouts/fog-window-board/preview.html">The design, frozen</a> · <a href="/builds/tools/fog-window-board/spec.md">Spec</a> · <a href="/builds/tools/fog-window-board/draft.md">Draft</a></p>
+  <p class="selftest" id="selftest">Self-test running…</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- dates ---------- */
+  var WIN_START = Date.UTC(2026, 11, 15);  // 15 Dec 2026
+  var WIN_END   = Date.UTC(2027, 1, 15);   // 15 Feb 2027
+  var WIN_DAYS  = 62;
+
+  function todayUTC(){
+    var n = new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function daysLeft(t){ return Math.max(0, Math.round((WIN_END - t) / 86400000)); }
+  function dayOfWindow(t){
+    var d = Math.round((t - WIN_START) / 86400000) + 1;
+    return Math.min(WIN_DAYS, Math.max(1, d));
+  }
+  function fmtDate(t){
+    var d = new Date(t);
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return d.getUTCDate() + " " + m[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  }
+
+  /* ---------- DGCA minima ---------- */
+  // CAR Section 8, Series C, Part I, Issue II, 28 Oct 2022, para 11.5.1 and Table 8.
+  var APPROACH = [
+    {min:550, cat:"CAT I",     note:"A decision height of 200 ft or more, and 550 m of RVR or better."},
+    {min:300, cat:"CAT II",    note:"A decision height under 200 ft, flown to 300 m of RVR or better."},
+    {min:175, cat:"CAT IIIA",  note:"A decision height under 100 ft or none, flown to 175 m of RVR or better."},
+    {min:50,  cat:"CAT IIIB",  note:"A decision height under 50 ft or none, flown to 50 m of RVR or better."}
+  ];
+  // Table 10 — RVR/visibility for take-off, commercial transport aeroplanes.
+  var TAKEOFF = [
+    {min:500, label:"Adequate visual reference, daylight only"},
+    {min:400, label:"Runway edge lights or centreline markings"},
+    {min:300, label:"Runway edge lights and centreline markings"},
+    {min:200, label:"Runway edge lights and centreline lights"},
+    {min:150, label:"Edge lights, centreline lights and RVR information"},
+    {min:125, label:"High-intensity edge lights, centreline lights at 15 m spacing or less, and RVR information"},
+    {min:75,  label:"The 125 m set plus an approved lateral guidance system"}
+  ];
+
+  function approachFor(rvr){
+    for (var i = 0; i < APPROACH.length; i++) if (rvr >= APPROACH[i].min) return APPROACH[i];
+    return null; // below 50 m: no published Category III B minimum
+  }
+  function nextBand(rvr){
+    // the next threshold above the reader's reading
+    var thresholds = [50, 175, 300, 550];
+    for (var i = 0; i < thresholds.length; i++) if (rvr < thresholds[i]) return thresholds[i];
+    return null;
+  }
+  function takeoffFor(rvr){
+    for (var i = 0; i < TAKEOFF.length; i++) if (rvr >= TAKEOFF[i].min) return TAKEOFF[i];
+    return null;
+  }
+
+  /* ---------- the index ---------- */
+  function clamp01(x){ return Math.min(1, Math.max(0, x)); }
+  function rvrScore(rvr){ return 100 * clamp01((550 - rvr) / 500); }
+  function seasonScore(dl){ return 100 * clamp01(dl / WIN_DAYS); }
+  function fogIndex(rvr, dl){ return 0.60 * rvrScore(rvr) + 0.40 * seasonScore(dl); }
+  function indexBand(v){
+    if (v >= 75) return "Severe fog exposure";
+    if (v >= 50) return "High fog exposure";
+    if (v >= 25) return "Moderate fog exposure";
+    return "Low fog exposure";
+  }
+
+  /* ---------- the 22 airports ---------- */
+  var AIRPORTS = [
+    ["Agartala","IXA","Tripura"],
+    ["Amritsar","ATQ","Punjab"],
+    ["Bagdogra","IXB","West Bengal"],
+    ["Bengaluru","BLR","Karnataka"],
+    ["Bhubaneswar","BBI","Odisha"],
+    ["Chandigarh","IXC","Chandigarh"],
+    ["Dehradun","DED","Uttarakhand"],
+    ["Delhi","DEL","Delhi NCR"],
+    ["Dibrugarh","DIB","Assam"],
+    ["Guwahati","GAU","Assam"],
+    ["Gwalior","GWL","Madhya Pradesh"],
+    ["Imphal","IMF","Manipur"],
+    ["Jaipur","JAI","Rajasthan"],
+    ["Jammu","IXJ","Jammu and Kashmir"],
+    ["Kolkata","CCU","West Bengal"],
+    ["Lucknow","LKO","Uttar Pradesh"],
+    ["Mangaluru","IXE","Karnataka"],
+    ["Patna","PAT","Bihar"],
+    ["Ranchi","IXR","Jharkhand"],
+    ["Srinagar","SXR","Jammu and Kashmir"],
+    ["Surat","STV","Gujarat"],
+    ["Varanasi","VNS","Uttar Pradesh"]
+  ];
+
+  /* ---------- dom ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { rvr: 75, op: "land", airport: "DEL" };
+
+  function num(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+
+  function renderClock(){
+    var t = todayUTC();
+    var dl = daysLeft(t);
+    var dnum = dayOfWindow(t);
+    $("days-left").innerHTML = dl + '<small>days left in the fog window</small>';
+    $("day-of").textContent = "Day " + dnum + " of " + WIN_DAYS;
+    $("bar-fill").style.width = Math.round((dnum / WIN_DAYS) * 100) + "%";
+    $("dl-left").textContent = "Reading date: " + fmtDate(t);
+    var open = t >= WIN_START && t <= WIN_END;
+    $("window-state").textContent = open
+      ? "Window open — " + dl + " days of fog season left."
+      : (t < WIN_START ? "Window has not opened yet." : "The fog window has closed for this season.");
+    return dl;
+  }
+
+  function renderClassifier(){
+    var rvr = state.rvr;
+    var dl = daysLeft(todayUTC());
+    var ap = approachFor(rvr);
+    var nb = nextBand(rvr);
+    var to = takeoffFor(rvr);
+    var apt = AIRPORTS.filter(function(a){ return a[1] === state.airport; })[0] || AIRPORTS[7];
+
+    $("v-rvr").textContent = rvr + " m at " + apt[0] + " (" + apt[1] + ")";
+    $("v-season").textContent = "Day " + dayOfWindow(todayUTC()) + " of " + WIN_DAYS + " \u00b7 " + dl + " days left";
+
+    if (state.op === "land"){
+      if (ap){
+        $("v-head").textContent = ap.cat;
+        $("v-note").textContent = ap.note;
+      } else {
+        $("v-head").textContent = "Below the minima";
+        $("v-note").textContent = "Under 50 m there is no published Category III B minimum to fly.";
+      }
+      $("v-next").textContent = nb
+        ? nb + " m — " + approachFor(nb).cat + ", " + (nb - rvr) + " m away"
+        : "You are at the top band";
+      $("v-to").textContent = to
+        ? "Needs the " + to.min + " m take-off facility row"
+        : "No take-off at this reading";
+      $("v-work").textContent =
+        "landing band: RVR " + rvr + " m → " +
+        (ap ? ap.cat + " (threshold " + ap.min + " m)" : "below the 50 m floor") +
+        " · take-off row: " + (to ? to.min + " m" : "none") +
+        " · season day " + dayOfWindow(todayUTC()) + " of " + WIN_DAYS + ", " + dl + " days left";
+    } else {
+      if (to){
+        $("v-head").textContent = to.min + " m line";
+        $("v-note").textContent = "Take-off is allowed at " + rvr + " m only where the runway carries: " + to.label + ".";
+      } else {
+        $("v-head").textContent = "No take-off";
+        $("v-note").textContent = "Below 75 m no published take-off minima applies at all.";
+      }
+      $("v-next").textContent = ap
+        ? "Landing at this RVR would be " + ap.cat
+        : "Landing would be below the minima";
+      $("v-to").textContent = to ? "Facility row: " + to.min + " m" : "Facility row: none";
+      $("v-work").textContent =
+        "take-off table: RVR " + rvr + " m → " + (to ? to.min + " m row" : "no row") +
+        " · DGCA approval is needed for any low-visibility take-off below 400 m" +
+        " · below 550 m RVR the low-visibility procedures must be in force";
+    }
+
+    var ix = fogIndex(rvr, dl);
+    $("ix-val").textContent = Math.round(ix);
+    $("ix-band").textContent = indexBand(ix);
+    $("ix-work").textContent =
+      "0.60 × " + num(rvrScore(rvr)) + "  +  0.40 × " + num(seasonScore(dl)) +
+      "  =  " + num(0.6 * rvrScore(rvr)) + " + " + num(0.4 * seasonScore(dl)) +
+      "  =  " + num(ix) + " → " + Math.round(ix);
+  }
+
+  function renderTable(){
+    var q = ($("filter").value || "").trim().toLowerCase();
+    var rows = AIRPORTS.filter(function(a){
+      return !q || (a[0] + " " + a[1] + " " + a[2]).toLowerCase().indexOf(q) > -1;
+    });
+    var body = $("apt-body");
+    body.innerHTML = "";
+    rows.forEach(function(a){
+      var tr = document.createElement("tr");
+      tr.className = "apt";
+      tr.innerHTML = "<td>" + a[0] + "</td><td class=\"num\">" + a[1] + "</td><td>" + a[2] +
+        "</td><td class=\"num\"><button type=\"button\" data-code=\"" + a[1] + "\">Check RVR</button></td>";
+      body.appendChild(tr);
+    });
+    $("apt-count").textContent = rows.length + " of " + AIRPORTS.length + " airports shown.";
+  }
+
+  /* ---------- wiring ---------- */
+  var sel = $("airport");
+  AIRPORTS.forEach(function(a){
+    var o = document.createElement("option");
+    o.value = a[1]; o.textContent = a[0] + " (" + a[1] + ") — " + a[2];
+    if (a[1] === "DEL") o.selected = true;
+    sel.appendChild(o);
+  });
+
+  function readRvr(){
+    var v = parseFloat($("rvr").value);
+    if (!isFinite(v)) v = 75;
+    v = Math.min(2000, Math.max(0, Math.round(v)));
+    state.rvr = v;
+    return v;
+  }
+
+  $("rvr").addEventListener("input", function(){ readRvr(); renderClassifier(); });
+  sel.addEventListener("change", function(){ state.airport = sel.value; renderClassifier(); });
+  $("op-land").addEventListener("click", function(){
+    state.op = "land"; $("op-land").setAttribute("aria-pressed","true");
+    $("op-take").setAttribute("aria-pressed","false"); renderClassifier();
+  });
+  $("op-take").addEventListener("click", function(){
+    state.op = "take"; $("op-take").setAttribute("aria-pressed","true");
+    $("op-land").setAttribute("aria-pressed","false"); renderClassifier();
+  });
+  $("filter").addEventListener("input", renderTable);
+  $("apt-body").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-code]") : null;
+    if (!b) return;
+    state.airport = b.getAttribute("data-code");
+    sel.value = state.airport;
+    renderClassifier();
+    $("rvr").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderClock();
+  readRvr();
+  renderClassifier();
+  renderTable();
+
+  /* ---------- self-test ---------- */
+  var t = [], pass = 0;
+  function ok(name, cond){ t.push(cond); if (cond) pass++; }
+  ok("daysLeft 1 Jan 2027 = 45", daysLeft(Date.UTC(2027,0,1)) === 45);
+  ok("daysLeft 15 Dec 2026 = 62", daysLeft(Date.UTC(2026,11,15)) === 62);
+  ok("daysLeft 15 Feb 2027 = 0", daysLeft(Date.UTC(2027,1,15)) === 0);
+  ok("dayOfWindow 1 Jan 2027 = 18", dayOfWindow(Date.UTC(2027,0,1)) === 18);
+  ok("dayOfWindow 15 Dec 2026 = 1", dayOfWindow(Date.UTC(2026,11,15)) === 1);
+  ok("RVR 75 -> CAT IIIB", approachFor(75) && approachFor(75).cat === "CAT IIIB");
+  ok("RVR 175 -> CAT IIIA", approachFor(175) && approachFor(175).cat === "CAT IIIA");
+  ok("RVR 300 -> CAT II", approachFor(300) && approachFor(300).cat === "CAT II");
+  ok("RVR 550 -> CAT I", approachFor(550) && approachFor(550).cat === "CAT I");
+  ok("RVR 49 -> no approach band", approachFor(49) === null);
+  ok("RVR 74 -> no take-off row", takeoffFor(74) === null);
+  ok("RVR 75 -> 75 m take-off row", takeoffFor(75) && takeoffFor(75).min === 75);
+  ok("RVR 125 -> 125 m take-off row", takeoffFor(125) && takeoffFor(125).min === 125);
+  ok("RVR 600 -> 500 m take-off row", takeoffFor(600) && takeoffFor(600).min === 500);
+  ok("nextBand(75) = 175", nextBand(75) === 175);
+  ok("nextBand(600) = null", nextBand(600) === null);
+  ok("rvrScore(75) = 95", Math.abs(rvrScore(75) - 95) < 1e-9);
+  ok("rvrScore(550) = 0", rvrScore(550) === 0);
+  ok("rvrScore(50) = 100", rvrScore(50) === 100);
+  ok("seasonScore(45) = 72.58", Math.abs(seasonScore(45) - 72.580645) < 1e-5);
+  ok("fogIndex(75,45) = 86.03", Math.abs(fogIndex(75,45) - 86.032258) < 1e-5);
+  ok("fogIndex(200,1) = 42.65", Math.abs(fogIndex(200,1) - 42.645161) < 1e-5);
+  ok("fogIndex(600,45) = 29.03", Math.abs(fogIndex(600,45) - 29.032258) < 1e-5);
+  ok("index band 86 = severe", indexBand(86) === "Severe fog exposure");
+  ok("22 airports listed", AIRPORTS.length === 22);
+  ok("Delhi is in the list", AIRPORTS.some(function(a){ return a[1] === "DEL"; }));
+
+  $("selftest").innerHTML = "Self-test: <b>" + pass + "/" + t.length + "</b> assertions passed · computed on load, " +
+    fmtDate(todayUTC()) + " · weights 0.60 RVR + 0.40 season";
+})();
+</script>
+</body>
+</html>
