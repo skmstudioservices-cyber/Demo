@@ -53,3 +53,9 @@ Hacker News front page, 31 Dec 2026: 'Claude Sift Beacon Evidence' (github.com/d
 ## Risk
 
 Allegations about a named company's privacy practice. Report as what the researcher found and what Anthropic says in response; never state it as settled fact or a legal conclusion. A class action is a filing, not a finding.
+
+## Update 1 January 2027 — the story is now a pair, and the card moved
+
+The 1 January 06:04 IST sweep added the ChatGPT Desktop row to the card: ChatGPT Desktop 26.1218.102019 on macOS uploads up to 1 MiB of plaintext uncommitted workspace diffs per turn (codex_turn_diff_event) even with the model-training toggles off and [analytics] enabled = false (mooth.ai report, 31 Dec 2026; Hacker News 1,278 points). OpenAI's Codex lead confirmed a bug shipped in June, says the feature is disabled and a server-side change discards the events — attributed to OpenAI, not independently verified.
+
+Card re-scored: WEAK 23/45 → BUILD NEXT 31/45. Revival 2 → 5: one allegation about one vendor is a complaint; two desktop AI clients doing the same thing on the same day is a checklist — "which desktop AI tool sends what, and the setting that actually stops it". The strain on angle fit remains: skmtools' buyer is an Indian small business, not a desktop AI power-user, so the page still needs the egress-checklist shape to earn its place. Revisit 31 March 2027.
