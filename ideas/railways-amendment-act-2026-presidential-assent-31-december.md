@@ -1,7 +1,7 @@
 # The Railways (Amendment) Act, 2026 got presidential assent on 31 December — no station question it answers (railwaystationnearme, WEAK)
 
 **Verdict:** WEAK · **Original score:** 19/45 · **Revival:** 2/10 · **Tier:** T0 · **Window:** 5 days
-**Notion card:** https://app.notion.com/p/448d732a925f81de82b3f7c0cfe696e6
+**Notion card:** 448d732a925f81538ae9f02d0c92af36
 **Source trend:** https://www.thehindu.com/news/morning-digest-january-1-2027/article71877875.ece (2027-01-01)
 
 ## Where it would live

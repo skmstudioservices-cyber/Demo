@@ -1,7 +1,7 @@
 # River-1-Base at 2.66 trillion parameters and Grok 5 top Hacker News — the open-weight model ledger nobody keeps (NEW NICHE: AI models, WEAK)
 
 **Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 2/10 · **Tier:** T0 · **Window:** 7 days
-**Notion card:** https://app.notion.com/p/448d732a925f81b7bd1ede2690eb39fe
+**Notion card:** 448d732a925f81968d0fc958697c2acf
 **Source trend:** https://news.ycombinator.com/news?p=0 (2027-01-01)
 
 ## Where it would live

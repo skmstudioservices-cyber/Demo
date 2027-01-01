@@ -1,7 +1,7 @@
 # Patanjali fell 26% and 57 BSE 500 stocks hit 52-week lows on the last day of 2026 — the drawdown board (NEW NICHE: markets, WEAK)
 
 **Verdict:** WEAK · **Original score:** 20/45 · **Revival:** 2/10 · **Tier:** T0 · **Window:** 3 days
-**Notion card:** https://app.notion.com/p/448d732a925f8172b7a9f90aada8202b
+**Notion card:** 448d732a925f81d18b7ed6efdd23a481
 **Source trend:** https://apexinfluence.in/trending-searches-india (2027-01-01)
 
 ## Where it would live

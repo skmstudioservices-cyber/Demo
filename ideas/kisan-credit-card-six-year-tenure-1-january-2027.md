@@ -1,7 +1,7 @@
 # The Kisan Credit Card's six-year tenure starts 1 January — no portfolio site answers a farmer's KCC question (NEW NICHE: agri credit, WEAK)
 
 **Verdict:** WEAK · **Original score:** 25/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 30 days
-**Notion card:** https://app.notion.com/p/448d732a925f8150b6c3f2b1c8bafb28
+**Notion card:** 448d732a925f813fab95ffeb10edfee4
 **Source trend:** https://www.business-standard.com/industry/news/january-1-2027-rule-changes-banking-travel-aadhaar-and-online-shopping-126123100530_1.html (2027-01-01)
 
 ## Where it would live

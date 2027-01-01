@@ -1,7 +1,7 @@
 # The Sports Ministry suspended the boxing federation and the golf union on 1 January — no portfolio site has standing (NO FIT, WEAK)
 
 **Verdict:** WEAK · **Original score:** 17/45 · **Revival:** 0/10 · **Tier:** T0 · **Window:** 3 days
-**Notion card:** https://app.notion.com/p/448d732a925f817c8eccd1a11f196a4e
+**Notion card:** 448d732a925f81448a7ff26bd73afa3e
 **Source trend:** https://indianopinion.org/ (2027-01-01)
 
 ## Where it would live

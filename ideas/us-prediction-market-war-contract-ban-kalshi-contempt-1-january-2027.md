@@ -1,7 +1,7 @@
 # America's first ban on war-linked prediction-market contracts, and Kalshi's $120,000-a-day contempt fine (NEW NICHE: prediction markets, WEAK)
 
 **Verdict:** WEAK · **Original score:** 24/45 · **Revival:** 3/10 · **Tier:** T0 · **Window:** 10 days
-**Notion card:** https://app.notion.com/p/448d732a925f811ab2a4d3d9e162199b
+**Notion card:** 448d732a925f819aa343e9c5ebda011f
 **Source trend:** https://orangebot.ai/hacker-news-top-stories (2027-01-01)
 
 ## Where it would live

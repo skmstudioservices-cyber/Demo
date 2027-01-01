@@ -1,7 +1,7 @@
 # Five listings on 4 January and Nexa Defence opening 7 January — the January 2027 IPO board (NEW NICHE: markets, WEAK)
 
 **Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T2 · **Window:** 13 days
-**Notion card:** https://app.notion.com/p/448d732a925f816db158c75bd97f4248
+**Notion card:** 448d732a925f81f3a788d5568fcf43ff
 **Source trend:** https://www.arthneeti.com/ipo/calendar/january-2027 (2027-01-01)
 
 ## Where it would live
