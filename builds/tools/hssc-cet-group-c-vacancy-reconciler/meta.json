@@ -1,0 +1,29 @@
+{
+  "slug": "hssc-cet-group-c-vacancy-reconciler",
+  "title": "HSSC CET Group C Phase-II 2027 — reconcile the 10,983 vacancy total",
+  "concept": "HSSC CET Group C Phase-II 2027 — 10,983 posts across eight advertisements, and the total nobody agrees on (examstatus)",
+  "status": "staging",
+  "target_site": "examstatus",
+  "target_url_path": "/hssc-cet-group-c-2027-vacancy/",
+  "tier": "T1",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2027-01-01",
+  "publish_by": "2027-01-20",
+  "hard_stop": "2027-01-23",
+  "source_trend": "https://www.adda247.com/exams/haryana/hssc-cet-group-c-recruitment-2027/",
+  "source_date": "2027-01-01",
+  "formula": "total = sum of the ticked advertisements' posts (01/2027 2331, 02/2027 2013, 03/2027 1470, 04/2027 1257, 05/2027 1230, 06/2027 1205, 07/2027 877, 08/2027 600, 09/2027 374). shortlistSeats = total x 10 (shortlisting on CET marks up to ten times the number of posts; Adda247's summary of the CET Policy dated 31 Dec 2024, amended 11 Jul 2025). gap = yourTotal - publishedTotal, run against 10983 (Adda247 + NDTV India, 1 Jan 2027), 9513 (CareerPower, 1 Jan 2027), 11357 (Testbook, 1 Jan 2027), 11317 (Jagran Josh, 1 Jan 2027). daysToClose = round((2027-01-23 - yourDate) / 86400000 ms), same for 2027-01-11 and 2027-01-26. Weights: every vacancy figure weight 1; the only multiplier is the shortlist factor 10x; the date inputs carry no weight and move only the clock. Phase: closed if daysToClose < 0 and daysToCorrectionClose < 0; correction if daysToClose < 0 <= daysToCorrectionClose; before if daysToOpen > 0; else open.",
+  "sample_run": "Stated input: all eight advertisements 01/2027-08/2027 ticked, 09/2027 unticked, date 2027-01-01. total = 2331+2013+1470+1257+1230+1205+877+600 = 10,983 posts. shortlistSeats = 10,983 x 10 = 109,830. gap to Adda247's 10,983 = 0 (matches); gap to CareerPower's 9,513 = +1,470 (the TGT advertisement 03/2027); gap to Testbook's 11,357 = -374 (the Sub-Inspector advertisement 09/2027); gap to Jagran Josh's 11,317 = -334. days to open = (11 Jan 2027 - 1 Jan 2027)/86400000 = 10; days to close = (23 Jan 2027 - 1 Jan 2027)/86400000 = 22; phase = before. Untick 03/2027: total 9,513, gap to CareerPower 0. Page self-test 24/24 assertions on load, 1 Jan 2027 (script executed against a DOM shim in the sandbox).",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Rebuild in examstatus's own stack at /hssc-cet-group-c-2027-vacancy/; take the SEO title, meta description, FAQPage schema and the advertisement table from spec.md sections 3, 5 and 6; copy the palette and type from designs/layouts/hssc-cet-group-c-vacancy-reconciler/theme.css; keep the 24-assertion self-test; strip noindex on the production copy only. Data Collector first: pull the eight advertisement PDFs from hssc.gov.in and confirm each Appendix-A count against Adda247's table, and confirm whether 09/2027 belongs in the eight-advertisement count. Dev: publish, add the sitemap entry, and wire the internal links to the examstatus deadline board and the result-and-cutoff page. Design: the newsprint advertisement masthead is reusable for the next HSSC advertisement cycle.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "build_type": "tools",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/hssc-cet-group-c-vacancy-reconciler/"
+}
