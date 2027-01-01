@@ -1,6 +1,6 @@
 # Gold rate today — the 2M-search query no site in the portfolio can answer
 
-**Verdict given:** WEAK · **Original score:** 20/45 · **Revival:** 3/10
+**Verdict given:** WEAK · **Original score:** 20/45 · **Revival:** 6/10
 **Tier:** T3 · **Window:** 60 days · **Type:** New niche · **Notion:** https://app.notion.com/p/428d732a925f81678de9f6f823107e0f
 
 ## Where it would live
@@ -75,3 +75,7 @@ Two further cards on this story were merged into the canonical pipeline card (Go
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revival score
+
+5 - raised from the earlier reading because Google's own year-end list now puts 'Gold rate today' first in India for 2026. The demand question is settled; the blocker is a dated per-city rate feed. It becomes an 8 the day that feed exists. **Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**

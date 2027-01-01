@@ -1,5 +1,5 @@
 # The AI text flood - LLM output equals a public internet every 15 days, and nobody arrives at that page ready to buy (WEAK)
-**Verdict:** WEAK | **Original score:** 26/45 | **Revival:** 4/10 | **Tier:** T4 | **Window:** 30 days
+**Verdict:** WEAK | **Original score:** 26/45 | **Revival:** 5/10 | **Tier:** T4 | **Window:** 30 days
 **Notion card:** https://app.notion.com/p/435d732a925f818cb276ec78753a4e91
 **Source trend:** https://hn.urlbox.com/day/2026-12-13 (Hacker News front page, 2026-12-13)
 
@@ -61,4 +61,4 @@ A single-vendor research estimate presented as fact. Attribute it to SID Researc
 
 ## Revival score
 
-4 - the sentence is genuinely quotable and costs three hours, but there is no audience with a buying decision behind it and only one source. It becomes worth 7 the moment a second estimate lands and the checker page exists to host it.
+4 - the sentence is genuinely quotable and costs three hours, but there is no audience with a buying decision behind it and only one source. It becomes worth 7 the moment a second estimate lands and the checker page exists to host it. **Re-scored 1 Jan 2027: Search Console shipped AI Mode / AI Overviews reporting on 4 Dec 2026 and the beacon repo (11 Dec 2026) gives the network first-party visit data — the measurement blocker this record names has cleared.**

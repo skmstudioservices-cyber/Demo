@@ -51,7 +51,7 @@ What this becomes instead of a page: a bill-line audit component for any itemise
 
 ## Revival score
 
-**7/10** — the demand is proven by a published No.1 rank, the arithmetic already exists in a shipped build, and the only blocker is a corpus that the first build can generate for free. It is not higher because the parser is genuinely the product and a wrong audit is worse than no audit.
+7 - demand proven by a published No.1 rank, arithmetic already shipped, and the only blocker is a corpus the first build can generate for free. Not higher because a wrong audit is worse than no audit. **Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**
 
 ## Carried from the Notion card
 

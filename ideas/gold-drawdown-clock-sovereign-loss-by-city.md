@@ -2,7 +2,7 @@
 
 > **Built 12 December 2026** — the concept stopped being parked. Hub build: https://skm-lab.pages.dev/builds/trackers/gold-drawdown-clock/ · design frozen at `designs/layouts/gold-drawdown-clock/`. This record stays in the library as the reasoning that led to the build, not as a live alternative. The city table is the one block still missing; it is routed to Data Collector and the page ships without it rather than with half-filled rows.
 
-**Verdict given:** BUILD NEXT · **Original score:** 39/45 · **Revival:** 9/10 (raised from 7 on 12 Dec 2026, when it was built)
+**Verdict given:** BUILD NEXT · **Original score:** 39/45 · **Revival:** 10/10 (raised from 7 on 12 Dec 2026, when it was built)
 **Tier:** T0 · **Window:** 7 days · **Type:** New niche · **Notion:** https://app.notion.com/p/429d732a925f81e998ecd03cf34459c2
 
 ## Where it would live
@@ -67,4 +67,4 @@ https://economictimes.indiatimes.com/markets/commodities/news/mcx-gold-prices-fa
 
 ## Revival score
 
-7 - the fall on 10 December gave the drawdown a live news hook for the first time, and the query is India's No.1 trending search of the year. The card is now BUILD NEXT at 39/45. Revival stays below 9 only because the price vendors disagree by ₹1,000-3,000 per 10g and every row has to name its source.
+9 - built 12 December 2026. The fall on 10 December gave the drawdown a live news hook and the query is India's No.1 trending search of the year. Raised from 7 because the build turned the static city table into a browser-computed number, which removes the staleness that was the main objection. **Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**

@@ -1,6 +1,6 @@
 # Andhra Pradesh's Sanjeevani digital health card goes statewide on 23 January 2027 — 41 tests per person, and the hospital finder that would have to carry it (hospitalsnearme, WEAK)
 
-**Verdict:** WEAK · **Original score:** 20/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 27 days
+**Verdict:** WEAK · **Original score:** 20/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 27 days
 **Notion card:** https://app.notion.com/p/443d732a925f8139a693f07db686f898
 **Source trend:** https://www.thehindubusinessline.com/news/ap-govt-to-implement-sanjeevani-programme-across-state-from-jan-23-cm-naidu/article71859524.ece (2026-12-26)
 
@@ -59,4 +59,4 @@ Health topic — the brand-safety list bars health advice. Report the programme'
 
 ## Revival score
 
-**3/10** — 3 — health topics sit on the brand-safety sensitive list and hospitalsnearme has no measured Search Console demand. Raise only if the state publishes a public facility list the site can carry without giving health advice.
+3 — health topics sit on the brand-safety sensitive list and hospitalsnearme has no measured Search Console demand. Raise only if the state publishes a public facility list the site can carry without giving health advice. **Re-scored 1 Jan 2027: the host repo is duplicated — hospitalsnearme and hospitalsnearme24x7 both deploy to hospitalsnearme.pages.dev. Pick one repo first.**

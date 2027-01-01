@@ -1,6 +1,6 @@
 # The network baseline table — 52 near-me properties, one AI-click row each, published as an aggregate (skmtools / near-me cluster)
 
-**Verdict:** PARK · **Original score:** 39/45 (the parent concept; this is its step 3, set aside) · **Revival:** 8/10 · **Tier:** T1 · **Window:** 90 days
+**Verdict:** PARK · **Original score:** 39/45 (the parent concept; this is its step 3, set aside) · **Revival:** 9/10 · **Tier:** T1 · **Window:** 90 days
 **Notion card:** the parent, "The 18 May baseline" — https://app.notion.com/p/43dd732a925f8154b846e9ba8a6b894a
 **Source trend:** https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms (9 December 2026)
 
@@ -61,3 +61,7 @@ Low on brand safety, high on consent. No third party is named and no allegation 
 ## Why the revival score is 8
 
 The concept is sound, the arithmetic is already proven in the shipped calculator, and the only blocker is a yes/no from the owner rather than a missing dataset or a missing host site. It loses two points because a bad quarter becomes public and because the calculator may already satisfy the demand without it.
+
+## Revival score
+
+8 - the concept is sound, the arithmetic is already proven in the shipped calculator, and the only blocker is a yes/no from the owner rather than a missing dataset or a missing host site. It loses two points because a bad quarter becomes public and because the calculator may already satisfy the demand without it. **Re-scored 1 Jan 2027: Search Console shipped AI Mode / AI Overviews reporting on 4 Dec 2026 and the beacon repo (11 Dec 2026) gives the network first-party visit data — the measurement blocker this record names has cleared.**

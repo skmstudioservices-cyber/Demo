@@ -62,3 +62,7 @@ None on content. The risk of leaving it alone is a live countdown page pointing 
 ## Source trend
 
 https://www.olympics.com/en/news/20th-asian-games-aichi-nagoya-2026-medal-table-live-updates
+
+## Revival score
+
+**Re-scored 1 Jan 2027: the host property asiangamesmedaltally2026 dropped to siteUnverifiedUser in Search Console on 28 Dec 2026 (HTTP 403) and the 2026 event ended 4 Oct 2026 — it has to be re-verified before any page leans on it.**

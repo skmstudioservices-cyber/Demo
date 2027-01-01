@@ -2,7 +2,7 @@
 
 # Gold rate near me — jeweller board comparison
 
-**Verdict given:** PARK · **Original score:** 39/45 · **Revival:** 8/10
+**Verdict given:** PARK · **Original score:** 39/45 · **Revival:** 7/10
 **Tier:** T0 · **Window:** 365 days · **Type:** New niche · **Notion:** https://app.notion.com/p/425d732a925f8195b9c5db8ae0443bd4
 **Parked on:** 2026-11-30, in the run that built the wedding tailoring deadline calculator.
 
@@ -57,3 +57,7 @@ Money-advice adjacency. Publish rates with source and timestamp, never a buy/sel
 ## Source trend
 
 https://stanrunge.dev/stats/ind/trends
+
+## Revival score
+
+**Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**

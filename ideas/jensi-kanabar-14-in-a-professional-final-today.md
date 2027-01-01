@@ -1,6 +1,6 @@
 # Jensi Kanabar, 14, is in a professional final today — India's youngest-finalist record board
 
-**Verdict given:** WEAK · **Original score:** 23/45 · **Revival:** 4/10
+**Verdict given:** WEAK · **Original score:** 23/45 · **Revival:** 3/10
 **Tier:** T0 · **Window:** 3 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/426d732a925f810c803ed97513c7b7c8
 
 ## Where it would live
@@ -60,3 +60,7 @@ https://realfeed.in/hourly-brief-sun-29-nov-12-45-am-ist/
 ## Revisit
 
 2027-01-10 (Australian Open juniors, when a tennis story next lands)
+
+## Revival score
+
+**Re-scored 1 Jan 2027: the host property asiangamesmedaltally2026 dropped to siteUnverifiedUser in Search Console on 28 Dec 2026 (HTTP 403) and the 2026 event ended 4 Oct 2026 — it has to be re-verified before any page leans on it.**

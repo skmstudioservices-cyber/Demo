@@ -1,6 +1,6 @@
 # Indians searched for Claude and Gemini more than almost any other topic in 2026 - the AI-citation audit for Indian SMEs
 
-**Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 4/10 · **Tier:** T4 · **Window:** no expiry
+**Verdict:** WEAK · **Original score:** 26/45 · **Revival:** 5/10 · **Tier:** T4 · **Window:** no expiry
 
 **Notion card:** https://app.notion.com/p/431d732a925f81cf9dcfd07d9983f74c
 
@@ -60,4 +60,4 @@ None. Attribute the ranking to Google's report and its date.
 
 ## Revival score
 
-4/10. Real signal, but it belongs inside an existing card rather than on a page of its own.
+4/10. Real signal, but it belongs inside an existing card rather than on a page of its own. **Re-scored 1 Jan 2027: Search Console shipped AI Mode / AI Overviews reporting on 4 Dec 2026 and the beacon repo (11 Dec 2026) gives the network first-party visit data — the measurement blocker this record names has cleared.**

@@ -1,6 +1,6 @@
 # Khelo India Youth Games 2026 - Maharashtra's 86 medals and the medal-tally build sitting stale since 4 October (WEAK)
 
-**Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 3/10 · **Tier:** T2 · **Window:** 4 days
+**Verdict:** WEAK · **Original score:** 23/45 · **Revival:** 2/10 · **Tier:** T2 · **Window:** 4 days
 **Notion card:** https://app.notion.com/p/439d732a925f8135b499cd38ae8d53c4
 **Source trend:** https://newsonair.gov.in/bulletins-detail-category/midday-news/
 
@@ -57,3 +57,7 @@ The official Khelo India results feed or the daily state-wise table. Akashvani's
 ## Risk
 
 Low. Sport only. The real risk is four hours on a property with no monetisation and a four-day life.
+
+## Revival score
+
+3 - the reuse is real (the build already exists) but the property it would live on earned nothing, so repeating the shape repeats the result. Only a bharatlive widget makes it worth the four hours. **Re-scored 1 Jan 2027: the host property asiangamesmedaltally2026 dropped to siteUnverifiedUser in Search Console on 28 Dec 2026 (HTTP 403) and the 2026 event ended 4 Oct 2026 — it has to be re-verified before any page leans on it.**

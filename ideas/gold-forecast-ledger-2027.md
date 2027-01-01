@@ -1,6 +1,6 @@
 # The 2027 gold forecast ledger — every named bank's number for gold in 2027, dated
 
-**Verdict:** PARK · **Original score:** 34/45 · **Revival:** 6/10 · **Tier:** T0 · **Window:** 7 days
+**Verdict:** PARK · **Original score:** 34/45 · **Revival:** 7/10 · **Tier:** T0 · **Window:** 7 days
 **Notion card:** https://app.notion.com/p/444d732a925f8189896ef42f1012e7d4
 **Source trend:** https://trendoday.com/google-trends/in (2026-12-28)
 
@@ -53,3 +53,7 @@ One row per named forecaster: institution, target (USD/oz), publication date, so
 ## Risk
 
 Never present a forecast as ours or as a promise. Attribute each to the institution and the date, label it a third-party estimate, and keep the page arithmetic only — no buy or sell advice. Money-adjacent bar applies: print the number, not a conclusion.
+
+## Revival score
+
+6 — the shape is right and the demand is real, but it was passed over on 29 December 2026: the card scores 34 against the 37 of the RBI loan-app lookup, and its own window is 7 days to a 30 December due date, so a build started now would land after the search peak. The ledger needs one forecaster per row, read on the day it is published — that is a Data Collector pull, not a one-hour page. Revisit when the next named bank publishes a 2027 target, or in the first week of January when the 'gold price 2027' searches peak again. **Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**

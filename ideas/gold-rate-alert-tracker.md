@@ -1,6 +1,6 @@
 # Send me tomorrow's band — the daily gold-rate alert
 
-**Verdict given:** PARK · **Original score:** 33/45 · **Revival:** 6/10
+**Verdict given:** PARK · **Original score:** 33/45 · **Revival:** 7/10
 **Tier:** T4 · **Window:** 365 days · **Type:** New niche · **Notion:** https://app.notion.com/p/431d732a925f8193a850f01b1336a9ee
 **Parked on:** 2026-12-09, in the run that built the gold quote band checker.
 
@@ -55,3 +55,7 @@ Money-advice adjacency. Every alert carries a source and a timestamp and never s
 ## Source trend
 
 https://www.moneycontrol.com/technology/google-year-in-search-2026-gold-rate-ipl-and-claude-among-india-s-top-trending-searches-article-14099839.html
+
+## Revival score
+
+6/10. The right second page and the only route to an owned list, but it cannot exist before a scraper with an owner does. The fix (publish the history first) is a week of work and makes the alert a formality afterwards. **Re-scored 1 Jan 2027: a gold build now exists in the hub (builds/tools/gold-true-cost, gold-rate-today, gold-chain-true-cost, all Dec 2026) and the NEW NICHE argument is live — the fix has moved from impossible to a domain decision.**

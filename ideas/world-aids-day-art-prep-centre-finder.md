@@ -1,6 +1,6 @@
 # World AIDS Day — the ART, ICTC and PrEP centre finder for your district
 
-**Verdict given:** WEAK · **Original score:** 23/45 · **Revival:** 5/10
+**Verdict given:** WEAK · **Original score:** 23/45 · **Revival:** 4/10
 **Tier:** T3 · **Window:** 30 days · **Type:** Portfolio asset · **Notion:** https://app.notion.com/p/428d732a925f817693d8c1653ac726c8
 
 ## Where it would live
@@ -62,3 +62,7 @@ https://upscgurus.in/articles/current-canvas-30-november-2026/
 ## Revisit after
 
 2027-11-01 — one month before the next World AIDS Day, and only if the NACO district dataset has been located by then.
+
+## Revival score
+
+**Re-scored 1 Jan 2027: the host repo is duplicated — hospitalsnearme and hospitalsnearme24x7 both deploy to hospitalsnearme.pages.dev and the second README still says "Tyre Shops Near Me". Pick one repo first.**

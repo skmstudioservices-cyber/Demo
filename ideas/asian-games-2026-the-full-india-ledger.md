@@ -53,3 +53,7 @@ If this never becomes a page, it can still ship as a small free tool or referenc
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revival score
+
+**Re-scored 1 Jan 2027: the host property asiangamesmedaltally2026 dropped to siteUnverifiedUser in Search Console on 28 Dec 2026 (HTTP 403) and the 2026 event ended 4 Oct 2026 — it has to be re-verified before any page leans on it.**
