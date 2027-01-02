@@ -68,3 +68,7 @@ https://www.livemint.com/money/personal-finance/bank-holiday-today-tuesday-1st-d
 The highest-scored Draft card in the pipeline this run was a **42/45** version of this same asset: *"December 2026 bank holiday calendar — the state-wise board (banksnearme)"*, due 2026-12-21. It was skipped, not built: the due date passed two days ago and December is already three weeks gone, so a state-wise December board published today lands after every date it lists. The 41/45 runner-up was built instead.
 
 The asset itself is unchanged and still worth 8/10 — the reason it failed is the calendar, not the idea. **Revisit 2027-11-15**, and build it in the last week of November 2027 against the 2027 RBI list, not in December. That card: https://app.notion.com/p/429d732a925f81c795f5d5712f478171
+
+## 2027-01-02 — skipped a third time, same reason
+
+Still the highest-scored Draft card in the pipeline (42/45) and still past its due date — 2026-12-21, now 12 days overdue. The 41/45 NEET-PG 2026 revised cut-off gap checker was built instead. The card stays Draft; nothing about the idea has changed. **Revisit 2027-11-15** and build the 2027 board in the last week of November 2027 against the 2027 RBI list.

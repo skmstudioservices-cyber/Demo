@@ -1738,4 +1738,64 @@
  }
 ]
 </script>
+<script type="application/json" id="ideas-run-2027-01-02-1245">
+[
+ {
+  "slug": "neet-pg-state-wise-vacant-seats-board",
+  "title": "NEET-PG 2026 state-wise vacant seats board (examstatus)",
+  "verdict": "WEAK",
+  "notion_score": 30,
+  "revival": 5,
+  "revival_reason": "5 — a loud national number (~20,000 vacant PG seats, PTI, 25 Dec 2026) with no public state-level split, so the page would have to invent one. Revives after the MCC Round 3 allotment result on 9 January 2027 publishes a per-college seat matrix that can be summed honestly.",
+  "tier": "T0",
+  "type": "Portfolio asset",
+  "status": "Parked",
+  "window_days": 20,
+  "site": "examstatus — /neet-pg-2026-vacant-seats/, a state-by-state table of unfilled PG seats after Round 2.",
+  "how_works": "A state-wise board of the ~20,000 postgraduate medical seats vacant after two rounds of counselling, with clinical / non-clinical and government / private splits per state.",
+  "build": "Pull the MCC Round 2 seat matrix and the state counselling authority matrices, reconcile against the PTI national figures, publish one row per state. 10 hours — the reconciliation is the work, not the table.",
+  "build_hours": 10,
+  "money": "examstatus seat and counselling pages → the board → the college-prediction money page.",
+  "pros": "The national number is loud and dated; a state split would be the most-linked table of the week. The reader is the exact examstatus buyer: a candidate deciding where to register.",
+  "cons": "The state split is not public — every report carries only the national figure and the ~12,000 AIQ / ~8,000 state split (PTI, 25 Dec 2026). Publishing a derived state split would be inventing numbers. The 2 Jan build run spent its hours on the cut-off gap checker, which answers the same reader with data that does exist.",
+  "fix": "Wait for the Round 3 allotment result on 9 January 2027 and the Round 3 seat matrix, which MCC publishes per college. Build the board from that matrix as a table inside the existing cut-off page, not as a new page.",
+  "reuse_as": "A free 'which states still have seats' reference table — state | seats vacant | clinical / non-clinical | government / private | source | read date — refreshed after each counselling round and reusable every year.",
+  "revisit_after": "2027-01-09",
+  "keywords": "neet pg 2026 vacant seats state wise; neet pg round 3 vacant seats; neet pg 2026 seat matrix; which states have vacant pg seats; neet pg 20000 vacant seats",
+  "data_needed": "MCC Round 3 seat matrix (per college, per state), the Round 2 allotment and resignation notices, and the state counselling authority matrices. Nothing state-level is published as a single table.",
+  "risk": "Medium. Never publish an estimated state split as fact. Attribute the national ~20,000 and the 12,000 / 8,000 split to PTI, 25 Dec 2026. No claim that a seat is available — a matrix entry is not an allotment.",
+  "source_trend": "https://theprint.in/india/education/neet-pg-cut-off-lowered-again-why-20000-pg-medical-seats-have-few-takers/3141973/",
+  "source_date": "2027-01-01",
+  "notion": "no card — a derivative scored and dropped inside the 2 January 2027 build run"
+ },
+ {
+  "slug": "neet-pg-percentile-to-rank-converter",
+  "title": "NEET-PG percentile-to-rank converter (examstatus)",
+  "verdict": "WEAK",
+  "notion_score": 28,
+  "revival": 4,
+  "revival_reason": "4 — the query shape is proven and the page would live for a decade, but NBEMS publishes no percentile-to-rank table for NEET-PG 2026, so there is nothing to fit. A fitted curve on an exam page in registration week is an invented number. Revives only if NBEMS publishes a score distribution.",
+  "tier": "T4",
+  "type": "Portfolio asset",
+  "status": "Parked",
+  "window_days": 365,
+  "site": "examstatus — /neet-pg-percentile-to-rank/, a converter that turns a percentile into a rank and back.",
+  "how_works": "Two boxes: a percentile in, a rank out; a rank in, a percentile out. The classic exam-tool shape.",
+  "build": "Fit a percentile-to-rank curve from the published result statistics, print the fit and its error, label it an estimate. 8 hours if the data exists.",
+  "build_hours": 8,
+  "money": "examstatus rank pages → the converter → the college-prediction money page. The strongest internal-link shape in the cluster.",
+  "pros": "Evergreen, no expiry, and the query shape is proven on the engineering side of the same audience. A converter is the cheapest page to keep alive for a decade.",
+  "cons": "NBEMS does not publish a percentile-to-rank table for NEET-PG 2026. The 31 December 2026 notice publishes only three (percentile, marks) pairs per category — enough for a marks-per-percentile-point ratio, not a rank curve. Publishing a fitted curve in registration week would mislead candidates.",
+  "fix": "Do not build. Ask the Data Collector whether NBEMS published the 2026 score card statistics (total candidates, percentile distribution) in the result notification or an RTI reply. Until a real distribution appears, the marks-per-percentile-point ratio inside the cut-off gap checker is the honest version of the same question.",
+  "reuse_as": "A free 'what does my percentile mean in marks' reference table — percentile | marks out of 720 | category | source | read date — built only from published (percentile, marks) pairs, which is exactly what the 31 December 2026 notice gives.",
+  "revisit_after": "2027-06-01",
+  "keywords": "neet pg percentile to rank; neet pg 2026 rank for 40 percentile; neet pg percentile calculator; neet pg rank predictor; neet pg 226 marks rank",
+  "data_needed": "Total NEET-PG 2026 candidates, the score or percentile distribution, and the published (percentile, marks) pairs from the 31 December 2026 notice. Two of the three do not exist publicly.",
+  "risk": "Medium. A fitted rank curve presented as fact would mislead candidates at the moment they register. Anything built here must print its method and its error.",
+  "source_trend": "https://indianexpress.com/article/education/neet-pg-2026-cut-off-reduced-qualifying-percentile-marks-general-obc-sc-st-pwbd-natboard-edu-in-11029187/",
+  "source_date": "2027-01-01",
+  "notion": "no card — a derivative scored and dropped inside the 2 January 2027 build run"
+ }
+]
+</script>
 <script src="/js/lab-nav.js"></script><script src="/js/ideas-library.js"></script></body></html>

@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>NEET-PG 2026 revised cut-off &mdash; 226 / 209 / 191, and whether your marks clear the new line</h2><span class="pill">staging</span></div>
+      <p class="concept">NBEMS cut the NEET-PG 2026 qualifying percentile by 10 points on 31 December 2026: General/EWS 262&rarr;226, General PwBD 244&rarr;209, SC/ST/OBC 226&rarr;191, out of 720, with ranks from 24 September unchanged. Enter your marks and category: the page says whether you were already qualified, are newly eligible, or how many marks short you are &mdash; and turns the gap into percentile points using the board's own two rows (examstatus).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 41/45</dd></div>
+        <div><dt>Target</dt><dd><code>examstatus</code> &rarr; <code>/neet-pg-2026-revised-cutoff/gap-checker/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-05 &middot; hard stop 2027-01-09 (MCC Round 3 allotment result)</dd></div>
+        <div><dt>Computes</dt><dd>margin = marks &minus; newMarks[category] &middot; marksPerPercentilePoint = (oldMarks &minus; newMarks) &divide; 10 (3.6 / 3.5 / 3.5) &middot; percentilePoints = margin &divide; marksPerPercentilePoint &middot; band = already qualified if marks &ge; oldMarks, else newly qualified if margin &ge; 0, else short by |margin| marks</dd></div>
+        <div><dt>Sample</dt><dd>240 marks, General/EWS: margin = 240 &minus; 226 = +14 marks. Per point = (262 &minus; 226) &divide; 10 = 3.6. Percentile points = 14 &divide; 3.6 = 3.89. 240 &lt; 262, so the stamp reads NEWLY QUALIFIED and the page prints &ldquo;you were 22 marks short of 262&rdquo;. Clock: 2 Jan 2027 12:30 pm IST to 6 Jan 2027 2:00 pm IST = 97.50 hours. 17 of 17 self-test assertions pass, reproduced in Node on 2 January 2027.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/neet-pg-2026-revised-cutoff-gap-checker/">Open build</a>
+        <a href="/builds/tools/neet-pg-2026-revised-cutoff-gap-checker/spec.md">Spec</a>
+        <a href="/builds/tools/neet-pg-2026-revised-cutoff-gap-checker/draft.md">Draft</a>
+        <a href="/builds/tools/neet-pg-2026-revised-cutoff-gap-checker/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The 8th Pay Commission arrears calculator &mdash; ICRA's 30&ndash;40% band on your basic</h2><span class="pill">staging</span></div>
       <p class="concept">ICRA's December 2026 report assumes a 30&ndash;40% rise in the Centre's salary and pension bill and at least 18 months of arrears &mdash; this turns the band into your own basic pay, prints the fitment factor it implies, and counts how many of the 18 arrears months you were in service for (skmtools).</p>
       <dl>
