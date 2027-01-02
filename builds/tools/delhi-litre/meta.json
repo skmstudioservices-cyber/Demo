@@ -1,0 +1,30 @@
+{
+  "slug": "delhi-litre",
+  "title": "The Delhi litre — what ₹102.12 of petrol is made of, and the 27.9% that is tax",
+  "concept": "The Delhi litre — what ₹102.12 of petrol is made of, and the 27.9% that is tax (petrolpumpsnearme)",
+  "build_type": "tools",
+  "status": "staging",
+  "target_site": "petrolpumpsnearme",
+  "target_url_path": "/delhi-petrol-price-breakup/",
+  "tier": "T0",
+  "score": 39,
+  "verdict": "SHIP NOW",
+  "built": "2027-01-03",
+  "publish_by": "2027-01-04",
+  "hard_stop": "2027-01-17",
+  "source_trend": "https://www.marketcalls.in/personal-finance/what-sets-your-petrol-diesel-and-lpg-bill-after-the-iran-strikes.html",
+  "source_date": "2027-01-02",
+  "formula": "oilCompany = dealerPrice − excise; taxPerLitre = excise + VAT; taxShare% = 100 × taxPerLitre ÷ retail; monthlySpend = litres × retail; monthlyTax = litres × taxPerLitre; annualTax = monthlyTax × 12; litresPer₹1000Tax = 1000 ÷ taxPerLitre; oneLitreInEvery = retail ÷ taxPerLitre; exciseMultiplier = 1 + VAT rate (petrol 1.1940, diesel 1.1675) so ₹1 of excise is ₹1.19 at the pump; VATPer₹1DealerPrice = VAT rate; VAT1point = (dealerPrice + commission) × 0.01. Every input weight is 1.0 (additive inside the build-up, multiplicative in the calculator); constants are the published IndianOil Delhi build-up for 1 Nov 2026 — petrol dealer 81.06, excise 11.90, commission 4.47, VAT 16.59, retail 102.12, VAT rate 19.40%; diesel 78.24, 7.80, 3.05, 13.91, 95.20, VAT rate 16.75%.",
+  "sample_run": "Input: 45 litres a month of petrol, Delhi. oilCompany = 81.06 − 11.90 = ₹69.16. taxPerLitre = 11.90 + 16.59 = ₹28.49. taxShare = 28.49 ÷ 102.12 × 100 = 27.90%. monthlySpend = 45 × 102.12 = ₹4,595.40. monthlyTax = 45 × 28.49 = ₹1,282.05. annualTax = 1,282.05 × 12 = ₹15,384.60. Litres covering ₹1,000 of tax = 1000 ÷ 28.49 = 35.1 L. One litre in every 102.12 ÷ 28.49 = 3.58 L is tax. Ladder: excise ₹1 higher → 102.12 + 1.194 = ₹103.31; VAT rate 1 point lower → 102.12 − 0.8553 = ₹101.26. 16 of 16 self-test assertions pass on load; reproduced in Node with a stubbed DOM on 3 January 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Dev lifts index.html into petrolpumpsnearme at /delhi-petrol-price-breakup/, drops the noindex meta, keeps the WebApplication + FAQPage + Dataset + BreadcrumbList JSON-LD and swaps the breadcrumb for the site's own; adds the URL to sitemap.xml and llms.txt; puts a one-line 'what is in your litre' strip on every Delhi pump listing linking here. Data Collector re-checks the IndianOil Delhi build-up against PPAC on the morning of publish and on the 1st of every month after. Design owns the receipt slip and the split bar in the site palette. Big Boss sends the five publish-day outreach notes in spec.md section 8.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes. Arithmetic on published prices only: the page quotes IndianOil's Delhi build-up with its effective date and PPAC's tariff and state-tax tables with theirs. No forecast, no view on whether a duty cut is due, no named official, no tax advice.",
+  "window": 14,
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/delhi-litre/"
+}

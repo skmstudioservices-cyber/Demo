@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petrol price in Delhi today — what the ₹102.12 litre is made of | SKM Lab</title>
+<meta name="description" content="Delhi petrol is ₹102.12 a litre and ₹28.49 of it is tax. The IndianOil price build-up for 1 November 2026 itemised line by line, plus a calculator that turns your monthly litres into the tax you actually pay.">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"The Delhi litre — petrol price build-up and tax calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"about":"Breaks the Delhi retail selling price of petrol and diesel into oil-company price, central excise, dealer commission and Delhi VAT using IndianOil's published price build-up, and converts a monthly litre figure into the tax paid."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the petrol price in Delhi today?","acceptedAnswer":{"@type":"Answer","text":"₹102.12 a litre for petrol and ₹95.20 a litre for diesel, from 6 am, for IndianOil pumps in Delhi (PPAC daily retail selling price, checked 1 December 2026). The retail price has not changed since 25 May 2026, when it rose ₹2.61 from ₹99.51."}},
+{"@type":"Question","name":"How much tax is in one litre of petrol in Delhi?","acceptedAnswer":{"@type":"Answer","text":"₹28.49 a litre, or 27.9% of the ₹102.12 pump price: central excise duty of ₹11.90 plus Delhi VAT of ₹16.59 (IndianOil price build-up for Delhi, effective 1 November 2026). On diesel it is ₹21.71, or 22.8% of ₹95.20."}},
+{"@type":"Question","name":"What is inside the ₹81.06 charged to the dealer?","acceptedAnswer":{"@type":"Answer","text":"The IndianOil build-up shows ₹81.06 a litre charged to dealers before VAT, and states that it includes central excise duty of ₹11.90. Taking the excise out leaves ₹69.16 a litre for the oil company's own price, which covers crude, refining, transport and its margin. The published sheet does not split that ₹69.16 further, so this page does not either."}},
+{"@type":"Question","name":"Why is the Delhi VAT amount ₹16.59 and not 19.4% of ₹81.06?","acceptedAnswer":{"@type":"Answer","text":"Delhi charges VAT on the dealer price plus the dealer commission. (₹81.06 + ₹4.47) × 19.40% = ₹16.59. That is the figure IndianOil publishes, and it is why the VAT amount rises even when the VAT rate does not."}},
+{"@type":"Question","name":"Did the zero export duty from 1 January 2027 cut the pump price?","acceptedAnswer":{"@type":"Answer","text":"No. The Finance Ministry cut the export duty on diesel to nil from 1 January 2027, so petrol, diesel and ATF exports now carry no windfall tax. It also said there is no change in the excise duty rates on petrol and diesel cleared for domestic consumption. Delhi petrol was still ₹102.12 a litre on 1 January 2027."}},
+{"@type":"Question","name":"How much of my monthly petrol bill is tax?","acceptedAnswer":{"@type":"Answer","text":"27.9% of it, at today's Delhi price. Buying 45 litres a month costs ₹4,595.40 and carries ₹1,282.05 of tax; over a year that is ₹15,384.60. Enter your own litres in the calculator above."}}
+]},
+{"@type":"Dataset","name":"Delhi petrol and diesel price build-up, effective 1 November 2026","datePublished":"2027-01-03","creator":{"@type":"Organization","name":"SKM Lab"},"variableMeasured":["Price charged to dealers excluding VAT (INR per litre)","Dealer commission average (INR per litre)","Delhi VAT including VAT on dealer commission (INR per litre)","Retail selling price Delhi (INR per litre)"],"license":"https://creativecommons.org/licenses/by/4.0/","citation":["IndianOil, Price Buildup of Petrol at Delhi effective 01-Nov-26 (PDF)","IndianOil, Price Buildup of Diesel at Delhi effective 01-Nov-26 (PDF)","PPAC, Price build-up of petrol and diesel, last updated 1 January 2027","PPAC central excise and customs tariff table, 27 March 2026"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SKM Lab","item":"https://skm-lab.pages.dev/"},{"@type":"ListItem","position":2,"name":"Builds","item":"https://skm-lab.pages.dev/builds/"},{"@type":"ListItem","position":3,"name":"The Delhi litre"}]}
+]}
+</script>
+<style>
+:root{
+  --bg:#e7e1d0; --paper:#fffdf4; --paper2:#f3eedf; --ink:#1b1913; --dim:#6b6355;
+  --rule:#d6ccb3; --rule-strong:#a89c7e;
+  --green:#14603f; --green-soft:#e0efe7;
+  --tax:#9e2b1e; --tax-soft:#f8e5e0;
+  --amber:#8a6410; --amber-soft:#f6edd2;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"Avenir Next","Segoe UI",Tahoma,Verdana,sans-serif;
+  --head:"Franklin Gothic Medium","Arial Narrow",Haettenschweiler,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12110e; --paper:#1b1a15; --paper2:#23211a; --ink:#efe8d6; --dim:#9a917d;
+  --rule:#38342a; --rule-strong:#5a5340;
+  --green:#6fbf95; --green-soft:#152a20;
+  --tax:#e08a72; --tax-soft:#2b1a15;
+  --amber:#d9a83c; --amber-soft:#2a2314;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);
+  background-image:repeating-linear-gradient(0deg,rgba(120,110,80,.055) 0 1px,transparent 1px 28px)}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px 72px}
+a{color:var(--green)}
+.kicker{font:600 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:26px 0 14px}
+h1{margin:0;font:700 clamp(3rem,13vw,5.4rem)/.92 var(--mono);letter-spacing:-.04em;color:var(--ink)}
+h1 small{display:block;font:400 clamp(.95rem,2.2vw,1.12rem)/1.45 var(--sans);letter-spacing:0;color:var(--dim);margin-top:14px;max-width:52ch}
+h2{font:700 1.25rem/1.25 var(--head);letter-spacing:.01em;margin:0 0 4px;text-transform:uppercase}
+.hero{padding:6px 0 22px;border-bottom:2px solid var(--ink)}
+.taxline{margin:16px 0 0;font:600 1.05rem/1.4 var(--mono)}
+.taxline b{color:var(--tax);font-size:1.5em}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);border-top:0;background:var(--paper)}
+.facts div{padding:14px 14px 13px;border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts .v{font:700 1.35rem/1.1 var(--mono);display:block}
+.facts .k{font:600 9.5px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:7px}
+.facts .s{font:11px/1.4 var(--mono);color:var(--dim);display:block;margin-top:6px}
+
+section{padding:30px 0 4px}
+.lbl{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lbl::before{content:"";width:8px;height:8px;background:var(--green);display:inline-block}
+.lede{color:var(--dim);margin:0 0 16px;max-width:66ch}
+
+/* ---- the receipt ---- */
+.slipwrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.slip{background:var(--paper);border:1px solid var(--rule);border-top:0;padding:18px 20px 0;
+  font:13px/1.5 var(--mono);box-shadow:0 1px 0 var(--rule),0 14px 24px -20px rgba(40,30,10,.55);
+  position:relative}
+.slip::before{content:"";position:absolute;left:0;right:0;top:0;height:0;border-top:1px dashed var(--rule-strong)}
+.slip h3{margin:0 0 2px;font:700 13px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.slip .meta{color:var(--dim);font-size:11px;letter-spacing:.06em;margin:0 0 12px}
+.slip .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;align-items:baseline}
+.slip .row span:first-child{flex:1;overflow-wrap:anywhere}
+.slip .row .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.slip .row.tax .amt{color:var(--tax);font-weight:700}
+.slip .row.sub{color:var(--dim);font-size:11.5px;padding:0 0 5px 12px}
+.slip .row.total{border-top:1px solid var(--ink);margin-top:8px;padding-top:9px;font-weight:700;font-size:15px}
+.slip .row .d{flex:1;border-bottom:1px dotted var(--rule-strong);margin:0 8px 4px}
+.slip .note{font-size:11px;color:var(--dim);border-top:1px dashed var(--rule);padding:10px 0 12px;margin-top:8px}
+.slip .tear{height:14px;background:
+  linear-gradient(135deg,var(--bg) 50%,transparent 50%) 0 0/12px 12px repeat-x,
+  linear-gradient(-135deg,var(--bg) 50%,transparent 50%) 0 0/12px 12px repeat-x;
+  margin:0 -20px}
+
+.toggle{display:flex;gap:0;margin-bottom:14px}
+.toggle button{flex:1;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  padding:11px 6px;border:1px solid var(--rule);background:var(--paper2);color:var(--dim);cursor:pointer}
+.toggle button+button{border-left:0}
+.toggle button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ---- calculator ---- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--paper)}
+.calc .in{padding:18px 20px;border-right:1px solid var(--rule)}
+.calc .out{padding:18px 20px;border-top:3px solid var(--green)}
+label{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+input[type=number]{width:100%;font:700 1.5rem/1.2 var(--mono);padding:10px 12px;background:var(--paper2);
+  border:1px solid var(--rule-strong);color:var(--ink);border-radius:0}
+input[type=number]:focus{outline:2px solid var(--green);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chips button{font:600 11px/1 var(--mono);padding:8px 10px;border:1px solid var(--rule-strong);
+  background:var(--paper);color:var(--ink);cursor:pointer}
+.chips button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.big{font:700 clamp(2.1rem,7vw,2.9rem)/1 var(--mono);color:var(--tax);letter-spacing:-.03em}
+.biglab{font:600 10.5px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.out dl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:16px 0 0;font:13px/1.5 var(--mono)}
+.out dt{color:var(--dim)}
+.out dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---- bar ---- */
+.bar{display:flex;height:34px;border:1px solid var(--ink);margin:6px 0 10px;font:600 10px/34px var(--mono);overflow:hidden}
+.bar div{overflow:hidden;white-space:nowrap;text-indent:7px;color:#fff}
+.b-oil{background:var(--green)}
+.b-exc{background:var(--tax)}
+.b-vat{background:var(--tax);filter:brightness(1.28)}
+.b-com{background:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:11.5px/1.5 var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px}
+
+/* ---- arithmetic ---- */
+.arith{background:var(--paper2);border-left:3px solid var(--green);padding:14px 18px;margin:14px 0 0;
+  font:12.5px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ---- ladder ---- */
+table{width:100%;border-collapse:collapse;font:13px/1.45 var(--mono);background:var(--paper)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule)}
+th{font:600 10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-strong)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.you td{background:var(--amber-soft);font-weight:700}
+
+/* ---- notes ---- */
+.caution{border-left:3px solid var(--tax);padding:12px 16px;background:var(--tax-soft);font-size:14px;margin:16px 0 0}
+.caution b{color:var(--tax)}
+details{border-bottom:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font:600 .98rem/1.4 var(--sans);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-family:var(--mono);color:var(--green)}
+details[open] summary::before{content:"– "}
+details p{margin:9px 0 0;color:var(--dim);font-size:14.5px}
+.srcs{font:12px/1.7 var(--mono);color:var(--dim);padding-left:0;list-style:none;margin:0}
+.srcs li{padding:5px 0;border-bottom:1px dotted var(--rule);overflow-wrap:anywhere}
+.srcs b{color:var(--ink);font-weight:600}
+.st{display:flex;gap:8px;font:11.5px/1.45 var(--mono);padding:4px 0}
+.st .ok{color:var(--green);font-weight:700;flex:none}
+.st .no{color:var(--tax);font-weight:700;flex:none}
+.stwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 22px}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding-top:16px;font:12px/1.6 var(--mono);color:var(--dim)}
+@media(max-width:780px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(2){border-right:0}
+  .facts div:nth-child(1),.facts div:nth-child(2){border-bottom:1px solid var(--rule)}
+  .slipwrap,.calc{grid-template-columns:1fr}
+  .calc .in{border-right:0;border-bottom:1px solid var(--rule)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="kicker">SKM Lab · staging prototype · Delhi · 3 January 2027</div>
+
+<header class="hero">
+  <h1>₹102.12<small>One litre of petrol in Delhi, from 6 am. ₹28.49 of it is tax — 27.9% of what you pay at the pump. Every line is the oil company's own published build-up.</small></h1>
+  <p class="taxline">Tax in a litre: <b>₹28.49</b> &nbsp;·&nbsp; Tax in a litre of diesel: <b>₹21.71</b></p>
+</header>
+
+<div class="facts">
+  <div><span class="k">Retail, Delhi</span><span class="v">₹102.12</span><span class="s">PPAC daily RSP, checked 1 Dec 2026</span></div>
+  <div><span class="k">Central excise</span><span class="v">₹11.90</span><span class="s">PPAC tariff table, 27 Mar 2026</span></div>
+  <div><span class="k">Delhi VAT rate</span><span class="v">19.40%</span><span class="s">PPAC state tax table, 12 Aug 2026</span></div>
+  <div><span class="k">Last price change</span><span class="v">25 May 2026</span><span class="s">PPAC via HelloAccounting, 1 Dec 2026</span></div>
+</div>
+
+<section id="receipt">
+  <div class="lbl">The build-up</div>
+  <p class="lede">IndianOil publishes a price build-up sheet for Delhi every month. It has three lines plus the total. The central excise duty sits inside the first line, which is why the sheet has to say so in a footnote.</p>
+  <div class="toggle" role="group" aria-label="Choose a fuel">
+    <button type="button" id="bPetrol" aria-pressed="true">Petrol</button>
+    <button type="button" id="bDiesel" aria-pressed="false">Diesel</button>
+  </div>
+  <div class="slipwrap">
+    <div class="slip" id="slip">
+      <h3>Price build-up</h3>
+      <p class="meta" id="slipMeta">DELHI · PETROL · EFFECTIVE 01-NOV-2026</p>
+      <div id="slipRows"></div>
+      <div class="tear"></div>
+    </div>
+    <div>
+      <div class="bar" id="bar">
+        <div class="b-oil" id="segOil">oil co</div>
+        <div class="b-exc" id="segExc">excise</div>
+        <div class="b-vat" id="segVat">VAT</div>
+        <div class="b-com" id="segCom">dealer</div>
+      </div>
+      <p class="legend" id="legend"></p>
+      <div class="arith" id="arith"></div>
+      <div class="caution"><b>What this is not.</b> Not a forecast. The page does arithmetic on the published build-up and nothing else. No pump has to change its price because of anything shown here, and no tax has been announced as changing.</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="lbl">Your own litres</div>
+  <p class="lede">Enter how many litres you buy in a month. The page multiplies it by the Delhi retail price and by the tax inside each litre.</p>
+  <div class="calc">
+    <div class="in">
+      <label for="litres">Litres a month</label>
+      <input id="litres" type="number" min="1" max="100000" step="1" value="45" inputmode="numeric">
+      <div class="chips">
+        <button type="button" data-litres="30">30 — a scooter</button>
+        <button type="button" data-litres="45">45</button>
+        <button type="button" data-litres="60">60 — a small car</button>
+        <button type="button" data-litres="120">120 — a diesel car</button>
+      </div>
+      <p class="legend" style="margin-top:16px">The fuel toggle above decides whether the litre is petrol or diesel. Price shown is IndianOil's Delhi retail selling price for 1 November 2026 onward.</p>
+    </div>
+    <div class="out">
+      <div class="biglab">Tax you pay a month</div>
+      <div class="big" id="monthlyTax">₹1,282.05</div>
+      <dl>
+        <dt>Monthly spend</dt><dd id="oSpend">₹4,595.40</dd>
+        <dt>Tax a year</dt><dd id="oYear">₹15,384.60</dd>
+        <dt>Tax per litre</dt><dd id="oPerL">₹28.49</dd>
+        <dt>Tax share of the price</dt><dd id="oShare">27.9%</dd>
+        <dt>Oil company's share a month</dt><dd id="oOil">₹3,112.20</dd>
+        <dt>Dealer commission a month</dt><dd id="oCom">₹201.15</dd>
+        <dt>Litres that cover ₹1,000 of tax</dt><dd id="oL1000">35.1 L</dd>
+        <dt>One litre in every</dt><dd id="oOneIn">3.58 L is tax</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="arith" id="arith2"></div>
+</section>
+
+<section id="ladder">
+  <div class="lbl">What moves the number</div>
+  <p class="lede">Arithmetic on the same sheet, not a prediction. Each row is what the Delhi pump price would become if that one input changed and nothing else did.</p>
+  <table>
+    <thead><tr><th>If this changed</th><th class="n">Pump price becomes</th><th class="n">Change</th></tr></thead>
+    <tbody id="ladderBody"></tbody>
+  </table>
+  <p class="lede" style="margin-top:12px">The excise rows carry the VAT on top, which is why ₹1 of central excise is ₹1.19 at the pump in Delhi and not ₹1.00.</p>
+</section>
+
+<section id="faq">
+  <div class="lbl">Questions</div>
+  <details><summary>What is the petrol price in Delhi today?</summary><p>₹102.12 a litre for petrol and ₹95.20 for diesel, from 6 am, for IndianOil pumps in Delhi (PPAC daily retail selling price, checked 1 December 2026). The price has not changed since 25 May 2026, when it rose ₹2.61 from ₹99.51. Pumps in the city can differ by a few paise.</p></details>
+  <details><summary>How much tax is in one litre of petrol in Delhi?</summary><p>₹28.49, or 27.9% of the ₹102.12 pump price: central excise duty ₹11.90 plus Delhi VAT ₹16.59 (IndianOil price build-up for Delhi, effective 1 November 2026). On diesel it is ₹21.71, or 22.8% of ₹95.20.</p></details>
+  <details><summary>What is inside the ₹81.06 charged to the dealer?</summary><p>The sheet says the ₹81.06 a litre charged to dealers before VAT includes central excise duty of ₹11.90. Taking the excise out leaves ₹69.16 for the oil company's own price, which covers crude, refining, transport and its margin. The published sheet does not split that ₹69.16 any further, so this page does not either.</p></details>
+  <details><summary>Why is the VAT ₹16.59 and not 19.4% of ₹81.06?</summary><p>Delhi charges VAT on the dealer price plus the dealer commission. (₹81.06 + ₹4.47) × 19.40% = ₹16.59. That is why the VAT amount rises whenever the dealer price rises, even with no change in the rate.</p></details>
+  <details><summary>Did the zero export duty from 1 January 2027 cut the pump price?</summary><p>No. The Finance Ministry cut the export duty on diesel to nil from 1 January 2027, so petrol, diesel and ATF exports now carry no windfall gains tax (Livemint, 2 January 2027; Business Standard, 1 January 2027). It also said there is no change in the excise duty rates on petrol and diesel cleared for domestic consumption (Business Today, 1 January 2027). Delhi petrol was still ₹102.12 on 1 January 2027.</p></details>
+  <details><summary>How much of my monthly petrol bill is tax?</summary><p>27.9% of it, at today's Delhi price. 45 litres a month costs ₹4,595.40 and carries ₹1,282.05 of tax; over a year, ₹15,384.60. Put your own litres in the calculator above.</p></details>
+</section>
+
+<section id="sources">
+  <div class="lbl">Sources</div>
+  <ul class="srcs">
+    <li><b>IndianOil, Price Buildup of Petrol at Delhi, effective 01-Nov-26 (PDF)</b> — dealer price ₹81.06, commission ₹4.47, VAT ₹16.59, RSP ₹102.12. iocl.com/admin/img/UploadedFiles/PriceBuildup/Files/English/33bb8af791c64c60be402e4b264acbc6.pdf</li>
+    <li><b>IndianOil, Price Buildup of Diesel at Delhi, effective 01-Nov-26 (PDF)</b> — ₹78.24, ₹3.05, ₹13.91, RSP ₹95.20. iocl.com/admin/img/UploadedFiles/PriceBuildup/Files/English/3f99d90cd32149af8b6d2362e9da638f.pdf</li>
+    <li><b>PPAC, Price build-up of petrol and diesel (last updated 1 January 2027)</b> — ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/price-build-up-of-petrol-and-diesel</li>
+    <li><b>PPAC central excise and customs tariff table, 27 March 2026</b> — petrol ₹11.90 (basic ₹1.40 + SAED ₹3.00 + AIDC ₹2.50 + road and infrastructure cess ₹5.00), diesel ₹7.80. Cited in Razorpay Learn, "GST on Petrol and Diesel", 17 December 2026.</li>
+    <li><b>PPAC state tax table, 12 August 2026</b> — Delhi petrol VAT 19.40%; Delhi diesel ₹250/kL air ambience charge + 16.75% VAT. Cited in HelloAccounting, 20 November 2026.</li>
+    <li><b>HelloAccounting, "Petrol price in Delhi today: ₹102.12 a litre", 1 December 2026</b> — last change 25 May 2026, up ₹2.61 from ₹99.51.</li>
+    <li><b>BytePost, "Petrol Price Breakup in Delhi", updated 24 December 2026</b> — March 2026 sheet: ₹74.97 dealer price, ₹4.40 commission, ₹15.40 VAT, ₹94.77 retail.</li>
+    <li><b>Business Today, "Zero export duty on petrol, diesel and ATF: is there room for a domestic fuel price cut in 2027?", 1 January 2027</b> — no change in domestic excise.</li>
+    <li><b>Livemint, "Government cuts windfall tax on diesel exports to nil", 2 January 2027</b> — export duty nil on petrol, diesel and ATF from 1 January 2027.</li>
+    <li><b>Business Standard, 1 January 2027</b> — diesel export duty nil from ₹0.50 a litre, effective 1 January 2027.</li>
+  </ul>
+</section>
+
+<section id="selftest">
+  <div class="lbl">Self-test</div>
+  <p class="lede" id="stHead">Running…</p>
+  <div class="stwrap" id="stList"></div>
+</section>
+
+<footer>
+  SKM Lab staging prototype · thedelhilitre · built 3 January 2027 · arithmetic only, no forecast. The build-up is IndianOil's sheet effective 1 November 2026 and must be re-checked against PPAC before promotion.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Published build-up, IndianOil Delhi, effective 1 November 2026.
+  var FUEL = {
+    petrol: {name:"Petrol", dealer:81.06, excise:11.90, commission:4.47, vat:16.59, retail:102.12, vatRate:0.1940, eff:"01-NOV-2026"},
+    diesel: {name:"Diesel", dealer:78.24, excise:7.80,  commission:3.05, vat:13.91, retail:95.20,  vatRate:0.1675, eff:"01-NOV-2026"}
+  };
+  var current = "petrol";
+
+  function oilCompany(f){ return f.dealer - f.excise; }
+  function taxPerLitre(f){ return f.excise + f.vat; }
+  function taxShare(f){ return taxPerLitre(f) / f.retail * 100; }
+  function exciseMultiplier(f){ return 1 + f.vatRate; }
+
+  function money(n){
+    return "₹" + n.toLocaleString("en-IN",{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function pct(n){ return n.toFixed(1) + "%"; }
+
+  function rowsHTML(f){
+    var o = oilCompany(f), t = taxPerLitre(f);
+    function row(cls, label, val, sub){
+      return '<div class="row '+cls+'"><span>'+label+'</span><span class="d"></span><span class="amt">'+val+'</span></div>' +
+             (sub ? '<div class="row sub"><span>'+sub+'</span></div>' : '');
+    }
+    return row("", "Price charged to dealers", money(f.dealer), "includes central excise " + money(f.excise)) +
+           row("", "Dealer commission (average)", money(f.commission), "") +
+           row("tax", "Delhi VAT (incl. VAT on commission)", money(f.vat), "") +
+           row("total", "Retail selling price, Delhi", money(f.retail), "") +
+           '<div class="note">of which tax: ' + money(t) + ' = ' + pct(taxShare(f)) +
+           '<br>oil company, after excise: ' + money(o) + ' · excise: ' + money(f.excise) +
+           ' · VAT: ' + money(f.vat) + ' · dealer: ' + money(f.commission) + '</div>';
+  }
+
+  function renderSlip(){
+    var f = FUEL[current];
+    document.getElementById("slipMeta").textContent = "DELHI · " + f.name.toUpperCase() + " · EFFECTIVE " + f.eff;
+    document.getElementById("slipRows").innerHTML = rowsHTML(f);
+
+    var o = oilCompany(f), e = f.excise, v = f.vat, c = f.commission, r = f.retail;
+    document.getElementById("segOil").style.width = (o / r * 100).toFixed(2) + "%";
+    document.getElementById("segExc").style.width = (e / r * 100).toFixed(2) + "%";
+    document.getElementById("segVat").style.width = (v / r * 100).toFixed(2) + "%";
+    document.getElementById("segCom").style.width = (c / r * 100).toFixed(2) + "%";
+    document.getElementById("segOil").textContent = "oil co " + (o / r * 100).toFixed(0) + "%";
+    document.getElementById("segExc").textContent = (e / r * 100).toFixed(0) + "%";
+    document.getElementById("segVat").textContent = (v / r * 100).toFixed(0) + "%";
+    document.getElementById("segCom").textContent = (c / r * 100).toFixed(0) + "%";
+
+    document.getElementById("legend").innerHTML =
+      '<span><i style="background:var(--green)"></i>oil company ' + money(o) + ' (' + (o/r*100).toFixed(1) + '%)</span>' +
+      '<span><i style="background:var(--tax)"></i>excise ' + money(e) + ' (' + (e/r*100).toFixed(1) + '%)</span>' +
+      '<span><i style="background:var(--tax);filter:brightness(1.28)"></i>VAT ' + money(v) + ' (' + (v/r*100).toFixed(1) + '%)</span>' +
+      '<span><i style="background:var(--dim)"></i>dealer ' + money(c) + ' (' + (c/r*100).toFixed(1) + '%)</span>';
+
+    document.getElementById("arith").textContent =
+      "retail = dealer price + commission + VAT\n" +
+      "       = " + f.dealer.toFixed(2) + " + " + f.commission.toFixed(2) + " + " + f.vat.toFixed(2) + " = " + r.toFixed(2) + "\n" +
+      "oil company price = " + f.dealer.toFixed(2) + " − " + f.excise.toFixed(2) + " = " + o.toFixed(2) + "\n" +
+      "tax = excise + VAT = " + e.toFixed(2) + " + " + v.toFixed(2) + " = " + taxPerLitre(f).toFixed(2) + "\n" +
+      "tax share = " + taxPerLitre(f).toFixed(2) + " ÷ " + r.toFixed(2) + " × 100 = " + taxShare(f).toFixed(2) + "%\n" +
+      "VAT check = (" + f.dealer.toFixed(2) + " + " + f.commission.toFixed(2) + ") × " + (f.vatRate*100).toFixed(2) + "% = " +
+        ((f.dealer + f.commission) * f.vatRate).toFixed(2) + " (sheet prints " + f.vat.toFixed(2) + ")";
+
+    document.getElementById("bPetrol").setAttribute("aria-pressed", current === "petrol");
+    document.getElementById("bDiesel").setAttribute("aria-pressed", current === "diesel");
+    renderCalc();
+    renderLadder();
+  }
+
+  function renderCalc(){
+    var f = FUEL[current];
+    var el = document.getElementById("litres");
+    var L = parseFloat(el.value);
+    if (!isFinite(L) || L < 0) L = 0;
+
+    var t = taxPerLitre(f), o = oilCompany(f);
+    var spend = L * f.retail, mTax = L * t, yTax = mTax * 12;
+
+    document.getElementById("monthlyTax").textContent = money(mTax);
+    document.getElementById("oSpend").textContent = money(spend);
+    document.getElementById("oYear").textContent = money(yTax);
+    document.getElementById("oPerL").textContent = money(t);
+    document.getElementById("oShare").textContent = pct(taxShare(f));
+    document.getElementById("oOil").textContent = money(L * o);
+    document.getElementById("oCom").textContent = money(L * f.commission);
+    document.getElementById("oL1000").textContent = (1000 / t).toFixed(1) + " L";
+    document.getElementById("oOneIn").textContent = (f.retail / t).toFixed(2) + " L is tax";
+
+    document.getElementById("arith2").textContent =
+      "monthly spend = " + L + " × " + f.retail.toFixed(2) + " = " + spend.toFixed(2) + "\n" +
+      "monthly tax   = " + L + " × " + t.toFixed(2) + " = " + mTax.toFixed(2) + "\n" +
+      "annual tax    = " + mTax.toFixed(2) + " × 12 = " + yTax.toFixed(2) + "\n" +
+      "tax share     = " + t.toFixed(2) + " ÷ " + f.retail.toFixed(2) + " × 100 = " + taxShare(f).toFixed(2) + "%";
+  }
+
+  function renderLadder(){
+    var f = FUEL[current];
+    var vatBase = f.dealer + f.commission;
+    var mult = exciseMultiplier(f);
+    var rows = [
+      ["Today (published sheet)", f.retail, 0],
+      ["Central excise ₹1 lower", f.retail - 1 * mult, -1 * mult],
+      ["Central excise ₹1 higher", f.retail + 1 * mult, 1 * mult],
+      ["Dealer price ₹1 lower", f.retail - 1 * (1 + f.vatRate), -1 * (1 + f.vatRate)],
+      ["Dealer price ₹1 higher", f.retail + 1 * (1 + f.vatRate), 1 * (1 + f.vatRate)],
+      ["VAT rate 1 point lower", f.retail - vatBase * 0.01, -vatBase * 0.01],
+      ["VAT rate 1 point higher", f.retail + vatBase * 0.01, vatBase * 0.01],
+      ["Dealer commission ₹1 higher", f.retail + 1 * (1 + f.vatRate), 1 * (1 + f.vatRate)]
+    ];
+    var html = "";
+    rows.forEach(function(r, i){
+      var change = (i === 0) ? "—" : (r[2] > 0 ? "+" : "−") + "₹" + Math.abs(r[2]).toFixed(2);
+      html += '<tr' + (i === 0 ? ' class="you"' : '') + '><td>' + r[0] + (i === 0 ? ' ← you' : '') +
+              '</td><td class="n">' + money(r[1]) + '</td><td class="n">' + change + '</td></tr>';
+    });
+    document.getElementById("ladderBody").innerHTML = html;
+  }
+
+  document.getElementById("bPetrol").addEventListener("click", function(){ current = "petrol"; renderSlip(); });
+  document.getElementById("bDiesel").addEventListener("click", function(){ current = "diesel"; renderSlip(); });
+  document.getElementById("litres").addEventListener("input", renderCalc);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-litres]"), function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("litres").value = b.getAttribute("data-litres");
+      renderCalc();
+    });
+  });
+
+  // ---- self-test: assertions on the published sheet ----
+  function selfTest(){
+    var p = FUEL.petrol, d = FUEL.diesel;
+    var checks = [
+      ["petrol: 81.06 + 4.47 + 16.59 = 102.12", Math.abs(p.dealer + p.commission + p.vat - 102.12) < 0.005],
+      ["petrol: 81.06 − 11.90 = 69.16 oil company", Math.abs(oilCompany(p) - 69.16) < 0.005],
+      ["petrol: tax = 11.90 + 16.59 = 28.49", Math.abs(taxPerLitre(p) - 28.49) < 0.005],
+      ["petrol: tax share = 28.49 ÷ 102.12 = 27.90%", Math.abs(taxShare(p) - 27.8986) < 0.01],
+      ["petrol VAT recomputed: 85.53 × 19.40% = 16.59", Math.abs((p.dealer + p.commission) * 0.1940 - 16.59) < 0.01],
+      ["diesel: 78.24 + 3.05 + 13.91 = 95.20", Math.abs(d.dealer + d.commission + d.vat - 95.20) < 0.005],
+      ["diesel: 78.24 − 7.80 = 70.44 oil company", Math.abs(oilCompany(d) - 70.44) < 0.005],
+      ["diesel: tax = 7.80 + 13.91 = 21.71", Math.abs(taxPerLitre(d) - 21.71) < 0.005],
+      ["diesel: tax share = 21.71 ÷ 95.20 = 22.80%", Math.abs(taxShare(d) - 22.8046) < 0.01],
+      ["45 L petrol a month = ₹4,595.40", Math.abs(45 * p.retail - 4595.40) < 0.01],
+      ["45 L petrol tax a month = ₹1,282.05", Math.abs(45 * taxPerLitre(p) - 1282.05) < 0.01],
+      ["45 L petrol tax a year = ₹15,384.60", Math.abs(45 * taxPerLitre(p) * 12 - 15384.60) < 0.01],
+      ["₹1 excise = ₹1.19 at the pump (1 + 19.40%)", Math.abs(exciseMultiplier(p) - 1.194) < 0.0001],
+      ["VAT 1 point = ₹0.86 on 85.53", Math.abs((p.dealer + p.commission) * 0.01 - 0.8553) < 0.001],
+      ["₹1,000 of tax = 35.1 litres", Math.abs(1000 / taxPerLitre(p) - 35.1000) < 0.01],
+      ["one litre in every 3.58 is tax", Math.abs(p.retail / taxPerLitre(p) - 3.5845) < 0.01]
+    ];
+    var pass = 0, host = document.getElementById("stList");
+    host.innerHTML = "";
+    checks.forEach(function(c){
+      if (c[1]) pass++;
+      var el = document.createElement("div");
+      el.className = "st";
+      el.innerHTML = '<span class="' + (c[1] ? "ok" : "no") + '">' + (c[1] ? "PASS" : "FAIL") + '</span><span>' + c[0] + '</span>';
+      host.appendChild(el);
+    });
+    document.getElementById("stHead").textContent = "Checks on load — " + pass + " of " + checks.length + " assertions pass.";
+  }
+
+  renderSlip();
+  selfTest();
+})();
+</script>
+</body>
+</html>

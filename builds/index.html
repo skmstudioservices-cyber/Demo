@@ -41,6 +41,21 @@ footer a{color:var(--accent);text-decoration:none}
 </header>
 <div class="type">Tools — calculators, checkers, converters</div>
     <article class="card">
+      <div class="card-head"><h2>The Delhi litre &mdash; what &#8377;102.12 of petrol is made of, and the 27.9% that is tax</h2><span class="pill">staging</span></div>
+      <p class="concept">Delhi petrol is &#8377;102.12 a litre and &#8377;28.49 of it is tax: &#8377;11.90 of central excise and &#8377;16.59 of Delhi VAT. The IndianOil price build-up for 1 November 2026 rendered as a till-roll receipt, with a calculator that turns your monthly litres into the tax you actually pay &mdash; and a ladder showing why &#8377;1 of excise is &#8377;1.19 at the pump (petrolpumpsnearme).</p>
+      <dl>
+        <div><dt>Type</dt><dd><code>tools</code> &middot; tier T0 &middot; SHIP NOW &middot; 39/45</dd></div>
+        <div><dt>Target</dt><dd><code>petrolpumpsnearme</code> &rarr; <code>/delhi-petrol-price-breakup/</code></dd></div>
+        <div><dt>Window</dt><dd>publish by 2027-01-04 &middot; hard stop 2027-01-17 (the 1 January zero-export-duty story is still moving)</dd></div>
+        <div><dt>Computes</dt><dd>tax = excise + VAT &middot; tax share = tax &divide; retail &times; 100 &middot; monthly tax = litres &times; tax &middot; annual = &times; 12 &middot; excise multiplier = 1 + VAT rate</dd></div>
+        <div><dt>Sample</dt><dd>45 litres a month of petrol: 45 &times; &#8377;102.12 = &#8377;4,595.40 spent, 45 &times; &#8377;28.49 = &#8377;1,282.05 of tax, &#8377;15,384.60 a year; tax share 28.49 &divide; 102.12 = 27.9%. 16 of 16 self-test assertions pass, reproduced in Node on 3 January 2027.</dd></div>
+      </dl>
+      <p class="links"><a class="primary" href="/builds/tools/delhi-litre/">Open build</a>
+        <a href="/builds/tools/delhi-litre/spec.md">Spec</a>
+        <a href="/builds/tools/delhi-litre/draft.md">Draft</a>
+        <a href="/builds/tools/delhi-litre/meta.json">meta.json</a></p>
+    </article>
+    <article class="card">
       <div class="card-head"><h2>The &#8377;53.16 litre &mdash; what Brent at $90.33 puts into every litre, and what India pays a day</h2><span class="pill">staging</span></div>
       <p class="concept">Brent settled 2026 at $90.33 a barrel and the rupee closed 1 January at &#8377;93.56. A barrel is 158.987 litres, so one litre of crude costs &#8377;53.16 &mdash; 52.1% of Delhi&rsquo;s &#8377;102.12 petrol price &mdash; and India&rsquo;s 5.06 million barrels a day is a &#8377;4,276 crore daily import bill. Enter any of the four numbers: the board recomputes the litre, the share, the day and the year (NEW NICHE: fuel).</p>
       <dl>
