@@ -4,6 +4,8 @@
 **Notion card:** https://app.notion.com/p/42bd732a925f81559f70c80e5313fb05
 **Source trend:** https://www.autocarindia.com/car-news/hyundai-ioniq-p-ev-to-debut-on-january-16-441421 (2026-11-26)
 
+**Re-scored:** 2 Jan 2027 18:35 IST run — one of five Draft cards tied at 37/45 and not overdue; passed over for the Brent $90.33 crude-per-litre build on the tie-break (earliest due date wins). Card unchanged.
+
 ## Where it would live
 
 EVchargersnearme city pages plus the EV charging lead-gen form; cross-sell to carparkingnearme for flats without a parking bay.

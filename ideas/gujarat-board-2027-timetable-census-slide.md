@@ -4,6 +4,8 @@
 **Notion card:** https://app.notion.com/p/428d732a925f81749dc4f0d72f7fac32
 **Source trend:** https://indianexpress.com/article/education/gujarat-board-ssc-hsc-date-sheet-2027-out-class-10th-12th-board-exam-dates-gseb-org-direct-link-download-pdf-10990989/ (2026-11-30)
 
+**Re-scored:** 2 Jan 2027 18:35 IST run — one of five Draft cards tied at 37/45 and not overdue; passed over for the Brent $90.33 crude-per-litre build on the tie-break (earliest due date wins). Card unchanged.
+
 ## Where it would live
 
 examcentrenearme Gujarat district pages (Ahmedabad, Surat, Vadodara, Rajkot) feeding examstatus /gseb/.

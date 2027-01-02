@@ -4,6 +4,8 @@
 **Notion card:** https://app.notion.com/p/436d732a925f81ed95dacfaaa35be80c
 **Source trend:** https://ddnews.gov.in/en/president-murmu-to-address-joint-session-of-parliament-ahead-of-budget-session/ (2026-12-24)
 
+**Re-scored:** 2 Jan 2027 18:35 IST run — one of five Draft cards tied at 37/45 and not overdue; passed over for the Brent $90.33 crude-per-litre build on the tie-break (earliest due date wins). Card unchanged.
+
 ## Where it would live
 
 skmtools audit enquiry + tax-filing affiliate. The calculator is the hook, the filing season is the money.

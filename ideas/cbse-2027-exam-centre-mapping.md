@@ -4,6 +4,8 @@
 **Notion card:** https://app.notion.com/p/438d732a925f8170a031ea3e34d8e8cd
 **Source trend:** https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf (2026-11-06)
 
+**Re-scored:** 2 Jan 2027 18:35 IST run — one of five Draft cards tied at 37/45 and not overdue; passed over for the Brent $90.33 crude-per-litre build on the tie-break (earliest due date wins). Card unchanged.
+
 ## Where it would live
 
 examcentrenearme city and district pages, routed to examstatus for the result and admit-card clock. Click path: date sheet page -> district -> centre list -> travel-time block.

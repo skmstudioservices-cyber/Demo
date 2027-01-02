@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crude oil price per litre — what Brent at $90.33 puts into every litre, and India's import bill a day | SKM Lab</title>
+<meta name="description" content="Brent closed 2026 at $90.33 a barrel and the rupee at ₹93.56. Enter both: this board prints the crude cost inside one litre (₹53.16), its share of the Delhi petrol price (52.1%), and India's crude import bill per day (₹4,276 crore).">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Crude oil price per litre and import bill board","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"about":"Converts a Brent crude price and a USD/INR rate into the crude oil cost of one litre of fuel, the share of the Delhi pump price it makes up, and India's crude import bill per day and per year."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much crude oil is in one litre of petrol?","acceptedAnswer":{"@type":"Answer","text":"A barrel holds 158.987 litres. At Brent $90.33 a barrel and USD/INR 93.56, one barrel costs 90.33 × 93.56 = ₹8,451.27, so one litre of crude costs 8,451.27 ÷ 158.987 = ₹53.16. That is the crude only — not refining, freight, excise, VAT or dealer margin."}},
+{"@type":"Question","name":"What share of the Delhi petrol price is crude?","acceptedAnswer":{"@type":"Answer","text":"Delhi petrol was ₹102.12 a litre on 1 January 2027 (PPAC, 1 January 2027). At ₹53.16 of crude a litre, crude is 53.16 ÷ 102.12 = 52.1% of the pump price. The other 47.9% is taxes, refining, transport and dealer margin."}},
+{"@type":"Question","name":"What does a $1 a barrel move cost India?","acceptedAnswer":{"@type":"Answer","text":"At 5.06 million barrels a day of crude imports (Indian Express, 2 January 2027) and USD/INR 93.56, $1 a barrel is 5.06 × 93.56 ÷ 10 = ₹47.34 crore a day, or ₹17,280 crore a year. Per litre it is 93.56 ÷ 158.987 = ₹0.59."}},
+{"@type":"Question","name":"Will petrol and diesel prices rise after Brent crossed $90?","acceptedAnswer":{"@type":"Answer","text":"No increase had been announced on 1 or 2 January 2027. Delhi petrol was ₹102.12 a litre and diesel ₹95.20 on 1 January 2027 (PPAC), unchanged. Brent is an input cost, not a pump-price notice: state-run oil marketing companies last changed retail prices on 25 May 2026."}},
+{"@type":"Question","name":"Why is the import bill so much bigger than the pump price suggests?","acceptedAnswer":{"@type":"Answer","text":"India imported 5.06 million barrels a day in December 2026 (Indian Express, 2 January 2027). At $90.33 and ₹93.56 that is ₹4,276 crore a day. India spent $126.4 billion on crude in the first eight months of FY27, more than the $125.8 billion of the whole of FY26 (Financial Express, 30 December 2026)."}}
+]},
+{"@type":"Dataset","name":"Crude oil price per litre — inputs and sources, 2 January 2027","datePublished":"2027-01-02","creator":{"@type":"Organization","name":"SKM Lab"},"variableMeasured":["Brent crude USD per barrel","USD/INR","India crude imports million barrels per day","Delhi petrol price INR per litre"],"license":"https://creativecommons.org/licenses/by/4.0/","citation":["AP via FuelPrice, 2 Jan 2027","PTI, 1 Jan 2027","PPAC via FuelPrice, 2 Jan 2027","Indian Express, 2 Jan 2027"]},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SKM Lab","item":"https://skm-lab.pages.dev/"},{"@type":"ListItem","position":2,"name":"Builds","item":"https://skm-lab.pages.dev/builds/"},{"@type":"ListItem","position":3,"name":"Crude oil price per litre board"}]}
+]}
+</script>
+<style>
+:root{
+  --bg:#0d1114; --panel:#141a1e; --panel2:#1a2329; --ink:#e9e3d6; --dim:#8d9aa2;
+  --rule:#243039; --rule-strong:#3a4a55;
+  --amber:#e2a03f; --amber-soft:#2a2113;
+  --steel:#6fb3c9; --steel-soft:#12262d;
+  --good:#6fbf8f; --bad:#e2705c;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  --sans:"Avenir Next","Segoe UI",Tahoma,Verdana,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f3f1ea;--panel:#fffdf8;--panel2:#f0ece1;--ink:#171a1c;--dim:#5c666d;
+  --rule:#d9d3c5;--rule-strong:#b3aa96;--amber:#a55c00;--amber-soft:#f6e8cf;
+  --steel:#1d5f74;--steel-soft:#dceaf0;--good:#1c7a4b;--bad:#a8281f;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(127,160,175,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(127,160,175,.055) 1px,transparent 1px);
+  background-size:44px 44px}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 20px 72px}
+a{color:var(--steel)}
+.topbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;
+  padding:18px 0;border-bottom:1px solid var(--rule);font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.topbar b{color:var(--amber);letter-spacing:.2em}
+.chip{border:1px solid var(--rule-strong);border-radius:2px;padding:5px 9px;color:var(--dim)}
+header.hero{padding:44px 0 30px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+h1{font-family:var(--mono);font-weight:700;font-size:clamp(2.4rem,9vw,4.6rem);line-height:.98;letter-spacing:-.03em;margin:0 0 14px;color:var(--ink)}
+h1 small{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(1rem,2.6vw,1.35rem);letter-spacing:-.01em;line-height:1.4;color:var(--dim);margin-top:16px;max-width:62ch}
+.hero-sub{color:var(--dim);max-width:66ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin-top:28px;background:var(--panel)}
+.fact{padding:16px 18px;border-right:1px solid var(--rule)}
+.fact:last-child{border-right:0}
+.fact .k{font:600 9.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.fact .v{font:700 1.6rem/1.15 var(--mono);letter-spacing:-.02em;margin:7px 0 5px;color:var(--amber);font-variant-numeric:tabular-nums}
+.fact .s{font-size:.72rem;color:var(--dim);line-height:1.4}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.slabel{font:600 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--steel);margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.slabel::before{content:"";width:7px;height:7px;background:var(--amber);display:inline-block}
+h2{font-family:var(--mono);font-size:clamp(1.2rem,3vw,1.55rem);letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:1rem;margin:0 0 8px}
+p{margin:0 0 12px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:20px}
+.panel.hero-panel{border-top:3px solid var(--amber)}
+.field{margin-bottom:14px}
+.field label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.field .hint{font-size:.72rem;color:var(--dim);margin-top:5px;line-height:1.4}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--rule-strong);border-radius:2px;color:var(--ink);
+  font:700 1.15rem/1.2 var(--mono);padding:11px 12px;font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--steel);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.chips button{font:600 11px/1 var(--mono);letter-spacing:.06em;background:transparent;color:var(--dim);border:1px solid var(--rule-strong);
+  border-radius:2px;padding:7px 9px;cursor:pointer}
+.chips button:hover{background:var(--steel-soft);color:var(--steel);border-color:var(--steel)}
+.out{border-top:1px solid var(--rule);padding-top:16px;margin-top:6px}
+.out .big{font:700 clamp(2rem,7vw,3rem)/1 var(--mono);letter-spacing:-.03em;color:var(--amber);font-variant-numeric:tabular-nums}
+.out .biglab{font:600 10px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.rows{margin-top:18px;border-top:1px solid var(--rule)}
+.row{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule);font-size:.9rem}
+.row .rl{color:var(--dim)}
+.row .rv{font:700 .98rem/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+.bar{display:flex;height:34px;border-radius:2px;overflow:hidden;border:1px solid var(--rule-strong);margin:16px 0 8px}
+.bar .b1{background:var(--amber);color:#111;font:700 10.5px/34px var(--mono);letter-spacing:.06em;text-align:center;overflow:hidden;white-space:nowrap}
+.bar .b2{background:var(--panel2);color:var(--dim);font:600 10.5px/34px var(--mono);letter-spacing:.06em;text-align:center;white-space:nowrap;overflow:hidden}
+.barlab{display:flex;justify-content:space-between;font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.subst{background:var(--panel2);border-left:3px solid var(--steel);border-radius:2px;padding:16px 18px;font:12.5px/1.9 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word;margin-top:18px}
+.subst .cm{color:var(--dim)}
+.note{border:1px solid var(--rule-strong);border-left:3px solid var(--bad);background:var(--panel);border-radius:2px;padding:14px 18px;font-size:.88rem;color:var(--dim);margin-top:18px}
+.note b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+th{text-align:right;font:600 9.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 0 8px;border-bottom:1px solid var(--rule-strong)}
+th:first-child{text-align:left}
+td{text-align:right;padding:9px 0;border-bottom:1px solid var(--rule);font:600 .92rem/1.3 var(--mono);font-variant-numeric:tabular-nums}
+td:first-child{text-align:left}
+tr.now td{background:var(--amber-soft);color:var(--amber)}
+tr.now td:first-child::after{content:" ← you";font:600 9.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+details{border:1px solid var(--rule);border-radius:2px;padding:13px 16px;margin-bottom:8px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600;font-size:.94rem}
+details p{margin:10px 0 0;font-size:.9rem;color:var(--dim)}
+.selftest{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font:11.5px/1.5 var(--mono)}
+.st{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--rule);border-radius:2px;padding:8px 10px;background:var(--panel)}
+.st .ok{color:var(--good);font-weight:700}
+.st .no{color:var(--bad);font-weight:700}
+.srcs{font-size:.82rem;color:var(--dim);line-height:1.7}
+.srcs li{margin-bottom:6px}
+.srcs a{overflow-wrap:anywhere}
+footer{padding-top:22px;color:var(--dim);font-size:.82rem}
+footer a{text-decoration:none}
+@media (max-width:820px){.calc{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,1fr)}
+  .fact:nth-child(2){border-right:0}.fact:nth-child(1),.fact:nth-child(2){border-bottom:1px solid var(--rule)}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="topbar">
+  <span><b>SKM LAB</b> · pre-deploy build</span>
+  <span class="chip">staging · noindex</span>
+</div>
+
+<header class="hero">
+  <div class="kicker">Brent $90.33 · rupee 93.56 · 1–2 January 2027</div>
+  <h1 id="heroNumber">₹53.16<small>of every litre of petrol is the crude oil itself — at Brent's 31 December close of $90.33 a barrel and a rupee that closed 2026 at ₹93.56 to the dollar. Type in either number and this board recomputes the litre, the share of the pump price, and what India pays a day.</small></h1>
+  <p class="hero-sub">A barrel is 158.987 litres. Everything below is that one conversion, applied to the four numbers that were published on 31 December 2026 and 1 January 2027.</p>
+  <div class="facts">
+    <div class="fact"><div class="k">Brent, 31 Dec 2026 close</div><div class="v">$90.33</div><div class="s">+7.1% on the day. AP via FuelPrice, 2 Jan 2027; Reuters put it near $90.20.</div></div>
+    <div class="fact"><div class="k">USD/INR, 1 Jan 2027 close</div><div class="v">93.56</div><div class="s">₹93.46 on 31 Dec 2026. PTI, 1 Jan 2027.</div></div>
+    <div class="fact"><div class="k">Delhi petrol, 1 Jan 2027</div><div class="v">₹102.12</div><div class="s">Diesel ₹95.20. PPAC listing via FuelPrice, 2 Jan 2027. Unchanged.</div></div>
+    <div class="fact"><div class="k">India crude imports, Dec 2026</div><div class="v">5.06</div><div class="s">million barrels a day. Indian Express, 2 Jan 2027.</div></div>
+  </div>
+</header>
+
+<section id="calculator">
+  <div class="slabel">The board</div>
+  <h2>Four numbers in, four answers out</h2>
+  <div class="calc">
+    <div class="panel">
+      <div class="field">
+        <label for="brent">Brent crude — $ per barrel</label>
+        <input type="number" id="brent" value="90.33" step="0.01" min="1" max="400" inputmode="decimal">
+        <div class="chips">
+          <button type="button" data-brent="85">$85</button>
+          <button type="button" data-brent="90.33">$90.33</button>
+          <button type="button" data-brent="95">$95</button>
+          <button type="button" data-brent="100">$100</button>
+          <button type="button" data-brent="110">$110</button>
+        </div>
+        <div class="hint">Last settlement: $90.33 on 31 December 2026. Markets reopen Monday 4 January 2027.</div>
+      </div>
+      <div class="field">
+        <label for="fx">USD/INR — rupees per dollar</label>
+        <input type="number" id="fx" value="93.56" step="0.01" min="1" max="300" inputmode="decimal">
+        <div class="hint">₹93.56 close, 1 January 2027 (PTI). ₹93.46 on 31 December 2026.</div>
+      </div>
+      <div class="field">
+        <label for="bpd">India crude imports — million barrels a day</label>
+        <input type="number" id="bpd" value="5.06" step="0.01" min="0.1" max="20" inputmode="decimal">
+        <div class="hint">5.06 million bpd in December 2026 (Indian Express, 2 Jan 2027). 5.03 million bpd average across 2026 (Kpler via Financial Express, 1 Jan 2027).</div>
+      </div>
+      <div class="field">
+        <label for="pump">Delhi petrol price — ₹ per litre</label>
+        <input type="number" id="pump" value="102.12" step="0.01" min="10" max="500" inputmode="decimal">
+        <div class="hint">₹102.12 on 1 January 2027 (PPAC). Diesel is ₹95.20.</div>
+      </div>
+    </div>
+
+    <div class="panel hero-panel">
+      <div class="out">
+        <div class="biglab">Crude oil in one litre</div>
+        <div class="big" id="outCrude">₹53.16</div>
+        <div class="barlab"><span>crude</span><span>the rest of the pump price</span></div>
+        <div class="bar" id="splitBar" role="img" aria-label="Share of the Delhi petrol price that is crude oil">
+          <div class="b1" id="barCrude" style="width:52%">52.1%</div>
+          <div class="b2" id="barRest" style="width:48%">47.9%</div>
+        </div>
+        <div class="rows">
+          <div class="row"><span class="rl">Share of the Delhi petrol price</span><span class="rv" id="outShare">52.1%</span></div>
+          <div class="row"><span class="rl">India's crude import bill, per day</span><span class="rv" id="outDay">₹4,276 crore</span></div>
+          <div class="row"><span class="rl">…per year at this rate</span><span class="rv" id="outYear">₹15.61 lakh crore</span></div>
+          <div class="row"><span class="rl">Cost of a $1 a barrel move — per litre</span><span class="rv" id="outPerDollar">₹0.59</span></div>
+          <div class="row"><span class="rl">…and per day, at these imports</span><span class="rv" id="outPerDollarDay">₹47.34 crore</span></div>
+          <div class="row"><span class="rl">…and per year</span><span class="rv" id="outPerDollarYear">₹17,280 crore</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subst" id="subst"></div>
+
+  <div class="note">
+    <b>What this is not.</b> Brent is an input cost, not a pump-price notice. No petrol or diesel price change had been announced on 1 or 2 January 2027 — Delhi petrol was ₹102.12 and diesel ₹95.20 on 1 January, unchanged (PPAC). State-run oil marketing companies last changed retail prices on 25 May 2026, and they lost ₹88,153 crore on petrol and diesel from April to November 2026 (News Lane, 31 December 2026). The crude share here ignores refining, freight, excise, VAT and dealer margin, so it is a floor, not a forecast.
+  </div>
+</section>
+
+<section id="ladder">
+  <div class="slabel">Sensitivity</div>
+  <h2>What each Brent price does to the litre and the day</h2>
+  <p style="color:var(--dim);font-size:.9rem;max-width:70ch">Held at the 1 January 2027 rupee (₹93.56) and December's import volume (5.06 million barrels a day). The row for $90.33 is today's close.</p>
+  <table>
+    <thead><tr><th>Brent $/bbl</th><th>Crude ₹ per litre</th><th>Share of ₹102.12</th><th>Import bill ₹ crore / day</th></tr></thead>
+    <tbody id="ladderBody"></tbody>
+  </table>
+</section>
+
+<section id="method">
+  <div class="slabel">The arithmetic</div>
+  <h2>One conversion, written out</h2>
+  <p style="max-width:70ch">Every figure on this page comes from the same three lines. A barrel is 158.987 litres (158.987294928 exactly). Nothing is weighted, nothing is blended: each input enters at full weight, multiplied.</p>
+  <div class="subst">crude ₹ per litre   = Brent × USD/INR ÷ 158.987
+share of pump price = crude ₹ per litre ÷ Delhi petrol price × 100
+import bill ₹ crore = imports (million bbl/day) × Brent × USD/INR ÷ 10
+₹ per litre per $1  = USD/INR ÷ 158.987
+
+<span class="cm">Weights: Brent 1.0 · USD/INR 1.0 · imports 1.0 · pump price 1.0 (share only).
+Constants: 158.987 litres per barrel · 10,000,000 rupees per crore · 365 days per year.</span></div>
+  <h3 style="margin-top:24px">Where the four inputs come from</h3>
+  <ol class="srcs">
+    <li><b>Brent $90.33, 31 Dec 2026</b> — +7.13% on the day. Associated Press via FuelPrice, 2 January 2027; Reuters reported about $90.20. <a href="https://fuelprice.co.in/news/brent-90-india-fuel-prices-january-2027">fuelprice.co.in, 2 Jan 2027</a></li>
+    <li><b>USD/INR 93.56, 1 Jan 2027 close</b> — ₹93.46 on 31 December 2026. PTI, 1 January 2027; Hindu BusinessLine put the close at 93.55. <a href="https://www.ptinews.com/story/business/rupee-closes-first-trading-session-of-2027-down-10-paise-at-93-56-usd-on-crude-surge-geopolitical-tensions/4417392">PTI, 1 Jan 2027</a></li>
+    <li><b>Delhi petrol ₹102.12, diesel ₹95.20, 1 Jan 2027</b> — PPAC listing, unchanged on the day. <a href="https://fuelprice.co.in/news/brent-90-india-fuel-prices-january-2027">FuelPrice, 2 Jan 2027</a></li>
+    <li><b>India crude imports 5.06 million bpd, Dec 2026</b> — up 2.1% on November's 4.95 million bpd. <a href="https://indianexpress.com/article/business/india-crude-oil-imports-december-russian-discounts-hormuz-attacks-11030154/">Indian Express, 2 Jan 2027</a></li>
+    <li><b>Context — $126.4 billion</b> spent on crude in the first eight months of FY27, more than the whole of FY26 ($125.8 billion). <a href="https://www.financialexpress.com/policy/economy/oil-import-bill-surge-puts-reserve-building-in-spotlight/4422396/">Financial Express, 30 Dec 2026</a></li>
+    <li><b>Context — ₹88,153 crore</b> lost by state-run OMCs on petrol and diesel, April to November 2026. <a href="https://newslane.in/business/oil-price-jumps-december-31-2026-brent-89-trump-iran-strikes-petrol-diesel-lpg-price-india/">News Lane, 31 Dec 2026</a></li>
+    <li><b>Context — ₹10.92 lakh crore</b> crude import bill in FY 2025-26 on 245.8 million tonnes, an average of $68.49 a barrel. PPAC Ready Reckoner FY 2025-26.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <div class="slabel">Questions</div>
+  <h2>What people are searching</h2>
+  <details><summary>How much crude oil is in one litre of petrol?</summary>
+    <p>A barrel is 158.987 litres. At $90.33 and ₹93.56 a barrel costs 90.33 × 93.56 = ₹8,451.27, so a litre of crude is ₹8,451.27 ÷ 158.987 = ₹53.16. That is the crude only — refining, freight, excise, VAT and dealer margin sit on top.</p></details>
+  <details><summary>What share of the Delhi petrol price is crude?</summary>
+    <p>₹53.16 of ₹102.12 is 52.1%. The other 47.9% is taxes, refining, transport and dealer margin. Delhi petrol was ₹102.12 a litre on 1 January 2027 (PPAC).</p></details>
+  <details><summary>What does a $1 a barrel move cost India?</summary>
+    <p>At 5.06 million barrels a day of imports and ₹93.56, $1 a barrel is 5.06 × 93.56 ÷ 10 = ₹47.34 crore a day, or ₹17,280 crore a year. Per litre it is ₹0.59.</p></details>
+  <details><summary>Will petrol and diesel get dearer after Brent crossed $90?</summary>
+    <p>No increase had been announced on 1 or 2 January 2027. Delhi petrol was ₹102.12 and diesel ₹95.20 on 1 January, unchanged (PPAC). The state-run companies last changed prices on 25 May 2026, and the July–December 2026 record shows how long a crude move can sit without reaching the pump.</p></details>
+  <details><summary>Why does the import bill look so much larger than the pump price?</summary>
+    <p>Because the country buys about five million barrels a day. ₹53.16 a litre times 5.06 million barrels a day is ₹4,276 crore every day, before a single rupee of refining or tax is added.</p></details>
+</section>
+
+<section id="selftest">
+  <div class="slabel">Self-test</div>
+  <h2 id="stHead">Checks on load</h2>
+  <div class="selftest" id="stList"></div>
+</section>
+
+<footer>
+  <p><b>Sources are dated and linked in section 4.</b> Estimates and arithmetic on this page are the page's own and are labelled as such. Brent prices are settlement figures, not live quotes. The page is a staging build on the SKM Lab hub and is not indexed.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var LITRES = 158.987294928;      // litres per barrel
+  var CRORE = 1e7;                 // rupees per crore
+  var DAYS  = 365;
+
+  function num(id, fallback){
+    var el = document.getElementById(id);
+    var v = el ? parseFloat(el.value) : NaN;
+    return isFinite(v) && v > 0 ? v : fallback;
+  }
+  function crudePerLitre(brent, fx){ return brent * fx / LITRES; }
+  function pumpShare(crude, pump){ return crude / pump * 100; }
+  function importPerDayCrore(bpd, brent, fx){ return bpd * 1e6 * brent * fx / CRORE; }
+  function perDollarPerLitre(fx){ return fx / LITRES; }
+  function perDollarPerDayCrore(bpd, fx){ return bpd * 1e6 * fx / CRORE; }
+
+  function inr(x, dp){
+    var s = x.toFixed(dp === undefined ? 2 : dp);
+    var parts = s.split(".");
+    var n = parts[0], last3 = n.slice(-3), rest = n.slice(0, -3);
+    if (rest) { n = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last3; }
+    return "₹" + n + (parts[1] ? "." + parts[1] : "");
+  }
+  function lakhCrore(crore){ return "₹" + (crore / 1e5).toFixed(2) + " lakh crore"; }
+
+  function render(){
+    var brent = num("brent", 90.33);
+    var fx    = num("fx", 93.56);
+    var bpd   = num("bpd", 5.06);
+    var pump  = num("pump", 102.12);
+
+    var crude = crudePerLitre(brent, fx);
+    var share = pumpShare(crude, pump);
+    var day   = importPerDayCrore(bpd, brent, fx);
+    var year  = day * DAYS;
+    var pdL   = perDollarPerLitre(fx);
+    var pdD   = perDollarPerDayCrore(bpd, fx);
+    var pdY   = pdD * DAYS;
+
+    document.getElementById("heroNumber").firstChild.nodeValue = inr(crude);
+    document.getElementById("outCrude").textContent = inr(crude);
+    document.getElementById("outShare").textContent = share.toFixed(1) + "%";
+    document.getElementById("outDay").textContent   = inr(day, 0) + " crore";
+    document.getElementById("outYear").textContent  = lakhCrore(year);
+    document.getElementById("outPerDollar").textContent = inr(pdL);
+    document.getElementById("outPerDollarDay").textContent = inr(pdD) + " crore";
+    document.getElementById("outPerDollarYear").textContent = inr(pdY, 0) + " crore";
+
+    var sp = Math.max(0, Math.min(100, share));
+    var barC = document.getElementById("barCrude"), barR = document.getElementById("barRest");
+    barC.style.width = sp.toFixed(1) + "%"; barR.style.width = (100 - sp).toFixed(1) + "%";
+    barC.textContent = sp.toFixed(1) + "%"; barR.textContent = (100 - sp).toFixed(1) + "%";
+
+    document.getElementById("subst").textContent =
+      "crude ₹ per litre    = " + brent.toFixed(2) + " × " + fx.toFixed(2) + " ÷ " + LITRES.toFixed(3) + " = " + crude.toFixed(2) + "\n" +
+      "barrel in rupees     = " + brent.toFixed(2) + " × " + fx.toFixed(2) + " = " + inr(brent * fx) + "\n" +
+      "share of the pump    = " + crude.toFixed(2) + " ÷ " + pump.toFixed(2) + " × 100 = " + share.toFixed(1) + "%\n" +
+      "import bill per day  = " + bpd.toFixed(2) + " × 1,000,000 × " + brent.toFixed(2) + " × " + fx.toFixed(2) + " ÷ 10,000,000 = " + inr(day) + " crore\n" +
+      "import bill per year = " + inr(day) + " crore × 365 = " + lakhCrore(year) + "\n" +
+      "₹ per litre per $1   = " + fx.toFixed(2) + " ÷ " + LITRES.toFixed(3) + " = " + pdL.toFixed(2);
+
+    var ladder = [80, 85, 90.33, 95, 100, 110];
+    var tb = document.getElementById("ladderBody");
+    tb.innerHTML = "";
+    ladder.forEach(function(b){
+      var c = crudePerLitre(b, fx), s = pumpShare(c, pump), d = importPerDayCrore(bpd, b, fx);
+      var tr = document.createElement("tr");
+      if (Math.abs(b - brent) < 0.005) tr.className = "now";
+      tr.innerHTML = "<td>$" + b.toFixed(2) + "</td><td>" + inr(c) + "</td><td>" + s.toFixed(1) + "%</td><td>" + inr(d, 0) + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  // ---- self-test: 12 assertions on the published sample inputs ----
+  function selfTest(){
+    var brent = 90.33, fx = 93.56, bpd = 5.06, pump = 102.12;
+    var crude = crudePerLitre(brent, fx);
+    var checks = [
+      ["crude ₹/L at $90.33 and ₹93.56 = 53.157", Math.abs(crude - 53.1569) < 0.001],
+      ["share of ₹102.12 = 52.05%", Math.abs(pumpShare(crude, pump) - 52.05) < 0.01],
+      ["import bill = ₹4,276.35 crore a day", Math.abs(importPerDayCrore(bpd, brent, fx) - 4276.35) < 0.05],
+      ["annual bill = ₹15.61 lakh crore", Math.abs(importPerDayCrore(bpd, brent, fx) * 365 / 1e5 - 15.61) < 0.01],
+      ["₹ per litre per $1 = ₹0.5885", Math.abs(perDollarPerLitre(fx) - 0.58847) < 0.0001],
+      ["$1 a barrel = ₹47.34 crore a day", Math.abs(perDollarPerDayCrore(bpd, fx) - 47.3414) < 0.001],
+      ["$1 a barrel = ₹17,280 crore a year", Math.abs(perDollarPerDayCrore(bpd, fx) * 365 - 17279.6) < 0.5],
+      ["$100 a barrel = ₹58.85 a litre", Math.abs(crudePerLitre(100, fx) - 58.848) < 0.01],
+      ["$110 a barrel = ₹64.73 a litre", Math.abs(crudePerLitre(110, fx) - 64.73) < 0.01],
+      ["$85 a barrel = ₹50.02 a litre", Math.abs(crudePerLitre(85, fx) - 50.02) < 0.01],
+      ["round trip: 53.157 × 158.987 ÷ 93.56 = $90.33", Math.abs(crude * LITRES / fx - 90.33) < 0.001],
+      ["diesel: crude is 55.8% of ₹95.20", Math.abs(crude / 95.20 * 100 - 55.84) < 0.01]
+    ];
+    var pass = 0, host = document.getElementById("stList");
+    checks.forEach(function(c){
+      if (c[1]) pass++;
+      var d = document.createElement("div");
+      d.className = "st";
+      d.innerHTML = '<span class="' + (c[1] ? "ok" : "no") + '">' + (c[1] ? "PASS" : "FAIL") + '</span><span>' + c[0] + '</span>';
+      host.appendChild(d);
+    });
+    document.getElementById("stHead").textContent = "Checks on load — " + pass + " of " + checks.length + " assertions pass";
+  }
+
+  ["brent","fx","bpd","pump"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", render);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-brent]"), function(b){
+    b.addEventListener("click", function(){
+      document.getElementById("brent").value = b.getAttribute("data-brent");
+      render();
+    });
+  });
+  render();
+  selfTest();
+})();
+</script>
+</body>
+</html>
