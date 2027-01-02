@@ -1,6 +1,9 @@
 # Parked idea library
 
-Every concept the radar scored but did not build — the 2056 briefs in this library as of 3 January 2027, covering every live `PARK` and `WEAK` card. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
+<<<<<<< HEAD
+Every concept the radar scored but did not build — the 2066 briefs in this library as of 3 January 2027, covering every live `PARK` and `WEAK` card. The point is that a discarded idea stays readable: what it was, where it would live, what it costs, what it earns, what is wrong with it, and the change that would make it worth building.
+=======
+>>>>>>> ffe98f4 (ideas: 10 new PARK/WEAK briefs from the 00:10 IST 3 Jan 2027 forward-calendar refresh (Kerala SET, KEA FDA/SDA, UPSSSC Lower PCS, Punjab Master Cadre, Western Railway apprentice, HPRCA, TAFS Show Jaipur, BMW iX3 LWB, Creta facelift, UPSC CAPF))
 
 Live: <https://skm-lab.pages.dev/ideas/>
 
