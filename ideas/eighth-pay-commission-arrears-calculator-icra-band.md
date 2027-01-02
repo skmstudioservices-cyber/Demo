@@ -75,4 +75,4 @@ ICRA's estimate, not a government announcement. Label every figure "ICRA estimat
 **Revival score: 8/10.** Build next run, before the Commission's mid-May 2027 report date makes the window urgent.
 
 - **Source trend:** https://economictimes.indiatimes.com/wealth/save/icra-8th-pay-commission-estimate-lates-salary-news-18-months-of-arrears-and-up-to-40-rise-in-payouts-rating-agency-says/articleshow/136718700.cms (25 December 2026)
-- **Status:** Parked, not killed. Card stays in Draft in the pipeline; nothing changed on it by this run.
+- **Status:** BUILT 2 January 2027 — `builds/tools/eighth-cpc-arrears-calculator/` on the hub (index.html, spec.md, draft.md, meta.json), design copy at `designs/layouts/eighth-cpc-arrears-calculator/`. Notion card moved to In build. Never marked Shipped or Approved by the agent.

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>8th Pay Commission arrears calculator: what ICRA's 30–40% band means on your basic | skmtools</title>
+<meta name="description" content="ICRA's December 2026 report assumes a 30–40% rise in the Centre's salary and pension bill and at least 18 months of arrears from 1 January 2026. Put in your basic pay, your DA and your years of service to see the monthly gain, the implied fitment factor and the arrears — with the arithmetic printed.">
+<style>
+  :root{
+    --paper:#f6f3ea; --paper-2:#efeade; --card:#fffdf8;
+    --ink:#1b1a16; --dim:#6a6456; --rule:#dcd4c2; --rule-2:#c6bba4;
+    --s1:#1f4b3f; --s1-soft:#e2ece7;
+    --s2:#9a3d1f; --s2-soft:#f4e4dc;
+    --flag:#8a6410; --flag-soft:#f6eed7;
+    --serif:"Iowan Old Style",Charter,"Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Avenir Next","Segoe UI",Candara,"Helvetica Neue",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14130f; --paper-2:#1c1a15; --card:#211e18;
+      --ink:#f0eadc; --dim:#a79b83; --rule:#332e24; --rule-2:#4a4232;
+      --s1:#7fb9a1; --s1-soft:#1c2b25;
+      --s2:#e08a60; --s2-soft:#33201a;
+      --flag:#d7ab53; --flag-soft:#2b2415;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.62 var(--sans);
+    background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--rule) 38%,transparent) 31px 32px);
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px 72px}
+  header{padding:44px 0 0}
+  .kicker{font:700 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--s2);margin-bottom:14px}
+  h1{font:400 clamp(2rem,4.8vw,3.15rem)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 16px}
+  h1 em{font-style:italic;color:var(--s2)}
+  .lede{font-size:1.06rem;color:var(--dim);max-width:66ch;margin:0 0 22px}
+  .lede strong{color:var(--ink);font-weight:600}
+  .stamp{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule-2);padding:6px 10px;border-radius:2px;color:var(--dim);margin:0 8px 8px 0}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-2);background:var(--card);margin:26px 0 6px}
+  .strip div{padding:16px 18px;border-right:1px solid var(--rule)}
+  .strip div:last-child{border-right:0}
+  .strip b{display:block;font:400 1.65rem/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .strip span{display:block;font:600 9.5px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:7px}
+
+  section{margin-top:44px}
+  h2{font:400 clamp(1.35rem,2.6vw,1.7rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 6px}
+  .sub{color:var(--dim);font-size:.93rem;margin:0 0 18px;max-width:68ch}
+  .rule{height:1px;background:var(--rule-2);margin:0 0 20px}
+
+  .calc{background:var(--card);border:1px solid var(--rule-2);border-top:3px solid var(--s2);padding:22px 22px 18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:700px){.grid3{grid-template-columns:1fr}}
+  label{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--rule-2);border-radius:2px;background:var(--paper);color:var(--ink);font:600 1.06rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+  input:focus{outline:2px solid var(--s2);outline-offset:1px}
+  .hint{font:400 .76rem/1.5 var(--sans);color:var(--dim);margin:6px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
+  .chip{font:600 11px/1 var(--mono);letter-spacing:.06em;padding:8px 11px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:2px;cursor:pointer}
+  .chip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip:focus-visible{outline:2px solid var(--s2);outline-offset:1px}
+
+  .out{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;padding-top:22px;border-top:1px dashed var(--rule-2)}
+  @media(max-width:700px){.out{grid-template-columns:1fr}}
+  .scen{border:1px solid var(--rule-2);padding:18px 18px 16px;background:var(--paper)}
+  .scen.a{border-left:4px solid var(--s1)}
+  .scen.b{border-left:4px solid var(--s2)}
+  .scen h3{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;color:var(--dim)}
+  .big{font:400 2.15rem/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:0}
+  .bigcap{font:600 9.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:8px 0 14px}
+  .scen.a .big{color:var(--s1)}
+  .scen.b .big{color:var(--s2)}
+  dl{margin:0;display:grid;gap:0}
+  dl>div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px dotted var(--rule-2);font-size:.9rem}
+  dl>div:first-child{border-top:1px solid var(--rule-2)}
+  dt{color:var(--dim)}
+  dd{margin:0;font:600 .93rem/1.3 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+
+  .months{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0}
+  .months i{width:17px;height:17px;border:1px solid var(--rule-2);display:block}
+  .months i.on{background:var(--s2);border-color:var(--s2)}
+  .monthnote{font:.8rem/1.5 var(--sans);color:var(--dim);margin:8px 0 0}
+
+  .math{margin-top:20px;background:var(--paper-2);border:1px solid var(--rule);padding:15px 16px;font:400 .84rem/1.65 var(--mono);white-space:pre;overflow-x:auto;color:var(--ink)}
+  .math b{font-weight:600}
+
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:6px 0 0;background:var(--card)}
+  caption{text-align:left;font:600 10px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:0 0 8px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{font:600 9.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--rule-2);background:var(--paper-2)}
+  td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  tbody tr:hover{background:var(--s2-soft)}
+  tbody tr.this{background:var(--flag-soft)}
+  .tblwrap{overflow-x:auto;border:1px solid var(--rule);}
+
+  .note{border-left:3px solid var(--flag);background:var(--flag-soft);padding:14px 16px;font-size:.9rem;margin:18px 0}
+  .note b{font-weight:600}
+  .sources{font-size:.84rem;color:var(--dim)}
+  .sources li{margin-bottom:7px}
+  .sources a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+  details{border-top:1px solid var(--rule);padding:13px 0}
+  details:last-of-type{border-bottom:1px solid var(--rule)}
+  summary{cursor:pointer;font-weight:600;font-size:.97rem}
+  summary::marker{color:var(--s2)}
+  details p{color:var(--dim);font-size:.92rem;margin:9px 0 0;max-width:70ch}
+  footer{margin-top:48px;border-top:1px solid var(--rule-2);padding-top:16px;font-size:.8rem;color:var(--dim)}
+  .tag{display:inline-block;font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:2px;background:var(--s2-soft);color:var(--s2);vertical-align:middle;margin-left:8px}
+  @media (prefers-reduced-motion:no-preference){
+    .calc,.strip{animation:rise .5s ease-out both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">skmtools · the 8th CPC calculator</div>
+  <h1>What ICRA's <em>30–40%</em> band means on your basic pay — and what 18 months of arrears is worth</h1>
+  <p class="lede">ICRA's thematic report of 10 December 2026 assumes the Centre's salary and pension bill rises <strong>30–40%</strong> and that at least <strong>18 months of arrears</strong> are paid, if the 8th Pay Commission is implemented on 1 July 2027 with effect from 1 January 2026. This is an estimate by a rating agency, not a government announcement. Put in your own numbers and see the arithmetic.</p>
+  <span class="stamp">Built 2 January 2027</span><span class="stamp">ICRA estimate · not an order</span><span class="stamp">No fitment factor announced</span>
+</header>
+
+<div class="strip">
+  <div><b>63%</b><span>DA in force from 1 Jul 2026 · DoE order 29 Oct 2026</span></div>
+  <div><b>18</b><span>Months of arrears ICRA assumes · 1 Jan 2026 to 30 Jun 2027</span></div>
+  <div><b>May 2027</b><span>Report deadline · 18 months from 3 Nov 2025</span></div>
+</div>
+
+<section>
+  <h2>The calculator</h2>
+  <p class="sub">Three inputs, two scenarios. Everything below is arithmetic on your own numbers — it does not predict what the Commission will recommend.</p>
+  <div class="rule"></div>
+
+  <div class="calc">
+    <div class="grid3">
+      <div>
+        <label for="basic">Basic pay (₹ per month)</label>
+        <input id="basic" type="number" inputmode="numeric" min="18000" max="250000" step="100" value="56100">
+        <p class="hint">Your 7th CPC basic pay — the pay-matrix cell, before DA.</p>
+      </div>
+      <div>
+        <label for="da">DA in force (%)</label>
+        <input id="da" type="number" inputmode="decimal" min="0" max="120" step="1" value="63">
+        <p class="hint">63% from 1 Jul 2026. DA from 1 Jan 2027 is estimated at 68%, not announced.</p>
+      </div>
+      <div>
+        <label for="yrs">Years of service</label>
+        <input id="yrs" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="12">
+        <p class="hint">Used only to work out how many of the 18 arrears months you were in service for.</p>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip" type="button" data-basic="18000">₹18,000 · Level 1 start</button>
+      <button class="chip" type="button" data-basic="25500">₹25,500 · Level 4</button>
+      <button class="chip" type="button" data-basic="35400">₹35,400 · Level 6</button>
+      <button class="chip" type="button" data-basic="56100">₹56,100 · Level 7</button>
+      <button class="chip" type="button" data-basic="78800">₹78,800 · Level 10</button>
+    </div>
+
+    <div class="out">
+      <div class="scen a">
+        <h3>Scenario 1 · 30% rise</h3>
+        <p class="big" id="s1pay">₹1,18,876</p>
+        <p class="bigcap">Revised monthly gross, basic + DA merged</p>
+        <dl>
+          <div><dt>Monthly gain</dt><dd id="s1gain">₹27,433</dd></div>
+          <div><dt>Implied fitment factor</dt><dd id="s1fit">2.12</dd></div>
+          <div><dt>Arrears months</dt><dd id="s1months">18</dd></div>
+          <div><dt>Arrears, lump sum</dt><dd id="s1arr">₹4,93,792</dd></div>
+        </dl>
+      </div>
+      <div class="scen b">
+        <h3>Scenario 2 · 40% rise</h3>
+        <p class="big" id="s2pay">₹1,28,020</p>
+        <p class="bigcap">Revised monthly gross, basic + DA merged</p>
+        <dl>
+          <div><dt>Monthly gain</dt><dd id="s2gain">₹36,577</dd></div>
+          <div><dt>Implied fitment factor</dt><dd id="s2fit">2.28</dd></div>
+          <div><dt>Arrears months</dt><dd id="s2months">18</dd></div>
+          <div><dt>Arrears, lump sum</dt><dd id="s2arr">₹6,58,390</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div style="margin-top:22px">
+      <label>The 18 arrears months, and how many are yours</label>
+      <div class="months" id="monthgrid" aria-hidden="true"></div>
+      <p class="monthnote" id="monthnote">Joined January 2015 → in service for all 18 months (1 Jan 2026 to 30 Jun 2027).</p>
+    </div>
+
+    <div class="math" id="mathbox"></div>
+  </div>
+
+  <div class="note">
+    <b>Read this before you quote the number.</b> ICRA's 30–40% is an estimate of the rise in the <i>government's whole salary and pension bill</i>, not a confirmed 30–40% rise in every employee's take-home pay. The Financial Express put it exactly that way on 21 December 2026. No fitment factor, no minimum pay, no pay matrix and no date of effect has been announced by the 8th Central Pay Commission or the government. This page is arithmetic on a rating agency's assumption.
+  </div>
+</section>
+
+<section>
+  <h2>Where the band sits against every other number in the room</h2>
+  <p class="sub">The implied fitment factor is the number to watch: the multiplier applied to your existing basic pay to get the revised basic pay. DA is absorbed into basic when a new pay structure starts, which is why the implied factor is far above the 30–40% headline.</p>
+  <div class="tblwrap">
+    <table>
+      <caption>Fitment factors: what was approved, what is estimated, what is demanded</caption>
+      <thead><tr><th>Source</th><th>Fitment factor</th><th>What it assumes</th><th>Date of the source</th></tr></thead>
+      <tbody>
+        <tr><td>6th Central Pay Commission — Cabinet decision</td><td class="num">1.86</td><td>Raised from the Commission's 1.74; effective 1 Jan 2006</td><td>Cabinet, 14 Aug 2008</td></tr>
+        <tr><td>7th Central Pay Commission — Cabinet decision</td><td class="num">2.57</td><td>Uniform across the pay matrix; effective 1 Jan 2016</td><td>Cabinet, 29 Jun 2016</td></tr>
+        <tr><td>JPMorgan / Axis Bank Research — base case</td><td class="num">1.83</td><td>Axis's base case, its 3 Dec 2026 research note</td><td>Mint 10 Dec 2026 · News18 1 Jan 2027</td></tr>
+        <tr class="this"><td>ICRA's 30–40% band, as an implied fitment factor</td><td class="num" id="tblfit">2.12 – 2.28</td><td>DA of 63% absorbed into basic, then a 30–40% rise on gross</td><td>Computed here from ICRA, 10 Dec 2026</td></tr>
+        <tr><td>Motilal Oswal — affordable range</td><td class="num">2.3 – 2.57</td><td>DA and DR reset to zero; 1.5 if DA continues at 63%</td><td>Mint 31 Dec 2026</td></tr>
+        <tr><td>Employee unions — demand</td><td class="num">3.833</td><td>Would take the ₹18,000 minimum basic to ₹69,000</td><td>Mint 31 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top:14px">The row in yellow is this calculator's own arithmetic: at 63% DA, ICRA's band works out to a fitment factor of 2.12 to 2.28 — above Axis's 1.83 base case, below the 7th CPC's 2.57 and below the unions' 3.833.</p>
+</section>
+
+<section>
+  <h2>What is official, and what is only an estimate</h2>
+  <div class="tblwrap">
+    <table>
+      <caption>Status on 2 January 2027</caption>
+      <thead><tr><th>Item</th><th>Status</th><th>Source and date</th></tr></thead>
+      <tbody>
+        <tr><td>8th Central Pay Commission constituted</td><td>Done — Resolution of 3 Nov 2025; Justice Ranjana Prakash Desai, chair</td><td>Gazette / 8cpc.gov.in, 3 Nov 2025</td></tr>
+        <tr><td>Time to report</td><td>18 months from constitution → around May 2027</td><td>Mint, 8 Dec 2026</td></tr>
+        <tr><td>Consultation visit, Andaman &amp; Nicobar</td><td>Scheduled 2 Feb 2027; requests by 14 Jan 2027</td><td>8cpc.gov.in notice, 29 Dec 2026</td></tr>
+        <tr><td>DA in force</td><td>63% of basic from 1 Jul 2026</td><td>DoE order, 29 Oct 2026</td></tr>
+        <tr><td>DA from 1 Jan 2027</td><td>Not announced; estimated 68% on the index so far</td><td>ET, 31 Dec 2026</td></tr>
+        <tr><td>Fitment factor</td><td><b>Not announced</b></td><td>8cpc.gov.in, 2 Jan 2027</td></tr>
+        <tr><td>Date of effect</td><td><b>Not announced</b> — 1 Jan 2026 is the expected date, not a decision</td><td>PIB background note, 28 Oct 2025</td></tr>
+        <tr><td>Report timing</td><td>Employee representatives have raised a possible slip to Dec 2027; no official extension</td><td>BusinessToday, 31 Dec 2026</td></tr>
+        <tr><td>Arrears, 6th vs 7th vs 8th CPC</td><td>~32 months · ~6 months · at least 18 months assumed</td><td>ICRA via ET, 14 Dec 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Questions people are actually typing</h2>
+  <details><summary>What will the 8th Pay Commission fitment factor be?</summary>
+    <p>Nobody has announced one. The 6th CPC factor was 1.86 and the 7th was 2.57. Axis Bank Research has modelled 1.83 as a base case (3 Dec 2026), Motilal Oswal calls 2.3–2.57 affordable with DA reset to zero (31 Dec 2026), and employee unions have demanded 3.833 (31 Dec 2026). ICRA's 30–40% band on the salary and pension bill implies roughly 2.12–2.28 at today's 63% DA — that is this page's arithmetic, not ICRA's published fitment figure.</p></details>
+  <details><summary>How many months of arrears will central government employees get?</summary>
+    <p>ICRA assumes at least 18 months — a retrospective effect from 1 January 2026 with implementation from 1 July 2027. For comparison, the 7th CPC paid about six months of arrears and the 6th CPC about 32 months in two instalments (ICRA via ET, 14 Dec 2026). The government has not confirmed any arrears period.</p></details>
+  <details><summary>Is the 30–40% a salary hike for me?</summary>
+    <p>No. It is ICRA's estimate of the rise in the Centre's total salary and pension bill, which covers about 5 million employees including defence personnel (ICRA, 10 Dec 2026). The Financial Express noted on 21 December 2026 that it should not be read as a confirmed 30–40% increase in every employee's take-home salary.</p></details>
+  <details><summary>Why is the implied fitment factor higher than the 30–40% figure?</summary>
+    <p>Because dearness allowance is absorbed into basic pay when a new pay structure starts. Your current gross is basic × (1 + DA). If DA is 63% and the revised gross is 30% higher, the revised gross is 2.12 times your old basic — which is what a fitment factor measures.</p></details>
+  <details><summary>Does this page use my data?</summary>
+    <p>No. The arithmetic runs in your browser. Nothing is sent anywhere and the page loads no external file.</p></details>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>ICRA, <i>8th CPC could impose cost of 0.4–0.6% of GDP in FY2028</i>, thematic report, 10 December 2026 — the ₹8.4 trillion FY2027 bill (2.2% of GDP), the ₹10.86 lakh crore and ₹11.7 lakh crore FY2028 scenarios, 0.45%–0.64% of GDP, ~5 million employees, 18 months of arrears, 30–40% assumption.</li>
+    <li>The Economic Times, 14 December 2026 — the scenario table, the 6th/7th/8th CPC arrears comparison (32 · 6 · 18 months), mid-May 2027 submission, the 18-month ToR deadline.</li>
+    <li>Mint, 15 December 2026 — the ₹30,000 basic worked example at 30% and 40%.</li>
+    <li>Mint, 8 December 2026 — 8th CPC constituted 3 November 2025 with an 18-month deadline; 6th CPC 1.86 (Cabinet 14 Aug 2008); 7th CPC 2.57 (Cabinet 29 Jun 2016).</li>
+    <li>Mint, 10 December 2026 and News18, 1 January 2027 — Axis Bank Research's 1.83 base case and JPMorgan's 1.83 estimate.</li>
+    <li>Mint, 31 December 2026 — Motilal Oswal's 2.3–2.57 range and the unions' 3.833 demand.</li>
+    <li>The Financial Express, 21 December 2026 — the 30–40% is the bill, not every employee's take-home.</li>
+    <li>Economic Times, 31 December 2026 — November 2026 AICPI-IW at 157.5; DA from 1 Jan 2027 estimated at 68% against 63% now.</li>
+    <li>BusinessToday, 31 December 2026 — a possible slip of the report to December 2027, attributed to the NC-JCM convenor.</li>
+    <li>8cpc.gov.in — notice of 29 December 2026: Andaman &amp; Nicobar visit on 2 February 2027, requests by 14 January 2027.</li>
+  </ul>
+</section>
+
+<footer>
+  Prototype built for the SKM Lab hub, 2 January 2027. Not financial advice. Every figure labelled an ICRA estimate is an ICRA estimate and the government has announced no hike, fitment factor or implementation date.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var AS_OF = Date.UTC(2027,0,2);            // fixed reference date for the years-of-service derivation
+  var FIRST_MONTH = {y:2026,m:1};            // 1 January 2026 — ICRA's assumed effective date
+  var LAST_MONTH  = {y:2027,m:6};            // 30 June 2027 — 18th month of arrears
+  var MAX_MONTHS  = 18;
+
+  var inr = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
+  function money(n){ return '\u20B9' + inr.format(Math.round(n)); }
+  function num2(n){ return (Math.round(n*100)/100).toFixed(2); }
+
+  function monthsOfArrears(years){
+    var joinMs = AS_OF - years*365.25*86400000;
+    var j = new Date(joinMs);
+    var jy = j.getUTCFullYear(), jm = j.getUTCMonth()+1;
+    var y0 = jy, m0 = jm;
+    if (y0 < FIRST_MONTH.y || (y0 === FIRST_MONTH.y && m0 < FIRST_MONTH.m)) { y0 = FIRST_MONTH.y; m0 = FIRST_MONTH.m; }
+    var months = (LAST_MONTH.y - y0)*12 + (LAST_MONTH.m - m0) + 1;
+    if (!isFinite(months) || months < 0) months = 0;
+    if (months > MAX_MONTHS) months = MAX_MONTHS;
+    return { months: months, joined: jy + '-' + String(jm).padStart(2,'0'), clamped: (jy < FIRST_MONTH.y || (jy === FIRST_MONTH.y && jm < FIRST_MONTH.m)) };
+  }
+
+  function el(id){ return document.getElementById(id); }
+
+  function render(){
+    var basic = parseFloat(el('basic').value);
+    var da    = parseFloat(el('da').value);
+    var yrs   = parseFloat(el('yrs').value);
+    if (!isFinite(basic) || basic <= 0) basic = 0;
+    if (!isFinite(da) || da < 0) da = 0;
+    if (!isFinite(yrs) || yrs < 0) yrs = 0;
+
+    var gross0 = basic * (1 + da/100);
+    var m = monthsOfArrears(yrs);
+
+    var s = [0.30, 0.40].map(function(h){
+      var gross = gross0 * (1 + h);
+      var gain  = gross0 * h;
+      return { h:h, gross:gross, gain:gain, fit: basic > 0 ? gross / basic : 0, arrears: gain * m.months };
+    });
+
+    el('s1pay').textContent = money(s[0].gross);
+    el('s1gain').textContent = money(s[0].gain);
+    el('s1fit').textContent = num2(s[0].fit);
+    el('s1months').textContent = m.months;
+    el('s1arr').textContent = money(s[0].arrears);
+
+    el('s2pay').textContent = money(s[1].gross);
+    el('s2gain').textContent = money(s[1].gain);
+    el('s2fit').textContent = num2(s[1].fit);
+    el('s2months').textContent = m.months;
+    el('s2arr').textContent = money(s[1].arrears);
+
+    el('tblfit').textContent = num2(s[0].fit) + ' \u2013 ' + num2(s[1].fit);
+
+    // the 18-cell arrears grid
+    var grid = el('monthgrid');
+    grid.innerHTML = '';
+    for (var i = 0; i < MAX_MONTHS; i++){
+      var cell = document.createElement('i');
+      if (i < m.months) cell.className = 'on';
+      grid.appendChild(cell);
+    }
+    el('monthnote').textContent = m.months === 0
+      ? 'Joined ' + m.joined + ' \u2014 after the last assumed arrears month (June 2027), so no arrears under this assumption.'
+      : (m.months === MAX_MONTHS
+          ? 'Joined ' + m.joined + ' \u2014 in service for all 18 months (1 Jan 2026 to 30 Jun 2027).'
+          : 'Joined ' + m.joined + ' \u2014 in service for ' + m.months + ' of the 18 assumed months.');
+
+    // the printed arithmetic
+    var lines = [
+      'current_gross      = ' + inr.format(Math.round(basic)) + ' \u00D7 (1 + ' + da + '/100)        = ' + money(gross0),
+      'new_gross(30%)     = ' + inr.format(Math.round(gross0)) + ' \u00D7 1.30              = ' + money(s[0].gross),
+      'monthly_gain(30%)  = ' + inr.format(Math.round(gross0)) + ' \u00D7 0.30              = ' + money(s[0].gain),
+      'implied_fitment(30%)= ' + money(s[0].gross) + ' \u00F7 ' + inr.format(Math.round(basic)) + '       = ' + num2(s[0].fit),
+      'new_gross(40%)     = ' + inr.format(Math.round(gross0)) + ' \u00D7 1.40              = ' + money(s[1].gross),
+      'monthly_gain(40%)  = ' + inr.format(Math.round(gross0)) + ' \u00D7 0.40              = ' + money(s[1].gain),
+      'implied_fitment(40%)= ' + money(s[1].gross) + ' \u00F7 ' + inr.format(Math.round(basic)) + '       = ' + num2(s[1].fit),
+      'arrears_months     = 1 Jan 2026 \u2192 30 Jun 2027, capped at 18  = ' + m.months,
+      'arrears(30%)       = ' + money(s[0].gain) + ' \u00D7 ' + m.months + '            = ' + money(s[0].arrears),
+      'arrears(40%)       = ' + money(s[1].gain) + ' \u00D7 ' + m.months + '            = ' + money(s[1].arrears)
+    ];
+    el('mathbox').textContent = lines.join('\n');
+  }
+
+  ['basic','da','yrs'].forEach(function(id){ el(id).addEventListener('input', render); });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(b){
+    b.addEventListener('click', function(){ el('basic').value = b.getAttribute('data-basic'); render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

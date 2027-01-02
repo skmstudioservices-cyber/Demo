@@ -1,0 +1,31 @@
+{
+  "slug": "eighth-cpc-arrears-calculator",
+  "title": "The 8th Pay Commission arrears calculator — ICRA's 30–40% band on your basic",
+  "concept": "The 8th Pay Commission arrears calculator — ICRA's 30–40% band on your basic, and what 18 months of arrears is worth (skmtools)",
+  "status": "staging",
+  "build_type": "tools",
+  "target_site": "skmtools",
+  "target_url_path": "/tools/eighth-cpc-arrears-calculator/",
+  "tier": "T1",
+  "score": 37,
+  "verdict": "BUILD NEXT",
+  "built": "2027-01-02",
+  "publish_by": "2027-01-15",
+  "hard_stop": "2027-05-31",
+  "source_trend": "https://www.icra.in/Research/ViewResearchReport/8th-cpc-could-impose-cost-of-0-4-0-6-of-gdp-in-fy2028-dip-in-subsidy-bill-expenditure-compression-may-help-contain-fiscal-deficit-at-4-4-4-5/7248",
+  "source_date": "2026-12-10",
+  "formula": "gross0 = basic x (1 + DA/100); revised(band) = gross0 x (1 + band) for band in {0.30, 0.40}; gain = gross0 x band; implied_fitment = revised / basic; months = count of calendar months from max(Jan 2026, joining month) to Jun 2027, capped at 18; arrears = gain x months; joining month = 2 Jan 2027 minus years x 365.25 days",
+  "sample_run": "basic 56100, DA 63%, 12 years of service (joined 2015-01). gross0 = 56100 x 1.63 = 91443. At 30%: revised 91443 x 1.30 = 118875.9 -> 1,18,876; gain 91443 x 0.30 = 27432.9 -> 27,433; implied fitment 118875.9 / 56100 = 2.119 -> 2.12; months 18 (joined before Jan 2026); arrears 27432.9 x 18 = 493792.2 -> 4,93,792. At 40%: revised 128020.2 -> 1,28,020; gain 36577.2 -> 36,577; implied fitment 2.282 -> 2.28; arrears 36577.2 x 18 = 658389.6 -> 6,58,390. Second check, basic 56100, DA 63%, 0.5 years (joined 2026-07): months 12, arrears at 30% = 27432.9 x 12 = 329194.8 -> 3,29,195. Reproduced in Node from the page's own functions on 2 January 2027.",
+  "self_contained": true,
+  "external_requests": [],
+  "artefacts": {
+    "prototype": "index.html",
+    "spec": "spec.md",
+    "draft": "draft.md"
+  },
+  "promote": "Copy into skmtools as /tools/eighth-cpc-arrears-calculator/ keeping the design; take title, meta, WebApplication + FAQPage + Dataset schema from spec.md; link the three sibling 8th CPC builds; route the closing CTA to the free business-visibility audit enquiry. Re-point the numbers when the 8th CPC report lands (deadline around May 2027) and switch the band from ICRA's estimate to the published fitment factor.",
+  "owner_note": "Never marked Shipped or Approved by the agent. Owner promotes.",
+  "hub_url": "https://skm-lab.pages.dev/builds/tools/eighth-cpc-arrears-calculator/",
+  "design": "designs/layouts/eighth-cpc-arrears-calculator/",
+  "notion_card": "https://app.notion.com/p/441d732a925f81e4b118c8387eea5591"
+}
