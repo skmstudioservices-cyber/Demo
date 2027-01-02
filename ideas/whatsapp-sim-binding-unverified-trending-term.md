@@ -57,3 +57,7 @@ The fix line was 'get a verified source and a date'. Both now exist, so this is 
 
 ---
 *Part of the parked-idea library. Nothing here is a decision to build — it is the reasoning kept so the idea can be picked up, re-scored or killed with evidence. See `ideas/README.md`.*
+
+## Revival note — 2 January 2027 (15:00 IST sweep)
+
+The term surfaced on Google Trends India on the first day the rule was actually in force: 'whatsapp sim binding' at ~2,000 traffic score (glyphsignal.com snapshot, 2 Jan 2027) and first seen 05:00 UTC (trendarchive.org) — both third-party estimates. No verified report of any app logging users out on 1 January was found on 2 January. The Notion card (42ed732a-925f-81ca-a517-e9f767389d09) was refreshed 2 Jan 15:00 IST: WEAK 26/45, angle fit 2/5 — still no host site, so the record stays parked as a build decision on the card. Re-check only if a telecom or phone-settings niche is approved.
